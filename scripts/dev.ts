@@ -14,20 +14,24 @@
 // used to run under `bun --watch`, which restarted it in the middle of material's build --
 // material deletes dist and renames the new one in -- so it died on a missing module and,
 // its watched files gone, never came back.
-import { existsSync, lstatSync, readdirSync, realpathSync, renameSync, symlinkSync, unlinkSync, watch } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, renameSync, symlinkSync, unlinkSync, watch } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { Subprocess } from 'bun';
 
 const root = resolve(import.meta.dir, '..');
 
-// A local material (the owner, 2026-11-27, via Priam): MD3_MATERIAL=<material checkout> bun run dev serves md3.io
-// against that checkout's dist instead of npm's material, to try material fixes before they are released.
+// A local material (the owner, 2026-11-27, via Priam): a .material-local file at the root, holding a material checkout's
+// path, serves md3.io against that checkout's dist instead of npm's material, to try material fixes before they are released.
 // node_modules/material becomes a link to the checkout, the npm copy waits beside it, and it comes back when dev
 // stops; package.json and bun.lock do not change. The checkout is built by its own team (under their lock), never
 // here: dev watches its dist and rebuilds md3.io when it changes.
 const installed = resolve(root, 'node_modules/material');
 const npmCopy = resolve(root, 'node_modules/.material-npm');
-const localMaterial = process.env.MD3_MATERIAL ? resolve(process.env.MD3_MATERIAL) : null;
+// A file, not an environment variable: pm2 keeps a process's environment across restarts, so a variable would outlive
+// its test; the file is read at each start, and `bun run material:npm` removes it.
+const switchFile = resolve(root, '.material-local');
+const localPath = existsSync(switchFile) ? readFileSync(switchFile, 'utf8').trim() : '';
+const localMaterial = localPath ? resolve(localPath) : null;
 const restoreMaterial = () => {
   if (!existsSync(npmCopy)) return;
   if (lstatSync(installed, { throwIfNoEntry: false })?.isSymbolicLink()) unlinkSync(installed);
@@ -35,7 +39,7 @@ const restoreMaterial = () => {
   console.log('material: back to the npm copy.');
 };
 if (localMaterial) {
-  if (!existsSync(resolve(localMaterial, 'dist/index.js'))) throw new Error(`MD3_MATERIAL=${localMaterial} has no dist: build the checkout first.`);
+  if (!existsSync(resolve(localMaterial, 'dist/index.js'))) throw new Error(`.material-local: ${localMaterial} has no dist: build the checkout first.`);
   restoreMaterial(); // a dev that did not stop cleanly left its link
   renameSync(installed, npmCopy);
   symlinkSync(localMaterial, installed, 'dir');

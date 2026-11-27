@@ -4,3 +4,4 @@ analysis/
 .DS_Store
 # The live issues export (scripts/specs-issues.ts): written on the hub, never committed.
 data/specs/issues.json
+.material-local
