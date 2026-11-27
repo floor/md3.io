@@ -1,4 +1,4 @@
-// A "success" green for the specs pages' status dots (the owner, 2026-11-27, via Priam: "match green"). M3 has no
+// A "success" green for the specs pages' status dots (2026-11-27). M3 has no
 // green role, so it is an M3 custom colour: a green harmonized to the theme (material-color-utilities' Blend.harmonize,
 // towards the primary, which carries the seed's hue), then its tonal palette's colour, on-colour, container and
 // on-container tones, as M3's custom colours take them: light 40, 100, 90, 10; dark 80, 20, 30, 90. It follows the

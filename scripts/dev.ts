@@ -20,7 +20,7 @@ import type { Subprocess } from 'bun';
 
 const root = resolve(import.meta.dir, '..');
 
-// A local material (the owner, 2026-11-27, via Priam): a .material-local file at the root, holding a material checkout's
+// A local material (2026-11-27): a .material-local file at the root, holding a material checkout's
 // path, serves md3.io against that checkout's dist instead of npm's material, to try material fixes before they are released.
 // node_modules/material becomes a link to the checkout, the npm copy waits beside it, and it comes back when dev
 // stops; package.json and bun.lock do not change. The checkout is built by its own team (under their lock), never
