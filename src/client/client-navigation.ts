@@ -245,7 +245,9 @@ function keepTabs(scrolled: number) {
   const stuck = Math.max(0, natural - stickyTop);
   const current = tabs.querySelector('[aria-current="page"]');
   const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.component-tabs__tab');
-  scrollTo({ left: 0, top: beyondOverview ? stuck : Math.min(scrolled, stuck), behavior: 'instant' });
+  // The hero glides away (the owner, 2026-11-27); a reduced-motion setting makes it a jump.
+  if (beyondOverview) scrollTo({ left: 0, top: stuck, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  else scrollTo({ left: 0, top: Math.min(scrolled, stuck), behavior: 'instant' });
   status.textContent = document.title;
 }
 function restore(url: URL, position?: [number, number]) {

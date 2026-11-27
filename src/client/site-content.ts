@@ -14,7 +14,10 @@ registerPage('site-content', (content, life) => {
     const mark = () => {
       frame = 0;
       const top = parseFloat(getComputedStyle(tabBar).top) || 0;
-      const stuck = tabBar.getBoundingClientRect().top <= top + 0.5 && scrollY > 0;
+      // It narrows only once the page scrolls on past the point where it sticks (the owner, 2026-11-27): a tab
+      // switch that lands the bar there (client-navigation's keepTabs) leaves it full width.
+      const hero = content.querySelector<HTMLElement>('.component-hero');
+      const stuck = hero ? hero.getBoundingClientRect().bottom + 8 < top - 1 : tabBar.getBoundingClientRect().top <= top + 0.5 && scrollY > 0;
       tabBar.toggleAttribute('data-stuck', stuck);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(mark); };
