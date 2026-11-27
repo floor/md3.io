@@ -239,11 +239,13 @@ function keepTabs(scrolled: number) {
   // The bar's place in the flow: under the hero, 8px apart (.component-hero's margin).
   const natural = hero.getBoundingClientRect().bottom + scrollY + 8;
   const stickyTop = parseFloat(getComputedStyle(tabs).top) || 0;
-  // The playground goes further (the owner, 2026-11-26): the hero scrolls out of view and the tabs stick, so
-  // the playground has the window below them.
+  // A component's tabs after Overview go further (the owner: the playground 2026-11-26, Develop and
+  // Accessibility 2026-11-27): the hero scrolls out of view and the tabs stick, so the tab's body has the
+  // window below them. Overview, and the specs pages, keep the page where it was.
   const stuck = Math.max(0, natural - stickyTop);
-  const playground = !!content?.querySelector('.component-overview--playground');
-  scrollTo({ left: 0, top: playground ? stuck : Math.min(scrolled, stuck), behavior: 'instant' });
+  const current = tabs.querySelector('[aria-current="page"]');
+  const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.component-tabs__tab');
+  scrollTo({ left: 0, top: beyondOverview ? stuck : Math.min(scrolled, stuck), behavior: 'instant' });
   status.textContent = document.title;
 }
 function restore(url: URL, position?: [number, number]) {
