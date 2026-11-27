@@ -6,8 +6,9 @@
  */
 // The add-ons are being built (the owner, 2026-11-27): shown only under `bun run dev`, whose scripts/dev.ts
 // alone sets MD3_LIVE_RELOAD_PORT; md3.io, the tests and the browser checks see the published site.
-// This file is server-only.
-export const addonsPublic = !!process.env.MD3_LIVE_RELOAD_PORT;
+// Browser code imports this file too (through shared/addons.ts), where there is no process: there it is false,
+// and nothing in the browser decides by it.
+export const addonsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
 export const showcasePublic = false;
 // The owner, 2026-11-24: "hide the styles menu as it is messy and not finished".
 export const stylesPublic = false;
