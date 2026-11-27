@@ -11,7 +11,7 @@ const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax'] as co
 const catalog = [...shell, 'site', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog'] as const;
 
 export const stylesheetBundles = {
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
@@ -21,12 +21,12 @@ export const stylesheetBundles = {
   // Docs, a component playground, and every other page: the shell, without the homepage.
   page: [...shell, 'site', 'search'],
   // The specs matrix (src/server/specs.ts).
-  specs: [...shell, 'site', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
+  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': materialPanel,
-  'component-tab': [...shell, 'site', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'],
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
-  'specs-tab': [...shell, 'site', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'specs'],
+  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'specs'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
@@ -63,6 +63,7 @@ const fileFor = (name: string) => name === 'preupgrade'
   : name.startsWith('mtrl:') ? resolve(root, 'node_modules/material/dist/styles', `${name.slice(5)}.css`)
   : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
+  : name.startsWith('component:') ? resolve(root, 'src/client/components', name.slice(10), `${name.slice(10)}.css`)
   : style(name);
 
 type Token = { kind: 'raw' | 'string' | 'space' | 'keep'; value: string };

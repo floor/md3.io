@@ -134,7 +134,7 @@ try {
       await page.getByRole('heading', { name: 'Tooltip', exact: true }).hover();
       // Focus leaves the preview for a parent page control first (the panel has no
       // Reset now; the page's Develop tab stands in).
-      await page.locator('.component-tabs').getByRole('link', { name: 'Develop', exact: true }).focus();
+      await page.locator('.navigation-tabs').getByRole('link', { name: 'Develop', exact: true }).focus();
       await target.focus();
       await frame.getByRole('tooltip').waitFor();
       assert(await target.getAttribute('aria-describedby') === await frame.getByRole('tooltip').getAttribute('id'), 'Tooltip is not associated with its target');

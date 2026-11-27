@@ -33,7 +33,7 @@ try {
   // The list opens a component's Overview; its Playground tab holds the preview.
   await page.waitForURL(url => url.pathname === '/components/checkbox/');
   // While the playground is hidden (playgroundPublic) it has no tab: open it by its address.
-  if (playgroundPublic) await page.locator('.component-tabs a[href="/components/checkbox/playground/"]').click();
+  if (playgroundPublic) await page.locator('.navigation-tabs a[href="/components/checkbox/playground/"]').click();
   else await page.goto(new URL('/components/checkbox/playground/', page.url()).href);
   await page.waitForURL(url => url.pathname === '/components/checkbox/playground/');
   const frame = page.frameLocator('#preview');
@@ -287,7 +287,7 @@ try {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Checkbox mobile layout overflows');
   await page.screenshot({ path: `${output}/checkbox-mobile.png`, fullPage: true, animations: 'disabled' });
   await page.goto(`${server.url}components/checkbox/develop/`);
-  assert(await page.locator('.component-tabs a', { hasText: 'Overview' }).getAttribute('href') === '/components/checkbox/', 'Checkbox Develop tab links to the wrong playground');
+  assert(await page.locator('.navigation-tabs a', { hasText: 'Overview' }).getAttribute('href') === '/components/checkbox/', 'Checkbox Develop tab links to the wrong playground');
   assert(errors.length === 0, errors.join('\n'));
   console.log('Checkbox browser checks passed.');
 } finally {

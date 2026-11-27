@@ -476,7 +476,7 @@ try {
     await page.goto(`${base}/components/tooltip/`);
     assert(await page.getByRole('heading', { name: 'Tooltip', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
     // A component page's tabs: its Overview is the page itself.
-    const overviewTab = page.locator('.component-tabs a[aria-current="page"]');
+    const overviewTab = page.locator('.navigation-tabs a[aria-current="page"]');
     assert(await overviewTab.getAttribute('href') === '/components/tooltip/', `${width}px: missing the Overview tab`);
     assert(await page.getByText('Browse components', { exact: true }).count() === 0, `${width}px: temporary component picker on the detail`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: the detail overflows`);

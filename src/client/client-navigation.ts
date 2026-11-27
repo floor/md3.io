@@ -57,7 +57,7 @@ function drawerSignature(drawer: Element) {
 function sameComponentTabs(next: Document): boolean {
   const seed = (doc: Document | Element) => doc.querySelector<HTMLElement>('.component-hero .page-hero__art')?.dataset.seed;
   const here = content ? seed(content) : undefined;
-  return !!here && here === seed(next) && !!content?.querySelector('.component-tabs') && !!next.querySelector('.component-tabs');
+  return !!here && here === seed(next) && !!content?.querySelector('.navigation-tabs') && !!next.querySelector('.navigation-tabs');
 }
 function swapBody(next: Document, keepHeader = false) {
   if (!content || !layout) throw new Error('Missing site shell');
@@ -82,11 +82,11 @@ function swapBody(next: Document, keepHeader = false) {
   if (keepHeader) {
     const fresh = (selector: string) => [...content.querySelectorAll<HTMLElement>(selector)].find(node => !oldChildren.some(old => old.contains(node)));
     const kept = (selector: string) => [...content.querySelectorAll<HTMLElement>(selector)].find(node => oldChildren.some(old => old.contains(node)));
-    for (const selector of ['.component-hero', '.component-tabs']) {
+    for (const selector of ['.component-hero', '.navigation-tabs']) {
       const old = kept(selector), incoming = fresh(selector);
       if (!old || !incoming) continue;
       // The destination's current tab, on the bar that stays.
-      if (selector === '.component-tabs') for (const link of old.querySelectorAll('a')) {
+      if (selector === '.navigation-tabs') for (const link of old.querySelectorAll('a')) {
         const current = incoming.querySelector(`a[href="${CSS.escape(link.getAttribute('href') ?? '')}"]`)?.getAttribute('aria-current');
         if (current) link.setAttribute('aria-current', current); else link.removeAttribute('aria-current');
       }
@@ -231,7 +231,7 @@ function hashTarget(url: URL) {
  * any navigation, without scrolling.
  */
 function keepTabs(scrolled: number) {
-  const tabs = content?.querySelector<HTMLElement>('.component-tabs');
+  const tabs = content?.querySelector<HTMLElement>('.navigation-tabs');
   const hero = content?.querySelector<HTMLElement>('.component-hero');
   const title = content?.querySelector<HTMLElement>('h1');
   if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.focus({ preventScroll: true }); }
@@ -244,7 +244,7 @@ function keepTabs(scrolled: number) {
   // window below them. Overview, and the specs pages, keep the page where it was.
   const stuck = Math.max(0, natural - stickyTop);
   const current = tabs.querySelector('[aria-current="page"]');
-  const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.component-tabs__tab');
+  const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.navigation-tabs__tab');
   // The hero glides away (the owner, 2026-11-27); a reduced-motion setting makes it a jump.
   if (beyondOverview) scrollTo({ left: 0, top: stuck, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   else scrollTo({ left: 0, top: Math.min(scrolled, stuck), behavior: 'instant' });
@@ -354,7 +354,7 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       leaving?.cancel();
       leaving = undefined;
       // A tab switch fades in only the body under the tabs; any other page fades in whole.
-      const incoming = tabSwitch ? [...content!.querySelectorAll<HTMLElement>('.component-tabs ~ *')] : [content!];
+      const incoming = tabSwitch ? [...content!.querySelectorAll<HTMLElement>('.navigation-tabs ~ *')] : [content!];
       if (motion && swapped) for (const element of incoming) element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 210, easing: 'cubic-bezier(0, 0, 0.2, 1)' });
     }
   } catch {

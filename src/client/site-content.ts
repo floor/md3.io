@@ -2,14 +2,21 @@ import { containsFocus, currentFocus, initSiteNavigation } from './site-navigati
 import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
 import { drawWaves } from './hero-waves';
+import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
+const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
   // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
   for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) drawWaves(tile);
   // A component's tab bar sticks under the header; stuck, it narrows (site.css).
-  const tabBar = content.querySelector<HTMLElement>('.component-tabs');
+  const tabBar = content.querySelector<HTMLElement>('.navigation-tabs');
   if (tabBar) {
+    // A tab switch keeps the bar (client-navigation), so its component, and a ripple still spreading, stay;
+    // it goes once the bar has left the page.
+    const navigationTabs = tabComponents.get(tabBar) ?? createNavigationTabs({ element: tabBar });
+    tabComponents.set(tabBar, navigationTabs);
+    life.add(() => requestAnimationFrame(() => { if (!tabBar.isConnected) { navigationTabs.destroy(); tabComponents.delete(tabBar); } }));
     let frame = 0;
     const mark = () => {
       frame = 0;

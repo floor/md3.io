@@ -216,7 +216,7 @@
 /* A component page with the overviews' hero: the hero spans the page as on the overviews,
    and what follows keeps the overview body's width and side inset. */
 .component-page:has(> .component-hero) { padding: 8px 8px 64px; }
-.component-page:has(> .component-hero) > :not(.component-hero, .component-tabs, script) {
+.component-page:has(> .component-hero) > :not(.component-hero, .navigation-tabs, script) {
     box-sizing: border-box;
     width: min(100% - 2 * clamp(12px, 5cqi, 64px), 1208px);
     margin-inline: auto;

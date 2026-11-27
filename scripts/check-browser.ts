@@ -281,7 +281,7 @@ try {
     // The Overview's own content, swapped in by client navigation, before its tab is clicked.
     await page.locator('.scenarios, .property-sections').first().waitFor();
     // While the playground is hidden (playgroundPublic) it has no tab: open it by its address.
-    if (playgroundPublic) await page.locator(`.component-tabs a[href="/components/${slug}/playground/"]`).click();
+    if (playgroundPublic) await page.locator(`.navigation-tabs a[href="/components/${slug}/playground/"]`).click();
     else await page.goto(new URL(`/components/${slug}/playground/`, page.url()).href);
     await page.waitForURL(url => url.pathname === `/components/${slug}/playground/`, { waitUntil: "commit" });
     await page.locator("#preview").waitFor();

@@ -245,17 +245,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .component-page, .page-wrap.component-tab-page { container-type: inline-size; }
 .page-wrap.component-tab-page { padding: 8px 8px 64px; }
 .component-hero { margin-block-end: 8px; }
-.component-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: var(--mtrl-sys-color-surface-container-low); }
-.component-tabs__tab {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; min-width: 0; padding-inline: 12px;
-  border-radius: 999px; color: var(--mtrl-sys-color-on-surface-variant); font-size: var(--fs-md); text-decoration: none; white-space: nowrap;
-  transition: background-color 150ms ease;
-}
-.component-tabs__tab:hover { background: var(--mtrl-sys-color-surface-container-high); }
-.component-tabs__tab[aria-current] { background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-.component-tabs__tab:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
-.component-tabs__tab .inline-icon { width: 20px; height: 20px; flex: none; }
-@media (width < 600px) { .component-tabs__tab .inline-icon { display: none; } }
 /* The Develop and Accessibility pages: the article starts under the tabs. */
 /* The tab pages' body: the Overview's width and inset, under the tabs. */
 .component-tab-page > .component-overview {
@@ -337,16 +326,6 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 
 /* A component's tabs stay in reach, as on m3.material.io: the bar sticks under the header,
    and once stuck it narrows to the body's width with a shadow (site-content.ts marks it). */
-.component-tabs {
-  position: sticky; top: calc(var(--header-height) + 8px); z-index: 20;
-  box-sizing: border-box; width: 100%; margin-inline: auto;
-  transition: width 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms linear;
-}
-.component-tabs[data-stuck] {
-  width: min(100% - 2 * clamp(12px, 5cqi, 64px), 1208px);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent);
-}
-@media (prefers-reduced-motion: reduce) { .component-tabs { transition: none; } }
 /* A section reached from On this page lands below the stuck tabs. */
 :is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground { scroll-margin-top: calc(var(--header-height) + 96px); }
 /* A tab's body is at least the window's height, so a short tab (Accessibility) still lets the

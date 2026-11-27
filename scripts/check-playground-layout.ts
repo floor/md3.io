@@ -190,7 +190,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const path of ['components/button/playground/', 'components/button/develop/']) {
       await page.goto(new URL(path, base).href);
-      await page.locator('.component-tabs a').last().focus();
+      await page.locator('.navigation-tabs a').last().focus();
       for (let i = 0; i < 4; i++) {
         await page.keyboard.press('Tab');
         if (await page.evaluate(() => document.activeElement?.closest('.framework-chips-row') !== null)) break;
