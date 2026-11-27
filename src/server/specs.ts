@@ -342,7 +342,7 @@ const tokenLine = (entry: CoverageEntry): string => {
     : entry.reason ? `<span class="matrix-muted">${escape(entry.reason)}</span>` : '';
   return `<div class="coverage-row__name">${name}</div><div class="coverage-row__cell" data-col="kind">${escape(KIND[entry.kind] ?? entry.kind)}</div>`
     + `<div class="coverage-row__cell" data-col="value"><span class="matrix-value">${escape(value)}</span></div>`
-    + `<div class="coverage-row__cell coverage-row__status coverage-row__status--${entry.status}" data-col="status"><span class="matrix-glyph matrix-glyph--${entry.status === 'measured' ? 'match' : 'no-value'}" aria-hidden="true">${status.icon}</span>${status.label}</div>`
+    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="coverage-dot coverage-dot--${entry.status}" aria-hidden="true"></span>${status.label}</div>`
     + `<div class="coverage-row__cell" data-col="detail">${detail}</div>`;
 };
 const latestCoverage = () => loadCoverage(load().material);
@@ -380,9 +380,9 @@ export function specsCoverage(): { html: string } {
     + `<div class="matrix-chip-group"><span>Kind</span>${m('chips', { selection: 'multiple', 'aria-label': 'Kind', class: 'matrix-chips', 'data-group': 'kind' }, kinds.map(k => chip('kind', k, KIND[k] ?? k)).join(''))}</div>`
     + `</div></div>`;
   const colhead = `<div class="matrix-colhead coverage-colhead" aria-hidden="true"><span>Token</span><span data-col="kind">Kind</span><span data-col="value">Value</span><span data-col="status">Status</span><span data-col="detail">Measured by</span></div>`;
-  const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${coverage.entries.length}</strong> of ${coverage.entries.length} tokens</p>`
-    + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
+  // The count sits in the list's footer (the owner, 2026-11-27): no tray, no CSV copy.
+  const footer = `<p class="coverage-footer" role="status"><strong data-matrix-count>${coverage.entries.length}</strong> of ${coverage.entries.length} tokens</p>`;
   const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p></header>`;
   return { html: `<div class="matrix matrix--list matrix--coverage">${head}${coverageLine(coverage, t, 'matrix-coverage')}${cards}${controls}${colhead}`
-    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${tray}</div>` };
+    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
 }
