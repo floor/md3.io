@@ -155,7 +155,8 @@
   .matrix--coverage :is(.coverage-row__cell, .matrix-colhead > span):is([data-col="kind"], [data-col="value"], [data-col="detail"]),
   .matrix--coverage .matrix-colhead > span:nth-child(2), .matrix--coverage .matrix-colhead > span:nth-child(3), .matrix--coverage .matrix-colhead > span:nth-child(5) { display: none; }
 }
-/* One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
+/* The list tabs (Matrix, Coverage): no rule under the column header, the count in the list's footer.
+   One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
    green for a match or a measured token, red for a drift or an unmeasured token, grey for no value or not applicable.
    The green is an M3 custom colour harmonized to the theme (src/client/success-color.ts); a fixed green until then. */
 :root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
@@ -163,8 +164,9 @@
 .status-dot--match { background: var(--md3-success); }
 .status-dot--drift { background: var(--mtrl-sys-color-error); }
 .status-dot--no-value { background: var(--mtrl-sys-color-outline-variant); }
-.matrix--coverage .matrix-colhead { border-bottom: 0; }
+.matrix--list .matrix-colhead { border-bottom: 0; }
 .coverage-row__status { gap: 8px; }
-.matrix--coverage .matrix-list { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.coverage-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
-.coverage-footer strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
+.matrix--list .matrix-list { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.matrix-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+.matrix-footer strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
+.matrix--list:not(.matrix--scripted) .matrix-footer { display: none; }
