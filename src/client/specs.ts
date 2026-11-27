@@ -50,7 +50,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
         read: async ({ offset, limit, signal }) => {
           const params = query(); params.set('offset', String(offset)); params.set('limit', String(limit));
           const body = await rows(params, signal);
-          if (count) count.textContent = String(body.total);
+          if (count) count.textContent = body.total.toLocaleString("en");
           if (empty) empty.hidden = body.total > 0;
           return body;
         },

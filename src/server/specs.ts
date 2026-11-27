@@ -345,7 +345,7 @@ const tokenLine = (entry: CoverageEntry): string => {
     : entry.reason ? `<span class="matrix-muted">${escape(entry.reason)}</span>` : '';
   return `<div class="coverage-row__name">${name}</div><div class="coverage-row__cell" data-col="kind">${escape(KIND[entry.kind] ?? entry.kind)}</div>`
     + `<div class="coverage-row__cell" data-col="value"><span class="matrix-value">${escape(value)}</span></div>`
-    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="status-dot status-dot--${entry.status === 'measured' ? 'match' : entry.status === 'unmeasured' ? 'drift' : 'no-value'}" aria-hidden="true"></span>${status.label}</div>`
+    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="status-dot status-dot--${entry.status === 'measured' ? 'match' : entry.status === 'unmeasured' ? 'no-value' : 'not-applicable'}" aria-hidden="true"></span>${status.label}</div>`
     + `<div class="coverage-row__cell" data-col="detail">${detail}</div>`;
 };
 const latestCoverage = () => loadCoverage(load().material);
@@ -384,7 +384,10 @@ export function specsCoverage(): { html: string } {
     + `</div></div>`;
   const colhead = `<div class="matrix-colhead coverage-colhead" aria-hidden="true"><span>Token</span><span data-col="kind">Kind</span><span data-col="value">Value</span><span data-col="status">Status</span><span data-col="detail">Measured by</span></div>`;
   // The count sits in the list's footer (the owner, 2026-11-27): no tray, no CSV copy.
-  const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${coverage.entries.length}</strong> of ${coverage.entries.length} tokens</p>`;
+  // A token several components share is an entry under each (Priam, 2026-11-27): the footer says both, so its
+  // count never reads as a mismatch with the totals.
+  const distinct = (t.measured + t.unmeasured).toLocaleString('en');
+  const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${coverage.entries.length.toLocaleString('en')}</strong> of ${coverage.entries.length.toLocaleString('en')} entries · ${distinct} distinct tokens</p>`;
   const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p></header>`;
   return { html: `<div class="matrix matrix--list matrix--coverage">${head}${coverageLine(coverage, t, 'matrix-coverage')}${cards}${controls}${colhead}`
     + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-rev="${LIST_REV}" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
