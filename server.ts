@@ -7,7 +7,7 @@ import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { isHiddenPath, playgroundPublic, showcasePublic, stylesPublic } from './src/shared/visibility';
-import { specsComponent, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
+import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
@@ -246,10 +246,11 @@ const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgro
 /** The header every tab of a component shares: the overview's hero, then the tab bar. */
 /** The specs pages' header, as a component's (the owner, 2026-11-26): the hero, then a tab per page. Issues
  *  joins the tabs when its page exists. The seed keeps the header in place across a tab switch (client-navigation). */
-type SpecsTab = 'overview' | 'matrix';
+type SpecsTab = 'overview' | 'matrix' | 'coverage';
 const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] = [
   { id: 'overview', label: 'Overview', icon: 'explore', href: '/specs/' },
   { id: 'matrix', label: 'Matrix', icon: 'table', href: '/specs/matrix/' },
+  { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: '/specs/coverage/' },
 ];
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Specs pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
@@ -539,10 +540,16 @@ export async function handleRequest(request: Request): Promise<Response> {
   // Conformance was renamed Specs (the owner, 2026-11-26): the old addresses answer 301 to the new ones.
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
   else if (path === '/specs/') response = page(path, 'Specs — material', 'How closely the material library follows Material 3\'s specification and Jetpack Compose Material 3, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
+  else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
   else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Every property of the material library against Material 3\'s specification and Jetpack Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.
+  else if (path === '/api/specs/coverage/') {
+    const body = specsCoverageRows(url.searchParams);
+    response = body ? Response.json(body, { headers: { 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex', 'Access-Control-Allow-Origin': '*' } })
+      : Response.json({ error: 'No coverage file' }, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
+  }
   else if (/^\/api\/specs(\/(versions|matrix|summary|rows))?\/?$/.test(path)) {
     const what = path.split('/')[3] || 'versions';
     const version = url.searchParams.get('version');

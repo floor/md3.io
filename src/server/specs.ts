@@ -50,7 +50,9 @@ const cache = new Map<string, Matrix>();
 // never read as "of everything". One file per release in data/specs/coverage/<version>.json; until a release carries
 // it, main's file (main@<commit>.json, read from material's main), replaced on the tag.
 interface CoverageCount { tokens: number; measured: number; unmeasured: number; notApplicable: number; coveragePercent: number | null }
-interface Coverage { schema: 1; compose: { version: string; commit: string }; totals: CoverageCount; components: ({ component: string } & CoverageCount)[] }
+type TokenStatus = 'measured' | 'unmeasured' | 'not-applicable';
+interface CoverageEntry { component: string; file: string; token: string; kind: string; value: string | number | null; status: TokenStatus; rowId?: string; reason?: string }
+interface Coverage { schema: 1; compose: { version: string; commit: string }; totals: CoverageCount; components: ({ component: string } & CoverageCount)[]; entries: CoverageEntry[] }
 const coverageDir = resolve(dir, 'coverage');
 let coverageCache: { key: string; coverage: Coverage | null } | null = null;
 /** The coverage for a material version: its release's file, else main's, else none. */
@@ -244,7 +246,7 @@ const rowLine = (row: Row): string => {
     + `<div class="matrix-row__cell matrix-row__material" data-col="material"><span class="matrix-value">${escape(row.material.value)}</span></div></div>`;
 };
 
-type ListItem = { id: string; group: string; html: string; component: string; property: string; aspect: string; spec: Status; compose: Status };
+type ListItem = { id: string; group: string; html: string; csv: string[] };
 
 /** A page of the list, in component order, after the page's search and filters:
  *  `{ items, total }` for vlist's data plugin. q searches; status, aspect take comma lists; ref is spec or compose. */
@@ -262,7 +264,7 @@ export function specsRows(params: URLSearchParams): { items: ListItem[]; total: 
     refs: list('ref').filter((r): r is Ref => REFS.includes(r as Ref)), component: params.get('component') ?? undefined,
     offset: Math.max(0, Number(params.get('offset')) || 0), limit: Math.min(1000, Math.max(1, Number(params.get('limit')) || 50)),
   });
-  return { total, items: rows.map(row => ({ id: row.id, group: row.componentName, html: rowLine(row), component: row.componentName, property: [row.property, row.variant, row.state].filter(Boolean).join(', '), aspect: row.aspect, spec: row.status.spec, compose: row.status.compose })) };
+  return { total, items: rows.map(row => ({ id: row.id, group: row.componentName, html: rowLine(row), csv: [row.componentName, [row.property, row.variant, row.state].filter(Boolean).join(', '), row.aspect, row.status.spec, row.status.compose] })) };
 }
 
 const controlsFor = (rows: Row[]) => {
@@ -319,4 +321,68 @@ export function specsSummary(version: string | null) {
     disagree: rows.filter(disagrees).map(r => r.id),
     coverage: loadCoverage(matrix.material) && { compose: loadCoverage(matrix.material)!.compose, totals: loadCoverage(matrix.material)!.totals, components: loadCoverage(matrix.material)!.components },
   };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The Coverage tab (the owner, 2026-11-27): every Compose Material 3 token of material's coverage.json in one list,
+// grouped by component, with its status: measured (linked to the matrix row that measures it), unmeasured, or not
+// applicable (with the reason). vlist pages through /api/specs/coverage/, as the Matrix tab's list does.
+const TOKEN_STATUS: Record<TokenStatus, { label: string; icon: string }> = {
+  measured: { label: 'Measured', icon: symbols.check },
+  unmeasured: { label: 'Unmeasured', icon: symbols.remove },
+  'not-applicable': { label: 'Not applicable', icon: symbols.close },
+};
+const KIND: Record<string, string> = { dp: 'Size', 'typography-role': 'Type', 'colour-role': 'Colour', elevation: 'Elevation', shape: 'Shape', opacity: 'Opacity', other: 'Other' };
+const componentName = (id: string) => load().components.find(c => c.id === id)?.name ?? id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const tokenLine = (entry: CoverageEntry): string => {
+  const status = TOKEN_STATUS[entry.status];
+  const value = entry.value === null || entry.value === undefined ? '—' : String(entry.value);
+  const name = `<span class="coverage-row__token">${escape(entry.token)}</span><span class="matrix-muted">${escape(entry.file.replace(/\.kt$/, ''))}</span>`;
+  const detail = entry.status === 'measured' && entry.rowId ? `<a class="text-link" href="/components/${escape(entry.rowId.split('/')[0]!)}/specs/#${escape(entry.rowId)}">In the matrix</a>`
+    : entry.reason ? `<span class="matrix-muted">${escape(entry.reason)}</span>` : '';
+  return `<div class="coverage-row__name">${name}</div><div class="coverage-row__cell" data-col="kind">${escape(KIND[entry.kind] ?? entry.kind)}</div>`
+    + `<div class="coverage-row__cell" data-col="value"><span class="matrix-value">${escape(value)}</span></div>`
+    + `<div class="coverage-row__cell coverage-row__status coverage-row__status--${entry.status}" data-col="status"><span class="matrix-glyph matrix-glyph--${entry.status === 'measured' ? 'match' : 'no-value'}" aria-hidden="true">${status.icon}</span>${status.label}</div>`
+    + `<div class="coverage-row__cell" data-col="detail">${detail}</div>`;
+};
+const latestCoverage = () => loadCoverage(load().material);
+
+/** One page of the coverage list: ?q (each word a prefix of the token, file or component), ?status, ?kind, ?component. */
+export function specsCoverageRows(params: URLSearchParams): { items: { id: string; group: string; html: string; csv: string[] }[]; total: number } | null {
+  const coverage = latestCoverage();
+  if (!coverage) return null;
+  const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
+  const statuses = list('status'), kinds = list('kind'), component = params.get('component');
+  const words = (params.get('q') ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+  const order = new Map(load().components.map((c, i) => [c.id, i]));
+  const matching = coverage.entries
+    .filter(e => (!statuses.length || statuses.includes(e.status)) && (!kinds.length || kinds.includes(e.kind)) && (!component || e.component === component))
+    .filter(e => { const text = `${e.token} ${e.file} ${e.component} ${componentName(e.component)}`.toLowerCase().split(/[^a-z0-9]+/); return words.every(w => text.some(t => t.startsWith(w)) || `${e.token}`.toLowerCase().includes(w)); })
+    .sort((a, b) => (order.get(a.component) ?? 999) - (order.get(b.component) ?? 999) || a.component.localeCompare(b.component));
+  const offset = Math.max(0, Number(params.get('offset')) || 0), limit = Math.min(2500, Math.max(1, Number(params.get('limit')) || 50));
+  return { total: matching.length, items: matching.slice(offset, offset + limit).map(e => ({ id: `${e.file}/${e.token}`, group: componentName(e.component), html: tokenLine(e), csv: [componentName(e.component), e.file, e.token, e.kind, String(e.value ?? ''), e.status, e.rowId ?? e.reason ?? ''] })) };
+}
+
+/** The Coverage tab's page: the coverage line and per-status cards, search and filters, the list and the tray. */
+export function specsCoverage(): { html: string } {
+  const coverage = latestCoverage();
+  if (!coverage) return { html: '<p>No coverage file yet.</p>' };
+  const t = coverage.totals;
+  const statusCount: Record<TokenStatus, number> = { measured: t.measured, unmeasured: t.unmeasured, 'not-applicable': t.notApplicable };
+  const cards = `<div class="matrix-summary">${(['measured', 'unmeasured', 'not-applicable'] as const).map(st => m('card', { variant: 'filled', class: 'matrix-card' },
+    `<p class="matrix-card__browser">${TOKEN_STATUS[st].label}</p><p class="matrix-card__score"><strong>${statusCount[st].toLocaleString('en')}</strong> tokens</p>`)).join('')}</div>`;
+  const kinds = [...new Set(coverage.entries.map(e => e.kind))];
+  const chip = (group: string, value: string, label: string) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
+  const controls = `<div class="matrix-controls" role="search">`
+    + m('text-field', { variant: 'outlined', label: 'Search tokens', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
+    + `<div class="matrix-chip-groups">`
+    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['measured', 'unmeasured', 'not-applicable'] as const).map(st => chip('status', st, TOKEN_STATUS[st].label)).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Kind</span>${m('chips', { selection: 'multiple', 'aria-label': 'Kind', class: 'matrix-chips', 'data-group': 'kind' }, kinds.map(k => chip('kind', k, KIND[k] ?? k)).join(''))}</div>`
+    + `</div></div>`;
+  const colhead = `<div class="matrix-colhead coverage-colhead" aria-hidden="true"><span>Token</span><span data-col="kind">Kind</span><span data-col="value">Value</span><span data-col="status">Status</span><span data-col="detail">Measured by</span></div>`;
+  const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${coverage.entries.length}</strong> of ${coverage.entries.length} tokens</p>`
+    + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
+  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p></header>`;
+  return { html: `<div class="matrix matrix--list matrix--coverage">${head}${coverageLine(coverage, t, 'matrix-coverage')}${cards}${controls}${colhead}`
+    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${tray}</div>` };
 }

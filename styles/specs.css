@@ -146,3 +146,18 @@
 .matrix-coverage { margin: 0 0 12px; color: var(--mtrl-sys-color-on-surface-variant); font-size: var(--fs-sm, 14px); }
 .matrix-coverage strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
 .matrix-coverage--card { margin: 4px 0 0; font-size: var(--fs-xs, 12px); }
+/* The Coverage tab (specs.ts specsCoverage): token, kind, value, status, and the row that measures it or the reason. */
+.matrix--coverage { --matrix-cols: minmax(0, 1.4fr) 88px minmax(80px, 140px) 140px minmax(0, 1fr); }
+.matrix--coverage .matrix-colhead > span { text-align: left; padding: 0 12px 0 0; }
+.matrix--coverage .matrix-list .matrix-row { grid-template-columns: var(--matrix-cols); padding: 0 16px; gap: 0; font-size: 14px; }
+.coverage-row__name { min-width: 0; display: flex; flex-direction: column; }
+.coverage-row__token { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coverage-row__name .matrix-muted, .coverage-row__cell .matrix-muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.coverage-row__cell { min-width: 0; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coverage-row__status { display: flex; align-items: center; gap: 6px; }
+.coverage-row__status--unmeasured { color: var(--mtrl-sys-color-on-surface-variant); }
+@media (max-width: 599px) {
+  .matrix--coverage { --matrix-cols: minmax(0, 1fr) 104px; }
+  .matrix--coverage :is(.coverage-row__cell, .matrix-colhead > span):is([data-col="kind"], [data-col="value"], [data-col="detail"]),
+  .matrix--coverage .matrix-colhead > span:nth-child(2), .matrix--coverage .matrix-colhead > span:nth-child(3), .matrix--coverage .matrix-colhead > span:nth-child(5) { display: none; }
+}

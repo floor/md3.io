@@ -11,11 +11,12 @@ import { defineButton, defineCard, defineChips, defineIconButton, defineProgress
 import { createVList, data, groups } from 'vlist';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
 
-type ListRow = { id: string; group: string; html: string; component: string; property: string; aspect: string; spec: string; compose: string };
+type ListRow = { id: string; group: string; html: string; csv: string[] };
 type Picked = HTMLElement & { value?: string | string[] };
 
-/** The matrix as one list: vlist pages through /api/specs/rows, a header per component; the search and the
- *  chips set the query and reload it; the tray counts the matches and copies them, fetched whole, as CSV. */
+/** A list tab as one list: vlist pages through its endpoint (the Matrix: /api/specs/rows/; Coverage:
+ *  /api/specs/coverage/), a header per component; the search and the chips set the query and reload it; the tray
+ *  counts the matches and copies them, fetched whole, as CSV. */
 function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): void {
   page.classList.add('matrix--scripted');
   const search = page.querySelector<Picked>('.matrix-search');
@@ -29,11 +30,11 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     const params = new URLSearchParams();
     const q = String(search?.value ?? '').trim();
     if (q) params.set('q', q);
-    for (const group of ['status', 'aspect', 'ref']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
+    for (const group of ['status', 'aspect', 'ref', 'kind']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
     return params;
   };
   const rows = async (params: URLSearchParams, signal?: AbortSignal) => {
-    const response = await fetch(`/api/specs/rows/?${params}`, { signal });
+    const response = await fetch(`${host.dataset.endpoint ?? '/api/specs/rows/'}?${params}`, { signal });
     const body = await response.json() as { items: ListRow[]; total: number };
     return body;
   };
@@ -67,10 +68,10 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 
   life.events(page.querySelector('.matrix-copy'))?.addEventListener('click', async () => {
-    const params = query(); params.set('limit', '1000');
+    const params = query(); params.set('limit', '2500');
     const cell = (text: string) => `"${text.replace(/"/g, '""')}"`;
     const { items } = await rows(params);
-    const lines = ['component,property,aspect,vs spec,vs compose', ...items.map(r => [r.component, r.property, r.aspect, r.spec, r.compose].map(cell).join(','))];
+    const lines = [host.dataset.csv ?? 'component,property,aspect,vs spec,vs compose', ...items.map(r => r.csv.map(cell).join(','))];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
       if (count) count.parentElement!.dataset.copied = 'true';
