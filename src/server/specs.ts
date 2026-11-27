@@ -44,6 +44,9 @@ const newer = (a: string, b: string) => { const x = semver(a), y = semver(b); fo
  *  `bun run specs:sync`. A tag never changes, so each is read once. */
 export const specsVersions = (): string[] => readdirSync(dir).map(f => /^(\d+\.\d+\.\d+(?:-pre@[0-9a-f]{7,40})?)\.json$/.exec(f)?.[1]).filter((v): v is string => !!v).sort(newer);
 const cache = new Map<string, Matrix>();
+/** The list APIs' rows carry their markup, which changes with the code: the lists ask with this revision, so a
+ *  browser never shows rows cached from an older server (the owner saw old glyphs, 2026-11-27). */
+const LIST_REV = Date.now().toString(36);
 
 // How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, Priam 2026-11-27): each
 // component's Compose tokens, measured or not. The owner wants it beside every match count, so "254 of 362 match" is
@@ -290,7 +293,7 @@ export function specsList(): { html: string; name: string } {
   const fallback = matrix.components.map(component => `<h2 class="matrix-group">${escape(component.name)}</h2><ul class="matrix-rows">${component.properties.map(row => `<li class="matrix-row">${rowLine(row)}</li>`).join('')}</ul>`).join('');
   const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`
     + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
-  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${REFS.join(' ')}">${head}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p><div class="matrix-fallback">${fallback}</div>${tray}</div>` };
+  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${REFS.join(' ')}">${head}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p><div class="matrix-fallback">${fallback}</div>${tray}</div>` };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -384,5 +387,5 @@ export function specsCoverage(): { html: string } {
   const footer = `<p class="coverage-footer" role="status"><strong data-matrix-count>${coverage.entries.length}</strong> of ${coverage.entries.length} tokens</p>`;
   const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p></header>`;
   return { html: `<div class="matrix matrix--list matrix--coverage">${head}${coverageLine(coverage, t, 'matrix-coverage')}${cards}${controls}${colhead}`
-    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
+    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-rev="${LIST_REV}" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
 }

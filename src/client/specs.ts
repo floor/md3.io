@@ -29,6 +29,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   };
   const query = () => {
     const params = new URLSearchParams();
+    if (host.dataset.rev) params.set('rev', host.dataset.rev);
     const q = String(search?.value ?? '').trim();
     if (q) params.set('q', q);
     for (const group of ['status', 'aspect', 'ref', 'kind']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
