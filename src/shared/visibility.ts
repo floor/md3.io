@@ -10,11 +10,15 @@ export const showcasePublic = false;
 export const stylesPublic = false;
 // The owner, 2026-11-26 (FLO-1607): the specs matrix is reviewed by the owner before it is public.
 export const specsPublic = false;
+// The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
+// Their pages stay served, unlinked and noindex, for review.
+export const playgroundPublic = false;
 
 export const isAddonPath = (path: string): boolean => path.startsWith('/addons/') || path.startsWith('/docs/addons/');
 export const isShowcasePath = (path: string): boolean => path.startsWith('/showcase/');
 /** A Styles page; /styles/*.css are the site's own stylesheets, not pages. */
 export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !path.endsWith('.css');
 export const isSpecsPath = (path: string): boolean => path.startsWith('/specs/') || /^\/components\/[a-z-]+\/specs\/$/.test(path);
+export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-]+\/playground\/$/.test(path);
 /** A page of a hidden section: served, never linked, not indexed. */
-export const isHiddenPath = (path: string): boolean => (!addonsPublic && isAddonPath(path)) || (!showcasePublic && isShowcasePath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path));
+export const isHiddenPath = (path: string): boolean => (!addonsPublic && isAddonPath(path)) || (!showcasePublic && isShowcasePath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path));
