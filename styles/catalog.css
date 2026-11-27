@@ -670,3 +670,13 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* The tooltip's glance, as M3's figure: the phone's corner runs off the stage's left edge. */
 .catalog-visual--tooltip.property-note__stage:has(.property-corner) { padding: 40px 40px 0 0; place-items: start stretch; }
 .property-corner--tooltip { width: 100%; max-width: none; height: 260px; justify-self: stretch; }
+/* Add-ons' property stages (src/server/addon-properties.ts): a stepper and an autocomplete take a working
+   width, so their labels do not break; the glance's people stand in a column. */
+.catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }
+.catalog-visual--stepper :is(.property-value, .property-note__stage) > m-stepper, .catalog-visual--stepper.property-note__stage > m-stepper { display: block; width: 100%; }
+/* A skeleton's lines and block fill their value's width; a circle keeps its own size. */
+.catalog-visual--skeleton.property-stage .property-value:has(> m-skeleton:not([variant="circle"])) { width: min(100%, 240px); }
+.catalog-visual--skeleton :is(.property-value, .property-scene) > m-skeleton:not([variant="circle"]) { display: block; width: 100%; }
+.catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
+.catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
+.catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }

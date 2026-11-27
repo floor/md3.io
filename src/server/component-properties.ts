@@ -7,6 +7,7 @@
 import { checkboxMark } from '../shared/list-checkbox';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
+import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string | number | boolean | undefined>;
@@ -14,7 +15,7 @@ const attributes = (attrs: Attributes) => Object.entries(attrs)
   .map(([name, value]) => value === true ? ` ${name}` : value === false || value === undefined ? '' : ` ${name}="${escape(String(value))}"`).join('');
 const m = (name: string, attrs: Attributes = {}, content = '') => `<m-${name}${attributes(attrs)}>${content}</m-${name}>`;
 
-interface PropertySection {
+export interface PropertySection {
   /** The property's name in the API, and the section's id. */
   key: string;
   title: string;
@@ -612,7 +613,9 @@ const dividerSections: PropertySection[] = [
     values: [{ label: '1', name: '1px', markup: between({}) }, { label: '4', name: '4px', markup: between({ thickness: 4 }) }] },
 ];
 
+// An add-on's Overview follows a component's (the owner, 2026-11-27): ./addon-properties.ts.
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
+  ...ADDON_PROPERTIES,
   'button-group': buttonGroup, button, 'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
   'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, 'app-bar': appBarSections, tabs: tabsSections, toolbar: toolbarSections,
   card: cardSections, carousel: carouselSections, badge: badgeSections, list: listSections, menu: menuSections, checkbox: checkboxSections, 'text-field': textFieldSections, select: selectSections, switch: switchSections, slider: sliderSections, radios: radiosSections, chips: chipsSections, search: searchSections, snackbar: snackbarSections, tooltip: tooltipSections, divider: dividerSections, dialog: dialogSections, 'side-sheet': sideSheetSections, 'bottom-sheet': bottomSheetSections,
@@ -621,7 +624,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
 // words, from the component's document (docs/components/<slug>.md), beside the component in a
 // phone screen.
-interface ExpressiveNote { points: string; stage: string; caption: string; kind?: string; advice?: string }
+export interface ExpressiveNote { points: string; stage: string; caption: string; kind?: string; advice?: string }
 // A music app, scrollable inside the phone: one list per destination of the bar, the current one
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
@@ -645,6 +648,7 @@ const tabletRail = () => tablet(m('navigation-rail', { value: 'inbox', expanded:
   lists(mailboxes, mailNames, 'inbox'), true);
 const tabletDrawer = () => tablet(m('drawer', { open: true, value: 'inbox', headline: 'Mail', width: 260, 'aria-label': 'Mail' }, mailItems()), lists(mailboxes, mailNames, 'inbox'), true);
 const NOTES: Partial<Record<string, ExpressiveNote>> = {
+  ...ADDON_NOTES,
   divider: {
     points: '<ul><li>A thin line that groups content in lists and containers.</li>'
       + '<li>Full width between groups; inset between the items of one group.</li>'
