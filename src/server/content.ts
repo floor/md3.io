@@ -40,10 +40,10 @@ const addonDocuments = new Set(addonDocSlugs);
 // A component's documentation is its Develop tab (and its Accessibility tab): Docs holds the
 // guides, and add-ons until their section has tabs of its own. /docs/components/<slug>/
 // redirects to the tab (server.ts).
-export const docHref = (slug: string) => isGuide(slug) ? `/docs/${slug}/` : addonDocuments.has(slug) ? `/docs/addons/${slug}/` : `/components/${slug}/develop/`;
+export const docHref = (slug: string) => isGuide(slug) ? `/docs/${slug}/` : addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
 /** Where a link into a document's section goes: a component's Accessibility section is its own tab. */
-export const docAnchorHref = (slug: string, anchor = '') => !isGuide(slug) && !addonDocuments.has(slug) && anchor === 'accessibility'
-  ? `/components/${slug}/accessibility/`
+export const docAnchorHref = (slug: string, anchor = '') => !isGuide(slug) && anchor === 'accessibility'
+  ? `/${addonDocuments.has(slug) ? 'addons' : 'components'}/${slug}/accessibility/`
   : `${docHref(slug)}${anchor ? `#${anchor}` : ''}`;
 export const documentFile = (slug: string) => `docs/${addonDocuments.has(slug) ? 'addons' : 'components'}/${slug}.md`;
 export const componentName = (slug: string) => isAddon(slug) ? addons[slug].name : names[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll('-', ' ');

@@ -4,7 +4,10 @@
  * navigation entry, docs sidebar group, search result, sitemap entry, pager step or
  * "Used in" link. Its pages still answer for review, marked noindex. Flip to true to publish.
  */
-export const addonsPublic = false;
+// The add-ons are being built (the owner, 2026-11-27): shown only under `bun run dev`, whose scripts/dev.ts
+// alone sets MD3_LIVE_RELOAD_PORT; md3.io, the tests and the browser checks see the published site.
+// This file is server-only.
+export const addonsPublic = !!process.env.MD3_LIVE_RELOAD_PORT;
 export const showcasePublic = false;
 // The owner, 2026-11-24: "hide the styles menu as it is messy and not finished".
 export const stylesPublic = false;

@@ -25,6 +25,8 @@ export const stylesheetBundles = {
   'material-panel': materialPanel,
   'addon-panel': materialPanel,
   'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'],
+  // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'addons:styles'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
   'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'specs'],
   // Add-on visuals that use factories need their light-DOM styles.
