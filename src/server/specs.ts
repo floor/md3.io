@@ -44,6 +44,33 @@ const newer = (a: string, b: string) => { const x = semver(a), y = semver(b); fo
  *  `bun run specs:sync`. A tag never changes, so each is read once. */
 export const specsVersions = (): string[] => readdirSync(dir).map(f => /^(\d+\.\d+\.\d+(?:-pre@[0-9a-f]{7,40})?)\.json$/.exec(f)?.[1]).filter((v): v is string => !!v).sort(newer);
 const cache = new Map<string, Matrix>();
+
+// How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, Priam 2026-11-27): each
+// component's Compose tokens, measured or not. The owner wants it beside every match count, so "254 of 362 match" is
+// never read as "of everything". One file per release in data/specs/coverage/<version>.json; until a release carries
+// it, main's file (main@<commit>.json, read from material's main), replaced on the tag.
+interface CoverageCount { tokens: number; measured: number; unmeasured: number; notApplicable: number; coveragePercent: number | null }
+interface Coverage { schema: 1; compose: { version: string; commit: string }; totals: CoverageCount; components: ({ component: string } & CoverageCount)[] }
+const coverageDir = resolve(dir, 'coverage');
+let coverageCache: { key: string; coverage: Coverage | null } | null = null;
+/** The coverage for a material version: its release's file, else main's, else none. */
+export const loadCoverage = (material: string): Coverage | null => {
+  if (coverageCache?.key === material) return coverageCache.coverage;
+  const files = (() => { try { return readdirSync(coverageDir).filter(f => f.endsWith('.json')); } catch { return []; } })();
+  const file = files.find(f => f === `${material}.json`) ?? files.find(f => f.startsWith('main@'));
+  const coverage = file ? JSON.parse(readFileSync(resolve(coverageDir, file), 'utf8')) as Coverage : null;
+  coverageCache = { key: material, coverage };
+  return coverage;
+};
+const componentCoverage = (coverage: Coverage | null, id: string) => coverage?.components.find(c => c.component === id) ?? null;
+const percentText = (value: number) => `${Number.isInteger(value) ? value : value.toFixed(2).replace(/0$/, '')}%`;
+/** A coverage line: "Measures 189 of 2,069 Compose Material 3 1.5.0 tokens (9.15%)". */
+const coverageLine = (coverage: Coverage | null, count: CoverageCount | null, className: string) => {
+  if (!coverage) return '';
+  const version = escape(coverage.compose.version);
+  if (!count || count.coveragePercent === null) return `<p class="${className}">Coverage: Compose Material 3 ${version} has no component tokens to measure here.</p>`;
+  return `<p class="${className}">Measures <strong>${count.measured.toLocaleString('en')} of ${(count.measured + count.unmeasured).toLocaleString('en')}</strong> Compose Material 3 ${version} tokens (${percentText(count.coveragePercent)})</p>`;
+};
 /** The matrix at a version, or the latest; the sample until a release carries the file. Null for an unknown version. */
 export const loadMatrix = (version?: string | null): Matrix | null => {
   const versions = specsVersions();
@@ -118,7 +145,7 @@ const ticks = (rows: Row[], ref: Ref) =>
 const percentOf = (rows: Row[], ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return measured ? Math.round((t.match / measured) * 100) : null; };
 // The method note is hidden for now (the owner, 2026-11-26); only the sample's label shows, and only on the sample.
 const caution = (matrix: Matrix) => matrix.sample ? `<p class="matrix-caution">${symbols.error}<span><strong>Sample data.</strong> These pages show the matrix's shape with a few rows; material's measured file replaces it.</span></p>` : '';
-const summaryCards = (rows: Row[]) => `<div class="matrix-summary">${REFS.map(ref => {
+const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="matrix-summary">${REFS.map(ref => {
   const t = tally(rows, ref);
   const measured = t.match + t.drift;
   const percent = measured ? Math.round((t.match / measured) * 100) : 100;
@@ -149,6 +176,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     }).join('')}</div>`;
     const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3>`
       + `<p>${component.properties.length} properties · ${drift ? `${drift} drift` : 'no drift'}${noValue ? ` · ${noValue} with no value in either reference` : ''}</p>`
+      + coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage matrix-coverage--card')
       + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: properties`)}"><span class="mtrl-button__text">Properties</span></a>`
       + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
     return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, stage + body);
@@ -160,7 +188,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     if (!items.length) return '';
     return `<section class="component-catalog__section docs-group" aria-labelledby="matrix-${escape(section.id)}"><h2 id="matrix-${escape(section.id)}">${escape(section.name)}</h2><div class="component-grid">${items.map(card).join('')}</div></section>`;
   }).join('');
-  return { html: `<div class="matrix-index">${facts(matrix, rows, matrix.components.length)}${summaryCards(rows)}${caution(matrix)}${LEGEND}${grid}</div>` };
+  return { html: `<div class="matrix-index">${facts(matrix, rows, matrix.components.length)}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${LEGEND}${grid}</div>` };
 }
 
 /** One component's properties: its scores, the controls, and its rows. */
@@ -200,7 +228,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`
     + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
 
-  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], html: `<div class="matrix" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows)}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div>${tray}</div>` };
+  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], html: `<div class="matrix" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div>${tray}</div>` };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -260,7 +288,7 @@ export function specsList(): { html: string; name: string } {
   const fallback = matrix.components.map(component => `<h2 class="matrix-group">${escape(component.name)}</h2><ul class="matrix-rows">${component.properties.map(row => `<li class="matrix-row">${rowLine(row)}</li>`).join('')}</ul>`).join('');
   const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`
     + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
-  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${REFS.join(' ')}">${head}${summaryCards(rows)}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p><div class="matrix-fallback">${fallback}</div>${tray}</div>` };
+  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${REFS.join(' ')}">${head}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p><div class="matrix-fallback">${fallback}</div>${tray}</div>` };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -289,5 +317,6 @@ export function specsSummary(version: string | null) {
     components: matrix.components.map(c => ({ id: c.id, name: c.name, ...counts(c.properties) })),
     aspects: aspects.map(a => ({ id: a, name: ASPECT[a] ?? a, ...counts(rows.filter(r => r.aspect === a)) })),
     disagree: rows.filter(disagrees).map(r => r.id),
+    coverage: loadCoverage(matrix.material) && { compose: loadCoverage(matrix.material)!.compose, totals: loadCoverage(matrix.material)!.totals, components: loadCoverage(matrix.material)!.components },
   };
 }

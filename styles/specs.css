@@ -142,3 +142,7 @@
 /* Under the tabs, the matrix's own heading and facts. */
 .specs-tab-page .matrix-list-title { margin: 0 0 8px; font: 400 28px/36px var(--font-sans); }
 .specs-tab-page .matrix-index .component-catalog__section { margin-top: 32px; }
+/* How much of Compose Material 3 the matrix measures (specs.ts coverageLine), above the match cards. */
+.matrix-coverage { margin: 0 0 12px; color: var(--mtrl-sys-color-on-surface-variant); font-size: var(--fs-sm, 14px); }
+.matrix-coverage strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
+.matrix-coverage--card { margin: 4px 0 0; font-size: var(--fs-xs, 12px); }
