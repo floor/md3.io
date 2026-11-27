@@ -10,6 +10,7 @@ import 'material/elements/css/button';
 import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineTextField } from 'material/elements';
 import { createVList, data, groups } from 'vlist';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
+import { mountSuccessColor } from './success-color';
 
 type ListRow = { id: string; group: string; html: string; csv: string[] };
 type Picked = HTMLElement & { value?: string | string[] };
@@ -83,6 +84,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
   defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton();
+  mountSuccessColor(life);
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;

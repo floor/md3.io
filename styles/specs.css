@@ -51,7 +51,7 @@
 .matrix-ticks { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--text-muted); }
 .matrix-ticks__label { margin-right: 6px; }
 .matrix-tick { width: 6px; height: 14px; border-radius: 2px; background: var(--mtrl-sys-color-outline-variant); }
-.matrix-tick--match { background: var(--mtrl-sys-color-primary); }
+.matrix-tick--match { background: var(--md3-success); }
 .matrix-tick--drift { background: var(--mtrl-sys-color-error); }
 .matrix-detail em { font-style: normal; color: var(--text-muted); }
 .matrix-empty { margin: 0; padding: 8px 16px; font-size: 14px; color: var(--text-muted); }
@@ -70,12 +70,6 @@
 .matrix-row__cell { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-right: 12px; }
 .matrix-row__material { justify-content: flex-end; }
 .matrix-value { font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
-.matrix-glyph { flex: none; }
-.matrix-glyph { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
-.matrix-glyph svg { width: 18px; height: 18px; }
-.matrix-glyph--match { background: color-mix(in srgb, var(--mtrl-sys-color-primary) 14%, transparent); color: var(--mtrl-sys-color-primary); }
-.matrix-glyph--drift { background: var(--mtrl-sys-color-error-container); color: var(--mtrl-sys-color-on-error-container); }
-.matrix-glyph--no-value { background: var(--mtrl-sys-color-surface-container-high, var(--surface-2)); color: var(--text-muted); }
 .matrix[data-only="spec"] [data-col="compose"], .matrix[data-only="compose"] [data-col="spec"] { display: none; }
 .matrix-row__toggle { flex: none; transition: rotate 150ms; }
 .matrix-row--open .matrix-row__toggle { rotate: 180deg; }
@@ -161,12 +155,15 @@
   .matrix--coverage :is(.coverage-row__cell, .matrix-colhead > span):is([data-col="kind"], [data-col="value"], [data-col="detail"]),
   .matrix--coverage .matrix-colhead > span:nth-child(2), .matrix--coverage .matrix-colhead > span:nth-child(3), .matrix--coverage .matrix-colhead > span:nth-child(5) { display: none; }
 }
-/* Coverage polish (the owner, 2026-11-27): no rule under the column header; a small dot per status
-   (green measured, red unmeasured, grey not applicable); the count in the list's footer. */
+/* One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
+   green for a match or a measured token, red for a drift or an unmeasured token, grey for no value or not applicable.
+   The green is an M3 custom colour harmonized to the theme (src/client/success-color.ts); a fixed green until then. */
+:root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
+.status-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.status-dot--match { background: var(--md3-success); }
+.status-dot--drift { background: var(--mtrl-sys-color-error); }
+.status-dot--no-value { background: var(--mtrl-sys-color-outline-variant); }
 .matrix--coverage .matrix-colhead { border-bottom: 0; }
-.coverage-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mtrl-sys-color-outline); }
-.coverage-dot--measured { background: var(--green); }
-.coverage-dot--unmeasured { background: var(--mtrl-sys-color-error); }
 .coverage-row__status { gap: 8px; }
 .matrix--coverage .matrix-list { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .coverage-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }

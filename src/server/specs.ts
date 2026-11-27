@@ -119,7 +119,7 @@ const refSource = (row: Row, ref: Ref, matrix: Matrix): string => {
 };
 
 const glyph = (status: Status, ref: Ref) =>
-  `<span class="matrix-glyph matrix-glyph--${status}" role="img" aria-label="Against ${REF[ref]}: ${STATUS[status].label}" title="Against ${REF[ref]}: ${STATUS[status].label}">${STATUS[status].icon}</span>`;
+  `<span class="status-dot status-dot--${status}" role="img" aria-label="Against ${REF[ref]}: ${STATUS[status].label}" title="Against ${REF[ref]}: ${STATUS[status].label}"></span>`;
 
 const rowHtml = (row: Row, matrix: Matrix): string => {
   const qualifier = [row.variant, row.state].filter(Boolean).join(' · ');
@@ -342,7 +342,7 @@ const tokenLine = (entry: CoverageEntry): string => {
     : entry.reason ? `<span class="matrix-muted">${escape(entry.reason)}</span>` : '';
   return `<div class="coverage-row__name">${name}</div><div class="coverage-row__cell" data-col="kind">${escape(KIND[entry.kind] ?? entry.kind)}</div>`
     + `<div class="coverage-row__cell" data-col="value"><span class="matrix-value">${escape(value)}</span></div>`
-    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="coverage-dot coverage-dot--${entry.status}" aria-hidden="true"></span>${status.label}</div>`
+    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="status-dot status-dot--${entry.status === 'measured' ? 'match' : entry.status === 'unmeasured' ? 'drift' : 'no-value'}" aria-hidden="true"></span>${status.label}</div>`
     + `<div class="coverage-row__cell" data-col="detail">${detail}</div>`;
 };
 const latestCoverage = () => loadCoverage(load().material);
