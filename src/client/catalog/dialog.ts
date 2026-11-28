@@ -10,7 +10,7 @@ import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
-import { SURFACE_EVENTS } from '../components/property-block/constants';
+import { SETTLE_STYLES, surfaceKit } from '../components/property-block/surface';
 import { define as defineSwitch } from './switch';
 
 // Open in place rather than over the page: the dialog sits in the card, in the flow.
@@ -22,8 +22,6 @@ registerStyles({
     // A property section's dialog opens and closes with material's transitions, in a block that keeps its height.
     + '.catalog-dialog--section .mtrl-dialog{margin:0!important}'
     + '.catalog-dialog--section{position:relative;align-items:center}'
-    // The first open, as the page loads, shows the dialog already open: the transitions are for what people do.
-    + '.catalog-dialog--instant .mtrl-dialog,.catalog-dialog--instant .mtrl-dialog *,.catalog-dialog--instant .mtrl-dialog__overlay{transition:none!important;animation:none!important}'
     // The glance's dialog is a real one over its screen: its overlay is the screen's scrim, and it opens and
     // closes with material's own transitions.
     + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
@@ -49,19 +47,11 @@ const labelOf = (value: string | null) => choices.find(choice => choice.value ==
 const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
   const host = document.createElement('div');
   host.className = `catalog-dialog${sized ? ' catalog-dialog--sized' : ''}${config.scene ? ' catalog-dialog--scene' : ''}${config.section ? ' catalog-dialog--section' : ''}`;
-  // A property section's dialog keeps the property block's contract (components/property-block): it announces
-  // when it opens and closes, and opens again when the block asks.
+  // A property section's dialog keeps the property block's contract (components/property-block/surface.ts): it
+  // announces when it opens and closes, and opens again when the block asks.
+  const kit = surfaceKit(host);
   let closed = false;
-  const announce = (open: boolean) => {
-    const root = host.getRootNode();
-    (root instanceof ShadowRoot ? root.host : host).dispatchEvent(new CustomEvent(SURFACE_EVENTS.STATE, { detail: { open }, bubbles: true, composed: true }));
-  };
-  if (config.section) {
-    queueMicrotask(() => {
-      const root = host.getRootNode();
-      if (root instanceof ShadowRoot) root.host.addEventListener(SURFACE_EVENTS.OPEN, () => { if (closed) open(); });
-    });
-  }
+  if (config.section) kit.onOpenRequest(() => { if (closed) open(); });
   let active = true;
   let timer = 0;
   let current: { destroy: () => void } | undefined;
@@ -84,7 +74,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
     current?.destroy();
     if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
     closed = false;
-    if (config.section) announce(true);
+    if (config.section) kit.announce(true);
     const dialog = createDialog({
       title: 'Alarm sound', ariaLabel: 'Alarm sound', size: (config.size ?? 'small') as never, divider: config.divider ?? true, closeButton: false,
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
@@ -106,7 +96,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
       dialog.getFooterElement()?.querySelector('button[disabled]')?.removeAttribute('disabled');
     });
     dialog.on('close', () => {
-      if (config.section) { closed = true; announce(false); return; }
+      if (config.section) { closed = true; kit.announce(false); return; }
       if (!config.scene) { timer = window.setTimeout(open, 1500); return; }
       const shell = screen();
       const hadFocus = !!shell && shell.contains(document.activeElement);
@@ -118,12 +108,8 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
     current = { destroy: () => { radios.destroy(); dialog.destroy(); } };
   };
   keepFocusInCard(host);
-  host.classList.add('catalog-dialog--instant');
-  const frame = requestAnimationFrame(() => {
-    open();
-    // Two frames: the open state is painted before the transitions come back.
-    requestAnimationFrame(() => requestAnimationFrame(() => host.classList.remove('catalog-dialog--instant')));
-  });
+  // The page loads with it open: the transitions are for what people do.
+  const frame = requestAnimationFrame(() => kit.settle(open));
   return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); current?.destroy(); } };
 };
 
@@ -132,7 +118,7 @@ const DIALOG_PROPERTIES: Record<string, DialogConfig> = {
   'size-small': { size: 'small', section: true }, 'size-medium': { size: 'medium', section: true }, 'size-large': { size: 'large', section: true },
   'dividers-on': { divider: true, section: true }, 'dividers-off': { divider: false, section: true }, glance: { size: 'small', scene: true },
 };
-const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'catalog-dialog'];
+const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'catalog-dialog', SETTLE_STYLES];
 export const define = (): void => {
   // The glance's alarm screen has a switch (Snooze).
   defineSwitch();

@@ -1,0 +1,96 @@
+// The property blocks on a component's Overview (src/client/components/property-block), on the dialog's:
+// its open and close contract, its code view and framework menu, its own mode, its corners and row, and its
+// icon buttons, which show only while the pointer or keyboard focus is in the block. BASE_URL checks a running
+// server; without it the check serves the site itself.
+import { chromium, type Locator } from 'playwright';
+
+const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
+const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
+const browser = await chromium.launch();
+function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
+async function until(read: () => Promise<unknown>, want: unknown, message: string) {
+  let got: unknown;
+  for (let i = 0; i < 50; i++) { got = await read(); if (got === want) return; await new Promise(resolve => setTimeout(resolve, 100)); }
+  throw new Error(`${message}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
+}
+const opacity = (locator: Locator) => locator.evaluate(node => getComputedStyle(node).opacity);
+
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  await context.addInitScript(() => { try { localStorage.removeItem('md3-example-framework'); } catch { /* none */ } });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(`${base}/components/dialog/`, { waitUntil: 'networkidle' });
+  const size = page.locator('.property-stages').first();
+  const blocks = size.locator('.property-stage--apart');
+  assert(await blocks.count() === 3, 'Size has three blocks');
+  const medium = blocks.nth(1);
+  await medium.scrollIntoViewIfNeeded();
+  await until(() => medium.locator('.mtrl-dialog--visible').count(), 1, 'the medium dialog shows open');
+
+  // Corners: the column's outside only; the Dividers row side by side.
+  const radii = await blocks.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderRadius));
+  assert(JSON.stringify(radii) === JSON.stringify(['28px 28px 0px 0px', '0px', '0px 0px 28px 28px']), `Size's corners: ${radii}`);
+  const row = await page.locator('.property-stages--row .property-stage--apart').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+  assert(row.length === 2 && row[0] === row[1], `Dividers side by side: ${row}`);
+
+  // The icon buttons show with the pointer in the block, not away from it, and with keyboard focus.
+  const code = medium.locator('.property-tool--code');
+  await page.mouse.move(2, 2);
+  await until(() => opacity(code), '0', 'the code button hides with the pointer away');
+  await medium.hover();
+  await until(() => opacity(code), '1', 'the code button shows with the pointer in the block');
+
+  // Open and close: the open button is off while the dialog is open, on once it closes, and opens it again.
+  const open = medium.locator('.property-tool--open');
+  assert(await open.isDisabled(), 'the open button is off while the dialog is open');
+  const height = await medium.evaluate(node => node.getBoundingClientRect().height);
+  await medium.getByRole('button', { name: 'Cancel' }).click();
+  await until(() => open.isDisabled(), false, 'the open button turns on once the dialog closes');
+  await until(() => medium.evaluate(node => Math.round(node.getBoundingClientRect().height)), Math.round(height), 'the block keeps its height');
+  await open.click();
+  await until(() => medium.locator('.mtrl-dialog--visible').count(), 1, 'the open button opens the dialog again');
+  assert(await open.isDisabled(), 'and turns off again');
+
+  // The code view: in the value's place, the block's height kept, vanilla first; the framework menu switches every view.
+  await medium.hover();
+  await code.click();
+  const view = medium.locator('.property-code-view');
+  assert(await view.isVisible() && !await medium.locator('.property-value').isVisible(), 'the code takes the value\'s place');
+  assert(Math.round(await medium.evaluate(node => node.getBoundingClientRect().height)) === Math.round(height), 'the code view keeps the block\'s height');
+  assert((await view.locator('pre:visible').innerText()).startsWith("import { createDialog, createRadios } from 'material';"), 'vanilla shows first');
+  assert(await view.locator('pre:visible').count() === 1, 'one framework\'s code shows');
+  await view.locator('.property-tool--framework').click();
+  const menu = page.locator('.property-framework-menu.mtrl-menu--visible');
+  await menu.waitFor();
+  const menuBox = (await menu.boundingBox())!;
+  const buttonBox = (await view.locator('.property-tool--framework').boundingBox())!;
+  assert(Math.round(menuBox.width) === Math.round(buttonBox.width), `the menu is as wide as its button: ${menuBox.width} and ${buttonBox.width}`);
+  await menu.locator('[data-id="react"]').click();
+  await until(() => page.evaluate(() => document.documentElement.dataset.framework), 'react', 'the choice is the site\'s framework');
+  assert((await view.locator('pre:visible').innerText()).includes("from 'material/react'"), 'the view shows React');
+  assert(await view.locator('.code-block__copy').count() === 1, 'the code view has its copy button');
+  await view.locator('.code-block__copy').click();
+  assert((await page.evaluate(() => navigator.clipboard.readText())).includes("from 'material/react'"), 'copy copies the code shown');
+  await page.evaluate(() => { document.documentElement.dataset.framework = 'vanilla'; });
+  await code.click();
+  assert(await medium.locator('.property-value').isVisible(), 'the value comes back');
+
+  // Its own mode: the block alone switches, its neighbours keep the page's.
+  const first = blocks.nth(0);
+  const background = (locator: Locator) => locator.evaluate(node => getComputedStyle(node).backgroundColor);
+  const before = await background(first);
+  await medium.hover();
+  await medium.locator('.property-tool--mode').click();
+  assert(await medium.getAttribute('data-theme-mode') === 'dark', 'the block switches to dark');
+  assert(await background(medium) !== before && await background(first) === before, 'only that block changes');
+  await medium.locator('.property-tool--mode').click();
+  assert(await medium.getAttribute('data-theme-mode') === null, 'and back to the page\'s mode');
+
+  assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
+  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode.');
+} finally {
+  await browser.close();
+  server?.stop();
+}

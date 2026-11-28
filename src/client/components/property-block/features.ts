@@ -2,6 +2,7 @@ import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
 import { symbols } from '../../../shared/icons';
+import { createCodeCopy } from '../code-copy';
 import { FRAMEWORK_STORAGE, PROPERTY_BLOCK_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './constants';
 import type { PropertyBlockConfig } from './config';
 import { pageFramework, pageMode, pageTheme, watchPage } from './page-watch';
@@ -108,19 +109,28 @@ export const withMode = <T extends Parts>(component: T): T & { setMode(mode: Blo
 };
 
 /**
- * The code in the value's place, in a block that keeps its height; it follows the site's mode, so the block's
- * own mode waits until the value is back.
+ * The code in the value's place, filling the block; it follows the site's mode, so the block's own mode waits
+ * until the value is back. One pre per framework: the site's framework shows (vanilla when it has no other).
+ * Its copy button copies the code shown.
  */
 export const withCodeView = <T extends Parts>(component: T): T & { showCode(shown: boolean): void; isCodeShown(): boolean } => {
   const block = component.element;
   const button = component.tools.code;
-  const view = () => document.getElementById(button?.element.getAttribute('aria-controls') ?? '');
-  const isCodeShown = () => !(view()?.hidden ?? true);
+  const view = document.getElementById(button?.element.getAttribute('aria-controls') ?? '');
+  if (!view) return { ...component, showCode() {}, isCodeShown: () => false };
+  const pres = [...view.querySelectorAll<HTMLPreElement>(':scope > pre[data-framework]')];
+  const shownPre = () => pres.find(pre => !pre.hidden) ?? pres[0];
+  const showFramework = () => {
+    const wanted = pres.some(pre => pre.dataset.framework === pageFramework()) ? pageFramework() : pres[0]?.dataset.framework;
+    for (const pre of pres) pre.hidden = pre.dataset.framework !== wanted;
+  };
+  const copy = createCodeCopy({ text: () => shownPre()?.textContent ?? '', class: 'property-reveal' });
+  view.append(copy.element);
+  const isCodeShown = () => !view.hidden;
   const showCode = (shown: boolean) => {
-    const code = view();
-    if (!code || shown === isCodeShown()) return;
+    if (shown === isCodeShown()) return;
     block.style.height = shown ? `${block.getBoundingClientRect().height}px` : '';
-    code.hidden = !shown;
+    view.hidden = !shown;
     block.classList.toggle(C.IS_CODE, shown);
     if (shown && block.dataset.themeMode) {
       block.dataset.ownMode = block.dataset.themeMode;
@@ -135,7 +145,8 @@ export const withCodeView = <T extends Parts>(component: T): T & { showCode(show
   };
   const onClick = () => showCode(!isCodeShown());
   button?.element.addEventListener('click', onClick);
-  component.cleanups.push(() => button?.element.removeEventListener('click', onClick));
+  showFramework();
+  component.cleanups.push(watchPage(showFramework), () => { copy.destroy(); button?.element.removeEventListener('click', onClick); });
   return { ...component, showCode, isCodeShown };
 };
 
@@ -153,7 +164,7 @@ export const withFrameworkMenu = <T extends Parts>(component: T): T => {
   const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
-  const menu = createMenu({ opener: button.element, items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
+  const menu = createMenu({ opener: button.element, class: 'property-framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
   const show = () => {
     const id = current();
     button.icon.setIcon(logos.get(id)?.svg ?? '');

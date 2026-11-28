@@ -18,8 +18,10 @@ export interface PropertyBlockValue {
   name: string;
   /** The figure: the live component and its number. */
   figure: string;
-  /** Its code per framework, already highlighted: `<code>` markup. */
+  /** Its code per framework, already highlighted: `<code>` markup. Vanilla first is the one shown at first. */
   codes?: readonly { framework: string; html: string }[];
+  /** This value's buttons, over the section's (`{ mode: false }`). */
+  tools?: PropertyBlockTools;
 }
 
 export interface PropertyBlocksOptions {
@@ -36,11 +38,12 @@ export interface PropertyBlocksOptions {
 }
 
 const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]!);
+// property-reveal: shown when the pointer or keyboard focus is in the block (property-block.css).
 const tool = (kind: string, icon: string, label: string, extra = '') =>
-  `<button type="button" class="property-tool property-tool--${kind}" data-icon="${icon}" aria-label="${escape(label)}"${extra}></button>`;
+  `<button type="button" class="property-tool property-tool--${kind} property-reveal" data-icon="${icon}" aria-label="${escape(label)}"${extra}></button>`;
 
 export function renderPropertyBlock(options: PropertyBlocksOptions, value: PropertyBlockValue): string {
-  const { tools = {} } = options;
+  const tools = { ...options.tools, ...value.tools };
   const codeId = `${options.id}-${value.key}-code`;
   const codes = value.codes ?? [];
   // A value that shows open starts with its open button off (the component turns it on once it closes).
@@ -49,11 +52,11 @@ export function renderPropertyBlock(options: PropertyBlocksOptions, value: Prope
     + (tools.mode !== false ? tool('mode', 'bedtime', 'Show this block in the other mode') : '');
   const frameworks = (options.frameworks ?? []).filter(framework => codes.some(code => code.framework === framework.id));
   const menu = codes.length > 1
-    ? `<button type="button" class="property-tool property-tool--framework" aria-label="Framework" aria-haspopup="menu"></button>`
+    ? `<button type="button" class="property-tool property-tool--framework property-reveal" aria-label="Framework" aria-haspopup="menu"></button>`
       + `<span class="property-frameworks" hidden>${frameworks.map(framework => `<span data-framework="${framework.id}" data-label="${escape(framework.label)}">${framework.logo}</span>`).join('')}</span>`
     : '';
   const view = codes.length
-    ? `<div class="property-code-view" id="${codeId}" hidden>${codes.map(code => `<pre class="property-code" data-framework="${code.framework}">${code.html}</pre>`).join('')}${menu}</div>`
+    ? `<div class="property-code-view" id="${codeId}" hidden>${codes.map((code, index) => `<pre class="property-code" data-framework="${code.framework}"${index ? ' hidden' : ''}>${code.html}</pre>`).join('')}${menu}</div>`
     : '';
   return `<div class="catalog-visual catalog-visual--${options.slug} property-stage property-stage--apart">${buttons}${value.figure}${view}</div>`;
 }

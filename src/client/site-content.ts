@@ -5,7 +5,7 @@ import { drawWaves } from './hero-waves';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { mountSuccessColor } from './success-color';
-import createIconButton from 'material/components/icon-button';
+import { createCodeCopy } from './components/code-copy';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
@@ -143,36 +143,19 @@ registerPage('site-content', (content, life) => {
     });
   }
 
-  // Every code block has a copy button (the owner, 2026-11-28): it copies the block's text and acknowledges with a
-  // check in the success colour, or an error, for a moment. The install blocks keep their own Copy.
-  const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command)');
-  if (codeBlocks.length) mountSuccessColor(life);
+  // Every code block has a copy button (components/code-copy). The install blocks keep their own Copy; a
+  // property block's code view has its own (components/property-block).
+  const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command, .property-code)');
+  if (codeBlocks.length || content.querySelector('.property-code')) mountSuccessColor(life);
   for (const pre of codeBlocks) {
     if (pre.parentElement?.classList.contains('code-block')) continue;
     const block = document.createElement('div');
-    block.className = pre.classList.contains('property-code') ? 'code-block property-code-block' : 'code-block';
-    // A hidden block (a property's code, shown by its button) hides with its copy button.
-    if (pre.hidden) { block.hidden = true; pre.hidden = false; block.id = pre.id; pre.removeAttribute('id'); }
+    block.className = 'code-block';
     pre.before(block);
     block.append(pre);
-    // Material's standard icon button, its ripple and state layer included.
-    const button = createIconButton({ icon: symbols.contentCopy, ariaLabel: 'Copy code', variant: 'standard', class: 'code-block__copy' });
-    const copy = button.element;
-    block.append(copy);
-    life.add(() => button.destroy());
-    let reset: ReturnType<typeof setTimeout> | undefined;
-    life.events(copy).addEventListener('click', async () => {
-      const ok = await copyText(pre.textContent ?? '');
-      button.icon.setIcon(ok ? symbols.check : symbols.close);
-      copy.dataset.state = ok ? 'copied' : 'failed';
-      copy.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
-      clearTimeout(reset);
-      reset = life.timeout(() => {
-        button.icon.setIcon(symbols.contentCopy);
-        delete copy.dataset.state;
-        copy.setAttribute('aria-label', 'Copy code');
-      }, 1600);
-    });
+    const copy = createCodeCopy({ text: () => pre.textContent ?? '' });
+    block.append(copy.element);
+    life.add(() => copy.destroy());
   }
 
   // The Overview's property blocks (components/property-block): their icon buttons, code view and own mode.

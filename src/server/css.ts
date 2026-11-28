@@ -6,7 +6,8 @@ import { materialTokens } from './playground-panel';
 
 const root = resolve(import.meta.dir, '../..');
 const style = (name: string) => resolve(root, 'styles', `${name}.css`);
-const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax'] as const;
+// mtrl-ripple: material's ripple, from its base sheet, once for every page (mtrlRipple).
+const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax', 'mtrl-ripple'] as const;
 // The overview cards' actions are material's buttons (links with its button classes).
 const catalog = [...shell, 'site', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
@@ -51,6 +52,15 @@ export type StylesheetBundle = keyof typeof stylesheetBundles;
  * base layer, scoped to the embedded apps and the popups they put on <body>. Colour comes
  * from the theme the app shows.
  */
+/** material's ripple alone (its container, its wave, the keyframes and the reduced-motion rule), from base.css. */
+export function mtrlRipple(css = readFileSync(resolve(root, 'node_modules/material/dist/styles/base.css'), 'utf8')): string {
+  const start = css.indexOf('.mtrl-ripple{');
+  const end = css.indexOf('}}', css.indexOf('@keyframes mtrl-ripple-expand')) + 2;
+  const reduced = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\.mtrl-ripple-wave\.active\{[^}]*\}\s*\.mtrl-ripple-wave\{[^}]*\}\}/)?.[0] ?? '';
+  if (start < 0 || end < 2) throw new Error('mtrl base.css: ripple not found');
+  return `${css.slice(start, end)}\n${reduced}`;
+}
+
 export function mtrlTokens(css = readFileSync(resolve(root, 'node_modules/material/dist/styles/base.css'), 'utf8')): string {
   const start = css.indexOf(':root{--mtrl-ref-typeface');
   const ripple = css.indexOf('.mtrl-ripple{');
@@ -169,6 +179,7 @@ export function minifyCss(css: string): string {
 export function bundleCss(name: StylesheetBundle): string {
   const css = stylesheetBundles[name].map(file => {
     if (file === 'mtrl-tokens') return mtrlTokens();
+    if (file === 'mtrl-ripple') return mtrlRipple();
     return readFileSync(fileFor(file), 'utf8');
   }).join('\n')
     // material's scoped baseline tokens for the header's buttons and a component page's

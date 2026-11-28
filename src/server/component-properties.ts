@@ -8,8 +8,8 @@ import { checkboxMark } from '../shared/list-checkbox';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { highlightCode } from './content';
-import { FRAMEWORKS, frameworkCode, type Framework } from '../shared/frameworks';
-import { elementMeta } from './elements-meta';
+import { FRAMEWORKS, type Framework } from '../shared/frameworks';
+import { exampleCode } from './example-block';
 import { frameworkLogo } from './playground-panel';
 import { renderPropertyBlocks, type PropertyBlockTools } from '../client/components/property-block/render';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -29,7 +29,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string }[];
+  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PropertyBlockTools }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -285,13 +285,12 @@ const appBarSections: PropertySection[] = [
 // The bar flat at the top of its list, and in its scrolled state once the list has scrolled (catalog/app-bar.ts starts it scrolled).
 appBarSections.push({ key: 'scroll', title: 'Scroll states', text: 'Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.',
   values: [{ label: 'flat', name: 'Flat', markup: phoneTop('small', true) }, { label: 'scrolled', name: 'On scroll', markup: phoneTop('small', true, true) }] });
-// A value's code in every framework, from its config: the playground's generators (frameworkCode, from the
-// element's spec), and the vanilla code the section writes out.
+// A value's code in every framework, from its config: the documentation examples' generator (exampleCode:
+// vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
+// (`vanilla`) where the value needs more than its config, as the dialog's radios.
 const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanilla?: string }): Partial<Record<Framework, string>> => {
-  const codes: Partial<Record<Framework, string>> = value.vanilla ? { vanilla: value.vanilla } : {};
-  const meta = value.config ? elementMeta(slug) : null;
-  if (meta) for (const { id } of FRAMEWORKS) if (id !== 'vanilla') codes[id] = frameworkCode(id, meta, value.config as never, { example: { handlers: [], actions: [] } });
-  return codes;
+  const generated = value.config ? exampleCode({ slug, config: value.config, handlers: [], actions: [] }).code : {};
+  return value.vanilla ? { ...generated, vanilla: value.vanilla } : generated;
 };
 
 // The dialog sections' values: the alarm sound dialog with the one option that shows it.
@@ -1109,6 +1108,9 @@ export const hasPropertyOverview = (slug: string): boolean => slug in PROPERTIES
 
 const LANGUAGES: Record<string, string> = Object.fromEntries(FRAMEWORKS.map(framework => [framework.id, framework.language]));
 let frameworkLogos: { id: string; label: string; logo: string }[] | undefined;
+// Vanilla first (shown until the reader's framework is known), then the frameworks' order, highlighted.
+const orderedCodes = (codes: Partial<Record<Framework, string>>) => FRAMEWORKS.flatMap(({ id }) =>
+  codes[id] ? [{ framework: id, html: highlightCode(codes[id]!, LANGUAGES[id] ?? 'javascript') }] : []);
 const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
 
 /** The Overview's sections and its On this page entries, for a component with properties. */
@@ -1122,8 +1124,8 @@ export function propertyOverview(slug: string, links: { playground: string; deve
       ? renderPropertyBlocks({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.values.map((value, index) => ({
-          key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: figure(value, index),
-          codes: Object.entries(codesOf(slug, value)).map(([framework, text]) => ({ framework, html: highlightCode(text!, LANGUAGES[framework] ?? 'javascript') })),
+          key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: figure(value, index), tools: value.tools,
+          codes: orderedCodes(codesOf(slug, value)),
         })),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`

@@ -34,11 +34,6 @@
 .navigation-tabs__tab[aria-current] .navigation-tabs__indicator::before { opacity: 1; transform: scaleX(1); }
 /* material's ripple (core/compose/features/ripple.ts), drawn above the indicator, under the icon and label. */
 .navigation-tabs .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.navigation-tabs .mtrl-ripple-wave { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); pointer-events: none; transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); }
-.navigation-tabs .mtrl-ripple-wave.active { opacity: 0.1; animation: navigation-tabs-ripple 400ms cubic-bezier(0.4, 0, 0.2, 1) both; }
-.navigation-tabs .mtrl-ripple-wave.fade-out { opacity: 0; }
-@keyframes navigation-tabs-ripple { from { transform: scale(0); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .navigation-tabs .mtrl-ripple-wave.active { animation: none; transform: scale(1); } }
 .navigation-tabs__tab .inline-icon { width: 20px; height: 20px; flex: none; }
 @media (width < 600px) { .navigation-tabs__tab .inline-icon { display: none; } }
 @media (prefers-reduced-motion: reduce) { .navigation-tabs, .navigation-tabs__tab, .navigation-tabs__indicator::before, .navigation-tabs__indicator::after { transition: none; } }
