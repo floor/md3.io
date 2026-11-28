@@ -767,10 +767,11 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* The code view wraps its long lines: nothing runs off the block, no sideways scrollbar. */
 .property-code-view .property-code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
 .property-code-view .property-code code { white-space: inherit; }
-/* A block's icon buttons show when the pointer enters it or focus reaches it (the owner, 2026-11-28); a touch
+/* A block's icon buttons show when the pointer enters it or keyboard focus reaches it (the owner, 2026-11-28): a
+   click leaves focus on a button, which is not keyboard focus, so they still go when the pointer leaves. A touch
    screen, with no hover, keeps them shown. */
 @media (hover: hover) {
   .property-stage--apart > .property-tool, .property-stage--apart .property-code-view > .property-tool--framework, .property-stage--apart .code-block__copy.mtrl-icon-button { opacity: 0; transition: opacity 150ms linear; }
-  .property-stage--apart:is(:hover, :focus-within) > .property-tool, .property-stage--apart:is(:hover, :focus-within) .property-code-view > .property-tool--framework, .property-stage--apart:is(:hover, :focus-within) .code-block__copy.mtrl-icon-button { opacity: 1; }
+  .property-stage--apart:is(:hover, :has(:focus-visible)) > .property-tool, .property-stage--apart:is(:hover, :has(:focus-visible)) .property-code-view > .property-tool--framework, .property-stage--apart:is(:hover, :has(:focus-visible)) .code-block__copy.mtrl-icon-button { opacity: 1; }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .property-stage--apart > .property-tool { transition: none; } }
