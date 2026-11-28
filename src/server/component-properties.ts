@@ -303,7 +303,9 @@ const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanill
 const alarmDialog = (option: Record<string, unknown>) => {
   const [key, value] = Object.entries(option)[0]!;
   return {
-    config: { title: 'Alarm sound', ...option, buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true }] },
+    // Its content, the four sounds, as every framework's code writes it (the preview's radios, nothing chosen).
+    config: { title: 'Alarm sound', ...option, content: `<m-radios name="alarm-sound">${['None', 'Bright', 'Chimes', 'Waves'].map(label => `<m-radio value="${label.toLowerCase()}">${label}</m-radio>`).join('')}</m-radios>`,
+      buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true }] },
     vanilla: `import { createDialog, createRadios } from 'material';
 
 const dialog = createDialog({
@@ -661,7 +663,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // A snackbar, live in place (src/shared/content/snackbar-properties.ts).
   snackbar: (_, settings) => { const { markup, config } = snack(String(settings.surface), '', ''); return { markup, config }; },
   // A shop's lamps, the side sheet its filters.
-  'shop-side-sheet': (_, settings) => ({ markup: `${shopPage(settings.modal ? '' : String(settings.position ?? 'end'))}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
+  'shop-side-sheet': (_, settings) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(settings.position ?? 'end'))}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
     position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
@@ -694,6 +696,9 @@ const SHEET_CODE: Record<string, string> = {
   music: sheetCode('<m-list><m-list-item headline="Sunday morning" supporting-text="Various artists"></m-list-item></m-list>', codeDivider, codeList('Add to playlist…', 'Go to album', 'Go to artist', 'Sleep timer')),
   photos: sheetCode(codeCards('Share', 'Add to', 'Trash', 'Archive'), codeDivider, '<p>Send</p>', codeCards(...people.map(([name]) => name.split(' ')[0]!))),
 };
+
+// The side sheet's filters, as its code writes them (the owner, 2026-11-28: the code represents the preview).
+const SIDE_SHEET_CODE = `<div>${[['Floor lamps', true], ['Table lamps', true], ['Pendants', false], ['Under €100', false]].map(([label, checked]) => `<m-checkbox${checked ? ' checked=""' : ''}>${label}</m-checkbox>`).join('')}</div>`;
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
 /** A component's playground groups from its JSON, validated; a template it names must exist. */

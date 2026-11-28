@@ -205,8 +205,10 @@ const slotted: Record<string, Slotted[]> = {
     { from: 'actions', element: 'icon-button', add: 'addAction' },
     { from: 'fab', element: 'fab', slot: 'fab', add: 'addFab' },
   ],
+  // The content as a tree, as the sheets' (the owner, 2026-11-28: the code represents the preview): a plain
+  // `<p>` parses to the same child, and the Overview's radios are written whole.
   dialog: [
-    { from: 'content', element: 'p', native: true, markup: true },
+    { from: 'content', element: 'p', native: true, markupTree: true },
     { from: 'buttons', element: 'button', slot: 'actions', closes: 'closeDialog' },
   ],
   // A named set's content is a native tree the sheet has no template of its own for;
