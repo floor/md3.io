@@ -1,0 +1,41 @@
+// The menu's Overview values (the owner's reference, M3's figures, 2026-11-26): each value's items, config,
+// selected item and the control that opens it. The browser builds them (src/client/catalog/menu.ts); the server
+// writes their code from them (src/server/component-properties.ts).
+import type { MenuConfig } from 'material/components/menu';
+import { symbols } from '../icons';
+
+export type Item = Exclude<NonNullable<MenuConfig['items']>[number], { type: 'divider' } | { type: 'gap' }>;
+export type Entries = NonNullable<MenuConfig['items']>;
+const item = (text: string, extra: Partial<Item> = {}): Item => ({ id: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), text, ...extra }) as Item;
+const sub = [item('Sub item 1'), item('Sub item 2')];
+// As M3's figures (the owner's reference, 2026-11-26): items 1 to 4, the third selected, the fourth opening a submenu.
+const vertical = (between: 'gap' | 'divider'): Entries => [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }),
+  item('Item 3', { icon: symbols.edit }), { type: between }, item('Item 4', { icon: symbols.cloud, hasSubmenu: true, submenu: sub })] as Entries;
+const baseline: Entries = [item('Menu item', { hasSubmenu: true, submenu: sub }), item('Selected item', { supportingText: 'Supporting text' }),
+  item('Plain item'), { type: 'divider' }, item('Cut', { icon: symbols.contentCut, hasSubmenu: true, submenu: sub })] as Entries;
+const standard: Entries = [item('Refresh'), item('Settings'), item('Help'), item('More')];
+const grouped: Entries = [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }), item('Item 3', { icon: symbols.check }),
+  { type: 'gap' }, item('Item 4', { icon: symbols.person, hasSubmenu: true, submenu: sub }), item('Item 5', { icon: symbols.settings })] as Entries;
+// The glance, as M3's figure: an editor's FAB opens Undo and Redo (nothing to redo yet), then Cut, Copy, Paste.
+const editor: Entries = [item('Undo', { icon: symbols.undo }), item('Redo', { icon: symbols.redo, disabled: true }), { type: 'gap' },
+  item('Cut', { icon: symbols.contentCut }), item('Copy', { icon: symbols.contentCopy }), item('Paste', { icon: symbols.contentPaste })] as Entries;
+// As M3's submenu figure: a document's Format menu, Line & paragraph spacing open beside its item.
+const format: Entries = [item('Text', { icon: symbols.bold, hasSubmenu: true, submenu: sub }), item('Align & indent', { icon: symbols.formatIndentIncrease, hasSubmenu: true, submenu: sub }),
+  item('Line & paragraph spacing', { icon: symbols.formatLineSpacing, hasSubmenu: true, submenu: [item('Single'), item('1.15'), item('Double'), item('Custom: 1.2', { icon: symbols.check }), { type: 'divider' },
+    item('Add space before paragraph'), item('Add space after paragraph'), { type: 'divider' }, item('Custom spacing…', { shortcut: '⌘/' })] as never }),
+  { type: 'divider' }, item('Table', { icon: symbols.table, hasSubmenu: true, submenu: sub }), item('Image', { icon: symbols.image, hasSubmenu: true, submenu: sub }),
+  item('Borders & lines', { icon: symbols.borderStyle, hasSubmenu: true, submenu: sub }), { type: 'divider' },
+  item('Format options', { icon: symbols.formatPaint, hasSubmenu: true, submenu: sub }), item('Clear formatting', { icon: symbols.formatClear, shortcut: '⌘\\' })] as Entries;
+const photo: Entries = [item('Share', { icon: symbols.share }), item('Download', { icon: symbols.download }), item('Copy link', { icon: symbols.link }), { type: 'divider' }, item('Delete', { icon: symbols.delete })] as Entries;
+export type Trigger = 'button' | 'icon' | 'split' | 'photo' | 'fab' | 'format';
+/** `md3-catalog-menu-<suffix>`: the menu's config, items, selected item and the control that opens it. */
+export const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; entries: Entries; selected?: string; trigger?: Trigger; submenu?: string }> = {
+  submenu: { entries: format, trigger: 'format', submenu: 'line-paragraph-spacing', selected: 'line-paragraph-spacing' },
+  'variant-gap': { entries: vertical('gap'), selected: 'item-3' }, 'variant-divider': { entries: vertical('divider'), selected: 'item-3' },
+  'variant-baseline': { config: { variant: 'baseline' }, entries: baseline, selected: 'selected-item' },
+  'layout-standard': { config: { position: 'bottom-end' }, entries: standard, trigger: 'icon' }, 'layout-grouped': { config: { position: 'bottom-end' }, entries: grouped, selected: 'item-3', trigger: 'split' },
+  'color-standard': { config: { color: 'standard' }, entries: vertical('gap'), selected: 'item-3' }, 'color-vibrant': { config: { color: 'vibrant' }, entries: vertical('gap'), selected: 'item-3' },
+  'density-default': { entries: vertical('divider') }, 'density-dense': { config: { dense: true }, entries: vertical('divider') },
+  glance: { config: { position: 'left-end' }, entries: editor, trigger: 'fab' },
+};
+

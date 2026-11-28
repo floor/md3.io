@@ -10,6 +10,8 @@ import { statusBar } from './catalog';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
+import { MENU_PROPERTIES } from '../shared/content/menu-properties';
+import { nameIcons } from '../shared/icon-code';
 import { frameworkLogo } from './playground-panel';
 import { renderPropertyBlocks, type PropertyBlockTools } from '../client/components/property-block/render';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -290,6 +292,8 @@ appBarSections.push({ key: 'scroll', title: 'Scroll states', text: 'Flat at the 
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
 const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanilla?: string }): Partial<Record<Framework, string>> => {
   const generated = value.config ? exampleCode({ slug, config: value.config, handlers: [], actions: [] }).code : {};
+  // Icons as named imports (`visibilityIcon`), as the other frameworks' code has them, not their markup.
+  if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
   return value.vanilla ? { ...generated, vanilla: value.vanilla } : generated;
 };
 
@@ -472,23 +476,27 @@ const listSections: PropertySection[] = [
       { label: 'icon', name: 'Icon', markup: listOf({}, m('list-item', { headline: 'Settings', 'supporting-text': 'Display, sound', 'trailing-icon': symbols.chevronRight })) }], stack: true },
 ];
 
-// Menus, each open in the page under its button: a catalog surface per value (src/client/catalog/menu.ts),
-// since <m-menu> opens in the top layer, one at a time.
-const menuOf = (suffix: string) => `<div class="property-menu">${surfaceOf('menu', suffix)}</div>`;
+// Menus, each open in a block of its own under its button (components/property-block): a catalog surface per
+// value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
+// and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
+const menuOf = (suffix: string, label: string, name: string) => {
+  const { config = {}, entries } = MENU_PROPERTIES[suffix]!;
+  return { label, name, markup: `<div class="property-menu">${surfaceOf('menu', suffix)}</div>`, config: { ...config, items: entries } };
+};
 const menuSections: PropertySection[] = [
   // As M3's figures (the owner's reference, 2026-11-26).
   { key: 'variant', title: 'Variant', text: 'Vertical menus, M3 Expressive\'s: rounded, with colour styles, selection and a submenu; their groups set apart by a gap or a divider.',
-    values: [{ label: 'gap', name: 'Vertical menu with gap', markup: menuOf('variant-gap') }, { label: 'divider', name: 'Vertical menu with divider', markup: menuOf('variant-divider') }] },
+    values: [menuOf('variant-gap', 'gap', 'Vertical menu with gap'), menuOf('variant-divider', 'divider', 'Vertical menu with divider')], apart: true, row: true },
   { key: 'baseline', title: 'Baseline', text: 'The earlier menu, still available: square corners and the standard colours.',
-    values: [{ label: 'baseline', name: 'Baseline menu', markup: menuOf('variant-baseline') }], single: true },
+    values: [menuOf('variant-baseline', 'baseline', 'Baseline menu')], single: true, apart: true },
   { key: 'layout', title: 'Layout', text: 'Standard, one list; or grouped, its items in groups apart, here opened from a split button.',
-    values: [{ label: 'standard', name: 'Standard', markup: menuOf('layout-standard') }, { label: 'grouped', name: 'Grouped', markup: menuOf('layout-grouped') }] },
+    values: [menuOf('layout-standard', 'standard', 'Standard'), menuOf('layout-grouped', 'grouped', 'Grouped')], apart: true, row: true },
   { key: 'submenu', title: 'Submenus', text: 'An item can open a submenu beside it, without covering it; best on large screens, where there is room.',
-    values: [{ label: 'submenu', name: 'A submenu open beside its item', markup: menuOf('submenu') }], single: true },
+    values: [menuOf('submenu', 'submenu', 'A submenu open beside its item')], single: true, apart: true },
   { key: 'color', title: 'Color', text: 'Standard, on a surface colour; or vibrant, in the tertiary colours, to stand out.',
-    values: [{ label: 'standard', name: 'Standard', markup: menuOf('color-standard') }, { label: 'vibrant', name: 'Vibrant', markup: menuOf('color-vibrant') }] },
+    values: [menuOf('color-standard', 'standard', 'Standard'), menuOf('color-vibrant', 'vibrant', 'Vibrant')], apart: true, row: true },
   { key: 'density', title: 'Density', text: 'Dense items are shorter, for long menus and pointer use.',
-    values: [{ label: 'default', name: 'Default', markup: menuOf('density-default') }, { label: 'dense', name: 'Dense', markup: menuOf('density-dense') }] },
+    values: [menuOf('density-default', 'default', 'Default'), menuOf('density-dense', 'dense', 'Dense')], apart: true, row: true },
 ];
 
 // Checkbox: a label beside each, as M3's figures; indeterminate is a property, set from data-indeterminate.
@@ -1124,7 +1132,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
       ? renderPropertyBlocks({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.values.map((value, index) => ({
-          key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: figure(value, index), tools: value.tools,
+          key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
           codes: orderedCodes(codesOf(slug, value)),
         })),
       })

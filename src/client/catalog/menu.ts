@@ -15,6 +15,7 @@ import 'material/elements/css/split-button';
 import { symbols } from '../../shared/icons';
 import { menuDefaults } from './defaults';
 import { surface } from './surface';
+import { SETTLE_STYLES, surfaceKit } from '../components/property-block/surface';
 import { registerStyles } from 'material/elements';
 
 // The menu in the page: its box positioned against the surface (a transform makes it the reference
@@ -32,42 +33,9 @@ registerStyles({
     + '.catalog-menu__bar>span{display:grid}.catalog-menu__bar span span{font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)}',
 });
 
-type Item = Exclude<NonNullable<MenuConfig['items']>[number], { type: 'divider' } | { type: 'gap' }>;
-type Entries = NonNullable<MenuConfig['items']>;
-const item = (text: string, extra: Partial<Item> = {}): Item => ({ id: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), text, ...extra }) as Item;
-const sub = [item('Sub item 1'), item('Sub item 2')];
-// As M3's figures (the owner's reference, 2026-11-26): items 1 to 4, the third selected, the fourth opening a submenu.
-const vertical = (between: 'gap' | 'divider'): Entries => [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }),
-  item('Item 3', { icon: symbols.edit }), { type: between }, item('Item 4', { icon: symbols.cloud, hasSubmenu: true, submenu: sub })] as Entries;
-const baseline: Entries = [item('Menu item', { hasSubmenu: true, submenu: sub }), item('Selected item', { supportingText: 'Supporting text' }),
-  item('Plain item'), { type: 'divider' }, item('Cut', { icon: symbols.contentCut, hasSubmenu: true, submenu: sub })] as Entries;
-const standard: Entries = [item('Refresh'), item('Settings'), item('Help'), item('More')];
-const grouped: Entries = [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }), item('Item 3', { icon: symbols.check }),
-  { type: 'gap' }, item('Item 4', { icon: symbols.person, hasSubmenu: true, submenu: sub }), item('Item 5', { icon: symbols.settings })] as Entries;
-// The glance, as M3's figure: an editor's FAB opens Undo and Redo (nothing to redo yet), then Cut, Copy, Paste.
-const editor: Entries = [item('Undo', { icon: symbols.undo }), item('Redo', { icon: symbols.redo, disabled: true }), { type: 'gap' },
-  item('Cut', { icon: symbols.contentCut }), item('Copy', { icon: symbols.contentCopy }), item('Paste', { icon: symbols.contentPaste })] as Entries;
-// As M3's submenu figure: a document's Format menu, Line & paragraph spacing open beside its item.
-const format: Entries = [item('Text', { icon: symbols.bold, hasSubmenu: true, submenu: sub }), item('Align & indent', { icon: symbols.formatIndentIncrease, hasSubmenu: true, submenu: sub }),
-  item('Line & paragraph spacing', { icon: symbols.formatLineSpacing, hasSubmenu: true, submenu: [item('Single'), item('1.15'), item('Double'), item('Custom: 1.2', { icon: symbols.check }), { type: 'divider' },
-    item('Add space before paragraph'), item('Add space after paragraph'), { type: 'divider' }, item('Custom spacing…', { shortcut: '⌘/' })] as never }),
-  { type: 'divider' }, item('Table', { icon: symbols.table, hasSubmenu: true, submenu: sub }), item('Image', { icon: symbols.image, hasSubmenu: true, submenu: sub }),
-  item('Borders & lines', { icon: symbols.borderStyle, hasSubmenu: true, submenu: sub }), { type: 'divider' },
-  item('Format options', { icon: symbols.formatPaint, hasSubmenu: true, submenu: sub }), item('Clear formatting', { icon: symbols.formatClear, shortcut: '⌘\\' })] as Entries;
-const photo: Entries = [item('Share', { icon: symbols.share }), item('Download', { icon: symbols.download }), item('Copy link', { icon: symbols.link }), { type: 'divider' }, item('Delete', { icon: symbols.delete })] as Entries;
-type Trigger = 'button' | 'icon' | 'split' | 'photo' | 'fab' | 'format';
-/** `md3-catalog-menu-<suffix>`: the menu's config, items, selected item and the control that opens it. */
-const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; entries: Entries; selected?: string; trigger?: Trigger; submenu?: string }> = {
-  submenu: { entries: format, trigger: 'format', submenu: 'line-paragraph-spacing', selected: 'line-paragraph-spacing' },
-  'variant-gap': { entries: vertical('gap'), selected: 'item-3' }, 'variant-divider': { entries: vertical('divider'), selected: 'item-3' },
-  'variant-baseline': { config: { variant: 'baseline' }, entries: baseline, selected: 'selected-item' },
-  'layout-standard': { config: { position: 'bottom-end' }, entries: standard, trigger: 'icon' }, 'layout-grouped': { config: { position: 'bottom-end' }, entries: grouped, selected: 'item-3', trigger: 'split' },
-  'color-standard': { config: { color: 'standard' }, entries: vertical('gap'), selected: 'item-3' }, 'color-vibrant': { config: { color: 'vibrant' }, entries: vertical('gap'), selected: 'item-3' },
-  'density-default': { entries: vertical('divider') }, 'density-dense': { config: { dense: true }, entries: vertical('divider') },
-  glance: { config: { position: 'left-end' }, entries: editor, trigger: 'fab' },
-};
+import { MENU_PROPERTIES, type Entries, type Item } from '../../shared/content/menu-properties';
 
-const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', submenu }: (typeof MENU_PROPERTIES)[string]) => () => {
+const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', submenu }: (typeof MENU_PROPERTIES)[string], section = false) => () => {
   const host = document.createElement('div');
   host.className = `catalog-menu catalog-menu--${kind}`;
   let opener: HTMLElement;
@@ -128,6 +96,7 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
     if (!parent?.submenu) return;
     inner = build(parent.submenu as Entries, host);
     inner.element.classList.add('mtrl-menu--submenu');
+    if (section) inner.on?.('select', () => { show(false); opener.focus({ preventScroll: true }); });
     if (id === submenu && selected) inner.setSelected('custom-1-2');
     place();
   };
@@ -165,8 +134,47 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
   menu.element.addEventListener('click', onRow, true);
   menu.element.addEventListener('keydown', onRow, true);
   const first = () => menu.element.querySelector<HTMLElement>('[role=menuitem]:not([aria-disabled=true]), [role=menuitemradio], [role=menuitemcheckbox]');
-  const toMenu = (event: Event) => { event.preventDefault(); first()?.focus(); };
+  // A property section's menu (components/property-block): it opens and closes with material's transitions,
+  // from its own button: the button toggles it, a choice or Escape closes it (focus back to the button), and the
+  // block keeps its height. The page loads with it open.
+  const kit = surfaceKit(host);
+  let shown = true;
+  const show = (open: boolean) => {
+    if (open === shown) return;
+    shown = open;
+    menu.element.classList.toggle('mtrl-menu--visible', open);
+    menu.element.toggleAttribute('inert', !open);
+    if (!open) showSubmenu(undefined);
+    else if (submenu) showSubmenu(submenu);
+    kit.announce(open);
+  };
+  const toMenu = (event: Event) => {
+    event.preventDefault();
+    if (section && shown && !(event instanceof KeyboardEvent)) { show(false); return; }
+    show(true);
+    first()?.focus();
+  };
   opener.addEventListener('click', toMenu);
+  // A choice closes it: material's own select, on the menu and on a submenu (an item that opens a submenu is
+  // no choice).
+  const onChoose = (event: { itemId?: string; item?: { id?: string } }) => {
+    const id = event?.itemId ?? event?.item?.id;
+    const item = id ? entries.find(entry => 'id' in entry && entry.id === id) as Item | undefined : undefined;
+    if (item?.hasSubmenu) return;
+    show(false);
+    opener.focus({ preventScroll: true });
+  };
+  const onEscape = (event: KeyboardEvent) => {
+    if (!section || event.key !== 'Escape' || !shown) return;
+    event.preventDefault();
+    show(false);
+    opener.focus({ preventScroll: true });
+  };
+  if (section) {
+    menu.on?.('select', onChoose);
+    host.addEventListener('keydown', onEscape, true);
+    kit.onOpenRequest(() => show(true));
+  }
   const place = () => {
     if (!active || !host.isConnected) return;
     const element = menu.element;
@@ -185,12 +193,12 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
   };
   const observer = new ResizeObserver(() => place());
   observer.observe(host);
-  const frame = requestAnimationFrame(() => requestAnimationFrame(() => (submenu ? showSubmenu(submenu) : place())));
+  const frame = requestAnimationFrame(() => kit.settle(() => requestAnimationFrame(() => (submenu ? showSubmenu(submenu) : place()))));
   return { element: host, destroy: () => { active = false; clearTimeout(leaveTimer); observer.disconnect(); cancelAnimationFrame(frame); opener.removeEventListener('click', toMenu); inner?.destroy(); menu.destroy(); destroyTrigger(); } };
 };
 
 export const define = (): void => {
-  const styles = ['progress', 'button', 'icon-button', 'split-button', 'fab', 'menu', 'catalog-menu'];
+  const styles = ['progress', 'button', 'icon-button', 'split-button', 'fab', 'menu', 'catalog-menu', SETTLE_STYLES];
   surface('md3-catalog-menu', ['progress', 'button', 'menu'], () => {
     const host = document.createElement('div');
     const trigger = createButton({ text: 'Show menu', variant: 'tonal' });
@@ -198,5 +206,5 @@ export const define = (): void => {
     host.append(trigger.element, menu.element);
     return { element: host, destroy: () => { menu.destroy(); trigger.destroy(); } };
   });
-  for (const [suffix, entry] of Object.entries(MENU_PROPERTIES)) surface(`md3-catalog-menu-${suffix}`, styles, openMenu(entry));
+  for (const [suffix, entry] of Object.entries(MENU_PROPERTIES)) surface(`md3-catalog-menu-${suffix}`, styles, openMenu(entry, suffix !== 'glance'));
 };

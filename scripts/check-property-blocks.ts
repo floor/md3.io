@@ -88,8 +88,27 @@ try {
   await medium.locator('.property-tool--mode').click();
   assert(await medium.getAttribute('data-theme-mode') === null, 'and back to the page\'s mode');
 
+  // The menu's: its own button opens and closes it; a choice or Escape closes it, the block keeps its height.
+  await page.goto(`${base}/components/menu/`, { waitUntil: 'networkidle' });
+  const menuBlock = page.locator('.property-stage--apart').first();
+  await menuBlock.scrollIntoViewIfNeeded();
+  const surfaceMenu = menuBlock.locator('md3-catalog-menu-variant-gap');
+  const menuShown = () => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu')!.classList.contains('mtrl-menu--visible'));
+  await until(menuShown, true, 'the menu shows open as the page loads');
+  const menuHeight = Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height));
+  await surfaceMenu.locator('[data-id="item-1"]').click();
+  await until(menuShown, false, 'a choice closes the menu');
+  assert(Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height)) === menuHeight, 'the menu\'s block keeps its height');
+  await surfaceMenu.getByRole('button', { name: 'Edit' }).click();
+  await until(menuShown, true, 'its button opens it again');
+  await page.keyboard.press('Escape');
+  await until(menuShown, false, 'Escape closes it');
+  await menuBlock.hover();
+  await menuBlock.locator('.property-tool--code').click();
+  assert((await menuBlock.locator('.property-code-view pre:visible').innerText()).startsWith("import { createMenu } from 'material';"), 'the menu\'s code, from its values');
+
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
-  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode.');
+  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code).');
 } finally {
   await browser.close();
   server?.stop();
