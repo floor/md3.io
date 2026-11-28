@@ -758,3 +758,5 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) { min-width: 0; width: 40px; max-width: 40px; }
 .mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) .mtrl-menu__item { min-width: 0; padding-inline: 0; justify-content: center; }
 .mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) .mtrl-menu__item-content { justify-content: center; }
+/* The framework menu's logos in monochrome; the chosen one keeps its colours (the owner, 2026-11-28). */
+.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):not(.mtrl-menu__item--selected) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
