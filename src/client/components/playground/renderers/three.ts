@@ -10,11 +10,11 @@ import { CSS3DObject, CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRe
 
 export interface SceneOptions {
   /**
-   * How far the side view turns, in degrees (default 88): without perspective a layer seen exactly edge-on, at
-   * 90°, has no width and vanishes; just short of it, each layer is a thin vertical line at its elevation.
+   * How far the side view turns, in degrees (default 84): without perspective a layer seen exactly edge-on, at
+   * 90°, has no width and vanishes; at 84° each layer shows a tenth of its width, a line thick enough to read.
    */
   side?: number;
-  /** How far an item's first layer stands in front of its card in the side view, in CSS pixels (default 90); its parts stand half as far again. */
+  /** How far an item's first layer stands in front of its card in the side view, in CSS pixels (default 32); its parts stand half as far again. */
   explode?: number;
   /** How long a turn takes, in milliseconds (default 0: the view switches at once, the owner, 2026-11-28). */
   duration?: number;
@@ -32,8 +32,8 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 
 export function mountScene(stage: HTMLElement, options: SceneOptions = {}): SceneHandle {
   const items = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')];
-  const sideAngle = MathUtils.degToRad(options.side ?? 88);
-  const explodeBy = options.explode ?? 90;
+  const sideAngle = MathUtils.degToRad(options.side ?? 84);
+  const explodeBy = options.explode ?? 32;
   const duration = options.duration ?? 0;
 
   // Built on the first turn, taken down once the scene is flat again.
