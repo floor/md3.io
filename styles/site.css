@@ -286,8 +286,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .component-overview { display: flex; gap: 32px; min-width: 0; }
 .component-overview__main { flex: 1; min-width: 0; }
 .component-overview__toc { margin: 32px 0 0; }
-/* On Develop and Accessibility the article starts at the top: the list starts with it. */
-.component-tab-page .component-overview__toc { margin-top: 0; }
+/* On a component's tabs the list starts 64px below the content's top (the owner, 2026-11-28). */
+.component-tab-page .component-overview__toc { margin-top: 64px; }
 
 /* 92px between a component's tabs and its content, on every tab. */
 .component-page > .component-overview > .component-overview__main > .component-lede { margin-block-start: 92px; }
