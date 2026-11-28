@@ -5,6 +5,7 @@ import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './co
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
+import { applyEdit } from './edit';
 
 type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
@@ -232,9 +233,24 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   };
   const copy = createCopy(config, () => shownPre()?.textContent ?? '');
   view.append(copy.element);
+  // The code can be edited (the owner, 2026-11-28); back to the preview, the live framework's edit (the Web
+  // Components code, config.liveFramework) is applied to the component (edit.ts). Each pre keeps what it served.
+  const served = new Map(pres.map(pre => [pre, pre.textContent ?? '']));
+  for (const pre of pres) {
+    pre.contentEditable = 'plaintext-only';
+    pre.spellcheck = false;
+    pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
+  }
+  const live = pres.find(pre => pre.dataset.framework === config.liveFramework);
+  let applied = live ? served.get(live)! : '';
   const isCodeShown = () => !view.hidden;
   const showCode = (shown: boolean) => {
     if (shown === isCodeShown()) return;
+    if (!shown && live) {
+      const edited = live.textContent ?? '';
+      const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));
+      if (figure && applyEdit(figure, applied, edited)) applied = edited;
+    }
     block.style.height = shown ? `${block.getBoundingClientRect().height}px` : '';
     view.hidden = !shown;
     block.classList.toggle(C.IS_CODE, shown);
