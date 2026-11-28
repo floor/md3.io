@@ -591,3 +591,6 @@ pre.doc-install__command[data-package-manager="bun"],
 .code-block__copy[data-state="copied"] svg { fill: currentColor; }
 .code-block__copy[data-state="failed"] { color: var(--mtrl-sys-color-error, #b3261e); }
 .doc-example__panel .code-block > pre { margin-bottom: 0; }
+
+/* The code blocks in vlist.io's code font (tokens.css). */
+.md pre, .md pre code, .property-code, .property-code code { font-family: var(--font-code); }

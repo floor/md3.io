@@ -7,6 +7,7 @@
   <ul>
     <li><strong>Google Sans</strong>, the site's text and headings. Copyright 2025 The Google Sans Project Authors (<a href="https://github.com/googlefonts/googlesans">googlefonts/googlesans</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/GoogleSans-OFL.txt">licence</a>).</li>
     <li><strong>Google Sans Code</strong>, the code samples. Copyright 2025 The Google Sans Code Project Authors (<a href="https://github.com/googlefonts/googlesans-code">googlefonts/googlesans-code</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/GoogleSansCode-OFL.txt">licence</a>).</li>
+    <li><strong>Ioskeley Mono</strong>, the code blocks. Copyright 2015-2026 Renzhi Li (Belleve Invis), 2025 Ahmed Hatem (<a href="https://github.com/ahatem/IoskeleyMono">ahatem/IoskeleyMono</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/IoskeleyMono-OFL.txt">licence</a>).</li>
     <li><strong>Roboto</strong>, the components and their previews. Copyright 2011 The Roboto Project Authors (<a href="https://github.com/googlefonts/roboto-classic">googlefonts/roboto-classic</a>), licensed under the SIL Open Font License 1.1 (<a href="/fonts/Roboto-OFL.txt">licence</a>).</li>
   </ul>
   <p>The site serves these fonts itself; your browser doesn't fetch them from Google.</p>
