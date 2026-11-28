@@ -83,3 +83,49 @@ function mapContent(before: Element, after: Element, live: Element): boolean {
   }
   return true;
 }
+
+const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase();
+/** A component's name in the frameworks' code, as its element: BottomSheet and MBottomSheet are m-bottom-sheet. */
+const elementOf = (name: string) => { const tag = kebab(name); return tag.startsWith('m-') ? tag : `m-${tag}`; };
+
+/** A prop's value as written (`"text"`, `{196}`, `{true}`, `{'text'}`, Vue's `"196"` under `:`), as an attribute's. */
+function valueOf(raw: string | undefined, bound: boolean): string | null | undefined {
+  if (raw === undefined) return '';
+  let value = raw;
+  if (value.startsWith('{')) { value = value.slice(1, -1).trim(); bound = true; } else value = value.slice(1, -1);
+  if (!bound) return value;
+  if (value === 'false' || value === 'undefined' || value === 'null') return null;
+  if (value === 'true') return '';
+  const quoted = /^(['"`])([\s\S]*)\1$/.exec(value);
+  if (quoted) return quoted[2]!;
+  return /^-?[\d.]+$/.test(value) ? value : undefined;
+}
+
+/**
+ * The React, Solid, Svelte or Vue code of a component as the element's markup, for the preview (the owner,
+ * 2026-11-28): the component's tags become its element's, its props attributes; handlers and anything that is
+ * not a plain value are left out. Null when the code holds no component.
+ */
+export function frameworkMarkup(code: string): string | null {
+  const open = /<(M?[A-Z][A-Za-z0-9]*)\b/.exec(code);
+  if (!open) return null;
+  const name = open[1]!;
+  const close = code.indexOf(`</${name}>`, open.index);
+  const selfClosing = /^<[A-Za-z0-9]+\b(?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*\/>/.exec(code.slice(open.index));
+  const source = selfClosing && (close < 0 || open.index + selfClosing[0].length <= close) ? selfClosing[0] : close < 0 ? null : code.slice(open.index, close + name.length + 3);
+  if (!source) return null;
+  const tag = /^<[A-Za-z0-9]+\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(\/?)>/.exec(source)!;
+  const attributes: string[] = [];
+  for (const match of tag[1]!.matchAll(/([:@]?)([A-Za-z_][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|\{[^}]*\}))?/g)) {
+    const [, prefix, prop, raw] = match;
+    if (prefix === '@' || /^on[A-Z:]/.test(prop!) || prop!.startsWith('bind:') || prop!.startsWith('v-')) continue;
+    const value = valueOf(raw, prefix === ':');
+    if (value === null || value === undefined) continue;
+    const attribute = prop === 'className' ? 'class' : kebab(prop!);
+    attributes.push(value === '' ? attribute : `${attribute}="${value.replace(/"/g, '&quot;')}"`);
+  }
+  const element = elementOf(name);
+  const inner = tag[2] ? '' : source.slice(tag[0].length, source.length - name.length - 3);
+  // The children are markup already (native elements, m-* components); className within them is class.
+  return `<${element}${attributes.length ? ` ${attributes.join(' ')}` : ''}>${inner.replace(/\bclassName=/g, 'class=')}</${element}>`;
+}

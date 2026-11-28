@@ -92,3 +92,20 @@ describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts
     ]);
   });
 });
+
+describe('an edit in a framework\'s code, as the element (components/playground/edit.ts)', () => {
+  test('React, Solid, Svelte and Vue read as the Web Components code', async () => {
+    const { frameworkMarkup } = await import('../src/client/components/playground/edit');
+    const { exampleCode } = await import('../src/server/example-block');
+    const content = '<div><p>Italian</p><div><m-button variant="filled">Book</m-button></div></div>';
+    const { code } = exampleCode({ slug: 'bottom-sheet', config: { title: 'Lumen', peekHeight: 196, dragHandle: false, content }, handlers: [], actions: [] });
+    const flat = (markup: string | null) => markup?.replace(/>\s+</g, '><').trim();
+    for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) expect(flat(frameworkMarkup(code[framework]!))).toBe(flat(code.html!));
+  });
+
+  test('handlers and values that are not plain are left out', async () => {
+    const { frameworkMarkup } = await import('../src/client/components/playground/edit');
+    expect(frameworkMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))
+      .toBe('<m-button variant="filled">Save</m-button>');
+  });
+});

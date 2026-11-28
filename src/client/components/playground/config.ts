@@ -35,13 +35,16 @@ export interface PlaygroundConfig {
   acknowledge?: number;
   /** The framework whose code, edited, the preview shows (default 'html', the Web Components code). */
   liveFramework?: string;
+  /** The frameworks whose code is the element written another way (JSX, Vue templates), translated for the
+   *  preview (default React, Solid, Svelte, Vue). */
+  markupFrameworks?: string[];
   /** The icon buttons' size, material's (default 'xs', the owner, 2026-11-28: small buttons). */
   buttonSize?: 'xs' | 's' | 'm' | 'l' | 'xl';
   rippleConfig?: RippleConfig;
   componentName?: string;
 }
 
-export type ResolvedPlaygroundConfig = Required<Pick<PlaygroundConfig, 'copy' | 'framework' | 'appearance' | 'acknowledge' | 'buttonSize' | 'liveFramework'>> & PlaygroundConfig;
+export type ResolvedPlaygroundConfig = Required<Pick<PlaygroundConfig, 'copy' | 'framework' | 'appearance' | 'acknowledge' | 'buttonSize' | 'liveFramework' | 'markupFrameworks'>> & PlaygroundConfig;
 
 export const createPlaygroundConfig = (config: PlaygroundConfig): ResolvedPlaygroundConfig => ({
   rippleConfig: { duration: 400 },
@@ -52,5 +55,6 @@ export const createPlaygroundConfig = (config: PlaygroundConfig): ResolvedPlaygr
   acknowledge: 1600,
   buttonSize: 'xs',
   liveFramework: 'html',
+  markupFrameworks: ['react', 'solid', 'svelte', 'vue'],
   ...config,
 });

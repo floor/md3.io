@@ -5,7 +5,7 @@ import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './co
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
-import { applyEdit } from './edit';
+import { applyEdit, frameworkMarkup } from './edit';
 
 type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
@@ -241,15 +241,21 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     pre.spellcheck = false;
     pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
   }
-  const live = pres.find(pre => pre.dataset.framework === config.liveFramework);
-  let applied = live ? served.get(live)! : '';
+  // Each framework's code as the element's markup (edit.ts): the Web Components code as it is, React, Solid,
+  // Svelte and Vue translated; Vanilla's options do not map onto attributes, so it stays out of the preview.
+  const markupOf = (pre: HTMLPreElement, code: string) => pre.dataset.framework === config.liveFramework ? code
+    : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? frameworkMarkup(code) : null;
+  const applied = new Map(pres.map(pre => [pre, markupOf(pre, served.get(pre)!)]));
   const isCodeShown = () => !view.hidden;
   const showCode = (shown: boolean) => {
     if (shown === isCodeShown()) return;
-    if (!shown && live) {
-      const edited = live.textContent ?? '';
+    const pre = shownPre();
+    const before = pre ? applied.get(pre) : null;
+    if (!shown && pre && before != null) {
+      const edited = markupOf(pre, pre.textContent ?? '');
       const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));
-      if (figure && applyEdit(figure, applied, edited)) applied = edited;
+      // Applied, the edit becomes this framework's baseline: a further edit applies only what changes then.
+      if (edited && figure && applyEdit(figure, before, edited)) applied.set(pre, edited);
     }
     block.style.height = shown ? `${block.getBoundingClientRect().height}px` : '';
     view.hidden = !shown;
