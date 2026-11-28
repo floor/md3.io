@@ -266,6 +266,10 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* A component's Overview by property: the values side by side in one stage, in the page (component-properties.ts). */
 .property-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; padding: 40px 24px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 .property-stage--stack { flex-direction: column; gap: 20px; }
+/* Values that act on their own (dialogs): one block each, one under the other, the number beside the value. */
+.property-stages { display: grid; gap: 16px; }
+.property-stage--apart .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
+.property-stage--apart .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
 .property-value { display: grid; justify-items: center; gap: 12px; margin: 0; }
 .property-value figcaption code { font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); background: none; padding: 0; }
 .property-stage--stack .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
