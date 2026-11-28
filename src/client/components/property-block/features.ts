@@ -32,7 +32,7 @@ export const withAdoptedElement = (config: PropertyBlockConfig) => <T extends Ba
  * the mode at the bottom left. The open button starts off when the server says so (its value shows open).
  */
 export const withTools = <T extends Parts>(component: T): T => {
-  for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > button.${C.TOOL}`)) {
+  for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : 'mode';
     const button = createIconButton({
       icon: symbols[placeholder.dataset.icon as keyof typeof symbols] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
@@ -113,7 +113,7 @@ export const withFit = <T extends Parts>(component: T): T => {
   const block = component.element;
   const value = block.querySelector<HTMLElement>(`:scope > .${C.VALUE}`);
   // The figure's content, not its number: the number stays its size beside it.
-  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(`:scope > :not(.${C.TOOL}):not(.${C.CODE_VIEW})`);
+  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(`:scope > :not(.${C.CORNER}):not(.${C.CODE_VIEW})`);
   if (!content) return component;
   // The buttons sit in the corners, above and below a figure that is centred: a little room on each side.
   const SIDE_ROOM = 8;

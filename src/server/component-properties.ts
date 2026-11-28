@@ -415,16 +415,16 @@ const sideSheetSections: PropertySection[] = [
 const bottomSheetSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.',
     values: [{ label: 'standard', name: 'Standard', markup: bottomOf({}), ...bottomCode({}) },
-      { label: 'modal', name: 'Modal, over a scrim', markup: bottomOf({}, true), ...bottomCode({ variant: 'modal' }) }], apart: true, row: true, tools: { open: 'expandLess' } },
+      { label: 'modal', name: 'Modal, over a scrim', markup: bottomOf({}, true), ...bottomCode({ variant: 'modal' }) }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
   { key: 'state', title: 'Height', text: 'Partly open, at its peek height; or expanded, dragged up or opened from its handle.',
     values: [{ label: 'partial', name: 'Partly open, at its peek height', markup: bottomOf({}), ...bottomCode({}) },
-      { label: 'expanded', name: 'Expanded', markup: bottomOf({ expanded: true }), ...bottomCode({}) }], apart: true, row: true, tools: { open: 'expandLess' } },
+      { label: 'expanded', name: 'Expanded', markup: bottomOf({ expanded: true }), ...bottomCode({}) }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
   { key: 'content', title: 'Content', text: 'Actions as a list with icons, or as a grid; a divider sets apart kinds of content.',
     values: [{ label: 'list', name: 'A list with icons', markup: musicSheet(), config: { ariaLabel: 'Album art', dragHandle: false } },
-      { label: 'grid', name: 'A grid, and a divider', markup: photoSheet(), config: { ariaLabel: 'Photos' } }], apart: true, row: true, tools: { open: 'expandLess' } },
+      { label: 'grid', name: 'A grid, and a divider', markup: photoSheet(), config: { ariaLabel: 'Photos' } }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
   { key: 'drag-handle', title: 'Drag handle', text: 'The handle at its top: a button, and the way to drag it taller or shorter.',
     values: [{ label: 'on', name: 'With the handle', markup: bottomOf({}), ...bottomCode({}) },
-      { label: 'off', name: 'Without', markup: bottomOf({ 'no-drag-handle': true }), ...bottomCode({ dragHandle: false }) }], apart: true, row: true, tools: { open: 'expandLess' } },
+      { label: 'off', name: 'Without', markup: bottomOf({ 'no-drag-handle': true }), ...bottomCode({ dragHandle: false }) }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
 ];
 
 // Full-screen fills a phone's screen, in portrait, and scrolls vertically (the carousel's document).

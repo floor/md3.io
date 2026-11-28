@@ -5,6 +5,8 @@ export const PROPERTY_BLOCK_CLASSES = {
   BLOCK: 'property-stage--apart',
   VALUE: 'property-value',
   TOOL: 'property-tool',
+  /** A corner of the block holding its buttons (property-block-corner--top-start…). */
+  CORNER: 'property-block-corner',
   OPEN: 'property-tool--open',
   CODE: 'property-tool--code',
   MODE: 'property-tool--mode',

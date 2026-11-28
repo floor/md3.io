@@ -26,13 +26,17 @@
 .property-stage--apart[data-theme-mode] { color: var(--mtrl-sys-color-on-surface); }
 
 /* ─── Icon buttons: open at the top left, code at the top right, mode at the bottom left ─ */
-.property-stage--apart > .property-tool { position: absolute; top: 12px; z-index: 1; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-stage--apart > .property-tool--open { left: 12px; }
-.property-stage--apart > .property-tool--code { right: 12px; }
-.property-stage--apart > .property-tool--mode { top: auto; bottom: 12px; left: 12px; }
+.property-stage--apart > .property-block-corner { position: absolute; z-index: 3; display: flex; gap: 4px; pointer-events: none; }
+.property-block-corner > * { pointer-events: auto; }
+.property-stage--apart > .property-block-corner { height: auto; width: auto; inset: auto; }
+.property-stage--apart > .property-block-corner--top-start { top: 12px; inset-inline-start: 12px; }
+.property-stage--apart > .property-block-corner--top-end { top: 12px; inset-inline-end: 12px; flex-direction: row-reverse; }
+.property-stage--apart > .property-block-corner--bottom-start { bottom: 12px; inset-inline-start: 12px; }
+.property-stage--apart > .property-block-corner--bottom-end { bottom: 12px; inset-inline-end: 12px; flex-direction: row-reverse; }
+.property-stage--apart .property-tool { color: var(--mtrl-sys-color-on-surface-variant); }
 .property-stage--apart .property-tool .mtrl-icon { position: relative; z-index: 1; }
 /* Disabled (the open button while its component is open): material's 38%. */
-.property-stage--apart > .property-tool:disabled { opacity: 0.38; }
+.property-stage--apart .property-tool:disabled { opacity: 0.38; }
 /* They show when the pointer enters the block or keyboard focus reaches it; a click leaves focus on a button,
    which is not keyboard focus, so they still go when the pointer leaves. A touch screen keeps them shown. */
 @media (hover: hover) {
@@ -44,7 +48,7 @@
 
 /* ─── Code view: the code in the value's place, filling the block, in the site's mode ───── */
 .property-stage--apart.is-code { overflow: hidden; }
-.property-stage--apart.is-code > :is(.property-value, .property-tool--open, .property-tool--mode) { display: none; }
+.property-stage--apart.is-code > .property-value, .property-stage--apart.is-code .property-block-corner > :is(.property-tool--open, .property-tool--mode) { display: none; }
 .property-stage--apart > .property-code-view { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .property-code-view > .property-code { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
