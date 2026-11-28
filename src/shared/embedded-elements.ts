@@ -8,6 +8,7 @@ export const embeddedElements = [
   { css: 'chips', define: 'defineChips', tags: ['m-chips', 'm-chip'] },
   { css: 'list', define: 'defineList', tags: ['m-list', 'm-list-item'] },
   { css: 'divider', define: 'defineDivider', tags: ['m-divider'] },
+  { css: 'card', define: 'defineCard', tags: ['m-card'] },
   { css: 'slider', define: 'defineSlider', tags: ['m-slider'] },
   { css: 'progress', define: 'defineProgress', tags: ['m-progress'] },
 ] as const;
