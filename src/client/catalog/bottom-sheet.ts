@@ -7,7 +7,8 @@ import { defineBottomSheet, defineCard, defineDivider, defineList } from 'materi
 import { define as defineButtonCard } from './button';
 
 // Without its handle, material gives the sheet no room at its top: the headline or the content touches the edge
-// (listed in the page's known issues). The figures give it 24px there, added to the sheet's own styles.
+// (listed in the page's known issues; FLO-1745 in material). The figures give it 24px there, added to the sheet's own
+// styles; this goes once material gives the room itself.
 const ROOM = '.mtrl-bottom-sheet__container:not(:has(.mtrl-bottom-sheet__handle)){padding-top:24px}';
 let room: CSSStyleSheet | undefined;
 const giveRoom = (sheet: Element): void => {
