@@ -17,7 +17,9 @@
   .playground-group--row > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
   .playground-group--row > .playground .property-value { grid-template-columns: 2.5em auto; }
 }
-.playground { position: relative; min-width: 0; }
+.playground { position: relative; min-width: 0;
+  /* The code view's font size (the owner, 2026-11-28): a page sets its own here. */
+  --playground-code-size: 10px; }
 .playground > [hidden] { display: none !important; }
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
@@ -52,7 +54,7 @@
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
-  padding: 16px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size, 10px) !important; line-height: 1.6; text-align: left;
+  padding: 16px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size) !important; line-height: 1.6; text-align: left;
   white-space: pre-wrap; overflow-wrap: anywhere; }
 .playground__code > .playground__source code { white-space: inherit; font-size: inherit !important; }
 .playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: 12px; right: 64px; z-index: 2; }
