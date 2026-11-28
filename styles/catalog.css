@@ -759,4 +759,8 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) .mtrl-menu__item { min-width: 0; padding-inline: 0; justify-content: center; }
 .mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) .mtrl-menu__item-content { justify-content: center; }
 /* The framework menu's logos in monochrome; the chosen one keeps its colours (the owner, 2026-11-28). */
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):not(.mtrl-menu__item--selected) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
+.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
+/* No container colour for the chosen item, no state layer on hover: the logo's colour says both. The keyboard
+   focus keeps material's outline. */
+.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]).mtrl-menu__item--selected { background-color: transparent; }
+.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):is(:hover, .mtrl-menu__item--active)::before { opacity: 0; }
