@@ -19,7 +19,9 @@
 }
 .playground { position: relative; min-width: 0;
   /* The code view's font size (the owner, 2026-11-28): a page sets its own here. */
-  --playground-code-size: 13px; }
+  --playground-code-size: 13px;
+  /* How far the buttons sit from the block's edges (the owner, 2026-11-28: on the edge). */
+  --playground-edge: 6px; }
 .playground > [hidden] { display: none !important; }
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
@@ -31,10 +33,10 @@
 .playground > .playground__corner { position: absolute; z-index: 3; display: flex; gap: 4px; pointer-events: none; }
 .playground__corner > * { pointer-events: auto; }
 .playground > .playground__corner { height: auto; width: auto; inset: auto; }
-.playground > .playground__corner--top-start { top: 12px; inset-inline-start: 12px; }
-.playground > .playground__corner--top-end { top: 12px; inset-inline-end: 12px; flex-direction: row-reverse; }
-.playground > .playground__corner--bottom-start { bottom: 12px; inset-inline-start: 12px; }
-.playground > .playground__corner--bottom-end { bottom: 12px; inset-inline-end: 12px; flex-direction: row-reverse; }
+.playground > .playground__corner--top-start { top: var(--playground-edge); inset-inline-start: var(--playground-edge); }
+.playground > .playground__corner--top-end { top: var(--playground-edge); inset-inline-end: var(--playground-edge); flex-direction: row-reverse; }
+.playground > .playground__corner--bottom-start { bottom: var(--playground-edge); inset-inline-start: var(--playground-edge); }
+.playground > .playground__corner--bottom-end { bottom: var(--playground-edge); inset-inline-end: var(--playground-edge); flex-direction: row-reverse; }
 .playground .playground__tool { color: var(--mtrl-sys-color-on-surface-variant); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
 /* Disabled (the open button while its component is open): material's 38%. */
@@ -57,12 +59,12 @@
   padding: 44px 16px 16px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size) !important; line-height: 1.6; text-align: left;
   white-space: pre-wrap; overflow-wrap: anywhere; }
 .playground__code > .playground__source code { white-space: inherit; font-size: inherit !important; }
-.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: 12px; right: 64px; z-index: 2; }
+.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + var(--playground-button-size, 32px) + 4px); z-index: 2; }
 /* The copy's acknowledgement: a check in the success colour (a page sets --playground-success), a cross in the error colour. */
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
 .playground__copy[data-state="failed"], .playground__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__copy[data-state] svg { fill: currentColor; }
-.playground__code > .playground__tool--framework { position: absolute; top: 12px; right: 116px; z-index: 2; }
+.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + 2 * (var(--playground-button-size, 32px) + 4px)); z-index: 2; }
 .playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
 
 /* ─── The framework menu (features.ts): logos only, as wide as its button ─────────────── */
