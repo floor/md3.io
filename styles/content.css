@@ -549,3 +549,25 @@ pre.doc-install__command[data-package-manager="bun"],
 /* An example's label and its code are one box: the label takes the top corners, the code the bottom ones. */
 .doc-example__label { border-radius: var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0 0; }
 .md .doc-example__panel pre { border-radius: 0 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px); }
+
+/* ─── The owner's pass, 2026-11-28 ───────────────────────────────────────── */
+
+/* No rules across the content: headings and breaks are spacing, not lines. */
+.md h1, .md h2 { border-bottom: 0; padding-bottom: 0; }
+.md hr { border: 0; height: 0; margin: 48px 0 0; }
+.md .api-list { border-top: 0; }
+.md .api-entry { border-bottom: 0; }
+
+/* Code blocks: no outline, the large corner. */
+.md pre, .doc-install, .doc-example__label { border: 0; }
+.doc-install__bar { border-bottom: 0; }
+
+/* Every table as the home page's: a rounded outline, a tinted header, thin lines between cells. */
+.md table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; font-size: var(--fs-ui); }
+.md thead th, .md tbody td { padding: 16px 24px; border: 0; border-right: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.md tr > :last-child { border-right: 0; }
+.md tbody tr:last-child > * { border-bottom: 0; }
+.md thead th { font-weight: 400; color: var(--text-muted); font-size: inherit; text-transform: none; letter-spacing: 0; background: var(--mtrl-sys-color-surface-container-low, var(--surface-2)); }
+.md tbody td { color: var(--text); }
+.md tbody tr:hover { background: none; }
+@media (max-width: 599px) { .md thead th, .md tbody td { padding: 12px; } }
