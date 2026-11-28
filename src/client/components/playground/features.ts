@@ -278,7 +278,7 @@ export const withRenderer = <T extends Parts>(component: T): T => {
     const scene = await handle;
     const side = !scene.isSide();
     button.element.setAttribute('aria-pressed', String(side));
-    button.element.setAttribute('aria-label', side ? 'Show the front' : 'Show the side, with each part at its elevation');
+    button.element.setAttribute('aria-label', side ? 'Show the front' : 'Show each part at its elevation');
     await scene.setSide(side);
   };
   // Turning is no press outside the scene's open components (a FAB menu stays open).

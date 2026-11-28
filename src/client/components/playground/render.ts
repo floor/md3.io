@@ -98,6 +98,6 @@ export interface PlaygroundSceneItem {
 export function renderPlaygroundScene(options: { label: string; renderer: 'three'; items: readonly PlaygroundSceneItem[]; class?: string }): string {
   const items = options.items.map(item => `<div class="playground__item" data-scene-item>${item.html}</div>`).join('');
   // Its turn button, at the top end: the side view (features.ts, withRenderer).
-  const turn = `<div class="playground__corner playground__corner--top-end">${tool('turn', 'rotate3d', 'Show the side, with each part at its elevation', ' aria-pressed="false"')}</div>`;
+  const turn = `<div class="playground__corner playground__corner--top-end">${tool('turn', 'layers', 'Show each part at its elevation', ' aria-pressed="false"')}</div>`;
   return `<div class="playground playground--scene${options.class ? ` ${options.class}` : ''}" data-playground-renderer="${options.renderer}" role="region" aria-label="${escape(options.label)}">${turn}<div class="playground__scene">${items}</div></div>`;
 }
