@@ -6,7 +6,7 @@
     "config": { "title": "Ristorante Lumen", "peekHeight": 196 }
   },
   "glance": {
-    "label": "glance", "name": "photo's actions", "background": "none", "content": { "template": "photo-actions-bottom-sheet" }, "layout": { "name": "phone-bottom", "height": 480 },
+    "label": "glance", "name": "photo's actions", "background": "none", "content": { "template": "photo-actions-bottom-sheet" }, "layout": { "name": "phone-bottom", "height": 380 },
     "tools": { "open": { "icon": "expandLess", "at": "bottom-end", "steps": [{ "to": "expanded", "icon": "expandLess", "label": "Open the sheet" }, { "to": "closed", "icon": "expandMore", "label": "Close the sheet" }] } },
     "config": { "ariaLabel": "Strawberries in a punnet", "dragHandle": false }
   },
