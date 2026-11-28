@@ -19,7 +19,7 @@
 }
 .playground { position: relative; min-width: 0;
   /* The code view's font size (the owner, 2026-11-28): a page sets its own here. */
-  --playground-code-size: 10px; }
+  --playground-code-size: 13px; }
 .playground > [hidden] { display: none !important; }
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
