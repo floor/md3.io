@@ -68,20 +68,31 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
 
   const setSide = async (next: boolean) => {
     side = next;
+    // The items stay in place under the bars, out of reach: inert, so nothing there takes a click or focus (a
+    // component can show a part again under a hidden ancestor, as a FAB menu's open items do).
+    const flat = stage.querySelector<HTMLElement>('.playground__scene');
     if (next && !overlay) {
       overlay = draw();
       stage.append(overlay);
       stage.classList.add('is-layers');
+      if (flat) flat.inert = true;
     } else if (!next && overlay) {
       overlay.remove();
       overlay = null;
       stage.classList.remove('is-layers');
+      if (flat) flat.inert = false;
     }
   };
 
   return {
     setSide,
     isSide: () => side,
-    destroy() { overlay?.remove(); overlay = null; stage.classList.remove('is-layers'); },
+    destroy() {
+      overlay?.remove();
+      overlay = null;
+      stage.classList.remove('is-layers');
+      const flat = stage.querySelector<HTMLElement>('.playground__scene');
+      if (flat) flat.inert = false;
+    },
   };
 }

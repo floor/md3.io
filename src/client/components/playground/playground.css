@@ -99,6 +99,6 @@
 .playground--scene .playground__item { pointer-events: auto; }
 .playground--scene:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
 /* The layers view (renderers/layers.ts): the items' places kept, their layers drawn over them as bars. */
-.playground--scene.is-layers .playground__scene { visibility: hidden; }
+.playground--scene.is-layers .playground__scene { opacity: 0; }
 .playground__layers { position: absolute; inset: 0; pointer-events: none; }
 .playground__layer { position: absolute; border-radius: 1px; }
