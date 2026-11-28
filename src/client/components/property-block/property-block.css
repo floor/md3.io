@@ -7,10 +7,12 @@
 .property-stages > .catalog-visual.property-stage { border-radius: 0; }
 .property-stages > .catalog-visual.property-stage:first-child { border-radius: 28px 28px 0 0; }
 .property-stages > .catalog-visual.property-stage:last-child { border-radius: 0 0 28px 28px; }
+.property-stages > .catalog-visual.property-stage:only-child { border-radius: 28px; }
 @media (min-width: 840px) {
   .property-stages--row { grid-auto-flow: column; grid-auto-columns: 1fr; }
   .property-stages--row > .catalog-visual.property-stage:first-child { border-radius: 28px 0 0 28px; }
   .property-stages--row > .catalog-visual.property-stage:last-child { border-radius: 0 28px 28px 0; }
+  .property-stages--row > .catalog-visual.property-stage:only-child { border-radius: 28px; }
   .property-stages--row .property-value { grid-template-columns: 2.5em auto; }
 }
 .property-stage--apart { position: relative; }
