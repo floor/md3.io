@@ -4,6 +4,7 @@ import createMenu from 'material/components/menu';
 import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './constants';
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
+import type { PlaygroundStep } from './render';
 
 type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
@@ -33,9 +34,10 @@ export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
-      variant: 'standard', toggle: kind === 'code' || kind === 'turn', class: placeholder.className, disabled: placeholder.disabled,
+      // The open button is the block's main action: tonal (the owner, 2026-11-28); the others standard.
+      variant: kind === 'open' ? 'tonal' : 'standard', toggle: kind === 'code' || kind === 'turn', class: placeholder.className, disabled: placeholder.disabled,
     });
-    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed']) {
+    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps']) {
       const value = placeholder.getAttribute(name);
       if (value !== null) button.element.setAttribute(name, value);
     }
@@ -58,13 +60,21 @@ const setDisabled = (button: IconButton | undefined, disabled: boolean) => {
  * block keeps its height once it closed (its overlay gone), and the open button asks it to open again; focus
  * comes back to that button when the component closes with focus inside.
  */
-export const withOpenable = <T extends Parts>(component: T): T & { openValue(): void } => {
+export const withOpenable = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T & { openValue(): void } => {
   const block = component.element;
+  // A figure's images are part of a screen, not files to drag out (the owner, 2026-11-28); CSS stops the drag in
+  // Chromium and WebKit (playground.css), this in Firefox.
+  const noDrag = (event: DragEvent) => { if (event.target instanceof HTMLImageElement) event.preventDefault(); };
+  block.addEventListener('dragstart', noDrag);
+  component.cleanups.push(() => block.removeEventListener('dragstart', noDrag));
+  const button = component.tools.open;
+  const steps = JSON.parse(button?.element.dataset.playgroundSteps ?? 'null') as PlaygroundStep[] | null;
   const surface = () => block.querySelector<HTMLElement>(`[${C.SURFACE}="events"]`);
   // A material element shown as itself (<m-side-sheet data-playground-surface="attribute" open>): its open
   // attribute is its state, and setting it opens it again; no code of its own.
   const element = block.querySelector<HTMLElement>(`[${C.SURFACE}="attribute"]`);
   const state = (open: boolean, focused: boolean) => {
+    if (steps) return;
     if (!open) {
       block.style.minHeight = `${block.getBoundingClientRect().height}px`;
       setDisabled(component.tools.open, false);
@@ -93,11 +103,37 @@ export const withOpenable = <T extends Parts>(component: T): T & { openValue(): 
   const onScrim = () => element?.removeAttribute('open');
   scrim?.addEventListener('click', onScrim);
   component.cleanups.push(() => scrim?.removeEventListener('click', onScrim));
+  // With steps, the button loops through the element's states (the owner, 2026-11-28): it shows the step after
+  // the state the element is in, however it got there (the button, a drag, its close button, the scrim, Escape).
+  const stateOf = (target: HTMLElement) => !target.hasAttribute('open') ? 'closed'
+    : steps?.find(step => step.to !== 'open' && step.to !== 'closed' && target.hasAttribute(step.to))?.to ?? 'open';
+  const nextStep = () => {
+    if (!element || !steps) return undefined;
+    const index = steps.findIndex(step => step.to === stateOf(element));
+    return steps[(index + 1) % steps.length];
+  };
+  const showStep = () => {
+    const step = nextStep();
+    if (!step || !button) return;
+    button.icon.setIcon(config.icons[step.icon] ?? '');
+    button.element.setAttribute('aria-label', step.label);
+  };
+  let stepObserver: MutationObserver | undefined;
+  if (element && steps) {
+    stepObserver = new MutationObserver(showStep);
+    stepObserver.observe(element, { attributes: true, attributeFilter: ['open', ...steps.map(step => step.to).filter(to => to !== 'open' && to !== 'closed')] });
+    showStep();
+  }
   const onOpen = () => {
-    if (element) element.setAttribute('open', '');
+    const step = nextStep();
+    if (element && step) {
+      for (const other of steps!) if (other.to !== 'open' && other.to !== 'closed') element.toggleAttribute(other.to, other.to === step.to);
+      element.toggleAttribute('open', step.to !== 'closed');
+    } else if (element) element.setAttribute('open', '');
     else surface()?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
   };
   component.tools.open?.element.addEventListener('click', onOpen);
+  component.cleanups.push(() => stepObserver?.disconnect());
   component.cleanups.push(() => { observer?.disconnect(); block.removeEventListener(SURFACE_EVENTS.STATE, onState); component.tools.open?.element.removeEventListener('click', onOpen); });
   return { ...component, openValue: onOpen };
 };

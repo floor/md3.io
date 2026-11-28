@@ -159,6 +159,8 @@ const names = [
   // The Email example (examples/email/): reply on a message, the Drafts destination.
   'reply',
   'drafts',
+  // The bottom sheet's open button, to expand it full.
+  'keyboard_double_arrow_up',
 ];
 // Rounded, weight 400, grade 0, optical size 24: the Google Fonts defaults for the
 // Rounded style. Each symbol comes outlined (`name.svg`) and filled (`name-fill.svg`),

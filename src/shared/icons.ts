@@ -66,6 +66,7 @@ import code from '../../icons/code.svg' with { type: 'text' };
 import layers from '../../icons/layers.svg' with { type: 'text' };
 import filterList from '../../icons/filter_list.svg' with { type: 'text' };
 import expandLess from '../../icons/expand_less.svg' with { type: 'text' };
+import keyboardDoubleArrowUp from '../../icons/keyboard_double_arrow_up.svg' with { type: 'text' };
 import bluetooth from '../../icons/bluetooth.svg' with { type: 'text' };
 import link from '../../icons/link.svg' with { type: 'text' };
 import wifi from '../../icons/wifi.svg' with { type: 'text' };
@@ -205,6 +206,7 @@ export const symbols = {
   layers: trim(layers),
   filterList: trim(filterList),
   expandLess: trim(expandLess),
+  keyboardDoubleArrowUp: trim(keyboardDoubleArrowUp),
   bluetooth: trim(bluetooth),
   link: trim(link),
   wifi: trim(wifi),
@@ -345,6 +347,7 @@ const files: Record<keyof typeof symbols, string> = {
   layers: 'layers',
   filterList: 'filter_list',
   expandLess: 'expand_less',
+  keyboardDoubleArrowUp: 'keyboard_double_arrow_up',
   bluetooth: 'bluetooth',
   link: 'link',
   wifi: 'wifi',

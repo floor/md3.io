@@ -108,3 +108,9 @@
 .playground__note-measure { stroke: var(--playground-note); stroke-width: 1.5; }
 .playground__note-tick { stroke: var(--mtrl-sys-color-outline); stroke-width: 1; }
 .playground__note-label { fill: var(--playground-note); font: 500 10px/1 Roboto, sans-serif; text-anchor: middle; }
+/* A device cropped at one edge runs off the block there, as M3's figures: a phone's bottom half sticks to the
+   block's top (the owner, 2026-11-28), a phone's top half to its bottom. */
+.playground:has(> .property-value .playground__frame--crop-bottom) { padding-top: 0; align-items: flex-start; }
+.playground:has(> .property-value .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
+/* A figure's images are part of its screen: they are not dragged out (features.ts stops it in Firefox). */
+.playground img { -webkit-user-drag: none; user-select: none; }

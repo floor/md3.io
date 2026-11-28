@@ -21,7 +21,7 @@ const createPlayground = (config: PlaygroundConfig): PlaygroundComponent => {
     withAdoptedElement(base),
     withTools(base),
     withFit,
-    withOpenable,
+    withOpenable(base),
     withMode(base),
     withCodeView(base),
     withFrameworkMenu(base),

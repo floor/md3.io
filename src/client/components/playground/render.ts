@@ -6,14 +6,18 @@
 export type PlaygroundCorner = 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
 /** A button's settings: on or off, or where it sits (and, for the open button, its icon). */
 type Placed = { at?: PlaygroundCorner };
+/** A step of the open button's loop: the state it brings the component to (`closed`, `open`, or an attribute set
+ *  on top of open, as `expanded`), with the icon and the label the button shows to bring it there. */
+export interface PlaygroundStep { to: string; icon: string; label: string }
 
 /**
  * The block's icon buttons, each in a corner; a corner holds several side by side. A section sets them for its
  * blocks, a value over its section's (the owner, 2026-11-28: each block fully configurable).
  */
 export interface PlaygroundTools {
-  /** Opens the value again (a component that closes): its icon, or its icon and corner (default top-start). */
-  open?: string | (Placed & { icon: string });
+  /** Opens the value again (a component that closes): its icon, or its icon and corner (default top-start). With
+   *  steps, it loops through the component's states instead (a bottom sheet: open, expanded, closed), always on. */
+  open?: string | (Placed & { icon: string; steps?: PlaygroundStep[] });
   /** Shows the code in the value's place (on when the value has code; default top-end). */
   code?: boolean | Placed;
   /** The block's own light or dark mode (default on, bottom-start). */
@@ -61,8 +65,10 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
   const codes = value.codes ?? [];
   // A value that shows open starts with its open button off (the component turns it on once it closes).
   const openIcon = typeof tools.open === 'string' ? tools.open : tools.open?.icon;
+  const steps = typeof tools.open === 'object' ? tools.open.steps : undefined;
+  const openExtra = steps?.length ? ` data-playground-steps="${escape(JSON.stringify(steps))}"` : ' disabled';
   const placed: [PlaygroundCorner, string][] = [
-    ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, ' disabled')]] as [PlaygroundCorner, string][] : []),
+    ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
     ...(codes.length && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
   ];

@@ -57,6 +57,13 @@ function checkTools(tools: unknown, at: string, errors: string[]) {
     const placed = isRecord(setting) ? setting.at : undefined;
     if (placed !== undefined && !CORNERS.includes(placed as PlaygroundCorner)) errors.push(`${at}.tools.${kind}.at: ${JSON.stringify(placed)} is not a corner`);
     if (kind === 'open' && setting !== undefined && typeof setting !== 'string' && !(isRecord(setting) && typeof setting.icon === 'string')) errors.push(`${at}.tools.open: an icon, or { icon, at }`);
+    if (kind === 'open' && isRecord(setting) && setting.steps !== undefined) {
+      const steps = setting.steps;
+      if (!Array.isArray(steps) || steps.length < 2) errors.push(`${at}.tools.open.steps: two steps or more`);
+      else steps.forEach((step, index) => {
+        if (!isRecord(step) || typeof step.to !== 'string' || typeof step.icon !== 'string' || typeof step.label !== 'string') errors.push(`${at}.tools.open.steps[${index}]: { to, icon, label }`);
+      });
+    }
   }
 }
 
