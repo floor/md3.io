@@ -10,6 +10,10 @@ import { PerspectiveCamera, Scene, MathUtils } from 'three';
 import { CSS3DObject, CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 
 export interface SceneOptions {
+  /** How far a drag or the arrow keys turn the scene, at most, in degrees (default 90 around y, 35 around x). */
+  maxTurn?: { y: number; x: number };
+  /** How far the layers of an item stand apart at a quarter turn, in CSS pixels (default 72). */
+  explode?: number;
   /** The camera's distance from the scene's centre, in CSS pixels (default 1250). */
   distance?: number;
   /** How far the scene turns towards the pointer, in degrees (default 6). */
@@ -65,6 +69,92 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
   };
   window.addEventListener('pointermove', onPointer, { passive: true });
 
+  // Turning the scene (the owner, 2026-11-28): a drag anywhere on it, or the arrow keys with it focused, turns it
+  // up to a quarter turn to see its items from the side; Home turns it back. A press that does not move stays a
+  // click on the component under it. The further it turns, the further each item's layers stand apart: the
+  // stage at the back, the component in front of it, its own parts in front of that (explode).
+  const maxTurn = { y: MathUtils.degToRad(options.maxTurn?.y ?? 90), x: MathUtils.degToRad(options.maxTurn?.x ?? 35) };
+  const turn = { x: 0, y: 0 };
+  const turned = { x: 0, y: 0 };
+  let drag: { id: number; x: number; y: number; from: { x: number; y: number }; moving: boolean } | null = null;
+  const onDown = (event: PointerEvent) => {
+    if (event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, from: { ...turn }, moving: false };
+  };
+  const onMove = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moving) {
+      if (Math.hypot(dx, dy) < 6) return;
+      drag.moving = true;
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add('is-turning');
+    }
+    const box = stage.getBoundingClientRect();
+    turn.y = MathUtils.clamp(drag.from.y + (dx / box.width) * Math.PI, -maxTurn.y, maxTurn.y);
+    turn.x = MathUtils.clamp(drag.from.x + (dy / box.height) * Math.PI * 0.6, -maxTurn.x, maxTurn.x);
+    start();
+  };
+  const onUp = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (drag.moving) {
+      stage.releasePointerCapture(event.pointerId);
+      // The drag was a turn, not a click on what it started on.
+      const swallow = (click: Event) => { click.stopPropagation(); click.preventDefault(); };
+      stage.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => stage.removeEventListener('click', swallow, { capture: true }), 0);
+    }
+    stage.classList.remove('is-turning');
+    drag = null;
+  };
+  const STEP = MathUtils.degToRad(15);
+  const onKey = (event: KeyboardEvent) => {
+    if (event.target !== stage) return;
+    const keys: Record<string, () => void> = {
+      ArrowLeft: () => { turn.y = Math.max(-maxTurn.y, turn.y - STEP); },
+      ArrowRight: () => { turn.y = Math.min(maxTurn.y, turn.y + STEP); },
+      ArrowUp: () => { turn.x = Math.max(-maxTurn.x, turn.x - STEP); },
+      ArrowDown: () => { turn.x = Math.min(maxTurn.x, turn.x + STEP); },
+      Home: () => { turn.x = 0; turn.y = 0; },
+    };
+    const act = keys[event.key];
+    if (!act) return;
+    event.preventDefault();
+    act();
+    start();
+  };
+  stage.tabIndex = 0;
+  stage.setAttribute('aria-roledescription', '3D scene');
+  stage.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Home');
+  stage.addEventListener('pointerdown', onDown);
+  stage.addEventListener('pointermove', onMove);
+  stage.addEventListener('pointerup', onUp);
+  stage.addEventListener('pointercancel', onUp);
+  stage.addEventListener('keydown', onKey);
+
+  // The layers of each item: its card, the card's children, their children (the page's own DOM; a component's
+  // shadow parts stay together). Set apart along z as the scene turns.
+  const explodeBy = options.explode ?? 72;
+  const layers = items.map(item => {
+    const card = item.firstElementChild as HTMLElement | null;
+    const first = card ? [...card.children] as HTMLElement[] : [];
+    const second = first.flatMap(child => [...child.children] as HTMLElement[]);
+    return { item, card, first, second };
+  });
+  let exploded = -1;
+  const explode = (amount: number) => {
+    const rounded = Math.round(amount * 100) / 100;
+    if (rounded === exploded) return;
+    exploded = rounded;
+    for (const { item, card, first, second } of layers) {
+      const open = rounded > 0;
+      item.style.transformStyle = open ? 'preserve-3d' : '';
+      if (card) Object.assign(card.style, { transformStyle: open ? 'preserve-3d' : '', overflow: open ? 'visible' : '', contain: open ? 'none' : '' });
+      for (const layer of first) Object.assign(layer.style, { transformStyle: open ? 'preserve-3d' : '', transform: open ? `translateZ(${rounded * explodeBy}px)` : '' });
+      for (const layer of second) layer.style.transform = open ? `translateZ(${rounded * explodeBy * 0.5}px)` : '';
+    }
+  };
+
   let frame = 0;
   let visible = false;
   let last = 0;
@@ -76,8 +166,11 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
     last = time;
     eased.x += (target.x - eased.x) * 0.05;
     eased.y += (target.y - eased.y) * 0.05;
-    scene.rotation.y = eased.x * follow;
-    scene.rotation.x = eased.y * follow * 0.6;
+    turned.x += (turn.x - turned.x) * 0.15;
+    turned.y += (turn.y - turned.y) * 0.15;
+    scene.rotation.y = turned.y + eased.x * follow;
+    scene.rotation.x = turned.x + eased.y * follow * 0.6;
+    explode(Math.min(1, Math.max(Math.abs(turned.y) / (Math.PI / 2), Math.abs(turned.x) / (Math.PI / 2))));
     for (const { object, y, float, phase } of objects) object.position.y = y + Math.sin(time / 1400 + phase) * float;
     renderer.render(scene, camera);
   };
@@ -94,6 +187,12 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
       watcher.disconnect();
       sizer.disconnect();
       window.removeEventListener('pointermove', onPointer);
+      stage.removeEventListener('pointerdown', onDown);
+      stage.removeEventListener('pointermove', onMove);
+      stage.removeEventListener('pointerup', onUp);
+      stage.removeEventListener('pointercancel', onUp);
+      stage.removeEventListener('keydown', onKey);
+      explode(0);
       document.removeEventListener('visibilitychange', onVisibility);
       // The items go back to the flat scene the server rendered.
       const flat = stage.querySelector('.playground__scene');

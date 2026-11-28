@@ -99,3 +99,7 @@
 .playground--scene.is-3d .playground__scene { display: none; }
 .playground__scene-3d { position: absolute !important; inset: 0; }
 .playground--scene .playground__item { pointer-events: auto; }
+/* A 3D scene turns with a drag (renderers/three.ts): a vertical swipe still scrolls the page. */
+.playground--scene.is-3d { cursor: grab; touch-action: pan-y; }
+.playground--scene.is-turning { cursor: grabbing; user-select: none; }
+.playground--scene:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
