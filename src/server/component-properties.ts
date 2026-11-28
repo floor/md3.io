@@ -1108,7 +1108,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         const codeId = `${id}-${value.label}-code`;
         // Icon buttons, made material's by site-content.ts: at the top left one that opens the value again, at the
         // top right one that reveals its code, at the bottom left one that switches the block's mode.
-        const tools = (section.opener ? `<button type="button" class="property-tool property-tool--open" data-icon="${section.opener}" aria-label="Open the ${escape(name(value).toLowerCase())} dialog"></button>` : '')
+        const tools = (section.opener ? `<button type="button" class="property-tool property-tool--open" data-icon="${section.opener}" disabled aria-label="Open the ${escape(name(value).toLowerCase())} dialog"></button>` : '')
           + (value.code ? `<button type="button" class="property-tool property-tool--code" data-icon="code" aria-label="Show the code" aria-expanded="false" aria-controls="${codeId}"></button>` : '')
           // At the bottom left, the block's own light or dark mode.
           + '<button type="button" class="property-tool property-tool--mode" data-icon="bedtime" aria-label="Show this block in the other mode"></button>';

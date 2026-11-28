@@ -182,7 +182,8 @@ registerPage('site-content', (content, life) => {
     const icon = symbols[tool.dataset.icon as keyof typeof symbols] ?? '';
     const isCode = tool.classList.contains('property-tool--code');
     const isMode = tool.classList.contains('property-tool--mode');
-    const button = createIconButton({ icon, ariaLabel: tool.getAttribute('aria-label') ?? '', variant: 'standard', toggle: isCode, class: tool.className });
+    // The open button starts off: its dialog shows open (catalog/dialog.ts turns it on once it closes).
+    const button = createIconButton({ icon, ariaLabel: tool.getAttribute('aria-label') ?? '', variant: 'standard', toggle: isCode, class: tool.className, disabled: tool.disabled });
     if (isCode) { button.element.setAttribute('aria-controls', tool.getAttribute('aria-controls') ?? ''); button.element.setAttribute('aria-expanded', 'false'); }
     tool.replaceWith(button.element);
     life.add(() => button.destroy());

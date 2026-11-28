@@ -51,6 +51,15 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
   // A property section's block: closed, its dialog leaves its height; the block's alarm button (site-content.ts)
   // asks for it again with an md3-open event on this element.
   let closed = false;
+  // The block's alarm button opens a closed dialog: while it is open, the button is off.
+  const openButton = (disabled: boolean) => {
+    const root = host.getRootNode();
+    const button = (root instanceof ShadowRoot ? root.host : host).closest('.property-stage')?.querySelector<HTMLButtonElement>('.property-tool--open');
+    if (!button) return;
+    // Material's icon button reads its state from the attribute and from its class.
+    button.disabled = disabled;
+    button.classList.toggle('mtrl-icon-button--disabled', disabled);
+  };
   if (config.section) {
     queueMicrotask(() => {
       const root = host.getRootNode();
@@ -79,6 +88,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
     current?.destroy();
     if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
     closed = false;
+    openButton(true);
     const dialog = createDialog({
       title: 'Alarm sound', ariaLabel: 'Alarm sound', size: (config.size ?? 'small') as never, divider: config.divider ?? true, closeButton: false,
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
@@ -106,6 +116,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
         const box = (root instanceof ShadowRoot ? root.host : host).closest<HTMLElement>('.property-stage') ?? host;
         box.style.minHeight = `${box.getBoundingClientRect().height}px`;
         closed = true;
+        openButton(false);
         // Focus goes back to what opens it, as a dialog returns it.
         if (root instanceof ShadowRoot && root.activeElement) box.querySelector<HTMLElement>('.property-tool--open')?.focus({ preventScroll: true });
         return;
