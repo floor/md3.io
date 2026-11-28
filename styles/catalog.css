@@ -704,7 +704,10 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
 /* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
 .property-sheet-scrim { transition: opacity 200ms linear; }
-.property-screen:has([data-playground-surface="attribute"]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
+:is(.property-screen, .playground__screen):has([data-playground-surface="attribute"]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
 
 /* The playgrounds' success colour is the site's (src/client/success-color.ts). */
 .playground { --playground-success: var(--md3-success, #1b873f); }
+/* A layout's frame (components/playground) holds the Overview's contents: they fill its screen. */
+.playground__screen > .property-bottom { height: 100%; }
+.playground__screen > .property-map__photo { position: absolute; inset: 0; }

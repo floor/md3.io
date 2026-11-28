@@ -1,0 +1,45 @@
+{
+  "component": "bottom-sheet",
+  "groups": [
+    {
+      "key": "variant", "title": "Variant", "text": "Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.",
+      "layout": "phone-bottom", "row": true, "tools": { "open": { "icon": "expandLess", "at": "bottom-end" } },
+      "values": [
+        { "label": "standard", "name": "Standard", "content": { "template": "restaurant-bottom-sheet" },
+          "config": { "title": "Ristorante Lumen", "peekHeight": 196 } },
+        { "label": "modal", "name": "Modal, over a scrim", "content": { "template": "restaurant-bottom-sheet", "modal": true },
+          "config": { "title": "Ristorante Lumen", "peekHeight": 196, "variant": "modal" } }
+      ]
+    },
+    {
+      "key": "state", "title": "Height", "text": "Partly open, at its peek height; or expanded, dragged up or opened from its handle.",
+      "layout": "phone-bottom", "row": true, "tools": { "open": { "icon": "expandLess", "at": "bottom-end" } },
+      "values": [
+        { "label": "partial", "name": "Partly open, at its peek height", "content": { "template": "restaurant-bottom-sheet" },
+          "config": { "title": "Ristorante Lumen", "peekHeight": 196 } },
+        { "label": "expanded", "name": "Expanded", "content": { "template": "restaurant-bottom-sheet", "expanded": true },
+          "config": { "title": "Ristorante Lumen", "peekHeight": 196 } }
+      ]
+    },
+    {
+      "key": "content", "title": "Content", "text": "Actions as a list with icons, or as a grid; a divider sets apart kinds of content.",
+      "layout": { "name": "phone-bottom", "height": 480 }, "row": true, "tools": { "open": { "icon": "expandLess", "at": "bottom-end" } },
+      "values": [
+        { "label": "list", "name": "A list with icons", "content": { "template": "music-bottom-sheet" },
+          "config": { "ariaLabel": "Album art", "dragHandle": false } },
+        { "label": "grid", "name": "A grid, and a divider", "content": { "template": "photos-bottom-sheet" },
+          "config": { "ariaLabel": "Photos" } }
+      ]
+    },
+    {
+      "key": "drag-handle", "title": "Drag handle", "text": "The handle at its top: a button, and the way to drag it taller or shorter.",
+      "layout": "phone-bottom", "row": true, "tools": { "open": { "icon": "expandLess", "at": "bottom-end" } },
+      "values": [
+        { "label": "on", "name": "With the handle", "content": { "template": "restaurant-bottom-sheet" },
+          "config": { "title": "Ristorante Lumen", "peekHeight": 196 } },
+        { "label": "off", "name": "Without", "content": { "template": "restaurant-bottom-sheet", "dragHandle": false },
+          "config": { "title": "Ristorante Lumen", "peekHeight": 196, "dragHandle": false } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "component": "dialog",
+  "groups": [
+    {
+      "key": "size", "title": "Size", "text": "Its width: small, medium or large (it can also fill the width or the whole screen).",
+      "layout": "stage", "tools": { "open": "alarm" },
+      "values": [
+        { "label": "small", "content": { "template": "alarm-dialog", "surface": "size-small", "option": { "size": "small" } } },
+        { "label": "medium", "content": { "template": "alarm-dialog", "surface": "size-medium", "option": { "size": "medium" } } },
+        { "label": "large", "content": { "template": "alarm-dialog", "surface": "size-large", "option": { "size": "large" } } }
+      ]
+    },
+    {
+      "key": "divider", "title": "Dividers", "text": "Dividers can set the content apart from the title and the actions.",
+      "layout": "stage", "row": true, "tools": { "open": "alarm" },
+      "values": [
+        { "label": "on", "name": "With dividers", "content": { "template": "alarm-dialog", "surface": "dividers-on", "option": { "divider": true } } },
+        { "label": "off", "name": "Without dividers", "content": { "template": "alarm-dialog", "surface": "dividers-off", "option": { "divider": false } } }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,10 @@ import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
 import { nameIcons } from '../shared/icon-code';
 import { frameworkLogo } from './playground-panel';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
+import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
+import { validatePlaygroundPage, type PlaygroundPageSpec } from '../client/components/playground/schema';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -364,12 +368,6 @@ const cardSections: PropertySection[] = [
   { key: 'actions', title: 'Actions', text: 'A card can end with its actions, or hold content alone.',
     values: [{ label: 'on', name: 'With actions', markup: `<div class="property-card">${cardOf({ variant: 'outlined' })}</div>` }, { label: 'off', name: 'Without actions', markup: `<div class="property-card">${cardOf({ variant: 'outlined' }, false)}</div>` }] },
 ];
-const dialogSections: PropertySection[] = [
-  { key: 'size', title: 'Size', text: 'Its width: small, medium or large (it can also fill the width or the whole screen).',
-    values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: surfaceOf('dialog', `size-${size}`), ...alarmDialog({ size }) })), apart: true, tools: { open: 'alarm' } },
-  { key: 'divider', title: 'Dividers', text: 'Dividers can set the content apart from the title and the actions.',
-    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on'), ...alarmDialog({ divider: true }) }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off'), ...alarmDialog({ divider: false }) }], apart: true, row: true, tools: { open: 'alarm' } },
-];
 const sheetText = '<p class="property-sheet__text">A place for useful context, related information and settings.</p>';
 const sideSheet = (position: string) => screen(`<div class="property-sheet-page">Page content</div>` + m('side-sheet', { open: true, headline: 'Details', width: 220, position }, sheetText), 'sheet');
 const bottomSheet = (attrs: Attributes) => screen(`<div class="property-sheet-page">Page content</div>` + m('bottom-sheet', { open: true, headline: 'Plan your visit', ...attrs }, sheetText), 'sheet');
@@ -395,37 +393,19 @@ const people = [['Ada Vale', 64], ['Sam Holt', 91], ['Lee Chen', 177], ['Rosa Di
 const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
   + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
   + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
+// A phone's bottom sheet without its phone: the layout draws the frame (data/overview/bottom-sheet.json).
+const sheetOnPhoto = (photo: string, alt: string, content: string, handle = true) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
+  + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content) + '</div>';
+const musicContent = `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><hr class="property-sheet-divider">`
+  + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
+const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
+  + `<hr class="property-sheet-divider"><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`;
 const musicSheet = () => phoneSheet('https://picsum.photos/id/145/840/520', 'Album art', `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><hr class="property-sheet-divider">`
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]), false);
 const photoSheet = () => phoneSheet('https://picsum.photos/id/1011/840/520', 'Photos', sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
   + `<hr class="property-sheet-divider"><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`);
 // Sheets in property blocks (components/playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
-const sideSheetSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.',
-    values: [{ label: 'standard', name: 'Standard', markup: sideOf({ position: 'end' }), ...sideCode({ position: 'end' }) },
-      { label: 'modal', name: 'Modal, over a scrim', markup: sideOf({ position: 'end' }, true), ...sideCode({ variant: 'modal', position: 'end' }) }], apart: true, row: true, tools: { open: 'filterList' } },
-  { key: 'position', title: 'Position', text: 'The edge it docks to, in the reading direction: the end, or the start.',
-    values: [{ label: 'end', name: 'End', markup: sideOf({ position: 'end' }), ...sideCode({ position: 'end' }) },
-      { label: 'start', name: 'Start', markup: sideOf({ position: 'start' }), ...sideCode({ position: 'start' }) }], apart: true, row: true, tools: { open: 'filterList' } },
-  { key: 'close', title: 'Close button', text: 'A close button in its header, or none where the sheet stays open.',
-    values: [{ label: 'on', name: 'With a close button', markup: sideOf({ position: 'end' }), ...sideCode({ position: 'end' }) },
-      { label: 'off', name: 'Without', markup: sideOf({ position: 'end', 'no-close-button': true }), ...sideCode({ position: 'end', closeButton: false }) }], apart: true, row: true, tools: { open: 'filterList' } },
-];
-const bottomSheetSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.',
-    values: [{ label: 'standard', name: 'Standard', markup: bottomOf({}), ...bottomCode({}) },
-      { label: 'modal', name: 'Modal, over a scrim', markup: bottomOf({}, true), ...bottomCode({ variant: 'modal' }) }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
-  { key: 'state', title: 'Height', text: 'Partly open, at its peek height; or expanded, dragged up or opened from its handle.',
-    values: [{ label: 'partial', name: 'Partly open, at its peek height', markup: bottomOf({}), ...bottomCode({}) },
-      { label: 'expanded', name: 'Expanded', markup: bottomOf({ expanded: true }), ...bottomCode({}) }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
-  { key: 'content', title: 'Content', text: 'Actions as a list with icons, or as a grid; a divider sets apart kinds of content.',
-    values: [{ label: 'list', name: 'A list with icons', markup: musicSheet(), config: { ariaLabel: 'Album art', dragHandle: false } },
-      { label: 'grid', name: 'A grid, and a divider', markup: photoSheet(), config: { ariaLabel: 'Photos' } }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
-  { key: 'drag-handle', title: 'Drag handle', text: 'The handle at its top: a button, and the way to drag it taller or shorter.',
-    values: [{ label: 'on', name: 'With the handle', markup: bottomOf({}), ...bottomCode({}) },
-      { label: 'off', name: 'Without', markup: bottomOf({ 'no-drag-handle': true }), ...bottomCode({ dragHandle: false }) }], apart: true, row: true, tools: { open: { icon: 'expandLess', at: 'bottom-end' } } },
-];
 
 // Full-screen fills a phone's screen, in portrait, and scrolls vertically (the carousel's document).
 const carouselOf = (layout: string) => layout === 'full-screen'
@@ -497,21 +477,6 @@ const menuOf = (suffix: string, label: string, name: string) => {
   const { config = {}, entries } = MENU_PROPERTIES[suffix]!;
   return { label, name, markup: `<div class="property-menu">${surfaceOf('menu', suffix)}</div>`, config: { ...config, items: entries } };
 };
-const menuSections: PropertySection[] = [
-  // As M3's figures (the owner's reference, 2026-11-26).
-  { key: 'variant', title: 'Variant', text: 'Vertical menus, M3 Expressive\'s: rounded, with colour styles, selection and a submenu; their groups set apart by a gap or a divider.',
-    values: [menuOf('variant-gap', 'gap', 'Vertical menu with gap'), menuOf('variant-divider', 'divider', 'Vertical menu with divider')], apart: true, row: true },
-  { key: 'baseline', title: 'Baseline', text: 'The earlier menu, still available: square corners and the standard colours.',
-    values: [menuOf('variant-baseline', 'baseline', 'Baseline menu')], single: true, apart: true },
-  { key: 'layout', title: 'Layout', text: 'Standard, one list; or grouped, its items in groups apart, here opened from a split button.',
-    values: [menuOf('layout-standard', 'standard', 'Standard'), menuOf('layout-grouped', 'grouped', 'Grouped')], apart: true, row: true },
-  { key: 'submenu', title: 'Submenus', text: 'An item can open a submenu beside it, without covering it; best on large screens, where there is room.',
-    values: [menuOf('submenu', 'submenu', 'A submenu open beside its item')], single: true, apart: true },
-  { key: 'color', title: 'Color', text: 'Standard, on a surface colour; or vibrant, in the tertiary colours, to stand out.',
-    values: [menuOf('color-standard', 'standard', 'Standard'), menuOf('color-vibrant', 'vibrant', 'Vibrant')], apart: true, row: true },
-  { key: 'density', title: 'Density', text: 'Dense items are shorter, for long menus and pointer use.',
-    values: [menuOf('density-default', 'default', 'Default'), menuOf('density-dense', 'dense', 'Dense')], apart: true, row: true },
-];
 
 // Checkbox: a label beside each, as M3's figures; indeterminate is a property, set from data-indeterminate.
 const cb = (attrs: Attributes, label = 'Label') => m('checkbox', { ...attrs }, label);
@@ -657,11 +622,6 @@ const snack = (suffix: string, label: string, name: string, closes = true) => ({
   label, name, markup: `<div class="property-snackbar">${surfaceOf('snackbar', suffix)}</div>`,
   config: { ...SNACKBAR_PROPERTIES[suffix]! } as Record<string, unknown>, ...(closes ? {} : { tools: { open: '' } }),
 });
-const snackbarSections: PropertySection[] = [
-  { key: 'content', title: 'Content', text: 'A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.',
-    values: [snack('content-message', 'message', 'A message', false), snack('content-action', 'action', 'With an action'),
-      snack('content-close', 'close', 'With a close button'), snack('content-long', 'long', 'Two lines, an action and a close button')], apart: true, tools: { open: 'notifications' } },
-];
 
 // Tooltip: the real tooltips, shown in place by their targets (src/client/catalog/tooltip.ts).
 const tooltipSections: PropertySection[] = [
@@ -685,11 +645,61 @@ const dividerSections: PropertySection[] = [
 ];
 
 // An add-on's Overview follows a component's (the owner, 2026-11-27): ./addon-properties.ts.
+
+// ─── Playgrounds from JSON (data/overview/<slug>.json, components/playground/schema.ts) ─────────────────
+// A page's playgrounds are data: each group a property, each value its content (a named template, below), its
+// layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
+// code comes. A template makes the markup, and may give the config and the vanilla code it implies.
+type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string };
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
+  // The alarm sound dialog, open in place, with the one option that shows the value.
+  'alarm-dialog': (slug, settings) => ({ markup: surfaceOf(slug, String(settings.surface)), ...alarmDialog(settings.option as Record<string, unknown>) }),
+  // A menu under its button (src/shared/content/menu-properties.ts).
+  menu: (_, settings) => { const { markup, config } = menuOf(String(settings.surface), '', ''); return { markup, config }; },
+  // A snackbar, live in place (src/shared/content/snackbar-properties.ts).
+  snackbar: (_, settings) => { const { markup, config } = snack(String(settings.surface), '', ''); return { markup, config }; },
+  // A shop's lamps, the side sheet its filters.
+  'shop-side-sheet': (_, settings) => ({ markup: `${shopPage}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
+    position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
+  // A city's photo, the bottom sheet a restaurant in it.
+  'restaurant-bottom-sheet': (_, settings) => ({ markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen', 'peek-height': 196,
+    ...(settings.expanded ? { expanded: true } : {}), ...(settings.dragHandle === false ? { 'no-drag-handle': true } : {}) }, place()) }),
+  'music-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, false) }),
+  'photos-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent()) }),
+};
+
+const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
+/** A component's playground groups from its JSON, validated; a template it names must exist. */
+function playgroundSections(slug: string): PropertySection[] | undefined {
+  const file = resolve(OVERVIEW, `${slug}.json`);
+  if (!existsSync(file)) return undefined;
+  const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
+  const errors = validatePlaygroundPage(spec);
+  if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
+  return spec.groups.map(group => ({
+    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, tools: group.tools,
+    values: group.values.map(value => {
+      const template = value.content ? TEMPLATES[value.content.template] : undefined;
+      if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
+      const made: Made = template ? template(slug, value.content!) : { markup: '' };
+      return {
+        label: value.label, name: value.name, tools: value.tools,
+        markup: renderFrame(resolveLayout(value.layout ?? group.layout), made.markup),
+        config: value.config ?? made.config, vanilla: value.vanilla ?? made.vanilla,
+      };
+    }),
+  }));
+}
+/** The components whose Overview is in data/overview. */
+export const PLAYGROUND_PAGES = ['dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar'] as const;
+const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
+
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
+  ...playgroundPages,
   'button-group': buttonGroup, button, 'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
   'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, 'app-bar': appBarSections, tabs: tabsSections, toolbar: toolbarSections,
-  card: cardSections, carousel: carouselSections, badge: badgeSections, list: listSections, menu: menuSections, checkbox: checkboxSections, 'text-field': textFieldSections, select: selectSections, switch: switchSections, slider: sliderSections, radios: radiosSections, chips: chipsSections, search: searchSections, snackbar: snackbarSections, tooltip: tooltipSections, divider: dividerSections, dialog: dialogSections, 'side-sheet': sideSheetSections, 'bottom-sheet': bottomSheetSections,
+  card: cardSections, carousel: carouselSections, badge: badgeSections, list: listSections, checkbox: checkboxSections, 'text-field': textFieldSections, select: selectSections, switch: switchSections, slider: sliderSections, radios: radiosSections, chips: chipsSections, search: searchSections, tooltip: tooltipSections, divider: dividerSections,
 };
 
 // A component at a glance, as m3.material.io's component pages open: a few points in our own

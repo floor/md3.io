@@ -65,3 +65,30 @@ describe("the dialog's Overview", () => {
     expect(small).toContain('size</span>=<span class="hljs-string">&quot;small&quot;');
   });
 });
+
+describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts)', () => {
+  test('every file is a valid spec for its component', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
+    const dir = new URL('../data/overview/', import.meta.url).pathname;
+    const files = readdirSync(dir).filter(file => file.endsWith('.json'));
+    expect(files.length).toBeGreaterThanOrEqual(5);
+    for (const file of files) {
+      const spec = JSON.parse(readFileSync(dir + file, 'utf8'));
+      expect(validatePlaygroundPage(spec)).toEqual([]);
+      expect(spec.component).toBe(file.replace(/\.json$/, ''));
+    }
+  });
+
+  test('a broken spec names what is wrong and where', async () => {
+    const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
+    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', layout: 'nowhere', tools: { open: { icon: 'a', at: 'middle' } },
+      values: [{ label: 'a' }, { label: 'a', config: 3 }] }] });
+    expect(errors).toEqual([
+      'groups[0].layout: "nowhere" is not a layout (stage, screen, phone-top, phone-bottom, phone, tablet-side)',
+      'groups[0].tools.open.at: "middle" is not a corner',
+      'groups[0].values[1].label: a twice in the group',
+      'groups[0].values[1].config: an object',
+    ]);
+  });
+});
