@@ -273,7 +273,10 @@ const phoneTop = (type: string, follow = false, scrolled = false) => {
   return `<div class="property-top property-top--${type}"><div class="property-top__screen">${statusBar}<div class="property-top__body">`
     + m('top-app-bar', { type, headline: 'My library', ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
       m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' }))
-    + `<ul class="property-phone__list property-top__list" id="${id}" tabindex="0" aria-label="My library"${scrolled ? ' data-start-scroll' : ''}>${library.map(([title, artist]) => `<li><span><strong>${title}</strong><span>${artist}</span></span></li>`).join('')}</ul></div></div></div>`;
+    // The library, material's list (FLO-1740), in the element the bar follows as it scrolls.
+    + `<div class="property-top__list" id="${id}" tabindex="0" aria-label="My library"${scrolled ? ' data-start-scroll' : ''}>`
+    + m('list', { 'aria-label': 'My library', selection: 'none' }, library.map(([title, artist]) => m('list-item', { headline: title!, 'supporting-text': artist! })).join(''))
+    + `</div></div></div></div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
 const variantBar = (type: string) => `<div class="property-bar property-bar--${type}">` + m('top-app-bar', { type, headline: 'Headline', 'no-scroll': true },
@@ -283,15 +286,9 @@ const variantBar = (type: string) => `<div class="property-bar property-bar--${t
 const appBarAnatomy = () => `<div class="property-anatomy property-anatomy--bar"><div class="property-bar property-bar--medium">` + m('top-app-bar', { type: 'medium', headline: 'Headline', 'no-scroll': true, 'data-anatomy': true, 'data-part-shadow': '[class*=headline]:4:bottom' },
   m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back', 'data-part': '2', 'data-part-side': 'top' }) + m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search', 'data-part': '3', 'data-part-side': 'top' })
   + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite', 'data-part': '3', 'data-part-side': 'top' })) + '</div></div>';
-const appBarSections: PropertySection[] = [
-  { key: 'anatomy', title: 'Anatomy', text: 'The parts of an app bar: a medium bar here; the small bar has the same, on one row.',
-    values: [{ label: 'anatomy', markup: appBarAnatomy() }], anatomy: ['Container', 'Leading button', 'Trailing icons', 'Headline'] },
-  { key: 'variants', title: 'Variants', text: 'Small and centre-aligned bars are one 64dp row; medium and large put the headline on a second row, and compress to the small bar as the page scrolls.',
-    values: [['small', 'Small'], ['center', 'Centre-aligned'], ['medium', 'Medium'], ['large', 'Large']].map(([type, name]) => ({ label: type!, name, markup: variantBar(type!) })), stack: true },
-];
-// The bar flat at the top of its list, and in its scrolled state once the list has scrolled (catalog/app-bar.ts starts it scrolled).
-appBarSections.push({ key: 'scroll', title: 'Scroll states', text: 'Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.',
-  values: [{ label: 'flat', name: 'Flat', markup: phoneTop('small', true) }, { label: 'scrolled', name: 'On scroll', markup: phoneTop('small', true, true) }] });
+// The app bar's anatomy, a numbered figure; its variants and scroll states are playgrounds (data/overview/app-bar.json).
+const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy', text: 'The parts of an app bar: a medium bar here; the small bar has the same, on one row.',
+  values: [{ label: 'anatomy', markup: appBarAnatomy() }], anatomy: ['Container', 'Leading button', 'Trailing icons', 'Headline'] };
 // A value's code in every framework, from its config: the documentation examples' generator (exampleCode:
 // vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
@@ -666,6 +663,12 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // A shop's lamps, the side sheet its filters.
   'shop-side-sheet': (_, settings) => ({ markup: `${shopPage(settings.modal ? '' : String(settings.position ?? 'end'))}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
     position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
+  // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
+  // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
+  'app-bar-variant': (_, settings) => ({ markup: variantBar(String(settings.type)),
+    config: { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' }, actions: [{ icon: symbols.search, ariaLabel: 'Search' }, { icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
+  'app-bar-phone': (_, settings) => ({ markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true),
+    config: { leading: { icon: symbols.menu, ariaLabel: 'Open navigation' }, actions: [{ icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
   // A city's photo, the bottom sheet a restaurant in it. Each sheet's code holds its content (SHEET_CODE), as the
   // figure shows it (the owner, 2026-11-28: the code represents the playground).
   'restaurant-bottom-sheet': (_, settings) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen',
@@ -736,14 +739,16 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar'] as const;
+export const PLAYGROUND_PAGES = ['dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
   ...playgroundPages,
   'button-group': buttonGroup, button, 'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
-  'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, 'app-bar': appBarSections, tabs: tabsSections, toolbar: toolbarSections,
+  // The app bar: its anatomy, a figure, then its playgrounds (data/overview/app-bar.json).
+  'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
+  'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, tabs: tabsSections, toolbar: toolbarSections,
   card: cardSections, carousel: carouselSections, badge: badgeSections, list: listSections, checkbox: checkboxSections, 'text-field': textFieldSections, select: selectSections, switch: switchSections, slider: sliderSections, radios: radiosSections, chips: chipsSections, search: searchSections, tooltip: tooltipSections, divider: dividerSections,
 };
 
