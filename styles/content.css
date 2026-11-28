@@ -576,6 +576,13 @@ pre.doc-install__command[data-package-manager="bun"],
 .code-block { position: relative; }
 .code-block > pre { padding-right: 64px; }
 .code-block__copy.mtrl-icon-button { position: absolute; top: 8px; right: 8px; }
+/* As the playground's buttons: the copy button shows when the block is entered or focused within; on touch
+   screens it stays. Its acknowledgement stays while it shows. */
+@media (hover: hover) {
+  .code-block > .code-block__copy { opacity: 0; transition: opacity 150ms linear; }
+  .code-block:is(:hover, :focus-within) > .code-block__copy, .code-block > .code-block__copy[data-state] { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) { .code-block > .code-block__copy { transition: none; } }
 .code-block__copy[data-state="copied"] { color: var(--md3-success, #1b873f); }
 .code-block__copy[data-state="copied"] .mtrl-icon { color: var(--md3-success, #1b873f); }
 .code-block__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }

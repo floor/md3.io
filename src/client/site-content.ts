@@ -154,7 +154,7 @@ registerPage('site-content', (content, life) => {
     block.className = 'code-block';
     pre.before(block);
     block.append(pre);
-    const copy = createCodeCopy({ text: () => pre.textContent ?? '' });
+    const copy = createCodeCopy({ text: () => pre.textContent ?? '', size: 'xs' });
     block.append(copy.element);
     life.add(() => copy.destroy());
   }
