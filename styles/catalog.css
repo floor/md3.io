@@ -723,3 +723,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
   .home-scene .playground__item .catalog-visual { width: min(300px, 78vw); }
   .home-scene > .playground__corner { display: none; }
 }
+/* The layers view (components/playground): a card's device frame is decoration, not a component; it goes, and
+   only the components' side views stay on the card. */
+.playground--scene.is-layers .catalog-frame { border-color: transparent; background: transparent; }
+.playground--scene.is-layers .catalog-frame__screen::after, .playground--scene.is-layers .catalog-frame__status { visibility: hidden; }
