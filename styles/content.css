@@ -576,7 +576,18 @@ pre.doc-install__command[data-package-manager="bun"],
 .code-block { position: relative; }
 .code-block > pre { padding-right: 64px; }
 .code-block__copy.mtrl-icon-button { position: absolute; top: 8px; right: 8px; }
-.code-block__copy[data-state="copied"] { color: var(--md3-success, #1b873f); background: var(--md3-success-container, #a3f5b5); }
+.code-block__copy[data-state="copied"] { color: var(--md3-success, #1b873f); }
+.code-block__copy[data-state="copied"] .mtrl-icon { color: var(--md3-success, #1b873f); }
+.code-block__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
+/* Material's ripple, which lives in its base sheet, not loaded here (as the navigation tabs do): the wave sits
+   under the icon, so the icon never leaves while it spreads. */
+.code-block__copy .mtrl-icon { position: relative; z-index: 1; }
+.code-block__copy .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.code-block__copy .mtrl-ripple-wave { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); pointer-events: none; transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+.code-block__copy .mtrl-ripple-wave.active { animation: code-copy-ripple 400ms cubic-bezier(0.4, 0, 0.2, 1) both; opacity: 0.1; }
+.code-block__copy .mtrl-ripple-wave.fade-out { opacity: 0; }
+@keyframes code-copy-ripple { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .code-block__copy .mtrl-ripple-wave.active { animation: none; transform: scale(1); } }
 .code-block__copy[data-state="copied"] svg { fill: currentColor; }
 .code-block__copy[data-state="failed"] { color: var(--mtrl-sys-color-error, #b3261e); }
 .doc-example__panel .code-block > pre { margin-bottom: 0; }
