@@ -139,7 +139,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .document-layout { display: flex; min-width: 0; }
 .document-layout .md { min-width: 0; flex: 1; width: 100%; padding: var(--document-padding); }
 .doc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
-.doc-toc { display: none; width: 190px; flex-shrink: 0; position: sticky; top: 190px; max-height: calc(100vh - 210px); overflow: auto; margin: 44px 20px 0 0; align-self: flex-start; }
+.doc-toc { display: none; width: 190px; flex-shrink: 0; position: sticky; top: 190px; max-height: calc(100vh - 210px); overflow: auto; margin: 108px 20px 0 0; align-self: flex-start; }
 .doc-toc a {
   display: flex; align-items: center; min-height: var(--site-target-size); padding: 3px 0 3px 16px;
   border-inline-start: 2px solid var(--mtrl-sys-color-outline-variant);
