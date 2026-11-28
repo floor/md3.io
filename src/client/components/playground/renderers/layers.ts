@@ -1,15 +1,16 @@
 // A playground's layers view (the owner, 2026-11-28): each component turned a quarter turn, one by one, in its own
 // place; the cards around them stay as they are. A turned component is seen from the side, precisely: each layer
-// it draws (a container, a shape, an icon…) is a straight vertical bar, from the back to the front, at its
-// elevation, in its colour, the whole stack centred where the component stands.
+// it draws (a container, a shape, an icon…) is a straight vertical bar at its real elevation (read from its M3
+// shadow), in its colour, annotated as M3's elevation figures are: the baseline, a guide and a dimension at each
+// elevation, a ruler of dp.
 //
 // It shows the reality, live: while shown, every bar is measured again each frame, so a layer that moves or
 // morphs (a loading indicator's shape) has a bar that follows it. A canvas is measured by what it has drawn: the
 // rows its pixels cover. Nothing is projected, so nothing curves. It switches at once, and back.
 
 export interface LayersOptions {
-  /** How far each layer stands in front of the one behind it, in CSS pixels (default 10). */
-  step?: number;
+  /** CSS pixels per dp of elevation (default 4). */
+  scale?: number;
   /** Every bar's thickness, in CSS pixels (default 6). */
   thickness?: number;
   /** At most this many layers per component (default 5). */
@@ -60,10 +61,21 @@ function canvasMeasure(canvas: HTMLCanvasElement): Measure {
   };
 }
 
+// M3's elevation shadows (material draws them as such): the second shadow's y offset names the level.
+const LEVEL_DP: Record<number, number> = { 1: 1, 2: 3, 4: 6, 6: 8, 8: 12 };
+/** A layer's elevation in dp, from its box shadow; 0 without one. */
+function elevationOf(element: Element): number {
+  const shadow = getComputedStyle(element).boxShadow;
+  if (!shadow || shadow === 'none') return 0;
+  const offsets = [...shadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/g)].map(match => Number(match[2]));
+  const key = Math.round(offsets[1] ?? offsets[0] ?? 0);
+  return LEVEL_DP[key] ?? key;
+}
+
 /** A component's layers from the back: what draws (a background, an image, an SVG, a canvas), in document order
- *  through its shadow root; the same box twice counts once. */
-function layersOf(component: HTMLElement, limit: number): Measure[] {
-  const found: Measure[] = [];
+ *  through its shadow root, each with its elevation; the same box twice counts once. */
+function layersOf(component: HTMLElement, limit: number): { measure: Measure; dp: number; element: Element }[] {
+  const found: { measure: Measure; dp: number; element: Element }[] = [];
   const seen = new Set<string>();
   const walk = (root: Element | ShadowRoot) => {
     for (const element of root.children) {
@@ -73,14 +85,15 @@ function layersOf(component: HTMLElement, limit: number): Measure[] {
         const rect = element.getBoundingClientRect();
         const key = [rect.top, rect.left, rect.width, rect.height].map(Math.round).join() + element.localName;
         if (!seen.has(key)) {
-          if (element instanceof HTMLCanvasElement) { seen.add(key); found.push(canvasMeasure(element)); }
+          // A canvas draws on its parent's surface: its elevation is the nearest shadow above it.
+          if (element instanceof HTMLCanvasElement) { seen.add(key); found.push({ element, measure: canvasMeasure(element), dp: elevationOf(element.parentElement ?? element) }); }
           else if (!transparent(style.backgroundColor) || /^(svg|img)$/.test(element.localName)) {
             seen.add(key);
-            found.push(() => {
+            found.push({ element, dp: elevationOf(element), measure: () => {
               const now = element.getBoundingClientRect();
               const color = getComputedStyle(element).backgroundColor;
               return { top: now.top, height: now.height, color: transparent(color) ? getComputedStyle(element).color : color };
-            });
+            } });
           }
         }
       }
@@ -93,29 +106,71 @@ function layersOf(component: HTMLElement, limit: number): Measure[] {
   return found;
 }
 
+/** Whether `outer` holds `inner`, through shadow roots. */
+const holds = (outer: Element, inner: Element) => {
+  for (let node: Node | null = inner.parentNode; node; node = node instanceof ShadowRoot ? node.host : node.parentNode) if (node === outer) return true;
+  return false;
+};
+
+const SVG = "http://www.w3.org/2000/svg";
+/** Room above a component for its dimensions. */
+const NOTE_TOP = 22;
+const svg = (name: string, attributes: Record<string, string | number>) => {
+  const element = document.createElementNS(SVG, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
+  return element;
+};
+
 export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): LayersHandle {
-  const step = options.step ?? 10;
+  const scale = options.scale ?? 4;
   const thickness = options.thickness ?? 6;
   const limit = options.depth ?? 5;
   let overlay: HTMLElement | null = null;
   let turned: HTMLElement[] = [];
   let frame = 0;
   let side = false;
-  let bars: { element: HTMLElement; component: HTMLElement; measure: Measure; index: number; count: number }[] = [];
+  /** Each component's side view: its baseline's offset from its centre, its bars and its annotations. */
+  let views: { component: HTMLElement; origin: number; bars: { element: HTMLElement; measure: Measure; offset: number }[]; notes: SVGSVGElement }[] = [];
 
   const update = () => {
     frame = 0;
     if (!overlay) return;
     const box = stage.getBoundingClientRect();
-    for (const bar of bars) {
-      const now = bar.measure();
-      if (!now || now.height < 1) { bar.element.style.display = 'none'; continue; }
-      const rect = bar.component.getBoundingClientRect();
-      // The stack centred where the component stands: the back at the right, each layer one step in front.
-      const x = rect.left - box.left + rect.width / 2 + ((bar.count - 1) * step) / 2 - bar.index * step;
-      Object.assign(bar.element.style, { display: '', left: `${x - thickness / 2}px`, top: `${now.top - box.top}px`, height: `${now.height}px`, background: now.color });
+    for (const view of views) {
+      const rect = view.component.getBoundingClientRect();
+      const baseline = rect.left - box.left + rect.width / 2 + view.origin;
+      for (const bar of view.bars) {
+        const now = bar.measure();
+        if (!now || now.height < 1) { bar.element.style.display = 'none'; continue; }
+        Object.assign(bar.element.style, { display: '', left: `${baseline + bar.offset}px`, top: `${now.top - box.top}px`, height: `${now.height}px`, background: now.color });
+      }
+      Object.assign(view.notes.style, { left: `${baseline}px`, top: `${rect.top - box.top - NOTE_TOP}px` });
     }
     frame = requestAnimationFrame(update);
+  };
+
+  /** A component's annotations, as M3's elevation figures: the baseline, a dashed guide and a dimension at each
+   *  elevation, and a ruler of dp along the bottom. Drawn from the baseline, as tall as the component. */
+  const annotate = (height: number, levels: number[]) => {
+    const top = NOTE_TOP, ruler = 14, max = Math.max(0, ...levels);
+    const width = max * scale + thickness + 24;
+    const notes = svg('svg', { class: 'playground__notes', width, height: height + top + ruler + 14, viewBox: `0 ${-top} ${width} ${height + top + ruler + 14}` }) as SVGSVGElement;
+    notes.append(svg('line', { x1: 0, y1: -4, x2: 0, y2: height + ruler, class: 'playground__note-base' }));
+    levels.filter(dp => dp > 0).forEach((dp, index) => {
+      const x = dp * scale;
+      notes.append(svg('line', { x1: x, y1: -4, x2: x, y2: height + ruler, class: 'playground__note-guide' }));
+      const y = -10 - (index % 2) * 0;
+      notes.append(svg('line', { x1: 0, y1: y, x2: x, y2: y, class: 'playground__note-measure' }));
+      for (const end of [0, x]) notes.append(svg('line', { x1: end, y1: y - 4, x2: end, y2: y + 4, class: 'playground__note-measure' }));
+      const label = svg('text', { x: x / 2, y: y - 5, class: 'playground__note-label' });
+      label.textContent = `${dp}dp`;
+      notes.append(label);
+    });
+    for (let dp = 0; dp <= max; dp++) {
+      const major = levels.includes(dp);
+      notes.append(svg('line', { x1: dp * scale, y1: height + ruler - (major ? 8 : 4), x2: dp * scale, y2: height + ruler, class: 'playground__note-tick' }));
+    }
+    return notes;
   };
 
   const show = () => {
@@ -123,15 +178,27 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
     overlay.className = 'playground__layers';
     overlay.setAttribute('aria-hidden', 'true');
     turned = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')].flatMap(item => (item.firstElementChild ? componentsIn(item.firstElementChild) : []));
-    bars = turned.flatMap(component => {
+    views = turned.map(component => {
       const layers = layersOf(component, limit);
-      return layers.map((measure, index) => {
+      // Each layer at its elevation from the baseline. Seen from the side, layers at one elevation fall on one line
+      // (a toolbar's buttons); one drawn on another at the same elevation (a loader's shape on its container)
+      // stands just in front of it, by how many it is drawn on.
+      const placed = layers.map(layer => {
+        const on = layers.filter(other => other !== layer && other.dp === layer.dp && holds(other.element, layer.element)).length;
+        return { ...layer, offset: layer.dp * scale + on * thickness };
+      });
+      const extent = Math.max(thickness, ...placed.map(layer => layer.offset + thickness));
+      const bars = placed.map(layer => {
         const element = document.createElement('span');
         element.className = 'playground__layer';
         element.style.width = `${thickness}px`;
         overlay!.append(element);
-        return { element, component, measure, index, count: layers.length };
+        return { element, measure: layer.measure, offset: layer.offset };
       });
+      const notes = annotate(component.getBoundingClientRect().height, [...new Set([0, ...layers.map(layer => layer.dp)])].sort((x, y) => x - y));
+      overlay!.append(notes);
+      // The side view centred where the component stands.
+      return { component, origin: -extent / 2, bars, notes };
     });
     stage.append(overlay);
     stage.classList.add('is-layers');
@@ -145,7 +212,7 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
     frame = 0;
     overlay?.remove();
     overlay = null;
-    bars = [];
+    views = [];
     stage.classList.remove('is-layers');
     for (const component of turned) { component.style.opacity = ''; component.inert = false; }
     turned = [];
