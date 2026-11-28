@@ -200,6 +200,16 @@ function apiTables(html: string): string {
   });
 }
 
+/**
+ * On this page from a page's own headings (the owner, 2026-11-28: its subsections too): its sections (h2), then
+ * under each its subsections (h3) and theirs (h4), each with its level for the list's indent.
+ */
+function headingsToc(html: string): { id: string; title: string; level: number }[] {
+  return [...html.matchAll(/<h([234]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)].map(([, level, id, inner]) => ({
+    id: id!, level: Number(level), title: inner!.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim(),
+  }));
+}
+
 /** The developer documentation split at its Accessibility section: the Develop and Accessibility tabs. */
 /**
  * A component's pages do not link to m3.material.io (the owner, 2026-11-25): a "See the M3 …
@@ -220,7 +230,7 @@ function componentDocument(slug: string) {
   return {
     ...document,
     develop: apiTables(start < 0 ? html : html.slice(0, start) + (end < 0 ? '' : html.slice(end))),
-    developToc: document.toc.filter(item => item.id !== 'accessibility'),
+    developToc: headingsToc(start < 0 ? html : html.slice(0, start) + (end < 0 ? '' : html.slice(end))),
     accessibility,
   };
 }
