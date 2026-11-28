@@ -1,0 +1,48 @@
+import { clipboardCopy, rootAppearance, rootFramework, type AppearanceAdapter, type FrameworkAdapter } from './adapters';
+
+/** material's RippleConfig (core/compose), which the package does not export. */
+type RippleConfig = { duration?: number };
+
+/**
+ * The icons a playground draws, as SVG markup: its own (copy, the copy's acknowledgements, the code, the two
+ * modes) and the ones its tools name by key in the markup (`data-icon="alarm"`).
+ */
+export interface PlaygroundIcons {
+  copy: string;
+  copied: string;
+  failed: string;
+  code: string;
+  /** Shown on a dark playground: it switches to light. */
+  light: string;
+  /** Shown on a light playground: it switches to dark. */
+  dark: string;
+  [name: string]: string;
+}
+
+export interface PlaygroundConfig {
+  /** The server-rendered playground (render.ts) the component takes over. */
+  element: HTMLElement;
+  icons: PlaygroundIcons;
+  /** Copies the code shown (default: the Clipboard API). */
+  copy?: (text: string) => Promise<boolean>;
+  /** The page's framework choice (default: the root's data-framework). */
+  framework?: FrameworkAdapter;
+  /** The page's theme and mode (default: the root's data-theme and data-theme-mode). */
+  appearance?: AppearanceAdapter;
+  /** How long the copy button acknowledges (default 1600 ms). */
+  acknowledge?: number;
+  rippleConfig?: RippleConfig;
+  componentName?: string;
+}
+
+export type ResolvedPlaygroundConfig = Required<Pick<PlaygroundConfig, 'copy' | 'framework' | 'appearance' | 'acknowledge'>> & PlaygroundConfig;
+
+export const createPlaygroundConfig = (config: PlaygroundConfig): ResolvedPlaygroundConfig => ({
+  rippleConfig: { duration: 400 },
+  componentName: 'playground',
+  copy: clipboardCopy,
+  framework: rootFramework(),
+  appearance: rootAppearance(),
+  acknowledge: 1600,
+  ...config,
+});

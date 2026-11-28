@@ -14,7 +14,7 @@ import { MENU_PROPERTIES } from '../shared/content/menu-properties';
 import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
 import { nameIcons } from '../shared/icon-code';
 import { frameworkLogo } from './playground-panel';
-import { renderPropertyBlocks, type PropertyBlockTools } from '../client/components/property-block/render';
+import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -32,7 +32,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PropertyBlockTools }[];
+  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -45,8 +45,8 @@ export interface PropertySection {
   apart?: boolean;
   /** Apart blocks side by side rather than one under the other (values narrow enough to share the width). */
   row?: boolean;
-  /** An apart block's icon buttons (open again, code, mode): property-block/render.ts. */
-  tools?: PropertyBlockTools;
+  /** An apart block's icon buttons (open again, code, mode): components/playground/render.ts. */
+  tools?: PlaygroundTools;
 }
 
 // Button group: a cup-size choice, 8 oz selected, as the API's own examples do.
@@ -321,7 +321,7 @@ dialog.getContentElement().append(sounds.element);
 dialog.open();`,
   };
 };
-const surfaceOf = (slug: string, suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-surface"></md3-catalog-${slug}-${suffix}>`;
+const surfaceOf = (slug: string, suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-surface" data-playground-surface="events"></md3-catalog-${slug}-${suffix}>`;
 const tabsSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Primary tabs, for a page\'s main destinations, or secondary tabs, within a section.',
     values: [{ label: 'primary', markup: screen(surfaceOf('tabs', 'variant-primary')) }, { label: 'secondary', markup: screen(surfaceOf('tabs', 'variant-secondary')) }], stack: true },
@@ -375,31 +375,31 @@ const sideSheet = (position: string) => screen(`<div class="property-sheet-page"
 const bottomSheet = (attrs: Attributes) => screen(`<div class="property-sheet-page">Page content</div>` + m('bottom-sheet', { open: true, headline: 'Plan your visit', ...attrs }, sheetText), 'sheet');
 // A modal sheet opens in the top layer, over the whole page: its figure is the sheet in place with the
 // scrim a modal sheet has, drawn in the screen.
-const scrim = '<div class="property-sheet-scrim" data-surface-scrim aria-hidden="true"></div>';
+const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidden="true"></div>';
 // The side sheet's scene: a shop's lamps, the sheet its filters; the bottom sheet's, a city and a place in it.
 const shopPage = `<div class="property-shop"><h3>Lamps</h3><ul>${['Arc floor lamp · €189', 'Linen table lamp · €69', 'Brass reading lamp · €119', 'Paper pendant · €45'].map(item => `<li>${item}</li>`).join('')}</ul></div>`;
 const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
-// data-surface: the property block follows the sheet's open attribute (components/property-block).
-const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-surface': true, headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
+// data-playground-surface: the property block follows the sheet's open attribute (components/playground).
+const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
 // A sheet value's code: the factory's options for what the figure shows.
 const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
 const bottomCode = (options: Record<string, unknown>) => ({ config: { title: 'Ristorante Lumen', peekHeight: 196, ...options } });
 const cityPage = '<img class="property-map__photo" src="https://picsum.photos/id/1067/840/600" alt="" width="420" height="300">';
 const place = () => `<p class="property-sheet__text">Italian · 400 m · Open until 23:00</p><div class="property-map__actions">${m('button', { variant: 'filled', icon: symbols.schedule }, 'Book')}${m('button', { variant: 'tonal', icon: symbols.share }, 'Share')}</div>`
   + '<p class="property-sheet__text property-sheet__more">Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>';
-const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-surface': true, headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
+const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
 // Bottom sheet content, as M3's figures: actions as a list with icons, or as a grid, a divider between kinds.
 const sheetRows = (rows: [string, string][]) => `<div class="property-sheet-rows" role="group" aria-label="Actions">${rows.map(([label, icon]) => `<button type="button" class="property-sheet-row">${icon}<span>${label}</span></button>`).join('')}</div>`;
 const sheetGrid = (cells: [string, string][]) => `<div class="property-sheet-grid" role="group" aria-label="Actions">${cells.map(([label, icon]) => `<button type="button" class="property-sheet-cell">${icon}<span>${label}</span></button>`).join('')}</div>`;
 const people = [['Ada Vale', 64], ['Sam Holt', 91], ['Lee Chen', 177], ['Rosa Diaz', 338], ['Tom Reyes', 1005]] as const;
 const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
-  + m('bottom-sheet', { open: true, 'data-surface': true, expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
+  + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
   + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
 const musicSheet = () => phoneSheet('https://picsum.photos/id/145/840/520', 'Album art', `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><hr class="property-sheet-divider">`
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]), false);
 const photoSheet = () => phoneSheet('https://picsum.photos/id/1011/840/520', 'Photos', sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
   + `<hr class="property-sheet-divider"><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`);
-// Sheets in property blocks (components/property-block): each closes as itself (its close button, its scrim,
+// Sheets in property blocks (components/playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 const sideSheetSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.',
@@ -490,7 +490,7 @@ const listSections: PropertySection[] = [
       { label: 'icon', name: 'Icon', markup: listOf({}, m('list-item', { headline: 'Settings', 'supporting-text': 'Display, sound', 'trailing-icon': symbols.chevronRight })) }], stack: true },
 ];
 
-// Menus, each open in a block of its own under its button (components/property-block): a catalog surface per
+// Menus, each open in a block of its own under its button (components/playground): a catalog surface per
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
@@ -666,8 +666,8 @@ const snackbarSections: PropertySection[] = [
 // Tooltip: the real tooltips, shown in place by their targets (src/client/catalog/tooltip.ts).
 const tooltipSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Plain, a short label for an icon button; or rich, a few lines about a feature.',
-    values: [{ label: 'plain', name: 'Plain', markup: `<div class="property-tooltip">${surfaceOf('tooltip', 'variant-plain')}</div>` },
-      { label: 'rich', name: 'Rich', markup: `<div class="property-tooltip">${surfaceOf('tooltip', 'variant-rich')}</div>` }] },
+    values: [{ label: 'plain', name: 'Plain', markup: `<div class="playground__tooltip">${surfaceOf('tooltip', 'variant-plain')}</div>` },
+      { label: 'rich', name: 'Rich', markup: `<div class="playground__tooltip">${surfaceOf('tooltip', 'variant-rich')}</div>` }] },
 ];
 
 // Divider: each variant between two rows of a list, as M3's figures; vertical, between actions.
@@ -737,7 +737,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>It shows on hover and on keyboard focus, and hides when they end.</li>'
       + '<li>It adds to an element\'s name, never replaces it: the button keeps its own <code>aria-label</code>.</li></ul>',
     // As M3's figure (the owner's reference, 2026-11-26): a phone's top corner, Notifications named by its tooltip.
-    stage: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen property-tooltip-screen">${statusBar}${surfaceOf('tooltip', 'glance')}</div></div>`,
+    stage: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${surfaceOf('tooltip', 'glance')}</div></div>`,
     caption: 'An icon button named by its plain tooltip, at the top of a phone.', kind: 'tooltip',
   },
   snackbar: {
@@ -1148,7 +1148,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
     const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
-      ? renderPropertyBlocks({
+      ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,

@@ -2,14 +2,14 @@ import type { ElementComponent, EventComponent, LifecycleComponent } from 'mater
 
 export type BlockMode = 'light' | 'dark';
 
-export interface PropertyBlockEvents {
+export interface PlaygroundEvents {
   /** The code view opened or closed. */
   code: (event: { shown: boolean }) => void;
   /** The block's own mode changed (null: the page's again). */
   mode: (event: { mode: BlockMode | null }) => void;
 }
 
-export interface PropertyBlockComponent extends ElementComponent, LifecycleComponent, EventComponent<PropertyBlockEvents> {
+export interface PlaygroundComponent extends ElementComponent, LifecycleComponent, EventComponent<PlaygroundEvents> {
   /** Shows or hides the code in the value's place. */
   showCode(shown: boolean): this;
   isCodeShown(): boolean;

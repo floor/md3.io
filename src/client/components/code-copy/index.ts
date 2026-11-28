@@ -3,7 +3,7 @@
  *
  * The copy button of a block of code (the owner, 2026-11-28): material's standard icon button, which copies the
  * code and acknowledges for a moment with a check in the success colour, or a cross in the error colour. The
- * documentation's code blocks (site-content.ts) and the property blocks' code view (components/property-block)
+ * documentation's code blocks (site-content.ts) and the property blocks' code view (components/playground)
  * share it; its look is styles/content.css (.code-block__copy).
  */
 import createIconButton from 'material/components/icon-button';

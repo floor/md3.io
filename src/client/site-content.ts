@@ -144,9 +144,9 @@ registerPage('site-content', (content, life) => {
   }
 
   // Every code block has a copy button (components/code-copy). The install blocks keep their own Copy; a
-  // property block's code view has its own (components/property-block).
-  const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command, .property-code)');
-  if (codeBlocks.length || content.querySelector('.property-code')) mountSuccessColor(life);
+  // property block's code view has its own (components/playground).
+  const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command, .playground__source)');
+  if (codeBlocks.length || content.querySelector('.playground__source')) mountSuccessColor(life);
   for (const pre of codeBlocks) {
     if (pre.parentElement?.classList.contains('code-block')) continue;
     const block = document.createElement('div');
@@ -158,12 +158,12 @@ registerPage('site-content', (content, life) => {
     life.add(() => copy.destroy());
   }
 
-  // The Overview's property blocks (components/property-block): their icon buttons, code view and own mode.
-  const blocks = content.querySelectorAll<HTMLElement>('.property-stage--apart');
-  if (blocks.length) void import('./components/property-block').then(({ createPropertyBlock }) => {
+  // The Overview's property blocks (components/playground): their icon buttons, code view and own mode.
+  const blocks = content.querySelectorAll<HTMLElement>('.playground');
+  if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
     if (!life.active) return;
     for (const element of blocks) {
-      const block = createPropertyBlock({ element });
+      const block = createPlayground(sitePlayground(element));
       life.add(() => block.destroy());
     }
   });

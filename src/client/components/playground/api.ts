@@ -1,8 +1,8 @@
 import type { EventComponent, LifecycleComponent } from 'material/core/compose';
 import type { Parts } from './features';
-import type { BlockMode, PropertyBlockComponent, PropertyBlockEvents } from './types';
+import type { BlockMode, PlaygroundComponent, PlaygroundEvents } from './types';
 
-type Built = Parts & LifecycleComponent & EventComponent<PropertyBlockEvents> & {
+type Built = Parts & LifecycleComponent & EventComponent<PlaygroundEvents> & {
   openValue(): void;
   setMode(mode: BlockMode | null): void;
   getMode(): BlockMode;
@@ -11,7 +11,7 @@ type Built = Parts & LifecycleComponent & EventComponent<PropertyBlockEvents> & 
 };
 
 /** The public API, last, as material's components add theirs. */
-export const withAPI = (component: Built): PropertyBlockComponent => ({
+export const withAPI = (component: Built): PlaygroundComponent => ({
   ...component,
   showCode(shown: boolean) { component.showCode(shown); return this; },
   isCodeShown: () => component.isCodeShown(),
@@ -22,4 +22,4 @@ export const withAPI = (component: Built): PropertyBlockComponent => ({
     for (const cleanup of component.cleanups.splice(0)) cleanup();
     component.lifecycle.destroy?.();
   },
-}) as unknown as PropertyBlockComponent;
+}) as unknown as PlaygroundComponent;

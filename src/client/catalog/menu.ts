@@ -15,7 +15,7 @@ import 'material/elements/css/split-button';
 import { symbols } from '../../shared/icons';
 import { menuDefaults } from './defaults';
 import { surface } from './surface';
-import { SETTLE_STYLES, surfaceKit } from '../components/property-block/surface';
+import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
 import { registerStyles } from 'material/elements';
 
 // The menu in the page: its box positioned against the surface (a transform makes it the reference
@@ -134,7 +134,7 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
   menu.element.addEventListener('click', onRow, true);
   menu.element.addEventListener('keydown', onRow, true);
   const first = () => menu.element.querySelector<HTMLElement>('[role=menuitem]:not([aria-disabled=true]), [role=menuitemradio], [role=menuitemcheckbox]');
-  // A property section's menu (components/property-block): it opens and closes with material's transitions,
+  // A property section's menu (components/playground): it opens and closes with material's transitions,
   // from its own button: the button toggles it, a choice or Escape closes it (focus back to the button), and the
   // block keeps its height. The page loads with it open.
   const kit = surfaceKit(host);

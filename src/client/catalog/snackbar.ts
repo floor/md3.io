@@ -6,7 +6,7 @@ import { registerStyles } from 'material/elements';
 import createSnackbar, { type SnackbarConfig } from 'material/components/snackbar';
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
-import { SETTLE_STYLES, surfaceKit } from '../components/property-block/surface';
+import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
 import { define as defineNavigationBar } from './navigation-bar';
 
 const config: SnackbarConfig = { message: 'Couldn’t send photo. Retrying in 5 seconds.', action: 'Retry', position: 'center', duration: 'indefinite' };
@@ -20,7 +20,7 @@ registerStyles({
 
 import { SNACKBAR_PROPERTIES } from '../../shared/content/snackbar-properties';
 
-// A property section's snackbar (components/property-block) is live in place: its action or its close button
+// A property section's snackbar (components/playground) is live in place: its action or its close button
 // closes it, with material's transition, and the block's button shows it again. Material would move a shown
 // snackbar to the page's body and off it once closed: here its own visible class, inert and aria-hidden are set
 // in place, and a press on its buttons is caught before material's handlers take it away.

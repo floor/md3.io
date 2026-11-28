@@ -672,11 +672,11 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-snack-screen .property-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; background: var(--mtrl-sys-color-surface-container); }
 .property-snack-screen .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Tooltip: a figure's room above or below its target; the glance, a phone's top corner. */
-.property-tooltip { min-height: 140px; display: grid; align-items: end; }
+.playground__tooltip { min-height: 140px; display: grid; align-items: end; }
 .catalog-visual--tooltip.property-note__stage:has(.property-corner) { height: auto; padding: 40px 32px 0 0; place-items: start end; overflow: hidden; }
 .property-corner--tooltip { width: 420px; height: 240px; }
-.property-tooltip-screen { padding: 0 16px; }
-.property-tooltip-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px 8px; }
+.playground__tooltip-screen { padding: 0 16px; }
+.playground__tooltip-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px 8px; }
 /* Divider: two rows of a list each, a phone's width; a row of actions for the vertical one. */
 .property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }
 .property-divider--row { display: flex; align-items: center; gap: 4px; width: auto; padding: 8px 12px; }
@@ -702,6 +702,9 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
 .catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
-/* A closed sheet's scrim goes with it (components/property-block follows the sheet's open attribute). */
+/* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
 .property-sheet-scrim { transition: opacity 200ms linear; }
-.property-screen:has([data-surface]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
+.property-screen:has([data-playground-surface="attribute"]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
+
+/* The playgrounds' success colour is the site's (src/client/success-color.ts). */
+.playground { --playground-success: var(--md3-success, #1b873f); }

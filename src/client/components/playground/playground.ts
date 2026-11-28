@@ -1,8 +1,8 @@
 import { createBase, pipe, withEvents, withLifecycle } from 'material/core/compose';
 import { withAPI } from './api';
-import { createPropertyBlockConfig, type PropertyBlockConfig } from './config';
+import { createPlaygroundConfig, type PlaygroundConfig } from './config';
 import { withAdoptedElement, withCodeView, withFit, withFrameworkMenu, withMode, withOpenable, withTools } from './features';
-import type { PropertyBlockComponent, PropertyBlockEvents } from './types';
+import type { PlaygroundComponent, PlaygroundEvents } from './types';
 
 /**
  * Creates a property block on its server-rendered markup (render.ts), following material's component pattern:
@@ -10,24 +10,24 @@ import type { PropertyBlockComponent, PropertyBlockEvents } from './types';
  * (its icon button, its code view).
  *
  * @example
- * const block = createPropertyBlock({ element: document.querySelector('.property-stage--apart')! });
+ * const block = createPlayground({ element: document.querySelector('.playground')! });
  * block.showCode(true);
  */
-const createPropertyBlock = (config: PropertyBlockConfig): PropertyBlockComponent => {
-  const base = createPropertyBlockConfig(config);
+const createPlayground = (config: PlaygroundConfig): PlaygroundComponent => {
+  const base = createPlaygroundConfig(config);
   return pipe(
     createBase,
-    withEvents<PropertyBlockEvents>(),
+    withEvents<PlaygroundEvents>(),
     withAdoptedElement(base),
-    withTools,
+    withTools(base),
     withFit,
     withOpenable,
-    withMode,
-    withCodeView,
-    withFrameworkMenu,
+    withMode(base),
+    withCodeView(base),
+    withFrameworkMenu(base),
     withLifecycle(),
     withAPI,
-  )(base) as PropertyBlockComponent;
+  )(base) as PlaygroundComponent;
 };
 
-export default createPropertyBlock;
+export default createPlayground;

@@ -12,8 +12,8 @@ import { registerStyles } from 'material/elements';
 import { SURFACE_EVENTS, type SurfaceState } from './constants';
 
 /** Transitions and animations off inside a surface while it settles (its shadow root's styles take this name). */
-export const SETTLE_STYLES = 'property-surface-settle';
-const SETTLE_CLASS = 'property-surface--settling';
+export const SETTLE_STYLES = 'playground-settle';
+const SETTLE_CLASS = 'playground-surface--settling';
 registerStyles({ [SETTLE_STYLES]: `.${SETTLE_CLASS},.${SETTLE_CLASS} *{transition:none!important;animation:none!important}` });
 
 export interface SurfaceKit {

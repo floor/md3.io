@@ -1,11 +1,8 @@
 import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
-import { symbols } from '../../../shared/icons';
-import { createCodeCopy } from '../code-copy';
-import { FRAMEWORK_STORAGE, PROPERTY_BLOCK_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './constants';
-import type { PropertyBlockConfig } from './config';
-import { pageFramework, pageMode, pageTheme, watchPage } from './page-watch';
+import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './constants';
+import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 
 type IconButton = ReturnType<typeof createIconButton>;
@@ -17,7 +14,7 @@ export interface Parts extends ElementComponent {
 }
 
 /** Takes over the server-rendered block (render.ts): the component's element is the existing one. */
-export const withAdoptedElement = (config: PropertyBlockConfig) => <T extends BaseComponent>(component: T): T & Parts => ({
+export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseComponent>(component: T): T & Parts => ({
   ...component,
   element: config.element,
   cleanups: [],
@@ -28,14 +25,14 @@ export const withAdoptedElement = (config: PropertyBlockConfig) => <T extends Ba
 
 /**
  * The block's icon buttons, made material's standard icon buttons from the server's placeholders
- * (<button class="property-tool …" data-icon>): the open button at the top left, the code at the top right,
+ * (<button class="playground__tool …" data-icon>): the open button at the top left, the code at the top right,
  * the mode at the bottom left. The open button starts off when the server says so (its value shows open).
  */
-export const withTools = <T extends Parts>(component: T): T => {
+export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : 'mode';
     const button = createIconButton({
-      icon: symbols[placeholder.dataset.icon as keyof typeof symbols] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
+      icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
       variant: 'standard', toggle: kind === 'code', class: placeholder.className, disabled: placeholder.disabled,
     });
     for (const name of ['aria-controls', 'aria-expanded']) {
@@ -63,10 +60,10 @@ const setDisabled = (button: IconButton | undefined, disabled: boolean) => {
  */
 export const withOpenable = <T extends Parts>(component: T): T & { openValue(): void } => {
   const block = component.element;
-  const surface = () => block.querySelector<HTMLElement>(`.${C.SURFACE}`);
-  // A material element shown as itself (<m-side-sheet data-surface open>): its open attribute is its state,
-  // and setting it opens it again; no code of its own.
-  const element = block.querySelector<HTMLElement>(`[${C.ELEMENT_SURFACE}]`);
+  const surface = () => block.querySelector<HTMLElement>(`[${C.SURFACE}="events"]`);
+  // A material element shown as itself (<m-side-sheet data-playground-surface="attribute" open>): its open
+  // attribute is its state, and setting it opens it again; no code of its own.
+  const element = block.querySelector<HTMLElement>(`[${C.SURFACE}="attribute"]`);
   const state = (open: boolean, focused: boolean) => {
     if (!open) {
       block.style.minHeight = `${block.getBoundingClientRect().height}px`;
@@ -90,9 +87,9 @@ export const withOpenable = <T extends Parts>(component: T): T & { openValue(): 
     });
     observer.observe(element, { attributes: true, attributeFilter: ['open'] });
   }
-  // A modal figure's scrim, drawn beside the element (data-surface-scrim): a press on it closes the element, as
+  // A modal figure's scrim, drawn beside the element (data-playground-scrim): a press on it closes the element, as
   // a modal sheet's scrim does.
-  const scrim = element ? block.querySelector<HTMLElement>(`[${C.ELEMENT_SCRIM}]`) : null;
+  const scrim = element ? block.querySelector<HTMLElement>(`[${C.SCRIM}]`) : null;
   const onScrim = () => element?.removeAttribute('open');
   scrim?.addEventListener('click', onScrim);
   component.cleanups.push(() => scrim?.removeEventListener('click', onScrim));
@@ -139,7 +136,10 @@ export const withFit = <T extends Parts>(component: T): T => {
  * The block's own light or dark mode, on the page's theme: the theme sheets' selectors are attributes, so
  * material's colours follow on the block alone. The button names the mode it switches to.
  */
-export const withMode = <T extends Parts>(component: T): T & { setMode(mode: BlockMode | null): void; getMode(): BlockMode } => {
+export const withMode = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T & { setMode(mode: BlockMode | null): void; getMode(): BlockMode } => {
+  const { appearance } = config;
+  const pageMode = () => appearance.mode();
+  const pageTheme = () => appearance.theme();
   const block = component.element;
   const button = component.tools.mode;
   const getMode = (): BlockMode => (block.dataset.themeMode as BlockMode | undefined) ?? pageMode();
@@ -147,7 +147,7 @@ export const withMode = <T extends Parts>(component: T): T & { setMode(mode: Blo
     if (block.dataset.themeMode) block.dataset.theme = pageTheme();
     if (!button) return;
     const dark = getMode() === 'dark';
-    button.icon.setIcon(dark ? symbols.lightMode : symbols.bedtime);
+    button.icon.setIcon(dark ? config.icons.light : config.icons.dark);
     button.element.setAttribute('aria-label', `Show this block in ${dark ? 'light' : 'dark'} mode`);
   };
   const setMode = (mode: BlockMode | null) => {
@@ -158,7 +158,7 @@ export const withMode = <T extends Parts>(component: T): T & { setMode(mode: Blo
   };
   const onClick = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   button?.element.addEventListener('click', onClick);
-  component.cleanups.push(watchPage(show), () => button?.element.removeEventListener('click', onClick));
+  component.cleanups.push(appearance.subscribe(show), () => button?.element.removeEventListener('click', onClick));
   show();
   return { ...component, setMode, getMode };
 };
@@ -168,7 +168,8 @@ export const withMode = <T extends Parts>(component: T): T & { setMode(mode: Blo
  * until the value is back. One pre per framework: the site's framework shows (vanilla when it has no other).
  * Its copy button copies the code shown.
  */
-export const withCodeView = <T extends Parts>(component: T): T & { showCode(shown: boolean): void; isCodeShown(): boolean } => {
+export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T & { showCode(shown: boolean): void; isCodeShown(): boolean } => {
+  const { framework, appearance } = config;
   const block = component.element;
   const button = component.tools.code;
   const view = document.getElementById(button?.element.getAttribute('aria-controls') ?? '');
@@ -176,10 +177,10 @@ export const withCodeView = <T extends Parts>(component: T): T & { showCode(show
   const pres = [...view.querySelectorAll<HTMLPreElement>(':scope > pre[data-framework]')];
   const shownPre = () => pres.find(pre => !pre.hidden) ?? pres[0];
   const showFramework = () => {
-    const wanted = pres.some(pre => pre.dataset.framework === pageFramework()) ? pageFramework() : pres[0]?.dataset.framework;
+    const wanted = pres.some(pre => pre.dataset.framework === framework.get()) ? framework.get() : pres[0]?.dataset.framework;
     for (const pre of pres) pre.hidden = pre.dataset.framework !== wanted;
   };
-  const copy = createCodeCopy({ text: () => shownPre()?.textContent ?? '', class: 'property-reveal' });
+  const copy = createCopy(config, () => shownPre()?.textContent ?? '');
   view.append(copy.element);
   const isCodeShown = () => !view.hidden;
   const showCode = (shown: boolean) => {
@@ -191,7 +192,7 @@ export const withCodeView = <T extends Parts>(component: T): T & { showCode(show
       block.dataset.ownMode = block.dataset.themeMode;
       delete block.dataset.themeMode; delete block.dataset.theme;
     } else if (!shown && block.dataset.ownMode) {
-      block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = pageTheme();
+      block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = appearance.theme();
       delete block.dataset.ownMode;
     }
     button?.element.setAttribute('aria-expanded', String(shown));
@@ -201,25 +202,47 @@ export const withCodeView = <T extends Parts>(component: T): T & { showCode(show
   const onClick = () => showCode(!isCodeShown());
   button?.element.addEventListener('click', onClick);
   showFramework();
-  component.cleanups.push(watchPage(showFramework), () => { copy.destroy(); button?.element.removeEventListener('click', onClick); });
+  component.cleanups.push(framework.subscribe(showFramework), () => { copy.destroy(); button?.element.removeEventListener('click', onClick); });
   return { ...component, showCode, isCodeShown };
 };
 
 /**
- * The code view's framework button: its icon the site framework's logo, material's menu of the frameworks'
- * logos (names for assistive technology). The choice is the site's (:root[data-framework], saved as the
- * documentation's chips save it), so every code view follows.
+ * The code view's copy button: material's standard icon button, which copies the code shown and acknowledges for
+ * a moment with a check in the success colour (--playground-success), or a cross in the error colour.
  */
-export const withFrameworkMenu = <T extends Parts>(component: T): T => {
+function createCopy(config: ResolvedPlaygroundConfig, text: () => string) {
+  const button = createIconButton({ icon: config.icons.copy, ariaLabel: 'Copy code', variant: 'standard', class: `${C.COPY} ${C.REVEAL}` });
+  const element = button.element;
+  let reset: ReturnType<typeof setTimeout> | undefined;
+  const settle = () => { button.icon.setIcon(config.icons.copy); delete element.dataset.state; element.setAttribute('aria-label', 'Copy code'); };
+  const onClick = async () => {
+    const ok = await config.copy(text());
+    button.icon.setIcon(ok ? config.icons.copied : config.icons.failed);
+    element.dataset.state = ok ? 'copied' : 'failed';
+    element.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
+    clearTimeout(reset);
+    reset = setTimeout(settle, config.acknowledge);
+  };
+  element.addEventListener('click', onClick);
+  return { element, destroy() { clearTimeout(reset); element.removeEventListener('click', onClick); button.destroy(); } };
+}
+
+/**
+ * The code view's framework button: its icon the site framework's logo, material's menu of the frameworks'
+ * logos (names for assistive technology). The choice is the page's (config.framework), so every code view
+ * follows.
+ */
+export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
+  const { framework } = config;
   const placeholder = component.element.querySelector<HTMLButtonElement>(`.${C.CODE_VIEW} > button.${C.FRAMEWORK}`);
   if (!placeholder) return component;
   const logos = new Map([...placeholder.parentElement!.querySelectorAll<HTMLElement>(`.${C.FRAMEWORKS} > [data-framework]`)]
     .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML }]));
-  const current = () => (logos.has(pageFramework()) ? pageFramework() : 'vanilla');
+  const current = () => (logos.has(framework.get()) ? framework.get() : [...logos.keys()][0] ?? '');
   const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
-  const menu = createMenu({ opener: button.element, class: 'property-framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
+  const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
   const show = () => {
     const id = current();
     button.icon.setIcon(logos.get(id)?.svg ?? '');
@@ -229,10 +252,9 @@ export const withFrameworkMenu = <T extends Parts>(component: T): T => {
   menu.on?.('select', (event: { itemId?: string; item?: { id?: string } }) => {
     const id = event?.itemId ?? event?.item?.id;
     if (!id) return;
-    document.documentElement.dataset.framework = id;
-    try { localStorage.setItem(FRAMEWORK_STORAGE, id); } catch { /* Storage may be unavailable. */ }
+    framework.set(id);
   });
   show();
-  component.cleanups.push(watchPage(show), () => { menu.destroy(); button.destroy(); });
+  component.cleanups.push(framework.subscribe(show), () => { menu.destroy(); button.destroy(); });
   return component;
 };

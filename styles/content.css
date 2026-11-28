@@ -587,4 +587,4 @@ pre.doc-install__command[data-package-manager="bun"],
 .doc-example__panel .code-block > pre { margin-bottom: 0; }
 
 /* The code blocks in vlist.io's code font (tokens.css). */
-.md pre, .md pre code, .property-code, .property-code code { font-family: var(--font-code); }
+.md pre, .md pre code, .playground__source, .playground__source code { font-family: var(--font-code); }
