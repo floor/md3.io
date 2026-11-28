@@ -575,11 +575,8 @@ pre.doc-install__command[data-package-manager="bun"],
 /* A copy button on every code block, at its top right; it turns to a check in the success colour once copied. */
 .code-block { position: relative; }
 .code-block > pre { padding-right: 64px; }
-.code-block__copy { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--mtrl-sys-color-on-surface-variant, var(--text-dim)); cursor: pointer; transition: background-color 150ms, color 150ms; }
-.code-block__copy svg { width: 20px; height: 20px; fill: currentColor; }
-.code-block__copy:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
-.code-block__copy:active { background: color-mix(in srgb, currentColor 10%, transparent); }
-.code-block__copy:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary, var(--accent-text)); outline-offset: 0; }
-.code-block__copy[data-state="copied"] { color: var(--md3-success, #1b873f); background: color-mix(in srgb, var(--md3-success-container, #a3f5b5) 60%, transparent); }
+.code-block__copy.mtrl-icon-button { position: absolute; top: 8px; right: 8px; }
+.code-block__copy[data-state="copied"] { color: var(--md3-success, #1b873f); background: var(--md3-success-container, #a3f5b5); }
+.code-block__copy[data-state="copied"] svg { fill: currentColor; }
 .code-block__copy[data-state="failed"] { color: var(--mtrl-sys-color-error, #b3261e); }
 .doc-example__panel .code-block > pre { margin-bottom: 0; }

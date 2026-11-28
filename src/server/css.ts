@@ -11,7 +11,7 @@ const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax'] as co
 const catalog = [...shell, 'site', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button'] as const;
 
 export const stylesheetBundles = {
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
@@ -19,7 +19,7 @@ export const stylesheetBundles = {
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
   home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:card'],
   // Docs, a component playground, and every other page: the shell, without the homepage.
-  page: [...shell, 'site', 'search'],
+  page: [...shell, 'site', 'search', 'mtrl:icon-button'],
   // The specs matrix (src/server/specs.ts).
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,

@@ -5,6 +5,7 @@ import { drawWaves } from './hero-waves';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { mountSuccessColor } from './success-color';
+import createIconButton from 'material/components/icon-button';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
@@ -152,21 +153,20 @@ registerPage('site-content', (content, life) => {
     block.className = 'code-block';
     pre.before(block);
     block.append(pre);
-    const copy = document.createElement('button');
-    copy.type = 'button';
-    copy.className = 'code-block__copy';
-    copy.setAttribute('aria-label', 'Copy code');
-    copy.innerHTML = symbols.contentCopy;
+    // Material's standard icon button, its ripple and state layer included.
+    const button = createIconButton({ icon: symbols.contentCopy, ariaLabel: 'Copy code', variant: 'standard', class: 'code-block__copy' });
+    const copy = button.element;
     block.append(copy);
+    life.add(() => button.destroy());
     let reset: ReturnType<typeof setTimeout> | undefined;
     life.events(copy).addEventListener('click', async () => {
       const ok = await copyText(pre.textContent ?? '');
-      copy.innerHTML = ok ? symbols.check : symbols.close;
+      button.icon.setIcon(ok ? symbols.check : symbols.close);
       copy.dataset.state = ok ? 'copied' : 'failed';
       copy.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
       clearTimeout(reset);
       reset = life.timeout(() => {
-        copy.innerHTML = symbols.contentCopy;
+        button.icon.setIcon(symbols.contentCopy);
         delete copy.dataset.state;
         copy.setAttribute('aria-label', 'Copy code');
       }, 1600);
