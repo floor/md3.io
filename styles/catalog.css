@@ -782,3 +782,11 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 @media (hover: hover) { .property-stage--apart:not(:hover, :has(:focus-visible)) > .property-tool:disabled { opacity: 0; } }
 /* SolidJS's two blues turn into one grey: its monochrome keeps their contrast. */
 .mtrl-menu__item[data-id="solid"]:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1) contrast(2.2) brightness(0.9); opacity: 1; }
+
+/* Blocks side by side (a section's row): corners on the outside only; one under the other below 840px. */
+@media (min-width: 840px) {
+  .property-stages--row { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .property-stages--row > .catalog-visual.property-stage:first-child { border-radius: 28px 0 0 28px; }
+  .property-stages--row > .catalog-visual.property-stage:last-child { border-radius: 0 28px 28px 0; }
+  .property-stages--row .property-value { grid-template-columns: 2.5em auto; }
+}

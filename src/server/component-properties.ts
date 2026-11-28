@@ -37,6 +37,8 @@ export interface PropertySection {
   single?: boolean;
   /** Each value in a block of its own, one under the other (values that act on their own, such as dialogs). */
   apart?: boolean;
+  /** Apart blocks side by side rather than one under the other (values narrow enough to share the width). */
+  row?: boolean;
   /** In an apart block, an icon button at the top left that opens the value again (a dialog), with this icon. */
   opener?: string;
 }
@@ -353,7 +355,7 @@ const dialogSections: PropertySection[] = [
   { key: 'size', title: 'Size', text: 'Its width: small, medium or large (it can also fill the width or the whole screen).',
     values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: surfaceOf('dialog', `size-${size}`), code: dialogCode({ size }) })), apart: true, opener: 'alarm' },
   { key: 'divider', title: 'Dividers', text: 'Dividers can set the content apart from the title and the actions.',
-    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on'), code: dialogCode({ divider: true }) }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off'), code: dialogCode({ divider: false }) }], apart: true, opener: 'alarm' },
+    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on'), code: dialogCode({ divider: true }) }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off'), code: dialogCode({ divider: false }) }], apart: true, row: true, opener: 'alarm' },
 ];
 const sheetText = '<p class="property-sheet__text">A place for useful context, related information and settings.</p>';
 const sideSheet = (position: string) => screen(`<div class="property-sheet-page">Page content</div>` + m('side-sheet', { open: true, headline: 'Details', width: 220, position }, sheetText), 'sheet');
@@ -1104,7 +1106,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
     const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
-      ? `<div class="property-stages">${section.values.map((value, index) => {
+      ? `<div class="property-stages${section.row ? ' property-stages--row' : ''}">${section.values.map((value, index) => {
         const codeId = `${id}-${value.label}-code`;
         // Icon buttons, made material's by site-content.ts: at the top left one that opens the value again, at the
         // top right one that reveals its code, at the bottom left one that switches the block's mode.
