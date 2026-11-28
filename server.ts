@@ -201,11 +201,11 @@ function apiTables(html: string): string {
 }
 
 /**
- * On this page from a page's own headings (the owner, 2026-11-28: its subsections too): its sections (h2), then
- * under each its subsections (h3) and theirs (h4), each with its level for the list's indent.
+ * On this page from a page's own headings (the owner, 2026-11-28: its subsections too, two levels): its sections
+ * (h2), then under each its subsections (h3), each with its level for the list's indent.
  */
 function headingsToc(html: string): { id: string; title: string; level: number }[] {
-  return [...html.matchAll(/<h([234]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)].map(([, level, id, inner]) => ({
+  return [...html.matchAll(/<h([23]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)].map(([, level, id, inner]) => ({
     id: id!, level: Number(level), title: inner!.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim(),
   }));
 }
