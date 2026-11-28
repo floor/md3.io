@@ -5,3 +5,4 @@ analysis/
 # The live issues export (scripts/specs-issues.ts): written on the hub, never committed.
 data/specs/issues.json
 .material-local
+worktrees/
