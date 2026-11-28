@@ -25,6 +25,8 @@ registerStyles({
     + '.catalog-dialog--section{position:relative;align-items:center}'
     + '.catalog-dialog__again{position:absolute;inset:0;display:grid;place-items:center}'
     + '.catalog-dialog__again[hidden]{display:none}'
+    // The first open, as the page loads, shows the dialog already open: the transitions are for what people do.
+    + '.catalog-dialog--instant .mtrl-dialog,.catalog-dialog--instant .mtrl-dialog *,.catalog-dialog--instant .mtrl-dialog__overlay{transition:none!important;animation:none!important}'
     // The glance's dialog is a real one over its screen: its overlay is the screen's scrim, and it opens and
     // closes with material's own transitions.
     + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
@@ -126,7 +128,12 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
     current = { destroy: () => { radios.destroy(); dialog.destroy(); } };
   };
   keepFocusInCard(host);
-  const frame = requestAnimationFrame(open);
+  host.classList.add('catalog-dialog--instant');
+  const frame = requestAnimationFrame(() => {
+    open();
+    // Two frames: the open state is painted before the transitions come back.
+    requestAnimationFrame(() => requestAnimationFrame(() => host.classList.remove('catalog-dialog--instant')));
+  });
   return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); current?.destroy(); } };
 };
 
