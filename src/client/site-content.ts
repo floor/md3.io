@@ -3,6 +3,8 @@ import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
 import { drawWaves } from './hero-waves';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
+import { symbols } from '../shared/icons';
+import { mountSuccessColor } from './success-color';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
@@ -137,6 +139,37 @@ registerPage('site-content', (content, life) => {
     life.events(option).addEventListener('click', () => {
       showManager(option.dataset.packageManager!);
       try { localStorage.setItem('md3-package-manager', option.dataset.packageManager!); } catch { /* Storage may be unavailable. */ }
+    });
+  }
+
+  // Every code block has a copy button (the owner, 2026-11-28): it copies the block's text and acknowledges with a
+  // check in the success colour, or an error, for a moment. The install blocks keep their own Copy.
+  const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command)');
+  if (codeBlocks.length) mountSuccessColor(life);
+  for (const pre of codeBlocks) {
+    if (pre.parentElement?.classList.contains('code-block')) continue;
+    const block = document.createElement('div');
+    block.className = 'code-block';
+    pre.before(block);
+    block.append(pre);
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'code-block__copy';
+    copy.setAttribute('aria-label', 'Copy code');
+    copy.innerHTML = symbols.contentCopy;
+    block.append(copy);
+    let reset: ReturnType<typeof setTimeout> | undefined;
+    life.events(copy).addEventListener('click', async () => {
+      const ok = await copyText(pre.textContent ?? '');
+      copy.innerHTML = ok ? symbols.check : symbols.close;
+      copy.dataset.state = ok ? 'copied' : 'failed';
+      copy.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
+      clearTimeout(reset);
+      reset = life.timeout(() => {
+        copy.innerHTML = symbols.contentCopy;
+        delete copy.dataset.state;
+        copy.setAttribute('aria-label', 'Copy code');
+      }, 1600);
     });
   }
 
