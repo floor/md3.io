@@ -10,6 +10,7 @@ export const PLAYGROUND_CLASSES = {
   OPEN: 'playground__tool--open',
   CODE: 'playground__tool--code',
   MODE: 'playground__tool--mode',
+  TURN: 'playground__tool--turn',
   FRAMEWORK: 'playground__tool--framework',
   CODE_VIEW: 'playground__code',
   FRAMEWORKS: 'playground__frameworks',

@@ -1,11 +1,11 @@
 {
-  "label": "Expressive components in 3D: a button group, a split button, a FAB menu, a loading indicator, a toolbar and progress indicators",
+  "label": "The Expressive components: a button group, a split button, a FAB menu, a loading indicator, a toolbar and progress indicators",
   "items": [
-    { "slug": "button-group", "at": [-330, -140, 0], "turn": [0, 16, 0], "float": 10 },
-    { "slug": "split-button", "at": [330, -150, -60], "turn": [0, -18, 0], "float": 8 },
-    { "slug": "loading-indicator", "at": [0, -50, 140], "turn": [0, 0, 0], "float": 12 },
-    { "slug": "fab-menu", "at": [-310, 150, 60], "turn": [-4, 14, 0], "float": 9 },
-    { "slug": "toolbar", "at": [320, 140, 20], "turn": [-4, -14, 0], "float": 7 },
-    { "slug": "progress", "at": [0, 200, -140], "turn": [-8, 0, 0], "float": 6 }
+    { "slug": "button-group" },
+    { "slug": "split-button" },
+    { "slug": "fab-menu" },
+    { "slug": "loading-indicator" },
+    { "slug": "toolbar" },
+    { "slug": "progress" }
   ]
 }

@@ -9,7 +9,7 @@ type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
 export interface Parts extends ElementComponent {
   cleanups: (() => void)[];
-  tools: Partial<Record<'open' | 'code' | 'mode', IconButton>>;
+  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn', IconButton>>;
   emit?: (event: string, data?: unknown) => void;
 }
 
@@ -30,12 +30,12 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
  */
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
-    const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : 'mode';
+    const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
-      variant: 'standard', toggle: kind === 'code', class: placeholder.className, disabled: placeholder.disabled,
+      variant: 'standard', toggle: kind === 'code' || kind === 'turn', class: placeholder.className, disabled: placeholder.disabled,
     });
-    for (const name of ['aria-controls', 'aria-expanded']) {
+    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed']) {
       const value = placeholder.getAttribute(name);
       if (value !== null) button.element.setAttribute(name, value);
     }
@@ -262,22 +262,35 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
 };
 
 /**
- * A playground drawn by a renderer other than its own markup (data-playground-renderer): three.js places its
- * items in 3D (renderers/three.ts), loaded only for such a playground, once the page is idle. With reduced motion
- * the server's flat scene stays.
+ * A playground with a side view (data-playground-renderer="three"): its turn button turns the flat scene a
+ * quarter turn in 3D to show its items' layers at their elevation, and back (renderers/three.ts). three.js loads
+ * on the first press only; until then nothing on the page is 3D. With reduced motion the turn is instant.
  */
 export const withRenderer = <T extends Parts>(component: T): T => {
   const stage = component.element;
   if (stage.dataset.playgroundRenderer !== 'three') return component;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return component;
-  // A scene needs room: on a narrow window its items stay in the flat layout (data-playground-min-width).
-  if (stage.getBoundingClientRect().width < Number(stage.dataset.playgroundMinWidth ?? 840)) return component;
-  let handle: { destroy(): void } | undefined;
-  let active = true;
-  const idle = (run: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 300));
-  idle(() => {
-    void import('./renderers/three').then(({ mountScene }) => { if (active) handle = mountScene(stage); });
+  const button = component.tools.turn;
+  if (!button) return component;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let handle: Promise<import('./renderers/three').SceneHandle> | undefined;
+  const onClick = async () => {
+    handle ??= import('./renderers/three').then(({ mountScene }) => mountScene(stage, still ? { duration: 0 } : {}));
+    const scene = await handle;
+    const side = !scene.isSide();
+    button.element.setAttribute('aria-pressed', String(side));
+    button.element.setAttribute('aria-label', side ? 'Show the front' : 'Show the side, with each part at its elevation');
+    await scene.setSide(side);
+  };
+  // Turning is no press outside the scene's open components (a FAB menu stays open).
+  const keep = (event: Event) => event.stopPropagation();
+  button.element.addEventListener('pointerdown', keep);
+  button.element.addEventListener('mousedown', keep);
+  button.element.addEventListener('click', onClick);
+  component.cleanups.push(() => {
+    button.element.removeEventListener('pointerdown', keep);
+    button.element.removeEventListener('mousedown', keep);
+    button.element.removeEventListener('click', onClick);
+    void handle?.then(scene => scene.destroy());
   });
-  component.cleanups.push(() => { active = false; handle?.destroy(); });
   return component;
 };
