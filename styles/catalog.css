@@ -711,18 +711,6 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* A layout's frame (components/playground) holds the Overview's contents: they fill its screen. */
 .playground__screen > .property-bottom { height: 100%; }
 .playground__screen > .property-map__photo { position: absolute; inset: 0; }
-
-/* The home page's scene (src/server/home-scene.ts): the Expressive components, flat until turned. */
-.home-scene { margin: 8px 0 32px; }
-.home-scene .playground__item .catalog-visual { width: 300px; }
-/* Narrow, the scene stays flat (components/playground, withRenderer): one row that scrolls, card by card. */
-@media (max-width: 839px) {
-  .home-scene { height: auto; margin-inline: -16px; }
-  .home-scene .playground__scene { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px; gap: 16px; scrollbar-width: none; }
-  .home-scene .playground__item { flex: none; scroll-snap-align: center; }
-  .home-scene .playground__item .catalog-visual { width: min(300px, 78vw); }
-  .home-scene > .playground__corner { display: none; }
-}
 /* The layers view (components/playground): a card's device frame is decoration, not a component; it goes, and
    only the components' side views stay on the card. */
 .playground--scene.is-layers .catalog-frame { border-color: transparent; background: transparent; }

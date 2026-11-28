@@ -10,8 +10,6 @@
     <div class="hero__install"><%~ it.install %></div>
     <div class="hero__notes"><span>Material Design 3</span><span>Tree-shakable</span><span>Zero runtime dependencies</span><span>Open source</span></div>
   </section>
-  <%/* The Expressive components, live in 3D (src/server/home-scene.ts, the owner, 2026-11-28). */%>
-  <%~ it.scene3d %>
   <%/* Why material: three reasons, right after the hero (the owner, 2026-11-25). */%>
   <div class="landing-features landing-features--reasons">
     <div><span class="feature-index">01 / EXPRESSIVE</span><h2>Material 3 Expressive, today.</h2><p>Google's latest Material Design, built for the web: the new shapes, motion and components, in <%= it.shaking.count %> components.</p></div>
