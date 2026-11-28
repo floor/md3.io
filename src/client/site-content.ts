@@ -6,6 +6,7 @@ import { createNavigationTabs, type NavigationTabsComponent } from './components
 import { symbols } from '../shared/icons';
 import { mountSuccessColor } from './success-color';
 import { createCodeCopy } from './components/code-copy';
+import { rootFramework } from './components/playground/adapters';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
@@ -170,6 +171,16 @@ registerPage('site-content', (content, life) => {
     host.append(copy.element);
     life.add(() => copy.destroy());
     mountSuccessColor(life);
+  }
+
+  // The home page's framework tiles share the site's framework choice (docs, examples, playgrounds): they show the
+  // one saved, and a tile chosen is saved for every page.
+  const compatRadios = [...content.querySelectorAll<HTMLInputElement>('.compat__radio')];
+  if (compatRadios.length) {
+    const framework = rootFramework('md3-example-framework');
+    const saved = compatRadios.find(radio => radio.value === framework.get());
+    if (saved) saved.checked = true;
+    for (const radio of compatRadios) life.events(radio).addEventListener('change', () => { if (radio.checked) framework.set(radio.value); });
   }
 
   // The Overview's property blocks (components/playground): their icon buttons, code view and own mode.

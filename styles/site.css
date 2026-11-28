@@ -360,7 +360,11 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 
 /* Compatible: logos; the hovered, else the chosen, framework's code shows. */
 .compat__code { display: grid; }
+/* The site's framework choice (set before paint, saved for every page) shows its snippet and marks its tile. */
 .compat__snippet { grid-area: 1 / 1; visibility: hidden; margin: 20px 0; }
+:is(:root[data-framework="vanilla"], :root:not([data-framework])) .compat__snippet--vanilla, :root[data-framework="html"] .compat__snippet--html,
+:root[data-framework="react"] .compat__snippet--react, :root[data-framework="vue"] .compat__snippet--vue,
+:root[data-framework="svelte"] .compat__snippet--svelte, :root[data-framework="solid"] .compat__snippet--solid { visibility: visible; }
 .compat__code.code-block--home .compat__snippet { margin: 0; }
 .compat__code.code-block--home > .code-block__copy { grid-area: 1 / 1; }
 .compat__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 0; margin: 0; padding: 0; align-content: center; }
@@ -368,12 +372,6 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* Code blocks: M3 corner large (16px), after the rules above that set smaller corners. */
 .md pre, .doc-install, .shaking__code, .install { border-radius: var(--mtrl-sys-shape-corner-large, 16px); }
 /* Only the chosen framework's code shows. */
-.compat:has(.compat__tile--vanilla input:checked) .compat__snippet--vanilla { visibility: visible; }
-.compat:has(.compat__tile--html input:checked) .compat__snippet--html { visibility: visible; }
-.compat:has(.compat__tile--react input:checked) .compat__snippet--react { visibility: visible; }
-.compat:has(.compat__tile--vue input:checked) .compat__snippet--vue { visibility: visible; }
-.compat:has(.compat__tile--svelte input:checked) .compat__snippet--svelte { visibility: visible; }
-.compat:has(.compat__tile--solid input:checked) .compat__snippet--solid { visibility: visible; }
 /* Structure only (no border, padding or colour of our own): the logo's size, one line each for the name and its use. */
 .compat__logo svg { display: block; width: 48px; height: 48px; }
 .compat__name, .compat__note { display: block; }
@@ -411,6 +409,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .compat__tile:has(.compat__radio:focus-visible) { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: 2px; }
 /* The chosen framework's card: a border at reduced opacity, drawn over the media so it runs all round. */
 .compat__tile::after { content: ''; position: absolute; inset: 0; border: 3px solid transparent; border-radius: inherit; pointer-events: none; z-index: 2; }
-.compat__tile:has(.compat__radio:checked)::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
+:is(:root[data-framework="vanilla"], :root:not([data-framework])) .compat__tile--vanilla::after, :root[data-framework="html"] .compat__tile--html::after,
+:root[data-framework="react"] .compat__tile--react::after, :root[data-framework="vue"] .compat__tile--vue::after,
+:root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
 /* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
 .page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }
