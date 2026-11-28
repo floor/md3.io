@@ -92,3 +92,10 @@
 .playground__status-icons span { width: 12px; height: 10px; border-radius: 2px; background: currentColor; opacity: 0.8; }
 .playground__home { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
 .playground__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+
+/* ─── A scene (render.ts, renderers/three.ts): flat first, then in 3D ──────────────────── */
+.playground--scene { position: relative; overflow: hidden; }
+.playground__scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 32px 16px; }
+.playground--scene.is-3d .playground__scene { display: none; }
+.playground__scene-3d { position: absolute !important; inset: 0; }
+.playground--scene .playground__item { pointer-events: auto; }

@@ -138,8 +138,20 @@ try {
   await until(snackShown, true, 'the block\'s button shows it again');
   assert(await page.locator('.playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
 
+  // The home page's scene: its six items in 3D on a wide window; flat with reduced motion.
+  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  const scene = page.locator('.home-scene');
+  await scene.scrollIntoViewIfNeeded();
+  await until(() => scene.evaluate(node => node.classList.contains('is-3d')), true, 'the home scene goes 3D');
+  assert(await scene.locator('.playground__scene-3d [data-scene-item]').count() === 6, 'its six items are in the 3D renderer');
+  const still = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  await still.goto(`${base}/`, { waitUntil: 'networkidle' });
+  await still.waitForTimeout(1500);
+  assert(!await still.locator('.home-scene').evaluate(node => node.classList.contains('is-3d')), 'with reduced motion the scene stays flat');
+  await still.close();
+
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
-  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again).');
+  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again); the home page\'s 3D scene, flat with reduced motion.');
 } finally {
   await browser.close();
   server?.stop();

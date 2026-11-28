@@ -108,6 +108,8 @@ export const withOpenable = <T extends Parts>(component: T): T & { openValue(): 
  */
 export const withFit = <T extends Parts>(component: T): T => {
   const block = component.element;
+  // A scene lays its items out itself (withRenderer).
+  if (block.dataset.playgroundRenderer) return component;
   const value = block.querySelector<HTMLElement>(`:scope > .${C.VALUE}`);
   // The figure's content, not its number: the number stays its size beside it.
   const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(`:scope > :not(.${C.CORNER}):not(.${C.CODE_VIEW})`);
@@ -256,5 +258,26 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
   });
   show();
   component.cleanups.push(framework.subscribe(show), () => { menu.destroy(); button.destroy(); });
+  return component;
+};
+
+/**
+ * A playground drawn by a renderer other than its own markup (data-playground-renderer): three.js places its
+ * items in 3D (renderers/three.ts), loaded only for such a playground, once the page is idle. With reduced motion
+ * the server's flat scene stays.
+ */
+export const withRenderer = <T extends Parts>(component: T): T => {
+  const stage = component.element;
+  if (stage.dataset.playgroundRenderer !== 'three') return component;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return component;
+  // A scene needs room: on a narrow window its items stay in the flat layout (data-playground-min-width).
+  if (stage.getBoundingClientRect().width < Number(stage.dataset.playgroundMinWidth ?? 840)) return component;
+  let handle: { destroy(): void } | undefined;
+  let active = true;
+  const idle = (run: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 300));
+  idle(() => {
+    void import('./renderers/three').then(({ mountScene }) => { if (active) handle = mountScene(stage); });
+  });
+  component.cleanups.push(() => { active = false; handle?.destroy(); });
   return component;
 };

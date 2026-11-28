@@ -85,3 +85,23 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
 export function renderPlaygrounds(options: PlaygroundsOptions): string {
   return `<div class="playground-group${options.row ? ' playground-group--row' : ''}">${options.values.map(value => renderPlayground(options, value)).join('')}</div>`;
 }
+
+/** An item of a scene: its markup and where it sits (renderers/three.ts). */
+export interface PlaygroundSceneItem {
+  html: string;
+  /** From the scene's centre, in CSS pixels: x to the right, y down, z towards the viewer. */
+  at: readonly [number, number, number];
+  /** In degrees, around x, y and z. */
+  turn?: readonly [number, number, number];
+  /** Its drift's amplitude, in CSS pixels (default 8). */
+  float?: number;
+}
+
+/**
+ * A scene: items drawn in 3D by a renderer (three.js), rendered flat here, which is the first paint, the
+ * fallback, and what stays with reduced motion.
+ */
+export function renderPlaygroundScene(options: { label: string; renderer: 'three'; items: readonly PlaygroundSceneItem[]; class?: string }): string {
+  const items = options.items.map(item => `<div class="playground__item" data-scene-item data-at="${item.at.join(' ')}"${item.turn ? ` data-turn="${item.turn.join(' ')}"` : ''}${item.float !== undefined ? ` data-float="${item.float}"` : ''}>${item.html}</div>`).join('');
+  return `<div class="playground playground--scene${options.class ? ` ${options.class}` : ''}" data-playground-renderer="${options.renderer}" role="region" aria-label="${escape(options.label)}"><div class="playground__scene">${items}</div></div>`;
+}

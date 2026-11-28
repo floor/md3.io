@@ -1,7 +1,7 @@
 import { createBase, pipe, withEvents, withLifecycle } from 'material/core/compose';
 import { withAPI } from './api';
 import { createPlaygroundConfig, type PlaygroundConfig } from './config';
-import { withAdoptedElement, withCodeView, withFit, withFrameworkMenu, withMode, withOpenable, withTools } from './features';
+import { withAdoptedElement, withCodeView, withFit, withFrameworkMenu, withMode, withOpenable, withRenderer, withTools } from './features';
 import type { PlaygroundComponent, PlaygroundEvents } from './types';
 
 /**
@@ -25,6 +25,7 @@ const createPlayground = (config: PlaygroundConfig): PlaygroundComponent => {
     withMode(base),
     withCodeView(base),
     withFrameworkMenu(base),
+    withRenderer,
     withLifecycle(),
     withAPI,
   )(base) as PlaygroundComponent;

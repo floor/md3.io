@@ -711,3 +711,14 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* A layout's frame (components/playground) holds the Overview's contents: they fill its screen. */
 .playground__screen > .property-bottom { height: 100%; }
 .playground__screen > .property-map__photo { position: absolute; inset: 0; }
+
+/* The home page's scene (src/server/home-scene.ts): the Expressive components in 3D, as wide as the page. */
+.home-scene { height: 620px; margin: 8px 0 32px; }
+.home-scene .playground__item .catalog-visual { width: 300px; box-shadow: 0 12px 32px color-mix(in srgb, var(--mtrl-sys-color-shadow, #000) 18%, transparent); }
+/* Narrow, the scene stays flat (components/playground, withRenderer): one row that scrolls, card by card. */
+@media (max-width: 839px) {
+  .home-scene { height: auto; margin-inline: -16px; }
+  .home-scene .playground__scene { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px; gap: 16px; scrollbar-width: none; }
+  .home-scene .playground__item { flex: none; scroll-snap-align: center; }
+  .home-scene .playground__item .catalog-visual { width: min(300px, 78vw); }
+}
