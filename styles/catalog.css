@@ -764,3 +764,6 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
    focus keeps material's outline. */
 .mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]).mtrl-menu__item--selected { background-color: transparent; }
 .mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):is(:hover, .mtrl-menu__item--active)::before { opacity: 0; }
+/* The code view wraps its long lines: nothing runs off the block, no sideways scrollbar. */
+.property-code-view .property-code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
+.property-code-view .property-code code { white-space: inherit; }
