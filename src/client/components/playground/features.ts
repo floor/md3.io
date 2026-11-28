@@ -30,11 +30,7 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
  * (<button class="playground__tool …" data-icon>): the open button at the top left, the code at the top right,
  * the mode at the bottom left. The open button starts off when the server says so (its value shows open).
  */
-// material's icon button sizes, in CSS pixels: the framework menu is as wide as its button (playground.css).
-const BUTTON_WIDTHS = { xs: 32, s: 40, m: 56, l: 96, xl: 136 } as const;
-
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
-  component.element.style.setProperty('--playground-button-size', `${BUTTON_WIDTHS[config.buttonSize]}px`);
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn' : 'mode';
     const button = createIconButton({
@@ -317,8 +313,8 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
   const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
-  // The menu may open outside the block: it carries the buttons' size itself.
-  (menu as unknown as { element: HTMLElement }).element.style.setProperty('--playground-button-size', `${BUTTON_WIDTHS[config.buttonSize]}px`);
+  // The menu may open outside the block: it carries the block's button size (playground.css) itself.
+  (menu as unknown as { element: HTMLElement }).element.style.setProperty('--playground-button-size', getComputedStyle(component.element).getPropertyValue('--playground-button-size') || '28px');
   const show = () => {
     const id = current();
     button.icon.setIcon(logos.get(id)?.svg ?? '');

@@ -21,7 +21,11 @@
   /* The code view's font size (the owner, 2026-11-28): a page sets its own here. */
   --playground-code-size: 13px;
   /* How far the buttons sit from the block's edges (the owner, 2026-11-28: on the edge). */
-  --playground-edge: 6px; }
+  --playground-edge: 6px;
+  /* The buttons' size (the owner, 2026-11-28: slightly smaller than material's smallest, 32px). */
+  --playground-button-size: 28px; }
+.playground :is(.playground__tool, .playground__copy).mtrl-icon-button { width: var(--playground-button-size); height: var(--playground-button-size); min-width: 0; min-height: 0; padding: 0; }
+.playground :is(.playground__tool, .playground__copy).mtrl-icon-button :is(.mtrl-icon, svg) { width: calc(var(--playground-button-size) * 0.64); height: calc(var(--playground-button-size) * 0.64); }
 .playground > [hidden] { display: none !important; }
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
@@ -59,12 +63,12 @@
   padding: 44px 16px 16px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size) !important; line-height: 1.6; text-align: left;
   white-space: pre-wrap; overflow-wrap: anywhere; }
 .playground__code > .playground__source code { white-space: inherit; font-size: inherit !important; }
-.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + var(--playground-button-size, 32px) + 4px); z-index: 2; }
+.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + var(--playground-button-size) + 4px); z-index: 2; }
 /* The copy's acknowledgement: a check in the success colour (a page sets --playground-success), a cross in the error colour. */
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
 .playground__copy[data-state="failed"], .playground__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__copy[data-state] svg { fill: currentColor; }
-.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + 2 * (var(--playground-button-size, 32px) + 4px)); z-index: 2; }
+.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + 2 * (var(--playground-button-size) + 4px)); z-index: 2; }
 .playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
 
 /* ─── The framework menu (features.ts): logos only, as wide as its button ─────────────── */
