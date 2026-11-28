@@ -506,7 +506,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-dialog-screen .alarm-list__text strong { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
 .property-dialog-screen .alarm-list__text > span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-dialog-screen .alarm-list m-switch { flex: none; }
-.property-dialog-screen.is-dialog-closed > .property-dialog-screen__scrim, .property-dialog-screen.is-dialog-closed > .property-surface { display: none !important; }
+.property-dialog-screen > md3-catalog-dialog-glance.property-surface { top: 0 !important; zoom: 1; display: block !important; }
+/* Closed, the dialog's overlay has faded out: the screen under it takes the pointer again. */
+.property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
 .alarm-list__row:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
 .alarm-list__row:active { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 10%, transparent); }
 .alarm-list__row:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }

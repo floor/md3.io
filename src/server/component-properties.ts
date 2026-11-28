@@ -884,7 +884,8 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
       + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
-      + `</ul><div class="property-dialog-screen__scrim"></div>${surfaceOf('dialog', 'glance')}</div></div>`,
+      // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
+      + `</ul>${surfaceOf('dialog', 'glance')}</div></div>`,
     caption: 'An alarm\'s sound, chosen in a dialog over its settings: OK keeps the choice, Cancel leaves it; Alarm sound opens it again.', kind: 'dialog',
   },
   list: {

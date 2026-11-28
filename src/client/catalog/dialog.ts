@@ -16,8 +16,13 @@ import { define as defineSwitch } from './switch';
 registerStyles({
   'catalog-dialog': '.catalog-dialog{display:flex;justify-content:center}'
     // A non-modal dialog sits on a fixed overlay with a scrim: here it is in the flow, clear.
-    + '.catalog-dialog .mtrl-dialog__overlay{position:static!important;inset:auto!important;background:none!important;overflow:visible!important;display:flex!important;justify-content:center;align-items:center;padding:0!important}'
-    + '.catalog-dialog .mtrl-dialog{transform:none!important;translate:none!important;opacity:1!important;margin:0!important;width:300px}'
+    + '.catalog-dialog:not(.catalog-dialog--scene) .mtrl-dialog__overlay{position:static!important;inset:auto!important;background:none!important;overflow:visible!important;display:flex!important;justify-content:center;align-items:center;padding:0!important}'
+    + '.catalog-dialog:not(.catalog-dialog--scene) .mtrl-dialog{transform:none!important;translate:none!important;opacity:1!important;margin:0!important;width:300px}'
+    // The glance's dialog is a real one over its screen: its overlay is the screen's scrim, and it opens and
+    // closes with material's own transitions.
+    + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
+    + '.catalog-dialog--scene .mtrl-dialog__overlay{position:absolute;padding:16px}'
+    + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;zoom:0.85}'
     + '.catalog-dialog .mtrl-radios{padding-block:8px}'
     // A property section's dialog keeps its own width (its size).
     // A property section's dialog takes material's own width for its size, out of a 600px container.
@@ -35,7 +40,7 @@ const labelOf = (value: string | null) => choices.find(choice => choice.value ==
 
 const dialogSurface = (config: { size?: string; divider?: boolean; scene?: boolean } = {}, sized = false) => () => {
   const host = document.createElement('div');
-  host.className = sized ? 'catalog-dialog catalog-dialog--sized' : 'catalog-dialog';
+  host.className = sized ? 'catalog-dialog catalog-dialog--sized' : config.scene ? 'catalog-dialog catalog-dialog--scene' : 'catalog-dialog';
   let active = true;
   let timer = 0;
   let current: { destroy: () => void } | undefined;
