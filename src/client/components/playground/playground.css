@@ -131,5 +131,5 @@
    size it, makes it thin (set only there: the standard properties would turn the 2px one off in Chromium). */
 .playground__code > .playground__source::-webkit-scrollbar { width: 2px; height: 2px; }
 .playground__code > .playground__source::-webkit-scrollbar-track { background: transparent; }
-.playground__code > .playground__source::-webkit-scrollbar-thumb { border-radius: 1px; background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 40%, transparent); }
-@supports not selector(::-webkit-scrollbar) { .playground__code > .playground__source { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 40%, transparent) transparent; } }
+.playground__code > .playground__source::-webkit-scrollbar-thumb { border-radius: 1px; background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 50%, transparent); }
+@supports not selector(::-webkit-scrollbar) { .playground__code > .playground__source { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 50%, transparent) transparent; } }
