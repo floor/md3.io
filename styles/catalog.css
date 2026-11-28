@@ -619,8 +619,13 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-sheet-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
 .property-shop { padding: 16px 24px; }
 .property-shop h3, .md .property-shop h3 { margin: 0 0 8px; font-size: 20px; font-weight: 400; }
-.property-shop ul { margin: 0; padding: 0; list-style: none; max-width: 300px; }
-.property-shop li { padding: 12px 0; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant); font-size: 14px; }
+.property-shop ul { margin: 0 -24px; padding: 0; list-style: none; }
+/* Two-line list items, as M3's: 16px body-large, the supporting text 14px under it. */
+.property-shop li { display: grid; padding: 8px 24px; min-height: 56px; box-sizing: border-box; align-content: center; font: 400 16px/24px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-shop li > span + span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+/* Beside a standard sheet (220px), the page keeps clear of it. */
+.property-shop--beside-end { margin-inline-end: 220px; }
+.property-shop--beside-start { margin-inline-start: 220px; }
 .property-shop__filters { display: grid; gap: 4px; }
 .property-device--map { width: 300px; height: 540px; }
 .property-map { position: relative; transform: translateZ(0); overflow: hidden; }
@@ -653,7 +658,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-sheet-row svg, .property-sheet-cell svg { width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .property-sheet-cell, .property-sheet-person { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; border: 0; border-radius: 12px; background: none; color: var(--mtrl-sys-color-on-surface); font: 400 13px/18px Roboto, sans-serif; cursor: pointer; }
-.property-sheet-divider { border: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant); margin: 12px 0; }
+.property-sheet-divider { height: 1px; background: var(--mtrl-sys-color-outline-variant); margin: 12px 0; }
 .property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 .property-sheet-people { display: grid; grid-template-columns: repeat(5, 1fr); }
 .property-sheet-person img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }

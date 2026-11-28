@@ -375,10 +375,13 @@ const bottomSheet = (attrs: Attributes) => screen(`<div class="property-sheet-pa
 // scrim a modal sheet has, drawn in the screen.
 const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidden="true"></div>';
 // The side sheet's scene: a shop's lamps, the sheet its filters; the bottom sheet's, a city and a place in it.
-const shopPage = `<div class="property-shop"><h3>Lamps</h3><ul>${['Arc floor lamp · €189', 'Linen table lamp · €69', 'Brass reading lamp · €119', 'Paper pendant · €45'].map(item => `<li>${item}</li>`).join('')}</ul></div>`;
+// The shop's lamps, a two-line list as M3's: the name, the price under it. Beside a standard sheet, the page
+// keeps clear of it (at the end or the start); a modal one lies over it.
+const lamps = [['Arc floor lamp', '€189'], ['Linen table lamp', '€69'], ['Brass reading lamp', '€119'], ['Paper pendant', '€45']];
+const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3><ul>${lamps.map(([name, price]) => `<li><span>${name}</span><span>${price}</span></li>`).join('')}</ul></div>`;
 const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
 // data-playground-surface: the property block follows the sheet's open attribute (components/playground).
-const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
+const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage(modal ? "" : String(attrs.position ?? "end"))}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
 // A sheet value's code: the factory's options for what the figure shows.
 const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
 const bottomCode = (options: Record<string, unknown>) => ({ config: { title: 'Ristorante Lumen', peekHeight: 196, ...options } });
@@ -396,14 +399,14 @@ const phoneSheet = (photo: string, alt: string, content: string, handle = true) 
 // A phone's bottom sheet without its phone: the layout draws the frame (data/overview/bottom-sheet.json).
 const sheetOnPhoto = (photo: string, alt: string, content: string, handle = true) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
   + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content) + '</div>';
-const musicContent = `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><hr class="property-sheet-divider">`
+const musicContent = `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><div class="property-sheet-divider" role="separator"></div>`
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
 const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
-  + `<hr class="property-sheet-divider"><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`;
-const musicSheet = () => phoneSheet('https://picsum.photos/id/145/840/520', 'Album art', `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><hr class="property-sheet-divider">`
+  + `<div class="property-sheet-divider" role="separator"></div><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`;
+const musicSheet = () => phoneSheet('https://picsum.photos/id/145/840/520', 'Album art', `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><div class="property-sheet-divider" role="separator"></div>`
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]), false);
 const photoSheet = () => phoneSheet('https://picsum.photos/id/1011/840/520', 'Photos', sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
-  + `<hr class="property-sheet-divider"><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`);
+  + `<div class="property-sheet-divider" role="separator"></div><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`);
 // Sheets in property blocks (components/playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
@@ -659,10 +662,12 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // A snackbar, live in place (src/shared/content/snackbar-properties.ts).
   snackbar: (_, settings) => { const { markup, config } = snack(String(settings.surface), '', ''); return { markup, config }; },
   // A shop's lamps, the side sheet its filters.
-  'shop-side-sheet': (_, settings) => ({ markup: `${shopPage}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
+  'shop-side-sheet': (_, settings) => ({ markup: `${shopPage(settings.modal ? '' : String(settings.position ?? 'end'))}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
     position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
   // A city's photo, the bottom sheet a restaurant in it.
-  'restaurant-bottom-sheet': (_, settings) => ({ markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen', 'peek-height': 196,
+  'restaurant-bottom-sheet': (_, settings) => ({ markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen',
+    // Without its handle the sheet starts 18px higher (24px of room for the handle's 42px, less its spacing): the same peek shows the same.
+    'peek-height': settings.dragHandle === false ? 172 : 196,
     ...(settings.expanded ? { expanded: true } : {}), ...(settings.dragHandle === false ? { 'no-drag-handle': true } : {}) }, place()) }),
   'music-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, false) }),
   'photos-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent()) }),
@@ -767,7 +772,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>At the end edge, or the start, in the reading direction.</li>'
       + '<li>Modal, it keeps focus inside, and Escape or the scrim closes it.</li></ul>',
     // As M3's figure (the owner's reference, 2026-11-26): a tablet's corner, the page under a scrim, a modal sheet.
-    stage: `<div class="property-corner"><div class="property-corner__screen">${shopPage}${scrim}`
+    stage: `<div class="property-corner"><div class="property-corner__screen">${shopPage()}${scrim}`
       + m('side-sheet', { open: true, headline: 'Filters', width: 260, position: 'end' }, filters()) + '</div></div>',
     caption: 'A shop\'s filters in a modal side sheet, over its results under a scrim.', kind: 'side-sheet',
   },
@@ -1126,6 +1131,7 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   'bottom-sheet': { bugs: [
     'At full height the sheet reaches the top of the window, where the M3 website keeps 56dp of clearance (72dp on compact windows).',
     'On a window just over 640px wide the sheet keeps 30px on each side, where the M3 website asks for at least 56dp.',
+    'Without its drag handle the sheet keeps no space at its top: the headline, or the content, touches the top edge.',
   ] },
   dialog: { bugs: ['The medium and large dialogs share one maximum width, 560px, so large is no wider than medium.'] },
   timepicker: { bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
