@@ -29,13 +29,17 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
  * (<button class="playground__tool …" data-icon>): the open button at the top left, the code at the top right,
  * the mode at the bottom left. The open button starts off when the server says so (its value shows open).
  */
+// material's icon button sizes, in CSS pixels: the framework menu is as wide as its button (playground.css).
+const BUTTON_WIDTHS = { xs: 32, s: 40, m: 56, l: 96, xl: 136 } as const;
+
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
+  component.element.style.setProperty('--playground-button-size', `${BUTTON_WIDTHS[config.buttonSize]}px`);
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
       // The open button is the block's main action: tonal (the owner, 2026-11-28); the others standard.
-      variant: kind === 'open' ? 'tonal' : 'standard', toggle: kind === 'code' || kind === 'turn', class: placeholder.className, disabled: placeholder.disabled,
+      variant: kind === 'open' ? 'tonal' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn', class: placeholder.className, disabled: placeholder.disabled,
     });
     for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps']) {
       const value = placeholder.getAttribute(name);
@@ -257,7 +261,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
  * a moment with a check in the success colour (--playground-success), or a cross in the error colour.
  */
 function createCopy(config: ResolvedPlaygroundConfig, text: () => string) {
-  const button = createIconButton({ icon: config.icons.copy, ariaLabel: 'Copy code', variant: 'standard', class: `${C.COPY} ${C.REVEAL}` });
+  const button = createIconButton({ icon: config.icons.copy, ariaLabel: 'Copy code', variant: 'standard', size: config.buttonSize, class: `${C.COPY} ${C.REVEAL}` });
   const element = button.element;
   let reset: ReturnType<typeof setTimeout> | undefined;
   const settle = () => { button.icon.setIcon(config.icons.copy); delete element.dataset.state; element.setAttribute('aria-label', 'Copy code'); };
@@ -285,10 +289,12 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
   const logos = new Map([...placeholder.parentElement!.querySelectorAll<HTMLElement>(`.${C.FRAMEWORKS} > [data-framework]`)]
     .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML }]));
   const current = () => (logos.has(framework.get()) ? framework.get() : [...logos.keys()][0] ?? '');
-  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', class: placeholder.className });
+  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.buttonSize, class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
   const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
+  // The menu may open outside the block: it carries the buttons' size itself.
+  (menu as unknown as { element: HTMLElement }).element.style.setProperty('--playground-button-size', `${BUTTON_WIDTHS[config.buttonSize]}px`);
   const show = () => {
     const id = current();
     button.icon.setIcon(logos.get(id)?.svg ?? '');

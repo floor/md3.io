@@ -48,7 +48,7 @@
 
 /* ─── Code view: the code in the value's place, filling the block, in the site's mode ───── */
 .playground.playground--code { overflow: hidden; }
-.playground.playground--code > .property-value, .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode) { display: none; }
+.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode) { display: none; }
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
@@ -64,7 +64,7 @@
 .playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
 
 /* ─── The framework menu (features.ts): logos only, as wide as its button ─────────────── */
-.playground__framework-menu.mtrl-menu { min-width: 0; width: 40px; max-width: 40px; }
+.playground__framework-menu.mtrl-menu { min-width: 0; width: var(--playground-button-size, 40px); max-width: var(--playground-button-size, 40px); }
 .playground__framework-menu .mtrl-menu__item { min-width: 0; padding-inline: 0; justify-content: center; }
 .playground__framework-menu .mtrl-menu__item-content { justify-content: center; }
 .playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 0; }

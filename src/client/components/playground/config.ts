@@ -31,11 +31,13 @@ export interface PlaygroundConfig {
   appearance?: AppearanceAdapter;
   /** How long the copy button acknowledges (default 1600 ms). */
   acknowledge?: number;
+  /** The icon buttons' size, material's (default 'xs', the owner, 2026-11-28: small buttons). */
+  buttonSize?: 'xs' | 's' | 'm' | 'l' | 'xl';
   rippleConfig?: RippleConfig;
   componentName?: string;
 }
 
-export type ResolvedPlaygroundConfig = Required<Pick<PlaygroundConfig, 'copy' | 'framework' | 'appearance' | 'acknowledge'>> & PlaygroundConfig;
+export type ResolvedPlaygroundConfig = Required<Pick<PlaygroundConfig, 'copy' | 'framework' | 'appearance' | 'acknowledge' | 'buttonSize'>> & PlaygroundConfig;
 
 export const createPlaygroundConfig = (config: PlaygroundConfig): ResolvedPlaygroundConfig => ({
   rippleConfig: { duration: 400 },
@@ -44,5 +46,6 @@ export const createPlaygroundConfig = (config: PlaygroundConfig): ResolvedPlaygr
   framework: rootFramework(),
   appearance: rootAppearance(),
   acknowledge: 1600,
+  buttonSize: 'xs',
   ...config,
 });
