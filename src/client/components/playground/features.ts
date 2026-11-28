@@ -264,17 +264,16 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
 /**
  * A playground with a side view (data-playground-renderer="three"): its turn button turns the flat scene a
  * quarter turn in 3D to show its items' layers at their elevation, and back (renderers/three.ts). three.js loads
- * on the first press only; until then nothing on the page is 3D. With reduced motion the turn is instant.
+ * on the first press only; until then nothing on the page is 3D. The view switches at once, with no transition.
  */
 export const withRenderer = <T extends Parts>(component: T): T => {
   const stage = component.element;
   if (stage.dataset.playgroundRenderer !== 'three') return component;
   const button = component.tools.turn;
   if (!button) return component;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let handle: Promise<import('./renderers/three').SceneHandle> | undefined;
   const onClick = async () => {
-    handle ??= import('./renderers/three').then(({ mountScene }) => mountScene(stage, still ? { duration: 0 } : {}));
+    handle ??= import('./renderers/three').then(({ mountScene }) => mountScene(stage));
     const scene = await handle;
     const side = !scene.isSide();
     button.element.setAttribute('aria-pressed', String(side));

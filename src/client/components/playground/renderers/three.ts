@@ -16,7 +16,7 @@ export interface SceneOptions {
   side?: number;
   /** How far an item's layers stand apart in the side view, in CSS pixels (default 160). */
   explode?: number;
-  /** How long a turn takes, in milliseconds (default 900). */
+  /** How long a turn takes, in milliseconds (default 0: the view switches at once, the owner, 2026-11-28). */
   duration?: number;
 }
 
@@ -34,7 +34,7 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
   const items = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')];
   const sideAngle = MathUtils.degToRad(options.side ?? 88);
   const explodeBy = options.explode ?? 160;
-  const duration = options.duration ?? 900;
+  const duration = options.duration ?? 0;
 
   // Built on the first turn, taken down once the scene is flat again.
   let three: { scene: Scene; camera: OrthographicCamera; renderer: CSS3DRenderer; slots: Comment[] } | null = null;
@@ -91,8 +91,10 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
     for (const { item, card, first, second } of layers) {
       item.style.transformStyle = open ? 'preserve-3d' : '';
       if (card) Object.assign(card.style, { transformStyle: open ? 'preserve-3d' : '', overflow: open ? 'visible' : '', contain: open ? 'none' : '' });
-      for (const layer of first) Object.assign(layer.style, { transformStyle: open ? 'preserve-3d' : '', transform: open ? `translateZ(${amount * explodeBy}px)` : '' });
-      for (const layer of second) layer.style.transform = open ? `translateZ(${amount * explodeBy * 0.5}px)` : '';
+      // The `translate` property, not `transform`: a component that animates its own transform (a circular
+      // progress indicator spins) keeps its motion and still stands at its elevation.
+      for (const layer of first) Object.assign(layer.style, { transformStyle: open ? 'preserve-3d' : '', translate: open ? `0 0 ${amount * explodeBy}px` : '' });
+      for (const layer of second) layer.style.translate = open ? `0 0 ${amount * explodeBy * 0.5}px` : '';
     }
   };
 
