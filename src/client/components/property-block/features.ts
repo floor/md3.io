@@ -106,6 +106,36 @@ export const withOpenable = <T extends Parts>(component: T): T & { openValue(): 
 };
 
 /**
+ * The content keeps its width: a figure wider than its block (a phone's screen in a row of two) is zoomed down
+ * to fit, never the page made wider (the owner, 2026-11-28). Room is kept on each side for the icon buttons.
+ */
+export const withFit = <T extends Parts>(component: T): T => {
+  const block = component.element;
+  const value = block.querySelector<HTMLElement>(`:scope > .${C.VALUE}`);
+  // The figure's content, not its number: the number stays its size beside it.
+  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(`:scope > :not(.${C.TOOL}):not(.${C.CODE_VIEW})`);
+  if (!content) return component;
+  // The buttons sit in the corners, above and below a figure that is centred: a little room on each side.
+  const SIDE_ROOM = 8;
+  let frame = 0;
+  const fit = () => {
+    frame = 0;
+    content.style.zoom = '';
+    const style = getComputedStyle(block);
+    const natural = content.getBoundingClientRect().width;
+    // What the figure adds beside its content: the number's column and the gap (its grid's first track).
+    const grid = value ? getComputedStyle(value) : null;
+    const around = grid ? (parseFloat(grid.gridTemplateColumns.split(' ')[0] ?? '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
+    const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
+    if (natural > room && room > 0) content.style.zoom = String(Math.max(0.5, room / natural));
+  };
+  const observer = new ResizeObserver(() => { if (!frame) frame = requestAnimationFrame(fit); });
+  observer.observe(block);
+  component.cleanups.push(() => { observer.disconnect(); cancelAnimationFrame(frame); });
+  return component;
+};
+
+/**
  * The block's own light or dark mode, on the page's theme: the theme sheets' selectors are attributes, so
  * material's colours follow on the block alone. The button names the mode it switches to.
  */

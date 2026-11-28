@@ -1,7 +1,7 @@
 import { createBase, pipe, withEvents, withLifecycle } from 'material/core/compose';
 import { withAPI } from './api';
 import { createPropertyBlockConfig, type PropertyBlockConfig } from './config';
-import { withAdoptedElement, withCodeView, withFrameworkMenu, withMode, withOpenable, withTools } from './features';
+import { withAdoptedElement, withCodeView, withFit, withFrameworkMenu, withMode, withOpenable, withTools } from './features';
 import type { PropertyBlockComponent, PropertyBlockEvents } from './types';
 
 /**
@@ -20,6 +20,7 @@ const createPropertyBlock = (config: PropertyBlockConfig): PropertyBlockComponen
     withEvents<PropertyBlockEvents>(),
     withAdoptedElement(base),
     withTools,
+    withFit,
     withOpenable,
     withMode,
     withCodeView,

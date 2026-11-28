@@ -3,19 +3,21 @@
    (the owner, 2026-11-28). Material's ripple comes from every page's sheet (css.ts, mtrl-ripple). */
 
 /* ─── Blocks: one under the other, touching; side by side in a row ───────── */
-.property-stages { display: grid; gap: 0; }
+/* The blocks' outer corners, as every other stage on the Overview (styles/catalog.css): material's medium corner. */
+.property-stages { display: grid; gap: 0; --property-corner: var(--mtrl-sys-shape-corner-medium, 12px); }
 .property-stages > .catalog-visual.property-stage { border-radius: 0; }
-.property-stages > .catalog-visual.property-stage:first-child { border-radius: 28px 28px 0 0; }
-.property-stages > .catalog-visual.property-stage:last-child { border-radius: 0 0 28px 28px; }
-.property-stages > .catalog-visual.property-stage:only-child { border-radius: 28px; }
+.property-stages > .catalog-visual.property-stage:first-child { border-radius: var(--property-corner) var(--property-corner) 0 0; }
+.property-stages > .catalog-visual.property-stage:last-child { border-radius: 0 0 var(--property-corner) var(--property-corner); }
+.property-stages > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
 @media (min-width: 840px) {
-  .property-stages--row { grid-auto-flow: column; grid-auto-columns: 1fr; }
-  .property-stages--row > .catalog-visual.property-stage:first-child { border-radius: 28px 0 0 28px; }
-  .property-stages--row > .catalog-visual.property-stage:last-child { border-radius: 0 28px 28px 0; }
-  .property-stages--row > .catalog-visual.property-stage:only-child { border-radius: 28px; }
-  .property-stages--row .property-value { grid-template-columns: 2.5em auto; }
+  /* The row shares the content's width, never more: a figure wider than its block is zoomed (features.ts, withFit). */
+  .property-stages--row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .property-stages--row > .catalog-visual.property-stage:first-child { border-radius: var(--property-corner) 0 0 var(--property-corner); }
+  .property-stages--row > .catalog-visual.property-stage:last-child { border-radius: 0 var(--property-corner) var(--property-corner) 0; }
+  .property-stages--row > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
+  .property-stages--row > .property-stage--apart .property-value { grid-template-columns: 2.5em auto; }
 }
-.property-stage--apart { position: relative; }
+.property-stage--apart { position: relative; min-width: 0; }
 .property-stage--apart > [hidden] { display: none !important; }
 /* The number beside the value. */
 .property-stage--apart .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }

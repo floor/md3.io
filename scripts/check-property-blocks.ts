@@ -31,7 +31,7 @@ try {
 
   // Corners: the column's outside only; the Dividers row side by side.
   const radii = await blocks.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderRadius));
-  assert(JSON.stringify(radii) === JSON.stringify(['28px 28px 0px 0px', '0px', '0px 0px 28px 28px']), `Size's corners: ${radii}`);
+  assert(JSON.stringify(radii) === JSON.stringify(['12px 12px 0px 0px', '0px', '0px 0px 12px 12px']), `Size's corners: ${radii}`);
   const row = await page.locator('.property-stages--row .property-stage--apart').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
   assert(row.length === 2 && row[0] === row[1], `Dividers side by side: ${row}`);
 
