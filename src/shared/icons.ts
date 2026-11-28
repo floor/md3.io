@@ -63,6 +63,8 @@ import undo from '../../icons/undo.svg' with { type: 'text' };
 import videocamOff from '../../icons/videocam_off.svg' with { type: 'text' };
 import alarm from '../../icons/alarm.svg' with { type: 'text' };
 import code from '../../icons/code.svg' with { type: 'text' };
+import filterList from '../../icons/filter_list.svg' with { type: 'text' };
+import expandLess from '../../icons/expand_less.svg' with { type: 'text' };
 import bluetooth from '../../icons/bluetooth.svg' with { type: 'text' };
 import link from '../../icons/link.svg' with { type: 'text' };
 import wifi from '../../icons/wifi.svg' with { type: 'text' };
@@ -199,6 +201,8 @@ export const symbols = {
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: trim(alarm),
   code: trim(code),
+  filterList: trim(filterList),
+  expandLess: trim(expandLess),
   bluetooth: trim(bluetooth),
   link: trim(link),
   wifi: trim(wifi),
@@ -336,6 +340,8 @@ const files: Record<keyof typeof symbols, string> = {
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: 'alarm',
   code: 'code',
+  filterList: 'filter_list',
+  expandLess: 'expand_less',
   bluetooth: 'bluetooth',
   link: 'link',
   wifi: 'wifi',

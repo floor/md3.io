@@ -702,3 +702,6 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
 .catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
+/* A closed sheet's scrim goes with it (components/property-block follows the sheet's open attribute). */
+.property-sheet-scrim { transition: opacity 200ms linear; }
+.property-screen:has([data-surface]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }

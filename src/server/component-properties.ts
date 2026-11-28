@@ -11,6 +11,7 @@ import { highlightCode } from './content';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
 import { MENU_PROPERTIES } from '../shared/content/menu-properties';
+import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
 import { nameIcons } from '../shared/icon-code';
 import { frameworkLogo } from './playground-panel';
 import { renderPropertyBlocks, type PropertyBlockTools } from '../client/components/property-block/render';
@@ -374,43 +375,56 @@ const sideSheet = (position: string) => screen(`<div class="property-sheet-page"
 const bottomSheet = (attrs: Attributes) => screen(`<div class="property-sheet-page">Page content</div>` + m('bottom-sheet', { open: true, headline: 'Plan your visit', ...attrs }, sheetText), 'sheet');
 // A modal sheet opens in the top layer, over the whole page: its figure is the sheet in place with the
 // scrim a modal sheet has, drawn in the screen.
-const scrim = '<div class="property-sheet-scrim" aria-hidden="true"></div>';
+const scrim = '<div class="property-sheet-scrim" data-surface-scrim aria-hidden="true"></div>';
 // The side sheet's scene: a shop's lamps, the sheet its filters; the bottom sheet's, a city and a place in it.
 const shopPage = `<div class="property-shop"><h3>Lamps</h3><ul>${['Arc floor lamp · €189', 'Linen table lamp · €69', 'Brass reading lamp · €119', 'Paper pendant · €45'].map(item => `<li>${item}</li>`).join('')}</ul></div>`;
 const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
-const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage}${modal ? scrim : ''}` + m('side-sheet', { open: true, headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
+// data-surface: the property block follows the sheet's open attribute (components/property-block).
+const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-surface': true, headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
+// A sheet value's code: the factory's options for what the figure shows.
+const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
+const bottomCode = (options: Record<string, unknown>) => ({ config: { title: 'Ristorante Lumen', peekHeight: 196, ...options } });
 const cityPage = '<img class="property-map__photo" src="https://picsum.photos/id/1067/840/600" alt="" width="420" height="300">';
 const place = () => `<p class="property-sheet__text">Italian · 400 m · Open until 23:00</p><div class="property-map__actions">${m('button', { variant: 'filled', icon: symbols.schedule }, 'Book')}${m('button', { variant: 'tonal', icon: symbols.share }, 'Share')}</div>`
   + '<p class="property-sheet__text property-sheet__more">Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>';
-const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
+const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-surface': true, headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
 // Bottom sheet content, as M3's figures: actions as a list with icons, or as a grid, a divider between kinds.
 const sheetRows = (rows: [string, string][]) => `<div class="property-sheet-rows" role="group" aria-label="Actions">${rows.map(([label, icon]) => `<button type="button" class="property-sheet-row">${icon}<span>${label}</span></button>`).join('')}</div>`;
 const sheetGrid = (cells: [string, string][]) => `<div class="property-sheet-grid" role="group" aria-label="Actions">${cells.map(([label, icon]) => `<button type="button" class="property-sheet-cell">${icon}<span>${label}</span></button>`).join('')}</div>`;
 const people = [['Ada Vale', 64], ['Sam Holt', 91], ['Lee Chen', 177], ['Rosa Diaz', 338], ['Tom Reyes', 1005]] as const;
 const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
-  + m('bottom-sheet', { open: true, expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
+  + m('bottom-sheet', { open: true, 'data-surface': true, expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
   + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
 const musicSheet = () => phoneSheet('https://picsum.photos/id/145/840/520', 'Album art', `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><hr class="property-sheet-divider">`
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]), false);
 const photoSheet = () => phoneSheet('https://picsum.photos/id/1011/840/520', 'Photos', sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
   + `<hr class="property-sheet-divider"><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`);
+// Sheets in property blocks (components/property-block): each closes as itself (its close button, its scrim,
+// Escape), and the block's button opens it again.
 const sideSheetSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.',
-    values: [{ label: 'standard', name: 'Standard', markup: sideOf({ position: 'end' }) }, { label: 'modal', name: 'Modal, over a scrim', markup: sideOf({ position: 'end' }, true) }] },
+    values: [{ label: 'standard', name: 'Standard', markup: sideOf({ position: 'end' }), ...sideCode({ position: 'end' }) },
+      { label: 'modal', name: 'Modal, over a scrim', markup: sideOf({ position: 'end' }, true), ...sideCode({ variant: 'modal', position: 'end' }) }], apart: true, row: true, tools: { open: 'filterList' } },
   { key: 'position', title: 'Position', text: 'The edge it docks to, in the reading direction: the end, or the start.',
-    values: [{ label: 'end', name: 'End', markup: sideOf({ position: 'end' }) }, { label: 'start', name: 'Start', markup: sideOf({ position: 'start' }) }] },
+    values: [{ label: 'end', name: 'End', markup: sideOf({ position: 'end' }), ...sideCode({ position: 'end' }) },
+      { label: 'start', name: 'Start', markup: sideOf({ position: 'start' }), ...sideCode({ position: 'start' }) }], apart: true, row: true, tools: { open: 'filterList' } },
   { key: 'close', title: 'Close button', text: 'A close button in its header, or none where the sheet stays open.',
-    values: [{ label: 'on', name: 'With a close button', markup: sideOf({ position: 'end' }) }, { label: 'off', name: 'Without', markup: sideOf({ position: 'end', 'no-close-button': true }) }] },
+    values: [{ label: 'on', name: 'With a close button', markup: sideOf({ position: 'end' }), ...sideCode({ position: 'end' }) },
+      { label: 'off', name: 'Without', markup: sideOf({ position: 'end', 'no-close-button': true }), ...sideCode({ position: 'end', closeButton: false }) }], apart: true, row: true, tools: { open: 'filterList' } },
 ];
 const bottomSheetSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.',
-    values: [{ label: 'standard', name: 'Standard', markup: bottomOf({}) }, { label: 'modal', name: 'Modal, over a scrim', markup: bottomOf({}, true) }] },
+    values: [{ label: 'standard', name: 'Standard', markup: bottomOf({}), ...bottomCode({}) },
+      { label: 'modal', name: 'Modal, over a scrim', markup: bottomOf({}, true), ...bottomCode({ variant: 'modal' }) }], apart: true, row: true, tools: { open: 'expandLess' } },
   { key: 'state', title: 'Height', text: 'Partly open, at its peek height; or expanded, dragged up or opened from its handle.',
-    values: [{ label: 'partial', name: 'Partly open, at its peek height', markup: bottomOf({}) }, { label: 'expanded', name: 'Expanded', markup: bottomOf({ expanded: true }) }] },
+    values: [{ label: 'partial', name: 'Partly open, at its peek height', markup: bottomOf({}), ...bottomCode({}) },
+      { label: 'expanded', name: 'Expanded', markup: bottomOf({ expanded: true }), ...bottomCode({}) }], apart: true, row: true, tools: { open: 'expandLess' } },
   { key: 'content', title: 'Content', text: 'Actions as a list with icons, or as a grid; a divider sets apart kinds of content.',
-    values: [{ label: 'list', name: 'A list with icons', markup: musicSheet() }, { label: 'grid', name: 'A grid, and a divider', markup: photoSheet() }] },
+    values: [{ label: 'list', name: 'A list with icons', markup: musicSheet(), config: { ariaLabel: 'Album art', dragHandle: false } },
+      { label: 'grid', name: 'A grid, and a divider', markup: photoSheet(), config: { ariaLabel: 'Photos' } }], apart: true, row: true, tools: { open: 'expandLess' } },
   { key: 'drag-handle', title: 'Drag handle', text: 'The handle at its top: a button, and the way to drag it taller or shorter.',
-    values: [{ label: 'on', name: 'With the handle', markup: bottomOf({}) }, { label: 'off', name: 'Without', markup: bottomOf({ 'no-drag-handle': true }) }] },
+    values: [{ label: 'on', name: 'With the handle', markup: bottomOf({}), ...bottomCode({}) },
+      { label: 'off', name: 'Without', markup: bottomOf({ 'no-drag-handle': true }), ...bottomCode({ dragHandle: false }) }], apart: true, row: true, tools: { open: 'expandLess' } },
 ];
 
 // Full-screen fills a phone's screen, in portrait, and scrolls vertically (the carousel's document).
@@ -636,12 +650,17 @@ const searchSections: PropertySection[] = [
     values: [{ label: 'enabled', name: 'Enabled', markup: searchOf({ 'leading-icon': symbols.search }) }, { label: 'disabled', name: 'Disabled', markup: searchOf({ 'leading-icon': symbols.search, disabled: true }) }], stack: true },
 ];
 
-// Snackbar: each figure the real snackbar, in place at a phone's width (src/client/catalog/snackbar.ts).
-const snack = (suffix: string) => `<div class="property-snackbar">${surfaceOf('snackbar', suffix)}</div>`;
+// Snackbar: each figure the real snackbar, in place at a phone's width (src/client/catalog/snackbar.ts), in a
+// property block: its action or close button closes it, the block's button shows it again. A message alone has
+// nothing that closes it, so no button to show it again.
+const snack = (suffix: string, label: string, name: string, closes = true) => ({
+  label, name, markup: `<div class="property-snackbar">${surfaceOf('snackbar', suffix)}</div>`,
+  config: { ...SNACKBAR_PROPERTIES[suffix]! } as Record<string, unknown>, ...(closes ? {} : { tools: { open: '' } }),
+});
 const snackbarSections: PropertySection[] = [
   { key: 'content', title: 'Content', text: 'A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.',
-    values: [{ label: 'message', name: 'A message', markup: snack('content-message') }, { label: 'action', name: 'With an action', markup: snack('content-action') },
-      { label: 'close', name: 'With a close button', markup: snack('content-close') }, { label: 'long', name: 'Two lines, an action and a close button', markup: snack('content-long') }], stack: true },
+    values: [snack('content-message', 'message', 'A message', false), snack('content-action', 'action', 'With an action'),
+      snack('content-close', 'close', 'With a close button'), snack('content-long', 'long', 'Two lines, an action and a close button')], apart: true, tools: { open: 'notifications' } },
 ];
 
 // Tooltip: the real tooltips, shown in place by their targets (src/client/catalog/tooltip.ts).

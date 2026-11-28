@@ -64,19 +64,44 @@ const setDisabled = (button: IconButton | undefined, disabled: boolean) => {
 export const withOpenable = <T extends Parts>(component: T): T & { openValue(): void } => {
   const block = component.element;
   const surface = () => block.querySelector<HTMLElement>(`.${C.SURFACE}`);
-  const onState = (event: Event) => {
-    const { open } = (event as CustomEvent<SurfaceState>).detail;
+  // A material element shown as itself (<m-side-sheet data-surface open>): its open attribute is its state,
+  // and setting it opens it again; no code of its own.
+  const element = block.querySelector<HTMLElement>(`[${C.ELEMENT_SURFACE}]`);
+  const state = (open: boolean, focused: boolean) => {
     if (!open) {
       block.style.minHeight = `${block.getBoundingClientRect().height}px`;
-      const focused = surface()?.shadowRoot?.activeElement ?? (surface()?.contains(document.activeElement) ? document.activeElement : null);
       setDisabled(component.tools.open, false);
       if (focused) component.tools.open?.element.focus({ preventScroll: true });
     } else setDisabled(component.tools.open, true);
   };
+  const onState = (event: Event) => {
+    const { open } = (event as CustomEvent<SurfaceState>).detail;
+    const inside = surface()?.shadowRoot?.activeElement ?? (surface()?.contains(document.activeElement) ? document.activeElement : null);
+    state(open, !!inside);
+  };
   block.addEventListener(SURFACE_EVENTS.STATE, onState);
-  const onOpen = () => surface()?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+  let observer: MutationObserver | undefined;
+  if (element) {
+    let open = element.hasAttribute('open');
+    observer = new MutationObserver(() => {
+      if (element.hasAttribute('open') === open) return;
+      open = !open;
+      state(open, element.contains(document.activeElement) || document.activeElement === document.body);
+    });
+    observer.observe(element, { attributes: true, attributeFilter: ['open'] });
+  }
+  // A modal figure's scrim, drawn beside the element (data-surface-scrim): a press on it closes the element, as
+  // a modal sheet's scrim does.
+  const scrim = element ? block.querySelector<HTMLElement>(`[${C.ELEMENT_SCRIM}]`) : null;
+  const onScrim = () => element?.removeAttribute('open');
+  scrim?.addEventListener('click', onScrim);
+  component.cleanups.push(() => scrim?.removeEventListener('click', onScrim));
+  const onOpen = () => {
+    if (element) element.setAttribute('open', '');
+    else surface()?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+  };
   component.tools.open?.element.addEventListener('click', onOpen);
-  component.cleanups.push(() => { block.removeEventListener(SURFACE_EVENTS.STATE, onState); component.tools.open?.element.removeEventListener('click', onOpen); });
+  component.cleanups.push(() => { observer?.disconnect(); block.removeEventListener(SURFACE_EVENTS.STATE, onState); component.tools.open?.element.removeEventListener('click', onOpen); });
   return { ...component, openValue: onOpen };
 };
 

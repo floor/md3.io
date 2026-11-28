@@ -107,8 +107,39 @@ try {
   await menuBlock.locator('.property-tool--code').click();
   assert((await menuBlock.locator('.property-code-view pre:visible').innerText()).startsWith("import { createMenu } from 'material';"), 'the menu\'s code, from its values');
 
+  // A sheet, as itself (its open attribute): its close button closes it and its scrim fades, the block's button
+  // opens it again; a modal figure's scrim closes it.
+  await page.goto(`${base}/components/side-sheet/`, { waitUntil: 'networkidle' });
+  const sideBlock = page.locator('.property-stage--apart').nth(1);
+  await sideBlock.scrollIntoViewIfNeeded();
+  const sideSheet = sideBlock.locator('m-side-sheet');
+  const sideOpen = () => sideSheet.evaluate(node => node.hasAttribute('open'));
+  await sideSheet.getByRole('button', { name: 'Close' }).click();
+  await until(sideOpen, false, 'the side sheet closes');
+  await until(() => sideBlock.locator('.property-tool--open').isDisabled(), false, 'its block\'s button turns on');
+  await until(() => sideBlock.locator('.property-sheet-scrim').evaluate(node => getComputedStyle(node).opacity), '0', 'its scrim goes with it');
+  await sideBlock.hover();
+  await sideBlock.locator('.property-tool--open').click();
+  await until(sideOpen, true, 'the block\'s button opens it again');
+  await sideBlock.locator('.property-sheet-scrim').click({ position: { x: 10, y: 10 }, force: true });
+  await until(sideOpen, false, 'its scrim closes it');
+
+  // A snackbar, in place: its action closes it and it stays in the page; the block's button shows it again.
+  await page.goto(`${base}/components/snackbar/`, { waitUntil: 'networkidle' });
+  const snackBlock = page.locator('.property-stage--apart').nth(1);
+  await snackBlock.scrollIntoViewIfNeeded();
+  const snack = snackBlock.locator('md3-catalog-snackbar-content-action');
+  const snackShown = () => snack.evaluate(node => node.shadowRoot!.querySelector('.mtrl-snackbar')!.classList.contains('mtrl-snackbar--visible'));
+  await until(snackShown, true, 'the snackbar shows as the page loads');
+  await snack.getByRole('button', { name: 'Undo' }).click();
+  await until(snackShown, false, 'its action closes it');
+  await snackBlock.hover();
+  await snackBlock.locator('.property-tool--open').click();
+  await until(snackShown, true, 'the block\'s button shows it again');
+  assert(await page.locator('.property-stage--apart').nth(0).locator('.property-tool--open').count() === 0, 'a message alone has no button to show it again');
+
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
-  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code).');
+  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again).');
 } finally {
   await browser.close();
   server?.stop();

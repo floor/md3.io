@@ -12,6 +12,10 @@ export const PROPERTY_BLOCK_CLASSES = {
   CODE_VIEW: 'property-code-view',
   FRAMEWORKS: 'property-frameworks',
   SURFACE: 'property-surface',
+  /** The attribute marking a material element shown as itself, whose open attribute is its state. */
+  ELEMENT_SURFACE: 'data-surface',
+  /** A modal figure's drawn scrim: a press on it closes the element. */
+  ELEMENT_SCRIM: 'data-surface-scrim',
   IS_CODE: 'is-code',
 } as const;
 
