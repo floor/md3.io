@@ -6,6 +6,7 @@ import { createNavigationTabs, type NavigationTabsComponent } from './components
 import { symbols } from '../shared/icons';
 import { mountSuccessColor } from './success-color';
 import createIconButton from 'material/components/icon-button';
+import createMenu from 'material/components/menu';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
@@ -230,6 +231,35 @@ registerPage('site-content', (content, life) => {
       button.element.setAttribute('aria-expanded', String(!code.hidden));
       button.element.setAttribute('aria-label', code.hidden ? 'Show the code' : 'Hide the code');
     });
+  }
+
+  // A code view's framework button (component-properties.ts): its icon the site framework's logo, a menu of the
+  // frameworks with their logos and names. The choice is the site's (:root[data-framework], saved as the
+  // documentation's chips save it), so every code view follows.
+  for (const tool of content.querySelectorAll<HTMLButtonElement>('button.property-tool--framework')) {
+    const logos = new Map([...tool.parentElement!.querySelectorAll<HTMLElement>('.property-frameworks > [data-framework]')]
+      .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML }]));
+    const current = () => (logos.has(root.dataset.framework ?? '') ? root.dataset.framework! : 'vanilla');
+    const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', class: tool.className });
+    button.element.setAttribute('aria-haspopup', 'menu');
+    tool.replaceWith(button.element);
+    const menu = createMenu({ opener: button.element, items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
+    const show = () => {
+      const id = current();
+      button.icon.setIcon(logos.get(id)?.svg ?? '');
+      button.element.setAttribute('aria-label', `Framework: ${logos.get(id)?.label ?? id}`);
+      menu.setSelected?.(id);
+    };
+    show();
+    menu.on?.('select', (event: { itemId?: string; item?: { id?: string } }) => {
+      const id = event?.itemId ?? event?.item?.id;
+      if (!id) return;
+      root.dataset.framework = id;
+      try { localStorage.setItem('md3-example-framework', id); } catch { /* Storage may be unavailable. */ }
+    });
+    const follow = new MutationObserver(show);
+    follow.observe(root, { attributes: true, attributeFilter: ['data-framework'] });
+    life.add(() => { follow.disconnect(); menu.destroy(); button.destroy(); });
   }
 
   // Copy the command shown for the reader's package manager.

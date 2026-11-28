@@ -24,9 +24,9 @@ export const stylesheetBundles = {
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': materialPanel,
-  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'],
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
-  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'addons:styles'],
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'addons:styles'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
   'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'specs'],
   // Add-on visuals that use factories need their light-DOM styles.

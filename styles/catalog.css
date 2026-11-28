@@ -280,14 +280,26 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* A block in its own mode: material's colours follow on it (the theme sheets match its attributes). */
 .property-stage--apart[data-theme-mode] { color: var(--mtrl-sys-color-on-surface); }
 .property-stage--apart > .property-tool { color: var(--mtrl-sys-color-on-surface-variant); }
-.property-stage--apart > .property-code-block { flex-basis: 100%; width: 100%; max-width: 720px; }
+.property-stage--apart > .property-code-view { flex-basis: 100%; width: 100%; max-width: 720px; }
+/* One code per framework: the site's framework shows (vanilla when none is chosen). */
+.property-code-view > .property-code-block { display: none; }
+:root:not([data-framework]) .property-code-view > .property-code-block:has(> pre[data-framework="vanilla"]),
+:root[data-framework="vanilla"] .property-code-view > .property-code-block:has(> pre[data-framework="vanilla"]),
+:root[data-framework="html"] .property-code-view > .property-code-block:has(> pre[data-framework="html"]),
+:root[data-framework="react"] .property-code-view > .property-code-block:has(> pre[data-framework="react"]),
+:root[data-framework="vue"] .property-code-view > .property-code-block:has(> pre[data-framework="vue"]),
+:root[data-framework="svelte"] .property-code-view > .property-code-block:has(> pre[data-framework="svelte"]),
+:root[data-framework="solid"] .property-code-view > .property-code-block:has(> pre[data-framework="solid"]) { display: flex; flex: 1; min-height: 0; }
+.property-code-view > .property-tool--framework { position: absolute; top: 12px; right: 116px; z-index: 2; }
+.property-code-view > .property-tool--framework svg { width: 20px; height: 20px; }
 .property-stage--apart .property-code { margin: 0; padding: 16px 64px 16px 20px; border-radius: 16px; background: var(--bg-code); font-size: 13px; line-height: 1.55; overflow-x: auto; text-align: left; }
 .property-stage--apart > [hidden] { display: none !important; }
 /* The code view: the code in the value's place, the open button gone with the value. */
 .property-stage--apart.is-code > .property-value, .property-stage--apart.is-code > .property-tool--open { display: none; }
 /* The code view fills the block, in the site's own mode, its copy button beside the code toggle. */
-.property-stage--apart.is-code > .property-code-block { position: absolute; inset: 0; max-width: none; border-radius: inherit; display: flex; }
-.property-stage--apart.is-code .property-code { flex: 1; height: 100%; box-sizing: border-box; overflow: auto; border-radius: inherit; padding: 24px 128px 24px 32px; font-size: 14px; }
+.property-stage--apart.is-code > .property-code-view { position: absolute; inset: 0; max-width: none; border-radius: inherit; display: flex; }
+.property-code-view > .property-code-block { border-radius: inherit; }
+.property-stage--apart.is-code .property-code { flex: 1; height: 100%; box-sizing: border-box; overflow: auto; border-radius: inherit; padding: 24px 176px 24px 32px; font-size: 14px; }
 .property-stage--apart.is-code .code-block__copy.mtrl-icon-button { top: 12px; right: 64px; }
 .property-stage--apart.is-code > .property-tool--mode { display: none; }
 .property-stage--apart .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
@@ -734,3 +746,9 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
 .catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
+/* The framework menu's logos (site-content.ts): 20px, beside their names. */
+.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]) .mtrl-menu__item-icon { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 12px; }
+.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]) .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
+/* The code view stays inside its block, however long a line: the code scrolls. */
+.property-code-view > .property-code-block, .property-code-view .property-code { min-width: 0; }
+.property-stage--apart.is-code { overflow: hidden; }
