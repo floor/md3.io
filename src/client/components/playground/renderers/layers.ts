@@ -74,8 +74,8 @@ function elevationOf(element: Element): number {
 
 /** A component's layers from the back: what draws (a background, an image, an SVG, a canvas), in document order
  *  through its shadow root, each with its elevation; the same box twice counts once. */
-function layersOf(component: HTMLElement, limit: number): { measure: Measure; dp: number; element: Element }[] {
-  const found: { measure: Measure; dp: number; element: Element }[] = [];
+function layersOf(component: HTMLElement, limit: number): { measure: Measure; dp: number; element: Element; icon: boolean }[] {
+  const found: { measure: Measure; dp: number; element: Element; icon: boolean }[] = [];
   const seen = new Set<string>();
   const walk = (root: Element | ShadowRoot) => {
     for (const element of root.children) {
@@ -86,10 +86,11 @@ function layersOf(component: HTMLElement, limit: number): { measure: Measure; dp
         const key = [rect.top, rect.left, rect.width, rect.height].map(Math.round).join() + element.localName;
         if (!seen.has(key)) {
           // A canvas draws on its parent's surface: its elevation is the nearest shadow above it.
-          if (element instanceof HTMLCanvasElement) { seen.add(key); found.push({ element, measure: canvasMeasure(element), dp: elevationOf(element.parentElement ?? element) }); }
+          if (element instanceof HTMLCanvasElement) { seen.add(key); found.push({ element, icon: false, measure: canvasMeasure(element), dp: elevationOf(element.parentElement ?? element) }); }
           else if (!transparent(style.backgroundColor) || /^(svg|img)$/.test(element.localName)) {
             seen.add(key);
-            found.push({ element, dp: elevationOf(element), measure: () => {
+            // An icon (an SVG, an image) is a drawn shape, not a surface: its bar is a third as thick.
+            found.push({ element, icon: /^(svg|img)$/.test(element.localName), dp: elevationOf(element), measure: () => {
               const now = element.getBoundingClientRect();
               const color = getComputedStyle(element).backgroundColor;
               return { top: now.top, height: now.height, color: transparent(color) ? getComputedStyle(element).color : color };
@@ -188,7 +189,7 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
     const bars = placed.map(layer => {
       const element = document.createElement('span');
       element.className = 'playground__layer';
-      element.style.width = `${thickness}px`;
+      element.style.width = `${layer.icon ? thickness / 3 : thickness}px`;
       overlay!.append(element);
       return { element, measure: layer.measure, offset: layer.offset };
     });
