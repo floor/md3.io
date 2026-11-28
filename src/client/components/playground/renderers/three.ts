@@ -1,7 +1,7 @@
 // A playground's side view in 3D (the owner, 2026-11-28). At rest a scene is the page's own flat layout: the
 // server renders its items (render.ts), and nothing shows three.js. Asked to turn, three.js's CSS3D renderer
 // takes each item from where it already is on screen (an orthographic camera, one CSS pixel per unit, so
-// nothing moves), then turns the scene a quarter turn to show its side, every item's layers standing
+// nothing moves), then turns each item on its own centre to show its side, every item's layers standing
 // apart at their elevation: the stage at the back, the component in front, its own parts in front of that.
 // Turned back, it hands the items to the flat layout again. It draws only while it turns. The items stay real
 // components: sharp, themed, interactive, readable by assistive technology.
@@ -14,7 +14,7 @@ export interface SceneOptions {
    * 90°, has no width and vanishes; just short of it, each layer is a thin vertical line at its elevation.
    */
   side?: number;
-  /** How far an item's layers stand apart in the side view, in CSS pixels (default 160). */
+  /** How far an item's first layer stands in front of its card in the side view, in CSS pixels (default 90); its parts stand half as far again. */
   explode?: number;
   /** How long a turn takes, in milliseconds (default 0: the view switches at once, the owner, 2026-11-28). */
   duration?: number;
@@ -33,11 +33,11 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 export function mountScene(stage: HTMLElement, options: SceneOptions = {}): SceneHandle {
   const items = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')];
   const sideAngle = MathUtils.degToRad(options.side ?? 88);
-  const explodeBy = options.explode ?? 160;
+  const explodeBy = options.explode ?? 90;
   const duration = options.duration ?? 0;
 
   // Built on the first turn, taken down once the scene is flat again.
-  let three: { scene: Scene; camera: OrthographicCamera; renderer: CSS3DRenderer; slots: Comment[] } | null = null;
+  let three: { scene: Scene; camera: OrthographicCamera; renderer: CSS3DRenderer; slots: Comment[]; objects: { object: CSS3DObject; x: number }[] } | null = null;
   const draw = () => three && three.renderer.render(three.scene, three.camera);
 
   const build = () => {
@@ -55,18 +55,20 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
     // Every item's place first: taking one out of the flat layout moves the others.
     const places = items.map(item => item.getBoundingClientRect());
     const slots: Comment[] = [];
+    const objects: { object: CSS3DObject; x: number }[] = [];
     items.forEach((item, index) => {
       const rect = places[index]!;
       const slot = document.createComment('scene item');
       item.before(slot);
       slots.push(slot);
       const object = new CSS3DObject(item);
+      objects.push({ object, x: rect.left + rect.width / 2 - (box.left + box.width / 2) });
       object.position.set(rect.left + rect.width / 2 - (box.left + box.width / 2), -(rect.top + rect.height / 2 - (box.top + box.height / 2)), 0);
       scene.add(object);
     });
     stage.append(renderer.domElement);
     stage.classList.add('is-3d');
-    three = { scene, camera, renderer, slots };
+    three = { scene, camera, renderer, slots, objects };
     draw();
   };
   const takeDown = () => {
@@ -115,7 +117,12 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
     const step = (time: number) => {
       const t = span ? Math.min(1, (time - began) / span) : 1;
       progress = from + (to - from) * ease(t);
-      if (three) three.scene.rotation.y = -progress * sideAngle;
+      // Each item turns on its own centre, in its own place (the owner, 2026-11-28): its side and its layers
+      // beside it, never across its neighbours'. Its layers' stack is centred on its place.
+      if (three) for (const { object, x } of three.objects) {
+        object.rotation.y = -progress * sideAngle;
+        object.position.x = x + progress * explodeBy * 0.75;
+      }
       explode(progress);
       draw();
       if (t < 1) { frame = requestAnimationFrame(step); return; }
