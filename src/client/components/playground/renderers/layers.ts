@@ -1,15 +1,18 @@
 // A playground's layers view (the owner, 2026-11-28): each component turned a quarter turn, one by one, in its own
-// place; the cards around them stay as they are. A turned component is seen from the side, precisely: a straight
-// vertical bar as tall as it is, its own layers (container, shape, icon…) as bars in front of it at their
-// elevation, each in its colour, all centred where the component stands. Measured from the page as it is; nothing
-// is projected, so nothing curves. It switches at once, and back.
+// place; the cards around them stay as they are. A turned component is seen from the side, precisely: each layer
+// it draws (a container, a shape, an icon…) is a straight vertical bar, from the back to the front, at its
+// elevation, in its colour, the whole stack centred where the component stands.
+//
+// It shows the reality, live: while shown, every bar is measured again each frame, so a layer that moves or
+// morphs (a loading indicator's shape) has a bar that follows it. A canvas is measured by what it has drawn: the
+// rows its pixels cover. Nothing is projected, so nothing curves. It switches at once, and back.
 
 export interface LayersOptions {
-  /** How far each layer stands in front of the one below, in CSS pixels (default 10). */
+  /** How far each layer stands in front of the one behind it, in CSS pixels (default 10). */
   step?: number;
   /** Every bar's thickness, in CSS pixels (default 6). */
   thickness?: number;
-  /** At most this many layers drawn per component (default 5). */
+  /** At most this many layers per component (default 5). */
   depth?: number;
 }
 
@@ -18,6 +21,9 @@ export interface LayersHandle {
   isSide(): boolean;
   destroy(): void;
 }
+
+/** Where a layer is now, top to bottom in page pixels, and its colour; null when it draws nothing at the moment. */
+type Measure = () => { top: number; height: number; color: string } | null;
 
 const transparent = (color: string) => !color || color === 'transparent' || /rgba?\([^)]*,\s*0\)$/.test(color) || /\/\s*0\)$/.test(color);
 const visible = (element: Element) => { const rect = element.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility !== 'hidden'; };
@@ -28,23 +34,54 @@ function componentsIn(card: Element): HTMLElement[] {
   return all.filter(element => !all.some(other => other !== element && other.contains(element)));
 }
 
-/** A component's layers, from the back: what draws a surface (a background, an image, an SVG or a canvas), in
- *  document order through its shadow root; the same box twice counts once. */
-function layersOf(component: HTMLElement, limit: number): { rect: DOMRect; color: string }[] {
-  const found: { rect: DOMRect; color: string }[] = [];
+/** A canvas's drawn rows, from its pixels, mapped to the page; its colour, the first drawn pixel's. */
+function canvasMeasure(canvas: HTMLCanvasElement): Measure {
+  let context: CanvasRenderingContext2D | null = null;
+  try { context = canvas.getContext('2d', { willReadFrequently: true }); } catch { context = null; }
+  return () => {
+    const rect = canvas.getBoundingClientRect();
+    if (!context || !canvas.width || !canvas.height) return { top: rect.top, height: rect.height, color: 'currentColor' };
+    let data: Uint8ClampedArray;
+    try { data = context.getImageData(0, 0, canvas.width, canvas.height).data; } catch { return { top: rect.top, height: rect.height, color: 'currentColor' }; }
+    let first = -1, last = -1, color = '';
+    for (let row = 0; row < canvas.height; row++) {
+      const start = row * canvas.width * 4;
+      for (let index = start + 3; index < start + canvas.width * 4; index += 4) {
+        if (data[index]! > 24) {
+          if (first < 0) { first = row; color = `rgb(${data[index - 3]}, ${data[index - 2]}, ${data[index - 1]})`; }
+          last = row;
+          break;
+        }
+      }
+    }
+    if (first < 0) return null;
+    const scale = rect.height / canvas.height;
+    return { top: rect.top + first * scale, height: (last - first + 1) * scale, color };
+  };
+}
+
+/** A component's layers from the back: what draws (a background, an image, an SVG, a canvas), in document order
+ *  through its shadow root; the same box twice counts once. */
+function layersOf(component: HTMLElement, limit: number): Measure[] {
+  const found: Measure[] = [];
   const seen = new Set<string>();
   const walk = (root: Element | ShadowRoot) => {
     for (const element of root.children) {
       if (found.length >= limit) return;
-      if (!visible(element)) { if (element.shadowRoot) walk(element.shadowRoot); walk(element); continue; }
-      const style = getComputedStyle(element);
-      const drawn = !transparent(style.backgroundColor) || /^(svg|img|canvas)$/.test(element.localName);
-      if (drawn) {
+      if (visible(element)) {
+        const style = getComputedStyle(element);
         const rect = element.getBoundingClientRect();
-        const key = [rect.top, rect.left, rect.width, rect.height].map(Math.round).join();
+        const key = [rect.top, rect.left, rect.width, rect.height].map(Math.round).join() + element.localName;
         if (!seen.has(key)) {
-          seen.add(key);
-          found.push({ rect, color: !transparent(style.backgroundColor) ? style.backgroundColor : (style.color || 'currentColor') });
+          if (element instanceof HTMLCanvasElement) { seen.add(key); found.push(canvasMeasure(element)); }
+          else if (!transparent(style.backgroundColor) || /^(svg|img)$/.test(element.localName)) {
+            seen.add(key);
+            found.push(() => {
+              const now = element.getBoundingClientRect();
+              const color = getComputedStyle(element).backgroundColor;
+              return { top: now.top, height: now.height, color: transparent(color) ? getComputedStyle(element).color : color };
+            });
+          }
         }
       }
       if (element.shadowRoot) walk(element.shadowRoot);
@@ -62,54 +99,65 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
   const limit = options.depth ?? 5;
   let overlay: HTMLElement | null = null;
   let turned: HTMLElement[] = [];
+  let frame = 0;
   let side = false;
+  let bars: { element: HTMLElement; component: HTMLElement; measure: Measure; index: number; count: number }[] = [];
 
-  const draw = () => {
+  const update = () => {
+    frame = 0;
+    if (!overlay) return;
     const box = stage.getBoundingClientRect();
-    const layer = document.createElement('div');
-    layer.className = 'playground__layers';
-    layer.setAttribute('aria-hidden', 'true');
-    const bar = (top: number, height: number, x: number, color: string) => {
-      if (height < 1) return;
-      const element = document.createElement('span');
-      element.className = 'playground__layer';
-      Object.assign(element.style, { left: `${x - thickness / 2}px`, top: `${top - box.top}px`, width: `${thickness}px`, height: `${height}px`, background: color });
-      layer.append(element);
-    };
-    const components = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')]
-      .flatMap(item => (item.firstElementChild ? componentsIn(item.firstElementChild) : []));
-    for (const component of components) {
-      const rect = component.getBoundingClientRect();
-      const layers = layersOf(component, limit);
-      // Centred where the component stands: its base, then its layers in front of it, one step each.
-      const centre = rect.left - box.left + rect.width / 2 + (layers.length * step) / 2;
-      bar(rect.top, rect.height, centre, layers[0]?.color ?? getComputedStyle(component).color);
-      layers.slice(1).forEach((part, index) => bar(part.rect.top, part.rect.height, centre - step * (index + 1), part.color));
+    for (const bar of bars) {
+      const now = bar.measure();
+      if (!now || now.height < 1) { bar.element.style.display = 'none'; continue; }
+      const rect = bar.component.getBoundingClientRect();
+      // The stack centred where the component stands: the back at the right, each layer one step in front.
+      const x = rect.left - box.left + rect.width / 2 + ((bar.count - 1) * step) / 2 - bar.index * step;
+      Object.assign(bar.element.style, { display: '', left: `${x - thickness / 2}px`, top: `${now.top - box.top}px`, height: `${now.height}px`, background: now.color });
     }
-    turned = components;
-    return layer;
+    frame = requestAnimationFrame(update);
   };
 
-  const setSide = async (next: boolean) => {
-    side = next;
-    if (next && !overlay) {
-      overlay = draw();
-      stage.append(overlay);
-      stage.classList.add('is-layers');
-      // The turned components give way to their side view, out of reach (inert: nothing there takes a click).
-      for (const component of turned) { component.style.opacity = '0'; component.inert = true; }
-    } else if (!next && overlay) {
-      overlay.remove();
-      overlay = null;
-      stage.classList.remove('is-layers');
-      for (const component of turned) { component.style.opacity = ''; component.inert = false; }
-      turned = [];
-    }
+  const show = () => {
+    overlay = document.createElement('div');
+    overlay.className = 'playground__layers';
+    overlay.setAttribute('aria-hidden', 'true');
+    turned = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')].flatMap(item => (item.firstElementChild ? componentsIn(item.firstElementChild) : []));
+    bars = turned.flatMap(component => {
+      const layers = layersOf(component, limit);
+      return layers.map((measure, index) => {
+        const element = document.createElement('span');
+        element.className = 'playground__layer';
+        element.style.width = `${thickness}px`;
+        overlay!.append(element);
+        return { element, component, measure, index, count: layers.length };
+      });
+    });
+    stage.append(overlay);
+    stage.classList.add('is-layers');
+    // The turned components give way to their side view, out of reach; they keep running, so the bars follow them.
+    for (const component of turned) { component.style.opacity = '0'; component.inert = true; }
+    update();
+  };
+
+  const hide = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    overlay?.remove();
+    overlay = null;
+    bars = [];
+    stage.classList.remove('is-layers');
+    for (const component of turned) { component.style.opacity = ''; component.inert = false; }
+    turned = [];
   };
 
   return {
-    setSide,
+    async setSide(next: boolean) {
+      side = next;
+      if (next && !overlay) show();
+      else if (!next && overlay) hide();
+    },
     isSide: () => side,
-    destroy() { void setSide(false); },
+    destroy: hide,
   };
 }
