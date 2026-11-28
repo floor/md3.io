@@ -669,6 +669,8 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     // Without its handle the sheet starts 18px higher (24px of room for the handle's 42px, less its spacing): the same peek shows the same.
     'peek-height': settings.dragHandle === false ? 172 : 196,
     ...(settings.expanded ? { expanded: true } : {}), ...(settings.dragHandle === false ? { 'no-drag-handle': true } : {}) }, place()) }),
+  // A photo's actions, a list in a sheet without its handle: the bottom sheet's At a glance (as M3's figure).
+  'photo-actions-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), false) }),
   'music-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, false) }),
   'photos-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent()) }),
 };
@@ -695,6 +697,26 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
     }),
   }));
 }
+/** A page's single playground (its header's figure, or At a glance's), from its JSON; none when it declares none. */
+function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefined {
+  const file = resolve(OVERVIEW, `${slug}.json`);
+  if (!existsSync(file)) return undefined;
+  const value = (JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec)[key];
+  if (!value) return undefined;
+  const template = value.content ? TEMPLATES[value.content.template] : undefined;
+  if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
+  const made: Made = template ? template(slug, value.content!) : { markup: '' };
+  const config = value.config ?? made.config;
+  return renderPlaygrounds({
+    id: `playground-${key}`, slug, frameworks: FRAMEWORK_LOGOS(),
+    values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
+      // One figure, no number: its frame alone, as a single value's.
+      figure: renderFrame(resolveLayout(value.layout), made.markup),
+      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla })) }],
+  });
+}
+export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
+
 /** The components whose Overview is in data/overview. */
 export const PLAYGROUND_PAGES = ['dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
@@ -1049,7 +1071,8 @@ const expressiveNote = (slug: string): string => {
   return (note.advice ? `<p class="property-advice" role="note">${note.advice}</p>` : '')
     + `<section class="property-note" aria-labelledby="property-expressive"><h2 id="property-expressive">At a glance</h2><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
-    + `<figure class="property-note__figure"><div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage}</div><figcaption>${note.caption}</figcaption></figure></div></section>`;
+    // A page whose JSON declares its glance shows it as a playground; the others, their stage.
+    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,

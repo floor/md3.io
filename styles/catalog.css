@@ -236,6 +236,13 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   scale: var(--scene-scale, 1); transform-origin: center;
 }
 .component-hero__scene > .catalog-visual { height: 100%; border-radius: 0; --catalog-stage: transparent; background: transparent; box-shadow: none; }
+/* A header whose figure is a playground (data/overview/<slug>.json): it fills the visual, over the waves. */
+/* A playground fits itself (withFit): the scene fills the tile, unscaled, rather than being scaled to it. */
+.component-hero__scene.component-hero__scene--playground { width: 100%; height: 100%; scale: 1; }
+.component-hero__scene--playground > .playground-group { height: 100%; grid-template-columns: minmax(0, 1fr); }
+.component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; box-sizing: border-box; padding-bottom: 0; border-radius: 0; }
+/* At a glance's tile is the page's: a playground there without a background of its own stands on it. */
+.property-note__figure > .playground-group:has(> .playground--no-background) { border-radius: 28px; overflow: hidden; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
 /* The card's "floor" (a full-width screen with its edge, under Button's scene) is a surface
    drawn for the card: on the hero's waves the buttons stand on the art itself. */
 .component-hero__scene .catalog-frame--floor { inset: 0; border: 0; background: transparent; }

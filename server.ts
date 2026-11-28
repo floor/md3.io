@@ -11,7 +11,7 @@ import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
-import { hasPropertyOverview, propertyOverview } from './src/server/component-properties';
+import { hasPropertyOverview, playgroundHero, propertyOverview } from './src/server/component-properties';
 import { homeCode } from './src/server/home-code';
 import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
@@ -263,12 +263,14 @@ function componentHeader(slug: string, current: ComponentTab): string {
   const component = components[slug as keyof typeof components];
   const deprecation = componentDeprecations[slug as keyof typeof componentDeprecations];
   const note = deprecation ? `<p role="note"><strong>Deprecated.</strong> Use <a class="text-link" href="${escapeHtml(deprecation.href)}">${escapeHtml(deprecation.replacement)}</a> instead.</p>` : '';
+  const hero = playgroundHero(slug);
   const tabs = renderNavigationTabs(`${component.name} pages`, componentTabs(slug).map(tab => ({ href: componentTabHref(slug, tab), label: componentTabLabels[tab], icon: icon(componentTabIcons[tab]), current: tab === current })));
   return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p>${note}</div>`
     // The art is a stage: the generated waves, and over them the component's live scene from
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
-    + `<div class="component-hero__scene">${catalogVisuals[slug as keyof typeof catalogVisuals].replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div></div></header>`
+    // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
+    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? catalogVisuals[slug as keyof typeof catalogVisuals].replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div></div></header>`
     + tabs;
 }
 

@@ -110,7 +110,10 @@
 .playground__note-label { fill: var(--playground-note); font: 500 10px/1 Roboto, sans-serif; text-anchor: middle; }
 /* A device cropped at one edge runs off the block there, as M3's figures: a phone's bottom half sticks to the
    block's top (the owner, 2026-11-28), a phone's top half to its bottom. */
-.playground:has(> .property-value .playground__frame--crop-bottom) { padding-top: 0; align-items: flex-start; }
-.playground:has(> .property-value .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
+.playground:has(> .property-value .playground__frame--crop-bottom, > .playground__frame--crop-bottom) { padding-top: 0; align-items: flex-start; }
+.playground:has(> .property-value .playground__frame--crop-top, > .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
 /* A figure's images are part of its screen: they are not dragged out (features.ts stops it in Firefox). */
 .playground img { -webkit-user-drag: none; user-select: none; }
+/* No background of its own (render.ts, background: 'none'): the place it stands in keeps its own. */
+.playground.playground--no-background, .catalog-visual.property-stage.playground--no-background { background: none; box-shadow: none; }
+.playground.playground--no-background::before, .catalog-visual.property-stage.playground--no-background::before { content: none; }

@@ -18,6 +18,8 @@ export interface PlaygroundValueSpec {
   /** This value's buttons and layout, over the group's. */
   tools?: PlaygroundTools;
   layout?: PlaygroundLayoutRef;
+  /** Its background: the dotted stage (default), or none, keeping its place's own. */
+  background?: 'dots' | 'none';
 }
 
 export interface PlaygroundGroupSpec {
@@ -38,6 +40,10 @@ export interface PlaygroundGroupSpec {
 export interface PlaygroundPageSpec {
   component: string;
   groups: PlaygroundGroupSpec[];
+  /** The page header's figure, as a playground (the owner, 2026-11-28). */
+  hero?: PlaygroundValueSpec;
+  /** At a glance's figure, as a playground. */
+  glance?: PlaygroundValueSpec;
 }
 
 const CORNERS: readonly PlaygroundCorner[] = ['top-start', 'top-end', 'bottom-start', 'bottom-end'];
@@ -83,16 +89,25 @@ export function validatePlaygroundPage(spec: unknown): string[] {
     const labels = new Set<string>();
     group.values.forEach((value: unknown, v: number) => {
       const vat = `${at}.values[${v}]`;
-      if (!isRecord(value)) { errors.push(`${vat}: an object`); return; }
-      if (typeof value.label !== 'string') errors.push(`${vat}.label: a string`);
-      else if (labels.has(value.label)) errors.push(`${vat}.label: ${value.label} twice in the group`);
-      else labels.add(value.label);
-      if (value.config !== undefined && !isRecord(value.config)) errors.push(`${vat}.config: an object`);
-      if (value.content !== undefined && !(isRecord(value.content) && typeof value.content.template === 'string')) errors.push(`${vat}.content: { template, … }`);
-      checkLayout(value.layout, vat, errors);
-      checkTools(value.tools, vat, errors);
+      checkValue(value, vat, errors, label => {
+        if (labels.has(label)) errors.push(`${vat}.label: ${label} twice in the group`);
+        else labels.add(label);
+      });
     });
     if (group.single && group.values.length !== 1) errors.push(`${at}.single: one value only`);
   });
+  for (const key of ['hero', 'glance'] as const) if (spec[key] !== undefined) checkValue(spec[key], key, errors);
   return errors;
+}
+
+/** A value's errors, its label first (`onLabel` checks it within its group). */
+function checkValue(value: unknown, at: string, errors: string[], onLabel?: (label: string) => void) {
+  if (!isRecord(value)) { errors.push(`${at}: an object`); return; }
+  if (typeof value.label !== 'string') errors.push(`${at}.label: a string`);
+  else onLabel?.(value.label);
+  if (value.config !== undefined && !isRecord(value.config)) errors.push(`${at}.config: an object`);
+  if (value.content !== undefined && !(isRecord(value.content) && typeof value.content.template === 'string')) errors.push(`${at}.content: { template, … }`);
+  checkLayout(value.layout, at, errors);
+  checkTools(value.tools, at, errors);
+  if (value.background !== undefined && value.background !== 'dots' && value.background !== 'none') errors.push(`${at}.background: dots or none`);
 }

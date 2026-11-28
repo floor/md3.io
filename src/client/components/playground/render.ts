@@ -39,6 +39,9 @@ export interface PlaygroundValue {
   codes?: readonly { framework: string; html: string }[];
   /** This value's buttons, over the section's (`{ mode: false }`). */
   tools?: PlaygroundTools;
+  /** Its background: the dotted stage (default), or none, so the place it stands in keeps its own (the owner,
+   *  2026-11-28: a page header's art, At a glance's tile). */
+  background?: 'dots' | 'none';
 }
 
 export interface PlaygroundsOptions {
@@ -85,7 +88,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
   const view = codes.length
     ? `<div class="playground__code" id="${codeId}" hidden>${codes.map((code, index) => `<pre class="playground__source" data-framework="${code.framework}"${index ? ' hidden' : ''}>${code.html}</pre>`).join('')}${menu}</div>`
     : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground">${buttons}${value.figure}${view}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {

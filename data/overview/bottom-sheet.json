@@ -1,5 +1,15 @@
 {
   "component": "bottom-sheet",
+  "hero": {
+    "label": "hero", "name": "restaurant's bottom sheet", "background": "none", "content": { "template": "restaurant-bottom-sheet" }, "layout": "phone-bottom",
+    "tools": { "open": { "icon": "expandLess", "steps": [{ "to": "open", "icon": "expandLess", "label": "Open the sheet" }, { "to": "expanded", "icon": "keyboardDoubleArrowUp", "label": "Expand the sheet" }, { "to": "closed", "icon": "expandMore", "label": "Close the sheet" }] } },
+    "config": { "title": "Ristorante Lumen", "peekHeight": 196 }
+  },
+  "glance": {
+    "label": "glance", "name": "photo's actions", "background": "none", "content": { "template": "photo-actions-bottom-sheet" }, "layout": { "name": "phone-bottom", "height": 480 },
+    "tools": { "open": { "icon": "expandLess", "steps": [{ "to": "expanded", "icon": "expandLess", "label": "Open the sheet" }, { "to": "closed", "icon": "expandMore", "label": "Close the sheet" }] } },
+    "config": { "ariaLabel": "Strawberries in a punnet", "dragHandle": false }
+  },
   "groups": [
     {
       "key": "variant", "title": "Variant", "text": "Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.",
