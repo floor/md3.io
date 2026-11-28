@@ -1,15 +1,18 @@
 // A playground's side view in 3D (the owner, 2026-11-28). At rest a scene is the page's own flat layout: the
 // server renders its items (render.ts), and nothing shows three.js. Asked to turn, three.js's CSS3D renderer
-// takes each item from where it already is on screen (a camera at the distance where one CSS pixel is one
-// unit, so nothing moves), then turns the scene a quarter turn to show its side, every item's layers standing
+// takes each item from where it already is on screen (an orthographic camera, one CSS pixel per unit, so
+// nothing moves), then turns the scene a quarter turn to show its side, every item's layers standing
 // apart at their elevation: the stage at the back, the component in front, its own parts in front of that.
 // Turned back, it hands the items to the flat layout again. It draws only while it turns. The items stay real
 // components: sharp, themed, interactive, readable by assistive technology.
-import { PerspectiveCamera, Scene, MathUtils } from 'three';
+import { OrthographicCamera, Scene, MathUtils } from 'three';
 import { CSS3DObject, CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 
 export interface SceneOptions {
-  /** How far the side view turns, in degrees (default 90). */
+  /**
+   * How far the side view turns, in degrees (default 88): without perspective a layer seen exactly edge-on, at
+   * 90°, has no width and vanishes; just short of it, each layer is a thin vertical line at its elevation.
+   */
   side?: number;
   /** How far an item's layers stand apart in the side view, in CSS pixels (default 160). */
   explode?: number;
@@ -24,18 +27,17 @@ export interface SceneHandle {
   destroy(): void;
 }
 
-const FOV = 30;
 // Material's emphasized easing, near enough for a turn.
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 export function mountScene(stage: HTMLElement, options: SceneOptions = {}): SceneHandle {
   const items = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')];
-  const sideAngle = MathUtils.degToRad(options.side ?? 90);
+  const sideAngle = MathUtils.degToRad(options.side ?? 88);
   const explodeBy = options.explode ?? 160;
   const duration = options.duration ?? 900;
 
   // Built on the first turn, taken down once the scene is flat again.
-  let three: { scene: Scene; camera: PerspectiveCamera; renderer: CSS3DRenderer; slots: Comment[] } | null = null;
+  let three: { scene: Scene; camera: OrthographicCamera; renderer: CSS3DRenderer; slots: Comment[] } | null = null;
   const draw = () => three && three.renderer.render(three.scene, three.camera);
 
   const build = () => {
@@ -43,9 +45,10 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
     // The stage keeps its height while its items are out of the flat layout.
     stage.style.height = `${box.height}px`;
     const scene = new Scene();
-    const camera = new PerspectiveCamera(FOV, box.width / box.height, 1, 10000);
-    // At this distance one unit at z = 0 is one CSS pixel: the items stay exactly where they are.
-    camera.position.set(0, 0, box.height / 2 / Math.tan(MathUtils.degToRad(FOV / 2)));
+    // No perspective (the owner, 2026-11-28): one unit is one CSS pixel at any depth, so the items stay exactly
+    // where they are, and seen from the side each layer is a straight vertical line at its elevation.
+    const camera = new OrthographicCamera(-box.width / 2, box.width / 2, box.height / 2, -box.height / 2, -10000, 10000);
+    camera.position.set(0, 0, 1000);
     const renderer = new CSS3DRenderer();
     renderer.domElement.classList.add('playground__scene-3d');
     renderer.setSize(box.width, box.height);
@@ -125,8 +128,7 @@ export function mountScene(stage: HTMLElement, options: SceneOptions = {}): Scen
   const sizer = new ResizeObserver(() => {
     if (!three) return;
     const box = stage.getBoundingClientRect();
-    three.camera.aspect = box.width / box.height;
-    three.camera.position.z = box.height / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
+    Object.assign(three.camera, { left: -box.width / 2, right: box.width / 2, top: box.height / 2, bottom: -box.height / 2 });
     three.camera.updateProjectionMatrix();
     three.renderer.setSize(box.width, box.height);
     draw();
