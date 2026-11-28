@@ -238,10 +238,19 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-hero__scene > .catalog-visual { height: 100%; border-radius: 0; --catalog-stage: transparent; background: transparent; box-shadow: none; }
 /* A header whose figure is a playground (data/overview/<slug>.json): it fills the visual, over the waves. */
 /* A playground fits itself (withFit): the scene fills the tile, unscaled, rather than being scaled to it. */
-.component-hero__scene.component-hero__scene--playground { width: 100%; height: 100%; scale: 1; }
-.component-hero__scene--playground > .playground-group { height: 100%; grid-template-columns: minmax(0, 1fr); }
-.component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; box-sizing: border-box; padding-bottom: 0; border-radius: 0; }
+.component-hero__scene.component-hero__scene--playground { position: absolute; inset: 0; width: auto; height: auto; scale: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.component-hero__scene--playground > .playground-group { height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; min-height: 0; box-sizing: border-box; padding-bottom: 40px; border-radius: 0; overflow: hidden; }
 /* At a glance's tile is the page's: a playground there without a background of its own stands on it. */
+/* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
+   points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
+@media (min-width: 900px) {
+  .property-note__body:has(> .property-note__figure > .playground-group) { align-items: stretch; padding-bottom: 40px; }
+  .property-note__figure:has(> .playground-group) { position: relative; height: 0; min-height: 100%; }
+  .property-note__figure > .playground-group { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .property-note__figure > .playground-group > .playground { height: 100%; box-sizing: border-box; overflow: hidden; }
+  .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+}
 .property-note__figure > .playground-group:has(> .playground--no-background) { border-radius: 28px; overflow: hidden; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
 /* The card's "floor" (a full-width screen with its edge, under Button's scene) is a surface
    drawn for the card: on the hero's waves the buttons stand on the art itself. */
