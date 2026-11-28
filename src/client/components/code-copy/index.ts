@@ -17,6 +17,8 @@ export interface CodeCopyConfig {
   acknowledge?: number;
   /** Classes besides code-block__copy. */
   class?: string;
+  /** material's icon button size (default material's own). */
+  size?: 'xs' | 's' | 'm' | 'l' | 'xl';
 }
 
 export interface CodeCopyComponent {
@@ -25,7 +27,7 @@ export interface CodeCopyComponent {
 }
 
 export function createCodeCopy(config: CodeCopyConfig): CodeCopyComponent {
-  const button = createIconButton({ icon: symbols.contentCopy, ariaLabel: 'Copy code', variant: 'standard', class: ['code-block__copy', config.class].filter(Boolean).join(' ') });
+  const button = createIconButton({ icon: symbols.contentCopy, ariaLabel: 'Copy code', variant: 'standard', ...(config.size ? { size: config.size } : {}), class: ['code-block__copy', config.class].filter(Boolean).join(' ') });
   const element = button.element;
   let reset: ReturnType<typeof setTimeout> | undefined;
   const settle = () => {

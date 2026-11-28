@@ -158,6 +158,20 @@ registerPage('site-content', (content, life) => {
     life.add(() => copy.destroy());
   }
 
+  // The home page's code: a small copy button at the top. The Compatible box shows one snippet of six (its tiles
+  // choose), so it copies the one shown.
+  for (const box of content.querySelectorAll<HTMLElement>('.shaking__code:not(.compat__snippet), .compat__code')) {
+    if (box.closest('.code-block') || box.querySelector(':scope > .code-block__copy')) continue;
+    let host = box;
+    if (box.localName === 'pre') { host = document.createElement('div'); box.before(host); host.append(box); }
+    host.classList.add('code-block', 'code-block--home');
+    const shown = () => [...host.querySelectorAll<HTMLElement>('pre')].find(pre => getComputedStyle(pre).visibility !== 'hidden');
+    const copy = createCodeCopy({ text: () => shown()?.textContent ?? '', size: 'xs' });
+    host.append(copy.element);
+    life.add(() => copy.destroy());
+    mountSuccessColor(life);
+  }
+
   // The Overview's property blocks (components/playground): their icon buttons, code view and own mode.
   const blocks = content.querySelectorAll<HTMLElement>('.playground');
   if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
