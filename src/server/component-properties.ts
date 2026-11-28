@@ -378,7 +378,7 @@ const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidd
 // The shop's lamps, a two-line list as M3's: the name, the price under it. Beside a standard sheet, the page
 // keeps clear of it (at the end or the start); a modal one lies over it.
 const lamps = [['Arc floor lamp', '€189'], ['Linen table lamp', '€69'], ['Brass reading lamp', '€119'], ['Paper pendant', '€45']];
-const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3><ul>${lamps.map(([name, price]) => `<li><span>${name}</span><span>${price}</span></li>`).join('')}</ul></div>`;
+const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3>${m('list', { 'aria-label': 'Lamps', selection: 'none' }, lamps.map(([name, price]) => m('list-item', { headline: name, 'supporting-text': price })).join(''))}</div>`;
 const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
 // data-playground-surface: the property block follows the sheet's open attribute (components/playground).
 const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage(modal ? "" : String(attrs.position ?? "end"))}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
@@ -390,8 +390,13 @@ const place = () => `<p class="property-sheet__text">Italian · 400 m · Open un
   + '<p class="property-sheet__text property-sheet__more">Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>';
 const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
 // Bottom sheet content, as M3's figures: actions as a list with icons, or as a grid, a divider between kinds.
-const sheetRows = (rows: [string, string][]) => `<div class="property-sheet-rows" role="group" aria-label="Actions">${rows.map(([label, icon]) => `<button type="button" class="property-sheet-row">${icon}<span>${label}</span></button>`).join('')}</div>`;
-const sheetGrid = (cells: [string, string][]) => `<div class="property-sheet-grid" role="group" aria-label="Actions">${cells.map(([label, icon]) => `<button type="button" class="property-sheet-cell">${icon}<span>${label}</span></button>`).join('')}</div>`;
+// Bottom sheet content as M3's figures, in material's components (the owner, 2026-11-28: always use material
+// components when possible; FLO-1740): actions as a list with leading icons, or as clickable cards in a grid;
+// people as clickable cards; dividers as m-divider.
+const sheetRows = (rows: [string, string][]) => m('list', { 'aria-label': 'Actions', selection: 'none', class: 'property-sheet-list' },
+  rows.map(([label, icon]) => m('list-item', { headline: label, 'leading-icon': icon })).join(''));
+const sheetGrid = (cells: [string, string][]) => `<div class="property-sheet-grid" role="group" aria-label="Actions">${cells.map(([label, icon]) => m('card', { clickable: true, variant: 'filled', 'aria-label': label, class: 'property-sheet-tile' }, `${icon}<span>${label}</span>`)).join('')}</div>`;
+const sheetDivider = () => m('divider', { class: 'property-sheet-divider' });
 const people = [['Ada Vale', 64], ['Sam Holt', 91], ['Lee Chen', 177], ['Rosa Diaz', 338], ['Tom Reyes', 1005]] as const;
 const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
   + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
@@ -399,14 +404,11 @@ const phoneSheet = (photo: string, alt: string, content: string, handle = true) 
 // A phone's bottom sheet without its phone: the layout draws the frame (data/overview/bottom-sheet.json).
 const sheetOnPhoto = (photo: string, alt: string, content: string, handle = true) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
   + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content) + '</div>';
-const musicContent = `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><div class="property-sheet-divider" role="separator"></div>`
+const musicContent = m('list', { 'aria-label': 'Album', selection: 'none', class: 'property-sheet-list' },
+  m('list-item', { headline: 'Sunday morning', 'supporting-text': 'Various artists', 'leading-image': 'https://picsum.photos/id/160/112/112' })) + sheetDivider()
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
 const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
-  + `<div class="property-sheet-divider" role="separator"></div><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`;
-const musicSheet = () => phoneSheet('https://picsum.photos/id/145/840/520', 'Album art', `<div class="property-sheet-head"><img src="https://picsum.photos/id/160/112/112" alt="" width="56" height="56"><span><strong>Sunday morning</strong><span>Various artists</span></span></div><div class="property-sheet-divider" role="separator"></div>`
-  + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]), false);
-const photoSheet = () => phoneSheet('https://picsum.photos/id/1011/840/520', 'Photos', sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
-  + `<div class="property-sheet-divider" role="separator"></div><p class="property-sheet-label">Send</p><div class="property-sheet-people">${people.map(([name, id]) => `<button type="button" class="property-sheet-person"><img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name}</span></button>`).join('')}</div>`);
+  + `${sheetDivider()}<p class="property-sheet-label">Send</p><div class="property-sheet-people" role="group" aria-label="Send to">${people.map(([name, id]) => m('card', { clickable: true, variant: 'filled', 'aria-label': `Send to ${name}`, class: 'property-sheet-tile property-sheet-person' }, `<img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name.split(' ')[0]}</span>`)).join('')}</div>`;
 // Sheets in property blocks (components/playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
@@ -679,12 +681,15 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
 /** A sheet's content as its code writes it: markup in one root, the figure's text and buttons, no icons. */
 const sheetCode = (...parts: string[]) => `<div>${parts.join('')}</div>`;
 const codeButtons = (...labels: [string, string][]) => `<div>${labels.map(([variant, text]) => `<m-button variant="${variant}">${text}</m-button>`).join('')}</div>`;
-const codeList = (...labels: string[]) => `<div>${labels.map(text => `<button type="button">${text}</button>`).join('')}</div>`;
+// The same components as the figure (FLO-1740), so an edit finds its place in the preview (edit.ts).
+const codeList = (...labels: string[]) => `<m-list>${labels.map(text => `<m-list-item headline="${text}"></m-list-item>`).join('')}</m-list>`;
+const codeCards = (...labels: string[]) => `<div>${labels.map(text => `<m-card clickable="" variant="filled"><span>${text}</span></m-card>`).join('')}</div>`;
+const codeDivider = '<m-divider></m-divider>';
 const SHEET_CODE: Record<string, string> = {
   restaurant: sheetCode('<p>Italian · 400 m · Open until 23:00</p>', codeButtons(['filled', 'Book'], ['tonal', 'Share']), '<p>Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>'),
   photoActions: sheetCode(codeList('Share', 'Get link', 'Edit name')),
-  music: sheetCode('<p>Sunday morning</p>', '<hr />', codeList('Add to playlist…', 'Go to album', 'Go to artist', 'Sleep timer')),
-  photos: sheetCode(codeList('Share', 'Add to', 'Trash', 'Archive'), '<hr />', '<p>Send</p>', codeList(...people.map(([name]) => name))),
+  music: sheetCode('<m-list><m-list-item headline="Sunday morning" supporting-text="Various artists"></m-list-item></m-list>', codeDivider, codeList('Add to playlist…', 'Go to album', 'Go to artist', 'Sleep timer')),
+  photos: sheetCode(codeCards('Share', 'Add to', 'Trash', 'Archive'), codeDivider, '<p>Send</p>', codeCards(...people.map(([name]) => name.split(' ')[0]!))),
 };
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');

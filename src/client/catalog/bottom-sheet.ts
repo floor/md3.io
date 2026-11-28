@@ -1,6 +1,9 @@
 // The bottom-sheet card: <m-bottom-sheet>.
 import 'material/elements/css/bottom-sheet';
-import { defineBottomSheet } from 'material/elements';
+import 'material/elements/css/list';
+import 'material/elements/css/card';
+import 'material/elements/css/divider';
+import { defineBottomSheet, defineCard, defineDivider, defineList } from 'material/elements';
 import { define as defineButtonCard } from './button';
 
 // Without its handle, material gives the sheet no room at its top: the headline or the content touches the edge
@@ -16,6 +19,10 @@ const giveRoom = (sheet: Element): void => {
 
 export const define = (): void => {
   defineButtonCard();
+  // The sheets' content: lists, clickable cards and dividers (component-properties.ts).
+  defineList();
+  defineCard();
+  defineDivider();
   defineBottomSheet();
   void customElements.whenDefined('m-bottom-sheet').then(() => requestAnimationFrame(() => {
     for (const sheet of document.querySelectorAll('m-bottom-sheet[no-drag-handle]')) giveRoom(sheet);

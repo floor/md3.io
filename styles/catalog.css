@@ -635,10 +635,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-sheet-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
 .property-shop { padding: 16px 24px; }
 .property-shop h3, .md .property-shop h3 { margin: 0 0 8px; font-size: 20px; font-weight: 400; }
-.property-shop ul { margin: 0 -24px; padding: 0; list-style: none; }
-/* Two-line list items, as M3's: 16px body-large, the supporting text 14px under it. */
-.property-shop li { display: grid; padding: 8px 24px; min-height: 56px; box-sizing: border-box; align-content: center; font: 400 16px/24px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
-.property-shop li > span + span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-shop > m-list { margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
 /* Beside a standard sheet (220px), the page keeps clear of it. */
 .property-shop--beside-end { margin-inline-end: 220px; }
 .property-shop--beside-start { margin-inline-start: 220px; }
@@ -668,20 +665,18 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-bottom .property-phone__home { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; z-index: 100; }
 .property-bottom .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Bottom sheet content: rows (56dp, an icon then the label), a grid of icon-over-label actions, people. */
-.property-sheet-rows { display: grid; margin: 0 -24px; }
-.property-sheet-row { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 0 24px; border: 0; background: none; color: var(--mtrl-sys-color-on-surface); font: 400 16px/24px Roboto, sans-serif; text-align: start; cursor: pointer; }
-.property-sheet-row:hover, .property-sheet-cell:hover, .property-sheet-person:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
-.property-sheet-row svg, .property-sheet-cell svg { width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.property-sheet-cell, .property-sheet-person { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; border: 0; border-radius: 12px; background: none; color: var(--mtrl-sys-color-on-surface); font: 400 13px/18px Roboto, sans-serif; cursor: pointer; }
-.property-sheet-divider { height: 1px; background: var(--mtrl-sys-color-outline-variant); margin: 12px 0; }
-.property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
-.property-sheet-people { display: grid; grid-template-columns: repeat(5, 1fr); }
+/* A list in a sheet stands on the sheet's surface: its items' container token (material's own) is transparent. */
+.property-bottom m-list.property-sheet-list { width: auto; margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
+.property-sheet-divider { margin: 12px 0; }
+/* Action tiles and people, as clickable cards (FLO-1740): icon or photo over its label, in a grid. */
+.property-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.property-sheet-people { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.property-sheet-tile { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; text-align: center; font: 400 13px/18px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-sheet-tile svg { width: 24px; height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-sheet-person img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-.property-sheet-head { display: flex; align-items: center; gap: 16px; }
-.property-sheet-head img { border-radius: 8px; }
-.property-sheet-head > span { display: grid; font: 400 16px/24px Roboto, sans-serif; }
-.property-sheet-head > span span { font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-sheet-person { min-width: 0; padding-inline: 2px; font-size: 12px; }
+.property-sheet-person > span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 .property-welcome--sheet .property-bottom { height: 480px; }
 /* Snackbar: a phone's width per figure; the glance, a mail app's bottom with its navigation bar. */
 .property-snackbar { width: 360px; max-width: 100%; }
