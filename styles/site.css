@@ -306,6 +306,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .site-footer__links a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: var(--site-target-size); min-width: var(--site-target-size); padding-inline: 4px; text-decoration: none; }
 .site-footer__links a:hover { color: var(--text); text-decoration: underline; }
 .site-footer__links .inline-icon { width: 14px; height: 14px; }
+.site-footer__logo { width: 16px; height: 16px; flex: none; }
+.site-footer__links a:has(.site-footer__logo) { gap: 6px; }
 /* The outer links' text lines up with the page's edges, their targets' padding outside them. */
 .site-footer > .site-footer__links:first-child > a:first-child { margin-inline-start: calc(-1 * var(--site-footer-link-pad, 4px)); }
 .site-footer > .site-footer__links:last-child > a:last-child { margin-inline-end: calc(-1 * var(--site-footer-link-pad, 4px)); }
