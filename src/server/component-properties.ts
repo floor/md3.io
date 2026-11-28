@@ -870,13 +870,21 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A title, content such as a message or a few choices, and the actions at the end.</li>'
       + '<li>A scrim dims the page behind it; keyboard focus stays inside until it closes.</li>'
       + '<li>Small, medium or large, or the whole screen on a phone.</li></ul>',
-    // A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound.
-    stage: `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}<h3>Alarm</h3>`
-      + '<ul class="property-phone__list"><li><span><strong>Time</strong><span>7:00</span></span></li><li><span><strong>Repeat</strong><span>Weekdays</span></span></li>'
+    // A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound. The screen follows M3's
+    // layout, read on 2026-11-28: a small top app bar with a back button and its headline
+    // (https://m3.material.io/components/app-bars/specs), two-line list items with a leading icon, 16dp at the
+    // start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
+    // setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
+    // a 64dp small app bar, a 72dp two-line item.
+    stage: `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
+      + `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
+      + '<ul class="alarm-list">'
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.calendarToday}</span><span class="alarm-list__text"><strong>Repeat</strong><span>Weekdays</span></span></li>`
       // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
-      + '<li><button type="button" class="property-dialog-screen__open" aria-haspopup="dialog"><span><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>'
-      + '<li><span><strong>Vibrate</strong><span>On</span></span></li></ul>'
-      + `<div class="property-dialog-screen__scrim"></div>${surfaceOf('dialog', 'glance')}</div></div>`,
+      + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
+      + `</ul><div class="property-dialog-screen__scrim"></div>${surfaceOf('dialog', 'glance')}</div></div>`,
     caption: 'An alarm\'s sound, chosen in a dialog over its settings: OK keeps the choice, Cancel leaves it; Alarm sound opens it again.', kind: 'dialog',
   },
   list: {

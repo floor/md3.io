@@ -10,6 +10,7 @@ import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
+import { define as defineSwitch } from './switch';
 
 // Open in place rather than over the page: the dialog sits in the card, in the flow.
 registerStyles({
@@ -99,6 +100,8 @@ const DIALOG_PROPERTIES: Record<string, { size?: string; divider?: boolean; scen
 };
 const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'catalog-dialog'];
 export const define = (): void => {
+  // The glance's alarm screen has a switch (Snooze).
+  defineSwitch();
   surface('md3-catalog-dialog', styles, dialogSurface());
   for (const [suffix, config] of Object.entries(DIALOG_PROPERTIES)) surface(`md3-catalog-dialog-${suffix}`, styles, dialogSurface(config, suffix.startsWith('size')));
 };
