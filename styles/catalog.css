@@ -775,3 +775,10 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
   .property-stage--apart:is(:hover, :has(:focus-visible)) > .property-tool, .property-stage--apart:is(:hover, :has(:focus-visible)) .property-code-view > .property-tool--framework, .property-stage--apart:is(:hover, :has(:focus-visible)) .code-block__copy.mtrl-icon-button { opacity: 1; }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .property-stage--apart > .property-tool { transition: none; } }
+
+/* A disabled block button (the alarm while its dialog is open) looks disabled: material's 38%, whatever the
+   hover rule above says. */
+.property-stage--apart > .property-tool:disabled, .property-stage--apart:is(:hover, :has(:focus-visible)) > .property-tool:disabled { opacity: 0.38; }
+@media (hover: hover) { .property-stage--apart:not(:hover, :has(:focus-visible)) > .property-tool:disabled { opacity: 0; } }
+/* SolidJS's two blues turn into one grey: its monochrome keeps their contrast. */
+.mtrl-menu__item[data-id="solid"]:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1) contrast(2.2) brightness(0.9); opacity: 1; }
