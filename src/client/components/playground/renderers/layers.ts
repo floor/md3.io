@@ -130,11 +130,12 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
   let frame = 0;
   let side = false;
   /** Each component's side view: its baseline's offset from its centre, its bars and its annotations. */
-  let views: { component: HTMLElement; origin: number; bars: { element: HTMLElement; measure: Measure; offset: number }[]; notes: SVGSVGElement }[] = [];
+  let views: { component: HTMLElement; origin: number; bars: { element: HTMLElement; measure: Measure; offset: number }[]; notes: SVGSVGElement; signature: string }[] = [];
 
-  const update = () => {
+  const update = (time = performance.now()) => {
     frame = 0;
     if (!overlay) return;
+    recheck(time);
     const box = stage.getBoundingClientRect();
     for (const view of views) {
       const rect = view.component.getBoundingClientRect();
@@ -173,38 +174,58 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
     return notes;
   };
 
+  /** A component's side view: its layers' bars at their elevation, and its annotations. */
+  const viewOf = (component: HTMLElement) => {
+    const layers = layersOf(component, limit);
+    // Each layer at its elevation from the baseline. Seen from the side, layers at one elevation fall on one line
+    // (a toolbar's buttons); one drawn on another at the same elevation (a loader's shape on its container)
+    // stands just in front of it, by how many it is drawn on.
+    const placed = layers.map(layer => {
+      const on = layers.filter(other => other !== layer && other.dp === layer.dp && holds(other.element, layer.element)).length;
+      return { ...layer, offset: layer.dp * scale + on * thickness };
+    });
+    const extent = Math.max(thickness, ...placed.map(layer => layer.offset + thickness));
+    const bars = placed.map(layer => {
+      const element = document.createElement('span');
+      element.className = 'playground__layer';
+      element.style.width = `${thickness}px`;
+      overlay!.append(element);
+      return { element, measure: layer.measure, offset: layer.offset };
+    });
+    const notes = annotate(component.getBoundingClientRect().height, [...new Set([0, ...layers.map(layer => layer.dp)])].sort((x, y) => x - y));
+    overlay!.append(notes);
+    // The side view centred where the component stands.
+    return { component, origin: -extent / 2, bars, notes, signature: signatureOf(component) };
+  };
+  /** What a component draws now, in short: its layers appear and go (a menu opening), the view follows. */
+  const signatureOf = (component: HTMLElement) => layersOf(component, limit).map(layer => layer.dp).join();
+  let checked = 0;
+
   const show = () => {
     overlay = document.createElement('div');
     overlay.className = 'playground__layers';
     overlay.setAttribute('aria-hidden', 'true');
     turned = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')].flatMap(item => (item.firstElementChild ? componentsIn(item.firstElementChild) : []));
-    views = turned.map(component => {
-      const layers = layersOf(component, limit);
-      // Each layer at its elevation from the baseline. Seen from the side, layers at one elevation fall on one line
-      // (a toolbar's buttons); one drawn on another at the same elevation (a loader's shape on its container)
-      // stands just in front of it, by how many it is drawn on.
-      const placed = layers.map(layer => {
-        const on = layers.filter(other => other !== layer && other.dp === layer.dp && holds(other.element, layer.element)).length;
-        return { ...layer, offset: layer.dp * scale + on * thickness };
-      });
-      const extent = Math.max(thickness, ...placed.map(layer => layer.offset + thickness));
-      const bars = placed.map(layer => {
-        const element = document.createElement('span');
-        element.className = 'playground__layer';
-        element.style.width = `${thickness}px`;
-        overlay!.append(element);
-        return { element, measure: layer.measure, offset: layer.offset };
-      });
-      const notes = annotate(component.getBoundingClientRect().height, [...new Set([0, ...layers.map(layer => layer.dp)])].sort((x, y) => x - y));
-      overlay!.append(notes);
-      // The side view centred where the component stands.
-      return { component, origin: -extent / 2, bars, notes };
-    });
+    views = turned.map(viewOf);
     stage.append(overlay);
     stage.classList.add('is-layers');
-    // The turned components give way to their side view, out of reach; they keep running, so the bars follow them.
-    for (const component of turned) { component.style.opacity = '0'; component.inert = true; }
+    // The turned components give way to their side view, unseen but as they are (the owner, 2026-11-28: the view
+    // changes no behaviour): they keep running and still answer a press where they stand (the FAB opens its menu),
+    // and the bars follow them.
+    for (const component of turned) component.style.opacity = '0';
     update();
+  };
+
+  /** Every quarter second, a component whose layers changed is drawn again. */
+  const recheck = (time: number) => {
+    if (time - checked < 250) return;
+    checked = time;
+    views = views.map(view => {
+      if (signatureOf(view.component) === view.signature) return view;
+      for (const bar of view.bars) bar.element.remove();
+      view.notes.remove();
+      return viewOf(view.component);
+    });
   };
 
   const hide = () => {
@@ -214,7 +235,7 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
     overlay = null;
     views = [];
     stage.classList.remove('is-layers');
-    for (const component of turned) { component.style.opacity = ''; component.inert = false; }
+    for (const component of turned) component.style.opacity = '';
     turned = [];
   };
 
