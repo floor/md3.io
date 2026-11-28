@@ -93,13 +93,12 @@
 .playground__home { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
 .playground__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 
-/* ─── A scene (render.ts, renderers/three.ts): flat first, then in 3D ──────────────────── */
+/* ─── A scene (render.ts): its items in the page's flat layout ─────────────────────────── */
 .playground--scene { position: relative; overflow: hidden; }
 .playground__scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 32px 16px; }
-.playground--scene.is-3d .playground__scene { display: none; }
-.playground__scene-3d { position: absolute !important; inset: 0; }
 .playground--scene .playground__item { pointer-events: auto; }
-/* A 3D scene turns with a drag (renderers/three.ts): a vertical swipe still scrolls the page. */
-.playground--scene.is-3d { cursor: grab; touch-action: pan-y; }
-.playground--scene.is-turning { cursor: grabbing; user-select: none; }
 .playground--scene:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
+/* The layers view (renderers/layers.ts): the items' places kept, their layers drawn over them as bars. */
+.playground--scene.is-layers .playground__scene { visibility: hidden; }
+.playground__layers { position: absolute; inset: 0; pointer-events: none; }
+.playground__layer { position: absolute; border-radius: 1px; }

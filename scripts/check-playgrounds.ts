@@ -143,19 +143,19 @@ try {
   const scene = page.locator('.home-scene');
   await scene.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
-  assert(!await scene.evaluate(node => node.classList.contains('is-3d')), 'the home scene is flat at rest');
+  assert(!await scene.evaluate(node => node.classList.contains('is-layers')), 'the home scene is flat at rest');
   const turn = scene.locator('.playground__tool--turn');
   await scene.hover();
   await turn.click();
-  await until(() => scene.evaluate(node => node.classList.contains('is-3d')), true, 'its button turns it in 3D');
+  await until(() => scene.evaluate(node => node.classList.contains('is-layers')), true, 'its button shows the layers');
   assert(await turn.getAttribute('aria-pressed') === 'true', 'the button says it is turned');
   await page.waitForTimeout(1000);
   await turn.click();
-  await until(() => scene.evaluate(node => node.classList.contains('is-3d')), false, 'pressed again, it is the flat page again');
-  assert(await scene.locator('.playground__scene > [data-scene-item]').count() === 6 && await scene.locator('[data-scene-item][style]').count() === 0, 'its six items are back in place, no 3D styles left');
+  await until(() => scene.evaluate(node => node.classList.contains('is-layers')), false, 'pressed again, it is the flat page again');
+  assert(await scene.locator('.playground__layers').count() === 0, 'the layers are gone');
 
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
-  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again); the home page\'s scene (flat at rest, its side in 3D and back).');
+  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again); the home page\'s scene (flat at rest, its layers view and back).');
 } finally {
   await browser.close();
   server?.stop();

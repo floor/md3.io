@@ -1,5 +1,5 @@
 // The home page's scene (the owner, 2026-11-28): the Expressive components, live, in the page's flat layout; its
-// button turns them in 3D to show their side, each part at its elevation (components/playground/renderers/three.ts).
+// button shows them from the side, each layer a bar at its elevation (components/playground/renderers/layers.ts).
 // Its items are data (data/home-scene.json): the components whose catalog visuals it shows, in order.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -13,6 +13,6 @@ const spec = JSON.parse(readFileSync(resolve(import.meta.dir, '../../data/home-s
 for (const item of spec.items) if (!(componentSlugs as readonly string[]).includes(item.slug)) throw new Error(`data/home-scene.json: ${item.slug} is not a component`);
 
 export const homeScene = (): string => renderPlaygroundScene({
-  label: spec.label, renderer: 'three', class: 'home-scene',
+  label: spec.label, renderer: 'layers', class: 'home-scene',
   items: spec.items.map(item => ({ html: catalogVisual(item.slug as ComponentSlug) })),
 });

@@ -86,16 +86,16 @@ export function renderPlaygrounds(options: PlaygroundsOptions): string {
   return `<div class="playground-group${options.row ? ' playground-group--row' : ''}">${options.values.map(value => renderPlayground(options, value)).join('')}</div>`;
 }
 
-/** An item of a scene: its markup, laid out by the page's flat layout (renderers/three.ts takes it from there). */
+/** An item of a scene: its markup, laid out by the page's flat layout (renderers/layers.ts measures it). */
 export interface PlaygroundSceneItem {
   html: string;
 }
 
 /**
- * A scene: items in the page's flat layout, with a button that turns them in 3D to show their side
- * (renderers/three.ts). Nothing is 3D until it is pressed.
+ * A scene: items in the page's flat layout, with a button that shows their layers from the side
+ * (renderers/layers.ts).
  */
-export function renderPlaygroundScene(options: { label: string; renderer: 'three'; items: readonly PlaygroundSceneItem[]; class?: string }): string {
+export function renderPlaygroundScene(options: { label: string; renderer: 'layers'; items: readonly PlaygroundSceneItem[]; class?: string }): string {
   const items = options.items.map(item => `<div class="playground__item" data-scene-item>${item.html}</div>`).join('');
   // Its turn button, at the top end: the side view (features.ts, withRenderer).
   const turn = `<div class="playground__corner playground__corner--top-end">${tool('turn', 'layers', 'Show each part at its elevation', ' aria-pressed="false"')}</div>`;

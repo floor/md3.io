@@ -262,18 +262,18 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
 };
 
 /**
- * A playground with a side view (data-playground-renderer="three"): its turn button turns the flat scene a
- * quarter turn in 3D to show its items' layers at their elevation, and back (renderers/three.ts). three.js loads
- * on the first press only; until then nothing on the page is 3D. The view switches at once, with no transition.
+ * A playground with a layers view (data-playground-renderer="layers"): its button shows each item from the side,
+ * every layer a straight bar at its elevation (renderers/layers.ts), and back; at once, with no transition. The
+ * view's code loads on the first press.
  */
 export const withRenderer = <T extends Parts>(component: T): T => {
   const stage = component.element;
-  if (stage.dataset.playgroundRenderer !== 'three') return component;
+  if (stage.dataset.playgroundRenderer !== 'layers') return component;
   const button = component.tools.turn;
   if (!button) return component;
-  let handle: Promise<import('./renderers/three').SceneHandle> | undefined;
+  let handle: Promise<import('./renderers/layers').LayersHandle> | undefined;
   const onClick = async () => {
-    handle ??= import('./renderers/three').then(({ mountScene }) => mountScene(stage));
+    handle ??= import('./renderers/layers').then(({ mountLayers }) => mountLayers(stage));
     const scene = await handle;
     const side = !scene.isSide();
     button.element.setAttribute('aria-pressed', String(side));
