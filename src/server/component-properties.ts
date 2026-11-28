@@ -11,6 +11,7 @@ import { highlightCode } from './content';
 import { FRAMEWORKS, frameworkCode, type Framework } from '../shared/frameworks';
 import { elementMeta } from './elements-meta';
 import { frameworkLogo } from './playground-panel';
+import { renderPropertyBlocks, type PropertyBlockTools } from '../client/components/property-block/render';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -26,7 +27,9 @@ export interface PropertySection {
   text: string;
   /** The values shown side by side, each with the markup that shows it. */
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
-  values: readonly { label: string; markup: string; name?: string; code?: string | Partial<Record<Framework, string>> }[];
+  /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
+   *  `vanilla` writes the vanilla code out where the generator has none. */
+  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -39,8 +42,8 @@ export interface PropertySection {
   apart?: boolean;
   /** Apart blocks side by side rather than one under the other (values narrow enough to share the width). */
   row?: boolean;
-  /** In an apart block, an icon button at the top left that opens the value again (a dialog), with this icon. */
-  opener?: string;
+  /** An apart block's icon buttons (open again, code, mode): property-block/render.ts. */
+  tools?: PropertyBlockTools;
 }
 
 // Button group: a cup-size choice, 8 oz selected, as the API's own examples do.
@@ -282,12 +285,21 @@ const appBarSections: PropertySection[] = [
 // The bar flat at the top of its list, and in its scrolled state once the list has scrolled (catalog/app-bar.ts starts it scrolled).
 appBarSections.push({ key: 'scroll', title: 'Scroll states', text: 'Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.',
   values: [{ label: 'flat', name: 'Flat', markup: phoneTop('small', true) }, { label: 'scrolled', name: 'On scroll', markup: phoneTop('small', true, true) }] });
-// The code of a dialog section's value, in every framework: the alarm sound dialog with the one option that
-// shows it. Vanilla is written out (with its radios); the others come from the playground's generator.
-const dialogCode = (option: Record<string, unknown>): Partial<Record<Framework, string>> => {
-  const config = { title: 'Alarm sound', ...option, buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true }] };
+// A value's code in every framework, from its config: the playground's generators (frameworkCode, from the
+// element's spec), and the vanilla code the section writes out.
+const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanilla?: string }): Partial<Record<Framework, string>> => {
+  const codes: Partial<Record<Framework, string>> = value.vanilla ? { vanilla: value.vanilla } : {};
+  const meta = value.config ? elementMeta(slug) : null;
+  if (meta) for (const { id } of FRAMEWORKS) if (id !== 'vanilla') codes[id] = frameworkCode(id, meta, value.config as never, { example: { handlers: [], actions: [] } });
+  return codes;
+};
+
+// The dialog sections' values: the alarm sound dialog with the one option that shows it.
+const alarmDialog = (option: Record<string, unknown>) => {
   const [key, value] = Object.entries(option)[0]!;
-  const vanilla = `import { createDialog, createRadios } from 'material';
+  return {
+    config: { title: 'Alarm sound', ...option, buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true }] },
+    vanilla: `import { createDialog, createRadios } from 'material';
 
 const dialog = createDialog({
   title: 'Alarm sound',
@@ -302,11 +314,8 @@ const sounds = createRadios({
   options: ['None', 'Bright', 'Chimes', 'Waves'].map(label => ({ value: label.toLowerCase(), label })),
 });
 dialog.getContentElement().append(sounds.element);
-dialog.open();`;
-  const meta = elementMeta('dialog');
-  const codes: Partial<Record<Framework, string>> = { vanilla };
-  if (meta) for (const { id } of FRAMEWORKS) if (id !== 'vanilla') codes[id] = frameworkCode(id, meta, config as never, { example: { handlers: [], actions: [] } });
-  return codes;
+dialog.open();`,
+  };
 };
 const surfaceOf = (slug: string, suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-surface"></md3-catalog-${slug}-${suffix}>`;
 const tabsSections: PropertySection[] = [
@@ -353,9 +362,9 @@ const cardSections: PropertySection[] = [
 ];
 const dialogSections: PropertySection[] = [
   { key: 'size', title: 'Size', text: 'Its width: small, medium or large (it can also fill the width or the whole screen).',
-    values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: surfaceOf('dialog', `size-${size}`), code: dialogCode({ size }) })), apart: true, opener: 'alarm' },
+    values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: surfaceOf('dialog', `size-${size}`), ...alarmDialog({ size }) })), apart: true, tools: { open: 'alarm' } },
   { key: 'divider', title: 'Dividers', text: 'Dividers can set the content apart from the title and the actions.',
-    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on'), code: dialogCode({ divider: true }) }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off'), code: dialogCode({ divider: false }) }], apart: true, row: true, opener: 'alarm' },
+    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on'), ...alarmDialog({ divider: true }) }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off'), ...alarmDialog({ divider: false }) }], apart: true, row: true, tools: { open: 'alarm' } },
 ];
 const sheetText = '<p class="property-sheet__text">A place for useful context, related information and settings.</p>';
 const sideSheet = (position: string) => screen(`<div class="property-sheet-page">Page content</div>` + m('side-sheet', { open: true, headline: 'Details', width: 220, position }, sheetText), 'sheet');
@@ -1098,6 +1107,10 @@ const knownIssues = (slug: string): string => {
 
 export const hasPropertyOverview = (slug: string): boolean => slug in PROPERTIES;
 
+const LANGUAGES: Record<string, string> = Object.fromEntries(FRAMEWORKS.map(framework => [framework.id, framework.language]));
+let frameworkLogos: { id: string; label: string; logo: string }[] | undefined;
+const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
+
 /** The Overview's sections and its On this page entries, for a component with properties. */
 export function propertyOverview(slug: string, links: { playground: string; develop: string; codeIcon: string; playIcon: string }, name: string) {
   const sections = PROPERTIES[slug]!;
@@ -1106,25 +1119,13 @@ export function propertyOverview(slug: string, links: { playground: string; deve
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
     const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
-      ? `<div class="property-stages${section.row ? ' property-stages--row' : ''}">${section.values.map((value, index) => {
-        const codeId = `${id}-${value.label}-code`;
-        // Icon buttons, made material's by site-content.ts: at the top left one that opens the value again, at the
-        // top right one that reveals its code, at the bottom left one that switches the block's mode.
-        const tools = (section.opener ? `<button type="button" class="property-tool property-tool--open" data-icon="${section.opener}" disabled aria-label="Open the ${escape(name(value).toLowerCase())} dialog"></button>` : '')
-          + (value.code ? `<button type="button" class="property-tool property-tool--code" data-icon="code" aria-label="Show the code" aria-expanded="false" aria-controls="${codeId}"></button>` : '')
-          // At the bottom left, the block's own light or dark mode.
-          + '<button type="button" class="property-tool property-tool--mode" data-icon="bedtime" aria-label="Show this block in the other mode"></button>';
-        // One pre per framework; the site's framework (:root[data-framework]) shows one. A framework icon button
-        // there opens the menu of them, each with its logo and name (site-content.ts).
-        const codes = typeof value.code === 'string' ? { vanilla: value.code } : value.code ?? {};
-        const languages = Object.fromEntries(FRAMEWORKS.map(framework => [framework.id, framework.language]));
-        const pres = Object.entries(codes).map(([framework, text]) => `<pre class="property-code" data-framework="${framework}">${highlightCode(text!, languages[framework] ?? 'javascript')}</pre>`).join('');
-        const menu = Object.keys(codes).length > 1
-          ? `<button type="button" class="property-tool property-tool--framework" aria-label="Framework" aria-haspopup="menu"></button><span class="property-frameworks" hidden>${FRAMEWORKS.filter(framework => framework.id in codes).map(framework => `<span data-framework="${framework.id}" data-label="${escape(framework.label)}">${frameworkLogo(framework.id)}</span>`).join('')}</span>`
-          : '';
-        const code = value.code ? `<div class="property-code-view" id="${codeId}" hidden>${pres}${menu}</div>` : '';
-        return `<div class="catalog-visual catalog-visual--${slug} property-stage property-stage--apart">${tools}${figure(value, index)}${code}</div>`;
-      }).join('')}</div>`
+      ? renderPropertyBlocks({
+        id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
+        values: section.values.map((value, index) => ({
+          key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: figure(value, index),
+          codes: Object.entries(codesOf(slug, value)).map(([framework, text]) => ({ framework, html: highlightCode(text!, LANGUAGES[framework] ?? 'javascript') })),
+        })),
+      })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`
       // As M3's figures: a number under each value, and a legend below the stage.
       + (section.anatomy || section.single ? section.values.map(value => value.markup).join('')

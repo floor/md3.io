@@ -266,50 +266,6 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* A component's Overview by property: the values side by side in one stage, in the page (component-properties.ts). */
 .property-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; padding: 40px 24px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 .property-stage--stack { flex-direction: column; gap: 20px; }
-/* Values that act on their own (dialogs): one block each, one under the other, the number beside the value. */
-.property-stages { display: grid; gap: 0; }
-.property-stages > .catalog-visual.property-stage { border-radius: 0; }
-.property-stages > .catalog-visual.property-stage:first-child { border-radius: 28px 28px 0 0; }
-.property-stages > .catalog-visual.property-stage:last-child { border-radius: 0 0 28px 28px; }
-.property-stage--apart { position: relative; }
-/* The block's icon buttons: open again at the top left, the code at the top right; the code under the value. */
-.property-stage--apart > .property-tool { position: absolute; top: 12px; z-index: 1; }
-.property-stage--apart > .property-tool--open { left: 12px; }
-.property-stage--apart > .property-tool--code { right: 12px; }
-.property-stage--apart > .property-tool--mode { top: auto; bottom: 12px; left: 12px; }
-/* A block in its own mode: material's colours follow on it (the theme sheets match its attributes). */
-.property-stage--apart[data-theme-mode] { color: var(--mtrl-sys-color-on-surface); }
-.property-stage--apart > .property-tool { color: var(--mtrl-sys-color-on-surface-variant); }
-.property-stage--apart > .property-code-view { flex-basis: 100%; width: 100%; max-width: 720px; }
-/* One code per framework: the site's framework shows (vanilla when none is chosen). */
-.property-code-view > .property-code-block { display: none; }
-:root:not([data-framework]) .property-code-view > .property-code-block:has(> pre[data-framework="vanilla"]),
-:root[data-framework="vanilla"] .property-code-view > .property-code-block:has(> pre[data-framework="vanilla"]),
-:root[data-framework="html"] .property-code-view > .property-code-block:has(> pre[data-framework="html"]),
-:root[data-framework="react"] .property-code-view > .property-code-block:has(> pre[data-framework="react"]),
-:root[data-framework="vue"] .property-code-view > .property-code-block:has(> pre[data-framework="vue"]),
-:root[data-framework="svelte"] .property-code-view > .property-code-block:has(> pre[data-framework="svelte"]),
-:root[data-framework="solid"] .property-code-view > .property-code-block:has(> pre[data-framework="solid"]) { display: flex; flex: 1; min-height: 0; }
-.property-code-view > .property-tool--framework { position: absolute; top: 12px; right: 116px; z-index: 2; }
-.property-code-view > .property-tool--framework svg { width: 20px; height: 20px; }
-.property-stage--apart .property-code { margin: 0; padding: 16px 64px 16px 20px; border-radius: 16px; background: var(--bg-code); font-size: 13px; line-height: 1.55; overflow-x: auto; text-align: left; }
-.property-stage--apart > [hidden] { display: none !important; }
-/* The code view: the code in the value's place, the open button gone with the value. */
-.property-stage--apart.is-code > .property-value, .property-stage--apart.is-code > .property-tool--open { display: none; }
-/* The code view fills the block, in the site's own mode, its copy button beside the code toggle. */
-.property-stage--apart.is-code > .property-code-view { position: absolute; inset: 0; max-width: none; border-radius: inherit; display: flex; }
-.property-code-view > .property-code-block { border-radius: inherit; }
-.property-stage--apart.is-code .property-code { flex: 1; height: 100%; box-sizing: border-box; overflow: auto; border-radius: inherit; padding: 24px 176px 24px 32px; font-size: 14px; }
-.property-stage--apart.is-code .code-block__copy.mtrl-icon-button { top: 12px; right: 64px; }
-.property-stage--apart.is-code > .property-tool--mode { display: none; }
-.property-stage--apart .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.property-stage--apart .mtrl-ripple-wave { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); pointer-events: none; transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); }
-.property-stage--apart .mtrl-ripple-wave.active { animation: property-tool-ripple 400ms cubic-bezier(0.4, 0, 0.2, 1) both; opacity: 0.1; }
-.property-stage--apart .mtrl-ripple-wave.fade-out { opacity: 0; }
-@keyframes property-tool-ripple { from { transform: scale(0); } to { transform: scale(1); } }
-.property-stage--apart > .property-tool .mtrl-icon { position: relative; z-index: 1; }
-.property-stage--apart .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
-.property-stage--apart .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
 .property-value { display: grid; justify-items: center; gap: 12px; margin: 0; }
 .property-value figcaption code { font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); background: none; padding: 0; }
 .property-stage--stack .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
@@ -746,47 +702,3 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
 .catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
-/* The framework menu's logos (site-content.ts): 20px, beside their names. */
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]) .mtrl-menu__item-icon { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 12px; }
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]) .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
-/* The code view stays inside its block, however long a line: the code scrolls. */
-.property-code-view > .property-code-block, .property-code-view .property-code { min-width: 0; }
-.property-stage--apart.is-code { overflow: hidden; }
-/* The framework menu shows its logos only (the owner, 2026-11-28): the names stay for assistive technology. */
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]) .mtrl-menu__item-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]) .mtrl-menu__item-icon { margin-inline-end: 0; }
-.mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) { min-width: 0; width: 40px; max-width: 40px; }
-.mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) .mtrl-menu__item { min-width: 0; padding-inline: 0; justify-content: center; }
-.mtrl-menu:has(.mtrl-menu__item[data-id="react"]):has(.mtrl-menu__item[data-id="svelte"]) .mtrl-menu__item-content { justify-content: center; }
-/* The framework menu's logos in monochrome; the chosen one keeps its colours (the owner, 2026-11-28). */
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
-/* No container colour for the chosen item, no state layer on hover: the logo's colour says both. The keyboard
-   focus keeps material's outline. */
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]).mtrl-menu__item--selected { background-color: transparent; }
-.mtrl-menu__item:is([data-id="vanilla"], [data-id="html"], [data-id="react"], [data-id="vue"], [data-id="svelte"], [data-id="solid"]):is(:hover, .mtrl-menu__item--active)::before { opacity: 0; }
-/* The code view wraps its long lines: nothing runs off the block, no sideways scrollbar. */
-.property-code-view .property-code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
-.property-code-view .property-code code { white-space: inherit; }
-/* A block's icon buttons show when the pointer enters it or keyboard focus reaches it (the owner, 2026-11-28): a
-   click leaves focus on a button, which is not keyboard focus, so they still go when the pointer leaves. A touch
-   screen, with no hover, keeps them shown. */
-@media (hover: hover) {
-  .property-stage--apart > .property-tool, .property-stage--apart .property-code-view > .property-tool--framework, .property-stage--apart .code-block__copy.mtrl-icon-button { opacity: 0; transition: opacity 150ms linear; }
-  .property-stage--apart:is(:hover, :has(:focus-visible)) > .property-tool, .property-stage--apart:is(:hover, :has(:focus-visible)) .property-code-view > .property-tool--framework, .property-stage--apart:is(:hover, :has(:focus-visible)) .code-block__copy.mtrl-icon-button { opacity: 1; }
-}
-@media (hover: hover) and (prefers-reduced-motion: reduce) { .property-stage--apart > .property-tool { transition: none; } }
-
-/* A disabled block button (the alarm while its dialog is open) looks disabled: material's 38%, whatever the
-   hover rule above says. */
-.property-stage--apart > .property-tool:disabled, .property-stage--apart:is(:hover, :has(:focus-visible)) > .property-tool:disabled { opacity: 0.38; }
-@media (hover: hover) { .property-stage--apart:not(:hover, :has(:focus-visible)) > .property-tool:disabled { opacity: 0; } }
-/* SolidJS's two blues turn into one grey: its monochrome keeps their contrast. */
-.mtrl-menu__item[data-id="solid"]:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1) contrast(2.2) brightness(0.9); opacity: 1; }
-
-/* Blocks side by side (a section's row): corners on the outside only; one under the other below 840px. */
-@media (min-width: 840px) {
-  .property-stages--row { grid-auto-flow: column; grid-auto-columns: 1fr; }
-  .property-stages--row > .catalog-visual.property-stage:first-child { border-radius: 28px 0 0 28px; }
-  .property-stages--row > .catalog-visual.property-stage:last-child { border-radius: 0 28px 28px 0; }
-  .property-stages--row .property-value { grid-template-columns: 2.5em auto; }
-}

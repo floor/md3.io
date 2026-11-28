@@ -6,7 +6,6 @@ import { createNavigationTabs, type NavigationTabsComponent } from './components
 import { symbols } from '../shared/icons';
 import { mountSuccessColor } from './success-color';
 import createIconButton from 'material/components/icon-button';
-import createMenu from 'material/components/menu';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
@@ -176,92 +175,15 @@ registerPage('site-content', (content, life) => {
     });
   }
 
-  // A property block's icon buttons (component-properties.ts): the top left one opens its value again (a dialog,
-  // which listens for md3-open), the top right one reveals the value's code.
-  for (const tool of content.querySelectorAll<HTMLButtonElement>('button.property-tool')) {
-    const icon = symbols[tool.dataset.icon as keyof typeof symbols] ?? '';
-    const isCode = tool.classList.contains('property-tool--code');
-    const isMode = tool.classList.contains('property-tool--mode');
-    // The open button starts off: its dialog shows open (catalog/dialog.ts turns it on once it closes).
-    const button = createIconButton({ icon, ariaLabel: tool.getAttribute('aria-label') ?? '', variant: 'standard', toggle: isCode, class: tool.className, disabled: tool.disabled });
-    if (isCode) { button.element.setAttribute('aria-controls', tool.getAttribute('aria-controls') ?? ''); button.element.setAttribute('aria-expanded', 'false'); }
-    tool.replaceWith(button.element);
-    life.add(() => button.destroy());
-    const block = button.element.closest<HTMLElement>('.property-stage');
-    // The block's mode: the page's until switched, then the other one, on the page's theme (the theme sheets'
-    // selectors are attributes, so material's colours follow on the block alone).
-    const pageMode = () => (root.dataset.themeMode === 'dark' ? 'dark' : 'light');
-    const blockMode = () => (block?.dataset.themeMode ?? pageMode());
-    const showMode = () => {
-      const dark = blockMode() === 'dark';
-      button.icon.setIcon(dark ? symbols.lightMode : symbols.bedtime);
-      button.element.setAttribute('aria-label', `Show this block in ${dark ? 'light' : 'dark'} mode`);
-    };
-    if (isMode) {
-      showMode();
-      const follow = new MutationObserver(() => {
-        if (block?.dataset.themeMode) block.dataset.theme = root.dataset.theme ?? '';
-        showMode();
-      });
-      follow.observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode'] });
-      life.add(() => follow.disconnect());
+  // The Overview's property blocks (components/property-block): their icon buttons, code view and own mode.
+  const blocks = content.querySelectorAll<HTMLElement>('.property-stage--apart');
+  if (blocks.length) void import('./components/property-block').then(({ createPropertyBlock }) => {
+    if (!life.active) return;
+    for (const element of blocks) {
+      const block = createPropertyBlock({ element });
+      life.add(() => block.destroy());
     }
-    life.events(button.element).addEventListener('click', () => {
-      if (isMode && block) {
-        const next = blockMode() === 'dark' ? 'light' : 'dark';
-        if (next === pageMode()) { delete block.dataset.themeMode; delete block.dataset.theme; }
-        else { block.dataset.themeMode = next; block.dataset.theme = root.dataset.theme ?? ''; }
-        showMode();
-        return;
-      }
-      if (!isCode) { block?.querySelector('.property-surface')?.dispatchEvent(new CustomEvent('md3-open')); return; }
-      const code = document.getElementById(button.element.getAttribute('aria-controls') ?? '');
-      if (!code) return;
-      // The code takes the value's place, in a block that keeps its height.
-      if (block) block.style.height = code.hidden ? `${block.getBoundingClientRect().height}px` : '';
-      code.hidden = !code.hidden;
-      block?.classList.toggle('is-code', !code.hidden);
-      // The code follows the site's mode: the block's own mode waits until the value is back.
-      if (block && !code.hidden && block.dataset.themeMode) {
-        block.dataset.ownMode = block.dataset.themeMode;
-        delete block.dataset.themeMode; delete block.dataset.theme;
-      } else if (block && code.hidden && block.dataset.ownMode) {
-        block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = root.dataset.theme ?? '';
-        delete block.dataset.ownMode;
-      }
-      button.element.setAttribute('aria-expanded', String(!code.hidden));
-      button.element.setAttribute('aria-label', code.hidden ? 'Show the code' : 'Hide the code');
-    });
-  }
-
-  // A code view's framework button (component-properties.ts): its icon the site framework's logo, a menu of the
-  // frameworks with their logos and names. The choice is the site's (:root[data-framework], saved as the
-  // documentation's chips save it), so every code view follows.
-  for (const tool of content.querySelectorAll<HTMLButtonElement>('button.property-tool--framework')) {
-    const logos = new Map([...tool.parentElement!.querySelectorAll<HTMLElement>('.property-frameworks > [data-framework]')]
-      .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML }]));
-    const current = () => (logos.has(root.dataset.framework ?? '') ? root.dataset.framework! : 'vanilla');
-    const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', class: tool.className });
-    button.element.setAttribute('aria-haspopup', 'menu');
-    tool.replaceWith(button.element);
-    const menu = createMenu({ opener: button.element, items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
-    const show = () => {
-      const id = current();
-      button.icon.setIcon(logos.get(id)?.svg ?? '');
-      button.element.setAttribute('aria-label', `Framework: ${logos.get(id)?.label ?? id}`);
-      menu.setSelected?.(id);
-    };
-    show();
-    menu.on?.('select', (event: { itemId?: string; item?: { id?: string } }) => {
-      const id = event?.itemId ?? event?.item?.id;
-      if (!id) return;
-      root.dataset.framework = id;
-      try { localStorage.setItem('md3-example-framework', id); } catch { /* Storage may be unavailable. */ }
-    });
-    const follow = new MutationObserver(show);
-    follow.observe(root, { attributes: true, attributeFilter: ['data-framework'] });
-    life.add(() => { follow.disconnect(); menu.destroy(); button.destroy(); });
-  }
+  });
 
   // Copy the command shown for the reader's package manager.
   for (const copy of content.querySelectorAll<HTMLButtonElement>('.doc-install__copy')) {

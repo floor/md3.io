@@ -10,6 +10,7 @@ import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
+import { SURFACE_EVENTS } from '../components/property-block/constants';
 import { define as defineSwitch } from './switch';
 
 // Open in place rather than over the page: the dialog sits in the card, in the flow.
@@ -48,22 +49,17 @@ const labelOf = (value: string | null) => choices.find(choice => choice.value ==
 const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
   const host = document.createElement('div');
   host.className = `catalog-dialog${sized ? ' catalog-dialog--sized' : ''}${config.scene ? ' catalog-dialog--scene' : ''}${config.section ? ' catalog-dialog--section' : ''}`;
-  // A property section's block: closed, its dialog leaves its height; the block's alarm button (site-content.ts)
-  // asks for it again with an md3-open event on this element.
+  // A property section's dialog keeps the property block's contract (components/property-block): it announces
+  // when it opens and closes, and opens again when the block asks.
   let closed = false;
-  // The block's alarm button opens a closed dialog: while it is open, the button is off.
-  const openButton = (disabled: boolean) => {
+  const announce = (open: boolean) => {
     const root = host.getRootNode();
-    const button = (root instanceof ShadowRoot ? root.host : host).closest('.property-stage')?.querySelector<HTMLButtonElement>('.property-tool--open');
-    if (!button) return;
-    // Material's icon button reads its state from the attribute and from its class.
-    button.disabled = disabled;
-    button.classList.toggle('mtrl-icon-button--disabled', disabled);
+    (root instanceof ShadowRoot ? root.host : host).dispatchEvent(new CustomEvent(SURFACE_EVENTS.STATE, { detail: { open }, bubbles: true, composed: true }));
   };
   if (config.section) {
     queueMicrotask(() => {
       const root = host.getRootNode();
-      if (root instanceof ShadowRoot) root.host.addEventListener('md3-open', () => { if (closed) open(); });
+      if (root instanceof ShadowRoot) root.host.addEventListener(SURFACE_EVENTS.OPEN, () => { if (closed) open(); });
     });
   }
   let active = true;
@@ -88,7 +84,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
     current?.destroy();
     if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
     closed = false;
-    openButton(true);
+    if (config.section) announce(true);
     const dialog = createDialog({
       title: 'Alarm sound', ariaLabel: 'Alarm sound', size: (config.size ?? 'small') as never, divider: config.divider ?? true, closeButton: false,
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
@@ -110,17 +106,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
       dialog.getFooterElement()?.querySelector('button[disabled]')?.removeAttribute('disabled');
     });
     dialog.on('close', () => {
-      if (config.section) {
-        // Keep the block's height while the dialog closes and once its overlay is gone.
-        const root = host.getRootNode();
-        const box = (root instanceof ShadowRoot ? root.host : host).closest<HTMLElement>('.property-stage') ?? host;
-        box.style.minHeight = `${box.getBoundingClientRect().height}px`;
-        closed = true;
-        openButton(false);
-        // Focus goes back to what opens it, as a dialog returns it.
-        if (root instanceof ShadowRoot && root.activeElement) box.querySelector<HTMLElement>('.property-tool--open')?.focus({ preventScroll: true });
-        return;
-      }
+      if (config.section) { closed = true; announce(false); return; }
       if (!config.scene) { timer = window.setTimeout(open, 1500); return; }
       const shell = screen();
       const hadFocus = !!shell && shell.contains(document.activeElement);
