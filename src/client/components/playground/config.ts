@@ -12,6 +12,8 @@ export interface PlaygroundIcons {
   copied: string;
   failed: string;
   code: string;
+  /** Shown in the code view: it switches back to the preview (the owner, 2026-11-28). */
+  preview: string;
   /** Shown on a dark playground: it switches to light. */
   light: string;
   /** Shown on a light playground: it switches to dark. */

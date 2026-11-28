@@ -246,7 +246,9 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
       delete block.dataset.ownMode;
     }
     button?.element.setAttribute('aria-expanded', String(shown));
-    button?.element.setAttribute('aria-label', shown ? 'Hide the code' : 'Show the code');
+    // The button names where it leads: the code, or back to the preview.
+    button?.icon.setIcon(shown ? config.icons.preview : config.icons.code);
+    button?.element.setAttribute('aria-label', shown ? 'Show the preview' : 'Show the code');
     component.emit?.('code', { shown });
   };
   const onClick = () => showCode(!isCodeShown());
