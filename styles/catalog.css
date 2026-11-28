@@ -267,7 +267,32 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; padding: 40px 24px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 .property-stage--stack { flex-direction: column; gap: 20px; }
 /* Values that act on their own (dialogs): one block each, one under the other, the number beside the value. */
-.property-stages { display: grid; gap: 16px; }
+.property-stages { display: grid; gap: 0; }
+.property-stages > .property-stage { border-radius: 0; }
+.property-stages > .property-stage:first-child { border-radius: 28px 28px 0 0; }
+.property-stages > .property-stage:last-child { border-radius: 0 0 28px 28px; }
+.property-stage--apart { position: relative; }
+/* The block's icon buttons: open again at the top left, the code at the top right; the code under the value. */
+.property-stage--apart > .property-tool { position: absolute; top: 12px; z-index: 1; }
+.property-stage--apart > .property-tool--open { left: 12px; }
+.property-stage--apart > .property-tool--code { right: 12px; }
+.property-stage--apart > .property-tool--mode { top: auto; bottom: 12px; left: 12px; }
+/* A block in its own mode: material's colours follow on it (the theme sheets match its attributes). */
+.property-stage--apart[data-theme-mode] { color: var(--mtrl-sys-color-on-surface); }
+.property-stage--apart > .property-tool { color: var(--mtrl-sys-color-on-surface-variant); }
+.property-stage--apart > .property-code-block { flex-basis: 100%; width: 100%; max-width: 720px; }
+.property-stage--apart .property-code { margin: 0; padding: 16px 64px 16px 20px; border-radius: 16px; background: var(--bg-code); font-size: 13px; line-height: 1.55; overflow-x: auto; text-align: left; }
+.property-stage--apart > [hidden] { display: none !important; }
+/* The code view: the code in the value's place, the open button gone with the value. */
+.property-stage--apart.is-code > .property-value, .property-stage--apart.is-code > .property-tool--open { display: none; }
+.property-stage--apart.is-code > .property-code-block { align-self: center; max-height: 100%; display: flex; }
+.property-stage--apart.is-code .property-code { max-height: 100%; overflow: auto; box-sizing: border-box; flex: 1; }
+.property-stage--apart .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.property-stage--apart .mtrl-ripple-wave { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); pointer-events: none; transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); }
+.property-stage--apart .mtrl-ripple-wave.active { animation: property-tool-ripple 400ms cubic-bezier(0.4, 0, 0.2, 1) both; opacity: 0.1; }
+.property-stage--apart .mtrl-ripple-wave.fade-out { opacity: 0; }
+@keyframes property-tool-ripple { from { transform: scale(0); } to { transform: scale(1); } }
+.property-stage--apart > .property-tool .mtrl-icon { position: relative; z-index: 1; }
 .property-stage--apart .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
 .property-stage--apart .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
 .property-value { display: grid; justify-items: center; gap: 12px; margin: 0; }

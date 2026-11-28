@@ -150,7 +150,9 @@ registerPage('site-content', (content, life) => {
   for (const pre of codeBlocks) {
     if (pre.parentElement?.classList.contains('code-block')) continue;
     const block = document.createElement('div');
-    block.className = 'code-block';
+    block.className = pre.classList.contains('property-code') ? 'code-block property-code-block' : 'code-block';
+    // A hidden block (a property's code, shown by its button) hides with its copy button.
+    if (pre.hidden) { block.hidden = true; pre.hidden = false; block.id = pre.id; pre.removeAttribute('id'); }
     pre.before(block);
     block.append(pre);
     // Material's standard icon button, its ripple and state layer included.
@@ -170,6 +172,55 @@ registerPage('site-content', (content, life) => {
         delete copy.dataset.state;
         copy.setAttribute('aria-label', 'Copy code');
       }, 1600);
+    });
+  }
+
+  // A property block's icon buttons (component-properties.ts): the top left one opens its value again (a dialog,
+  // which listens for md3-open), the top right one reveals the value's code.
+  for (const tool of content.querySelectorAll<HTMLButtonElement>('button.property-tool')) {
+    const icon = symbols[tool.dataset.icon as keyof typeof symbols] ?? '';
+    const isCode = tool.classList.contains('property-tool--code');
+    const isMode = tool.classList.contains('property-tool--mode');
+    const button = createIconButton({ icon, ariaLabel: tool.getAttribute('aria-label') ?? '', variant: 'standard', toggle: isCode, class: tool.className });
+    if (isCode) { button.element.setAttribute('aria-controls', tool.getAttribute('aria-controls') ?? ''); button.element.setAttribute('aria-expanded', 'false'); }
+    tool.replaceWith(button.element);
+    life.add(() => button.destroy());
+    const block = button.element.closest<HTMLElement>('.property-stage');
+    // The block's mode: the page's until switched, then the other one, on the page's theme (the theme sheets'
+    // selectors are attributes, so material's colours follow on the block alone).
+    const pageMode = () => (root.dataset.themeMode === 'dark' ? 'dark' : 'light');
+    const blockMode = () => (block?.dataset.themeMode ?? pageMode());
+    const showMode = () => {
+      const dark = blockMode() === 'dark';
+      button.icon.setIcon(dark ? symbols.lightMode : symbols.bedtime);
+      button.element.setAttribute('aria-label', `Show this block in ${dark ? 'light' : 'dark'} mode`);
+    };
+    if (isMode) {
+      showMode();
+      const follow = new MutationObserver(() => {
+        if (block?.dataset.themeMode) block.dataset.theme = root.dataset.theme ?? '';
+        showMode();
+      });
+      follow.observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode'] });
+      life.add(() => follow.disconnect());
+    }
+    life.events(button.element).addEventListener('click', () => {
+      if (isMode && block) {
+        const next = blockMode() === 'dark' ? 'light' : 'dark';
+        if (next === pageMode()) { delete block.dataset.themeMode; delete block.dataset.theme; }
+        else { block.dataset.themeMode = next; block.dataset.theme = root.dataset.theme ?? ''; }
+        showMode();
+        return;
+      }
+      if (!isCode) { block?.querySelector('.property-surface')?.dispatchEvent(new CustomEvent('md3-open')); return; }
+      const code = document.getElementById(button.element.getAttribute('aria-controls') ?? '');
+      if (!code) return;
+      // The code takes the value's place, in a block that keeps its height.
+      if (block) block.style.height = code.hidden ? `${block.getBoundingClientRect().height}px` : '';
+      code.hidden = !code.hidden;
+      block?.classList.toggle('is-code', !code.hidden);
+      button.element.setAttribute('aria-expanded', String(!code.hidden));
+      button.element.setAttribute('aria-label', code.hidden ? 'Show the code' : 'Hide the code');
     });
   }
 

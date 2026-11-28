@@ -7,6 +7,7 @@
 import { checkboxMark } from '../shared/list-checkbox';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
+import { highlightCode } from './content';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -22,7 +23,7 @@ export interface PropertySection {
   text: string;
   /** The values shown side by side, each with the markup that shows it. */
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
-  values: readonly { label: string; markup: string; name?: string }[];
+  values: readonly { label: string; markup: string; name?: string; code?: string }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -33,6 +34,8 @@ export interface PropertySection {
   single?: boolean;
   /** Each value in a block of its own, one under the other (values that act on their own, such as dialogs). */
   apart?: boolean;
+  /** In an apart block, an icon button at the top left that opens the value again (a dialog), with this icon. */
+  opener?: string;
 }
 
 // Button group: a cup-size choice, 8 oz selected, as the API's own examples do.
@@ -274,6 +277,23 @@ const appBarSections: PropertySection[] = [
 // The bar flat at the top of its list, and in its scrolled state once the list has scrolled (catalog/app-bar.ts starts it scrolled).
 appBarSections.push({ key: 'scroll', title: 'Scroll states', text: 'Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.',
   values: [{ label: 'flat', name: 'Flat', markup: phoneTop('small', true) }, { label: 'scrolled', name: 'On scroll', markup: phoneTop('small', true, true) }] });
+// The code of a dialog section's value: the alarm sound dialog with the one option that shows it.
+const dialogCode = (option: string) => `import { createDialog, createRadios } from 'material';
+
+const dialog = createDialog({
+  title: 'Alarm sound',
+  ${option},
+  buttons: [
+    { text: 'Cancel', variant: 'text', closeDialog: true },
+    { text: 'OK', variant: 'text', closeDialog: true },
+  ],
+});
+const sounds = createRadios({
+  name: 'alarm-sound',
+  options: ['None', 'Bright', 'Chimes', 'Waves'].map(label => ({ value: label.toLowerCase(), label })),
+});
+dialog.getContentElement().append(sounds.element);
+dialog.open();`;
 const surfaceOf = (slug: string, suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-surface"></md3-catalog-${slug}-${suffix}>`;
 const tabsSections: PropertySection[] = [
   { key: 'variant', title: 'Variant', text: 'Primary tabs, for a page\'s main destinations, or secondary tabs, within a section.',
@@ -319,9 +339,9 @@ const cardSections: PropertySection[] = [
 ];
 const dialogSections: PropertySection[] = [
   { key: 'size', title: 'Size', text: 'Its width: small, medium or large (it can also fill the width or the whole screen).',
-    values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: surfaceOf('dialog', `size-${size}`) })), apart: true },
+    values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: surfaceOf('dialog', `size-${size}`), code: dialogCode(`size: '${size}'`) })), apart: true, opener: 'alarm' },
   { key: 'divider', title: 'Dividers', text: 'Dividers can set the content apart from the title and the actions.',
-    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on') }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off') }], apart: true },
+    values: [{ label: 'on', name: 'With dividers', markup: surfaceOf('dialog', 'dividers-on'), code: dialogCode('divider: true') }, { label: 'off', name: 'Without dividers', markup: surfaceOf('dialog', 'dividers-off'), code: dialogCode('divider: false') }], apart: true, opener: 'alarm' },
 ];
 const sheetText = '<p class="property-sheet__text">A place for useful context, related information and settings.</p>';
 const sideSheet = (position: string) => screen(`<div class="property-sheet-page">Page content</div>` + m('side-sheet', { open: true, headline: 'Details', width: 220, position }, sheetText), 'sheet');
@@ -1069,14 +1089,24 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   const sections = PROPERTIES[slug]!;
   const html = sections.map(section => {
     const id = `property-${section.key}`;
+    const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
     const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
-      ? `<div class="property-stages">${section.values.map((value, index) => `<div class="catalog-visual catalog-visual--${slug} property-stage property-stage--apart">${figure(value, index)}</div>`).join('')}</div>`
+      ? `<div class="property-stages">${section.values.map((value, index) => {
+        const codeId = `${id}-${value.label}-code`;
+        // Icon buttons, made material's by site-content.ts: at the top left one that opens the value again, at the
+        // top right one that reveals its code, at the bottom left one that switches the block's mode.
+        const tools = (section.opener ? `<button type="button" class="property-tool property-tool--open" data-icon="${section.opener}" aria-label="Open the ${escape(name(value).toLowerCase())} dialog"></button>` : '')
+          + (value.code ? `<button type="button" class="property-tool property-tool--code" data-icon="code" aria-label="Show the code" aria-expanded="false" aria-controls="${codeId}"></button>` : '')
+          // At the bottom left, the block's own light or dark mode.
+          + '<button type="button" class="property-tool property-tool--mode" data-icon="bedtime" aria-label="Show this block in the other mode"></button>';
+        const code = value.code ? `<pre class="property-code" id="${codeId}" hidden>${highlightCode(value.code, 'javascript')}</pre>` : '';
+        return `<div class="catalog-visual catalog-visual--${slug} property-stage property-stage--apart">${tools}${figure(value, index)}${code}</div>`;
+      }).join('')}</div>`
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`
       // As M3's figures: a number under each value, and a legend below the stage.
       + (section.anatomy || section.single ? section.values.map(value => value.markup).join('')
         : section.values.map(figure).join('')) + `</div>`;
-    const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
     const legend = section.single ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`
       : `<ol class="property-legend">${section.values.map((value, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(name(value))}</li>`).join('')}</ol>`;

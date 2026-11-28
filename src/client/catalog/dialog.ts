@@ -8,7 +8,6 @@ import 'material/elements/css/radios';
 import { registerStyles } from 'material/elements';
 import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
-import createButton from 'material/components/button';
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
 import { define as defineSwitch } from './switch';
@@ -19,12 +18,9 @@ registerStyles({
     // A non-modal dialog sits on a fixed overlay with a scrim: here it is in the flow, clear.
     + '.catalog-dialog:not(.catalog-dialog--scene) .mtrl-dialog__overlay{position:static!important;inset:auto!important;background:none!important;overflow:visible!important;display:flex!important;justify-content:center;align-items:center;padding:0!important}'
     + '.catalog-dialog:not(.catalog-dialog--scene):not(.catalog-dialog--section) .mtrl-dialog{transform:none!important;translate:none!important;opacity:1!important;margin:0!important;width:300px}'
-    // A property section's dialog opens and closes with material's transitions, in a block that keeps its height;
-    // closed, a button there opens it again.
+    // A property section's dialog opens and closes with material's transitions, in a block that keeps its height.
     + '.catalog-dialog--section .mtrl-dialog{margin:0!important}'
     + '.catalog-dialog--section{position:relative;align-items:center}'
-    + '.catalog-dialog__again{position:absolute;inset:0;display:grid;place-items:center}'
-    + '.catalog-dialog__again[hidden]{display:none}'
     // The first open, as the page loads, shows the dialog already open: the transitions are for what people do.
     + '.catalog-dialog--instant .mtrl-dialog,.catalog-dialog--instant .mtrl-dialog *,.catalog-dialog--instant .mtrl-dialog__overlay{transition:none!important;animation:none!important}'
     // The glance's dialog is a real one over its screen: its overlay is the screen's scrim, and it opens and
@@ -52,15 +48,14 @@ const labelOf = (value: string | null) => choices.find(choice => choice.value ==
 const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
   const host = document.createElement('div');
   host.className = `catalog-dialog${sized ? ' catalog-dialog--sized' : ''}${config.scene ? ' catalog-dialog--scene' : ''}${config.section ? ' catalog-dialog--section' : ''}`;
-  // A property section's block: closed, its dialog leaves its height and a button to open it again.
-  const again = document.createElement('div');
-  again.className = 'catalog-dialog__again';
-  again.hidden = true;
+  // A property section's block: closed, its dialog leaves its height; the block's alarm button (site-content.ts)
+  // asks for it again with an md3-open event on this element.
+  let closed = false;
   if (config.section) {
-    const button = createButton({ text: 'Open dialog', variant: 'tonal' });
-    button.element.addEventListener('click', () => open());
-    again.append(button.element);
-    host.append(again);
+    queueMicrotask(() => {
+      const root = host.getRootNode();
+      if (root instanceof ShadowRoot) root.host.addEventListener('md3-open', () => { if (closed) open(); });
+    });
   }
   let active = true;
   let timer = 0;
@@ -83,7 +78,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
     if (!active) return;
     current?.destroy();
     if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
-    if (config.section) again.hidden = true;
+    closed = false;
     const dialog = createDialog({
       title: 'Alarm sound', ariaLabel: 'Alarm sound', size: (config.size ?? 'small') as never, divider: config.divider ?? true, closeButton: false,
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
@@ -110,11 +105,9 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => () => {
         const root = host.getRootNode();
         const box = (root instanceof ShadowRoot ? root.host : host).closest<HTMLElement>('.property-stage') ?? host;
         box.style.minHeight = `${box.getBoundingClientRect().height}px`;
-        timer = window.setTimeout(() => {
-          const hadFocus = host.contains((host.getRootNode() as ShadowRoot).activeElement);
-          again.hidden = false;
-          if (hadFocus) again.querySelector('button')?.focus({ preventScroll: true });
-        }, 150);
+        closed = true;
+        // Focus goes back to what opens it, as a dialog returns it.
+        if (root instanceof ShadowRoot && root.activeElement) box.querySelector<HTMLElement>('.property-tool--open')?.focus({ preventScroll: true });
         return;
       }
       if (!config.scene) { timer = window.setTimeout(open, 1500); return; }

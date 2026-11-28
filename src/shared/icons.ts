@@ -62,6 +62,7 @@ import tab from '../../icons/tab.svg' with { type: 'text' };
 import undo from '../../icons/undo.svg' with { type: 'text' };
 import videocamOff from '../../icons/videocam_off.svg' with { type: 'text' };
 import alarm from '../../icons/alarm.svg' with { type: 'text' };
+import code from '../../icons/code.svg' with { type: 'text' };
 import bluetooth from '../../icons/bluetooth.svg' with { type: 'text' };
 import link from '../../icons/link.svg' with { type: 'text' };
 import wifi from '../../icons/wifi.svg' with { type: 'text' };
@@ -197,6 +198,7 @@ export const symbols = {
   videocamOff: trim(videocamOff),
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: trim(alarm),
+  code: trim(code),
   bluetooth: trim(bluetooth),
   link: trim(link),
   wifi: trim(wifi),
@@ -333,6 +335,7 @@ const files: Record<keyof typeof symbols, string> = {
   videocamOff: 'videocam_off',
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: 'alarm',
+  code: 'code',
   bluetooth: 'bluetooth',
   link: 'link',
   wifi: 'wifi',
