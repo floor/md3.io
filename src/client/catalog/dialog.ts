@@ -1,5 +1,7 @@
 // The dialog card: the real dialog, open in the card. A list of choices between dividers,
-// Cancel, and OK once a choice is made. A fresh one opens a moment after it closes.
+// Cancel, and OK once a choice is made. A fresh one opens a moment after it closes, except in the Overview's
+// glance, an alarm's settings: there it closes for real (the owner, 2026-11-28). OK writes the chosen sound into
+// the Alarm sound row, Cancel leaves it, and the row opens the dialog again on that sound.
 import 'material/elements/css/dialog';
 import 'material/elements/css/button';
 import 'material/elements/css/radios';
@@ -28,28 +30,60 @@ registerStyles({
 
 const choices = [{ value: 'none', label: 'None' }, { value: 'bright', label: 'Bright' }, { value: 'chimes', label: 'Chimes' }, { value: 'waves', label: 'Waves' }];
 
-const dialogSurface = (config: { size?: string; divider?: boolean } = {}, sized = false) => () => {
+const labelOf = (value: string | null) => choices.find(choice => choice.value === value)?.label ?? 'None';
+
+const dialogSurface = (config: { size?: string; divider?: boolean; scene?: boolean } = {}, sized = false) => () => {
   const host = document.createElement('div');
   host.className = sized ? 'catalog-dialog catalog-dialog--sized' : 'catalog-dialog';
   let active = true;
   let timer = 0;
   let current: { destroy: () => void } | undefined;
+  // The glance's alarm screen, its Alarm sound row and the sound it shows.
+  let chosen: string | null = null;
+  // The surface lives in its element's shadow root: the screen is around that element.
+  const screen = () => {
+    const root = host.getRootNode();
+    return (root instanceof ShadowRoot ? root.host : host).closest<HTMLElement>('.property-dialog-screen');
+  };
+  let wired = false;
+  const wire = () => {
+    const row = screen()?.querySelector<HTMLButtonElement>('.property-dialog-screen__open');
+    if (wired || !row) return;
+    wired = true;
+    row.addEventListener('click', () => { if (screen()?.classList.contains('is-dialog-closed')) open(); });
+  };
   const open = () => {
     if (!active) return;
     current?.destroy();
+    if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
     const dialog = createDialog({
       title: 'Alarm sound', ariaLabel: 'Alarm sound', size: (config.size ?? 'small') as never, divider: config.divider ?? true, closeButton: false,
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
       modal: false, autofocus: false, trapFocus: false, closeOnOverlayClick: false, container: host,
-      buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true, attributes: { disabled: true } }],
+      buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, {
+        text: 'OK', variant: 'text', closeDialog: true, attributes: chosen ? {} : { disabled: true },
+        onClick: () => {
+          chosen = radios.getValue();
+          const shown = screen()?.querySelector('[data-alarm-sound]');
+          if (config.scene && shown) shown.textContent = labelOf(chosen);
+        },
+      }],
     });
     const radios = createRadios({ name: 'alarm-sound', options: choices, direction: 'vertical' });
+    if (config.scene && chosen) radios.setValue(chosen);
     dialog.getContentElement()?.append(radios.element);
     // OK is for a choice: it turns on once one is made.
     radios.element.addEventListener('change', () => {
       dialog.getFooterElement()?.querySelector('button[disabled]')?.removeAttribute('disabled');
     });
-    dialog.on('close', () => { timer = window.setTimeout(open, 1500); });
+    dialog.on('close', () => {
+      if (!config.scene) { timer = window.setTimeout(open, 1500); return; }
+      const shell = screen();
+      const hadFocus = !!shell && shell.contains(document.activeElement);
+      shell?.classList.add('is-dialog-closed');
+      // Focus goes back to what opened it, as a dialog returns it.
+      if (hadFocus) shell?.querySelector<HTMLElement>('.property-dialog-screen__open')?.focus({ preventScroll: true });
+    });
     dialog.open();
     current = { destroy: () => { radios.destroy(); dialog.destroy(); } };
   };
@@ -59,9 +93,9 @@ const dialogSurface = (config: { size?: string; divider?: boolean } = {}, sized 
 };
 
 /** The Overview's property sections: `md3-catalog-dialog-<property>-<value>` (component-properties.ts). */
-const DIALOG_PROPERTIES: Record<string, { size?: string; divider?: boolean }> = {
+const DIALOG_PROPERTIES: Record<string, { size?: string; divider?: boolean; scene?: boolean }> = {
   'size-small': { size: 'small' }, 'size-medium': { size: 'medium' }, 'size-large': { size: 'large' },
-  'dividers-on': { divider: true }, 'dividers-off': { divider: false }, glance: { size: 'small' },
+  'dividers-on': { divider: true }, 'dividers-off': { divider: false }, glance: { size: 'small', scene: true },
 };
 const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'catalog-dialog'];
 export const define = (): void => {

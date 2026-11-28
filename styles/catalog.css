@@ -490,6 +490,14 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
 .catalog-visual--dialog.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 480px; }
 .property-dialog-screen > .property-surface { display: grid !important; place-items: center; zoom: 0.8; top: 80px !important; }
+/* The glance's dialog closes for real: the scrim and the dialog go, and the Alarm sound row opens it again. */
+.property-dialog-screen.is-dialog-closed > .property-dialog-screen__scrim, .property-dialog-screen.is-dialog-closed > .property-surface { display: none !important; }
+.property-dialog-screen__open { all: unset; box-sizing: border-box; display: flex; width: calc(100% + 16px); margin: -12px -8px; padding: 12px 8px; border-radius: 12px; cursor: pointer; position: relative; }
+.property-dialog-screen__open > span { display: flex; gap: 8px; align-items: center; }
+.property-dialog-screen__open > span > span { color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
+.property-dialog-screen__open:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
+.property-dialog-screen__open:active { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 10%, transparent); }
+.property-dialog-screen__open:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: 0; }
 .property-device__screen.property-dialog-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 0; }
 /* A list in a flex row shrinks to its content (material, being fixed): fill the box. */
 .property-list m-list { width: 100%; }

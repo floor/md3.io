@@ -873,9 +873,11 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     // A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound.
     stage: `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}<h3>Alarm</h3>`
       + '<ul class="property-phone__list"><li><span><strong>Time</strong><span>7:00</span></span></li><li><span><strong>Repeat</strong><span>Weekdays</span></span></li>'
-      + '<li><span><strong>Alarm sound</strong><span>None</span></span></li><li><span><strong>Vibrate</strong><span>On</span></span></li></ul>'
+      // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
+      + '<li><button type="button" class="property-dialog-screen__open" aria-haspopup="dialog"><span><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>'
+      + '<li><span><strong>Vibrate</strong><span>On</span></span></li></ul>'
       + `<div class="property-dialog-screen__scrim"></div>${surfaceOf('dialog', 'glance')}</div></div>`,
-    caption: 'An alarm\'s sound, chosen in a dialog over its settings: pick one to turn on OK.', kind: 'dialog',
+    caption: 'An alarm\'s sound, chosen in a dialog over its settings: OK keeps the choice, Cancel leaves it; Alarm sound opens it again.', kind: 'dialog',
   },
   list: {
     points: '<ul><li>Rows of related items to scan, find one, and act on it.</li>'
