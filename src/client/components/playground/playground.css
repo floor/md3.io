@@ -40,7 +40,7 @@
 /* They show when the pointer enters the block or keyboard focus reaches it; a click leaves focus on a button,
    which is not keyboard focus, so they still go when the pointer leaves. A touch screen keeps them shown. */
 @media (hover: hover) {
-  .playground .playground__reveal { opacity: 0; transition: opacity 150ms linear; }
+  .playground .playground__reveal, .playground .playground__reveal:disabled { opacity: 0; transition: opacity 150ms linear; }
   .playground:is(:hover, :has(:focus-visible)) .playground__reveal { opacity: 1; }
   .playground:is(:hover, :has(:focus-visible)) .playground__reveal:disabled { opacity: 0.38; }
 }
