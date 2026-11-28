@@ -152,7 +152,7 @@ try {
   await page.waitForTimeout(1000);
   await turn.click();
   await until(() => scene.evaluate(node => node.classList.contains('is-layers')), false, 'pressed again, it is the flat page again');
-  assert(await scene.locator('.playground__layers').count() === 0 && await scene.locator('[data-scene-item] [inert]').count() === 0, 'the layers are gone, the components back');
+  assert(await scene.locator('.playground__layers').count() === 0 && await scene.locator('[data-scene-item] [style*="opacity: 0"]').count() === 0, 'the layers are gone, the components back');
 
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
   console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again); the home page\'s scene (flat at rest, its layers view and back).');
