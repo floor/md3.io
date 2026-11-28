@@ -8,6 +8,16 @@
   box-sizing: border-box; width: 100%; margin-inline: auto;
   transition: width 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms linear;
 }
+/* Stuck, the band above the tabs is the page's background (the owner, 2026-11-28): the content scrolling by
+   no longer shows between the window's top and the tabs, nor beside their rounded ends; drawn under them. */
+.navigation-tabs[data-stuck]::before {
+  content: ""; position: absolute; z-index: -1; bottom: 0; left: 50%; translate: -50% 0; width: 100cqi;
+  height: calc(100% + var(--header-height, 0px) + 8px); background: var(--bg, var(--mtrl-sys-color-surface)); pointer-events: none;
+}
+/* The bar's own background, drawn after the band so it stays on top of it. */
+.navigation-tabs[data-stuck]::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--mtrl-sys-color-surface-container-low); pointer-events: none;
+}
 .navigation-tabs[data-stuck] {
   width: min(100% - 2 * clamp(12px, 5cqi, 64px), 1208px);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent);
