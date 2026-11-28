@@ -117,3 +117,5 @@
 /* No background of its own (render.ts, background: 'none'): the place it stands in keeps its own. */
 .playground.playground--no-background, .catalog-visual.property-stage.playground--no-background { background: none; box-shadow: none; }
 .playground.playground--no-background::before, .catalog-visual.property-stage.playground--no-background::before { content: none; }
+/* Until it is fitted (features.ts, withFit), a block's figure is not shown: it would show unzoomed, then jump. */
+@media (scripting: enabled) { .playground:not([data-playground-fitted]) > :not(.playground__corner) { visibility: hidden; } }

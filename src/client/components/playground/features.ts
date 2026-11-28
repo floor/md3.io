@@ -145,11 +145,11 @@ export const withOpenable = (config: ResolvedPlaygroundConfig) => <T extends Par
 export const withFit = <T extends Parts>(component: T): T => {
   const block = component.element;
   // A scene lays its items out itself (withRenderer).
-  if (block.dataset.playgroundRenderer) return component;
+  if (block.dataset.playgroundRenderer) { block.dataset.playgroundFitted = ''; return component; }
   const value = block.querySelector<HTMLElement>(`:scope > .${C.VALUE}`);
   // The figure's content, not its number: the number stays its size beside it.
   const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(`:scope > :not(.${C.CORNER}):not(.${C.CODE_VIEW})`);
-  if (!content) return component;
+  if (!content) { block.dataset.playgroundFitted = ''; return component; }
   // The buttons sit in the corners, above and below a figure that is centred: a little room on each side.
   const SIDE_ROOM = 8;
   let frame = 0;
@@ -162,8 +162,16 @@ export const withFit = <T extends Parts>(component: T): T => {
     const grid = value ? getComputedStyle(value) : null;
     const around = grid ? (parseFloat(grid.gridTemplateColumns.split(' ')[0] ?? '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
     const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
-    if (natural > room && room > 0) content.style.zoom = String(Math.max(0.5, room / natural));
+    // A block given its height by its place (At a glance, as tall as its points) fits the figure's height too.
+    const tall = content.getBoundingClientRect().height;
+    const roomTall = block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const scale = Math.min(natural > room && room > 0 ? room / natural : 1, tall > roomTall + 1 && roomTall > 0 ? roomTall / tall : 1);
+    if (scale < 1) content.style.zoom = String(Math.max(0.5, scale));
   };
+  // Fitted at once, then shown (playground.css keeps an unfitted figure hidden): no glimpse of it unzoomed on
+  // load (the owner, 2026-11-28).
+  fit();
+  block.dataset.playgroundFitted = '';
   const observer = new ResizeObserver(() => { if (!frame) frame = requestAnimationFrame(fit); });
   observer.observe(block);
   component.cleanups.push(() => { observer.disconnect(); cancelAnimationFrame(frame); });
