@@ -93,6 +93,8 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     compressible: { attribute: 'no-compress', values: { false: true }, ignore: [true] },
     scrollable: { attribute: 'no-scroll', values: { false: true }, ignore: [true] },
     scrolled: { call: { method: 'setScrollState' }, ignore: [false] },
+    // The element the bar follows (the element's own attribute; the factory follows the window).
+    scrollTarget: { attribute: 'scroll-target' },
   },
   // `flat` is the element's way of saying `elevated: false`.
   toolbar: { elevated: { attribute: 'flat', values: { false: true }, ignore: [true] } },

@@ -3,12 +3,12 @@
   "hero": {
     "label": "hero", "name": "library's app bar", "background": "none", "layout": "stage",
     "content": { "template": "app-bar-phone", "type": "small", "follow": true },
-    "config": { "type": "small", "title": "My library" }
+    "config": { "type": "small", "title": "My library", "scrollTarget": "library" }
   },
   "glance": {
     "label": "glance", "name": "library's large app bar", "background": "none", "layout": "stage",
     "content": { "template": "app-bar-phone", "type": "large", "follow": true },
-    "config": { "type": "large", "title": "My library" }
+    "config": { "type": "large", "title": "My library", "scrollTarget": "library" }
   },
   "groups": [
     {
@@ -25,8 +25,8 @@
       "key": "scroll", "title": "Scroll states", "text": "Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.",
       "layout": "stage", "row": true,
       "values": [
-        { "label": "flat", "name": "Flat", "content": { "template": "app-bar-phone", "type": "small", "follow": true }, "config": { "type": "small", "title": "My library" } },
-        { "label": "scrolled", "name": "On scroll", "content": { "template": "app-bar-phone", "type": "small", "follow": true, "scrolled": true }, "config": { "type": "small", "title": "My library" } }
+        { "label": "flat", "name": "Flat", "content": { "template": "app-bar-phone", "type": "small", "follow": true }, "config": { "type": "small", "title": "My library", "scrollTarget": "library" } },
+        { "label": "scrolled", "name": "On scroll", "content": { "template": "app-bar-phone", "type": "small", "follow": true, "scrolled": true }, "config": { "type": "small", "title": "My library", "scrollTarget": "library" } }
       ]
     }
   ]

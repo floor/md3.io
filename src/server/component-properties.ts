@@ -294,6 +294,14 @@ const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy'
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
 const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanilla?: string }): Partial<Record<Framework, string>> => {
   const generated = value.config ? exampleCode({ slug, config: value.config, handlers: [], actions: [] }).code : {};
+  // An app bar following an element (scroll-target): the factory follows the window only, so its code follows
+  // the element with the factory's own API (FLO-1752: the factory has no scroll target option).
+  const target = slug === 'app-bar' && typeof value.config?.scrollTarget === 'string' ? value.config.scrollTarget : null;
+  if (target && value.config) {
+    const { scrollTarget: _, ...factoryConfig } = value.config;
+    generated.vanilla = exampleCode({ slug, config: factoryConfig, handlers: [], actions: [] }).code.vanilla
+      + `\n// It follows the library's scrolling: the factory follows the window, so the list tells it.\nconst library = document.getElementById('${target}');\nlibrary.addEventListener('scroll', () => topBar.setScrollState(library.scrollTop > 0));\n`;
+  }
   // Icons as named imports (`visibilityIcon`), as the other frameworks' code has them, not their markup.
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
   return value.vanilla ? { ...generated, vanilla: value.vanilla } : generated;
