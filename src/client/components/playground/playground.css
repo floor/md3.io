@@ -52,7 +52,7 @@
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
-  padding: 56px 24px 24px 32px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size, 11px); line-height: 1.6; text-align: left;
+  padding: 56px 24px 24px 32px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size, 8px); line-height: 1.6; text-align: left;
   white-space: pre-wrap; overflow-wrap: anywhere; }
 .playground__code > .playground__source code { white-space: inherit; }
 .playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: 12px; right: 64px; z-index: 2; }
