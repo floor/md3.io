@@ -98,7 +98,6 @@
 .playground__scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 32px 16px; }
 .playground--scene .playground__item { pointer-events: auto; }
 .playground--scene:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
-/* The layers view (renderers/layers.ts): the items' places kept, their layers drawn over them as bars. */
-.playground--scene.is-layers .playground__scene { opacity: 0; }
+/* The layers view (renderers/layers.ts): the cards stay; each component's side view is drawn in its place. */
 .playground__layers { position: absolute; inset: 0; pointer-events: none; }
 .playground__layer { position: absolute; border-radius: 1px; }

@@ -1,14 +1,16 @@
-// A playground's layers view (the owner, 2026-11-28): each item seen from the side, precisely. Every layer is a
-// straight vertical bar of one thickness: as tall as the layer is, where it is, at its elevation from the item's
-// base (the card at the base, its component in front, the component's parts in front of that), in the layer's own
-// colour. Measured from the page as it is, drawn over the item's place; nothing is projected, so nothing curves.
-// It switches at once, and back.
+// A playground's layers view (the owner, 2026-11-28): each component turned a quarter turn, one by one, in its own
+// place; the cards around them stay as they are. A turned component is seen from the side, precisely: a straight
+// vertical bar as tall as it is, its own layers (container, shape, icon…) as bars in front of it at their
+// elevation, each in its colour, all centred where the component stands. Measured from the page as it is; nothing
+// is projected, so nothing curves. It switches at once, and back.
 
 export interface LayersOptions {
-  /** How far each level stands in front of the one below, in CSS pixels (default 32; the parts half as far). */
+  /** How far each layer stands in front of the one below, in CSS pixels (default 10). */
   step?: number;
   /** Every bar's thickness, in CSS pixels (default 6). */
   thickness?: number;
+  /** At most this many layers drawn per component (default 5). */
+  depth?: number;
 }
 
 export interface LayersHandle {
@@ -18,24 +20,48 @@ export interface LayersHandle {
 }
 
 const transparent = (color: string) => !color || color === 'transparent' || /rgba?\([^)]*,\s*0\)$/.test(color) || /\/\s*0\)$/.test(color);
+const visible = (element: Element) => { const rect = element.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility !== 'hidden'; };
 
-/** A layer's colour: its own background, or the first visible one inside it (a component's shadow parts). */
-function colourOf(element: Element): string {
-  const own = getComputedStyle(element).backgroundColor;
-  if (!transparent(own)) return own;
-  const inside = [...(element.shadowRoot?.querySelectorAll('*') ?? []), ...element.querySelectorAll('*')];
-  for (const part of inside) {
-    const color = getComputedStyle(part).backgroundColor;
-    if (!transparent(color)) return color;
-  }
-  return getComputedStyle(element).color;
+/** The components in a card: its custom elements, each once (one inside another turns with it). */
+function componentsIn(card: Element): HTMLElement[] {
+  const all = [...card.querySelectorAll<HTMLElement>('*')].filter(element => element.localName.includes('-') && visible(element));
+  return all.filter(element => !all.some(other => other !== element && other.contains(element)));
+}
+
+/** A component's layers, from the back: what draws a surface (a background, an image, an SVG or a canvas), in
+ *  document order through its shadow root; the same box twice counts once. */
+function layersOf(component: HTMLElement, limit: number): { rect: DOMRect; color: string }[] {
+  const found: { rect: DOMRect; color: string }[] = [];
+  const seen = new Set<string>();
+  const walk = (root: Element | ShadowRoot) => {
+    for (const element of root.children) {
+      if (found.length >= limit) return;
+      if (!visible(element)) { if (element.shadowRoot) walk(element.shadowRoot); walk(element); continue; }
+      const style = getComputedStyle(element);
+      const drawn = !transparent(style.backgroundColor) || /^(svg|img|canvas)$/.test(element.localName);
+      if (drawn) {
+        const rect = element.getBoundingClientRect();
+        const key = [rect.top, rect.left, rect.width, rect.height].map(Math.round).join();
+        if (!seen.has(key)) {
+          seen.add(key);
+          found.push({ rect, color: !transparent(style.backgroundColor) ? style.backgroundColor : (style.color || 'currentColor') });
+        }
+      }
+      if (element.shadowRoot) walk(element.shadowRoot);
+      walk(element);
+    }
+  };
+  if (component.shadowRoot) walk(component.shadowRoot);
+  walk(component);
+  return found;
 }
 
 export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): LayersHandle {
-  const step = options.step ?? 32;
+  const step = options.step ?? 10;
   const thickness = options.thickness ?? 6;
-  const items = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')];
+  const limit = options.depth ?? 5;
   let overlay: HTMLElement | null = null;
+  let turned: HTMLElement[] = [];
   let side = false;
 
   const draw = () => {
@@ -43,56 +69,47 @@ export function mountLayers(stage: HTMLElement, options: LayersOptions = {}): La
     const layer = document.createElement('div');
     layer.className = 'playground__layers';
     layer.setAttribute('aria-hidden', 'true');
-    const bar = (rect: DOMRect, x: number, color: string) => {
-      if (rect.height < 1) return;
+    const bar = (top: number, height: number, x: number, color: string) => {
+      if (height < 1) return;
       const element = document.createElement('span');
       element.className = 'playground__layer';
-      Object.assign(element.style, { left: `${x - thickness / 2}px`, top: `${rect.top - box.top}px`, width: `${thickness}px`, height: `${rect.height}px`, background: color });
+      Object.assign(element.style, { left: `${x - thickness / 2}px`, top: `${top - box.top}px`, width: `${thickness}px`, height: `${height}px`, background: color });
       layer.append(element);
     };
-    for (const item of items) {
-      const card = item.firstElementChild as HTMLElement | null;
-      if (!card) continue;
-      const cardRect = card.getBoundingClientRect();
-      const levels = [...card.children].filter(child => child.getBoundingClientRect().height > 0);
-      const parts = levels.flatMap(child => [...child.children].filter(part => part.getBoundingClientRect().height > 0));
-      // The item's diagram, centred on its place: the base, then each level in front of it.
-      const depth = (parts.length ? step * 1.5 : levels.length ? step : 0);
-      const base = cardRect.left - box.left + cardRect.width / 2 + depth / 2;
-      bar(cardRect, base, colourOf(card));
-      for (const level of levels) bar(level.getBoundingClientRect(), base - step, colourOf(level));
-      for (const part of parts) bar(part.getBoundingClientRect(), base - step * 1.5, colourOf(part));
+    const components = [...stage.querySelectorAll<HTMLElement>('[data-scene-item]')]
+      .flatMap(item => (item.firstElementChild ? componentsIn(item.firstElementChild) : []));
+    for (const component of components) {
+      const rect = component.getBoundingClientRect();
+      const layers = layersOf(component, limit);
+      // Centred where the component stands: its base, then its layers in front of it, one step each.
+      const centre = rect.left - box.left + rect.width / 2 + (layers.length * step) / 2;
+      bar(rect.top, rect.height, centre, layers[0]?.color ?? getComputedStyle(component).color);
+      layers.slice(1).forEach((part, index) => bar(part.rect.top, part.rect.height, centre - step * (index + 1), part.color));
     }
+    turned = components;
     return layer;
   };
 
   const setSide = async (next: boolean) => {
     side = next;
-    // The items stay in place under the bars, out of reach: inert, so nothing there takes a click or focus (a
-    // component can show a part again under a hidden ancestor, as a FAB menu's open items do).
-    const flat = stage.querySelector<HTMLElement>('.playground__scene');
     if (next && !overlay) {
       overlay = draw();
       stage.append(overlay);
       stage.classList.add('is-layers');
-      if (flat) flat.inert = true;
+      // The turned components give way to their side view, out of reach (inert: nothing there takes a click).
+      for (const component of turned) { component.style.opacity = '0'; component.inert = true; }
     } else if (!next && overlay) {
       overlay.remove();
       overlay = null;
       stage.classList.remove('is-layers');
-      if (flat) flat.inert = false;
+      for (const component of turned) { component.style.opacity = ''; component.inert = false; }
+      turned = [];
     }
   };
 
   return {
     setSide,
     isSide: () => side,
-    destroy() {
-      overlay?.remove();
-      overlay = null;
-      stage.classList.remove('is-layers');
-      const flat = stage.querySelector<HTMLElement>('.playground__scene');
-      if (flat) flat.inert = false;
-    },
+    destroy() { void setSide(false); },
   };
 }
