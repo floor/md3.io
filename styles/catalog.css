@@ -268,9 +268,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-stage--stack { flex-direction: column; gap: 20px; }
 /* Values that act on their own (dialogs): one block each, one under the other, the number beside the value. */
 .property-stages { display: grid; gap: 0; }
-.property-stages > .property-stage { border-radius: 0; }
-.property-stages > .property-stage:first-child { border-radius: 28px 28px 0 0; }
-.property-stages > .property-stage:last-child { border-radius: 0 0 28px 28px; }
+.property-stages > .catalog-visual.property-stage { border-radius: 0; }
+.property-stages > .catalog-visual.property-stage:first-child { border-radius: 28px 28px 0 0; }
+.property-stages > .catalog-visual.property-stage:last-child { border-radius: 0 0 28px 28px; }
 .property-stage--apart { position: relative; }
 /* The block's icon buttons: open again at the top left, the code at the top right; the code under the value. */
 .property-stage--apart > .property-tool { position: absolute; top: 12px; z-index: 1; }
@@ -285,8 +285,11 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-stage--apart > [hidden] { display: none !important; }
 /* The code view: the code in the value's place, the open button gone with the value. */
 .property-stage--apart.is-code > .property-value, .property-stage--apart.is-code > .property-tool--open { display: none; }
-.property-stage--apart.is-code > .property-code-block { align-self: center; max-height: 100%; display: flex; }
-.property-stage--apart.is-code .property-code { max-height: 100%; overflow: auto; box-sizing: border-box; flex: 1; }
+/* The code view fills the block, in the site's own mode, its copy button beside the code toggle. */
+.property-stage--apart.is-code > .property-code-block { position: absolute; inset: 0; max-width: none; border-radius: inherit; display: flex; }
+.property-stage--apart.is-code .property-code { flex: 1; height: 100%; box-sizing: border-box; overflow: auto; border-radius: inherit; padding: 24px 128px 24px 32px; font-size: 14px; }
+.property-stage--apart.is-code .code-block__copy.mtrl-icon-button { top: 12px; right: 64px; }
+.property-stage--apart.is-code > .property-tool--mode { display: none; }
 .property-stage--apart .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .property-stage--apart .mtrl-ripple-wave { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); pointer-events: none; transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); }
 .property-stage--apart .mtrl-ripple-wave.active { animation: property-tool-ripple 400ms cubic-bezier(0.4, 0, 0.2, 1) both; opacity: 0.1; }

@@ -219,6 +219,14 @@ registerPage('site-content', (content, life) => {
       if (block) block.style.height = code.hidden ? `${block.getBoundingClientRect().height}px` : '';
       code.hidden = !code.hidden;
       block?.classList.toggle('is-code', !code.hidden);
+      // The code follows the site's mode: the block's own mode waits until the value is back.
+      if (block && !code.hidden && block.dataset.themeMode) {
+        block.dataset.ownMode = block.dataset.themeMode;
+        delete block.dataset.themeMode; delete block.dataset.theme;
+      } else if (block && code.hidden && block.dataset.ownMode) {
+        block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = root.dataset.theme ?? '';
+        delete block.dataset.ownMode;
+      }
       button.element.setAttribute('aria-expanded', String(!code.hidden));
       button.element.setAttribute('aria-label', code.hidden ? 'Show the code' : 'Hide the code');
     });
