@@ -664,15 +664,27 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // A shop's lamps, the side sheet its filters.
   'shop-side-sheet': (_, settings) => ({ markup: `${shopPage(settings.modal ? '' : String(settings.position ?? 'end'))}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
     position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
-  // A city's photo, the bottom sheet a restaurant in it.
-  'restaurant-bottom-sheet': (_, settings) => ({ markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen',
+  // A city's photo, the bottom sheet a restaurant in it. Each sheet's code holds its content (SHEET_CODE), as the
+  // figure shows it (the owner, 2026-11-28: the code represents the playground).
+  'restaurant-bottom-sheet': (_, settings) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen',
     // Without its handle the sheet starts 18px higher (24px of room for the handle's 42px, less its spacing): the same peek shows the same.
     'peek-height': settings.dragHandle === false ? 172 : 196,
     ...(settings.expanded ? { expanded: true } : {}), ...(settings.dragHandle === false ? { 'no-drag-handle': true } : {}) }, place()) }),
   // A photo's actions, a list in a sheet without its handle: the bottom sheet's At a glance (as M3's figure).
-  'photo-actions-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), false) }),
-  'music-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, false) }),
-  'photos-bottom-sheet': () => ({ markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent()) }),
+  'photo-actions-bottom-sheet': () => ({ config: { content: SHEET_CODE.photoActions }, markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), false) }),
+  'music-bottom-sheet': () => ({ config: { content: SHEET_CODE.music }, markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, false) }),
+  'photos-bottom-sheet': () => ({ config: { content: SHEET_CODE.photos }, markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent()) }),
+};
+
+/** A sheet's content as its code writes it: markup in one root, the figure's text and buttons, no icons. */
+const sheetCode = (...parts: string[]) => `<div>${parts.join('')}</div>`;
+const codeButtons = (...labels: [string, string][]) => `<div>${labels.map(([variant, text]) => `<m-button variant="${variant}">${text}</m-button>`).join('')}</div>`;
+const codeList = (...labels: string[]) => `<div>${labels.map(text => `<button type="button">${text}</button>`).join('')}</div>`;
+const SHEET_CODE: Record<string, string> = {
+  restaurant: sheetCode('<p>Italian · 400 m · Open until 23:00</p>', codeButtons(['filled', 'Book'], ['tonal', 'Share']), '<p>Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>'),
+  photoActions: sheetCode(codeList('Share', 'Get link', 'Edit name')),
+  music: sheetCode('<p>Sunday morning</p>', '<hr />', codeList('Add to playlist…', 'Go to album', 'Go to artist', 'Sleep timer')),
+  photos: sheetCode(codeList('Share', 'Add to', 'Trash', 'Archive'), '<hr />', '<p>Send</p>', codeList(...people.map(([name]) => name))),
 };
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
@@ -692,7 +704,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       return {
         label: value.label, name: value.name, tools: value.tools,
         markup: renderFrame(resolveLayout(value.layout ?? group.layout), made.markup),
-        config: value.config ?? made.config, vanilla: value.vanilla ?? made.vanilla,
+        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla,
       };
     }),
   }));
@@ -706,7 +718,8 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
   const template = value.content ? TEMPLATES[value.content.template] : undefined;
   if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
   const made: Made = template ? template(slug, value.content!) : { markup: '' };
-  const config = value.config ?? made.config;
+  // The page's options first in the code and over the template's, which adds what it shows (a sheet's content).
+  const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   return renderPlaygrounds({
     id: `playground-${key}`, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
