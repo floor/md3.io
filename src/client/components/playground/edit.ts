@@ -32,6 +32,54 @@ export function applyEdit(root: Element, original: string, edited: string): bool
   const now = attributesOf(after);
   for (const [name, value] of now) if (was.get(name) !== value) live.setAttribute(name, value);
   for (const name of was.keys()) if (!now.has(name)) live.removeAttribute(name);
-  if (normalize(before.innerHTML) !== normalize(after.innerHTML)) live.replaceChildren(...after.childNodes);
+  if (normalize(before.innerHTML) !== normalize(after.innerHTML) && !mapContent(before, after, live)) live.replaceChildren(...after.childNodes);
+  return true;
+}
+
+/** An element's tags in document order: its structure, which an edit of texts or attributes keeps. */
+const skeleton = (element: Element) => [...element.querySelectorAll('*')].map(node => node.localName).join();
+/** Its text runs with something in them, in document order. */
+const textsOf = (root: Node) => {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const texts: Text[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.textContent!.trim()) texts.push(node as Text);
+  return texts;
+};
+
+/**
+ * An edit that keeps the content's structure, mapped onto the live content, which keeps its own look (the figure
+ * is styled and has icons the code leaves out; the owner, 2026-11-28): a changed text goes to the live text that
+ * read the same, a changed attribute of a component (m-button) to the same component by order. False when the
+ * structure changed, or a change finds no place: the caller then replaces the content.
+ */
+function mapContent(before: Element, after: Element, live: Element): boolean {
+  if (skeleton(before) !== skeleton(after)) return false;
+  const was = textsOf(before), now = textsOf(after);
+  if (was.length !== now.length) return false;
+  const liveTexts = textsOf(live).filter(text => !text.parentElement?.closest('svg'));
+  const used = new Set<Text>();
+  const changes: [Text, string][] = [];
+  for (let index = 0; index < was.length; index++) {
+    const from = was[index]!.textContent!.trim(), to = now[index]!.textContent!.trim();
+    const target = liveTexts.find(text => !used.has(text) && text.textContent!.trim() === from);
+    if (!target) return false;
+    used.add(target);
+    if (from !== to) changes.push([target, target.textContent!.replace(from, to)]);
+  }
+  const components = (root: Element) => [...root.querySelectorAll('*')].filter(node => node.localName.includes('-'));
+  const beforeParts = components(before), afterParts = components(after);
+  const attributeChanges: [Element, Map<string, string>, Map<string, string>][] = [];
+  for (let index = 0; index < afterParts.length; index++) {
+    const tag = afterParts[index]!.localName;
+    const order = afterParts.slice(0, index).filter(node => node.localName === tag).length;
+    const target = [...live.querySelectorAll(tag)][order];
+    if (!target) return false;
+    attributeChanges.push([target, attributesOf(beforeParts[index]!), attributesOf(afterParts[index]!)]);
+  }
+  for (const [text, value] of changes) text.textContent = value;
+  for (const [target, was, now] of attributeChanges) {
+    for (const [name, value] of now) if (was.get(name) !== value) target.setAttribute(name, value);
+    for (const name of was.keys()) if (!now.has(name)) target.removeAttribute(name);
+  }
   return true;
 }
