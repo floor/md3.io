@@ -241,7 +241,7 @@ export function renderExample(source: string): string {
   const vanilla = highlight(rendered.code.vanilla!, 'javascript');
   const note = addon(slug)
     ? `<p class="framework-note">The ${addon(slug)!.name} uses the material-addons factory. The same Vanilla code works in any framework.</p>`
-    : `<p class="framework-note">Web Components, React, Vue, Svelte and SolidJS come with the ${escapeHTML(componentName(slug).toLowerCase())} web component; the vanilla factory works in any of them today.</p>`;
+    : `<p class="framework-note">Web Components, React, Vue, Svelte and Solid come with the ${escapeHTML(componentName(slug).toLowerCase())} web component; the vanilla factory works in any of them today.</p>`;
   const panels = FRAMEWORKS.map(({ id, label, language }) => {
     const code = rendered.code[id];
     const body = code !== undefined ? (id === 'vanilla' ? vanilla : highlight(code, language)) : `${vanilla}${note}`;

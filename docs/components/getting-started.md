@@ -8,7 +8,7 @@ status: published
 
 `material` is a Material Design 3 component library for the web, with no dependencies. The same
 components work as plain JavaScript factories, as web components, and as React, Vue, Svelte and
-SolidJS components. This page takes you from install to a first component; the chips at the
+Solid components. This page takes you from install to a first component; the chips at the
 top show every step and example in the way you use it.
 
 For coverage, measured sizes, browser support and the current limits, see [Why material](why-material.md).
@@ -19,7 +19,7 @@ For coverage, measured sizes, browser support and the current limits, see [Why m
 material
 ```
 
-React, Vue, Svelte and SolidJS are optional peer dependencies: `material` uses the one your app already
+React, Vue, Svelte and Solid are optional peer dependencies: `material` uses the one your app already
 has, and installs none of them itself.
 
 ## Choose how to use it
@@ -31,7 +31,7 @@ has, and installs none of them itself.
 | [React](../react/) | `material/react` | React 18 and 19, Next.js |
 | [Vue](../vue/) | `material/vue` | Vue 3, Nuxt |
 | [Svelte](../svelte/) | `material/svelte` | Svelte 5, SvelteKit |
-| [SolidJS](../solid/) | `material/solid` | SolidJS, SolidStart |
+| [Solid](../solid/) | `material/solid` | Solid, SolidStart |
 
 The web components are built on the factories, and the framework components render the web
 components, so they all look and behave alike. Pick yours with the chips at the top: the steps
@@ -111,7 +111,7 @@ it renders the first time it mounts.
 </div>
 <div data-for-framework="solid">
 
-The **SolidJS** components carry their own styles in their shadow roots, so no page-level
+The **Solid** components carry their own styles in their shadow roots, so no page-level
 component stylesheets are needed. Import them from `material/solid`; each registers the element
 it renders the first time it mounts.
 

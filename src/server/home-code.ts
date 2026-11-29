@@ -8,7 +8,7 @@ const FRAMEWORK_SNIPPETS: readonly [id: string, name: string, code: string, note
   ['react', 'React', "import { Button } from 'material/react';\n\n<Button variant=\"filled\">Save</Button>", "<Button> and the others, from material/react."],
   ['vue', 'Vue', "import { MButton } from 'material/vue';\n\n<MButton variant=\"filled\">Save</MButton>", "<MButton> and the others, from material/vue."],
   ['svelte', 'Svelte', "import { Button } from 'material/svelte';\n\n<Button variant=\"filled\">Save</Button>", "<Button> and the others, from material/svelte."],
-  ['solid', 'SolidJS', "import { Button } from 'material/solid';\n\n<Button variant=\"filled\">Save</Button>", "<Button> and the others, from material/solid."],
+  ['solid', 'Solid', "import { Button } from 'material/solid';\n\n<Button variant=\"filled\">Save</Button>", "<Button> and the others, from material/solid."],
 ];
 
 let cached: { frameworks: { id: string; name: string; note: string; html: string }[]; lightweight: string } | undefined;

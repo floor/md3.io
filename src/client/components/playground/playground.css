@@ -92,7 +92,7 @@
 /* Monochrome logos; the chosen one and the one under the pointer keep their colours: no container colour, no
    state layer. Keyboard focus keeps material's outline. */
 .playground__framework-menu .mtrl-menu__item:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
-/* SolidJS's two blues turn into one grey: its monochrome keeps their contrast. */
+/* Solid's two blues turn into one grey: its monochrome keeps their contrast. */
 .playground__framework-menu .mtrl-menu__item[data-id="solid"]:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1) contrast(2.2) brightness(0.9); opacity: 1; }
 .playground__framework-menu .mtrl-menu__item--selected { background-color: transparent; }
 .playground__framework-menu .mtrl-menu__item:is(:hover, .mtrl-menu__item--active)::before { opacity: 0; }

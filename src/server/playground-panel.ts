@@ -68,7 +68,7 @@ const pickerIcons = {
 
 /**
  * A framework's logo for its chip, from icons/brands/. All six chips render in one shadow
- * root, so every internal id (gradients: the Web Components logo's a…d, SolidJS's sheen)
+ * root, so every internal id (gradients: the Web Components logo's a…d, Solid's sheen)
  * is prefixed with the framework, and so is every url(#…) and href="#…" pointing at it.
  * Hidden from assistive technology: the chip's label names the framework.
  */
