@@ -178,7 +178,7 @@ const cardCoverage = (count: CoverageCount | null) => count && count.coveragePer
 /** A card's strip: one mark per property, the matches first, then the drifts, then the properties with no value. */
 const ORDER: Status[] = ['match', 'drift', 'no-value'];
 const strip = (rows: Row[], ref: Ref) =>
-  `<span class="matrix-strip" role="img" aria-label="Against ${REF[ref]}: ${tally(rows, ref).match} of ${rows.length} match">${[...rows].sort((a, b) => ORDER.indexOf(a.status[ref]) - ORDER.indexOf(b.status[ref])).map(row => `<i class="matrix-tick matrix-tick--${row.status[ref]}"></i>`).join('')}</span>`;
+  `<span class="matrix-strip" style="--marks:${rows.length}" role="img" aria-label="Against ${REF[ref]}: ${tally(rows, ref).match} of ${rows.length} match">${[...rows].sort((a, b) => ORDER.indexOf(a.status[ref]) - ORDER.indexOf(b.status[ref])).map(row => `<i class="matrix-tick matrix-tick--${row.status[ref]}"></i>`).join('')}</span>`;
 
 /** The matrix's index, as the Components page: the hero, then a card per component in its category, its
  *  stage the component's scores against each reference. */

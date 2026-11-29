@@ -25,7 +25,7 @@ const loadingRow = (coverage: boolean, id: string): string => {
   if (coverage) return `<div class="matrix-row"><div class="coverage-row__name matrix-bars">${name}</div>`
     + `<div class="coverage-row__cell" data-col="kind">${bar([32, 44, 52], 2)}</div><div class="coverage-row__cell" data-col="value">${bar([28, 84, 60, 104], 1)}</div>`
     + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="matrix-bar matrix-bar--dot"></span>${bar([64, 80], 1)}</div><div class="coverage-row__cell" data-col="detail"></div></div>`;
-  const cell = (col: string, step: number) => `<div class="matrix-row__cell" data-col="${col}">${bar([40, 56, 34, 64], step)}${col === 'material' ? '' : '<span class="matrix-bar matrix-bar--dot"></span>'}</div>`;
+  const cell = (col: string, step: number) => `<div class="matrix-row__cell${col === 'material' ? ' matrix-row__material' : ''}" data-col="${col}"><span class="matrix-value">${bar([40, 56, 34, 64], step)}</span>${col === 'material' ? '' : '<span class="matrix-bar matrix-bar--dot"></span>'}</div>`;
   return `<div class="matrix-row"><div class="matrix-row__main"><div class="matrix-row__name"><span class="matrix-bars">${name}</span></div>${cell('spec', 1)}${cell('compose', 3)}${cell('material', 1)}</div></div>`;
 };
 

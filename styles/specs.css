@@ -138,7 +138,8 @@
 .matrix-stage__ref { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
 .matrix-stage__label { font: 500 13px/18px var(--font-sans); color: var(--text-muted); }
 .matrix-stage__percent { font: 400 32px/36px var(--font-sans); color: var(--text); }
-.matrix-strip { grid-column: 1 / -1; display: flex; gap: 2px; height: 12px; }
+/* 2px apart, or less where that would leave a dense strip's marks no width (153 on the text field's). */
+.matrix-strip { grid-column: 1 / -1; display: flex; gap: min(2px, calc(40% / var(--marks, 1))); height: 12px; }
 .matrix-strip .matrix-tick { flex: 1 1 0; min-width: 0; width: auto; height: 100%; }
 /* "Specs" is longer than "Components": a step smaller, so it fits its tile. */
 .specs-hero .page-hero__text h1 { font-size: clamp(40px, 15.5cqi, 104px); }

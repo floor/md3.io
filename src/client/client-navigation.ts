@@ -329,11 +329,12 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       // The header is moved between the two bodies, and Chromium's scroll follows it: no scroll anchoring, no
       // smooth scrolling of that correction, and the position put back before anything is painted.
       const root = document.documentElement;
+      const { overflowAnchor, scrollBehavior } = root.style;
       if (tabSwitch) { root.style.overflowAnchor = 'none'; root.style.scrollBehavior = 'auto'; }
       try {
         swapBody(next, tabSwitch);
         if (tabSwitch) scrollTo({ left: 0, top: position ? position[1] : Math.min(scrolled, stuckAt()), behavior: 'instant' });
-      } finally { root.style.overflowAnchor = ''; root.style.scrollBehavior = ''; }
+      } finally { if (tabSwitch) { root.style.overflowAnchor = overflowAnchor; root.style.scrollBehavior = scrollBehavior; } }
       if (transitionEnabled) nameTransitionContent();
       for (const link of pageStyles(document)) {
         const wanted = pageStyles(next).find(sheet => new URL(sheet.getAttribute('href')!, location.origin).href === link.href);
