@@ -1,4 +1,4 @@
-// The home hero's release choice: material's filter chip set, Latest or Next. The choice is :root[data-release],
+// The home hero's release choice: material's filter chip set, Latest or Preview. The choice is :root[data-release],
 // which the head script sets before paint (base.eta): every install block of the site shows that release's command.
 import 'material/elements/css/chips';
 import { defineChips } from 'material/elements';
