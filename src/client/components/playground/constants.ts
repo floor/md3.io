@@ -31,5 +31,7 @@ export const PLAYGROUND_CLASSES = {
  * menu, a sheet): the component's element announces its state with `playground:state` ({ open }, bubbling and
  * composed out of its shadow root); the block asks it to open again with `playground:open`.
  */
-export const SURFACE_EVENTS = { OPEN: 'playground:open', STATE: 'playground:state' } as const;
+export const SURFACE_EVENTS = { OPEN: 'playground:open', STATE: 'playground:state', EDIT: 'playground:edit' } as const;
 export interface SurfaceState { open: boolean }
+/** The edited code as elements' markup (edit.ts, componentMarkup); a surface that shows it prevents the event's default. */
+export interface SurfaceEdit { markup: string }

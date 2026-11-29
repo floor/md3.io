@@ -103,6 +103,18 @@ describe('an edit in a framework\'s code, as the element (components/playground/
     for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) expect(flat(frameworkMarkup(code[framework]!))).toBe(flat(code.html!));
   });
 
+  test('a menu and its button read as elements in every framework', async () => {
+    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { exampleCode } = await import('../src/server/example-block');
+    const { code } = exampleCode({ slug: 'menu', config: { trigger: { text: 'Edit', variant: 'tonal' }, color: 'vibrant', items: [{ id: 'a', text: 'A', shortcut: '⌘C' }, { type: 'gap' }, { id: 'b', text: 'B', hasSubmenu: true, submenu: [{ id: 'c', text: 'C' }] }] }, handlers: [], actions: [] });
+    for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) {
+      const markup = componentMarkup(code[framework]!).replace(/\s+/g, ' ');
+      expect(markup).toContain('<m-button id="menu-trigger" variant="tonal">Edit</m-button>');
+      expect(markup).toContain('<m-menu color="vibrant" anchor="menu-trigger">');
+      expect(markup).toContain('<m-menu-item value="a" shortcut="⌘C">A</m-menu-item> <m-menu-item gap></m-menu-item> <m-menu-item value="b"> B <m-menu-item value="c">C</m-menu-item> </m-menu-item> </m-menu>');
+    }
+  });
+
   test('handlers and values that are not plain are left out', async () => {
     const { frameworkMarkup } = await import('../src/client/components/playground/edit');
     expect(frameworkMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))

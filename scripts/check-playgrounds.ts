@@ -90,7 +90,7 @@ try {
 
   // The menu's: its own button opens and closes it; a choice or Escape closes it, the block keeps its height.
   await page.goto(`${base}/components/menu/`, { waitUntil: 'networkidle' });
-  const menuBlock = page.locator('.playground').first();
+  const menuBlock = page.locator('section[aria-labelledby="property-variant"] .playground').first();
   await menuBlock.scrollIntoViewIfNeeded();
   const surfaceMenu = menuBlock.locator('md3-catalog-menu-variant-gap');
   const menuShown = () => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu')!.classList.contains('mtrl-menu--visible'));
@@ -105,7 +105,14 @@ try {
   await until(menuShown, false, 'Escape closes it');
   await menuBlock.hover();
   await menuBlock.locator('.playground__tool--code').click();
-  assert((await menuBlock.locator('.playground__code pre:visible').innerText()).startsWith("import { createMenu } from 'material';"), 'the menu\'s code, from its values');
+  assert((await menuBlock.locator('.playground__code pre:visible').innerText()).startsWith("import { createMenu, createButton } from 'material';"), 'the menu\'s code, with the button that opens it');
+  // Edited, the Web Components code rebuilds the menu shown.
+  await menuBlock.locator('.playground__tool--code').click();
+  await page.evaluate(() => { document.documentElement.dataset.framework = 'html'; });
+  await menuBlock.locator('.playground__tool--code').click();
+  await menuBlock.locator('pre[data-framework="html"]').evaluate(pre => { pre.textContent = pre.textContent!.replace('>Item 1<', '>Edited<').replace('<m-menu ', '<m-menu color="vibrant" '); });
+  await menuBlock.locator('.playground__tool--code').click();
+  await until(() => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu__item')!.textContent!.trim()), 'Edited', 'an edit of the code shows in the menu');
 
   // A sheet, as itself (its open attribute): its close button closes it and its scrim fades, the block's button
   // opens it again; a modal figure's scrim closes it.

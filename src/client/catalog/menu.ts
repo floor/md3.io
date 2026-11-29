@@ -22,20 +22,33 @@ import { registerStyles } from 'material/elements';
 // for the menu's fixed position), the surface as tall as the menu.
 registerStyles({
   'catalog-menu': '.catalog-menu{position:relative;transform:translateZ(0);min-height:248px;min-width:240px;display:flex;flex-direction:column;align-items:flex-start}'
-    + '.catalog-menu--fab{width:520px;max-width:100%;height:380px;padding:24px 24px 0;box-sizing:border-box;background:var(--mtrl-sys-color-surface);border:8px solid color-mix(in srgb,var(--mtrl-sys-color-outline) 70%,transparent);border-top:0;border-left:0;border-radius:0 0 40px 0;overflow:hidden}'
+    + '.catalog-menu--fab{width:600px;max-width:100%;height:312px;padding:24px 24px 0;box-sizing:border-box;background:var(--mtrl-sys-color-surface);border:8px solid color-mix(in srgb,var(--mtrl-sys-color-outline) 70%,transparent);border-top:0;border-left:0;border-radius:0 0 40px 0;overflow:hidden}'
     + '.catalog-menu__page p{margin:0;font:16px/24px Roboto,sans-serif;color:var(--mtrl-sys-color-on-surface)}.catalog-menu__page mark{background:var(--mtrl-sys-color-secondary-container);color:inherit;border-radius:4px}'
     + '.catalog-menu--fab>.mtrl-fab{position:absolute;right:24px;bottom:32px}'
     + '.catalog-menu--format{min-height:560px;min-width:620px}.catalog-menu--split{min-height:300px}'
-    + '.catalog-menu--photo{min-height:520px;width:360px}.catalog-menu--icon,.catalog-menu--split{align-items:flex-end;min-width:260px}'
+    + '.catalog-menu--photo{min-height:464px;width:360px}.catalog-menu--icon,.catalog-menu--split{align-items:flex-end;min-width:260px}'
     + '.catalog-menu__photo{width:360px;border-radius:28px;overflow:hidden;background:var(--mtrl-sys-color-surface)}'
-    + '.catalog-menu__photo img{display:block;width:100%;height:auto}'
+    + '.catalog-menu__photo img{display:block;width:100%;height:180px;object-fit:cover}'
     + '.catalog-menu__bar{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 12px 20px;font:14px/20px Roboto,sans-serif;color:var(--mtrl-sys-color-on-surface)}'
     + '.catalog-menu__bar>span{display:grid}.catalog-menu__bar span span{font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)}',
 });
 
 import { MENU_PROPERTIES, type Entries, type Item } from '../../shared/content/menu-properties';
 
-const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', submenu }: (typeof MENU_PROPERTIES)[string], section = false) => () => {
+// The items declared in edited code, as <m-menu> reads them; an icon comes from the item it was (by its value).
+const declared = (parent: Element, was: Entries): Entries => [...parent.children].filter(child => child.localName === 'm-menu-item').map(child => {
+  if (child.hasAttribute('divider')) return { type: 'divider' };
+  if (child.hasAttribute('gap')) return { type: 'gap' };
+  const text = [...child.childNodes].filter(node => !(node instanceof Element)).map(node => node.textContent).join('').trim();
+  const id = child.getAttribute('value') ?? text;
+  const before = was.find(entry => 'id' in entry && entry.id === id) as Item | undefined;
+  const submenu = declared(child, (before?.submenu ?? []) as Entries);
+  return { id, text, icon: before?.icon, shortcut: child.getAttribute('shortcut') ?? undefined, supportingText: child.getAttribute('supporting-text') ?? undefined,
+    disabled: child.hasAttribute('disabled'), ...(submenu.length ? { hasSubmenu: true, submenu } : {}) };
+}) as Entries;
+
+const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigger: kind = 'button', submenu }: (typeof MENU_PROPERTIES)[string], section = false) => () => {
+  let config = ownConfig, entries = ownEntries;
   const host = document.createElement('div');
   host.className = `catalog-menu catalog-menu--${kind}`;
   let opener: HTMLElement;
@@ -59,7 +72,7 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
     if (kind === 'photo') {
       const card = document.createElement('div');
       card.className = 'catalog-menu__photo';
-      card.innerHTML = '<img src="https://picsum.photos/id/1036/720/480" width="360" height="240" alt="A snowy mountain lake at dusk"><div class="catalog-menu__bar"><span><strong>Lake at dusk</strong><span>12 Nov 2026</span></span></div>';
+      card.innerHTML = '<img src="https://picsum.photos/id/1036/720/480" width="360" height="240" alt="Tents beside a stone wall in a snowy valley"><div class="catalog-menu__bar"><span><strong>Base camp</strong><span>12 Nov 2026</span></span></div>';
       card.querySelector('.catalog-menu__bar')!.append(trigger.element);
       host.append(card);
     } else host.append(trigger.element);
@@ -79,10 +92,9 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
     owner.append(element);
     return built;
   };
-  const menu = build(entries, host);
-  if (selected) menu.setSelected(selected);
+  let menu = build(entries, host);
   // A choice shows as the menu's selected item, where the figure has one.
-  if (selected) menu.on?.('select', (event: { itemId?: string; item?: { id?: string } }) => { const id = event?.itemId ?? event?.item?.id; if (id) menu.setSelected(id); });
+  const onSelect = (event: { itemId?: string; item?: { id?: string } }) => { const id = event?.itemId ?? event?.item?.id; if (id) menu.setSelected(id); };
   // Submenus open beside their item, in this box (material's would open on the page's body, away from
   // the menu shown in place): choosing an item with one shows it; the Submenus figure starts with one open.
   let inner: ReturnType<typeof build> | undefined;
@@ -127,12 +139,8 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
     leaveTimer = window.setTimeout(() => { if (openFor !== submenu) showSubmenu(submenu); }, 300);
   };
   const keep = () => clearTimeout(leaveTimer);
-  menu.element.addEventListener('mouseover', onOver);
-  menu.element.addEventListener('mouseleave', onLeave);
   host.addEventListener('mouseover', (event) => { if (inner?.element.contains(event.target as Node)) keep(); });
   host.addEventListener('mouseout', (event) => { if (inner?.element.contains(event.target as Node) && !inner.element.contains(event.relatedTarget as Node) && !menu.element.contains(event.relatedTarget as Node)) onLeave(); });
-  menu.element.addEventListener('click', onRow, true);
-  menu.element.addEventListener('keydown', onRow, true);
   const first = () => menu.element.querySelector<HTMLElement>('[role=menuitem]:not([aria-disabled=true]), [role=menuitemradio], [role=menuitemcheckbox]');
   // A property section's menu (components/playground): it opens and closes with material's transitions,
   // from its own button: the button toggles it, a choice or Escape closes it (focus back to the button), and the
@@ -171,14 +179,51 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
     opener.focus({ preventScroll: true });
   };
   if (section) {
-    menu.on?.('select', onChoose);
     host.addEventListener('keydown', onEscape, true);
     kit.onOpenRequest(() => show(true));
+    kit.onEdit(markup => rebuild(markup));
   }
+  // The menu's own listeners, again on one rebuilt from edited code.
+  const wire = () => {
+    if (selected && entries.some(entry => 'id' in entry && entry.id === selected)) menu.setSelected(selected);
+    if (selected) menu.on?.('select', onSelect);
+    if (section) menu.on?.('select', onChoose);
+    menu.element.addEventListener('mouseover', onOver);
+    menu.element.addEventListener('mouseleave', onLeave);
+    menu.element.addEventListener('click', onRow, true);
+    menu.element.addEventListener('keydown', onRow, true);
+  };
+  wire();
+  // Its code edited (components/playground): the items, the menu's look and its button's label, read from the markup.
+  const rebuild = (markup: string): boolean => {
+    const template = document.createElement('template');
+    template.innerHTML = markup;
+    const element = template.content.querySelector(kind === 'split' ? 'm-split-button' : 'm-menu');
+    if (!element) return false;
+    showSubmenu(undefined);
+    menu.destroy();
+    if (kind !== 'split') {
+      const attribute = (name: string) => element.getAttribute(name) ?? undefined;
+      config = { ...ownConfig, variant: attribute('variant'), color: attribute('color'), dense: element.hasAttribute('dense') } as Partial<MenuConfig>;
+      for (const key of ['variant', 'color'] as const) if (!config[key]) delete config[key];
+    }
+    entries = declared(element, ownEntries);
+    menu = build(entries, host);
+    wire();
+    const label = template.content.querySelector('#menu-trigger');
+    if (label && (kind === 'button' || kind === 'format')) { const text = opener.querySelector('.mtrl-button__text'); if (text) text.textContent = label.textContent!.trim(); }
+    menu.element.classList.toggle('mtrl-menu--visible', shown);
+    menu.element.toggleAttribute('inert', !shown);
+    if (shown && submenu) showSubmenu(submenu); else place();
+    return true;
+  };
   const place = () => {
     if (!active || !host.isConnected) return;
     const element = menu.element;
-    const button = opener.getBoundingClientRect(), box = host.getBoundingClientRect();
+    // Rects are zoomed with the figure (withFit), styles are not.
+    const zoom = (host as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+    const rect = (node: Element) => { const r = node.getBoundingClientRect(); return { top: r.top / zoom, right: r.right / zoom, bottom: r.bottom / zoom, left: r.left / zoom }; };
+    const button = rect(opener), box = rect(host);
     if (kind === 'fab') Object.assign(element.style, { position: 'absolute', top: 'auto', left: 'auto', transform: 'none', bottom: `${box.bottom - button.bottom}px`, right: `${box.right - button.left + 8}px` });
     else Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto', transform: 'none',
       ...(kind !== 'button' && kind !== 'format' ? { left: 'auto', right: `${box.right - button.right}px` } : { left: `${button.left - box.left}px`, right: 'auto' }) });
@@ -186,7 +231,7 @@ const openMenu = ({ config = {}, entries, selected, trigger: kind = 'button', su
       const row = element.querySelector<HTMLElement>(`[data-id="${openFor}"]`);
       if (row) {
         row.setAttribute('aria-expanded', 'true');
-        const r = row.getBoundingClientRect(), m = element.getBoundingClientRect(), b = host.getBoundingClientRect();
+        const r = rect(row), m = rect(element), b = box;
         Object.assign(inner.element.style, { position: 'absolute', left: `${m.right - b.left + 4}px`, top: `${r.top - b.top - 8}px`, right: 'auto', bottom: 'auto', transform: 'none' });
       }
     }
@@ -206,5 +251,5 @@ export const define = (): void => {
     host.append(trigger.element, menu.element);
     return { element: host, destroy: () => { menu.destroy(); trigger.destroy(); } };
   });
-  for (const [suffix, entry] of Object.entries(MENU_PROPERTIES)) surface(`md3-catalog-menu-${suffix}`, styles, openMenu(entry, suffix !== 'glance'));
+  for (const [suffix, entry] of Object.entries(MENU_PROPERTIES)) surface(`md3-catalog-menu-${suffix}`, styles, openMenu(entry, true));
 };

@@ -10,7 +10,7 @@ import { statusBar } from './catalog';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
-import { MENU_PROPERTIES } from '../shared/content/menu-properties';
+import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS } from '../shared/content/menu-properties';
 import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
 import { nameIcons } from '../shared/icon-code';
 import { frameworkLogo } from './playground-panel';
@@ -36,7 +36,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools }[];
+  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools; slug?: string; after?: string }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -292,7 +292,9 @@ const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy'
 // A value's code in every framework, from its config: the documentation examples' generator (exampleCode:
 // vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
-const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanilla?: string }): Partial<Record<Framework, string>> => {
+// A value may be another component's code (a split button's menu), and add to the vanilla code.
+const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string }): Partial<Record<Framework, string>> => {
+  const slug = value.slug ?? page;
   const generated = value.config ? exampleCode({ slug, config: value.config, handlers: [], actions: [] }).code : {};
   // An app bar following an element (scroll-target): the factory follows the window only, so its code follows
   // the element with the factory's own API (FLO-1752: the factory has no scroll target option).
@@ -303,6 +305,7 @@ const codesOf = (slug: string, value: { config?: Record<string, unknown>; vanill
       + `\n// It follows the library's scrolling: the factory follows the window, so the list tells it.\nconst library = document.getElementById('${target}');\nlibrary.addEventListener('scroll', () => topBar.setScrollState(library.scrollTop > 0));\n`;
   }
   // Icons as named imports (`visibilityIcon`), as the other frameworks' code has them, not their markup.
+  if (generated.vanilla && value.after) generated.vanilla += value.after;
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
   return value.vanilla ? { ...generated, vanilla: value.vanilla } : generated;
 };
@@ -486,8 +489,12 @@ const listSections: PropertySection[] = [
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
-  const { config = {}, entries } = MENU_PROPERTIES[suffix]!;
-  return { label, name, markup: `<div class="property-menu">${surfaceOf('menu', suffix)}</div>`, config: { ...config, items: entries } };
+  const { config = {}, entries, selected, trigger = 'button' } = MENU_PROPERTIES[suffix]!;
+  const markup = `<div class="property-menu">${surfaceOf('menu', suffix)}</div>`;
+  // The code holds the menu and what opens it, as the figure: a button, a FAB, or the split button whose menu it is.
+  if (trigger === 'split') return { label, name, markup, slug: 'split-button', config: { ...MENU_SPLIT, items: entries } };
+  // The selected item: the factory's only (FLO-1769: m-menu-item has no selected attribute).
+  return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: { trigger: MENU_TRIGGERS[trigger], ...config, items: entries } };
 };
 
 // Checkbox: a label beside each, as M3's figures; indeterminate is a property, set from data-indeterminate.
@@ -662,12 +669,12 @@ const dividerSections: PropertySection[] = [
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
 // layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
-type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string };
+type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string };
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
   // The alarm sound dialog, open in place, with the one option that shows the value.
   'alarm-dialog': (slug, settings) => ({ markup: surfaceOf(slug, String(settings.surface)), ...alarmDialog(settings.option as Record<string, unknown>) }),
   // A menu under its button (src/shared/content/menu-properties.ts).
-  menu: (_, settings) => { const { markup, config } = menuOf(String(settings.surface), '', ''); return { markup, config }; },
+  menu: (_, settings) => { const { label: _l, name: _n, ...made } = menuOf(String(settings.surface), '', ''); return made; },
   // A snackbar, live in place (src/shared/content/snackbar-properties.ts).
   snackbar: (_, settings) => { const { markup, config } = snack(String(settings.surface), '', ''); return { markup, config }; },
   // A shop's lamps, the side sheet its filters.
@@ -725,7 +732,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       return {
         label: value.label, name: value.name, tools: value.tools,
         markup: renderFrame(resolveLayout(value.layout ?? group.layout), made.markup),
-        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla,
+        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after,
       };
     }),
   }));
@@ -746,7 +753,7 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: renderFrame(resolveLayout(value.layout), made.markup),
-      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla })) }],
+      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after })) }],
   });
 }
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');

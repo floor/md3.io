@@ -1,11 +1,11 @@
 import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
-import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceState } from './constants';
+import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type SurfaceState } from './constants';
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
-import { applyEdit, frameworkMarkup } from './edit';
+import { applyEdit, componentMarkup, frameworkMarkup } from './edit';
 
 type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
@@ -242,12 +242,22 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   const markupOf = (pre: HTMLPreElement, code: string) => pre.dataset.framework === config.liveFramework ? code
     : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? frameworkMarkup(code) : null;
   const applied = new Map(pres.map(pre => [pre, markupOf(pre, served.get(pre)!)]));
+  // A surface of its own (surface.ts) is offered the whole code and rebuilds itself from it.
+  const offered = new Map(served);
+  const offer = (pre: HTMLPreElement): boolean => {
+    const code = pre.textContent ?? '';
+    const surface = block.querySelector(`[${C.SURFACE}="events"]`);
+    const html = pre.dataset.framework === config.liveFramework;
+    if (!surface || code === offered.get(pre) || (!html && !config.markupFrameworks.includes(pre.dataset.framework ?? ''))) return false;
+    offered.set(pre, code);
+    return !surface.dispatchEvent(new CustomEvent<SurfaceEdit>(SURFACE_EVENTS.EDIT, { detail: { markup: html ? code : componentMarkup(code) }, cancelable: true }));
+  };
   const isCodeShown = () => !view.hidden;
   const showCode = (shown: boolean) => {
     if (shown === isCodeShown()) return;
     const pre = shownPre();
     const before = pre ? applied.get(pre) : null;
-    if (!shown && pre && before != null) {
+    if (!shown && pre && !offer(pre) && before != null) {
       const edited = markupOf(pre, pre.textContent ?? '');
       const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));
       // Applied, the edit becomes this framework's baseline: a further edit applies only what changes then.

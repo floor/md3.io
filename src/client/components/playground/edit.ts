@@ -115,8 +115,17 @@ export function frameworkMarkup(code: string): string | null {
   const source = selfClosing && (close < 0 || open.index + selfClosing[0].length <= close) ? selfClosing[0] : close < 0 ? null : code.slice(open.index, close + name.length + 3);
   if (!source) return null;
   const tag = /^<[A-Za-z0-9]+\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(\/?)>/.exec(source)!;
+  const attributes = attributesIn(tag[1]!);
+  const element = elementOf(name);
+  const inner = tag[2] ? '' : source.slice(tag[0].length, source.length - name.length - 3);
+  // The children are markup already (native elements, m-* components); className within them is class.
+  return `<${element}${attributes.length ? ` ${attributes.join(' ')}` : ''}>${inner.replace(/\bclassName=/g, 'class=')}</${element}>`;
+}
+
+/** A component tag's props, as its element's attributes. */
+function attributesIn(props: string): string[] {
   const attributes: string[] = [];
-  for (const match of tag[1]!.matchAll(/([:@]?)([A-Za-z_][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|\{[^}]*\}))?/g)) {
+  for (const match of props.matchAll(/([:@]?)([A-Za-z_][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|\{[^}]*\}))?/g)) {
     const [, prefix, prop, raw] = match;
     if (prefix === '@' || /^on[A-Z:]/.test(prop!) || prop!.startsWith('bind:') || prop!.startsWith('v-')) continue;
     const value = valueOf(raw, prefix === ':');
@@ -124,8 +133,19 @@ export function frameworkMarkup(code: string): string | null {
     const attribute = prop === 'className' ? 'class' : kebab(prop!);
     attributes.push(value === '' ? attribute : `${attribute}="${value.replace(/"/g, '&quot;')}"`);
   }
-  const element = elementOf(name);
-  const inner = tag[2] ? '' : source.slice(tag[0].length, source.length - name.length - 3);
-  // The children are markup already (native elements, m-* components); className within them is class.
-  return `<${element}${attributes.length ? ` ${attributes.join(' ')}` : ''}>${inner.replace(/\bclassName=/g, 'class=')}</${element}>`;
+  return attributes;
+}
+
+/**
+ * Any framework's code with its component tags as elements: what a surface that rebuilds itself from its code
+ * reads (SURFACE_EVENTS.EDIT). Handlers and values that are not plain are left out; Vue's template is unwrapped.
+ */
+export function componentMarkup(code: string): string {
+  return code.replace(/<\/?template>/g, '')
+    .replace(/<(\/?)(M?[A-Z][A-Za-z0-9]*)\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(\/?)>/g, (_, closing: string, name: string, props: string, selfClosing: string) => {
+      const element = elementOf(name);
+      if (closing) return `</${element}>`;
+      const attributes = attributesIn(props);
+      return `<${element}${attributes.length ? ` ${attributes.join(' ')}` : ''}>${selfClosing ? `</${element}>` : ''}`;
+    });
 }

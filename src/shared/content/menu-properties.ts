@@ -37,5 +37,15 @@ export const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; ent
   'color-standard': { config: { color: 'standard' }, entries: vertical('gap'), selected: 'item-3' }, 'color-vibrant': { config: { color: 'vibrant' }, entries: vertical('gap'), selected: 'item-3' },
   'density-default': { entries: vertical('divider') }, 'density-dense': { config: { dense: true }, entries: vertical('divider') },
   glance: { config: { position: 'left-end' }, entries: editor, trigger: 'fab' },
+  hero: { config: { position: 'bottom-end' }, entries: photo, trigger: 'photo' },
 };
+/** Each opener as the code's trigger; the split button holds its own menu. */
+export const MENU_TRIGGERS: Record<Exclude<Trigger, 'split'>, Record<string, unknown>> = {
+  button: { text: 'Edit', icon: symbols.edit, variant: 'tonal' },
+  format: { text: 'Format', variant: 'text' },
+  icon: { component: 'icon-button', icon: symbols.moreVert, ariaLabel: 'More options', variant: 'tonal' },
+  photo: { component: 'icon-button', icon: symbols.moreVert, ariaLabel: 'Photo options', variant: 'standard' },
+  fab: { component: 'fab', icon: symbols.edit, ariaLabel: 'Edit', variant: 'primary-container', size: 'medium' },
+};
+export const MENU_SPLIT = { text: 'Label', icon: symbols.edit, trailingLabel: 'More options', variant: 'tonal' } as const;
 

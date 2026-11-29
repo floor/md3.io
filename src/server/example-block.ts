@@ -143,12 +143,14 @@ function vanillaTrigger(block: ExampleBlock): { config: Record<string, unknown>;
   const item = trigger ? block.config[trigger.from] : undefined;
   if (!trigger || !isRecord(item)) return { config: block.config, code: '' };
   if (!trigger.config) throw new Error(`Vanilla: <m-${block.slug}>'s trigger opens it, which the Vanilla rendering does not write yet`);
-  const factory = trigger.element === 'icon-button' ? 'createIconButton' : 'createButton';
+  // As the elements' code: the trigger may name its component (`fab`).
+  const { component, ...options } = item;
+  const factory = `create${pascal(typeof component === 'string' ? component : trigger.element === 'icon-button' ? 'icon-button' : 'button')}`;
   const { [trigger.from]: _, ...rest } = block.config;
   return {
     config: { [trigger.config]: appRef('trigger.element'), ...rest },
     factory,
-    code: `const trigger = ${factory}(${vanillaValue(item)});\ndocument.body.append(trigger.element);\n\n`,
+    code: `const trigger = ${factory}(${vanillaValue(options)});\ndocument.body.append(trigger.element);\n\n`,
   };
 }
 

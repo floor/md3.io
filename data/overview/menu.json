@@ -1,5 +1,7 @@
 {
   "component": "menu",
+  "hero": { "label": "hero", "name": "photo's menu", "background": "none", "layout": "stage", "content": { "template": "menu", "surface": "hero" } },
+  "glance": { "label": "glance", "name": "editor's menu", "background": "none", "layout": "stage", "content": { "template": "menu", "surface": "glance" } },
   "groups": [
     {
       "key": "variant", "title": "Variant", "text": "Vertical menus, M3 Expressive's: rounded, with colour styles, selection and a submenu; their groups set apart by a gap or a divider.",

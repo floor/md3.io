@@ -241,6 +241,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-hero__scene.component-hero__scene--playground { position: absolute; inset: 0; width: auto; height: auto; scale: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .component-hero__scene--playground > .playground-group { height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; min-height: 0; box-sizing: border-box; padding-bottom: 40px; border-radius: 0; overflow: hidden; }
+/* Centred on a phone too, where a stage starts its values at the left to scroll. */
+.component-hero__scene--playground .catalog-visual.property-stage.playground { justify-content: center; }
 /* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
    points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
 @media (min-width: 900px) {
@@ -591,6 +593,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual.property-note__stage:has(.property-scene--photo) { padding-bottom: 180px; }
 .catalog-visual--menu.property-note__stage { height: auto; padding: 32px 16px; display: grid; place-items: center; }
 .catalog-visual--menu.property-stage .property-value { align-self: start; }
+/* The menu's glance is a screen's corner, cut at its top and left: it sticks to the block's. */
+.property-note__figure > .playground-group > .catalog-visual--menu.property-stage.playground { padding: 0 24px 24px 0; justify-content: flex-start; align-items: flex-start; }
 /* The checkbox's glance: a parent over its group, indented as M3 nests them. */
 .property-checks { display: grid; gap: 4px; }
 .property-checks__group { display: grid; gap: 4px; padding-left: 32px; }

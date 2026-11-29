@@ -67,7 +67,10 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
     flags: { type: { divider: 'divider', gap: 'gap' } }, nested: { key: 'submenu', flag: 'hasSubmenu' },
   },
   select: { name: 'select-option', declaration: 'selectOption', from: 'options', text: 'text', keys: { id: 'value' } },
-  'split-button': { name: 'menu-item', declaration: 'menuItem', from: 'items', text: 'text', keys: { id: 'value' } },
+  'split-button': {
+    name: 'menu-item', declaration: 'menuItem', from: 'items', text: 'text', keys: { id: 'value' },
+    flags: { type: { divider: 'divider', gap: 'gap' } }, nested: { key: 'submenu', flag: 'hasSubmenu' },
+  },
   'fab-menu': { name: 'fab-menu-item', declaration: 'fabMenuItem', from: 'items', text: 'text', keys: { id: 'value' } },
   // Suggestions are strings, each one's text.
   search: { name: 'search-suggestion', declaration: 'searchSuggestion', from: 'suggestions', text: 'text' },
