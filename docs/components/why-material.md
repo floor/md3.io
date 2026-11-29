@@ -21,8 +21,7 @@ Expressive controls and styling; the table below describes its shipped scope, ra
 claiming that every option in the design guidelines is implemented.
 
 These are the library's **37 components**, grouped as in the [component catalogue](/components/).
-Each link opens the reference for that component's options and limitations. Forms and colour
-pickers are additional references for `material-addons`, outside this count.
+Each link opens the reference for that component's options and limitations.
 
 ### Actions
 

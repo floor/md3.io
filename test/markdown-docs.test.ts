@@ -33,7 +33,13 @@ describe('Markdown for AI tools', () => {
     const accessibility = await get('/components/slider/accessibility.md');
     expect(accessibility.body).toStartWith('# Slider: accessibility');
     expect(accessibility.body).toContain('role="slider"');
-    expect((await get('/llms-full.txt')).body).not.toContain('{{material.');
+    const full = (await get('/llms-full.txt')).body;
+    expect(full).not.toContain('{{material.');
+    // The add-ons are not published: nothing names them, and every Markdown link answers.
+    expect(full).not.toMatch(/material-addons|\/addons\//);
+    const twins = [...new Set([...full.matchAll(/https:\/\/md3\.io(\/[^)\s#]+\.md)/g)].map(match => match[1]!))];
+    expect(twins.length).toBeGreaterThan(30);
+    expect((await Promise.all(twins.map(async path => [path, (await get(path)).status] as const))).filter(([, status]) => status !== 200)).toEqual([]);
   });
   test('an HTML page points to its Markdown twin', async () => {
     expect((await get('/components/slider/develop/')).body).toContain('<link rel="alternate" type="text/markdown" href="/components/slider/develop.md" />');
