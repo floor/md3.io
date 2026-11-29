@@ -15,6 +15,7 @@ import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
 import { nameIcons } from '../shared/icon-code';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
+import { serverRender } from './server-render';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
 import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
 import { validatePlaygroundPage, type PlaygroundPageSpec } from '../client/components/playground/schema';
@@ -699,7 +700,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       const made: Made = template ? template(slug, value.content!) : { markup: '' };
       return {
         label: value.label, name: value.name, tools: value.tools,
-        markup: renderFrame(resolveLayout(value.layout ?? group.layout), made.markup),
+        markup: serverRender(renderFrame(resolveLayout(value.layout ?? group.layout), made.markup)),
         config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items,
       };
     }),
@@ -720,7 +721,7 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
     id: `playground-${key}`, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
-      figure: renderFrame(resolveLayout(value.layout), made.markup),
+      figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
       codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   });
 }

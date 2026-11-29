@@ -145,6 +145,39 @@ try {
   await until(snackShown, true, 'the block\'s button shows it again');
   assert(await page.locator('.playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
 
+  // On load, with the components' scripts late, a figure is never shown before its components are drawn.
+  for (const slug of ['split-button', 'button', 'fab-menu', 'menu']) {
+    const cold = await context.newPage();
+    let late = 0;
+    await cold.route(/\/dist\/chunk-.*\.js/, async route => {
+      const response = await route.fetch();
+      const body = await response.text();
+      if (/defineElement|customElements\.define/.test(body) && !body.includes('playground__tool')) { late++; await new Promise(resolve => setTimeout(resolve, 700)); }
+      await route.fulfill({ response, body });
+    });
+    await cold.addInitScript(() => {
+      const seen = window as unknown as { rawFrames: string[] };
+      seen.rawFrames = [];
+      const look = () => {
+        for (const block of document.querySelectorAll('.playground')) {
+          const figure = [...block.children].find(child => !child.classList.contains('playground__corner') && !child.classList.contains('playground__code'));
+          if (!figure || getComputedStyle(figure).visibility === 'hidden') continue;
+          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !node.localName.endsWith('-item') && !node.shadowRoot);
+          if (raw) seen.rawFrames.push(raw.localName);
+        }
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    await cold.goto(`${base}/components/${slug}/`, { waitUntil: 'commit' });
+    await cold.waitForSelector('.component-hero .playground[data-playground-fitted]');
+    await cold.waitForTimeout(1000);
+    const raw = await cold.evaluate(() => [...new Set((window as unknown as { rawFrames: string[] }).rawFrames)]);
+    assert(late > 0, `${slug}: the components' scripts were held back`);
+    assert(raw.length === 0, `${slug} shows undrawn components on load: ${raw.join(', ')}`);
+    await cold.close();
+  }
+
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
   // A set: a property's values on one stage, its code holding them all; edited in one framework, then in another.
   await page.goto(`${base}/components/button-group/`, { waitUntil: 'networkidle' });

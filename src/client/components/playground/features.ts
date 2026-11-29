@@ -139,6 +139,26 @@ export const withOpenable = (config: ResolvedPlaygroundConfig) => <T extends Par
   return { ...component, openValue: onOpen };
 };
 
+/** A figure waits this long for its components at most: a script that never comes does not hide it for good. */
+const DRAWN_WITHIN = 6000;
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+
+/**
+ * Once every component in a figure is drawn: server-rendered (its shadow root in the markup), its stylesheets
+ * loaded; or defined, for one that is not. Then two frames, for a surface that places itself as it mounts.
+ */
+async function whenDrawn(figure: Element): Promise<void> {
+  const until = performance.now() + DRAWN_WITHIN;
+  const components = () => [figure, ...figure.querySelectorAll('*')].filter(node => node.localName.includes('-') && !node.localName.endsWith('-item'));
+  const drawn = (node: Element) => {
+    if (customElements.get(node.localName)) return !!node.shadowRoot;
+    return !!node.shadowRoot && [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(link => link.sheet);
+  };
+  while (performance.now() < until && !components().every(drawn)) await nextFrame();
+  await nextFrame();
+  await nextFrame();
+}
+
 /**
  * The content keeps its width: a figure wider than its block (a phone's screen in a row of two) is zoomed down
  * to fit, never the page made wider (the owner, 2026-11-28). Room is kept on each side for the icon buttons.
@@ -169,10 +189,16 @@ export const withFit = <T extends Parts>(component: T): T => {
     const scale = Math.min(natural > room && room > 0 ? room / natural : 1, tall > roomTall + 1 && roomTall > 0 ? roomTall / tall : 1);
     if (scale < 1) content.style.zoom = String(Math.max(0.5, scale));
   };
-  // Fitted at once, then shown (playground.css keeps an unfitted figure hidden): no glimpse of it unzoomed on
-  // load (the owner, 2026-11-28).
+  // Fitted, then shown once every component in it is drawn (playground.css keeps it hidden until then): no glimpse
+  // of it unzoomed or of a component's bare content on load (the owner, 2026-11-28 and 2026-11-29).
   fit();
-  block.dataset.playgroundFitted = '';
+  let live = true;
+  void whenDrawn(content).then(() => {
+    if (!live) return;
+    fit();
+    block.dataset.playgroundFitted = '';
+  });
+  component.cleanups.push(() => { live = false; });
   const observer = new ResizeObserver(() => { if (!frame) frame = requestAnimationFrame(fit); });
   observer.observe(block);
   // And its content: a figure that draws after the first fit (a catalog surface) has its size only then.
