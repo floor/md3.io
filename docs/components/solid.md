@@ -152,11 +152,10 @@ previews included; server-rendered Solid is not affected, nor are the other fram
 ```tsx
 import { TextField } from 'material/solid';
 
-// @ts-expect-error: the component's types do not have attr:name yet.
-export const Email = () => <TextField label="Email" attr:name="email" />;
+export const Email = () => <TextField label="Email" {...{ 'attr:name': 'email' }} />;
 ```
 
-A control outside its form takes `attr:form` as well, with the form's id.
+A control outside its form takes `'attr:form'` in the same object, with the form's id.
 
 ## Refs
 
