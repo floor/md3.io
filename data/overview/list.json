@@ -1,0 +1,585 @@
+{
+  "component": "list",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 400
+    },
+    "name": "messages",
+    "content": {
+      "template": "list-screen",
+      "ariaLabel": "Messages",
+      "items": [
+        {
+          "id": "ada",
+          "headline": "Ada Vale",
+          "supportingText": "Saturday works, I will bring the basil",
+          "leading": {
+            "type": "avatar",
+            "content": "A"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "9:24"
+          }
+        },
+        {
+          "id": "sam",
+          "headline": "Sam Holt",
+          "supportingText": "Photos from the lake",
+          "leading": {
+            "type": "avatar",
+            "content": "S"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "8:10"
+          }
+        },
+        {
+          "id": "mill",
+          "headline": "The Old Mill",
+          "supportingText": "Your tickets for Waterhouse",
+          "leading": {
+            "type": "avatar",
+            "content": "T"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Thu"
+          }
+        },
+        {
+          "id": "lib",
+          "headline": "Library",
+          "supportingText": "Two books are due on Friday",
+          "leading": {
+            "type": "avatar",
+            "content": "L"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Wed"
+          }
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "task list",
+    "content": {
+      "template": "tasks",
+      "scene": "Party planning",
+      "variant": "segmented",
+      "selection": "multiple",
+      "ariaLabel": "Party planning",
+      "items": [
+        {
+          "id": "invites",
+          "headline": "Mail out invitations",
+          "supportingText": "Due Mon 1 Dec",
+          "leading": {
+            "type": "icon",
+            "content": "mail"
+          },
+          "trailing": {
+            "type": "icon",
+            "content": "checkBox"
+          },
+          "selected": true
+        },
+        {
+          "id": "dessert",
+          "headline": "Order a gluten-free dessert",
+          "supportingText": "Due Wed 3 Dec",
+          "leading": {
+            "type": "icon",
+            "content": "restaurant"
+          },
+          "trailing": {
+            "type": "icon",
+            "content": "checkBoxOutlineBlank"
+          }
+        },
+        {
+          "id": "karaoke",
+          "headline": "Book the karaoke venue",
+          "supportingText": "Due Thu 4 Dec",
+          "leading": {
+            "type": "icon",
+            "content": "mic"
+          },
+          "trailing": {
+            "type": "icon",
+            "content": "checkBox"
+          },
+          "selected": true
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "style",
+      "title": "Style",
+      "text": "Standard items sit on the surface; segmented items are each their own rounded tile. The look changes, not the behaviour.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "standard",
+          "name": "Standard",
+          "content": {
+            "template": "field",
+            "variant": "standard",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘1"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘2"
+                },
+                "selected": true
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘3"
+                }
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘4"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "segmented",
+          "name": "Segmented",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘1"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘2"
+                },
+                "selected": true
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘3"
+                }
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                },
+                "trailing": {
+                  "type": "text",
+                  "content": "⌘4"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "selection",
+      "title": "Selection",
+      "text": "One mode per list: items that act, a single choice, or several.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "none",
+          "name": "Single action: each item one target",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "none",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                }
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "single",
+          "name": "Single select",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "selected": true
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "multiple",
+          "name": "Multi-select",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "multiple",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                },
+                "selected": true
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "selected": true
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "lines",
+      "title": "Lines",
+      "text": "A headline alone, with supporting text, or with an overline above it.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "one",
+          "name": "One line",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Mirror lake",
+                "leading": {
+                  "type": "icon",
+                  "content": "libraryMusic"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "two",
+          "name": "Two lines",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Mirror lake",
+                "supportingText": "Waterhouse",
+                "leading": {
+                  "type": "icon",
+                  "content": "libraryMusic"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "three",
+          "name": "Three lines",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "overline": "Now playing",
+                "headline": "Mirror lake",
+                "supportingText": "Waterhouse",
+                "leading": {
+                  "type": "icon",
+                  "content": "libraryMusic"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "leading",
+      "title": "Leading content",
+      "text": "An icon, an avatar or an image before the text.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "icon",
+          "name": "Icon",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Ada Vale",
+                "supportingText": "Contact",
+                "leading": {
+                  "type": "icon",
+                  "content": "person"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "avatar",
+          "name": "Avatar",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Ada Vale",
+                "supportingText": "Contact",
+                "leading": {
+                  "type": "avatar",
+                  "content": "A"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "image",
+          "name": "Image",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Paper boats",
+                "supportingText": "The Lindens",
+                "leading": {
+                  "type": "image",
+                  "content": "https://picsum.photos/id/1015/112/112"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "trailing",
+      "title": "Trailing content",
+      "text": "A short text, such as a count or a shortcut, or an icon after the text.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "text",
+          "name": "Text",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Inbox",
+                "supportingText": "Mail",
+                "trailing": {
+                  "type": "text",
+                  "content": "100+"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "icon",
+          "name": "Icon",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "item",
+                "headline": "Settings",
+                "supportingText": "Display, sound",
+                "trailing": {
+                  "type": "icon",
+                  "content": "chevronRight"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

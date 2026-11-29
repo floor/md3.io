@@ -84,7 +84,7 @@
 }
 
 @media (min-width: 840px) {
-    .component-page .playground {
+    .component-page .playground--material {
         grid-template-columns: minmax(0, 1fr) clamp(288px, 35%, 380px);
     }
     .layout:has(.component-page) { min-height: calc(100dvh - var(--header-height)); }
@@ -101,7 +101,7 @@
         flex-direction: column;
         min-height: calc(100dvh - var(--header-height));
     }
-    .component-page .playground { flex: 1; align-items: stretch; }
+    .component-page .playground--material { flex: 1; align-items: stretch; }
     .playground--material .configuration { contain: size; overflow: clip; }
     .playground--material .configuration-body {
         flex: 1;
@@ -199,7 +199,7 @@
 
 /* Beside the fixed drawer, two columns would leave the preview too narrow to show a component. */
 @media (840px <= width < 1040px) {
-    .component-page .playground { grid-template-columns: minmax(0, 1fr); flex: none; }
+    .component-page .playground--material { grid-template-columns: minmax(0, 1fr); flex: none; }
     /* Stacked, the controls grow with the page instead of filling a window-high column. */
     .playground--material .configuration { contain: none; overflow: visible; }
     .playground--material .configuration-body { overflow-y: visible; }
@@ -209,7 +209,7 @@
    the playground's width. Without scripts it stays open, as the button cannot open it. */
 @media (scripting: enabled) {
     .playground--material:not([data-settings-open]) > .configuration { display: none; }
-    .component-page .playground:not([data-settings-open]) { grid-template-columns: minmax(0, 1fr); }
+    .component-page .playground--material:not([data-settings-open]) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (scripting: none) { .preview-settings { display: none; } }
 

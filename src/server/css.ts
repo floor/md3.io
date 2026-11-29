@@ -12,7 +12,7 @@ const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax', 'mtrl
 const catalog = [...shell, 'site', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button', 'mtrl:menu', 'component:playground'] as const;
 
 export const stylesheetBundles = {
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
@@ -29,7 +29,7 @@ export const stylesheetBundles = {
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
   'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'addons:styles'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
-  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'specs'],
+  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],

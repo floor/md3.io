@@ -26,7 +26,7 @@ html[data-theme-mode="light"] { color-scheme: light; }
 .eyebrow, .feature-index { color: var(--text-dim); font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: 1.2px; }
 .text-link, .doc-toolbar a { color: var(--accent-text); text-decoration: none; font-size: var(--fs-ui); }
 .text-link:hover, .doc-toolbar a:hover { text-decoration: underline; }
-.playground { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.playground.playground--material { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .preview-panel { border: 1px solid var(--border); background: var(--bg-card); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 /* The playground panel clips its rounded corners but is not a scroll container: a control that
    pokes outside it must not let the browser scroll the panel to reveal it (#11). Browsers
@@ -287,6 +287,11 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* A component's Overview: its sections, and "On this page" at the right, as on Develop. */
 .component-overview { display: flex; gap: 32px; min-width: 0; }
 .component-overview__main { flex: 1; min-width: 0; }
+/* The list's column is declared, not taken by the list: it comes last in the page, and the content
+   would first be laid out without it, then move. */
+@media (min-width: 1200px) {
+  .component-tab-page:not(.specs-tab-page) > .component-overview { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
+}
 .component-overview__toc { margin: 32px 0 0; }
 /* On a component's tabs the list starts 64px below the content's top (the owner, 2026-11-28). */
 .component-tab-page .component-overview__toc { margin-top: 64px; }

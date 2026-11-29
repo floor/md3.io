@@ -72,6 +72,7 @@
 .catalog-visual--list m-list { width: 320px; zoom: 0.8; border-radius: 16px; overflow: hidden; }
 .catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 148px; }
 .catalog-visual--card m-card { width: min(100%, 300px); }
+.catalog-visual--card.playground m-card { width: 100%; }
 
 /* Pinned to the card's edges, as they are to the window's. */
 .catalog-visual--navigation-rail, .catalog-visual--navigation-drawer { justify-content: flex-start; align-items: stretch; padding: 0; }
@@ -463,6 +464,22 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* Beside their numbers, at their own width. */
 .playground__set :is(.property-switch, .property-radios) { width: auto; }
 @media (max-width: 839px) { .playground__set .property-slider:not(.property-slider--vertical) { width: 220px; } }
+/* A playground's lists are their own size, as its cards (the overview's card shrinks its list). */
+.catalog-visual--list.property-stage.playground m-list { width: 100%; zoom: 1; }
+.playground__set :is(.property-list, .property-divider:not(.property-divider--row)) { width: 300px; }
+.playground__set:has(> .property-value > :is(.property-card, .property-list, .property-divider)) { gap: 32px 24px; }
+@media (min-width: 900px) {
+  .property-note__figure .playground > .property-card { width: 440px; }
+  .property-note__figure .playground > .property-card img[slot="media"] { aspect-ratio: 4 / 1; }
+  .property-note__figure .property-scene--divided { width: 420px; }
+}
+.playground .property-scene--divided { padding: 8px 0; overflow: hidden; }
+.property-summary { margin: 0 -16px; }
+.property-summary m-list { display: block; }
+.property-divider m-list, .property-scene--divided m-list { display: block; }
+.property-app--bar { display: flex; flex-direction: column; }
+.property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
+.property-app--bar > m-navigation-bar { flex: none; }
 .property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
 .property-app > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; right: 20px; bottom: 36px; }
 .property-album { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
