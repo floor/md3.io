@@ -342,7 +342,8 @@ try {
   await visual('tooltip').getByText('Photos upload in full quality', { exact: false }).waitFor();
   // The time picker card shows the picker itself: an hour on its dial is chosen in place.
   await visual('timepicker').scrollIntoViewIfNeeded();
-  await visual('timepicker').getByRole('option', { name: "3 o'clock", exact: true }).click();
+  await visual('timepicker').getByRole('option', { name: 'Hour 3 of 12', exact: true }).click();
+  await visual('timepicker').getByRole('radio', { name: "Select hour: 3 o'clock", exact: true }).waitFor();
   await staysOnOverview('timepicker');
   await openClose('bottom-sheet', 'Show bottom sheet',
     async () => { await page.getByText('Plan your visit').waitFor({ state: 'visible' }); },
