@@ -175,6 +175,8 @@ export const withFit = <T extends Parts>(component: T): T => {
   block.dataset.playgroundFitted = '';
   const observer = new ResizeObserver(() => { if (!frame) frame = requestAnimationFrame(fit); });
   observer.observe(block);
+  // And its content: a figure that draws after the first fit (a catalog surface) has its size only then.
+  observer.observe(content);
   component.cleanups.push(() => { observer.disconnect(); cancelAnimationFrame(frame); });
   return component;
 };
