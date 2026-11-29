@@ -17,6 +17,8 @@ export async function checkTargets(targets: Locator, description: string, allowE
     if (await disclosure.isVisible()) await disclosure.scrollIntoViewIfNeeded();
   }
   const targetBoxes = await targets.evaluateAll((nodes, layout) => nodes.flatMap(node => {
+    // A long list does not fit the window: each disclosure is measured where it can be hit.
+    if (node.matches('[part~="item-toggle"]')) node.scrollIntoView({ block: 'center', behavior: 'instant' });
     if (node.matches(':disabled, [aria-disabled="true"]') || layout && node.matches('[type="file"], [tabindex="-1"][aria-hidden="true"]')) return [];
     // Follow the hosts when checking whether a shadow control is in a demo or
     // behind a modal. These scopes have their own checks.
@@ -204,7 +206,13 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(componentList.getByRole('button'), `${width}px component family disclosures`);
       // The drawer is dense (36dp rows, 48dp targets), so neighbouring targets overlap
       // vertically by design: tap a row's side edge, not its top outset.
-      await edge(page, componentList.getByRole('button', { name: 'Buttons', exact: true }), 'touch', 'left');
+      // The sections start open: a tap closes one, another opens it.
+      const buttonsFamily = componentList.getByRole('button', { name: 'Buttons', exact: true });
+      assert.equal(await buttonsFamily.getAttribute('aria-expanded'), 'true', `${width}px sections start open`);
+      for (const expanded of ['false', 'true']) {
+        await edge(page, buttonsFamily, 'touch', 'left');
+        assert.equal(await buttonsFamily.getAttribute('aria-expanded'), expanded, `${width}px a tap at the edge toggles the section`);
+      }
       const buttonLink = componentList.getByRole('link', { name: 'Button', exact: true });
       await checkTargets(componentList.getByRole('link'), `${width}px component list rows`);
       await edge(page, buttonLink, 'touch', 'left');

@@ -104,8 +104,11 @@ function swapBody(next: Document, keepHeader = false) {
     persistentDrawer = replacement;
     if (previous.closest('#navigation-drawer-parking')) previous.remove();
     const state = drawerStates.get(nextSignature);
+    // Sections start open (section-drawer.ts): one closed earlier stays closed, unless the page is in it.
+    if (state) for (const section of replacement.querySelectorAll<HTMLElement>('m-drawer-item:has(> m-drawer-item)')) {
+      section.toggleAttribute('expanded', state.expanded.includes(section.getAttribute('value')!) || !!section.querySelector(`[href="${CSS.escape(location.pathname)}"]`));
+    }
     queueMicrotask(() => {
-      for (const id of state?.expanded ?? []) replacement.expandSection?.(id);
       const pane = replacement.closest<HTMLElement>('.component-list, #sidebar');
       if (pane) pane.scrollTop = state?.scroll ?? 0;
     });
