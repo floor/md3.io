@@ -330,8 +330,10 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       // smooth scrolling of that correction, and the position put back before anything is painted.
       const root = document.documentElement;
       if (tabSwitch) { root.style.overflowAnchor = 'none'; root.style.scrollBehavior = 'auto'; }
-      swapBody(next, tabSwitch);
-      if (tabSwitch) scrollTo({ left: 0, top: Math.min(scrolled, stuckAt()), behavior: 'instant' });
+      try {
+        swapBody(next, tabSwitch);
+        if (tabSwitch) scrollTo({ left: 0, top: position ? position[1] : Math.min(scrolled, stuckAt()), behavior: 'instant' });
+      } finally { root.style.overflowAnchor = ''; root.style.scrollBehavior = ''; }
       if (transitionEnabled) nameTransitionContent();
       for (const link of pageStyles(document)) {
         const wanted = pageStyles(next).find(sheet => new URL(sheet.getAttribute('href')!, location.origin).href === link.href);
@@ -380,10 +382,6 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
     }
   } finally {
     clearTimeout(timer);
-    // Both again, once the swapped page has had its first layout; a newer navigation keeps its own.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (request === controller) { document.documentElement.style.overflowAnchor = ''; document.documentElement.style.scrollBehavior = ''; }
-    }));
     outerSignal?.removeEventListener('abort', abortForNavigation);
     // An outgoing fade never outlives its navigation: nothing swapped in, the old page shows
     // again; swapped in and then superseded (slow theme CSS), the new page must not stay at
