@@ -4,6 +4,15 @@
     "label": "hero",
     "background": "none",
     "layout": "stage",
+    "name": "alarm's dialog",
+    "content": {
+      "template": "alarm-screen"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
     "name": "alarm sound dialog",
     "tools": {
       "open": "alarm"
@@ -14,15 +23,6 @@
       "option": {
         "size": "small"
       }
-    }
-  },
-  "glance": {
-    "label": "glance",
-    "background": "none",
-    "layout": "stage",
-    "name": "alarm's dialog",
-    "content": {
-      "template": "alarm-screen"
     }
   },
   "groups": [

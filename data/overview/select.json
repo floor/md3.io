@@ -100,21 +100,6 @@
               "text": "12:30"
             }
           ]
-        },
-        {
-          "id": "seats",
-          "label": "Seat",
-          "value": "window",
-          "options": [
-            {
-              "id": "window",
-              "text": "Window"
-            },
-            {
-              "id": "aisle",
-              "text": "Aisle"
-            }
-          ]
         }
       ]
     }

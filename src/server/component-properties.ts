@@ -356,7 +356,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
       `<div class="property-form property-form--${slug}">${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
   },
   // A list refreshing under its indicator.
-  refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00'], ['Harbour Kitchen', 'Fish, 800 m', '21:15']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
+  refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
   // A search bar; its view open, as a copy in the page (src/client/catalog/search.ts); and over a mail app's list.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   'search-view': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search property-search--open">${markup.replace('<m-search', '<m-search data-shown-open')}</div>` }; },
@@ -666,14 +666,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Filled or outlined; a label that moves up when the field has a value.</li>'
       + '<li>Icons, a prefix or a suffix, and a line of supporting text or a character count under it.</li>'
       + '<li>A real input in a form: <code>name</code>, <code>type</code>, <code>required</code>, <code>pattern</code>, <code>autocomplete</code>.</li></ul>',
-    caption: 'A delivery form: a name, a postcode with its hint, and a note with a character count.', kind: 'text-field',
+    caption: 'A delivery form: a name, and a note with a character count.', kind: 'text-field',
   },
   select: {
     points: '<ul><li>One choice from a short list, shown in a field: a size, a time, a country.</li>'
       + '<li>Filled or outlined, as a text field; its menu lists the options.</li>'
       + '<li>Options can carry an icon; one can be disabled.</li>'
       + '<li>A real form value: <code>name</code>, <code>required</code>, <code>value</code>.</li></ul>',
-    caption: 'A train to book: open either field to choose; 9:15 is full.', kind: 'select',
+    caption: 'A train to book: open the field to choose; 9:15 is full.', kind: 'select',
   },
   checkbox: {
     points: '<ul><li>Choose any number of options from a list, or turn one option on or off.</li>'
@@ -750,7 +750,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A title, content such as a message or a few choices, and the actions at the end.</li>'
       + '<li>A scrim dims the page behind it; keyboard focus stays inside until it closes.</li>'
       + '<li>Small, medium or large, or the whole screen on a phone.</li></ul>',
-    caption: 'An alarm\'s sound, chosen in a dialog over its settings: OK keeps the choice, Cancel leaves it; Alarm sound opens it again.', kind: 'dialog',
+    caption: 'An alarm\'s sound, chosen in a dialog: OK keeps the choice, Cancel leaves it.', kind: 'dialog',
   },
   list: {
     points: '<ul><li>Rows of related items to scan, find one, and act on it.</li>'

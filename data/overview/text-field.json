@@ -65,12 +65,6 @@
           "autocomplete": "name"
         },
         {
-          "id": "postcode",
-          "label": "Postcode",
-          "autocomplete": "postal-code",
-          "supportingText": "We find the street from it"
-        },
-        {
           "id": "note",
           "label": "Note for the driver",
           "maxLength": 60
