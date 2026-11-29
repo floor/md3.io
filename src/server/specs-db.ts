@@ -1,4 +1,4 @@
-// The specs index (the owner's decision of 2026-11-26, relayed by Priam): SQLite (bun:sqlite) for the list's
+// The specs index (the owner's decision of 2026-11-26): SQLite (bun:sqlite) for the list's
 // search, filters and pages. A derived index, never edited: it is built in memory at start from the vendored release
 // files, data/specs/<version>.json (each a copy of a release tag's conformance/matrix.json, the only source),
 // so it is rebuilt from the tags every time. A new release is loaded when specs:sync vendors its tag and the

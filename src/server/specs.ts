@@ -36,7 +36,7 @@ interface Matrix {
 
 const root = resolve(import.meta.dir, '../..');
 const dir = resolve(root, 'data/specs');
-// A release is x.y.z; a pre-release import is x.y.z-pre@<commit> (Priam, 2026-11-26), newer than x.y.z-1 and older
+// A release is x.y.z; a pre-release import is x.y.z-pre@<commit> (2026-11-26), newer than x.y.z-1 and older
 // than x.y.z, dropped once the tag's own file replaces it.
 const semver = (v: string) => [...v.split(/[-@]/)[0]!.split('.').map(Number), v.includes('-pre') ? 0 : 1];
 const newer = (a: string, b: string) => { const x = semver(a), y = semver(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return (y[i] ?? 0) - (x[i] ?? 0); return 0; };
@@ -48,7 +48,7 @@ const cache = new Map<string, Matrix>();
  *  browser never shows rows cached from an older server (the owner saw old glyphs, 2026-11-27). */
 const LIST_REV = Date.now().toString(36);
 
-// How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, Priam 2026-11-27): each
+// How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, 2026-11-27): each
 // component's Compose tokens, measured or not. The owner wants it beside every match count, so "254 of 362 match" is
 // never read as "of everything". One file per release in data/specs/coverage/<version>.json; until a release carries
 // it, main's file (main@<commit>.json, read from material's main), replaced on the tag.
@@ -297,7 +297,7 @@ export function specsList(): { html: string; name: string } {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The derived counts (Priam's notes, 2026-11-26): worked out from the file, never stored or edited.
+// The derived counts (noted 2026-11-26): worked out from the file, never stored or edited.
 type Counts = { rows: number } & Record<Ref, { match: number; drift: number; noValue: number }> & { materialOnly: number; disagree: number };
 const counts = (rows: Row[]): Counts => ({
   rows: rows.length,
@@ -384,7 +384,7 @@ export function specsCoverage(): { html: string } {
     + `</div></div>`;
   const colhead = `<div class="matrix-colhead coverage-colhead" aria-hidden="true"><span>Token</span><span data-col="kind">Kind</span><span data-col="value">Value</span><span data-col="status">Status</span><span data-col="detail">Measured by</span></div>`;
   // The count sits in the list's footer (the owner, 2026-11-27): no tray, no CSV copy.
-  // A token several components share is an entry under each (Priam, 2026-11-27): the footer says both, so its
+  // A token several components share is an entry under each (2026-11-27): the footer says both, so its
   // count never reads as a mismatch with the totals.
   const distinct = (t.measured + t.unmeasured).toLocaleString('en');
   const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${coverage.entries.length.toLocaleString('en')}</strong> of ${coverage.entries.length.toLocaleString('en')} entries · ${distinct} distinct tokens</p>`;
