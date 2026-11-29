@@ -58,11 +58,11 @@
           "ariaLabel": "Previous"
         },
         {
-          "label": "pause",
-          "icon": "pause",
-          "ariaLabel": "Pause",
+          "label": "play",
+          "icon": "playArrow",
+          "ariaLabel": "Play",
           "variant": "filled",
-          "size": "l",
+          "size": "m",
           "width": "wide"
         },
         {

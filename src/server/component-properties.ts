@@ -607,8 +607,18 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
     + `<div class="property-card__row">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
-  // A player's controls.
-  player: (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-scene property-scene--player" data-playground-set><h3>Mirror lake</h3><p>Waterhouse</p><div class="property-scene__row">${items.map(item => item.markup).join('')}</div></div>` }; },
+  // A music player: its track, the heart beside it, the seek bar, then its controls (src/client/catalog/player.ts).
+  player: (slug, settings) => {
+    const items = elementsOf(slug, settings), [like, ...controls] = items;
+    const tracks = [{ title: 'One More Time', artist: 'Daft Punk', length: 320, cover: 'https://picsum.photos/id/158/320/320', alt: 'Beams of light over a crowd' },
+      { title: 'Around the World', artist: 'Daft Punk', length: 429, cover: 'https://picsum.photos/id/452/320/320', alt: 'A crowd, arms raised, in front of a lit stage' }];
+    const track = tracks[0]!;
+    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(tracks))}">${m('card', { variant: 'elevated' },
+      `<div class="property-player__body"><img data-player="cover" src="${track.cover}" width="160" height="160" alt="${track.alt}"><div class="property-player__side">`
+      + `<div class="property-player__track"><div><strong data-player="title">${track.title}</strong><span data-player="artist">${track.artist}</span></div>${like!.markup}</div>`
+      + `<div class="property-player__seek">${m('slider', { value: 72, min: 0, max: track.length, size: 'XS', 'aria-label': 'Position' })}<div class="property-player__times"><span data-player="time">1:12</span><span data-player="total">5:20</span></div></div>`
+      + `<div class="property-player__controls">${controls.map(item => item.markup).join('')}</div></div></div>`)}</div>` };
+  },
   // A bag of coffee to buy.
   'product-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Guji, whole beans', subhead: '250 g · €14' },
     '<img slot="media" src="https://picsum.photos/id/766/720/360" width="720" height="360" alt="Roasted coffee beans">'
@@ -918,7 +928,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Four variants by emphasis: filled, tonal, outlined and standard.</li>'
       + '<li>Five sizes, narrow, default or wide, round or square.</li>'
       + '<li>A toggle keeps its state; its label for screen readers is <code>aria-label</code>.</li></ul>',
-    caption: 'A player: the main control filled and wide, the others standard; the heart is a toggle.', kind: 'icon-button',
+    caption: 'A music player: play filled and wide, the other controls standard, the heart a toggle. Play it, skip, or drag the bar.', kind: 'icon-button',
   },
   'button-group': {
     points: '<ul><li>Related buttons together: actions side by side, or a choice among options.</li>'
