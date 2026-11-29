@@ -64,10 +64,12 @@ try {
   await view.locator('.playground__tool--framework').click();
   const menu = page.locator('.playground__framework-menu.mtrl-menu--visible');
   await menu.waitFor();
+  // The menu grows as it opens: measured once it has.
+  await until(() => menu.evaluate(node => node.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')), true, 'the menu has opened');
   const menuBox = (await menu.boundingBox())!;
   const items = await menu.locator('.mtrl-menu__item').evaluateAll(nodes => nodes.map(node => {
     const text = node.querySelector('.mtrl-menu__item-text')!, box = text.getBoundingClientRect();
-    return { name: text.textContent, width: box.width, height: node.getBoundingClientRect().height, start: box.left - node.getBoundingClientRect().left };
+    return { name: text.textContent, width: box.width, height: (node as HTMLElement).offsetHeight, start: box.left - node.getBoundingClientRect().left };
   }));
   assert(items.length === 6 && items.every(item => item.name && item.width > 10 && item.height === 32 && item.start > 30), `six dense rows, each with its logo, its name and its padding: ${JSON.stringify(items)}`);
   // The pointer leaves the block for the menu: the block's buttons stay while it is open.
