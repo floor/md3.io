@@ -162,7 +162,7 @@ try {
         for (const block of document.querySelectorAll('.playground')) {
           const figure = [...block.children].find(child => !child.classList.contains('playground__corner') && !child.classList.contains('playground__code'));
           if (!figure || getComputedStyle(figure).visibility === 'hidden') continue;
-          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !node.localName.endsWith('-item') && !node.shadowRoot);
+          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName) && !node.shadowRoot);
           if (raw) seen.rawFrames.push(raw.localName);
         }
         requestAnimationFrame(look);

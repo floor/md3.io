@@ -35,7 +35,7 @@
       ],
       "elements": [
         {
-          "label": "new",
+          "id": "new",
           "icon": "add",
           "ariaLabel": "New",
           "presentation": "list",
@@ -88,7 +88,7 @@
       ],
       "elements": [
         {
-          "label": "create",
+          "id": "create",
           "icon": "add",
           "ariaLabel": "Create",
           "presentation": "list",

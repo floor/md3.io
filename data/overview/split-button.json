@@ -9,7 +9,7 @@
       "template": "product-card",
       "elements": [
         {
-          "label": "cart",
+          "id": "cart",
           "text": "Add to cart",
           "icon": "shoppingCart",
           "size": "m",
@@ -41,7 +41,7 @@
       "template": "reply-card",
       "elements": [
         {
-          "label": "send",
+          "id": "send",
           "text": "Send",
           "icon": "send",
           "variant": "filled",

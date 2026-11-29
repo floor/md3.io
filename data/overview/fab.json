@@ -12,7 +12,7 @@
       "template": "album-app",
       "elements": [
         {
-          "label": "add",
+          "id": "add",
           "icon": "addAPhoto",
           "ariaLabel": "Add a photo",
           "size": "medium"
@@ -47,7 +47,7 @@
       ],
       "elements": [
         {
-          "label": "new",
+          "id": "new",
           "icon": "add",
           "ariaLabel": "New note"
         }

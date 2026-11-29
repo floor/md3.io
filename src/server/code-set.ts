@@ -91,12 +91,12 @@ function html(pieces: { label: string; text: string }[]): string {
     const script = /\n*<script type="module">\n([\s\S]*?)<\/script>\n?/.exec(text);
     const body = script ? text.slice(0, script.index) : text;
     const query = script && /const (\w+) = document\.querySelector\('([^']+)'\);/.exec(script[1]!);
-    return { body: body.trim(), tag: query?.[2], statements: query ? script![1]!.split('\n').map(line => line.trim()).filter(line => line.startsWith(`${query[1]}.`)).map(line => line.slice(query[1]!.length)) : [] };
+    return { body: body.trim(), name: query?.[1], tag: query?.[2], statements: query ? script![1]!.split('\n').map(line => line.trim()).filter(line => line.startsWith(`${query[1]}.`)).map(line => line.slice(query[1]!.length)) : [] };
   });
   const markup = parts.map(part => part.body).join('\n');
   const tag = parts.find(part => part.tag)?.tag;
   if (!tag) return `${markup}\n`;
-  const variable = camel(tag.replace(/^m-/, ''));
+  const variable = parts.find(part => part.name)!.name!;
   const same = parts.every(part => part.statements.join() === parts[0]!.statements.join());
   const script = same
     ? `  for (const ${variable} of document.querySelectorAll('${tag}')) {\n${parts[0]!.statements.map(line => `    ${variable}${line}\n`).join('')}  }\n`

@@ -5,7 +5,7 @@ import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
 
 /** Those whose server rendering is their first state as it is (an overlay, or one it cannot render, is left out). */
-const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider']);
+const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips']);
 const refused = new Set<string>();
 
 const unescape = (text: string) => text.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, name: string) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[name]!);
@@ -29,7 +29,8 @@ export function serverRender(markup: string): string {
   let out = '', at = 0;
   for (let match = open.exec(markup); match; match = open.exec(markup)) {
     const [whole, tag, attributes] = match as unknown as [string, string, string];
-    if (!RENDERED.has(tag)) continue;
+    // A state no attribute carries (an indeterminate checkbox) would be drawn wrong: its figure waits for the script.
+    if (!RENDERED.has(tag) || attributes.includes(' data-indeterminate')) continue;
     const start = match.index + whole.length, close = closeOf(markup, tag, start);
     if (!close) continue;
     try {

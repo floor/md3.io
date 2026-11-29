@@ -30,7 +30,7 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
  * their stylesheets have loaded. Any other figure waits for the playground's script (features.ts, withFit).
  */
 export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknown): void {
-  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !node.localName.endsWith('-item'));
+  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName));
   if (block.dataset.playgroundRenderer || !components.length || components.some(node => !node.shadowRoot)) return;
   const sheets = components.flatMap(node => [...node.shadowRoot!.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]);
   const look = () => {

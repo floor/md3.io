@@ -9,7 +9,7 @@
       "template": "photo-post",
       "elements": [
         {
-          "label": "like",
+          "id": "like",
           "icon": "heart",
           "selectedIcon": "heartFill",
           "ariaLabel": "Like",
@@ -17,17 +17,17 @@
           "selected": true
         },
         {
-          "label": "comment",
+          "id": "comment",
           "icon": "chat",
           "ariaLabel": "Comment"
         },
         {
-          "label": "share",
+          "id": "share",
           "icon": "share",
           "ariaLabel": "Share"
         },
         {
-          "label": "save",
+          "id": "save",
           "icon": "bookmark",
           "ariaLabel": "Save",
           "toggle": true,
@@ -45,7 +45,7 @@
       "template": "player",
       "elements": [
         {
-          "label": "like",
+          "id": "like",
           "icon": "heart",
           "selectedIcon": "heartFill",
           "ariaLabel": "Like",
@@ -53,12 +53,12 @@
           "selected": true
         },
         {
-          "label": "previous",
+          "id": "previous",
           "icon": "skipPreviousFill",
           "ariaLabel": "Previous"
         },
         {
-          "label": "play",
+          "id": "play",
           "icon": "playArrowFill",
           "ariaLabel": "Play",
           "variant": "filled",
@@ -66,12 +66,12 @@
           "width": "wide"
         },
         {
-          "label": "next",
+          "id": "next",
           "icon": "skipNextFill",
           "ariaLabel": "Next"
         },
         {
-          "label": "add",
+          "id": "add",
           "icon": "playlistAdd",
           "ariaLabel": "Add to playlist"
         }

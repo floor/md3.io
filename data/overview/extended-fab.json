@@ -35,7 +35,7 @@
       ],
       "elements": [
         {
-          "label": "stop",
+          "id": "stop",
           "icon": "add",
           "text": "Add stop",
           "size": "small"
@@ -70,7 +70,7 @@
       ],
       "elements": [
         {
-          "label": "compose",
+          "id": "compose",
           "icon": "edit",
           "text": "Compose"
         }

@@ -116,6 +116,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     'actions.align': { ignore: ['start'] },
   },
   carousel: { snap: { ignore: [true] } },
+  slider: { ariaLabel: { attribute: 'aria-label', same: 'label' } },
   // The trigger is the anchor.
   menu: { opener: { ignore: ['#menu-trigger'] }, color: { ignore: ['standard'] }, closeOnSelect: { attribute: 'no-close-on-select', values: { false: true }, ignore: [true] } },
   'split-button': { text: { text: true } },

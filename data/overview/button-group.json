@@ -9,7 +9,7 @@
       "template": "coffee-card",
       "elements": [
         {
-          "label": "size",
+          "id": "size",
           "kind": "connected",
           "variant": "tonal",
           "selection": "single",
@@ -31,7 +31,7 @@
           ]
         },
         {
-          "label": "served",
+          "id": "served",
           "kind": "connected",
           "variant": "tonal",
           "selection": "single",
@@ -96,7 +96,7 @@
             "template": "element-column",
             "elements": [
               {
-                "label": "settings",
+                "id": "settings",
                 "kind": "standard",
                 "variant": "filled",
                 "selection": "none",
@@ -125,7 +125,7 @@
                 ]
               },
               {
-                "label": "reply",
+                "id": "reply",
                 "kind": "standard",
                 "variant": "tonal",
                 "selection": "none",
@@ -149,7 +149,7 @@
                 ]
               },
               {
-                "label": "format",
+                "id": "format",
                 "kind": "standard",
                 "variant": "tonal",
                 "selection": "multi",
@@ -183,7 +183,7 @@
             "template": "element-column",
             "elements": [
               {
-                "label": "period",
+                "id": "period",
                 "kind": "connected",
                 "variant": "tonal",
                 "selection": "single",
@@ -205,7 +205,7 @@
                 ]
               },
               {
-                "label": "travel",
+                "id": "travel",
                 "kind": "connected",
                 "variant": "tonal",
                 "selection": "single",
@@ -230,7 +230,7 @@
                 ]
               },
               {
-                "label": "library",
+                "id": "library",
                 "kind": "connected",
                 "variant": "tonal",
                 "selection": "single",

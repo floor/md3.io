@@ -5,7 +5,7 @@
 // overview cards and the component heroes are. The sentences follow the component's API
 // table (docs/components/<slug>.md).
 import { checkboxMark } from '../shared/list-checkbox';
-import { symbols } from '../shared/icons';
+import { symbolFile, symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
@@ -16,6 +16,7 @@ import { nameIcons } from '../shared/icon-code';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
 import { serverRender } from './server-render';
+import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
 import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
 import { validatePlaygroundPage, type PlaygroundPageSpec } from '../client/components/playground/schema';
@@ -397,22 +398,6 @@ const menuOf = (suffix: string, label: string, name: string) => {
   return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: { trigger: MENU_TRIGGERS[trigger], ...config, items: entries } };
 };
 
-// Checkbox: a label beside each, as M3's figures; indeterminate is a property, set from data-indeterminate.
-const cb = (attrs: Attributes, label = 'Label') => m('checkbox', { ...attrs }, label);
-const checkboxSections: PropertySection[] = [
-  { key: 'state', title: 'State', text: 'Unchecked, checked, or indeterminate: some of the options it stands for are chosen, not all.',
-    values: [{ label: 'unchecked', name: 'Unchecked', markup: cb({}) }, { label: 'checked', name: 'Checked', markup: cb({ checked: true }) },
-      { label: 'indeterminate', name: 'Indeterminate', markup: cb({ 'data-indeterminate': true }) }] },
-  { key: 'error', title: 'Error', text: 'An error shows that a required choice is missing or wrong, in every state.',
-    values: [{ label: 'unchecked', name: 'Error, unchecked', markup: cb({ error: true }) }, { label: 'checked', name: 'Error, checked', markup: cb({ error: true, checked: true }) },
-      { label: 'indeterminate', name: 'Error, indeterminate', markup: cb({ error: true, 'data-indeterminate': true }) }] },
-  { key: 'disabled', title: 'Disabled', text: 'Disabled, it keeps its state but takes no input.',
-    values: [{ label: 'unchecked', name: 'Disabled, unchecked', markup: cb({ disabled: true }) }, { label: 'checked', name: 'Disabled, checked', markup: cb({ disabled: true, checked: true }) },
-      { label: 'indeterminate', name: 'Disabled, indeterminate', markup: cb({ disabled: true, 'data-indeterminate': true }) }] },
-  { key: 'label', title: 'Label position', text: 'The label after the box, or before it.',
-    values: [{ label: 'end', name: 'Label after', markup: cb({ 'label-position': 'end' }) }, { label: 'start', name: 'Label before', markup: cb({ 'label-position': 'start' }) }] },
-];
-
 // Text field and select: a labelled field each, filled and outlined as M3's figures; a booking form at a glance.
 const tf = (attrs: Attributes) => `<div class="property-field">${m('text-field', { label: 'Label', ...attrs })}</div>`;
 const textFieldSections: PropertySection[] = [
@@ -447,72 +432,6 @@ const selectSections: PropertySection[] = [
     values: [{ label: 'enabled', name: 'Enabled', markup: sel({}) }, { label: 'disabled', name: 'Disabled', markup: sel({ disabled: true }) }] },
   { key: 'density', title: 'Density', text: 'Compact fields are shorter, for dense forms and pointer use.',
     values: [{ label: 'default', name: 'Default', markup: sel({}) }, { label: 'compact', name: 'Compact', markup: sel({ density: 'compact' }) }] },
-];
-
-// Switch: a labelled switch each, as M3's figures; the icon shows in its handle.
-const sw = (attrs: Attributes, label = 'Label') => `<div class="property-switch">${m('switch', { ...attrs }, label)}</div>`;
-const switchSections: PropertySection[] = [
-  { key: 'state', title: 'State', text: 'Off or on: the change takes effect at once, without a save.',
-    values: [{ label: 'off', name: 'Off', markup: sw({}) }, { label: 'on', name: 'On', markup: sw({ checked: true }) }] },
-  { key: 'icon', title: 'Icon', text: 'On, the handle shows a check; an icon of your own can say what the setting is.',
-    values: [{ label: 'check', name: 'The default check', markup: sw({ checked: true }) }, { label: 'icon', name: 'An icon of your own', markup: sw({ checked: true, icon: symbols.bedtime }, 'Bedtime mode') }] },
-  { key: 'supporting', title: 'Supporting text', text: 'A line under the label says what the setting does.',
-    values: [{ label: 'supporting', name: 'Supporting text', markup: sw({ checked: true, 'supporting-text': 'Dims the screen at 22:00' }, 'Bedtime mode') }], single: true },
-  { key: 'error', title: 'Error', text: 'An error shows that a required setting is missing.',
-    values: [{ label: 'off', name: 'Error, off', markup: sw({ error: true, required: true, 'supporting-text': 'Accept to continue' }, 'Terms of service') }], single: true },
-  { key: 'disabled', title: 'Disabled', text: 'Disabled, it keeps its state but takes no input.',
-    values: [{ label: 'off', name: 'Disabled, off', markup: sw({ disabled: true }) }, { label: 'on', name: 'Disabled, on', markup: sw({ disabled: true, checked: true }) }] },
-];
-
-// Slider: M3 Expressive's figures, a slider each at a phone's width.
-const sl = (attrs: Attributes) => `<div class="property-slider${attrs.orientation === 'vertical' ? ' property-slider--vertical' : ''}">${m('slider', { 'aria-label': 'Example', min: 0, max: 100, value: 40, ...attrs })}</div>`;
-const sliderSections: PropertySection[] = [
-  { key: 'configuration', title: 'Configuration', text: 'Standard, from the start; centred, from the middle, for a value either side of zero; or a range, between two handles.',
-    values: [{ label: 'standard', name: 'Standard', markup: sl({}) }, { label: 'centered', name: 'Centred', markup: sl({ centered: true, min: -50, max: 50, value: 20 }) },
-      { label: 'range', name: 'Range', markup: sl({ range: true, value: 20, 'second-value': 70 }) }], stack: true },
-  { key: 'size', title: 'Size', text: 'From XS to XL: the track\'s thickness, for more presence on screen.',
-    values: ['XS', 'S', 'M', 'L', 'XL'].map(size => ({ label: size.toLowerCase(), name: size, markup: sl({ size }) })), stack: true },
-  { key: 'icon', title: 'Inset icon', text: 'From size M, an icon inside the track says what it sets, and can change at the minimum.',
-    values: [{ label: 'm', name: 'Size M, volume', markup: sl({ size: 'M', 'inset-icon': symbols.volumeUp, 'inset-icon-at-min': symbols.volumeOff, 'aria-label': 'Volume', value: 60 }) },
-      { label: 'l', name: 'Size L, brightness', markup: sl({ size: 'L', 'inset-icon': symbols.lightMode, 'aria-label': 'Brightness', value: 70 }) }], stack: true },
-  { key: 'stops', title: 'Stops', text: 'With a step, the handle snaps to set values; ticks mark them, and the value can show above the handle while it moves.',
-    values: [{ label: 'continuous', name: 'Continuous', markup: sl({}) }, { label: 'ticks', name: 'Steps of 10, with ticks', markup: sl({ step: 10, ticks: true }) },
-      { label: 'value', name: 'Value shown while it moves: drag it', markup: sl({ step: 10, ticks: true, 'show-value': true }) }], stack: true },
-  { key: 'orientation', title: 'Orientation', text: 'Horizontal, or vertical, from bottom to top.',
-    values: [{ label: 'horizontal', name: 'Horizontal', markup: sl({ size: 'M' }) }, { label: 'vertical', name: 'Vertical', markup: sl({ size: 'M', orientation: 'vertical' }) }] },
-  { key: 'disabled', title: 'Disabled', text: 'Disabled, it shows its value and takes no input.',
-    values: [{ label: 'enabled', name: 'Enabled', markup: sl({}) }, { label: 'disabled', name: 'Disabled', markup: sl({ disabled: true }) }], stack: true },
-];
-
-// Radio buttons: one group per value, a delivery choice.
-const deliveries = [['standard', 'Standard, 3 to 5 days'], ['express', 'Express, next day'], ['pickup', 'Pick up in store']];
-const rg = (attrs: Attributes, value = 'express', disabled = '') => `<div class="property-radios">${m('radios', { 'aria-label': 'Delivery', value, ...attrs },
-  deliveries.map(([v, l]) => m('radio', { value: v!, label: l!, ...(v === disabled ? { disabled: true } : {}) })).join(''))}</div>`;
-const radiosSections: PropertySection[] = [
-  { key: 'selection', title: 'Selection', text: 'One option of a set, at most: none chosen yet, or one.',
-    values: [{ label: 'none', name: 'None chosen', markup: rg({}, '') }, { label: 'one', name: 'One chosen', markup: rg({}) }] },
-  { key: 'direction', title: 'Direction', text: 'A column, or a row for two or three short options.',
-    values: [{ label: 'vertical', name: 'Vertical', markup: rg({ direction: 'vertical' }) },
-      { label: 'horizontal', name: 'Horizontal', markup: `<div class="property-radios property-radios--row">${m('radios', { 'aria-label': 'Size', value: 'm', direction: 'horizontal' }, [['s', 'S'], ['m', 'M'], ['l', 'L']].map(([v, l]) => m('radio', { value: v!, label: l! })).join(''))}</div>` }] },
-  { key: 'disabled', title: 'Disabled', text: 'One option out of reach, or the whole group.',
-    values: [{ label: 'option', name: 'One option disabled', markup: rg({}, 'express', 'pickup') }, { label: 'group', name: 'Group disabled', markup: rg({ disabled: true }) }] },
-];
-// Chips: a group each, as M3's four types.
-const chip = (label: string, attrs: Attributes = {}) => m('chip', { label, value: label.toLowerCase().replace(/[^a-z0-9]+/g, '-'), ...attrs });
-const chipsOf = (attrs: Attributes, chips: string) => `<div class="property-chips">${m('chips', { 'aria-label': 'Example', ...attrs }, chips)}</div>`;
-const chipsSections: PropertySection[] = [
-  { key: 'type', title: 'Type', text: 'Assist chips start an action; filter chips narrow content; input chips hold what a person entered; suggestion chips offer what they might want.',
-    values: [{ label: 'assist', name: 'Assist', markup: chipsOf({}, chip('Add to calendar', { variant: 'assist', icon: symbols.calendarToday }) + chip('Share', { variant: 'assist', icon: symbols.share })) },
-      { label: 'filter', name: 'Filter', markup: chipsOf({ selection: 'multiple' }, chip('Open now', { variant: 'filter', selected: true }) + chip('Terrace', { variant: 'filter' })) },
-      { label: 'input', name: 'Input', markup: chipsOf({}, chip('Ada Vale', { variant: 'input', icon: symbols.person, 'remove-label': 'Remove Ada Vale' }) + chip('Sam Holt', { variant: 'input', icon: symbols.person, 'remove-label': 'Remove Sam Holt' })) },
-      { label: 'suggestion', name: 'Suggestion', markup: chipsOf({}, chip('Tonight', { variant: 'suggestion' }) + chip('Near me', { variant: 'suggestion' })) }], stack: true },
-  { key: 'elevated', title: 'Elevation', text: 'Flat, with an outline; or elevated, where the chip sits over an image or a busy surface.',
-    values: [{ label: 'flat', name: 'Flat', markup: chipsOf({}, chip('Share', { variant: 'assist', icon: symbols.share })) }, { label: 'elevated', name: 'Elevated', markup: chipsOf({}, chip('Share', { variant: 'assist', icon: symbols.share, elevated: true })) }] },
-  { key: 'selection', title: 'Selection', text: 'Filter chips: one choice at a time, or several.',
-    values: [{ label: 'single', name: 'Single', markup: chipsOf({ selection: 'single' }, ['Today', 'Tomorrow', 'This week'].map((l, i) => chip(l, { variant: 'filter', ...(i === 0 ? { selected: true } : {}) })).join('')) },
-      { label: 'multiple', name: 'Multiple', markup: chipsOf({ selection: 'multiple' }, ['Vegetarian', 'Terrace', 'Open now'].map((l, i) => chip(l, { variant: 'filter', ...(i < 2 ? { selected: true } : {}) })).join('')) }], stack: true },
-  { key: 'disabled', title: 'Disabled', text: 'Disabled, a chip stays visible but takes no input.',
-    values: [{ label: 'enabled', name: 'Enabled', markup: chipsOf({}, chip('Terrace', { variant: 'filter' })) }, { label: 'disabled', name: 'Disabled', markup: chipsOf({}, chip('Terrace', { variant: 'filter', disabled: true })) }] },
 ];
 
 // Search: the bar, and its view open with suggestions, as M3's figures; a mail app's search at a glance.
@@ -570,28 +489,58 @@ const dividerSections: PropertySection[] = [
 // layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
 type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown> }[] };
-/** The components whose items are elements of their own: the config's key, the item's element. */
-const CHILDREN: Record<string, { key: string; element: string }> = { 'button-group': { key: 'buttons', element: 'button-group-item' },
-  'split-button': { key: 'items', element: 'menu-item' }, 'fab-menu': { key: 'items', element: 'fab-menu-item' } };
-const kebab = (key: string) => key.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
-  [key, /icon$/i.test(key) ? symbols[value as keyof typeof symbols] : Array.isArray(value) ? value.map(item => typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown) : value]));
-/** A component's options in the JSON, as its config and its element. */
+  [key, /icon(AtMin)?$/i.test(key) && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown) : value]));
+/** The code's icon constants (`editIcon`), as their markup. */
+const iconConstants = new Map(Object.values(symbols).map(svg => [`${(symbolFile(svg) ?? '').replace(/[-_]([a-z0-9])/g, (_, c: string) => c.toUpperCase())}Icon`, svg]));
+/**
+ * A component's options in the JSON, as its config and its element: the Web Components code's own element (so the
+ * figure is what the code shows), with what its script sets as attributes. Indeterminate, a property no attribute
+ * carries, waits for the catalog's module (data-indeterminate).
+ */
 const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
-  const { template: _, label: __, scene: ___, ...options } = settings;
+  const { template: _, id: __, scene: ___, ...options } = settings;
   const config = withIcons(options);
-  const child = CHILDREN[slug];
-  const write = (name: string, { text = '', ...rest }: Record<string, unknown>, content = '') =>
-    m(name, Object.fromEntries(Object.entries(rest).filter(([key]) => key !== child?.key).map(([key, value]) => [key === 'id' ? 'value' : kebab(key), value as string])), escape(String(text)) + content);
-  const children = child ? ((config[child.key] ?? []) as Record<string, unknown>[]).map(item => write(child.element, item)).join('') : '';
-  return { config, markup: write(slug, config, children) };
+  const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
+  let markup = element!.trim();
+  const add = (selector: string | undefined, attribute: string) => {
+    const match = selector ? /^([a-z-]+)\[value="([^"]*)"\]$/.exec(selector) : null;
+    if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
+    const tag = match ? new RegExp(`<${match[1]}(?= [^>]*value="${match[2]!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}")`) : new RegExp(`<m-${slug}(?=[\\s>])`);
+    if (!tag.test(markup)) throw new Error(`${slug}: ${selector ?? 'its element'} is not in its code`);
+    markup = markup.replace(tag, open => `${open} ${attribute}`);
+  };
+  for (const line of script.split('\n')) {
+    const set = /^\s*\w+(?:\.querySelector\('([^']+)'\))?\.setAttribute\('([\w-]+)', (\w+)\);/.exec(line);
+    if (set) add(set[1], `${set[2]}="${escape(iconConstants.get(set[3]!) ?? '')}"`);
+    if (/^\s*\w+\.indeterminate = true;/.test(line)) add(undefined, 'data-indeterminate');
+  }
+  return { config, markup };
 };
-type ElementItem = Record<string, unknown> & { label: string };
-const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.elements as ElementItem[]).map(item => ({ label: item.label, ...elementOf(slug, item) }));
+type ElementItem = Record<string, unknown> & { id: string };
+const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.elements as ElementItem[]).map(item => ({ label: item.id, ...elementOf(slug, item) }));
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
+  // A control at its width.
+  field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
+  // What to pack: a list to tick.
+  'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
+    `<div class="property-checks">${items.map(item => item.markup).join('')}</div><p class="property-card__label" data-counted>${items.filter(item => item.config.checked).length} of ${items.length} packed</p>`)}</div>` }; },
+  // A pizza's toppings under a parent that stands for them (src/client/catalog/checkbox.ts).
+  toppings: (slug, settings) => { const items = elementsOf(slug, settings), [parent, ...children] = items.map(item => item.markup); return { items, markup: `<div class="property-scene property-scene--checks" data-playground-set><h3>Toppings</h3><p>Choose any, for a large pizza.</p><div class="property-checks">${parent!.replace('<m-checkbox', '<m-checkbox data-parent')}<div class="property-checks__group">${children.map(child => child.replace('<m-checkbox', '<m-checkbox data-child')).join('')}</div></div></div>` }; },
+  // A form or a settings panel under its title; in a card when it names a photo.
+  panel: (slug, settings) => { const items = elementsOf(slug, settings), body = items.map(item => item.markup).join(''), action = settings.action ? `<div class="property-scene__actions">${m('button', { variant: 'filled' }, String(settings.action))}</div>` : '';
+    return { items, markup: settings.photo
+      ? `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'elevated', headline: String(settings.scene), subhead: String(settings.subhead) }, `<img slot="media" src="https://picsum.photos/id/${settings.photo}/720/270" width="720" height="270" alt="${escape(String(settings.alt))}"><div class="property-scene--settings">${body}</div>${action}`)}</div>`
+      : `<div class="property-scene property-scene--settings" data-playground-set><h3>${escape(String(settings.scene))}</h3>${body}${action}</div>` }; },
+  // A message, its people as chips, and quick replies.
+  message: (slug, settings) => { const [to, replies] = elementsOf(slug, settings); return { items: [to!, replies!], markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'elevated', headline: 'Saturday at the lake' }, `<p class="property-card__label">To</p>${to!.markup}<p class="property-message">Shall we leave at nine? I can drive, and bring the kayak.</p>${replies!.markup}`)}</div>` }; },
+  // Restaurants nearby: filters, the list, what to do next.
+  restaurants: (slug, settings) => { const [filters, actions] = elementsOf(slug, settings); return { items: [filters!, actions!], markup: `<div class="property-scene property-scene--chips" data-playground-set><h3>Restaurants nearby</h3>${filters!.markup}${m('list', { 'aria-label': 'Restaurants' }, m('list-item', { headline: 'Ristorante Lumen', 'supporting-text': 'Italian · 400 m', 'trailing-text': '4.6' }))}${actions!.markup}</div>` }; },
+  // A photo and its adjustments, shown on it as they move (src/client/catalog/slider.ts).
+  'photo-editor': (slug, settings) => { const items = elementsOf(slug, settings); const [light, contrast, warmth] = items.map(item => Number(item.config.value)); return { items, markup: `<div class="property-card property-card--editor" data-playground-set>${m('card', { variant: 'elevated' }, `<div class="property-editor"><img src="https://picsum.photos/id/1018/480/480" width="200" height="200" alt="A mountain valley" data-edited style="filter: ${photoFilter(light!, contrast!, warmth!)}"><div class="property-scene--settings">${items.map(item => item.markup).join('')}</div></div>`)}</div>` }; },
   // A cup's size, chosen among three.
   cups: (slug, { template: _, ...settings }) => elementOf(slug, { kind: 'connected', variant: 'tonal', selection: 'single', ariaLabel: 'Cup size',
     buttons: [['8', '8 oz'], ['12', '12 oz'], ['16', '16 oz']].map(([value, text], index) => ({ value, text, ...(index ? {} : { selected: true }) })), ...settings }),
@@ -728,7 +677,7 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
@@ -738,7 +687,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   // The app bar: its anatomy, a figure, then its playgrounds (data/overview/app-bar.json).
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, tabs: tabsSections, toolbar: toolbarSections,
-  card: cardSections, carousel: carouselSections, badge: badgeSections, list: listSections, checkbox: checkboxSections, 'text-field': textFieldSections, select: selectSections, switch: switchSections, slider: sliderSections, radios: radiosSections, chips: chipsSections, search: searchSections, tooltip: tooltipSections, divider: dividerSections,
+  card: cardSections, carousel: carouselSections, badge: badgeSections, list: listSections, 'text-field': textFieldSections, select: selectSections, search: searchSections, tooltip: tooltipSections, divider: dividerSections,
 };
 
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
@@ -834,9 +783,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>For two to five options; a select for longer lists.</li>'
       + '<li>The whole row, label included, is the target; the arrow keys move the choice.</li>'
       + '<li>A real form value: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
-    stage: `<div class="property-scene property-scene--settings"><h3>Delivery</h3>${m('radios', { 'aria-label': 'Delivery', value: 'express' },
-      [['standard', 'Standard, 3 to 5 days · free'], ['express', 'Express, next day · €9'], ['pickup', 'Pick up in store · free']].map(([v, l]) => m('radio', { value: v!, label: l! })).join(''))}`
-      + `<div class="property-scene__actions">${m('button', { variant: 'filled' }, 'Continue')}</div></div>`,
     caption: 'A checkout\'s delivery choice: one of three.', kind: 'radios',
   },
   chips: {
@@ -844,32 +790,20 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Four types: assist, filter, input and suggestion.</li>'
       + '<li>A group of filter chips allows one choice, or several.</li>'
       + '<li>Arrow keys move along a group; Delete removes an input chip.</li></ul>',
-    stage: `<div class="property-scene property-scene--chips"><h3>Restaurants nearby</h3>`
-      + m('chips', { selection: 'multiple', 'aria-label': 'Filters' }, ['Open now', 'Terrace', 'Vegetarian', 'Under €30'].map((l, i) => chip(l, { variant: 'filter', ...(i === 0 || i === 2 ? { selected: true } : {}) })).join(''))
-      + `<ul class="property-phone__list"><li><span><strong>Ristorante Lumen</strong><span>Italian · 400 m</span></span><span>4.6</span></li><li><span><strong>Green Table</strong><span>Vegetarian · 650 m</span></span><span>4.4</span></li></ul>`
-      + m('chips', { 'aria-label': 'Actions' }, chip('Book a table', { variant: 'assist', icon: symbols.calendarToday }) + chip('Share', { variant: 'assist', icon: symbols.share })) + '</div>',
-    caption: 'Filters on a list of restaurants, and assist chips for what to do next.', kind: 'chips',
+    caption: 'Filters over a restaurant, and assist chips for what to do next.', kind: 'chips',
   },
   slider: {
     points: '<ul><li>A value, or a range, picked along a track: volume, brightness, a price.</li>'
       + '<li>Standard, centred or range; five sizes, from XS to XL.</li>'
       + '<li>From size M, an icon inside the track; with a step, it snaps to set values.</li>'
       + '<li>The arrow keys move it, Page Up and Down by larger steps, Home and End to the ends.</li></ul>',
-    stage: `<div class="property-scene property-scene--settings"><h3>Sound &amp; display</h3>`
-      + m('slider', { size: 'M', min: 0, max: 100, value: 60, 'inset-icon': symbols.volumeUp, 'inset-icon-at-min': symbols.volumeOff, 'aria-label': 'Media volume', label: 'Media volume' })
-      + m('slider', { size: 'M', min: 0, max: 100, value: 75, 'inset-icon': symbols.lightMode, 'aria-label': 'Brightness', label: 'Brightness' })
-      + m('slider', { min: 0, max: 100, step: 10, ticks: true, 'show-value': true, value: 40, 'aria-label': 'Text size', label: 'Text size' }) + '</div>',
-    caption: 'A phone\'s volume and brightness, size M with their icons; text size in steps.', kind: 'slider',
+    caption: 'A phone\'s volume and brightness, size M with their icons.', kind: 'slider',
   },
   switch: {
     points: '<ul><li>Turns one setting on or off, at once: no save button.</li>'
       + '<li>For a choice that applies immediately; a checkbox for one confirmed later, in a form.</li>'
       + '<li>On, its handle shows a check, or an icon of your own; a line of supporting text says what it does.</li>'
       + '<li>A real form control: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
-    stage: `<div class="property-scene property-scene--settings"><h3>Connections</h3>`
-      + m('switch', { checked: true }, 'Wi-Fi')
-      + m('switch', {}, 'Bluetooth')
-      + m('switch', { checked: true, icon: symbols.bedtime, 'supporting-text': 'Dims the screen and silences calls from 22:00' }, 'Bedtime mode') + '</div>',
     caption: 'A phone\'s settings: each switch takes effect as it is turned.', kind: 'switch',
   },
   'text-field': {
@@ -901,9 +835,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The whole row, label included, is the target.</li>'
       + '<li>It joins a form like a native checkbox: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
     // A pizza order: All toppings checks or clears the four, and shows when some of them are chosen.
-    stage: `<div class="property-scene property-scene--checks"><h3>Toppings</h3><p>Choose any, for a large pizza.</p>`
-      + `<div class="property-checks">${cb({ 'data-indeterminate': true, 'data-parent': true }, 'All toppings')}<div class="property-checks__group">`
-      + [['Mushrooms', true], ['Olives', false], ['Peppers', true], ['Basil', false]].map(([label, on]) => cb({ checked: on as boolean, 'data-child': true }, label as string)).join('') + '</div></div></div>',
     caption: 'A parent checkbox over four toppings: indeterminate while some are chosen.', kind: 'checkbox',
   },
   menu: {
@@ -1188,7 +1119,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.set ? [{
           key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
-          figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}" data-playground-set>${section.values.map(figure).join('')}</div>`,
+          figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
           codes: orderedCodes(codesOf(slug, { items: section.values.flatMap(value => value.items ?? [{ label: value.label, config: value.config ?? {} }]) })),
         }] : section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
