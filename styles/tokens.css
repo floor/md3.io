@@ -24,10 +24,11 @@
 }
 
 /* Ioskeley Mono, vlist.io's code font (the owner, 2026-11-28), for the code blocks: SIL OFL 1.1,
-   fonts/IoskeleyMono-OFL.txt (github.com/ahatem/IoskeleyMono). */
+   fonts/IoskeleyMono-OFL.txt (github.com/ahatem/IoskeleyMono). A subset: Latin, punctuation, arrows,
+   box drawing and the symbols the code uses, ligatures kept. Another character falls back. */
 @font-face {
     font-family: "Ioskeley Mono";
-    src: url("/fonts/IoskeleyMono-Regular.woff2") format("woff2");
+    src: url("/fonts/IoskeleyMono-latin-400.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
