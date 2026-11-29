@@ -47,8 +47,8 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
   },
   'navigation-drawer': {
     // A section headline's text is its `sectionLabel`.
-    name: 'drawer-item', declaration: 'drawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value' },
-    selected: { key: 'active', equals: true, value: 'id' },
+    name: 'drawer-item', declaration: 'drawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value', activeIcon: 'selected-icon' },
+    selected: { key: 'active', equals: true, value: 'id' }, nested: { key: 'items' },
   },
   list: {
     name: 'list-item', declaration: 'listItem', from: 'items', text: 'headline', keys: { id: 'value' },
@@ -100,7 +100,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     scrollTarget: { attribute: 'scroll-target' },
   },
   // `flat` is the element's way of saying `elevated: false`.
-  toolbar: { elevated: { attribute: 'flat', values: { false: true }, ignore: [true] } },
+  toolbar: { ariaLabel: { attribute: 'aria-label' }, elevated: { attribute: 'flat', values: { false: true }, ignore: [true] } },
   // The bar has a FAB when one is slotted.
   'bottom-app-bar': { hasFab: { ignore: [true, false] }, visible: { call: { method: 'hide', when: false }, ignore: [true] } },
   card: {

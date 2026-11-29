@@ -36,7 +36,7 @@
 .playground__set > .property-value figcaption { grid-row: auto; justify-self: center; }
 .playground__set--stack { flex-direction: column; flex-wrap: nowrap; gap: 20px; width: max-content; min-width: 100%; }
 .playground__set--stack > .property-value { grid-template-columns: 6em auto 6em; align-items: center; gap: 16px; }
-@media (max-width: 839px) { .playground__set--stack { align-items: flex-start; min-width: 0; } .playground__set--stack > .property-value { grid-template-columns: auto auto; } }
+@media (max-width: 839px) { .playground__set--stack { align-items: flex-start; width: 100%; min-width: 0; } .playground__set--stack > .property-value { grid-template-columns: auto minmax(0, auto); max-width: 100%; } .playground__set--stack > .property-value > * { max-width: 100%; } }
 .playground__set--stack > .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
 /* Alone in its place (a page header): one row, zoomed to fit. */
 .playground__set--row { flex-wrap: nowrap; gap: 20px; width: max-content; }
@@ -136,7 +136,7 @@
 .playground.playground--no-background, .catalog-visual.property-stage.playground--no-background { background: none; box-shadow: none; }
 .playground.playground--no-background::before, .catalog-visual.property-stage.playground--no-background::before { content: none; }
 /* Until it is fitted (features.ts, withFit), a block's figure is not shown: it would show unzoomed, then jump. */
-@media (scripting: enabled) { .playground:not(.playground--material, [data-playground-fitted]) > :not(.playground__corner) { visibility: hidden; } }
+@media (scripting: enabled) { .playground:not(.playground--material, [data-playground-fitted]) > :not(.playground__corner) { visibility: hidden; opacity: 0; } }
 /* The code view's scrollbar, 2px (the owner, 2026-11-28): Chromium and WebKit draw it so; Firefox, which cannot
    size it, makes it thin (set only there: the standard properties would turn the 2px one off in Chromium). */
 .playground__code > .playground__source::-webkit-scrollbar { width: 2px; height: 2px; }

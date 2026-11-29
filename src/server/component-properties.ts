@@ -129,34 +129,7 @@ const mailItems = (count = true) => [
 
 // Navigation: rail, bar, drawer and app bar as elements, each in a phone-width box; tabs and
 // toolbar as catalog surfaces, one per value (src/client/catalog/tabs.ts and toolbar.ts).
-const places = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox, badge: 8 }, { value: 'favorites', label: 'Favorites', icon: symbols.heart }, { value: 'sent', label: 'Sent', icon: symbols.send }];
 const screen = (content: string, kind = 'wide') => `<div class="property-screen property-screen--${kind}">${content}</div>`;
-const rail = (attrs: Attributes, badges = true) => screen(m('navigation-rail', { value: 'inbox', 'no-toggle': true, 'aria-label': 'Mail', ...attrs },
-  places.map(place => m('navigation-rail-item', { value: place.value, icon: place.icon, ...(badges && place.badge ? { badge: place.badge } : {}) }, place.label)).join('')), 'tall');
-const navigationRail: PropertySection[] = [
-  { key: 'expanded', title: 'Expanded', text: 'Collapsed to its icons, or expanded with the labels beside them.',
-    values: [{ label: 'false', name: 'Collapsed', markup: rail({}) }, { label: 'true', name: 'Expanded', markup: rail({ expanded: true }) }] },
-  { key: 'badges', title: 'Badges', text: 'A destination can carry a badge, a count or a dot.',
-    values: [{ label: 'off', name: 'Without badges', markup: rail({}, false) }, { label: 'on', name: 'With a badge', markup: rail({}) }] },
-];
-// The horizontal layout is for bars 600px wide or more (the API table).
-const bar = (attrs: Attributes, badges = false) => screen(m('navigation-bar', { value: 'inbox', 'aria-label': 'Mail', ...attrs },
-  places.map(place => m('navigation-bar-item', { value: place.value, icon: place.icon, ...(badges && place.badge ? { badge: place.badge } : {}) }, place.label)).join('')), attrs['item-layout'] === 'horizontal' ? 'wider' : 'wide');
-const navigationBar: PropertySection[] = [
-  { key: 'item-layout', title: 'Item layout', text: 'The icon above the label, or beside it.',
-    values: [{ label: 'vertical', markup: bar({ 'item-layout': 'vertical' }) }, { label: 'horizontal', markup: bar({ 'item-layout': 'horizontal' }) }], stack: true },
-  { key: 'badges', title: 'Badges', text: 'A destination can carry a badge, a count or a dot.',
-    values: [{ label: 'off', name: 'Without badges', markup: bar({}) }, { label: 'on', name: 'With a badge', markup: bar({}, true) }], stack: true },
-];
-// The property boxes show the same mail drawer; without icons, the entries keep their order.
-const drawer = (attrs: Attributes, icons = true) => screen(m('drawer', { open: true, value: 'inbox', headline: 'Mail', width: 240, 'aria-label': 'Mail', ...attrs },
-  icons ? mailItems() : mailItems().replace(/ icon="[^"]*"/g, '').replace(/ selected-icon="[^"]*"/g, '')), 'drawer');
-const navigationDrawer: PropertySection[] = [
-  { key: 'dense', title: 'Density', text: 'Dense items are 36dp high, with a 48dp hit target; the type and the icons stay the same.',
-    values: [{ label: 'false', name: 'Default', markup: drawer({}) }, { label: 'true', name: 'Dense', markup: drawer({ dense: true }) }] },
-  { key: 'icons', title: 'Icons', text: 'A destination can show an icon before its label.',
-    values: [{ label: 'on', name: 'With icons', markup: drawer({}) }, { label: 'off', name: 'Without icons', markup: drawer({}, false) }] },
-];
 // The app bar is laid out absolutely inside its element: the box gives it the large type's height.
 const appBar = (type: string) => screen(m('top-app-bar', { type, headline: 'My library', 'no-scroll': true },
   m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })), 'appbar');
@@ -238,21 +211,6 @@ dialog.open();`,
   };
 };
 const surfaceOf = (slug: string, suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-surface" data-playground-surface="events"></md3-catalog-${slug}-${suffix}>`;
-const tabsSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Primary tabs, for a page\'s main destinations, or secondary tabs, within a section.',
-    values: [{ label: 'primary', markup: screen(surfaceOf('tabs', 'variant-primary')) }, { label: 'secondary', markup: screen(surfaceOf('tabs', 'variant-secondary')) }], stack: true },
-  { key: 'icons', title: 'Icons', text: 'A tab can show an icon with its label.',
-    values: [{ label: 'on', name: 'With icons', markup: screen(surfaceOf('tabs', 'icons-on')) }, { label: 'off', name: 'Without icons', markup: screen(surfaceOf('tabs', 'icons-off')) }], stack: true },
-];
-const toolbarSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Full width at the bottom, or a pill above the content.',
-    values: [{ label: 'docked', markup: screen(surfaceOf('toolbar', 'variant-docked')) }, { label: 'floating', markup: surfaceOf('toolbar', 'variant-floating') }], stack: true },
-  { key: 'color', title: 'Color', text: 'The surface container colour, or the primary container.',
-    values: [{ label: 'standard', markup: surfaceOf('toolbar', 'color-standard') }, { label: 'vibrant', markup: surfaceOf('toolbar', 'color-vibrant') }] },
-  { key: 'orientation', title: 'Orientation', text: 'A floating toolbar\'s layout: a docked one is always horizontal.',
-    values: [{ label: 'horizontal', markup: surfaceOf('toolbar', 'orientation-horizontal') }, { label: 'vertical', markup: surfaceOf('toolbar', 'orientation-vertical') }] },
-];
-
 // Containment: card as elements; dialog as catalog surfaces, one per value (catalog/dialog.ts);
 // the sheets standard (not modal), open in a screen box.
 // The card's anatomy, as M3's figure: numbered callouts on its parts (catalog/card.ts places them
@@ -417,9 +375,9 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
   let markup = element!.trim();
   const add = (selector: string | undefined, attribute: string) => {
-    const match = selector ? /^([a-z-]+)\[value="([^"]*)"\]$/.exec(selector) : null;
+    const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])+)$/.exec(selector) : null;
     if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
-    const tag = match ? new RegExp(`<${match[1]}(?= [^>]*value="${match[2]!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}")`) : new RegExp(`<m-${slug}(?=[\\s>])`);
+    const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<m-${slug}(?=[\\s>])`);
     if (!tag.test(markup)) throw new Error(`${slug}: ${selector ?? 'its element'} is not in its code`);
     markup = markup.replace(tag, open => `${open} ${attribute}`);
   };
@@ -458,6 +416,22 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     `<div class="property-summary">${summaryRows([['Guji, whole beans', '€28'], ['Paper filters', '€6']])}${items[0]!.markup}${summaryRows([['Delivery', '€9']])}${items[1]!.markup}${summaryRows([['Total', '€43']])}</div>`)}</div>` }; },
   // A phone's settings in two groups: insets within each, a full line between them.
   'divided-settings': (slug, settings) => { const items = elementsOf(slug, settings), [inset, full] = items.map(item => item.markup); return { items, markup: `<div class="property-scene property-scene--divided" data-playground-set>${dividedRow('Wi-Fi', 'Home network', 'wifi')}${inset}${dividedRow('Bluetooth', 'Off', 'bluetooth')}${full}${dividedRow('Bedtime mode', 'From 22:00', 'bedtime')}</div>` }; },
+  // An app's destinations and their lists, the current one shown (src/client/catalog/glance.ts): a bar under them, a
+  // rail or a drawer beside them, tabs over them.
+  places: (slug, settings) => {
+    const { lists, frame, title, ...options } = settings as { lists: Record<string, string[][]>; frame: 'bar' | 'side' | 'tabs'; title?: string };
+    const { markup, config } = elementOf(slug, options);
+    const shown = Object.entries(lists).map(([place, rows], at) => m('list', { 'aria-label': place, selection: 'none', 'data-for': place, ...(at ? { hidden: true } : {}) },
+      rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
+    const content = `<div class="property-app__lists">${shown}</div>`;
+    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : frame === 'bar' ? content + markup : m('top-app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
+  },
+  // The component in a plain window of a size of its own (`screen`).
+  'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
+  // A message open in a mail app, its actions in a toolbar over it.
+  'mail-message': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--mail">${m('list', { 'aria-label': 'From', selection: 'none' }, m('list-item', { headline: 'Ada Vale', 'supporting-text': 'to me', 'trailing-text': '9:24', 'leading-avatar': 'A' }))}<h3>Saturday at the lake</h3><p>The boat is ours from ten until four. I will bring the basil and the good bread, so you only need the towels.</p><p>Shall we meet at the pier?</p>${markup}</div>` }; },
+  // A note being written, its formatting in a toolbar under it.
+  note: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-memo"><h3>Packing for the coast</h3><p>Walking shoes, a warm layer for the evenings, and the small tent. Ask Sam about the stove.</p>${markup}</div>` }; },
   // A bar whose destinations carry badges; in a phone, under its messages.
   'badged-bar': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: screen(markup, 'wide') }; },
   'badged-item': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: `<div class="property-badge-item">${screen(markup, 'wide')}</div>` }; },
@@ -615,7 +589,7 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
@@ -626,7 +600,6 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   // The card's anatomy too, a figure.
   card: [...cardAnatomy, ...playgroundPages.card!],
-  'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, tabs: tabsSections, toolbar: toolbarSections,
   'text-field': textFieldSections, select: selectSections, search: searchSections, tooltip: tooltipSections,
 };
 
@@ -651,11 +624,6 @@ const phone = () => `<div class="property-phone"><div class="property-phone__scr
 const tablet = (navigation: string, content = lists(), bleed = false) => `<div class="property-phone property-phone--tablet${bleed ? ' property-phone--bleed' : ''}"><div class="property-phone__screen property-phone__screen--side">${navigation}<div class="property-phone__content">${content}</div></div></div>`;
 // As the drawer's: the mail app, the rail expanded (M3 Expressive's replacement for the drawer), its menu
 // button kept so it collapses and expands; the screen runs off the stage's right and bottom edges.
-const tabletRail = () => tablet(m('navigation-rail', { value: 'inbox', expanded: true, 'aria-label': 'Mail' },
-  [['inbox', symbols.inbox, 'Inbox', unread], ['outbox', symbols.send, 'Outbox'], ['favorites', symbols.heart, 'Favorites'], ['trash', symbols.delete, 'Trash']]
-    .map(([value, icon, label, badge]) => m('navigation-rail-item', { value: value as string, icon: icon as string, ...(value === 'inbox' ? { 'selected-icon': symbols.inboxFill } : {}), ...(badge ? { badge: badge as number } : {}) }, label as string)).join('')),
-  lists(mailboxes, mailNames, 'inbox'), true);
-const tabletDrawer = () => tablet(m('drawer', { open: true, value: 'inbox', headline: 'Mail', width: 260, 'aria-label': 'Mail' }, mailItems()), lists(mailboxes, mailNames, 'inbox'), true);
 const NOTES: Partial<Record<string, ExpressiveNote>> = {
   ...ADDON_NOTES,
   divider: {
@@ -895,19 +863,33 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The whole card can be one button when it leads to one place.</li></ul>',
     caption: 'A card about one place: its photo, its name, and the one thing to do next.', kind: 'card',
   },
+  tabs: {
+    points: '<ul><li>Related content at one level, a tab for each: choosing one shows its panel.</li>'
+      + '<li>Primary, for a page\'s main destinations; secondary, within a section.</li>'
+      + '<li>A label, an icon, or both: with both, the icon sits above the label and the row is 64dp tall.</li>'
+      + '<li>A badge on any tab: a count or a short text, four characters at most.</li></ul>',
+    caption: 'A music library in three tabs: choose one to see its list.', kind: 'tabs',
+  },
+  toolbar: {
+    points: '<ul><li>The actions of the current page, together in one bar.</li>'
+      + '<li>Docked, full width at the bottom; or floating, a pill above the content, horizontal or vertical.</li>'
+      + '<li>A FAB can sit beside it, for the one main action.</li>'
+      + '<li>One tab stop: the arrow keys move between its actions.</li></ul>',
+    caption: 'A note\'s formatting in a docked toolbar: turn bold or italic on and off.', kind: 'toolbar',
+  },
   'navigation-rail': {
     points: '<ul><li>Three to seven destinations in a column along the side of a medium or expanded window.</li>'
       + '<li>Collapsed, the labels sit under the icons; expanded, it widens into a panel with the labels beside them.</li>'
       + '<li>A modal rail expands over the page in a dialog; a standard one takes its place in the layout.</li>'
       + '<li>A badge on any destination: a count, a short text, or a dot.</li></ul>',
-    stage: tabletRail(), caption: 'An expanded rail beside a mail app\'s boxes: choose one to see its messages, or collapse it with its menu button.', kind: 'navigation-rail',
+    caption: 'An expanded rail beside a mail app\'s boxes: choose one to see its messages, or collapse it with its menu button.', kind: 'navigation-rail',
   },
   'navigation-drawer': {
     points: '<ul><li>The app\'s destinations in a vertical list along one edge, grouped with dividers, section labels and expandable sections.</li>'
       + '<li>Standard, inline in a wide window; or modal, over the page behind a scrim.</li>'
       + '<li>Each destination a button, or a link when it has an <code>href</code>.</li>'
       + '<li>Dense items keep long lists compact, with a 48dp target kept.</li></ul>',
-    stage: tabletDrawer(), caption: 'A drawer beside a mail app\'s boxes: choose one to see its messages.', kind: 'navigation-drawer',
+    caption: 'A drawer beside a mail app\'s boxes: choose one to see its messages.', kind: 'navigation-drawer',
     // M3's navigation drawer page, read 2026-11-26: the drawer is no longer recommended; the expanded rail replaces it.
     advice: 'M3 Expressive no longer recommends the navigation drawer: an expanded <a class="text-link" href="/components/navigation-rail/">navigation rail</a> does most of the same and adapts better across window sizes. <a class="text-link" href="https://m3.material.io/components/navigation-drawer/overview">M3\'s note</a>',
   },
@@ -916,7 +898,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The icon above its label, or beside it: <code>itemLayout: \'auto\'</code> switches at 600px wide.</li>'
       + '<li>A badge on any destination: a count, a short text, or a dot.</li>'
       + '<li>It can hide as the page scrolls down, and come back on the way up.</li></ul>',
-    stage: phone(),
     caption: 'Three destinations at the bottom of a music app: choose one to see its list.',
   },
 };
@@ -1014,7 +995,8 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   dialog: { bugs: ['The medium and large dialogs share one maximum width, 560px, so large is no wider than medium.'] },
   timepicker: { bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
   progress: { missing: ['The web component <code>&lt;m-progress&gt;</code> cannot hide the stop indicator; the JavaScript factory can, with <code>showStopIndicator: false</code>.'] },
-  'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'] },
+  'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'], bugs: ['The headline shrinks and its text is cut when the destinations are taller than the drawer.'] },
+  tabs: { bugs: ['The element has no fixed row: its tabs always start 52dp in and scroll, where the factory can divide the row evenly.'] },
 };
 const knownIssues = (slug: string): string => {
   const issues = KNOWN_ISSUES[slug];
