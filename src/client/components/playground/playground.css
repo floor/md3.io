@@ -86,10 +86,6 @@
 .playground__framework-menu, .playground__framework-menu * { padding: revert-layer; margin: revert-layer; }
 .playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
 .playground__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
-/* Monochrome logos; the chosen one and the one under the pointer keep their colours. */
-.playground__framework-menu .mtrl-menu__item:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
-/* Solid's two blues turn into one grey: its monochrome keeps their contrast. */
-.playground__framework-menu .mtrl-menu__item[data-id="solid"]:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1) contrast(2.2) brightness(0.9); opacity: 1; }
 
 /* ─── Frames (layouts.ts): a plain window, or a device's outline, whole or cropped ─────── */
 .playground__frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--playground-frame-width, auto); height: var(--playground-frame-height, auto); overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); text-align: start; }
