@@ -298,7 +298,7 @@ try {
       assert.equal(selectedStyle.opacity, '1', 'active indicator fills the pill');
       assert.equal(selectedStyle.border, '0px');
       activeFills.add(selectedStyle.background);
-      const family = themedPage.locator('.site-rail-drawer .site-drawer button[aria-expanded]').first();
+      const family = themedPage.locator('.site-rail-drawer .site-drawer [part~="item"]:has(> button[aria-expanded])').first();
       const familyStyle = await itemStyle(family);
       for (const prop of ['height', 'padding', 'radius'] as const) assert.equal(familyStyle[prop], selectedStyle[prop], `family ${prop}`);
 
