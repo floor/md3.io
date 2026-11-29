@@ -56,56 +56,7 @@ export interface PropertySection {
   tools?: PlaygroundTools;
 }
 
-// Button and button group: data/overview.
-const btn = (attrs: Attributes, text = 'Label') => m('button', attrs, text);
-
-// Icon button, split button, FAB, extended FAB and FAB menu: their API tables' values and wording.
-const ib = (attrs: Attributes) => m('icon-button', { icon: symbols.edit, 'aria-label': 'Edit', ...attrs });
-const iconButton: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Four, in descending order of emphasis.',
-    values: ['filled', 'tonal', 'outlined', 'standard'].map(variant => ({ label: variant, markup: ib({ variant }) })) },
-  { key: 'size', title: 'Size', text: 'From xs to xl: the size of its container.',
-    values: ['xs', 's', 'm', 'l', 'xl'].map(size => ({ label: size, name: size.toUpperCase(), markup: ib({ variant: 'filled', size }) })) },
-  { key: 'width', title: 'Width', text: 'Narrow, default or wide, relative to the size\'s container.',
-    values: ['narrow', 'default', 'wide'].map(width => ({ label: width, markup: ib({ variant: 'tonal', size: 'm', width }) })) },
-  { key: 'shape', title: 'Shape', text: 'Round or square.',
-    values: ['round', 'square'].map(shape => ({ label: shape, markup: ib({ variant: 'tonal', size: 'm', shape }) })) },
-  { key: 'toggle', title: 'Toggle', text: 'A toggle icon button keeps its selected state.',
-    values: [{ label: 'off', name: 'Toggle, not selected', markup: ib({ variant: 'tonal', size: 'm', toggle: true }) }, { label: 'on', name: 'Toggle, selected', markup: ib({ variant: 'tonal', size: 'm', toggle: true, selected: true }) }] },
-];
-const sb = (attrs: Attributes) => m('split-button', { label: 'Label', icon: symbols.edit, 'trailing-label': 'More options', ...attrs },
-  ['First', 'Second', 'Third'].map(label => m('menu-item', {}, label)).join(''));
-const splitButton: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Shared by both halves.',
-    values: ['filled', 'tonal', 'outlined', 'elevated'].map(variant => ({ label: variant, markup: sb({ variant }) })) },
-  { key: 'size', title: 'Size', text: 'From xs to xl, for both halves.',
-    values: ['xs', 's', 'm', 'l', 'xl'].map(size => ({ label: size, name: size.toUpperCase(), markup: sb({ size }) })) },
-];
-const colours = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'secondary', 'tertiary'];
-const named = (value: string) => value.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-const fabSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Its colour style: a container colour, or the colour itself.',
-    values: colours.map(variant => ({ label: variant, name: named(variant), markup: m('fab', { variant, icon: symbols.edit, 'aria-label': 'Edit' }) })) },
-  { key: 'size', title: 'Size', text: 'Default, medium or large: the container, the icon and the corner.',
-    values: ['default', 'medium', 'large'].map(size => ({ label: size, markup: m('fab', { size, icon: symbols.edit, 'aria-label': 'Edit' }) })) },
-];
-const xf = (attrs: Attributes) => m('extended-fab', { icon: symbols.add, ...attrs }, 'Label');
-const extendedFab: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Its colour style: a container colour, or the colour itself.',
-    values: colours.map(variant => ({ label: variant, name: named(variant), markup: xf({ variant }) })) },
-  { key: 'size', title: 'Size', text: 'Small, medium or large: the height, the icon, the spacing and the label\'s type style.',
-    values: ['small', 'medium', 'large'].map(size => ({ label: size, markup: xf({ size }) })) },
-  { key: 'icon-position', title: 'Icon position', text: 'The icon before the label, or after it.',
-    values: [{ label: 'start', name: 'Icon first', markup: xf({}) }, { label: 'end', name: 'Icon last', markup: xf({ 'icon-position': 'end' }) }] },
-];
-const fm = (attrs: Attributes) => m('fab-menu', { icon: symbols.edit, 'aria-label': 'Create', presentation: 'list', ...attrs },
-  [['first', 'First'], ['second', 'Second'], ['third', 'Third']].map(([value, label]) => m('fab-menu-item', { value, icon: symbols.star }, label!)).join(''));
-const fabMenu: PropertySection[] = [
-  { key: 'color', title: 'Color', text: 'Its colour set: primary, secondary or tertiary.',
-    values: ['primary', 'secondary', 'tertiary'].map(color => ({ label: color, markup: fm({ color, open: true }) })), menus: true },
-  { key: 'size', title: 'Size', text: 'The FAB\'s size: default, medium or large.',
-    values: ['default', 'medium', 'large'].map(size => ({ label: size, markup: fm({ size }) })) },
-];
+// The button family, the overlays and the app bar: data/overview.
 
 // The pickers are dialogs: each value is the real picker shown open in place, a catalog surface
 // per value (src/client/catalog/timepicker.ts and datepicker.ts).
@@ -619,23 +570,24 @@ const dividerSections: PropertySection[] = [
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
 type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown> }[] };
 /** The components whose items are elements of their own: the config's key, the item's element. */
-const CHILDREN: Record<string, { key: string; element: string }> = { 'button-group': { key: 'buttons', element: 'button-group-item' } };
+const CHILDREN: Record<string, { key: string; element: string }> = { 'button-group': { key: 'buttons', element: 'button-group-item' },
+  'split-button': { key: 'items', element: 'menu-item' }, 'fab-menu': { key: 'items', element: 'fab-menu-item' } };
 const kebab = (key: string) => key.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
   [key, /icon$/i.test(key) ? symbols[value as keyof typeof symbols] : Array.isArray(value) ? value.map(item => typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown) : value]));
 /** A component's options in the JSON, as its config and its element. */
 const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
-  const { template: _, label: __, items: ___, ...options } = settings;
+  const { template: _, label: __, scene: ___, ...options } = settings;
   const config = withIcons(options);
   const child = CHILDREN[slug];
   const write = (name: string, { text = '', ...rest }: Record<string, unknown>, content = '') =>
-    m(name, Object.fromEntries(Object.entries(rest).filter(([key]) => key !== child?.key).map(([key, value]) => [kebab(key), value as string])), content || String(text));
+    m(name, Object.fromEntries(Object.entries(rest).filter(([key]) => key !== child?.key).map(([key, value]) => [key === 'id' ? 'value' : kebab(key), value as string])), escape(String(text)) + content);
   const children = child ? ((config[child.key] ?? []) as Record<string, unknown>[]).map(item => write(child.element, item)).join('') : '';
   return { config, markup: write(slug, config, children) };
 };
 type ElementItem = Record<string, unknown> & { label: string };
-const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.items as ElementItem[]).map(item => ({ label: item.label, ...elementOf(slug, item) }));
+const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.elements as ElementItem[]).map(item => ({ label: item.label, ...elementOf(slug, item) }));
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
@@ -646,6 +598,23 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   'element-column': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-column">${items.map(item => item.markup).join('')}</div>`, items }; },
   // A call's controls in a window as wide as their size asks.
   'call-controls': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-call property-call--${String(settings.size)}">${markup}</div>` }; },
+  // An app's list, its action at the end, above it.
+  'list-app': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-app" data-playground-set>${m('list', { 'aria-label': String(settings.scene) },
+    (settings.rows as string[][]).map(([headline, supporting, icon]) => m('list-item', { headline, 'supporting-text': supporting, ...(icon ? { 'leading-icon': symbols[icon as keyof typeof symbols] } : {}) })).join(''))}${items.map(item => item.markup).join('')}</div>` }; },
+  // A trip's photos.
+  'album-app': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-app" data-playground-set><div class="property-album">${[['1036', 'Tents in the snow'], ['29', 'Peaks under a blue sky'], ['1018', 'A mountain valley'], ['1015', 'A river between cliffs']].map(([id, alt]) => `<img src="https://picsum.photos/id/${id}/420/300" width="420" height="300" alt="${alt}">`).join('')}</div>${items.map(item => item.markup).join('')}</div>` }; },
+  // A photo someone shared, and what to do with it; the last action at the end.
+  'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
+    '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
+    + `<div class="property-card__row">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
+  // A player's controls.
+  player: (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-scene property-scene--player" data-playground-set><h3>Mirror lake</h3><p>Waterhouse</p><div class="property-scene__row">${items.map(item => item.markup).join('')}</div></div>` }; },
+  // A bag of coffee to buy.
+  'product-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Guji, whole beans', subhead: '250 g · €14' },
+    '<img slot="media" src="https://picsum.photos/id/766/720/360" width="720" height="360" alt="Roasted coffee beans">'
+    + `<div class="property-scene__actions">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
+  // A reply, ready to send.
+  'reply-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-scene" data-playground-set><h3>Reply to Ada</h3><p>Thanks, Saturday works. I will bring the basil.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>` }; },
   // A coffee to order: each choice a group under its name.
   'coffee-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--order" data-playground-set>${m('card', { variant: 'elevated', headline: 'Filter coffee', subhead: 'Ethiopia, Guji' },
     '<img slot="media" src="https://picsum.photos/id/1060/720/270" width="720" height="270" alt="Water poured from a kettle over a paper filter">'
@@ -748,13 +717,13 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['button', 'button-group', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
   ...playgroundPages,
-  'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
+  timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
   // The app bar: its anatomy, a figure, then its playgrounds (data/overview/app-bar.json).
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, tabs: tabsSections, toolbar: toolbarSections,
@@ -764,7 +733,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
 // words, from the component's document (docs/components/<slug>.md), beside the component in a
 // phone screen.
-export interface ExpressiveNote { points: string; stage: string; caption: string; kind?: string; advice?: string }
+export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string }
 // A music app, scrollable inside the phone: one list per destination of the bar, the current one
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
@@ -942,8 +911,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Five variants by emphasis: filled for the one main action, then tonal, elevated, outlined and text.</li>'
       + '<li>A label, with an icon before or after it; five sizes, round or square.</li>'
       + '<li>A toggle button keeps its selected state.</li></ul>',
-    stage: `<div class="property-scene"><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p>`
-      + `<div class="property-scene__actions">${btn({ variant: 'text' }, 'Details')}${btn({ variant: 'filled', icon: symbols.schedule }, 'Track order')}</div></div>`,
     caption: 'One main action, filled; a second, quieter one, as text.', kind: 'button',
   },
   'icon-button': {
@@ -951,10 +918,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Four variants by emphasis: filled, tonal, outlined and standard.</li>'
       + '<li>Five sizes, narrow, default or wide, round or square.</li>'
       + '<li>A toggle keeps its state; its label for screen readers is <code>aria-label</code>.</li></ul>',
-    stage: `<div class="property-scene property-scene--player"><h3>Mirror lake</h3><p>Waterhouse</p><div class="property-scene__row">`
-      + ib({ icon: symbols.heart, 'selected-icon': symbols.heartFill, 'aria-label': 'Like', toggle: true, selected: true })
-      + ib({ icon: symbols.skipPrevious, 'aria-label': 'Previous' }) + ib({ icon: symbols.pause, 'aria-label': 'Pause', variant: 'filled', size: 'l', width: 'wide' })
-      + ib({ icon: symbols.skipNext, 'aria-label': 'Next' }) + ib({ icon: symbols.playlistAdd, 'aria-label': 'Add to playlist' }) + '</div></div>',
     caption: 'A player: the main control filled and wide, the others standard; the heart is a toggle.', kind: 'icon-button',
   },
   'button-group': {
@@ -963,10 +926,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Plain actions, or a choice: one at a time, or several.</li>'
       + '<li>One variant, size and shape for every button in it.</li></ul>',
     // As M3's figure: an app's welcome screen, its first step between accessibility and language.
-    stage: `<div class="property-welcome"><div class="property-welcome__screen"><p class="property-scene__hello">Welcome</p><div class="property-scene__row">`
-      + m('button-group', { kind: 'standard', variant: 'tonal', size: 'l', selection: 'none', 'aria-label': 'Get started' },
-        m('button-group-item', { value: 'access', icon: symbols.accessibilityNew, 'aria-label': 'Accessibility' }) + m('button-group-item', { value: 'start' }, 'Get started')
-        + m('button-group-item', { value: 'language', icon: symbols.language, 'aria-label': 'Language' })) + '</div><div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>',
     caption: 'An app\'s welcome screen: Get started, between accessibility and language. Press one: it widens and its neighbours narrow.', kind: 'button-group',
   },
   'split-button': {
@@ -974,8 +933,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The leading half does the action; the trailing half opens the menu.</li>'
       + '<li>Filled, tonal, outlined or elevated, shared by both halves.</li>'
       + '<li>Five sizes, from XS to XL.</li></ul>',
-    stage: `<div class="property-scene"><h3>Reply to Ada</h3><p>Thanks, Saturday works. I will bring the basil.</p><div class="property-scene__actions">`
-      + m('split-button', { label: 'Send', icon: symbols.send, 'trailing-label': 'More send options', variant: 'filled' }, ['Schedule send', 'Save as draft'].map(label => m('menu-item', {}, label)).join('')) + '</div></div>',
     caption: 'Send now, or open the menu to schedule it.', kind: 'split-button',
   },
   fab: {
@@ -983,8 +940,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Placed at the end of the screen, above the content.</li>'
       + '<li>A container colour, or the colour itself, in three sizes.</li>'
       + '<li>An icon alone: give it an <code>aria-label</code>.</li></ul>',
-    stage: `<div class="property-scene property-scene--screen"><h3>Notes</h3>${lists({ notes: [['Shopping list', 'Milk, eggs, bread', 'Today'], ['Trip', 'Book the train', 'Mon'], ['Ideas', 'A garden bench', '20 Nov'], ['Books', 'Three to read', '12 Nov']] }, { notes: 'Notes' }, 'notes')}`
-      + m('fab', { icon: symbols.add, 'aria-label': 'New note' }) + '</div>',
     caption: 'A notes app: the FAB adds a note.', kind: 'fab',
   },
   'extended-fab': {
@@ -992,7 +947,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Clearer than a FAB when the icon alone could be read two ways.</li>'
       + '<li>Three sizes; the icon before the label or after it.</li>'
       + '<li>A container colour, or the colour itself.</li></ul>',
-    stage: `<div class="property-scene property-scene--screen"><h3>Inbox</h3>${lists(mailboxes, mailNames, 'inbox')}` + xf({ icon: symbols.edit }).replace('>Label<', '>Compose<') + '</div>',
     caption: 'A mail app: Compose, named so it cannot be mistaken.', kind: 'extended-fab',
   },
   'fab-menu': {
@@ -1000,8 +954,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The FAB turns into a close button while the menu is open.</li>'
       + '<li>Primary, secondary or tertiary colours, in three sizes.</li>'
       + '<li>Each item an icon and a label.</li></ul>',
-    stage: `<div class="property-scene property-scene--screen"><h3>Notes</h3>${lists({ notes: [['Shopping list', 'Milk, eggs, bread', 'Today'], ['Trip', 'Book the train', 'Mon'], ['Ideas', 'A garden bench', '20 Nov']] }, { notes: 'Notes' }, 'notes')}`
-      + m('fab-menu', { icon: symbols.add, 'aria-label': 'Create', presentation: 'list' }, [['note', 'Note', symbols.edit], ['list', 'List', symbols.check], ['photo', 'Photo', symbols.image]].map(([value, label, icon]) => m('fab-menu-item', { value: value!, icon: icon! }, label!)).join('')) + '</div>',
     caption: 'A notes app: open the menu to choose what to create.', kind: 'fab-menu',
   },
 
@@ -1104,7 +1056,7 @@ const expressiveNote = (slug: string): string => {
     + `<section class="property-note" aria-labelledby="property-expressive"><h2 id="property-expressive">At a glance</h2><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
     // A page whose JSON declares its glance shows it as a playground; the others, their stage.
-    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
+    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage ?? ''}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,

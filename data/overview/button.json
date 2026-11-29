@@ -2,14 +2,14 @@
   "component": "button",
   "hero": {
     "label": "hero", "name": "concert's buttons", "background": "none", "layout": "stage",
-    "content": { "template": "concert-card", "items": [
+    "content": { "template": "concert-card", "elements": [
       { "label": "interested", "text": "Interested", "variant": "tonal", "icon": "heart", "toggle": true },
       { "label": "tickets", "text": "Get tickets", "variant": "filled" }
     ] }
   },
   "glance": {
     "label": "glance", "name": "order's buttons", "background": "none", "layout": "stage",
-    "content": { "template": "order-card", "items": [
+    "content": { "template": "order-card", "elements": [
       { "label": "details", "text": "Details", "variant": "text" },
       { "label": "track", "text": "Track order", "variant": "filled", "icon": "schedule" }
     ] }

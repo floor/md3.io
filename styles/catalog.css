@@ -426,6 +426,21 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .playground > .property-welcome { max-width: none; flex-shrink: 0; }
 .property-card--order img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
 .property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-card--post { width: 400px; }
+.property-card--post img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
+.property-card__row > :last-child { margin-inline-start: auto; }
+.property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-app > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; right: 20px; bottom: 36px; }
+.property-album { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.property-album img { display: block; width: 100%; height: 190px; object-fit: cover; }
+/* FAB menus open upwards: room above them. */
+.catalog-visual--fab-menu .playground__set { padding-top: 232px; gap: 256px 120px; }
+/* Closed ones (Size) keep no room on a wide page: opened, they show over what is above; a narrow stage clips. */
+@media (min-width: 840px) { section[aria-labelledby="property-size"] .catalog-visual--fab-menu .playground__set { padding-top: 0; } }
+@media (max-width: 839px) { .catalog-visual--fab-menu .playground__set { flex-direction: column; padding-left: 64px; } }
+.catalog-visual--fab-menu.property-stage.playground m-fab-menu { zoom: 1; }
+.catalog-visual--extended-fab .playground__set { max-width: 640px; }
 .property-card--glance { width: 320px; }
 .property-card--glance img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .property-anatomy { position: relative; width: 360px; padding: 8px 80px; }

@@ -7,7 +7,7 @@
     "layout": "stage",
     "content": {
       "template": "coffee-card",
-      "items": [
+      "elements": [
         {
           "label": "size",
           "kind": "connected",
@@ -94,7 +94,7 @@
           "name": "Standard button group",
           "content": {
             "template": "element-column",
-            "items": [
+            "elements": [
               {
                 "label": "settings",
                 "kind": "standard",
@@ -181,7 +181,7 @@
           "name": "Connected button group",
           "content": {
             "template": "element-column",
-            "items": [
+            "elements": [
               {
                 "label": "period",
                 "kind": "connected",
