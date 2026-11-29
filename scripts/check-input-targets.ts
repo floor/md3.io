@@ -6,6 +6,8 @@ import * as panel from './panel-driver';
 
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const targetSize = 48;
+/** A dense drawer's section toggle: 48 wide, as tall as its 36dp row, so it takes no tap from the next row (the owner, 2026-11-29). */
+const denseToggleHeight = 36;
 
 export async function checkTargets(targets: Locator, description: string, allowEmpty = false) {
   if (!allowEmpty) await targets.first().waitFor();
@@ -58,7 +60,7 @@ export async function checkTargets(targets: Locator, description: string, allowE
         }
         return total;
       };
-      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName }];
+      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName, denseToggle: true }];
     }
     const hitPart = target.matches('.mtrl-chip__action') ? '::before'
       : target.matches('.component-card h3 a, .doc-card h3 a, .mtrl-button, .mtrl-icon-button, .site-icon-button, .mtrl-drawer__item, .mtrl-menu__item, .mtrl-select, [part~="field"], .mtrl-slider__container, [part~="toggle-type"], [part~="cancel"], [part~="confirm"], .mtrl-text-field__trailing-icon')
@@ -69,11 +71,12 @@ export async function checkTargets(targets: Locator, description: string, allowE
       width: Math.max(bounds.width, expanded ? parseFloat(hit.width) || 0 : 0),
       height: Math.max(bounds.height, expanded ? parseFloat(hit.height) || 0 : 0),
       name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName,
+      denseToggle: false,
     }];
   }), allowEmpty);
   assert(allowEmpty || targetBoxes.length > 0, `${description}: no visible controls`);
-  const undersized = targetBoxes.filter(({ width, height }) => width < targetSize - 0.1 || height < targetSize - 0.1);
-  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48 × 48px`);
+  const undersized = targetBoxes.filter(({ width, height, denseToggle }) => width < targetSize - 0.1 || height < (denseToggle ? denseToggleHeight : targetSize) - 0.1);
+  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48 × 48px (a dense drawer's toggle, 48 × 36px)`);
 }
 
 async function edge(page: Page, target: Locator, input: 'touch' | 'pointer', side: 'left' | 'right' | 'top' | 'top-right' = 'top') {
