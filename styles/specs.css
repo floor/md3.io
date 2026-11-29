@@ -90,7 +90,30 @@
 .matrix--list.matrix--scripted .matrix-fallback, .matrix--list:not(.matrix--scripted) .matrix-list { display: none; }
 .matrix-list { height: min(70vh, 720px); border: 1px solid var(--mtrl-sys-color-outline-variant); border-radius: 16px; overflow: hidden; }
 .matrix-list .matrix-row { height: 100%; display: grid; align-items: center; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+/* vlist in the theme's colours: its own are a navy of its own in the dark. */
+.matrix-list .vlist {
+  --vlist-bg: var(--mtrl-sys-color-surface);
+  --vlist-text: var(--mtrl-sys-color-on-surface);
+  --vlist-text-muted: var(--mtrl-sys-color-on-surface-variant);
+  --vlist-border: transparent;
+  --vlist-border-radius: 0;
+  --vlist-focus-ring: var(--mtrl-sys-color-secondary);
+  --vlist-group-header-bg: var(--mtrl-sys-color-surface-container-low);
+  --vlist-scrollbar-thumb-color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 28%, transparent);
+  --vlist-scrollbar-thumb-hover-color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 44%, transparent);
+  --vlist-placeholder-bg: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 30%, transparent);
+  --vlist-placeholder-bg-strong: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 36%, transparent);
+  border: 0;
+  color-scheme: inherit;
+}
+/* The loading rows (src/client/specs.ts loadingRow). */
+.matrix-bars { display: grid; gap: 8px; }
+.matrix-list .matrix-bar { flex: none; display: block; max-width: 100%; height: 12px; border-radius: 6px; background: var(--vlist-placeholder-bg); transform: none; }
+.matrix-list .matrix-bars .matrix-bar + .matrix-bar { height: 8px; }
+.matrix-list .matrix-bar--dot { width: 10px; height: 10px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .matrix-list :is(.vlist-item--placeholder, .vlist-item--replaced) { animation: none; } }
 .matrix-group { margin: 0; padding: 0 16px; height: 100%; display: flex; align-items: center; font: 500 16px/24px var(--font-sans); background: var(--mtrl-sys-color-surface-container-low); }
+.matrix--list .matrix-row__main { padding-left: 16px; }
 .matrix-fallback .matrix-group { height: 48px; margin-top: 16px; border-radius: 12px; }
 .matrix:not(.matrix--scripted) .matrix-tray, .matrix:not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
 @media (max-width: 599px) {
