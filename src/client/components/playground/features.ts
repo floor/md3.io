@@ -223,6 +223,8 @@ export const withMode = (config: ResolvedPlaygroundConfig) => <T extends Parts>(
 
 /** A set's block while it shows its code, at least, in px. */
 const SET_CODE_HEIGHT = 320;
+/** The block's height from the preview's to the code's, and back: M3's emphasized easing, no overshoot under the page. */
+const HEIGHT_MOTION: KeyframeAnimationOptions = { duration: 300, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
 
 /**
  * The code in the value's place, filling the block; it follows the site's mode, so the block's own mode waits
@@ -269,6 +271,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     return !surface.dispatchEvent(new CustomEvent<SurfaceEdit>(SURFACE_EVENTS.EDIT, { detail: { markup: html ? code : componentMarkup(code) }, cancelable: true }));
   };
   const isCodeShown = () => !view.hidden;
+  let motion: Animation | undefined;
   const showCode = (shown: boolean) => {
     if (shown === isCodeShown()) return;
     const pre = shownPre();
@@ -280,10 +283,15 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
       if (edited && figure && (isSet ? applySetEdit : applyEdit)(figure, before, edited)) applied.set(pre, edited);
     }
     // The block keeps its height; a set's stage is low and its code long, so it grows to show some of it.
+    // Its height moves from where it is, mid-motion too, to where it goes.
+    const from = block.getBoundingClientRect().height;
+    motion?.cancel();
     const height = block.getBoundingClientRect().height;
     block.style.height = shown ? `${isSet && block.querySelector('figure') ? Math.max(height, SET_CODE_HEIGHT) : height}px` : '';
     view.hidden = !shown;
     block.classList.toggle(C.IS_CODE, shown);
+    const to = block.getBoundingClientRect().height;
+    if (Math.abs(from - to) > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) motion = block.animate({ height: [`${from}px`, `${to}px`] }, HEIGHT_MOTION);
     if (shown && block.dataset.themeMode) {
       block.dataset.ownMode = block.dataset.themeMode;
       delete block.dataset.themeMode; delete block.dataset.theme;
@@ -300,7 +308,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   const onClick = () => showCode(!isCodeShown());
   button?.element.addEventListener('click', onClick);
   showFramework();
-  component.cleanups.push(framework.subscribe(showFramework), () => { copy.destroy(); button?.element.removeEventListener('click', onClick); });
+  component.cleanups.push(framework.subscribe(showFramework), () => { motion?.cancel(); copy.destroy(); button?.element.removeEventListener('click', onClick); });
   return { ...component, showCode, isCodeShown };
 };
 
