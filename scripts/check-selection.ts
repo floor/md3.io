@@ -183,9 +183,9 @@ try {
   const headingFits = async (where: string) => {
     const heading = await page.locator('.preview-heading').boundingBox();
     assert(heading, `${where}: the playground heading is not visible`);
-    // Code is the heading's view toggle; keep its bounds and the status dot inside
-    // the toolbar after the view tabs were replaced.
-    for (const selector of ['#code-toggle', '.preview-dot']) {
+    // Code and Settings are the heading's actions; keep both inside the toolbar
+    // after the view tabs and status dot were retired.
+    for (const selector of ['#code-toggle', '#settings-toggle']) {
       const box = await page.locator(`.preview-heading ${selector}`).boundingBox();
       assert(box && box.x >= heading.x - 0.5 && box.y >= heading.y - 0.5 && box.x + box.width <= heading.x + heading.width + 0.5 && box.y + box.height <= heading.y + heading.height + 0.5,
         `${where}: the toolbar control ${selector} at ${JSON.stringify(box)} is not inside the heading ${JSON.stringify(heading)}`);
