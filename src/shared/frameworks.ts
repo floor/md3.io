@@ -1007,7 +1007,7 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
     const functions = actions.map(action => `\n  function ${action.name}() {\n${action.steps.map(step => `    ${step.html}\n`).join('')}  }\n`).join('');
     const hosted = iconAttrs + props + opening + closing + startOpen + calls + listeners + functions;
     const script = triggerIcons + (hosted ? hostLine + hosted : '');
-    return `${markup}${script ? `\n<script type="module">\n${script}</script>\n` : ''}`;
+    return `${markup}${script ? `\n<script type="module">\n${icons ? `${icons}\n` : ''}${script}</script>\n` : ''}`;
   }
   const define = `define${pascal(meta.name)}`;
   const imports = meta.library

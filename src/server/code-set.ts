@@ -96,12 +96,17 @@ function html(pieces: { label: string; text: string }[]): string {
   const markup = parts.map(part => part.body).join('\n');
   const tag = parts.find(part => part.tag)?.tag;
   if (!tag) return `${markup}\n`;
+  // The icons its script sets, imported once, under their credit.
+  const lines = pieces.flatMap(({ text }) => text.split('\n').map(line => line.trim()));
+  const icons = unique(lines.filter(line => /^import \w+ from '.*\?raw';$/.test(line)));
+  const credit = lines.find(line => line.startsWith('// Material Symbols'));
+  const imports = icons.length ? `${[credit, ...icons].filter(Boolean).map(line => `  ${line}\n`).join('')}\n` : '';
   const variable = parts.find(part => part.name)!.name!;
   const same = parts.every(part => part.statements.join() === parts[0]!.statements.join());
   const script = same
     ? `  for (const ${variable} of document.querySelectorAll('${tag}')) {\n${parts[0]!.statements.map(line => `    ${variable}${line}\n`).join('')}  }\n`
     : `  const ${variable}s = document.querySelectorAll('${tag}');\n${parts.flatMap((part, index) => part.statements.map(line => `  ${variable}s[${index}]${line}\n`)).join('')}`;
-  return `${markup}\n\n<script type="module">\n${script}</script>\n`;
+  return `${markup}\n\n<script type="module">\n${imports}${script}</script>\n`;
 }
 
 function vanilla(pieces: { label: string; text: string }[]): string {
