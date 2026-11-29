@@ -582,11 +582,10 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // An app's welcome screen, its first step between accessibility and language (as M3's figure).
   welcome: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-welcome"><div class="property-welcome__screen"><p class="property-scene__hello">Welcome</p><div class="property-scene__row">${markup}</div><div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>` }; },
   'element-row': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="playground__set playground__set--row" data-playground-set>${items.map(item => item.markup).join('')}</div>`, items }; },
-  // A concert's card: its photo, and what to do about it, the quieter first. Temporary (the owner, 2026-11-29): its
-  // buttons are in the card's content, not its actions slot, whose actions touch (FLO-1774); back to the slot once fixed.
+  // A concert's card: its photo, and what to do about it, the quieter first.
   'concert-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Waterhouse, live', subhead: 'Saturday 12 December, 20:00 · The Old Mill' },
     '<img slot="media" src="https://picsum.photos/id/452/720/360" width="720" height="360" alt="A crowd, arms raised, in front of a lit stage">'
-    + `<div class="property-scene__actions">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
+    + items.map(item => item.markup.replace('<m-button', '<m-button slot="actions"')).join(''))}</div>` }; },
   // An order's card: its actions, the quieter first.
   'order-card': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-scene" data-playground-set><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>`, items }; },
   // The alarm sound dialog, open in place, with the one option that shows the value.
@@ -1020,7 +1019,6 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // The button family, from material's specs matrix (Priam, checked 2026-11-26 against material 3.16.5:
   // m3.material.io read that day, Compose Material 3 tokens 41.1.19 and 1.4.0). "Newest tokens" marks a
   // value Google changed in its newest tokens, not yet in a released version.
-  card: { bugs: ['Two or more actions in <code>&lt;m-card&gt;</code>\'s <code>actions</code> slot touch: there is no gap between them.'] },
   button: { bugs: [
     'At density −3 a small button stays 32px tall, where M3\'s density scale gives 28dp (−4dp per step); levels 0 to −2 match.',
     'A small toggle button in the square shape, when selected, has a 20px corner, where M3 specifies 12dp.',
@@ -1064,7 +1062,6 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     bugs: [
       'In the vibrant colour style, a leading icon keeps its resting colour on hover, focus and press, where M3\'s newest tokens switch it to tertiary; Compose itself does not apply this yet.',
       'A menu placed in a scrolling container with the <code>container</code> option chooses its side from the window, not the container, so the container can cut it off and focusing an item can scroll the menu over its button; a fix is in progress. Menus without <code>container</code> are not affected.',
-      'A dense vertical menu, and its submenus, have no space on the left and right of their items: an item\'s hover and selection reach the menu\'s edges, where the default density keeps 4px.',
     ] },
   // M3's side sheet figure (the owner's reference, 2026-11-26): a back icon in the header, for a region within the sheet.
   // Confirmed by material's side-sheet table (Priam, 2026-11-26, Chromium and WebKit).
