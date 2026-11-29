@@ -24,7 +24,7 @@ export function player(root: HTMLElement): () => void {
       if (document.hidden) return;
       if (seconds + 1 >= tracks[current]!.length) show(current + 1); else seek(seconds + 1);
     }, 1000) : 0;
-    play!.setAttribute('icon', playing ? symbols.pause : symbols.playArrow);
+    play!.setAttribute('icon', playing ? symbols.pauseFill : symbols.playArrowFill);
     play!.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   };
   const show = (index: number) => {

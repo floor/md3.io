@@ -74,6 +74,10 @@ import stars from '../../icons/stars.svg' with { type: 'text' };
 import podcasts from '../../icons/podcasts.svg' with { type: 'text' };
 import inboxFill from '../../icons/inbox-fill.svg' with { type: 'text' };
 import starsFill from '../../icons/stars-fill.svg' with { type: 'text' };
+import playArrowFill from '../../icons/play_arrow-fill.svg' with { type: 'text' };
+import pauseFill from '../../icons/pause-fill.svg' with { type: 'text' };
+import skipPreviousFill from '../../icons/skip_previous-fill.svg' with { type: 'text' };
+import skipNextFill from '../../icons/skip_next-fill.svg' with { type: 'text' };
 import article from '../../icons/article.svg' with { type: 'text' };
 import barChart from '../../icons/bar_chart.svg' with { type: 'text' };
 import bedtime from '../../icons/bedtime.svg' with { type: 'text' };
@@ -214,6 +218,10 @@ export const symbols = {
   podcasts: trim(podcasts),
   inboxFill: trim(inboxFill),
   starsFill: trim(starsFill),
+  playArrowFill: trim(playArrowFill),
+  pauseFill: trim(pauseFill),
+  skipPreviousFill: trim(skipPreviousFill),
+  skipNextFill: trim(skipNextFill),
   article: trim(article),
   barChart: trim(barChart),
   bedtime: trim(bedtime),
@@ -355,6 +363,10 @@ const files: Record<keyof typeof symbols, string> = {
   podcasts: 'podcasts',
   inboxFill: 'inbox-fill',
   starsFill: 'stars-fill',
+  playArrowFill: 'play_arrow-fill',
+  pauseFill: 'pause-fill',
+  skipPreviousFill: 'skip_previous-fill',
+  skipNextFill: 'skip_next-fill',
   article: 'article',
   barChart: 'bar_chart',
   bedtime: 'bedtime',

@@ -54,12 +54,12 @@
         },
         {
           "label": "previous",
-          "icon": "skipPrevious",
+          "icon": "skipPreviousFill",
           "ariaLabel": "Previous"
         },
         {
           "label": "play",
-          "icon": "playArrow",
+          "icon": "playArrowFill",
           "ariaLabel": "Play",
           "variant": "filled",
           "size": "m",
@@ -67,7 +67,7 @@
         },
         {
           "label": "next",
-          "icon": "skipNext",
+          "icon": "skipNextFill",
           "ariaLabel": "Next"
         },
         {
