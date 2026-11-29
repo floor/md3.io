@@ -243,7 +243,7 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
     else Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto',
       ...(kind !== 'button' && kind !== 'format' ? { left: 'auto', right: `${box.right - button.right}px` } : { left: `${button.left - box.left}px`, right: 'auto' }) });
     if (inner && openFor) {
-      const row = element.querySelector<HTMLElement>(`[data-id="${openFor}"]`);
+      const row = element.querySelector<HTMLElement>(`[data-id="${CSS.escape(openFor)}"]`);
       if (row) {
         row.setAttribute('aria-expanded', 'true');
         // Beside its item, moved up where it would run off the figure's bottom.

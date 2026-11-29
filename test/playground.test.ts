@@ -48,7 +48,8 @@ describe("the dialog's Overview", () => {
 
   test('shows its five values in blocks: Size one under the other, Dividers side by side', () => {
     expect(blocks).toHaveLength(5);
-    expect(html.match(/class="playground-group"/g)).toHaveLength(1);
+    // At a glance, and Size.
+    expect(html.match(/class="playground-group"/g)).toHaveLength(2);
     expect(html.match(/class="playground-group playground-group--row"/g)).toHaveLength(1);
   });
 
@@ -72,7 +73,8 @@ describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts
     const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
     const dir = new URL('../data/overview/', import.meta.url).pathname;
     const files = readdirSync(dir).filter(file => file.endsWith('.json'));
-    expect(files.length).toBeGreaterThanOrEqual(5);
+    const { PLAYGROUND_PAGES } = await import('../src/server/component-properties');
+    expect(files.map(file => file.replace(/\.json$/, '')).sort()).toEqual([...PLAYGROUND_PAGES].sort());
     for (const file of files) {
       const spec = JSON.parse(readFileSync(dir + file, 'utf8'));
       expect(validatePlaygroundPage(spec)).toEqual([]);
@@ -95,12 +97,14 @@ describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts
 
 describe('an edit in a framework\'s code, as the element (components/playground/edit.ts)', () => {
   test('React, Solid, Svelte and Vue read as the Web Components code', async () => {
-    const { frameworkMarkup } = await import('../src/client/components/playground/edit');
+    const { componentMarkup } = await import('../src/client/components/playground/edit');
     const { exampleCode } = await import('../src/server/example-block');
     const content = '<div><p>Italian</p><div><m-button variant="filled">Book</m-button></div></div>';
     const { code } = exampleCode({ slug: 'bottom-sheet', config: { title: 'Lumen', peekHeight: 196, dragHandle: false, content }, handlers: [], actions: [] });
     const flat = (markup: string | null) => markup?.replace(/>\s+</g, '><').trim();
-    for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) expect(flat(frameworkMarkup(code[framework]!))).toBe(flat(code.html!));
+    // The sheet, out of the framework's script around it.
+    const sheet = (markup: string) => /<m-bottom-sheet[\s\S]*<\/m-bottom-sheet>/.exec(markup)?.[0] ?? null;
+    for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) expect(flat(sheet(componentMarkup(code[framework]!)))).toBe(flat(sheet(code.html!)));
   });
 
   test('a menu and its button read as elements in every framework', async () => {
@@ -143,8 +147,8 @@ describe('an edit in a framework\'s code, as the element (components/playground/
   });
 
   test('handlers and values that are not plain are left out', async () => {
-    const { frameworkMarkup } = await import('../src/client/components/playground/edit');
-    expect(frameworkMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))
+    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    expect(componentMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))
       .toBe('<m-button variant="filled">Save</m-button>');
   });
 });

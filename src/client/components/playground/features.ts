@@ -5,7 +5,7 @@ import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type Surface
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
-import { applyEdit, applySetEdit, componentMarkup, frameworkMarkup } from './edit';
+import { applyEdit, applySetEdit, componentMarkup} from './edit';
 import { fitFigure } from './fit';
 
 type IconButton = ReturnType<typeof createIconButton>;
@@ -144,6 +144,12 @@ export const withOpenable = (config: ResolvedPlaygroundConfig) => <T extends Par
 const DRAWN_WITHIN = 6000;
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
 
+/** Once the block is about a viewport away, as its components load (catalog.ts): the wait for them starts there. */
+const near = (block: Element) => new Promise<void>(resolve => {
+  const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); resolve(); } }, { rootMargin: '100% 0px' });
+  observer.observe(block);
+});
+
 /**
  * Once every component in a figure is drawn: server-rendered (its shadow root in the markup), its stylesheets
  * loaded; or defined, for one that is not. Then two frames, for a surface that places itself as it mounts.
@@ -171,12 +177,13 @@ export const withFit = <T extends Parts>(component: T): T => {
   const content = fitFigure(block);
   if (!content) { block.dataset.playgroundFitted = ''; return component; }
   let frame = 0;
-  const fit = () => { frame = 0; fitFigure(block); };
+  // Not while the code covers it, nor while the height moves: the figure is measured in its own block's height.
+  const fit = () => { frame = 0; if (!block.classList.contains(C.IS_CODE) && !block.getAnimations().length) fitFigure(block); };
   // Fitted, then shown once every component in it is drawn (playground.css keeps it hidden until then): no glimpse
   // of it unzoomed or of a component's bare content on load (the owner, 2026-11-28 and 2026-11-29). A figure the
   // server drew may be shown already (firstFit).
   let live = true;
-  void whenDrawn(content).then(() => {
+  void near(block).then(() => whenDrawn(content)).then(() => {
     if (!live) return;
     fit();
     block.dataset.playgroundFitted = '';
@@ -257,8 +264,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   // Svelte and Vue translated; Vanilla's options do not map onto attributes, so it stays out of the preview.
   const isSet = !!block.querySelector('[data-playground-set]');
   const markupOf = (pre: HTMLPreElement, code: string) => pre.dataset.framework === config.liveFramework ? code
-    : isSet ? config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null
-    : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? frameworkMarkup(code) : null;
+    : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null;
   const applied = new Map(pres.map(pre => [pre, markupOf(pre, served.get(pre)!)]));
   // A surface of its own (surface.ts) is offered the whole code and rebuilds itself from it.
   const offered = new Map(served);
@@ -290,6 +296,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     block.style.height = shown ? `${isSet && block.querySelector('figure') ? Math.max(height, SET_CODE_HEIGHT) : height}px` : '';
     view.hidden = !shown;
     block.classList.toggle(C.IS_CODE, shown);
+    if (!shown && !block.dataset.playgroundRenderer) fitFigure(block);
     const to = block.getBoundingClientRect().height;
     if (Math.abs(from - to) > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) motion = block.animate({ height: [`${from}px`, `${to}px`] }, HEIGHT_MOTION);
     if (shown && block.dataset.themeMode) {

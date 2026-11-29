@@ -8,6 +8,7 @@ import { mountSuccessColor } from './success-color';
 import { createCodeCopy } from './components/code-copy';
 import { rootFramework } from './components/playground/adapters';
 const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
+const playgrounds = new WeakMap<HTMLElement, { destroy(): void }>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
@@ -188,8 +189,10 @@ registerPage('site-content', (content, life) => {
   if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
     if (!life.active) return;
     for (const element of blocks) {
-      const block = createPlayground(sitePlayground(element));
-      life.add(() => block.destroy());
+      // A tab switch keeps the header and its figure (client-navigation): its block stays too, as the tab bar's.
+      const block = playgrounds.get(element) ?? createPlayground(sitePlayground(element));
+      playgrounds.set(element, block);
+      life.add(() => requestAnimationFrame(() => { if (!element.isConnected) { block.destroy(); playgrounds.delete(element); } }));
     }
   });
 

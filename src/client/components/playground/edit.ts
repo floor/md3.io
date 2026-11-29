@@ -3,15 +3,21 @@
 // code as served: an attribute changed, added or removed, or the content rewritten. What the edit leaves alone (the
 // playground's own state on the element: open, expanded, its data-playground-* wiring) stays as it is.
 
-/** The markup's first element, parsed inert; null when it holds none. Scripts and inline handlers are dropped. */
-function parse(markup: string): Element | null {
+/** The markup's elements, parsed inert. Scripts and inline handlers are dropped. */
+function inert(markup: string): Element[] {
   const template = document.createElement('template');
   template.innerHTML = markup;
   for (const script of template.content.querySelectorAll('script')) script.remove();
   for (const element of template.content.querySelectorAll('*')) {
     for (const { name } of [...element.attributes]) if (/^on/i.test(name)) element.removeAttribute(name);
   }
-  return template.content.firstElementChild;
+  return [...template.content.children];
+}
+
+/** The markup's component: the last one, as what opens it (a button, a tooltip's target) is written before it. */
+function parse(markup: string): Element | null {
+  const elements = inert(markup);
+  return elements.filter(node => node.localName.includes('-')).at(-1) ?? elements[0] ?? null;
 }
 
 const attributesOf = (element: Element) => new Map([...element.attributes].map(({ name, value }) => [name, value]));
@@ -42,12 +48,7 @@ export function applyEdit(root: Element, original: string, edited: string): bool
  */
 export function applySetEdit(root: Element, original: string, edited: string): boolean {
   if (normalize(original) === normalize(edited)) return false;
-  const elements = (markup: string) => {
-    const template = document.createElement('template');
-    template.innerHTML = markup;
-    for (const script of template.content.querySelectorAll('script')) script.remove();
-    return [...template.content.children].filter(node => node.localName.includes('-'));
-  };
+  const elements = (markup: string) => inert(markup).filter(node => node.localName.includes('-'));
   const was = elements(original), now = elements(edited);
   if (!was.length || was.length !== now.length) return false;
   let applied = false;
@@ -57,7 +58,7 @@ export function applySetEdit(root: Element, original: string, edited: string): b
     const live = [...root.querySelectorAll(tag)][now.slice(0, index).filter(node => node.localName === tag).length];
     if (!live) return;
     const old = attributesOf(before), next = attributesOf(after);
-    for (const [name, value] of next) if (old.get(name) !== value && !/^on/i.test(name)) live.setAttribute(name, value);
+    for (const [name, value] of next) if (old.get(name) !== value) live.setAttribute(name, value);
     for (const name of old.keys()) if (!next.has(name)) live.removeAttribute(name);
     if (normalize(before.innerHTML) !== normalize(after.innerHTML) && !mapContent(before, after, live)) live.replaceChildren(...after.childNodes);
     applied = true;
@@ -133,27 +134,6 @@ function valueOf(raw: string | undefined, bound: boolean): string | null | undef
   return /^-?[\d.]+$/.test(value) ? value : undefined;
 }
 
-/**
- * The React, Solid, Svelte or Vue code of a component as the element's markup, for the preview (the owner,
- * 2026-11-28): the component's tags become its element's, its props attributes; handlers and anything that is
- * not a plain value are left out. Null when the code holds no component.
- */
-export function frameworkMarkup(code: string): string | null {
-  const open = /<(M?[A-Z][A-Za-z0-9]*)\b/.exec(code);
-  if (!open) return null;
-  const name = open[1]!;
-  const close = code.indexOf(`</${name}>`, open.index);
-  const selfClosing = /^<[A-Za-z0-9]+\b(?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*\/>/.exec(code.slice(open.index));
-  const source = selfClosing && (close < 0 || open.index + selfClosing[0].length <= close) ? selfClosing[0] : close < 0 ? null : code.slice(open.index, close + name.length + 3);
-  if (!source) return null;
-  const tag = /^<[A-Za-z0-9]+\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(\/?)>/.exec(source)!;
-  const attributes = attributesIn(tag[1]!);
-  const element = elementOf(name);
-  const inner = tag[2] ? '' : source.slice(tag[0].length, source.length - name.length - 3);
-  // The children are markup already (native elements, m-* components); className within them is class.
-  return `<${element}${attributes.length ? ` ${attributes.join(' ')}` : ''}>${inner.replace(/\bclassName=/g, 'class=')}</${element}>`;
-}
-
 /** A component tag's props, as its element's attributes. */
 function attributesIn(props: string): string[] {
   const attributes: string[] = [];
@@ -169,12 +149,12 @@ function attributesIn(props: string): string[] {
 }
 
 /**
- * Any framework's code with its component tags as elements: what a surface that rebuilds itself from its code
- * reads (SURFACE_EVENTS.EDIT). Handlers and values that are not plain are left out; Vue's template is unwrapped.
+ * The React, Solid, Svelte or Vue code with its component tags as elements, for the preview (the owner, 2026-11-28),
+ * and for a surface that rebuilds itself from its code (SURFACE_EVENTS.EDIT). Handlers and values that are not plain are left out; Vue's template is unwrapped.
  */
 export function componentMarkup(code: string): string {
   // The frameworks' slots (Vue's `<template #media>`, Svelte's `{#snippet media()}`): their content, in its place.
-  return code.replace(/<\/?template\b[^>]*>/g, '').replace(/\{#snippet [^}]*\}|\{\/snippet\}/g, '')
+  return code.replace(/<\/?template\b[^>]*>/g, '').replace(/\{#snippet [^}]*\}|\{\/snippet\}/g, '').replace(/\bclassName=/g, 'class=')
     .replace(/<(\/?)(M?[A-Z][A-Za-z0-9]*)\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(\/?)>/g, (_, closing: string, name: string, props: string, selfClosing: string) => {
       const element = elementOf(name);
       if (closing) return `</${element}>`;
