@@ -3,7 +3,7 @@
 // state's snippet in the code panel, with no console error and no failed response.
 // Custom and an unknown id are not part of this loop.
 import { chromium } from 'playwright';
-import { openSettings } from './panel-driver';
+import { openSettings, showCode } from './panel-driver';
 import { handleRequest } from '../server';
 import { componentCode, componentSlugs, components, initialComponentState, normalizeComponentState } from '../src/shared/components';
 import { addonSlugs, componentPlaygroundHref } from '../src/shared/addons';
@@ -259,7 +259,7 @@ try {
   // The framework tab opens the code view. The click is on the live preview, and the
   // code it checks is the vanilla panel.
   await frameworkChip('Factory').click();
-  await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+  await showCode(page, false);
   await favorite.click();
   await page.waitForFunction(() => {
     const selected = document.querySelector<HTMLElement & { checked?: boolean }>('m-switch[name="selected"]');
