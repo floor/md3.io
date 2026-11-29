@@ -255,6 +255,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   .property-note__figure:has(> .playground-group) { position: relative; height: 0; min-height: 100%; }
   .property-note__figure > .playground-group { height: 100%; grid-template-rows: minmax(0, 1fr); }
   .property-note__figure > .playground-group > .playground { height: 100%; box-sizing: border-box; overflow: hidden; padding-bottom: 24px; }
+  /* The FAB menu's is taller than its points (the owner, 2026-11-29): its menu opens whole inside it. */
+  .property-note__body:has(> .property-note__figure > .playground-group > .catalog-visual--fab-menu) { grid-auto-rows: minmax(304px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; left: 0; right: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
@@ -486,7 +488,6 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
 .property-app--refresh > m-list { width: 100%; }
 .playground > .property-app--refresh { height: 216px; }
-.playground > .property-app--search { height: 216px; }
 .property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 0; box-sizing: border-box; }
 .property-app--search > m-search { flex: none; }
 .property-app--search > m-list { margin-inline: -12px; }
@@ -502,6 +503,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app [data-for][hidden] { display: none; }
 /* An app without a device around it. */
 .playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
+/* Short enough to stand at its size in At a glance, as tall as its points. */
+.playground > .property-app--search { width: 360px; height: 184px; }
 .property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .property-app__lists > m-list { display: block; }
 .property-app--side, .property-app--tabs { display: flex; }

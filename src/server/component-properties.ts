@@ -915,7 +915,6 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   timepicker: { bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
   progress: { missing: ['The web component <code>&lt;m-progress&gt;</code> cannot hide the stop indicator; the JavaScript factory can, with <code>showStopIndicator: false</code>.'] },
   'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'], bugs: ['The headline shrinks and its text is cut when the destinations are taller than the drawer.'] },
-  tabs: { bugs: ['The element has no fixed row: its tabs always start 52dp in and scroll, where the factory can divide the row evenly.'] },
 };
 const knownIssues = (slug: string): string => {
   const issues = KNOWN_ISSUES[slug];

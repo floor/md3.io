@@ -2,7 +2,7 @@ import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, loadAssetManifest } from './src/server/assets';
-import { root, addonDocGroup, componentName, docGroups, docHref, docSlugs, guideGroup, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, FRAMEWORK_GUIDES, frameworkHref } from './src/server/content';
+import { root, componentName, docGroups, docHref, docSlugs, guideGroup, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, FRAMEWORK_GUIDES, frameworkHref } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
@@ -330,9 +330,7 @@ function sidebarEntries(groups: readonly { label: string; items: readonly { name
   return [
     // Docs' first group is its overview alone, under no header (as Components overview is).
     ...groups.flatMap((group, index) => [...(isDocs && index === 0 ? [] : [{ name: group.label }]), ...group.items]),
-    // Docs is the guides: a component's documentation is its Develop tab. Add-ons stay here
-    // while they are public without tabs of their own.
-    ...(isDocs && addonsPublic ? [{ name: addonDocGroup.label }, ...addonDocGroup.items] : []),
+    // Docs is the guides: a component's documentation is its Develop tab, an add-on's too (the owner, 2026-11-29).
   ];
 }
 /** Each rail destination's drawer rows, in the page, so resting on the rail fills the drawer at once. */
@@ -350,7 +348,7 @@ function railSections(): string {
   return railSectionsJson = JSON.stringify(sections).replaceAll('<', '\\u003c');
 }
 /** The reading order across sections, a cycle: the documentation, Styles, the Showcase, and back. */
-const documentationOrder = [...documentationGroups, ...(addonsPublic ? [addonDocGroup] : [])];
+const documentationOrder = [...documentationGroups];
 /** The components overview, then every component in the drawer's order: a loop. */
 const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
   // Each component's tabs in turn: "Button: Develop".

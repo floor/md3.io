@@ -2,7 +2,7 @@
 // (server.ts), in the background: until it answers, or when it can't, a release has no version number.
 export const RELEASES = [
   { id: 'latest', label: 'Latest', specifier: 'material', icon: 'verified' },
-  { id: 'next', label: 'Next', specifier: 'material@next', icon: 'science' },
+  { id: 'next', label: 'Preview', specifier: 'material@next', icon: 'science' },
 ] as const;
 
 const versions: Partial<Record<string, string>> = {};
