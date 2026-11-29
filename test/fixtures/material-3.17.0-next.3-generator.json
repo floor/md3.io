@@ -1,8 +1,8 @@
 {
-  "version": "3.17.0-next.2",
+  "version": "3.17.0-next.3",
   "repository": "https://github.com/floor/material",
-  "commit": "8b9a65eaa156e1269904c8d95e3deea7ec26c41b",
+  "commit": "f55bc25a99eb918e56e0f2ac3212052d71fdb171",
   "path": "scripts/generate-themes.ts",
   "sha256": "daa0d0882a3c788eeb3d7907b2c48dd5455fcc39dc6f60375b18ab3fc7596768",
-  "license": "material-3.17.0-next.2-LICENSE.txt"
+  "license": "material-3.17.0-next.3-LICENSE.txt"
 }
