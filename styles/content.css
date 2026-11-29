@@ -590,6 +590,11 @@ pre.doc-install__command[data-package-manager="bun"],
 .code-block__copy[data-state="copied"] svg { fill: currentColor; }
 .code-block__copy[data-state="failed"] { color: var(--mtrl-sys-color-error, #b3261e); }
 .doc-example__panel .code-block > pre { margin-bottom: 0; }
+/* Under a framework's label, the button sits in the panel's corner, beside the label (the owner, 2026-11-29). */
+.doc-example__panel { position: relative; }
+.doc-example__panel > .code-block { position: static; }
+.doc-example__panel > .code-block > .code-block__copy.mtrl-icon-button { top: 6px; right: 6px; }
+@media (hover: hover) { .doc-example__panel:hover > .code-block > .code-block__copy { opacity: 1; } }
 
 /* The code blocks in vlist.io's code font (tokens.css). */
 .md pre, .md pre code, .playground__source, .playground__source code { font-family: var(--font-code); }
