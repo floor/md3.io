@@ -3,14 +3,14 @@
 // chooses, and its selection is what assistive technology reads) follows its selection: checked when done.
 import 'material/elements/css/list';
 import { defineList } from 'material/elements';
-import { checkboxMark } from '../../shared/list-checkbox';
+import { symbols } from '../../shared/icons';
 import 'material/elements/css/checkbox';
 import { defineCheckbox } from 'material/elements';
 
 const checkboxes = (list: Element & { values?: string[] }): void => {
   const done = new Set(list.values ?? []);
   for (const item of list.querySelectorAll<HTMLElement>('m-list-item[value]')) {
-    const icon = checkboxMark(done.has(item.getAttribute('value')!));
+    const icon = done.has(item.getAttribute('value')!) ? symbols.checkBox : symbols.checkBoxOutlineBlank;
     if (item.getAttribute('trailing-icon') !== icon) item.setAttribute('trailing-icon', icon);
   }
 };
