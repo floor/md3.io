@@ -144,13 +144,13 @@ try {
         return !!doc?.querySelector(':disabled, [aria-disabled="true"], [class*="--disabled"]');
       });
     }
-    await page.getByRole('tab', { name: 'Code', exact: true }).click();
+    await panel.showCode(page, true);
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const source = await page.evaluate(() => navigator.clipboard.readText());
     assert(source.includes(components[slug].factory) && source === await page.locator('#generated-code').textContent(), `${slug}: code copy is stale`);
     assert(await page.locator('#generated-code .hljs-keyword').count() > 0, `${slug}: no syntax highlighting`);
-    await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+    await panel.showCode(page, false);
     await reset();
     await page.setViewportSize({ width: 1440, height: 1080 });
     await panel.checkPlaygroundScroll(page, slug, 'fit');
@@ -183,9 +183,9 @@ try {
   const headingFits = async (where: string) => {
     const heading = await page.locator('.preview-heading').boundingBox();
     assert(heading, `${where}: the playground heading is not visible`);
-    // The view tabs are material's tab set (one host); the theme and mode moved to the
-    // site header, so the heading holds the tabs and the status dot.
-    for (const selector of ['m-tabs', '.preview-dot']) {
+    // Code is the heading's view toggle; keep its bounds and the status dot inside
+    // the toolbar after the view tabs were replaced.
+    for (const selector of ['#code-toggle', '.preview-dot']) {
       const box = await page.locator(`.preview-heading ${selector}`).boundingBox();
       assert(box && box.x >= heading.x - 0.5 && box.y >= heading.y - 0.5 && box.x + box.width <= heading.x + heading.width + 0.5 && box.y + box.height <= heading.y + heading.height + 0.5,
         `${where}: the toolbar control ${selector} at ${JSON.stringify(box)} is not inside the heading ${JSON.stringify(heading)}`);
