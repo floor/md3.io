@@ -150,7 +150,7 @@ const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
  */
 async function whenDrawn(figure: Element): Promise<void> {
   const until = performance.now() + DRAWN_WITHIN;
-  const components = () => [figure, ...figure.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName));
+  const components = () => [figure, ...figure.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-item$|^m-(radio|chip|tab)$/.test(node.localName));
   const drawn = (node: Element) => {
     if (customElements.get(node.localName)) return !!node.shadowRoot;
     return !!node.shadowRoot && [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(link => link.sheet);
