@@ -184,7 +184,7 @@ registerPage('site-content', (content, life) => {
   }
 
   // The Overview's property blocks (components/playground): their icon buttons, code view and own mode.
-  const blocks = content.querySelectorAll<HTMLElement>('.playground');
+  const blocks = content.querySelectorAll<HTMLElement>('.playground:not(.playground--material)');
   if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
     if (!life.active) return;
     for (const element of blocks) {

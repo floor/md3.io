@@ -57,7 +57,7 @@ registerPage('playground-material', (content, life) => {
     life.add(() => cancelAnimationFrame(frame));
   }
   // Settings opens the configuration as a side sheet beside the preview, and closes it.
-  const playground = content.querySelector<HTMLElement>('.playground');
+  const playground = content.querySelector<HTMLElement>('.playground.playground--material');
   const settingsToggle = content.querySelector<HTMLElement>('#settings-toggle');
   if (playground && settingsToggle) {
     // A toggle icon button: its own pressed state (aria-pressed) says whether the sheet is open.
