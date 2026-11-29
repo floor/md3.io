@@ -581,9 +581,10 @@ try {
       assert(await detailPane.locator('a[aria-current="page"]').getAttribute('href') === '/addons/avatar/', 'Avatar is current in the detail drawer');
       await dismissSectionList(page);
     }
-    await page.frameLocator('#preview').getByText('Ada Lovelace', { exact: true }).waitFor();
-    assert(await page.locator('.device__bar').count() === 0, 'Add-on playgrounds have no device chooser, like component playgrounds');
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Add-on playground fits the viewport');
+    // Avatar opens its Overview now: its live example is in the hero, not an iframe.
+    await page.locator('.component-hero__scene m-avatar:defined').getByText('Ada Lovelace', { exact: true }).waitFor();
+    assert(await page.locator('.device__bar').count() === 0, 'Add-on overviews have no device chooser');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Add-on overview fits the viewport');
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ animations: 'disabled', path: `${addonCaptures}/avatar-${width}.png` });
   }
