@@ -152,18 +152,23 @@ const near = (block: Element) => new Promise<void>(resolve => {
 
 /**
  * Once every component in a figure is drawn: server-rendered (its shadow root in the markup), its stylesheets
- * loaded; or defined, for one that is not. Then two frames, for a surface that places itself as it mounts.
+ * loaded; or defined, for one that is not. Then its size two frames running, for what places itself as it mounts.
  */
 async function whenDrawn(figure: Element): Promise<void> {
   const until = performance.now() + DRAWN_WITHIN;
-  const components = () => [figure, ...figure.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-item$|^m-(radio|chip|tab)$/.test(node.localName));
+  const components = () => [figure, ...figure.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab)$/.test(node.localName));
   const drawn = (node: Element) => {
     if (customElements.get(node.localName)) return !!node.shadowRoot;
     return !!node.shadowRoot && [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(link => link.sheet);
   };
   while (performance.now() < until && !components().every(drawn)) await nextFrame();
-  await nextFrame();
-  await nextFrame();
+  // And at its size: a component may still place its parts (a field's supporting text).
+  for (let still = 0, size = ''; still < 2 && performance.now() < until;) {
+    await nextFrame();
+    const { width, height } = figure.getBoundingClientRect(), now = `${Math.round(width)} ${Math.round(height)}`;
+    still = now === size ? still + 1 : 0;
+    size = now;
+  }
 }
 
 /**

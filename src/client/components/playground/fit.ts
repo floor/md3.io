@@ -21,7 +21,8 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
   const roomTall = block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   const scale = Math.min(natural.width > room && room > 0 ? room / natural.width : 1, natural.height > roomTall + 1 && roomTall > 0 ? roomTall / natural.height : 1);
-  if (scale < 1) content.style.zoom = String(Math.max(0.5, scale));
+  // Times the zoom its page gives it (a dialog's surface), which this one replaces.
+  if (scale < 1) content.style.zoom = String(Math.max(0.5, scale) * (parseFloat(getComputedStyle(content).zoom) || 1));
   return content;
 }
 
@@ -30,7 +31,7 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
  * their stylesheets have loaded. Any other figure waits for the playground's script (features.ts, withFit).
  */
 export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknown): void {
-  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-item$|^m-(radio|chip|tab)$/.test(node.localName));
+  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab)$/.test(node.localName));
   if (block.dataset.playgroundRenderer || !components.length || components.some(node => !node.shadowRoot)) return;
   const sheets = components.flatMap(node => [...node.shadowRoot!.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]);
   const look = () => {
