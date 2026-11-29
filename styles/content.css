@@ -491,7 +491,7 @@
 .doc-install__option:focus-visible, .doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 .doc-install__copy { font-family: inherit; }
 /* With a mouse the row is dense (the owner, 2026-11-29); touch keeps the 48px target. */
-@media (hover: hover) and (pointer: fine) { .doc-install__option, .doc-install__copy { min-height: 32px; } }
+@media (hover: hover) and (pointer: fine) { .doc-install__option, .doc-install__copy { min-height: 24px; padding-block: 0; } }
 .doc-install__release:not(.doc-install__release--default),
 :root[data-release="latest"] .doc-install__release[data-release="next"],
 :root[data-release="next"] .doc-install__release[data-release="latest"] { display: none; }
@@ -501,7 +501,7 @@ pre.doc-install__command { display: none; margin: 0; padding: 14px 18px; border:
 .doc-install__option[data-package-manager="bun"],
 :root[data-package-manager="npm"] .doc-install__option[data-package-manager="npm"],
 :root[data-package-manager="pnpm"] .doc-install__option[data-package-manager="pnpm"],
-:root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: var(--bg-card-hover); color: var(--text); }
+:root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 14%, transparent); color: var(--text); }
 :root[data-package-manager]:not([data-package-manager="bun"]) .doc-install__option[data-package-manager="bun"] { background: transparent; color: var(--text-dim); }
 pre.doc-install__command[data-package-manager="bun"],
 :root[data-package-manager="npm"] pre.doc-install__command[data-package-manager="npm"],
