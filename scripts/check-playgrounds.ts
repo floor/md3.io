@@ -74,8 +74,15 @@ try {
   await page.mouse.move(menuBox.x + menuBox.width / 2, menuBox.y + menuBox.height / 2);
   await page.waitForTimeout(300);
   assert(await view.locator('.playground__tool--framework').evaluate(node => getComputedStyle(node).opacity) === '1', 'the code view\'s buttons stay while its menu is open');
+  const flagged = () => medium.evaluate(node => node.hasAttribute('data-playground-menu'));
+  assert(await flagged(), 'the block knows its menu is open');
+  await page.keyboard.press('Escape');
+  await until(flagged, false, 'Escape closes the menu and clears the flag');
+  await view.locator('.playground__tool--framework').click();
+  await menu.waitFor();
   await menu.locator('[data-id="react"]').click();
   await until(() => page.evaluate(() => document.documentElement.dataset.framework), 'react', 'the choice is the site\'s framework');
+  await until(flagged, false, 'a choice closes the menu and clears the flag');
   assert((await view.locator('pre:visible').innerText()).includes("from 'material/react'"), 'the view shows React');
   assert(await view.locator('.playground__copy').count() === 1, 'the code view has its copy button');
   await view.locator('.playground__copy').click();

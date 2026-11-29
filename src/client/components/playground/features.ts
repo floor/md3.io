@@ -14,6 +14,7 @@ export interface Parts extends ElementComponent {
   cleanups: (() => void)[];
   tools: Partial<Record<'open' | 'code' | 'mode' | 'turn', IconButton>>;
   emit?: (event: string, data?: unknown) => void;
+  on?: (event: 'code', handler: (data: { shown: boolean }) => void) => unknown;
 }
 
 /** Takes over the server-rendered block (render.ts): the component's element is the existing one. */
@@ -363,7 +364,10 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
   const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end', dense: true } as never);
   // The menu may open outside the block: the pointer leaves the block to reach it.
   menu.on?.('open', () => component.element.setAttribute('data-playground-menu', ''));
-  menu.on?.('close', () => component.element.removeAttribute('data-playground-menu'));
+  const closed = () => component.element.removeAttribute('data-playground-menu');
+  menu.on?.('close', closed);
+  // The code view hidden, its menu goes with it.
+  component.on?.('code', ({ shown }) => { if (!shown) menu.close(); });
   const show = () => {
     const id = current();
     button.icon.setIcon(logos.get(id)?.svg ?? '');
@@ -376,7 +380,7 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
     framework.set(id);
   });
   show();
-  component.cleanups.push(framework.subscribe(show), () => { menu.destroy(); button.destroy(); });
+  component.cleanups.push(framework.subscribe(show), () => { menu.destroy(); closed(); button.destroy(); });
   return component;
 };
 
