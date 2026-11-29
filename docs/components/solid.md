@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-09-30
+updated: 2026-11-29
 status: published
 ---
 
@@ -141,6 +141,22 @@ export function DeleteDraft() {
   );
 }
 ```
+
+## Known issue: names in forms
+
+A control mounted in the browser with a `name` is left out of its form's data, and one given a `form`
+attribute is not tied to that form. It affects `material/solid` in every release since 3.0.0, the 3.17.0
+previews included; server-rendered Solid is not affected, nor are the other frameworks. A fix is planned for
+3.16.16. Until then, pass them as attributes:
+
+```tsx
+import { TextField } from 'material/solid';
+
+// @ts-expect-error: the component's types do not have attr:name yet.
+export const Email = () => <TextField label="Email" attr:name="email" />;
+```
+
+A control outside its form takes `attr:form` as well, with the form's id.
 
 ## Refs
 
