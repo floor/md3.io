@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-19
+updated: 2026-11-29
 status: published
 ---
 
@@ -113,7 +113,12 @@ first paint and the upgrade.
 - **An open overlay appears at upgrade.** A dialog rendered with `open` shows when its script
   runs, not at first paint. It moves nothing when it does.
 - **Size, not behaviour.** Before upgrade an element looks right but does nothing: it ignores
-  clicks, and a form submitted before then doesn't include its value.
+  clicks.
+- **What a person does first is lost.** On a page drawn with declarative shadow DOM, upgrading
+  replaces what is inside an element: focus, typed text and checked boxes are lost. Measured on
+  3.16.13 and 3.17.0-next.2, in Chromium, Firefox and WebKit.
+- **A form sent before the script has no values** for `material`'s text fields and checkboxes, not
+  even their defaults.
 
 ## Per framework
 
