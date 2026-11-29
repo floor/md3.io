@@ -156,6 +156,18 @@ try {
       await frame.getByRole('button', { name: 'Open dialog' }).click();
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();
       await page.screenshot({ path: `${output}/dialog-open.png`, fullPage: true, animations: 'disabled' });
+      // The centred dialog can start below the fold. Wheel over the visible preview,
+      // as a person does: Playwright's automatic scroll does not cross this frame.
+      const previewBounds = await page.locator('#preview').boundingBox();
+      assert(previewBounds, 'Dialog preview is not visible');
+      const visibleTop = Math.max(0, previewBounds.y);
+      const visibleBottom = Math.min(page.viewportSize()!.height, previewBounds.y + previewBounds.height);
+      assert(visibleBottom > visibleTop, 'Dialog preview is outside the viewport');
+      await page.mouse.move(previewBounds.x + previewBounds.width / 2, (visibleTop + visibleBottom) / 2);
+      const beforeWheel = await page.evaluate(() => scrollY);
+      await page.mouse.wheel(0, 500);
+      await page.waitForFunction(before => scrollY > before, beforeWheel);
+      assert(await page.evaluate(() => scrollY) > beforeWheel, 'Wheel over the open dialog did not scroll the page');
       await frame.getByRole('button', { name: 'Save', exact: true }).click();
       await page.waitForFunction(() => !document.querySelector<HTMLInputElement>('#configuration [name="open"]')?.checked);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor({ state: 'hidden' });
