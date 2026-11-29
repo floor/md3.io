@@ -193,14 +193,14 @@ try {
     await page.evaluate(() => scrollTo(0, 0));
     await panel.leaveRail(page);
     if (await page.locator('.site-rail-drawer[data-open]').count()) await page.screenshot({ path: `${output}/${slug}-rail-drawer-open.png` });
-    await page.getByRole('tab', { name: 'Code', exact: true }).click();
+    await panel.showCode(page, true);
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const source = await page.evaluate(() => navigator.clipboard.readText());
     assert(source.includes(components[slug].factory) && source === await page.locator('#generated-code').textContent(), `${slug}: copied code is stale`);
     new Bun.Transpiler({ loader: 'js' }).transformSync(source);
     assert(await page.locator('#generated-code .hljs-keyword').count() > 0, `${slug}: no syntax highlighting`);
-    await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+    await panel.showCode(page, false);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await panel.checkPlaygroundScroll(page, slug, 'fit');
     await page.setViewportSize({ width: 1280, height: 640 });
