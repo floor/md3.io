@@ -9,7 +9,11 @@
 .matrix-eyebrow { margin: 0 0 8px; font: 500 12px/16px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
 .matrix-masthead h1 { margin: 0 0 12px; font: 400 clamp(32px, 4.5vw, 52px)/1.12 var(--font-sans); letter-spacing: -0.5px; }
 .matrix-lede { max-width: 68ch; margin: 0 0 12px; font-size: var(--fs-md); line-height: 1.6; color: var(--text-muted); }
-.matrix-facts { margin: 0 0 28px; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+.matrix-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; margin: 0 0 28px; }
+.matrix-facts div { display: grid; gap: 2px; align-content: start; }
+.matrix-facts dt { font: 500 12px/16px var(--font-sans); letter-spacing: 0.3px; color: var(--text-muted); }
+.matrix-facts dd { display: grid; margin: 0; font-size: 16px; line-height: 24px; }
+.matrix-facts .matrix-muted { line-height: 16px; }
 
 /* Summary cards, one per browser */
 .matrix-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -18,10 +22,10 @@
 .matrix-card__browser { font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .matrix-card__score { margin-top: 8px !important; font-size: 16px; }
 .matrix-card__score strong { font-weight: 500; }
-.matrix-card__percent { margin: 4px 0 12px !important; font: 400 36px/44px var(--font-sans); }
+.matrix-card__percent { margin: 4px 0 12px !important; font: 400 57px/64px var(--font-sans); letter-spacing: -0.25px; }
 .matrix-card m-progress { display: block; width: 100%; }
 .matrix-card__rest { margin-top: 12px !important; font-size: 13px; color: var(--text-muted); }
-.matrix-card::part(card), .matrix-card .mtrl-card { padding: 20px; }
+.matrix-card::part(card), .matrix-card .mtrl-card { padding: 8px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 
 /* Caution line */
 .matrix-caution { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 12px 16px; border-radius: 12px; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); font-size: 14px; line-height: 1.5; }
@@ -129,13 +133,13 @@
 /* The index, as the Components page: each card's stage shows the component's scores against both references. */
 .matrix-index .matrix-facts, .matrix-index .matrix-summary, .matrix-index .matrix-caution { margin-inline: 0; }
 .matrix-index .matrix-summary { margin-top: 8px; }
-.matrix-stage { display: grid; align-content: center; gap: 20px; min-height: 200px; box-sizing: border-box; padding: 28px 32px; }
+.matrix-index .matrix-component-card { min-height: 0; }
+.matrix-stage { display: grid; align-content: start; gap: 24px; box-sizing: border-box; padding: 24px 24px 8px; }
 .matrix-stage__ref { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
 .matrix-stage__label { font: 500 13px/18px var(--font-sans); color: var(--text-muted); }
 .matrix-stage__percent { font: 400 32px/36px var(--font-sans); color: var(--text); }
-.matrix-stage__ref m-progress { grid-column: 1 / -1; display: block; width: 100%; }
-.matrix-stage__ref .matrix-ticks { grid-column: 1 / -1; }
-.matrix-stage__ref .matrix-ticks__label { display: none; }
+.matrix-strip { grid-column: 1 / -1; display: flex; gap: 2px; height: 12px; }
+.matrix-strip .matrix-tick { flex: 1 1 0; min-width: 0; width: auto; height: 100%; }
 /* "Specs" is longer than "Components": a step smaller, so it fits its tile. */
 .specs-hero .page-hero__text h1 { font-size: clamp(40px, 15.5cqi, 104px); }
 
@@ -153,8 +157,11 @@
 .md .matrix li.matrix-row { margin: 0; }
 .md .matrix .matrix-detail { margin: 0; }
 .matrix-stage__count { display: block; font-weight: 400; font-size: 12px; }
-.matrix-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 24px; font-size: 13px; color: var(--text-muted); }
-.matrix-legend .matrix-tick { display: inline-block; vertical-align: middle; }
+.matrix-legend { margin: 0 0 24px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.matrix-legend p { margin: 0 0 4px; }
+.matrix-legend ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.matrix-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.md .matrix dl.matrix-facts { margin: 0 0 24px; padding: 0; }
 
 /* Under the tabs, the matrix's own heading and facts. */
 .specs-tab-page .matrix-list-title { margin: 0 0 8px; font: 400 28px/36px var(--font-sans); }

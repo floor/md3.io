@@ -159,9 +159,26 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
     + `<p class="matrix-card__percent">${percent}%</p>${m('progress', { variant: 'linear', value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` })}`
     + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p>`);
 }).join('')}</div>`;
-const facts = (matrix: Matrix, rows: Row[], components: number) => `<p class="matrix-facts">References: <a class="text-link" href="${escape(matrix.references.spec.url)}">m3.material.io</a> (read ${date(matrix.references.spec.read)}) and <a class="text-link" href="${escape(matrix.references.compose.url)}">Compose Material 3 ${escape(matrix.references.compose.version)}</a> (${date(matrix.references.compose.date)}) · material ${escape(matrix.material)} · measured ${date(matrix.measured)} · ${rows.length} properties${components > 1 ? ` in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ' (the bottom app bar under Toolbar)' : ''}` : ''}</p>`;
+const facts = (matrix: Matrix, rows: Row[], components: number) => {
+  const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
+  return `<dl class="matrix-facts">`
+    + fact('Specification', `<a class="text-link" href="${escape(matrix.references.spec.url)}">m3.material.io</a>`, `read ${date(matrix.references.spec.read)}`)
+    + fact('Compose', `<a class="text-link" href="${escape(matrix.references.compose.url)}">Material 3 ${escape(matrix.references.compose.version)}</a>`, date(matrix.references.compose.date))
+    + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
+    + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
+    + `</dl>`;
+};
 
-const LEGEND = `<p class="matrix-legend">Each card's strip has one mark per property: <i class="matrix-tick matrix-tick--match"></i> matches, <i class="matrix-tick matrix-tick--drift"></i> drifts, <i class="matrix-tick matrix-tick--no-value"></i> the reference gives no value. The specification states few per-state values, so its strips are mostly grey.</p>`;
+const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per property:</p><ul>${([['match', 'matches the reference'], ['drift', 'drifts from it'], ['no-value', 'the reference gives no value']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
+
+/** A card's coverage: "6 of 63 Compose tokens measured". */
+const cardCoverage = (count: CoverageCount | null) => count && count.coveragePercent !== null
+  ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose tokens measured</p>` : '';
+
+/** A card's strip: one mark per property, the matches first, then the drifts, then the properties with no value. */
+const ORDER: Status[] = ['match', 'drift', 'no-value'];
+const strip = (rows: Row[], ref: Ref) =>
+  `<span class="matrix-strip" role="img" aria-label="Against ${REF[ref]}: ${tally(rows, ref).match} of ${rows.length} match">${[...rows].sort((a, b) => ORDER.indexOf(a.status[ref]) - ORDER.indexOf(b.status[ref])).map(row => `<i class="matrix-tick matrix-tick--${row.status[ref]}"></i>`).join('')}</span>`;
 
 /** The matrix's index, as the Components page: the hero, then a card per component in its category, its
  *  stage the component's scores against each reference. */
@@ -177,11 +194,11 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
       const percent = percentOf(component.properties, ref);
       const t = tally(component.properties, ref);
       return `<div class="matrix-stage__ref"><span class="matrix-stage__label">vs ${REF[ref]}<span class="matrix-stage__count">${t.match} of ${t.match + t.drift}${t.drift ? ` · ${t.drift} drift` : ''}</span></span><span class="matrix-stage__percent">${percent === null ? '—' : `${percent}%`}</span>`
-        + `${m('progress', { variant: 'linear', value: percent ?? 0, max: 100, 'aria-label': `${component.name} against ${REF[ref]}: ${percent ?? 0}% match` })}${ticks(component.properties, ref)}</div>`;
+        + `${strip(component.properties, ref)}</div>`;
     }).join('')}</div>`;
     const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3>`
       + `<p>${component.properties.length} properties · ${drift ? `${drift} drift` : 'no drift'}${noValue ? ` · ${noValue} with no value in either reference` : ''}</p>`
-      + coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage matrix-coverage--card')
+      + cardCoverage(componentCoverage(loadCoverage(matrix.material), component.id))
       + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: properties`)}"><span class="mtrl-button__text">Properties</span></a>`
       + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
     return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, stage + body);
