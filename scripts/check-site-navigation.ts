@@ -261,7 +261,7 @@ try {
   for (const slug of ['colorpicker', 'form']) {
     const response = await page.request.get(url(`/docs/components/${slug}/?ref=legacy`), { maxRedirects: 0 });
     assert.equal(response.status(), 301);
-    assert.equal(response.headers()['location'], `/docs/addons/${slug}/?ref=legacy`);
+    assert.equal(response.headers()['location'], `/addons/${slug}/develop/?ref=legacy`);
   }
 
   const railCaptures = resolve(output, 'drawer-pane');
