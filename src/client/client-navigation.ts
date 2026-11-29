@@ -245,9 +245,8 @@ function keepTabs(scrolled: number) {
   const stuck = Math.max(0, natural - stickyTop);
   const current = tabs.querySelector('[aria-current="page"]');
   const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.navigation-tabs__tab');
-  // The hero glides away (the owner, 2026-11-27) with the tabs' own motion (2026-11-28): their indicator's
-  // 450ms and emphasized-decelerate curve. A reduced-motion setting makes it a jump.
-  if (beyondOverview) glideTo(stuck);
+  // The hero glides away (the owner, 2026-11-27); a reduced-motion setting makes it a jump.
+  if (beyondOverview) scrollTo({ left: 0, top: stuck, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   else scrollTo({ left: 0, top: Math.min(scrolled, stuck), behavior: 'instant' });
   status.textContent = document.title;
 }
@@ -441,31 +440,4 @@ if (shell && content && layout) {
       void navigate(url, positions.get(key()), () => {});
     });
   }
-}
-
-// The navigation tabs' indicator motion (navigation-tabs.css): 450ms, cubic-bezier(0.05, 0.7, 0.1, 1).
-const GLIDE_MS = 450;
-/** cubic-bezier(0.05, 0.7, 0.1, 1) at time t: x(s) solved for s by bisection, then y(s). */
-const emphasizedDecelerate = (t: number): number => {
-  const curve = (a: number, b: number, s: number) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
-  let low = 0, high = 1;
-  for (let step = 0; step < 24; step++) { const mid = (low + high) / 2; if (curve(0.05, 0.1, mid) < t) low = mid; else high = mid; }
-  return curve(0.7, 1, (low + high) / 2);
-};
-let glide = 0;
-/** Scrolls the window to `top` with the tabs' motion; a reduced-motion setting, or a wheel or touch, ends it. */
-function glideTo(top: number): void {
-  cancelAnimationFrame(glide);
-  const from = scrollY;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(top - from) < 1) { scrollTo({ left: 0, top, behavior: 'instant' }); return; }
-  const start = performance.now();
-  const stop = () => { cancelAnimationFrame(glide); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
-  addEventListener('wheel', stop, { passive: true, once: true });
-  addEventListener('touchstart', stop, { passive: true, once: true });
-  const frame = (now: number) => {
-    const t = Math.min(1, (now - start) / GLIDE_MS);
-    scrollTo({ left: 0, top: from + (top - from) * emphasizedDecelerate(t), behavior: 'instant' });
-    if (t < 1) glide = requestAnimationFrame(frame); else stop();
-  };
-  glide = requestAnimationFrame(frame);
 }
