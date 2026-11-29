@@ -231,8 +231,9 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
       const row = element.querySelector<HTMLElement>(`[data-id="${openFor}"]`);
       if (row) {
         row.setAttribute('aria-expanded', 'true');
+        // Beside its item, moved up where it would run off the figure's bottom.
         const r = rect(row), m = rect(element), b = box;
-        Object.assign(inner.element.style, { position: 'absolute', left: `${m.right - b.left + 4}px`, top: `${r.top - b.top - 8}px`, right: 'auto', bottom: 'auto', transform: 'none' });
+        Object.assign(inner.element.style, { position: 'absolute', left: `${m.right - b.left + 4}px`, top: `${Math.max(0, Math.min(r.top - b.top - 8, b.bottom - b.top - inner.element.offsetHeight))}px`, right: 'auto', bottom: 'auto', transform: 'none' });
       }
     }
   };
