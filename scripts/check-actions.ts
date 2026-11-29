@@ -127,9 +127,10 @@ try {
   const shown = frame.locator('#stage [role="menuitem"]');
   assert(await shown.count() === 3, `fab-menu: the list shows ${await shown.count()} items, not 3`);
   await page.waitForTimeout(600);
-  const boxes = await shown.evaluateAll(items => items.map(item => { const r = item.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, right: Math.round(r.right), height: r.height }; }));
+  const boxes = await shown.evaluateAll(items => items.map(item => { const r = item.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: Math.round(r.left), right: Math.round(r.right), height: r.height }; }));
+  const fabEdge = await fabButton.evaluate(button => { const r = button.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right) }; });
   assert(boxes.every(box => box.height >= 48), `fab-menu: an item is shorter than its 56dp target: ${JSON.stringify(boxes)}`);
-  assert(boxes.every(box => box.right === boxes[0]!.right), `fab-menu: the items are not end-aligned: ${JSON.stringify(boxes)}`);
+  assert(boxes.every(box => box.right === fabEdge.right) || boxes.every(box => box.left === fabEdge.left), `fab-menu: the items do not share the FAB's edge: ${JSON.stringify({ fabEdge, boxes })}`);
   assert(boxes.every((box, i) => i === 0 || box.top >= boxes[i - 1]!.bottom), `fab-menu: items overlap: ${JSON.stringify(boxes)}`);
   await page.screenshot({ animations: 'disabled', path: `${output}/fab-menu-open.png` });
   await page.keyboard.press('Escape');
