@@ -30,7 +30,7 @@
   <% (it.jsonLd || []).forEach(json => { %><script type="application/ld+json"><%~ json %></script>
   <% }); %>
   <link rel="preload" href="/fonts/GoogleSans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/GoogleSansCode-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/IoskeleyMono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/dist/css/<%= it.css %>.css" />
   <% if (it.isCatalog || it.heroScene) { %><style data-page-head><%~ it.catalogTokens %></style><script type="module" src="/dist/catalog.js"></script><% } %><% (it.panelStylesheets || []).forEach(href => { %><link rel="preload" as="style" href="<%= href %>"><% }); %>
   <% if (it.isExamples) { %><script type="module" src="/dist/examples.js"></script><% } %>
