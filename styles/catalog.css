@@ -474,10 +474,33 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   .property-note__figure .property-scene--divided { width: 420px; }
 }
 .playground .property-scene--divided { padding: 8px 0; overflow: hidden; }
+.property-form { display: grid; gap: 16px; padding-block: 8px; }
+.property-form > * { display: block; width: 100%; }
+.property-form--loading-indicator { justify-items: center; }
+.property-form--loading-indicator > * { width: auto; }
+.property-text-field, .property-select { width: 280px; max-width: 100%; }
+.playground :is(.property-text-field, .property-select, .property-search, .property-form) > :is(m-text-field, m-select, m-search) { display: block; width: 100%; }
+.property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
+.property-app--refresh > m-list { width: 100%; }
+.playground > .property-app--refresh { height: 300px; }
+.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 0; box-sizing: border-box; }
+.property-app--search > m-search { flex: none; }
+.property-app--search > m-list { margin-inline: -12px; }
+.property-app--snack > m-list { display: block; }
+.property-app--snack > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
+.catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
+.catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }
 .property-divider m-list, .property-scene--divided m-list { display: block; }
 .property-app [data-for][hidden] { display: none; }
+/* A tall figure at a glance takes more room than its points. */
+@media (min-width: 900px) {
+  .property-note__figure .playground:is(.catalog-visual--text-field, .catalog-visual--select, .catalog-visual--search, .catalog-visual--loading-indicator, .catalog-visual--timepicker, .catalog-visual--datepicker, .catalog-visual--side-sheet) { min-height: 360px; }
+  .property-note__figure .playground.catalog-visual--dialog { min-height: 460px; }
+}
 /* An app without a device around it. */
 .playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
 .property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }

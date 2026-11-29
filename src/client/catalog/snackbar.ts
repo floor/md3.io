@@ -7,7 +7,7 @@ import createSnackbar, { type SnackbarConfig } from 'material/components/snackba
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
-import { define as defineNavigationBar } from './navigation-bar';
+import { SURFACE_EVENTS } from '../components/playground/constants';
 
 const config: SnackbarConfig = { message: 'Couldn’t send photo. Retrying in 5 seconds.', action: 'Retry', position: 'center', duration: 'indefinite' };
 
@@ -44,6 +44,7 @@ const inPlace = (snackbarConfig: SnackbarConfig, section = false) => () => {
     if (!button || !element.contains(button)) return;
     event.stopPropagation();
     show(false);
+    if (button.matches('.mtrl-snackbar__action, .mtrl-snackbar__action *')) host.dispatchEvent(new CustomEvent('catalog-snackbar-action', { bubbles: true, composed: true }));
   };
   host.append(element);
   if (section) {
@@ -57,10 +58,34 @@ const inPlace = (snackbarConfig: SnackbarConfig, section = false) => () => {
   return { element: host, destroy: () => { host.removeEventListener('click', onPress, true); snackbar.destroy(); } };
 };
 
-export const define = (): void => {
-  for (const [suffix, snackbarConfig] of Object.entries(SNACKBAR_PROPERTIES)) surface(`md3-catalog-snackbar-${suffix}`, ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], inPlace(snackbarConfig, suffix !== 'glance'));
+export const define = (visual?: Element): void | (() => void) => {
+  for (const [suffix, snackbarConfig] of Object.entries(SNACKBAR_PROPERTIES)) surface(`md3-catalog-snackbar-${suffix}`, ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], inPlace(snackbarConfig, true));
   defineCard();
-  defineNavigationBar();
+  // A mail app (component-properties.ts): a message chosen is archived and the snackbar shows; Undo brings back the
+  // last one. The page loads with one just archived.
+  const scene = visual?.querySelector<HTMLElement>('.property-app--snack'), list = scene?.querySelector('m-list');
+  if (!scene || !list) return;
+  void import('./list').then(listScene => listScene.define());
+  const loaded = scene.querySelector<HTMLTemplateElement>('template[data-archived]')?.content.firstElementChild?.cloneNode(true) as Element | undefined;
+  let archived: { item: Element; before: Element | null } | undefined = loaded && { item: loaded, before: list.children[1] ?? null };
+  const onActivate = (event: Event) => {
+    const value = (event as CustomEvent<{ value: string }>).detail?.value;
+    const item = [...list.children].find(child => child.getAttribute('value') === value);
+    if (!item) return;
+    // A row acts here; it is not a choice that stays.
+    event.preventDefault();
+    archived = { item, before: item.nextElementSibling };
+    item.remove();
+    scene.querySelector('md3-catalog-snackbar-glance')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+  };
+  const onUndo = () => {
+    if (!archived) return;
+    list.insertBefore(archived.item, archived.before?.parentElement === list ? archived.before : null);
+    archived = undefined;
+  };
+  list.addEventListener('activate', onActivate);
+  scene.addEventListener('catalog-snackbar-action', onUndo);
+  return () => { list.removeEventListener('activate', onActivate); scene.removeEventListener('catalog-snackbar-action', onUndo); };
 };
 const defineCard = (): void => surface('md3-catalog-snackbar', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar'], () => {
   const host = document.createElement('div');

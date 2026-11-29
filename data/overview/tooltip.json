@@ -1,0 +1,82 @@
+{
+  "component": "tooltip",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "rich tooltip",
+    "content": {
+      "template": "tooltip",
+      "surface": "variant-rich",
+      "target": {
+        "icon": "settings",
+        "ariaLabel": "Upload settings",
+        "variant": "tonal"
+      },
+      "text": "Photos upload in full quality. Change it any time in Settings.",
+      "variant": "rich",
+      "position": "top"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "notifications' tooltip",
+    "content": {
+      "template": "tooltip-corner",
+      "surface": "glance",
+      "target": {
+        "icon": "notifications",
+        "ariaLabel": "Notifications",
+        "variant": "standard"
+      },
+      "text": "Notifications",
+      "variant": "plain",
+      "position": "bottom"
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Plain, a short label for an icon button; or rich, a few lines about a feature.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "plain",
+          "name": "Plain",
+          "content": {
+            "template": "tooltip",
+            "surface": "variant-plain",
+            "target": {
+              "icon": "playlistAdd",
+              "ariaLabel": "Add to playlist",
+              "variant": "tonal"
+            },
+            "text": "Add to playlist",
+            "variant": "plain",
+            "position": "top"
+          }
+        },
+        {
+          "label": "rich",
+          "name": "Rich",
+          "content": {
+            "template": "tooltip",
+            "surface": "variant-rich",
+            "target": {
+              "icon": "settings",
+              "ariaLabel": "Upload settings",
+              "variant": "tonal"
+            },
+            "text": "Photos upload in full quality. Change it any time in Settings.",
+            "variant": "rich",
+            "position": "top"
+          }
+        }
+      ]
+    }
+  ]
+}

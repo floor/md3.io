@@ -258,13 +258,13 @@
     {
       "key": "selection",
       "title": "Selection",
-      "text": "One mode per list: items that act, a single choice, or several.",
+      "text": "One mode per list: rows to read, a single choice, or several.",
       "layout": "stage",
       "set": true,
       "values": [
         {
           "label": "none",
-          "name": "Single action: each item one target",
+          "name": "None: rows to read",
           "content": {
             "template": "field",
             "variant": "segmented",

@@ -42,8 +42,10 @@ const shownOpen = (): (() => void) | void => {
   return () => { for (const cleanup of cleanups) cleanup(); };
 };
 
-export const define = (): void | (() => void) => {
+export const define = (visual?: Element): void | (() => void) => {
   defineSearch();
+  // A figure's scene may hold one.
+  if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
   // Once the searches have built their views.
   let cleanup: (() => void) | void;
   let active = true;

@@ -1,34 +1,168 @@
 {
   "component": "side-sheet",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "screen",
+      "width": 560,
+      "height": 360
+    },
+    "name": "shop's side sheet",
+    "tools": {
+      "open": "filterList"
+    },
+    "content": {
+      "template": "shop-side-sheet",
+      "position": "end"
+    },
+    "config": {
+      "title": "Filters",
+      "width": 220,
+      "position": "end"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "screen",
+      "width": 520,
+      "height": 340
+    },
+    "name": "shop's modal side sheet",
+    "tools": {
+      "open": "filterList"
+    },
+    "content": {
+      "template": "shop-side-sheet",
+      "position": "end",
+      "modal": true
+    },
+    "config": {
+      "title": "Filters",
+      "width": 220,
+      "variant": "modal",
+      "position": "end"
+    }
+  },
   "groups": [
     {
-      "key": "variant", "title": "Variant", "text": "Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.",
-      "layout": "screen", "row": true, "tools": { "open": "filterList" },
+      "key": "variant",
+      "title": "Variant",
+      "text": "Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.",
+      "layout": "screen",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
       "values": [
-        { "label": "standard", "name": "Standard", "content": { "template": "shop-side-sheet", "position": "end" },
-          "config": { "title": "Filters", "width": 220, "position": "end" } },
-        { "label": "modal", "name": "Modal, over a scrim", "content": { "template": "shop-side-sheet", "position": "end", "modal": true },
-          "config": { "title": "Filters", "width": 220, "variant": "modal", "position": "end" } }
+        {
+          "label": "standard",
+          "name": "Standard",
+          "content": {
+            "template": "shop-side-sheet",
+            "position": "end"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end"
+          }
+        },
+        {
+          "label": "modal",
+          "name": "Modal, over a scrim",
+          "content": {
+            "template": "shop-side-sheet",
+            "position": "end",
+            "modal": true
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "variant": "modal",
+            "position": "end"
+          }
+        }
       ]
     },
     {
-      "key": "position", "title": "Position", "text": "The edge it docks to, in the reading direction: the end, or the start.",
-      "layout": "screen", "row": true, "tools": { "open": "filterList" },
+      "key": "position",
+      "title": "Position",
+      "text": "The edge it docks to, in the reading direction: the end, or the start.",
+      "layout": "screen",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
       "values": [
-        { "label": "end", "name": "End", "content": { "template": "shop-side-sheet", "position": "end" },
-          "config": { "title": "Filters", "width": 220, "position": "end" } },
-        { "label": "start", "name": "Start", "content": { "template": "shop-side-sheet", "position": "start" },
-          "config": { "title": "Filters", "width": 220, "position": "start" } }
+        {
+          "label": "end",
+          "name": "End",
+          "content": {
+            "template": "shop-side-sheet",
+            "position": "end"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end"
+          }
+        },
+        {
+          "label": "start",
+          "name": "Start",
+          "content": {
+            "template": "shop-side-sheet",
+            "position": "start"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "start"
+          }
+        }
       ]
     },
     {
-      "key": "close", "title": "Close button", "text": "A close button in its header, or none where the sheet stays open.",
-      "layout": "screen", "row": true, "tools": { "open": "filterList" },
+      "key": "close",
+      "title": "Close button",
+      "text": "A close button in its header, or none where the sheet stays open.",
+      "layout": "screen",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
       "values": [
-        { "label": "on", "name": "With a close button", "content": { "template": "shop-side-sheet", "position": "end" },
-          "config": { "title": "Filters", "width": 220, "position": "end" } },
-        { "label": "off", "name": "Without", "content": { "template": "shop-side-sheet", "position": "end", "closeButton": false },
-          "config": { "title": "Filters", "width": 220, "position": "end", "closeButton": false } }
+        {
+          "label": "on",
+          "name": "With a close button",
+          "content": {
+            "template": "shop-side-sheet",
+            "position": "end"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end"
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without",
+          "content": {
+            "template": "shop-side-sheet",
+            "position": "end",
+            "closeButton": false
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end",
+            "closeButton": false
+          }
+        }
       ]
     }
   ]

@@ -7,6 +7,7 @@ import type { SnackbarConfig } from 'material/components/snackbar';
 // action and close button, and the queue never holds it back.
 export const SNACKBAR_PROPERTIES: Record<string, SnackbarConfig> = {
   glance: { message: 'Email archived', action: 'Undo' },
+  'content-hero': { message: 'Photo saved to your album', action: 'View' },
   'content-message': { message: 'Photo saved' },
   'content-action': { message: 'Email archived', action: 'Undo' },
   'content-close': { message: 'Connected to Wi-Fi', dismissible: true, closeLabel: 'Dismiss' },

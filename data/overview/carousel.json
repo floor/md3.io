@@ -10,8 +10,14 @@
       "layout": "multi-browse",
       "gap": 8,
       "padding": 0,
-      "count": 5,
-      "itemWidth": 280
+      "itemWidth": 280,
+      "photos": [
+        392,
+        685,
+        110,
+        296,
+        588
+      ]
     }
   },
   "glance": {
@@ -24,8 +30,15 @@
       "layout": "multi-browse",
       "gap": 8,
       "padding": 0,
-      "count": 6,
-      "itemWidth": 200
+      "itemWidth": 200,
+      "photos": [
+        703,
+        984,
+        247,
+        670,
+        129,
+        65
+      ]
     }
   },
   "groups": [
@@ -44,7 +57,15 @@
             "layout": "multi-browse",
             "gap": 8,
             "padding": 0,
-            "itemWidth": 280
+            "itemWidth": 280,
+            "photos": [
+              106,
+              674,
+              82,
+              882,
+              803,
+              790
+            ]
           }
         }
       ]

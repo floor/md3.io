@@ -1,0 +1,137 @@
+{
+  "component": "datepicker",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "date range picker",
+    "content": {
+      "template": "picker",
+      "surface": "selection-range",
+      "label": "Select dates",
+      "variant": "modal",
+      "selectionMode": "range"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "date entry",
+    "content": {
+      "template": "picker",
+      "surface": "variant-modal-input",
+      "label": "Select date",
+      "variant": "modal-input"
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "The form: inline under the field, a dialog, or a dialog opened on date entry.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "docked",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "variant-docked",
+            "variant": "docked"
+          }
+        },
+        {
+          "label": "modal",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "variant-modal",
+            "variant": "modal"
+          }
+        },
+        {
+          "label": "modal-input",
+          "name": "Modal input",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "variant-modal-input",
+            "variant": "modal-input"
+          }
+        }
+      ]
+    },
+    {
+      "key": "selection",
+      "title": "Selection",
+      "text": "One date, or a start and an end.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "single",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "selection-single",
+            "variant": "modal"
+          }
+        },
+        {
+          "label": "range",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "selection-range",
+            "variant": "modal",
+            "selectionMode": "range"
+          }
+        }
+      ]
+    },
+    {
+      "key": "view",
+      "title": "Initial view",
+      "text": "The calendar opens on the days, the months or the years.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "day",
+          "name": "Days",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "view-day",
+            "variant": "modal",
+            "initialView": "day"
+          }
+        },
+        {
+          "label": "month",
+          "name": "Months",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "view-month",
+            "variant": "modal",
+            "initialView": "month"
+          }
+        },
+        {
+          "label": "year",
+          "name": "Years",
+          "content": {
+            "template": "picker",
+            "label": "Select date",
+            "surface": "view-year",
+            "variant": "modal",
+            "initialView": "year"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import { nameIcons } from '../shared/icon-code';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
 import { serverRender } from './server-render';
-import { carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
+import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
 import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
@@ -60,53 +60,6 @@ export interface PropertySection {
 }
 
 // The button family, the overlays and the app bar: data/overview.
-
-// The pickers are dialogs: each value is the real picker shown open in place, a catalog surface
-// per value (src/client/catalog/timepicker.ts and datepicker.ts).
-const pickerSurface = (slug: 'timepicker' | 'datepicker', suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-picker"></md3-catalog-${slug}-${suffix}>`;
-const timepicker: PropertySection[] = [
-  { key: 'type', title: 'Input mode', text: 'A clock dial, or keyboard entry; people can switch between them with the toggle in the dialog.',
-    values: [{ label: 'dial', name: 'Dial', markup: pickerSurface('timepicker', 'type-dial') }, { label: 'input', name: 'Input', markup: pickerSurface('timepicker', 'type-input') }] },
-  { key: 'format', title: 'Clock format', text: 'How the time is shown: 12-hour or 24-hour. The value is 24-hour either way.',
-    values: [{ label: '12h', name: '12-hour', markup: pickerSurface('timepicker', 'format-12h') }, { label: '24h', name: '24-hour', markup: pickerSurface('timepicker', 'format-24h') }] },
-  { key: 'orientation', title: 'Orientation', text: 'The dialog\'s layout: horizontal puts the dial beside the time.',
-    values: [{ label: 'vertical', markup: pickerSurface('timepicker', 'orientation-vertical') }, { label: 'horizontal', markup: pickerSurface('timepicker', 'orientation-horizontal') }] },
-  { key: 'seconds', title: 'Seconds', text: 'Seconds can be added to the time and the value.',
-    values: [{ label: 'off', name: 'Without seconds', markup: pickerSurface('timepicker', 'seconds-off') }, { label: 'on', name: 'With seconds', markup: pickerSurface('timepicker', 'seconds-on') }] },
-];
-const datepicker: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'The form: inline under the field, a dialog, or a dialog opened on date entry.',
-    values: [{ label: 'docked', markup: pickerSurface('datepicker', 'variant-docked') }, { label: 'modal', markup: pickerSurface('datepicker', 'variant-modal') }, { label: 'modal-input', name: 'Modal input', markup: pickerSurface('datepicker', 'variant-modal-input') }] },
-  { key: 'selection', title: 'Selection', text: 'One date, or a start and an end.',
-    values: [{ label: 'single', markup: pickerSurface('datepicker', 'selection-single') }, { label: 'range', markup: pickerSurface('datepicker', 'selection-range') }] },
-  { key: 'view', title: 'Initial view', text: 'The calendar opens on the days, the months or the years.',
-    values: [{ label: 'day', name: 'Days', markup: pickerSurface('datepicker', 'view-day') }, { label: 'month', name: 'Months', markup: pickerSurface('datepicker', 'view-month') }, { label: 'year', name: 'Years', markup: pickerSurface('datepicker', 'view-year') }] },
-];
-
-// Loading indicator and progress: their API tables' values and wording.
-const li = (attrs: Attributes) => m('loading-indicator', { size: 72, 'aria-label': 'Loading', ...attrs });
-const loadingIndicator: PropertySection[] = [
-  { key: 'contained', title: 'Contained', text: 'Bare, or on a primary-container circle for contrast over content.',
-    values: [{ label: 'false', name: 'Uncontained', markup: li({}) }, { label: 'true', name: 'Contained', markup: li({ contained: true }) }] },
-  { key: 'value', title: 'Type', text: 'It loops while the wait is open-ended, or shows a value from 0 to 1.',
-    values: [{ label: 'null', name: 'Indeterminate', markup: li({}) }, { label: '0.6', name: 'Determinate, at 0.6', markup: li({ value: 0.6 }) }] },
-  { key: 'size', title: 'Size', text: 'Its width and height, from 24 to 240 pixels: 48 by default.',
-    values: [24, 48, 96].map(size => ({ label: String(size), name: `${size}px`, markup: li({ size }) })) },
-];
-// A linear indicator takes its container's width: each one is given 240px here.
-const pr = (attrs: Attributes) => `<div class="property-progress">${m('progress', { value: 60, 'aria-label': 'Progress', ...attrs })}</div>`;
-const progress: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'A line, or a circle.',
-    values: ['linear', 'circular'].map(variant => ({ label: variant, markup: pr({ variant }) })) },
-  { key: 'shape', title: 'Shape', text: 'A flat or a wavy active indicator.',
-    values: ['flat', 'wavy'].map(shape => ({ label: shape, markup: `<div class="property-column">${pr({ shape })}${pr({ shape, variant: 'circular' })}</div>` })) },
-  { key: 'thickness', title: 'Thickness', text: 'Thin (4px) or thick (8px).',
-    values: ['thin', 'thick'].map(thickness => ({ label: thickness, markup: pr({ thickness }) })) },
-  { key: 'indeterminate', title: 'Type', text: 'A value from 0 to the maximum, or activity without a value.',
-    values: [{ label: 'determinate', name: 'Determinate, at 60%', markup: pr({}) }, { label: 'indeterminate', name: 'Indeterminate', markup: pr({ indeterminate: true }) }] },
-  { key: 'label', title: 'Percentage', text: 'The value can be shown as a percentage beside the indicator.',
-    values: [{ label: 'off', name: 'Without the percentage', markup: pr({}) }, { label: 'on', name: 'With the percentage', markup: pr({ 'show-label': true }) }] },
-];
 
 // The drawer's example is a mail app, as M3's own drawer: the boxes, a divider, personal folders.
 const mailboxes: Record<string, string[][]> = {
@@ -281,61 +234,8 @@ const menuOf = (suffix: string, label: string, name: string) => {
   return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: { trigger: MENU_TRIGGERS[trigger], ...config, items: entries } };
 };
 
-// Text field and select: a labelled field each, filled and outlined as M3's figures; a booking form at a glance.
-const tf = (attrs: Attributes) => `<div class="property-field">${m('text-field', { label: 'Label', ...attrs })}</div>`;
-const textFieldSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Filled, with more emphasis; or outlined, lighter, for forms with many fields.',
-    values: [{ label: 'filled', name: 'Filled', markup: tf({ variant: 'filled', value: 'Ada Vale' }) }, { label: 'outlined', name: 'Outlined', markup: tf({ variant: 'outlined', value: 'Ada Vale' }) }] },
-  { key: 'icons', title: 'Icons', text: 'An icon before the text says what the field is for; one after it can act on it, such as clearing it.',
-    values: [{ label: 'leading', name: 'Leading icon', markup: tf({ label: 'Search', 'leading-icon': symbols.search }) },
-      { label: 'trailing', name: 'Trailing icon, an action', markup: tf({ label: 'Search', value: 'Mirror lake', 'leading-icon': symbols.search, 'trailing-icon': symbols.close, 'trailing-icon-label': 'Clear' }) }] },
-  { key: 'affixes', title: 'Prefix and suffix', text: 'Fixed text before or after the value, such as a currency or a unit.',
-    values: [{ label: 'prefix', name: 'Prefix', markup: tf({ label: 'Amount', 'prefix-text': '€', value: '24.00' }) }, { label: 'suffix', name: 'Suffix', markup: tf({ label: 'Weight', 'suffix-text': 'kg', value: '12' }) }] },
-  { key: 'supporting', title: 'Supporting text', text: 'A line under the field: a hint, a character count, or what is wrong.',
-    values: [{ label: 'hint', name: 'Supporting text', markup: tf({ label: 'Email', 'supporting-text': 'We only use it for your receipt' }) },
-      { label: 'count', name: 'Character count', markup: tf({ label: 'Nickname', value: 'Ada', maxlength: 20 }) },
-      { label: 'error', name: 'Error', markup: tf({ label: 'Email', value: 'ada@', error: true, 'supporting-text': 'Enter an email address, such as ada@example.com' }) }], stack: true },
-  { key: 'state', title: 'State', text: 'Disabled, it shows its value and takes no input; read only, it can be focused and copied, not changed.',
-    values: [{ label: 'enabled', name: 'Enabled', markup: tf({ value: 'Ada Vale' }) }, { label: 'readonly', name: 'Read only', markup: tf({ value: 'Ada Vale', readonly: true }) },
-      { label: 'disabled', name: 'Disabled', markup: tf({ value: 'Ada Vale', disabled: true }) }], stack: true },
-  { key: 'density', title: 'Density', text: 'Compact fields are shorter, for dense forms and pointer use.',
-    values: [{ label: 'default', name: 'Default', markup: tf({ value: 'Ada Vale' }) }, { label: 'compact', name: 'Compact', markup: tf({ value: 'Ada Vale', density: 'compact' }) }] },
-];
-const sizes = [['2', '2 people'], ['4', '4 people'], ['6', '6 people'], ['8', '8 people']];
-const sel = (attrs: Attributes, options = sizes, value = '4') => `<div class="property-field">${m('select', { label: 'Party size', value, ...attrs }, options.map(([v, l, icon]) => m('select-option', { value: v!, label: l!, ...(icon ? { icon } : {}) })).join(''))}</div>`;
-const selectSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Filled or outlined, as a text field.',
-    values: [{ label: 'filled', name: 'Filled', markup: sel({ variant: 'filled' }) }, { label: 'outlined', name: 'Outlined', markup: sel({ variant: 'outlined' }) }] },
-  { key: 'options', title: 'Options', text: 'Each option a label, with an icon before it where one helps.',
-    values: [{ label: 'text', name: 'Labels', markup: sel({ label: 'Seating' }, [['inside', 'Inside'], ['terrace', 'Terrace'], ['bar', 'At the bar']], 'terrace') },
-      { label: 'icons', name: 'Icons', markup: sel({ label: 'Contact by' }, [['mail', 'Email', symbols.mail], ['phone', 'Phone', symbols.callEnd], ['none', 'No contact', symbols.close]], 'mail') }] },
-  { key: 'supporting', title: 'Supporting text', text: 'A hint under the field, or what is wrong when it is in error.',
-    values: [{ label: 'hint', name: 'Supporting text', markup: sel({ 'supporting-text': 'Tables seat up to 8' }) }, { label: 'error', name: 'Error', markup: sel({ error: true, required: true, 'supporting-text': 'Choose a party size' }, sizes, '') }] },
-  { key: 'state', title: 'State', text: 'Disabled, it shows its choice and cannot be opened.',
-    values: [{ label: 'enabled', name: 'Enabled', markup: sel({}) }, { label: 'disabled', name: 'Disabled', markup: sel({ disabled: true }) }] },
-  { key: 'density', title: 'Density', text: 'Compact fields are shorter, for dense forms and pointer use.',
-    values: [{ label: 'default', name: 'Default', markup: sel({}) }, { label: 'compact', name: 'Compact', markup: sel({ density: 'compact' }) }] },
-];
-
 // Search: the bar, and its view open with suggestions, as M3's figures; a mail app's search at a glance.
 const avatarImg = '<img src="https://picsum.photos/id/64/80/80" alt="" width="30" height="30">';
-const recent = [['invoice', 'Invoice from Lumen', symbols.schedule, 'Recent'], ['ada', 'Ada Vale', symbols.schedule, 'Recent'], ['trip', 'Trip to Lisbon', symbols.schedule, 'Recent']];
-const suggestions = () => recent.map(([value, label, icon, group]) => m('search-suggestion', { value: value!, label: label!, icon: icon!, group: group! })).join('');
-// An open view is shown as a copy in the page (src/client/catalog/search.ts): a real one is a top-layer popover
-// with a scrim over the page.
-const searchOf = (attrs: Attributes, open = false) => `<div class="property-search${open ? ' property-search--open' : ''}">${m('search', { placeholder: 'Search mail', 'aria-label': 'Search mail', ...(open ? { 'view-mode': 'docked', 'data-shown-open': true } : {}), ...attrs }, suggestions())}</div>`;
-const searchSections: PropertySection[] = [
-  { key: 'bar', title: 'Search bar', text: 'A leading icon, then the field; at its end an action, such as voice, or the account\'s avatar.',
-    values: [{ label: 'plain', name: 'Leading icon only', markup: searchOf({ 'leading-icon': symbols.search }) },
-      { label: 'action', name: 'With an action', markup: searchOf({ 'leading-icon': symbols.search, 'trailing-icon': symbols.mic, 'trailing-label': 'Search by voice' }) },
-      { label: 'avatar', name: 'With an avatar', markup: searchOf({ 'leading-icon': symbols.search, avatar: avatarImg, 'avatar-label': 'Ada Vale\'s account' }) }], stack: true },
-  { key: 'view', title: 'Search view', text: 'Focused, the bar opens into a view of suggestions: contained in one surface, or divided from the field by a line.',
-    values: [{ label: 'contained', name: 'Contained', markup: searchOf({ 'leading-icon': symbols.search, variant: 'contained' }, true) },
-      { label: 'divided', name: 'Divided', markup: searchOf({ 'leading-icon': symbols.search, variant: 'divided' }, true) }] },
-  { key: 'disabled', title: 'Disabled', text: 'Disabled, the bar shows and takes no input.',
-    values: [{ label: 'enabled', name: 'Enabled', markup: searchOf({ 'leading-icon': symbols.search }) }, { label: 'disabled', name: 'Disabled', markup: searchOf({ 'leading-icon': symbols.search, disabled: true }) }], stack: true },
-];
-
 // Snackbar: each figure the real snackbar, in place at a phone's width (src/client/catalog/snackbar.ts), in a
 // property block: its action or close button closes it, the block's button shows it again. A message alone has
 // nothing that closes it, so no button to show it again.
@@ -343,13 +243,6 @@ const snack = (suffix: string, label: string, name: string, closes = true) => ({
   label, name, markup: `<div class="property-snackbar">${surfaceOf('snackbar', suffix)}</div>`,
   config: { ...SNACKBAR_PROPERTIES[suffix]! } as Record<string, unknown>, ...(closes ? {} : { tools: { open: '' } }),
 });
-
-// Tooltip: the real tooltips, shown in place by their targets (src/client/catalog/tooltip.ts).
-const tooltipSections: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Plain, a short label for an icon button; or rich, a few lines about a feature.',
-    values: [{ label: 'plain', name: 'Plain', markup: `<div class="playground__tooltip">${surfaceOf('tooltip', 'variant-plain')}</div>` },
-      { label: 'rich', name: 'Rich', markup: `<div class="playground__tooltip">${surfaceOf('tooltip', 'variant-rich')}</div>` }] },
-];
 
 // An add-on's Overview follows a component's (the owner, 2026-11-27): ./addon-properties.ts.
 
@@ -375,11 +268,12 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
   let markup = element!.trim();
   const add = (selector: string | undefined, attribute: string) => {
-    const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])+)$/.exec(selector) : null;
+    const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])*)(?::nth-of-type\((\d+)\))?$/.exec(selector) : null;
     if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
     const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<m-${slug}(?=[\\s>])`);
     if (!tag.test(markup)) throw new Error(`${slug}: ${selector ?? 'its element'} is not in its code`);
-    markup = markup.replace(tag, open => `${open} ${attribute}`);
+    let nth = Number(match?.[3] ?? 1);
+    markup = markup.replace(new RegExp(tag, 'g'), open => --nth === 0 ? `${open} ${attribute}` : open);
   };
   for (const line of script.split('\n')) {
     const set = /^\s*\w+(?:\.querySelector\('([^']+)'\))?\.setAttribute\('([\w-]+)', (\w+)\);/.exec(line);
@@ -390,16 +284,34 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
 };
 const dividedRow = (headline: string, supporting: string, icon: keyof typeof symbols) => m('list', { 'aria-label': headline }, m('list-item', { headline, 'supporting-text': supporting, 'leading-icon': symbols[icon] }));
 const summaryRows = (rows: [string, string][]) => m('list', { 'aria-label': 'Summary' }, rows.map(([headline, price]) => m('list-item', { headline, 'trailing-text': price })).join(''));
+const searchElement = (slug: string, settings: Record<string, unknown>) => elementOf(slug, { placeholder: 'Search mail', ariaLabel: 'Search mail', suggestions: ['Invoice from Lumen', 'Ada Vale', 'Trip to Lisbon'].map(text => ({ text, icon: 'schedule', group: 'Recent' })),
+  ...settings, ...(settings.avatar ? { avatar: avatarImg, avatarLabel: 'Ada Vale\'s account' } : {}) });
 type ElementItem = Record<string, unknown> & { id: string };
 const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.elements as ElementItem[]).map(item => ({ label: item.id, slug, ...elementOf(slug, item) }));
+// A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound. The screen follows M3's
+// layout, read on 2026-11-28: a small top app bar with a back button and its headline
+// (https://m3.material.io/components/app-bars/specs), two-line list items with a leading icon, 16dp at the
+// start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
+// setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
+// a 64dp small app bar, a 72dp two-line item.
+const alarmScreen = () => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
+      + `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
+      + '<ul class="alarm-list">'
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.calendarToday}</span><span class="alarm-list__text"><strong>Repeat</strong><span>Weekdays</span></span></li>`
+      // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
+      + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
+      // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
+      + `</ul>${surfaceOf('dialog', 'glance')}</div></div>`;
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
   carousel: (slug, settings) => {
-    const { layout, count = 6, ...options } = settings as { layout: CarouselVariant; count?: number };
+    const { layout, photos, ...options } = settings as { layout: CarouselVariant; photos?: number[] };
     const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
-      slides: carouselPhotos(layout).slice(0, Number(count)).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
+      slides: (photos?.map(carouselPhoto) ?? carouselPhotos(layout).slice(0, 6)).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
     const strip = markup.replace(/ style="[^"]*"/, '');
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel">${strip}</div>` };
   },
@@ -436,6 +348,31 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   'badged-bar': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: screen(markup, 'wide') }; },
   'badged-item': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: `<div class="property-badge-item">${screen(markup, 'wide')}</div>` }; },
   'badged-phone': (_, settings) => { const { markup, config } = elementOf('navigation-bar', { ...settings, rows: undefined }); return { config, slug: 'navigation-bar', markup: `<div class="property-app property-app--bar">${m('list', { 'aria-label': 'Chats' }, (settings.rows as string[][]).map(([headline, supporting, time]) => m('list-item', { headline, 'supporting-text': supporting, 'trailing-text': time, 'leading-avatar': headline!.charAt(0) })).join(''))}${markup}</div>` }; },
+  // The component in a card, its task: a form to fill, a wait to follow.
+  'in-card': (slug, settings) => {
+    const card = settings.card as { headline: string; subhead: string; actions: [string, string][] };
+    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined });
+    return { ...(items ? { items } : { config: one!.config }), markup: `<div class="property-card property-card--form"${items ? ' data-playground-set' : ''}>${m('card', { variant: 'elevated', headline: card.headline, subhead: card.subhead },
+      `<div class="property-form property-form--${slug}">${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
+  },
+  // A list refreshing under its indicator.
+  refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00'], ['Harbour Kitchen', 'Fish, 800 m', '21:15']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
+  // A search bar; its view open, as a copy in the page (src/client/catalog/search.ts); and over a mail app's list.
+  'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
+  'search-view': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search property-search--open">${markup.replace('<m-search', '<m-search data-shown-open')}</div>` }; },
+  'search-app': (slug, settings) => { const { markup, config } = searchElement(slug, { ...settings, rows: undefined }); return { config, markup: `<div class="property-app property-app--search">${markup}${m('list', { 'aria-label': 'Results', selection: 'none' }, (settings.rows as string[][]).map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': trailing!, 'leading-avatar': headline!.charAt(0) })).join(''))}</div>` }; },
+  // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or at the top of a phone.
+  tooltip: (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="playground__tooltip">${surfaceOf(slug, surface)}</div>` }; },
+  'tooltip-corner': (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${surfaceOf(slug, surface)}</div></div>` }; },
+  // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
+  picker: (slug, settings) => { const { surface, template: _, ...config } = settings as { surface: string; template: string }; return { config, markup: `<md3-catalog-${slug}-${surface} class="property-picker"></md3-catalog-${slug}-${surface}>` }; },
+  // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
+  'mail-snackbar': slug => { const row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
+    return { config: { ...SNACKBAR_PROPERTIES.glance! }, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${surfaceOf(slug, 'glance')}</div>` }; },
+  // A photo saved.
+  'photo-snackbar': slug => ({ config: { ...SNACKBAR_PROPERTIES['content-hero']! }, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/840/640" alt="Strawberries in a punnet" width="840" height="640">${surfaceOf(slug, 'content-hero')}</div>` }),
+  // A clock's alarm settings, the dialog over them.
+  'alarm-screen': () => ({ markup: alarmScreen(), ...alarmDialog({ size: 'small' }) }),
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
   // What to pack: a list to tick.
@@ -589,18 +526,16 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
   ...playgroundPages,
-  timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
   // The app bar: its anatomy, a figure, then its playgrounds (data/overview/app-bar.json).
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   // The card's anatomy too, a figure.
   card: [...cardAnatomy, ...playgroundPages.card!],
-  'text-field': textFieldSections, select: selectSections, search: searchSections, tooltip: tooltipSections,
 };
 
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
@@ -633,13 +568,39 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Decorative: it is hidden from assistive technology unless it separates real sections.</li></ul>',
     caption: 'Settings in two groups: an inset divider within the first, a full-width one between them.', kind: 'divider',
   },
+  progress: {
+    points: '<ul><li>How far a task has come, or that it goes on: an upload, a download, a page loading.</li>'
+      + '<li>A line or a circle, flat or wavy, thin or thick.</li>'
+      + '<li>With a value, from 0 to its maximum; indeterminate, when the end is not known.</li>'
+      + '<li>The value can show as a percentage; its label for screen readers is <code>aria-label</code>.</li></ul>',
+    caption: 'A map downloading: 72 percent, with the choice to stop.', kind: 'progress',
+  },
+  'loading-indicator': {
+    points: '<ul><li>A short wait, shown as a shape that changes: a screen loading, a list refreshing.</li>'
+      + '<li>Bare, or on a primary-container circle for contrast over content.</li>'
+      + '<li>It loops while the wait is open-ended, or shows a value from 0 to 1.</li>'
+      + '<li>From 24 to 240 pixels: 48 by default.</li></ul>',
+    caption: 'A list of tables refreshing, the indicator contained over it.', kind: 'loading-indicator',
+  },
+  timepicker: {
+    points: '<ul><li>A time, chosen on a dial or typed.</li>'
+      + '<li>People switch between the two in the dialog.</li>'
+      + '<li>12-hour or 24-hour, with seconds where they matter; the value is 24-hour either way.</li>'
+      + '<li>Upright, or on its side with the dial beside the time.</li></ul>',
+    caption: 'A time typed rather than dialled.', kind: 'timepicker',
+  },
+  datepicker: {
+    points: '<ul><li>A date, or a start and an end.</li>'
+      + '<li>Docked under its field, in a dialog, or in a dialog opened on date entry.</li>'
+      + '<li>The calendar opens on the days, the months or the years.</li>'
+      + '<li>The arrow keys move through the calendar; Escape closes it.</li></ul>',
+    caption: 'A date typed in a dialog, with the calendar a press away.', kind: 'datepicker',
+  },
   tooltip: {
     points: '<ul><li>A short label or a few lines of context for a button or another element.</li>'
       + '<li>Plain, to name what an icon button does; rich, to say more about a feature.</li>'
       + '<li>It shows on hover and on keyboard focus, and hides when they end.</li>'
       + '<li>It adds to an element\'s name, never replaces it: the button keeps its own <code>aria-label</code>.</li></ul>',
-    // As M3's figure (the owner's reference, 2026-11-26): a phone's top corner, Notifications named by its tooltip.
-    stage: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${surfaceOf('tooltip', 'glance')}</div></div>`,
     caption: 'An icon button named by its plain tooltip, at the top of a phone.', kind: 'tooltip',
   },
   snackbar: {
@@ -647,20 +608,13 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>It does not interrupt: people carry on without touching it.</li>'
       + '<li>One at a time; a new one waits for the last, or replaces it.</li>'
       + '<li>One action at most, such as Undo; a close button is optional.</li></ul>',
-    // As M3's figure (the owner's reference, 2026-11-26): a mail app, an email just archived, over its navigation bar.
-    stage: `<div class="property-welcome property-welcome--snack"><div class="property-snack-screen">${lists(mailboxes, mailNames, 'inbox')}${surfaceOf('snackbar', 'glance')}`
-      + m('navigation-bar', { value: 'mail', 'aria-label': 'Mail app' }, [['mail', symbols.mail, 'Mail'], ['chat', symbols.chat, 'Chat'], ['meet', symbols.videocam, 'Meet']].map(([value, icon, label]) => m('navigation-bar-item', { value: value!, icon: icon! }, label!)).join(''))
-      + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>',
-    caption: 'An email archived, with Undo, over the mail app\'s navigation bar.', kind: 'snackbar',
+    caption: 'A mail app: choose a message to archive it, Undo to bring it back.', kind: 'snackbar',
   },
   'side-sheet': {
     points: '<ul><li>Secondary content or controls beside the page: filters, details, settings.</li>'
       + '<li>Standard, beside the page, which stays in use; or modal, over a scrim, for a task to finish first.</li>'
       + '<li>At the end edge, or the start, in the reading direction.</li>'
       + '<li>Modal, it keeps focus inside, and Escape or the scrim closes it.</li></ul>',
-    // As M3's figure (the owner's reference, 2026-11-26): a tablet's corner, the page under a scrim, a modal sheet.
-    stage: `<div class="property-corner"><div class="property-corner__screen">${shopPage()}${scrim}`
-      + m('side-sheet', { open: true, headline: 'Filters', width: 260, position: 'end' }, filters()) + '</div></div>',
     caption: 'A shop\'s filters in a modal side sheet, over its results under a scrim.', kind: 'side-sheet',
   },
   'bottom-sheet': {
@@ -677,10 +631,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Docked under the bar on large screens; full-screen on a phone.</li>'
       + '<li>A leading icon, an action such as voice, or the account\'s avatar.</li>'
       + '<li>The arrow keys move through the suggestions; Escape closes the view.</li></ul>',
-    stage: `<div class="property-device property-device--search"><div class="property-device__screen property-search-screen">${statusBar}`
-      + m('search', { placeholder: 'Search mail', 'aria-label': 'Search mail', 'leading-icon': symbols.search, avatar: avatarImg, 'avatar-label': 'Ada Vale\'s account', 'full-width': true }, suggestions())
-      + `${lists(mailboxes, mailNames, 'inbox')}</div></div>`,
-    caption: 'A mail app\'s search bar: tap it to see recent searches.', kind: 'search',
+    caption: 'A recipe app\'s search bar: press it to see recent searches.', kind: 'search',
   },
   radios: {
     points: '<ul><li>One option out of a set, all of them visible at once.</li>'
@@ -715,23 +666,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Filled or outlined; a label that moves up when the field has a value.</li>'
       + '<li>Icons, a prefix or a suffix, and a line of supporting text or a character count under it.</li>'
       + '<li>A real input in a form: <code>name</code>, <code>type</code>, <code>required</code>, <code>pattern</code>, <code>autocomplete</code>.</li></ul>',
-    stage: `<div class="property-scene property-scene--form"><h3>Book a table</h3><p>Ristorante Lumen, Saturday 28 November.</p>`
-      + m('text-field', { label: 'Name', value: 'Ada Vale', autocomplete: 'name', 'leading-icon': symbols.person })
-      + m('text-field', { label: 'Email', type: 'email', autocomplete: 'email', 'leading-icon': symbols.mail, 'supporting-text': 'For your confirmation' })
-      + m('text-field', { label: 'Requests', maxlength: 80, 'supporting-text': 'Allergies, a high chair…' })
-      + `<div class="property-scene__actions">${m('button', { variant: 'filled' }, 'Book')}</div></div>`,
-    caption: 'A booking form: a name, an email with its hint, and a request with a character count.', kind: 'text-field',
+    caption: 'A delivery form: a name, a postcode with its hint, and a note with a character count.', kind: 'text-field',
   },
   select: {
     points: '<ul><li>One choice from a short list, shown in a field: a size, a time, a country.</li>'
       + '<li>Filled or outlined, as a text field; its menu lists the options.</li>'
       + '<li>Options can carry an icon; one can be disabled.</li>'
       + '<li>A real form value: <code>name</code>, <code>required</code>, <code>value</code>.</li></ul>',
-    stage: `<div class="property-scene property-scene--form"><h3>Book a table</h3><p>Ristorante Lumen, Saturday 28 November.</p>`
-      + m('select', { label: 'Party size', value: '4' }, sizes.map(([v, l]) => m('select-option', { value: v!, label: l! })).join(''))
-      + m('select', { label: 'Time', value: '20:00' }, ['19:00', '19:30', '20:00', '20:30', '21:00'].map(t => m('select-option', { value: t, label: t, ...(t === '19:30' ? { disabled: true } : {}) })).join(''))
-      + `<div class="property-scene__actions">${m('button', { variant: 'filled' }, 'Book')}</div></div>`,
-    caption: 'A booking: open either field to choose; 19:30 is fully booked.', kind: 'select',
+    caption: 'A train to book: open either field to choose; 9:15 is full.', kind: 'select',
   },
   checkbox: {
     points: '<ul><li>Choose any number of options from a list, or turn one option on or off.</li>'
@@ -808,22 +750,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A title, content such as a message or a few choices, and the actions at the end.</li>'
       + '<li>A scrim dims the page behind it; keyboard focus stays inside until it closes.</li>'
       + '<li>Small, medium or large, or the whole screen on a phone.</li></ul>',
-    // A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound. The screen follows M3's
-    // layout, read on 2026-11-28: a small top app bar with a back button and its headline
-    // (https://m3.material.io/components/app-bars/specs), two-line list items with a leading icon, 16dp at the
-    // start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
-    // setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
-    // a 64dp small app bar, a 72dp two-line item.
-    stage: `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
-      + `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
-      + '<ul class="alarm-list">'
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.calendarToday}</span><span class="alarm-list__text"><strong>Repeat</strong><span>Weekdays</span></span></li>`
-      // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
-      + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
-      // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
-      + `</ul>${surfaceOf('dialog', 'glance')}</div></div>`,
     caption: 'An alarm\'s sound, chosen in a dialog over its settings: OK keeps the choice, Cancel leaves it; Alarm sound opens it again.', kind: 'dialog',
   },
   list: {
