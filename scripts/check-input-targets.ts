@@ -9,6 +9,11 @@ const targetSize = 48;
 
 export async function checkTargets(targets: Locator, description: string, allowEmpty = false) {
   if (!allowEmpty) await targets.first().waitFor();
+  // Hit testing needs the drawer to have finished moving into view.
+  const disclosures = targets.and(targets.page().locator('m-drawer[dense] [part~="item-toggle"]'));
+  for (const disclosure of await disclosures.all()) {
+    if (await disclosure.isVisible()) await disclosure.scrollIntoViewIfNeeded();
+  }
   const targetBoxes = await targets.evaluateAll((nodes, layout) => nodes.flatMap(node => {
     if (node.matches(':disabled, [aria-disabled="true"]') || layout && node.matches('[type="file"], [tabindex="-1"][aria-hidden="true"]')) return [];
     // Follow the hosts when checking whether a shadow control is in a demo or
@@ -25,6 +30,36 @@ export async function checkTargets(targets: Locator, description: string, allowE
       && !node.matches('.mtrl-switch__input') ? node.labels?.[0] : null;
     const target = field ?? label ?? node;
     const bounds = target.getBoundingClientRect();
+    const root = target.getRootNode();
+    if (target.matches('[part~="item-toggle"]') && root instanceof ShadowRoot && root.host.matches('m-drawer[dense]')) {
+      // The round disclosure is smaller than its hit area. Test real points,
+      // including nested shadow roots, rather than trusting its CSS outset.
+      const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+      const containsPoint = (px: number, py: number) => {
+        let hit = document.elementFromPoint(px, py);
+        while (hit?.shadowRoot) {
+          const inner = hit.shadowRoot.elementFromPoint(px, py);
+          if (!inner || inner === hit) break;
+          hit = inner;
+        }
+        return !!hit && (hit === target || target.contains(hit));
+      };
+      const span = (horizontal: boolean) => {
+        if (!containsPoint(x, y)) return 0;
+        let total = 0;
+        for (const direction of [-1, 1]) {
+          let inside = 0, outside = 64;
+          for (let attempt = 0; attempt < 14; attempt++) {
+            const distance = (inside + outside) / 2;
+            if (containsPoint(x + (horizontal ? direction * distance : 0), y + (horizontal ? 0 : direction * distance))) inside = distance;
+            else outside = distance;
+          }
+          total += inside;
+        }
+        return total;
+      };
+      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName }];
+    }
     const hitPart = target.matches('.mtrl-chip__action') ? '::before'
       : target.matches('.component-card h3 a, .doc-card h3 a, .mtrl-button, .mtrl-icon-button, .site-icon-button, .mtrl-drawer__item, .mtrl-menu__item, .mtrl-select, [part~="field"], .mtrl-slider__container, [part~="toggle-type"], [part~="cancel"], [part~="confirm"], .mtrl-text-field__trailing-icon')
         ? '::after' : null;
