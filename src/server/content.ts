@@ -125,8 +125,8 @@ export const guideGroups = GUIDE_GROUPS.map(([label, guides]) => ({ label, items
 export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
 export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug)).map(entry) }));
-/** Docs' own groups after the guides: the add-ons, while they are public and have no tabs. */
-export const docGroups = addonsPublic ? [addonDocGroup] : [];
+/** Docs' own groups after the guides: none, an add-on's documentation is its own tabs (the owner, 2026-11-29). */
+export const docGroups: (typeof addonDocGroup)[] = [];
 /** Code, highlighted as the docs highlight it (highlight.js, the site's syntax.css colours). */
 export const highlightCode = (code: string, language: string): string =>
   `<code class="hljs language-${language}">${hljs.highlight(code, { language }).value}</code>`;

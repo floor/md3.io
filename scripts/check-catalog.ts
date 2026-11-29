@@ -39,7 +39,7 @@ const equal = (actual: unknown, expected: unknown, message: string) =>
 async function checkDirectory(pane: Locator, path: string, docs = false) {
   // Cover the reviewed phone and desktop widths; existing breakpoint layout checks remain below.
   // A hidden Add-ons section (src/shared/visibility.ts) has no docs group.
-  const addonDocs = addonsPublic ? addonDocGroup.items : [];
+  const addonDocs: typeof addonDocGroup.items = [];
   if (docs) assert(await pane.locator('[part~="section-label"]').filter({ hasText: /^Components$/ }).count() === 1, 'Docs has a Components section');
   const inventory = docs ? docGroups.filter(group => group !== addonDocGroup).flatMap(group => group.items) : componentSlugs.map(slug => ({
     slug, name: components[slug].name, href: `/components/${slug}/`,
