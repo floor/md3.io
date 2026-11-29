@@ -8,22 +8,11 @@ import 'material/elements/css/menu';
 import createToolbar from 'material/components/toolbar';
 import createFab from 'material/components/fab';
 import createMenu from 'material/components/menu';
-import { registerStyles } from 'material/elements';
+import { defineToolbar, registerStyles } from 'material/elements';
+import { define as defineIconButtonCard } from './icon-button';
 import { symbols } from '../../shared/icons';
 import { surface } from './surface';
 
-const items = [
-  { icon: symbols.archive, ariaLabel: 'Archive' },
-  { icon: symbols.delete, ariaLabel: 'Delete' },
-  { icon: symbols.markEmailUnread, ariaLabel: 'Mark as unread' },
-  { icon: symbols.snooze, ariaLabel: 'Snooze' },
-];
-/** The Overview's property sections: `md3-catalog-toolbar-<property>-<value>` (component-properties.ts). */
-const TOOLBAR_PROPERTIES: Record<string, Record<string, unknown>> = {
-  'variant-docked': { variant: 'docked' }, 'variant-floating': { variant: 'floating' },
-  'color-standard': { variant: 'floating', color: 'standard' }, 'color-vibrant': { variant: 'floating', color: 'vibrant' },
-  'orientation-horizontal': { variant: 'floating', orientation: 'horizontal' }, 'orientation-vertical': { variant: 'floating', orientation: 'vertical' },
-};
 // The overflow menu above its button (placed in the card: its own placement reads the window's pixels).
 registerStyles({ 'catalog-toolbar': '.catalog-toolbar__menu{top:auto!important;left:auto!important;bottom:var(--catalog-menu-bottom)!important;right:var(--catalog-menu-right)!important}' });
 const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button', 'toolbar', 'fab', 'menu', 'catalog-toolbar'], () => createToolbar({
@@ -59,8 +48,12 @@ const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button'
   fab: createFab({ icon: symbols.reply, ariaLabel: 'Reply', variant: 'tertiary-container' }),
 }));
 
-export const define = (): void => {
+export const define = (visual?: Element): void => {
   card();
-  for (const [suffix, config] of Object.entries(TOOLBAR_PROPERTIES)) surface(`md3-catalog-toolbar-${suffix}`, ['button', 'icon-button', 'toolbar'], () =>
-    createToolbar({ ariaLabel: 'Message actions', items, ...config } as never));
+  // The Overview's playgrounds: the element itself, its buttons and its FAB.
+  defineIconButtonCard();
+  defineToolbar();
+  if (visual?.querySelector('m-fab')) void import('./fab').then(scene => scene.define());
+  // A figure's scene may hold one.
+  if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
 };
