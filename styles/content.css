@@ -490,6 +490,8 @@
 .doc-install__option:hover, .doc-install__copy:hover { color: var(--text); }
 .doc-install__option:focus-visible, .doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 .doc-install__copy { font-family: inherit; }
+/* With a mouse the row is dense (the owner, 2026-11-29); touch keeps the 48px target. */
+@media (hover: hover) and (pointer: fine) { .doc-install__option, .doc-install__copy { min-height: 32px; } }
 .doc-install__release:not(.doc-install__release--default),
 :root[data-release="latest"] .doc-install__release[data-release="next"],
 :root[data-release="next"] .doc-install__release[data-release="latest"] { display: none; }
