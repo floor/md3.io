@@ -37,7 +37,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools; slug?: string; after?: string }[];
+  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown> }[] }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -56,51 +56,7 @@ export interface PropertySection {
   tools?: PlaygroundTools;
 }
 
-// Button group: a cup-size choice, 8 oz selected, as the API's own examples do.
-const cups = (attrs: Attributes, selected: readonly string[] = ['8']) => m('button-group', { selection: 'single', 'aria-label': 'Cup size', ...attrs },
-  [['8', '8 oz'], ['12', '12 oz'], ['16', '16 oz']].map(([value, label]) => m('button-group-item', { value, selected: selected.includes(value!), 'selected-icon': symbols.check }, label!)).join(''));
-
-// One item: an icon, a label, or both; `on` marks it selected.
-type Item = { icon?: keyof typeof symbols; text?: string; on?: boolean; name?: string };
-const item = ({ icon, text, on, name }: Item, index: number) => m('button-group-item', {
-  value: String(index), selected: on, icon: icon ? symbols[icon] : undefined,
-  // The stars mark fills when selected, as in M3's figure.
-  'selected-icon': icon === 'stars' ? symbols.starsFill : undefined, 'aria-label': text ? undefined : name ?? icon,
-}, text ?? '');
-const group = (kind: string, variant: string, items: Item[], label: string, selection = 'single') =>
-  m('button-group', { kind, variant, selection, 'aria-label': label }, items.map(item).join(''));
-const kindColumn = (kind: 'standard' | 'connected') => `<div class="property-column">${kind === 'standard'
-  ? group('standard', 'filled', [{ icon: 'bluetooth', name: 'Bluetooth' }, { icon: 'alarm', name: 'Alarm' }, { icon: 'link', name: 'Link' }, { icon: 'wifi', name: 'Wi-Fi' }], 'Quick settings', 'none')
-    + group('standard', 'tonal', [{ text: 'Label' }, { icon: 'edit', text: 'Label', on: true }, { text: 'Label' }, { icon: 'delete', name: 'Delete' }], 'Actions')
-    + group('standard', 'tonal', [{ icon: 'stars' }, { icon: 'stars' }, { icon: 'stars', text: 'Label', on: true }, { icon: 'stars' }, { icon: 'stars' }], 'Rating')
-  : group('connected', 'tonal', [{ icon: 'stars' }, { icon: 'stars', on: true }, { icon: 'stars' }, { icon: 'stars' }, { icon: 'stars' }], 'Rating')
-    + group('connected', 'tonal', [{ icon: 'stars', text: 'Label' }, { icon: 'stars', text: 'Label', on: true }, { icon: 'stars', text: 'Label' }], 'Views')
-    + group('connected', 'tonal', [{ icon: 'stars' }, { icon: 'stars', text: 'Label', on: true }, { icon: 'stars' }], 'Mode')}</div>`;
-const buttonGroup: PropertySection[] = [
-  // As M3's Variants figure (the owner's reference, 2026-11-26): three standard groups, three connected.
-  { key: 'kind', title: 'Kind', text: 'Standard groups space their buttons apart, each its own control; connected groups join them into one.',
-    values: [{ label: 'standard', name: 'Standard button group', markup: kindColumn('standard') }, { label: 'connected', name: 'Connected button group', markup: kindColumn('connected') }] },
-  { key: 'variant', title: 'Variant', text: 'A group has no colours of its own: the variant goes to every button.',
-    values: ['filled', 'tonal', 'outlined', 'elevated', 'text'].map(variant => ({ label: variant, markup: cups({ kind: 'connected', variant }) })), stack: true },
-  { key: 'size', title: 'Size', text: 'From xs to xl, shared by every button: it sets their height.',
-    values: ['xs', 's', 'm', 'l', 'xl'].map(size => ({ label: size, markup: cups({ kind: 'connected', variant: 'tonal', size }) })), stack: true },
-  { key: 'shape', title: 'Shape', text: 'Round or square outer ends.',
-    values: ['round', 'square'].map(shape => ({ label: shape, markup: cups({ kind: 'connected', variant: 'tonal', size: 'm', shape }) })) },
-  { key: 'orientation', title: 'Orientation', text: 'A row or a column.',
-    values: ['horizontal', 'vertical'].map(orientation => ({ label: orientation, markup: cups({ kind: 'connected', variant: 'tonal', orientation }) })) },
-  { key: 'selection', title: 'Selection', text: 'Plain actions, or toggle buttons: one selected at a time, or several.',
-    values: [['none', []], ['single', ['8']], ['multi', ['8', '12']]].map(([selection, selected]) => ({ label: selection as string, markup: cups({ kind: 'connected', variant: 'tonal', selection: selection as string }, selected as string[]) })) },
-  // As M3's adaptive figure (the owner's reference, 2026-11-26): a call's controls, one line at every width.
-  { key: 'resizing', title: 'Resizing', text: 'A group stays on one line as the window changes: smaller buttons in a compact window, larger ones where there is room.',
-    values: [{ label: 'compact', name: 'Compact window: size S', markup: `<div class="property-call property-call--s">` + m('button-group', { kind: 'standard', variant: 'tonal', size: 's', selection: 'none', 'aria-label': 'Call controls' },
-        [['mic', symbols.mic, 'Mute'], ['camera', symbols.videocam, 'Camera'], ['hand', symbols.frontHand, 'Raise hand'], ['end', symbols.callEnd, 'End call']].map(([value, icon, label]) => m('button-group-item', { value: value!, icon: icon!, 'aria-label': label! })).join('')) + '</div>' },
-      { label: 'expanded', name: 'Expanded window: size L', markup: `<div class="property-call property-call--l">` + m('button-group', { kind: 'standard', variant: 'tonal', size: 'l', selection: 'none', 'aria-label': 'Call controls' },
-        [['mic', symbols.mic, 'Mute'], ['camera', symbols.videocam, 'Camera'], ['hand', symbols.frontHand, 'Raise hand'], ['end', symbols.callEnd, 'End call']].map(([value, icon, label]) => m('button-group-item', { value: value!, icon: icon!, 'aria-label': label! })).join('')) + '</div>' }], stack: true },
-  { key: 'density', title: 'Density', text: 'Each step lowers the height by 4dp, down to 32dp, with a 48dp hit target kept.',
-    values: ['default', 'comfortable', 'compact'].map(density => ({ label: density, markup: cups({ kind: 'connected', variant: 'tonal', density }) })) },
-];
-
-// Button: data/overview/button.json.
+// Button and button group: data/overview.
 const btn = (attrs: Attributes, text = 'Label') => m('button', attrs, text);
 
 // Icon button, split button, FAB, extended FAB and FAB menu: their API tables' values and wording.
@@ -662,18 +618,40 @@ const dividerSections: PropertySection[] = [
 // layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
 type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown> }[] };
-/** A component's options in the JSON (an icon by its symbol's name), as its config and its element. */
+/** The components whose items are elements of their own: the config's key, the item's element. */
+const CHILDREN: Record<string, { key: string; element: string }> = { 'button-group': { key: 'buttons', element: 'button-group-item' } };
+const kebab = (key: string) => key.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
+/** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
+const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
+  [key, /icon$/i.test(key) ? symbols[value as keyof typeof symbols] : Array.isArray(value) ? value.map(item => typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown) : value]));
+/** A component's options in the JSON, as its config and its element. */
 const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
   const { template: _, label: __, items: ___, ...options } = settings;
-  const config = Object.fromEntries(Object.entries(options).map(([key, value]) => [key, /icon$/i.test(key) ? symbols[value as keyof typeof symbols] : value]));
-  const { text = '', ...rest } = config;
-  return { config, markup: m(slug, Object.fromEntries(Object.entries(rest).map(([key, value]) => [key.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`), value as string])), String(text)) };
+  const config = withIcons(options);
+  const child = CHILDREN[slug];
+  const write = (name: string, { text = '', ...rest }: Record<string, unknown>, content = '') =>
+    m(name, Object.fromEntries(Object.entries(rest).filter(([key]) => key !== child?.key).map(([key, value]) => [kebab(key), value as string])), content || String(text));
+  const children = child ? ((config[child.key] ?? []) as Record<string, unknown>[]).map(item => write(child.element, item)).join('') : '';
+  return { config, markup: write(slug, config, children) };
 };
 type ElementItem = Record<string, unknown> & { label: string };
 const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.items as ElementItem[]).map(item => ({ label: item.label, ...elementOf(slug, item) }));
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
+  // A cup's size, chosen among three.
+  cups: (slug, { template: _, ...settings }) => elementOf(slug, { kind: 'connected', variant: 'tonal', selection: 'single', ariaLabel: 'Cup size',
+    buttons: [['8', '8 oz'], ['12', '12 oz'], ['16', '16 oz']].map(([value, text], index) => ({ value, text, ...(index ? {} : { selected: true }) })), ...settings }),
+  // Several, one under the other.
+  'element-column': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-column">${items.map(item => item.markup).join('')}</div>`, items }; },
+  // A call's controls in a window as wide as their size asks.
+  'call-controls': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-call property-call--${String(settings.size)}">${markup}</div>` }; },
+  // A coffee to order: each choice a group under its name.
+  'coffee-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--order" data-playground-set>${m('card', { variant: 'elevated', headline: 'Filter coffee', subhead: 'Ethiopia, Guji' },
+    '<img slot="media" src="https://picsum.photos/id/1060/720/270" width="720" height="270" alt="Water poured from a kettle over a paper filter">'
+    + items.map(item => `<p class="property-card__label">${String(item.config.ariaLabel)}</p>${item.markup}`).join(''))}</div>` }; },
+  // An app's welcome screen, its first step between accessibility and language (as M3's figure).
+  welcome: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-welcome"><div class="property-welcome__screen"><p class="property-scene__hello">Welcome</p><div class="property-scene__row">${markup}</div><div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>` }; },
   'element-row': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="playground__set playground__set--row" data-playground-set>${items.map(item => item.markup).join('')}</div>`, items }; },
   // A concert's card: its photo, and what to do about it, the quieter first. Temporary (the owner, 2026-11-29): its
   // buttons are in the card's content, not its actions slot, whose actions touch (FLO-1774); back to the slot once fixed.
@@ -735,7 +713,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   const errors = validatePlaygroundPage(spec);
   if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
   return spec.groups.map(group => ({
-    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, tools: group.tools,
+    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, tools: group.tools,
     values: group.values.map(value => {
       const template = value.content ? TEMPLATES[value.content.template] : undefined;
       if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
@@ -743,7 +721,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       return {
         label: value.label, name: value.name, tools: value.tools,
         markup: renderFrame(resolveLayout(value.layout ?? group.layout), made.markup),
-        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after,
+        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items,
       };
     }),
   }));
@@ -770,13 +748,13 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['button', 'button-group', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
   ...playgroundPages,
-  'button-group': buttonGroup, 'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
+  'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
   // The app bar: its anatomy, a figure, then its playgrounds (data/overview/app-bar.json).
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, tabs: tabsSections, toolbar: toolbarSections,
@@ -1247,8 +1225,8 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.set ? [{
           key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
-          figure: `<div class="playground__set" data-playground-set>${section.values.map(figure).join('')}</div>`,
-          codes: orderedCodes(codesOf(slug, { items: section.values.map(value => ({ label: value.label, config: value.config ?? {} })) })),
+          figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}" data-playground-set>${section.values.map(figure).join('')}</div>`,
+          codes: orderedCodes(codesOf(slug, { items: section.values.flatMap(value => value.items ?? [{ label: value.label, config: value.config ?? {} }]) })),
         }] : section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
           codes: orderedCodes(codesOf(slug, value)),

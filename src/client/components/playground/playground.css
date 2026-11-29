@@ -34,6 +34,10 @@
 .playground__set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; width: 100%; }
 .playground__set > .property-value { grid-template-columns: auto; justify-items: center; gap: 12px; }
 .playground__set > .property-value figcaption { grid-row: auto; justify-self: center; }
+.playground__set--stack { flex-direction: column; flex-wrap: nowrap; gap: 20px; width: max-content; min-width: 100%; }
+.playground__set--stack > .property-value { grid-template-columns: 6em auto 6em; align-items: center; gap: 16px; }
+@media (max-width: 839px) { .playground__set--stack { align-items: flex-start; min-width: 0; } .playground__set--stack > .property-value { grid-template-columns: auto auto; } }
+.playground__set--stack > .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
 /* Alone in its place (a page header): one row, zoomed to fit. */
 .playground__set--row { flex-wrap: nowrap; gap: 20px; width: max-content; }
 /* A block in its own mode: material's colours follow on it (the theme sheets match its attributes). */

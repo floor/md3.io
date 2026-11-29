@@ -34,6 +34,8 @@ export interface PlaygroundGroupSpec {
   row?: boolean;
   /** Every value on one stage, one playground, its code holding them all. */
   set?: boolean;
+  /** A set's values one under the other (wide ones), their numbers beside them. */
+  stack?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
 }

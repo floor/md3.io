@@ -420,6 +420,12 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-card--concert { width: 400px; }
 .property-card--concert .property-scene__actions { margin-top: 12px; }
 .property-card--concert img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card--order { width: 400px; }
+.property-card--order m-button-group:last-child { margin-bottom: 8px; }
+/* Zoomed to fit rather than narrowed. */
+.playground > .property-welcome { max-width: none; flex-shrink: 0; }
+.property-card--order img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-card--glance { width: 320px; }
 .property-card--glance img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .property-anatomy { position: relative; width: 360px; padding: 8px 80px; }
@@ -597,6 +603,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual.property-note__stage:has(.property-scene--photo) { padding-bottom: 180px; }
 .catalog-visual--menu.property-note__stage { height: auto; padding: 32px 16px; display: grid; place-items: center; }
 .catalog-visual--menu.property-stage .property-value { align-self: start; }
+/* The welcome screen's top is cut: it sticks to the block's top. */
+.property-note__figure > .playground-group > .playground:has(> .property-welcome) { padding-top: 0; align-items: flex-start; }
 /* The menu's glance is a screen's corner, cut at its top and left: it sticks to the block's. */
 .property-note__figure > .playground-group > .catalog-visual--menu.property-stage.playground { padding: 0 24px 40px 0; justify-content: flex-start; align-items: flex-start; }
 /* The checkbox's glance: a parent over its group, indented as M3 nests them. */
