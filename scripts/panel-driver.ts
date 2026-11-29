@@ -309,7 +309,7 @@ export async function slide(page: Page, name: string, value: string): Promise<vo
   await inPanel(page, `input[name="${name}"]`).fill(value);
 }
 
-/** A wide, tall playground fits the window. A short window uses document scrolling. */
+/** A tall playground fits the window; its last configuration row remains reachable at every width. */
 export async function checkPlaygroundScroll(page: Page, label: string, scroll: 'fit' | 'page'): Promise<void> {
   const metrics = await page.evaluate(() => {
     const root = document.documentElement;
@@ -327,8 +327,11 @@ export async function checkPlaygroundScroll(page: Page, label: string, scroll: '
     if (metrics.playgroundHeight > metrics.height + 1) throw new Error(`${label}: playground does not fit the tall window: ${JSON.stringify(metrics)}`);
     return;
   }
-  if (metrics.formOverflow !== 'visible' || metrics.bodyOverflow !== 'visible') {
-    throw new Error(`${label}: configuration has its own scroll in a short or narrow window: ${JSON.stringify(metrics)}`);
+  // Wide layouts keep the settings inside the card and scroll its body. Below
+  // 840px the stacked controls grow with the document instead.
+  const nested = metrics.width >= 840;
+  if (metrics.formOverflow !== (nested ? 'clip' : 'visible') || metrics.bodyOverflow !== (nested ? 'auto' : 'visible')) {
+    throw new Error(`${label}: configuration uses the wrong scroll container: ${JSON.stringify(metrics)}`);
   }
   const last = inPanel(page, '.ui-row:visible').last();
   const reachable = await last.evaluate(element => {
@@ -337,7 +340,10 @@ export async function checkPlaygroundScroll(page: Page, label: string, scroll: '
     const bar = document.querySelector('.site-primary-bar')?.getBoundingClientRect();
     const bottom = bar?.height ? bar.top : innerHeight;
     const row = element.getBoundingClientRect();
-    return row.top >= header.bottom && row.bottom <= bottom + 1;
+    const body = element.closest('.configuration-body')!;
+    const scroller = body.getBoundingClientRect();
+    const inside = getComputedStyle(body).overflowY !== 'auto' || row.top >= scroller.top && row.bottom <= scroller.bottom + 1;
+    return inside && row.top >= header.bottom && row.bottom <= bottom + 1;
   });
   if (!reachable) throw new Error(`${label}: the final configuration row is obscured`);
 }
