@@ -20,7 +20,7 @@ export const FRAMEWORKS = [
   { id: "react", label: "React", file: "react.tsx" },
   { id: "vue", label: "Vue", file: "vue.ts" },
   { id: "svelte", label: "Svelte", file: "svelte.svelte" },
-  { id: "solid", label: "SolidJS", file: "solid.tsx" },
+  { id: "solid", label: "Solid", file: "solid.tsx" },
 ] as const;
 
 export type FrameworkId = (typeof FRAMEWORKS)[number]["id"];

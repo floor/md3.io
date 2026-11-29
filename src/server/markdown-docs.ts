@@ -68,7 +68,7 @@ export function componentTabMarkdown(slug: string, tab: 'develop' | 'accessibili
   return (whole.slice(0, start) + (end < 0 ? '' : rest.slice(end + 1))).trim() + '\n';
 }
 
-const INTRO = 'material is an independent Material Design 3 component library for the web, with M3 Expressive components: plain JavaScript factories (`createButton()`), web components (`<m-button>`), and React, Vue, Svelte and SolidJS wrappers, in TypeScript, with no runtime dependencies. Install it with `npm install material`. md3.io is its site: a live playground for every component, its API, and guides.';
+const INTRO = 'material is an independent Material Design 3 component library for the web, with M3 Expressive components: plain JavaScript factories (`createButton()`), web components (`<m-button>`), and React, Vue, Svelte and Solid wrappers, in TypeScript, with no runtime dependencies. Install it with `npm install material`. md3.io is its site: a live playground for every component, its API, and guides.';
 
 /** /llms.txt: the library in a paragraph, then every page as Markdown, grouped. */
 export function llmsTxt(): string {

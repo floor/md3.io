@@ -279,5 +279,5 @@ A form or a page has far fewer. For hundreds of instances created at once, a lon
 editable table for example, use the [Vanilla](../vanilla/) factories there; they mix with the
 elements on the same page.
 
-The React, Vue, Svelte and SolidJS components render these elements, so all of this holds there
+The React, Vue, Svelte and Solid components render these elements, so all of this holds there
 too; their guides cover what each framework adds.

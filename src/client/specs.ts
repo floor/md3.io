@@ -9,11 +9,25 @@ import 'material/elements/css/icon-button';
 import 'material/elements/css/button';
 import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineTextField } from 'material/elements';
 import { createVList, data, groups } from 'vlist';
+import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
 import { mountSuccessColor } from './success-color';
 
 type ListRow = { id: string; group: string; html: string; csv: string[] };
 type Picked = HTMLElement & { value?: string | string[] };
+
+/** A row that is still loading (https://vlist.io/tutorials/placeholders, read 2026-11-29): the row's own columns, a bar
+ *  where each text will be. vlist would mask the row's markup as one text, one bar as wide as the list. */
+const loadingRow = (coverage: boolean, id: string): string => {
+  const n = Number(id.replace(/\D/g, '')) || 0;
+  const bar = (widths: number[], step: number) => `<span class="matrix-bar" style="width:${widths[(n * step) % widths.length]}px"></span>`;
+  const name = bar([132, 176, 108, 156, 194], 1) + bar([96, 84, 124, 72], 3);
+  if (coverage) return `<div class="matrix-row"><div class="coverage-row__name matrix-bars">${name}</div>`
+    + `<div class="coverage-row__cell" data-col="kind">${bar([32, 44, 52], 2)}</div><div class="coverage-row__cell" data-col="value">${bar([28, 84, 60, 104], 1)}</div>`
+    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="matrix-bar matrix-bar--dot"></span>${bar([64, 80], 1)}</div><div class="coverage-row__cell" data-col="detail"></div></div>`;
+  const cell = (col: string, step: number) => `<div class="matrix-row__cell${col === 'material' ? ' matrix-row__material' : ''}" data-col="${col}"><span class="matrix-value">${bar([40, 56, 34, 64], step)}</span>${col === 'material' ? '' : '<span class="matrix-bar matrix-bar--dot"></span>'}</div>`;
+  return `<div class="matrix-row"><div class="matrix-row__main"><div class="matrix-row__name"><span class="matrix-bars">${name}</span></div>${cell('spec', 1)}${cell('compose', 3)}${cell('material', 1)}</div></div>`;
+};
 
 /** A list tab as one list: vlist pages through its endpoint (the Matrix: /api/specs/rows/; Coverage:
  *  /api/specs/coverage/), a header per component; the search and the chips set the query and reload it; the tray
@@ -40,10 +54,11 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     const body = await response.json() as { items: ListRow[]; total: number };
     return body;
   };
+  const coverage = page.classList.contains('matrix--coverage');
   const list = createVList<ListRow>({
     container: host,
     ariaLabel: host.getAttribute('aria-label') ?? undefined,
-    item: { height: 56, template: row => `<div class="matrix-row">${row?.html ?? ''}</div>` },
+    item: { height: 56, template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? '')) : `<div class="matrix-row">${row.html}</div>` },
   }, [
     data<ListRow>({
       adapter: {

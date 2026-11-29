@@ -78,7 +78,7 @@ The owner set these choices on 2026-11-25. Search Console then showed md3.io at 
 
 **"Material 3 Expressive" is the lead term** where a reader lands: the home page, the components overview and a component's Overview tab. Expressive is M3's latest evolution, and few web libraries implement it yet, which sets md3.io apart. Google names it "Material 3 Expressive" / "M3 Expressive" on m3.material.io and its *Building with M3 Expressive* post (read on 2026-11-25). Every component's Overview title says it, including components Expressive did not change, such as Divider, because the library implements M3 Expressive as a whole. The Develop and Accessibility tabs keep "Material Design 3", for people who search the classic name. Descriptions carry both terms.
 
-**Descriptions** say what the page holds and for which frameworks (React, Vue, Svelte, SolidJS, vanilla JS, Web Components). The searchable part comes first, so Google's cut at about 160 characters falls on the tagline.
+**Descriptions** say what the page holds and for which frameworks (React, Vue, Svelte, Solid, vanilla JS, Web Components). The searchable part comes first, so Google's cut at about 160 characters falls on the tagline.
 
 **Crawling.** `robots.txt` blocks nothing (`robotsTxt()` in `src/server/seo.ts`). The internal routes, `/preview/` (the playground frames) and `/api/`, answer `X-Robots-Tag: noindex` instead. When `robots.txt` blocked them, Google indexed the preview frames from the component pages' links without fetching them, and never read their `noindex`. Search Console reported this as "Indexed, though blocked by robots.txt". Don't block them again: Google can only drop a page it is allowed to fetch.
 

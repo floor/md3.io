@@ -142,7 +142,7 @@ than the current releases.
 
 ## Frameworks and server rendering
 
-There are **zero runtime dependencies**. React, Vue, Svelte and SolidJS are optional peer
+There are **zero runtime dependencies**. React, Vue, Svelte and Solid are optional peer
 dependencies: the library uses the framework your app already has. The
 [published README](https://github.com/floor/material/blob/v3.7.2/README.md#react-vue-svelte-and-solid)
 describes the shared implementation and binding contracts.
@@ -154,7 +154,7 @@ describes the shared implementation and binding contracts.
 | React 18 and 19 | `material/react` | [React](react.md) |
 | Vue 3 | `material/vue` | [Vue](vue.md) |
 | Svelte 5 | `material/svelte` | [Svelte](svelte.md) |
-| SolidJS | `material/solid` | [SolidJS](solid.md) |
+| Solid | `material/solid` | [Solid](solid.md) |
 
 For SSR, `renderElement` from **`material/ssr`** emits **Declarative Shadow DOM**, and the
 framework bridges are `material/ssr/react`, `material/ssr/vue`, `material/ssr/svelte` and
@@ -192,7 +192,7 @@ check its current component docs and maintenance status when deciding.
 
 | Library | Approach and scope |
 |---------|--------------------|
-| [material](https://github.com/floor/material) | Independent M3 and Expressive implementation with factories, web components and React, Vue, Svelte and SolidJS bindings; scope and limits are listed above. |
+| [material](https://github.com/floor/material) | Independent M3 and Expressive implementation with factories, web components and React, Vue, Svelte and Solid bindings; scope and limits are listed above. |
 | [@material/web](https://github.com/material-components/material-web) | Google's baseline M3 web components. It does not implement the M3 Expressive update; its [roadmap](https://github.com/material-components/material-web/blob/main/docs/roadmap.md) states that it is in maintenance mode with no new features or components planned. |
 | [material-esm/material](https://github.com/material-esm/material) | A community fork of Material Web; its README links an Expressive demo and component-specific documentation. It is a separate project from the `material` npm package documented here. |
 | [MDUI](https://www.mdui.org/) | A Material Design 3 library built with web components, with dynamic colour, dark mode and on-demand imports. |

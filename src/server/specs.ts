@@ -36,7 +36,7 @@ interface Matrix {
 
 const root = resolve(import.meta.dir, '../..');
 const dir = resolve(root, 'data/specs');
-// A release is x.y.z; a pre-release import is x.y.z-pre@<commit> (Priam, 2026-11-26), newer than x.y.z-1 and older
+// A release is x.y.z; a pre-release import is x.y.z-pre@<commit> (2026-11-26), newer than x.y.z-1 and older
 // than x.y.z, dropped once the tag's own file replaces it.
 const semver = (v: string) => [...v.split(/[-@]/)[0]!.split('.').map(Number), v.includes('-pre') ? 0 : 1];
 const newer = (a: string, b: string) => { const x = semver(a), y = semver(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return (y[i] ?? 0) - (x[i] ?? 0); return 0; };
@@ -48,7 +48,7 @@ const cache = new Map<string, Matrix>();
  *  browser never shows rows cached from an older server (the owner saw old glyphs, 2026-11-27). */
 const LIST_REV = Date.now().toString(36);
 
-// How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, Priam 2026-11-27): each
+// How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, 2026-11-27): each
 // component's Compose tokens, measured or not. The owner wants it beside every match count, so "254 of 362 match" is
 // never read as "of everything". One file per release in data/specs/coverage/<version>.json; until a release carries
 // it, main's file (main@<commit>.json, read from material's main), replaced on the tag.
@@ -159,9 +159,26 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
     + `<p class="matrix-card__percent">${percent}%</p>${m('progress', { variant: 'linear', value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` })}`
     + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p>`);
 }).join('')}</div>`;
-const facts = (matrix: Matrix, rows: Row[], components: number) => `<p class="matrix-facts">References: <a class="text-link" href="${escape(matrix.references.spec.url)}">m3.material.io</a> (read ${date(matrix.references.spec.read)}) and <a class="text-link" href="${escape(matrix.references.compose.url)}">Compose Material 3 ${escape(matrix.references.compose.version)}</a> (${date(matrix.references.compose.date)}) · material ${escape(matrix.material)} · measured ${date(matrix.measured)} · ${rows.length} properties${components > 1 ? ` in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ' (the bottom app bar under Toolbar)' : ''}` : ''}</p>`;
+const facts = (matrix: Matrix, rows: Row[], components: number) => {
+  const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
+  return `<dl class="matrix-facts">`
+    + fact('Specification', `<a class="text-link" href="${escape(matrix.references.spec.url)}">m3.material.io</a>`, `read ${date(matrix.references.spec.read)}`)
+    + fact('Compose', `<a class="text-link" href="${escape(matrix.references.compose.url)}">Material 3 ${escape(matrix.references.compose.version)}</a>`, date(matrix.references.compose.date))
+    + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
+    + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
+    + `</dl>`;
+};
 
-const LEGEND = `<p class="matrix-legend">Each card's strip has one mark per property: <i class="matrix-tick matrix-tick--match"></i> matches, <i class="matrix-tick matrix-tick--drift"></i> drifts, <i class="matrix-tick matrix-tick--no-value"></i> the reference gives no value. The specification states few per-state values, so its strips are mostly grey.</p>`;
+const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per property:</p><ul>${([['match', 'matches the reference'], ['drift', 'drifts from it'], ['no-value', 'the reference gives no value']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
+
+/** A card's coverage: "6 of 63 Compose tokens measured". */
+const cardCoverage = (count: CoverageCount | null) => count && count.coveragePercent !== null
+  ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose tokens measured</p>` : '';
+
+/** A card's strip: one mark per property, the matches first, then the drifts, then the properties with no value. */
+const ORDER: Status[] = ['match', 'drift', 'no-value'];
+const strip = (rows: Row[], ref: Ref) =>
+  `<span class="matrix-strip" style="--marks:${rows.length}" role="img" aria-label="Against ${REF[ref]}: ${tally(rows, ref).match} of ${rows.length} match">${[...rows].sort((a, b) => ORDER.indexOf(a.status[ref]) - ORDER.indexOf(b.status[ref])).map(row => `<i class="matrix-tick matrix-tick--${row.status[ref]}"></i>`).join('')}</span>`;
 
 /** The matrix's index, as the Components page: the hero, then a card per component in its category, its
  *  stage the component's scores against each reference. */
@@ -177,11 +194,11 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
       const percent = percentOf(component.properties, ref);
       const t = tally(component.properties, ref);
       return `<div class="matrix-stage__ref"><span class="matrix-stage__label">vs ${REF[ref]}<span class="matrix-stage__count">${t.match} of ${t.match + t.drift}${t.drift ? ` · ${t.drift} drift` : ''}</span></span><span class="matrix-stage__percent">${percent === null ? '—' : `${percent}%`}</span>`
-        + `${m('progress', { variant: 'linear', value: percent ?? 0, max: 100, 'aria-label': `${component.name} against ${REF[ref]}: ${percent ?? 0}% match` })}${ticks(component.properties, ref)}</div>`;
+        + `${strip(component.properties, ref)}</div>`;
     }).join('')}</div>`;
     const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3>`
       + `<p>${component.properties.length} properties · ${drift ? `${drift} drift` : 'no drift'}${noValue ? ` · ${noValue} with no value in either reference` : ''}</p>`
-      + coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage matrix-coverage--card')
+      + cardCoverage(componentCoverage(loadCoverage(matrix.material), component.id))
       + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: properties`)}"><span class="mtrl-button__text">Properties</span></a>`
       + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
     return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, stage + body);
@@ -297,7 +314,7 @@ export function specsList(): { html: string; name: string } {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The derived counts (Priam's notes, 2026-11-26): worked out from the file, never stored or edited.
+// The derived counts (noted 2026-11-26): worked out from the file, never stored or edited.
 type Counts = { rows: number } & Record<Ref, { match: number; drift: number; noValue: number }> & { materialOnly: number; disagree: number };
 const counts = (rows: Row[]): Counts => ({
   rows: rows.length,
@@ -384,7 +401,7 @@ export function specsCoverage(): { html: string } {
     + `</div></div>`;
   const colhead = `<div class="matrix-colhead coverage-colhead" aria-hidden="true"><span>Token</span><span data-col="kind">Kind</span><span data-col="value">Value</span><span data-col="status">Status</span><span data-col="detail">Measured by</span></div>`;
   // The count sits in the list's footer (the owner, 2026-11-27): no tray, no CSV copy.
-  // A token several components share is an entry under each (Priam, 2026-11-27): the footer says both, so its
+  // A token several components share is an entry under each (2026-11-27): the footer says both, so its
   // count never reads as a mismatch with the totals.
   const distinct = (t.measured + t.unmeasured).toLocaleString('en');
   const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${coverage.entries.length.toLocaleString('en')}</strong> of ${coverage.entries.length.toLocaleString('en')} entries · ${distinct} distinct tokens</p>`;

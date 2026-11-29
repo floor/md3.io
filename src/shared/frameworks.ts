@@ -19,7 +19,7 @@ export const FRAMEWORKS: { id: Framework; label: string; language: 'xml' | 'type
   { id: 'react', label: 'React', language: 'typescript' },
   { id: 'vue', label: 'Vue', language: 'xml' },
   { id: 'svelte', label: 'Svelte', language: 'xml' },
-  { id: 'solid', label: 'SolidJS', language: 'typescript' },
+  { id: 'solid', label: 'Solid', language: 'typescript' },
 ];
 
 type AttributeType = 'string' | 'boolean' | 'number';

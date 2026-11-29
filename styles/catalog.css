@@ -245,6 +245,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* Centred on a phone too, where a stage starts its values at the left to scroll. */
 .component-hero__scene--playground .catalog-visual.property-stage.playground { justify-content: center; }
 .component-hero__scene--playground .catalog-visual.property-stage.playground:has(> [data-playground-set]) { align-items: center; }
+/* A phone with no bottom (the app bar's, the dialog's) runs off the tile's bottom edge (the owner, 2026-11-29). */
+.component-hero__scene--playground .catalog-visual.property-stage.playground:is(:has(.property-top), :has(.property-device--dialog)) { padding-bottom: 0; align-items: flex-end; }
+.component-hero__scene--playground .property-top { height: 360px; }
 /* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
    points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
 @media (min-width: 900px) {

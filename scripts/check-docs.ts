@@ -23,7 +23,7 @@
 // rendering joins the units above, checked and run as any block; its Web Components
 // rendering runs in Chromium, each handler's event triggered and its payload fields
 // read from the event's detail; each action is called. The React, Vue, Svelte and
-// SolidJS renderings go through their frameworks' compilers (check-docs/compile.ts).
+// Solid renderings go through their frameworks' compilers (check-docs/compile.ts).
 //
 // A plain ```vue, ```svelte, ```tsx or ```jsx block is a module of its own, with its own
 // imports (it cannot be `continued`). It goes through its framework's compiler, as an
@@ -762,7 +762,7 @@ function checkClasses(rendered = new Set<string>()) {
   return count;
 }
 
-// The React, Vue, Svelte and SolidJS renderings, and the framework blocks, through their compilers
+// The React, Vue, Svelte and Solid renderings, and the framework blocks, through their compilers
 // (Babel names the file it was given with the working directory in front)
 const compileMessage = (error: unknown) => (error as Error).message.split('\n')[0]!.replace(`${process.cwd()}/`, '');
 async function checkCompile() {
@@ -783,11 +783,11 @@ async function checkCompile() {
 
 const summary: string[] = [];
 if (examples.length || blocks.some(block => block.lang === 'example')) summary.push(`examples: ${blocks.filter(block => block.lang === 'example').length} blocks, ${examples.length} rendered in every framework they have`);
-if (run('types')) summary.push(`compile: ${await checkCompile()} React, Vue, Svelte and SolidJS renderings`);
+if (run('types')) summary.push(`compile: ${await checkCompile()} React, Vue, Svelte and Solid renderings`);
 if (run('types')) {
   const count = (lang: string, framework?: string) => markups.filter(markup => markup.block.lang === lang && (!framework || markup.framework === framework)).length;
   const fragments = blocks.filter(block => MARKUP.has(block.lang) && block.flags.includes('fragment')).length;
-  summary.push(`frameworks: ${markups.length} blocks compiled and type-checked: ${count('vue')} vue, ${count('svelte')} svelte, ${count('tsx', 'react')} tsx and ${count('jsx', 'react')} jsx React, ${count('tsx', 'solid')} tsx and ${count('jsx', 'solid')} jsx SolidJS (${fragments} fragments)`);
+  summary.push(`frameworks: ${markups.length} blocks compiled and type-checked: ${count('vue')} vue, ${count('svelte')} svelte, ${count('tsx', 'react')} tsx and ${count('jsx', 'react')} jsx React, ${count('tsx', 'solid')} tsx and ${count('jsx', 'solid')} jsx Solid (${fragments} fragments)`);
 }
 let rendered: Set<string> | undefined;
 if (run('types')) { checkTypes(); summary.push(`types: ${units.length} units from ${scripts.length} blocks (${scripts.filter(block => block.flags.includes('fragment')).length} fragments) and ${examples.length} examples' Vanilla`); }

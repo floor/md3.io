@@ -2,13 +2,13 @@
 created: 2026-09-21
 updated: 2026-11-19
 status: published
-description: How the material library is built in layers, from features and component factories to web components and the React, Vue, Svelte and SolidJS components.
+description: How the material library is built in layers, from features and component factories to web components and the React, Vue, Svelte and Solid components.
 ---
 
 # Architecture
 
 The `material` library is built in layers: small features compose into component factories, web components wrap
-the factories, and the React, Vue, Svelte and SolidJS components are generated from the web
+the factories, and the React, Vue, Svelte and Solid components are generated from the web
 components. Each layer adds one thing and keeps the one below it intact, so a component looks and
 behaves the same whichever layer you use. The library has no runtime dependencies.
 
@@ -148,7 +148,7 @@ element, so they all behave alike:
 
 ## Framework components
 
-The React, Vue, Svelte and SolidJS components are generated from the element specs, never
+The React, Vue, Svelte and Solid components are generated from the element specs, never
 written by hand. Each renders its `<m-*>` element, passes props as properties or attributes,
 maps events to the framework's convention (`onChange`, `@change`, `onchange`), registers the
 element the first time it mounts, and loads its CSS. A fix in a factory or an element reaches
@@ -165,5 +165,5 @@ while a modal dialog is open appears inside that dialog, so it stays visible and
 
 - [Getting started](../getting-started/) to add `material` to an app.
 - The guide for your way of using it: [Vanilla](../vanilla/), [Web Components](../web-components/),
-  [React](../react/), [Vue](../vue/), [Svelte](../svelte/) or [SolidJS](../solid/).
+  [React](../react/), [Vue](../vue/), [Svelte](../svelte/) or [Solid](../solid/).
 - [Theming](../theming/) for tokens and themes, [Server rendering](../server-rendering/) for SSR.

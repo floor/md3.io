@@ -152,7 +152,7 @@ describe('a control a named set replaces', () => {
     expect(list).toContain('>React<');
     expect(list).toContain('>Vue<');
     expect(list).toContain('>Svelte<');
-    expect(list).toContain('>SolidJS<');
+    expect(list).toContain('>Solid<');
     expect(componentCode('list', initialComponentState('list'))).toContain('Ideas for today');
     expect(componentCode('list', initialComponentState('list'))).not.toContain('replaced');
 
