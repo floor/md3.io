@@ -225,6 +225,15 @@ function hashTarget(url: URL) {
   try { id = decodeURIComponent(url.hash.slice(1)); } catch { id = url.hash.slice(1); }
   return document.getElementById(id) ?? document.getElementById(`${document.documentElement.dataset.framework}-${id}`);
 }
+/** Where the component tabs stick: the scroll at which the hero has left and the bar meets its sticky top. */
+function stuckAt(): number {
+  const tabs = content?.querySelector<HTMLElement>('.navigation-tabs');
+  const hero = content?.querySelector<HTMLElement>('.component-hero');
+  if (!tabs || !hero) return Infinity;
+  // The bar's place in the flow: under the hero, 8px apart (.component-hero's margin).
+  const natural = hero.getBoundingClientRect().bottom + scrollY + 8;
+  return Math.max(0, natural - (parseFloat(getComputedStyle(tabs).top) || 0));
+}
 /**
  * After a tab switch the tabs stay where they were: stuck at the top, the new body starts
  * under them; not yet stuck, the page does not move. Focus goes to the page's title, as on
@@ -236,17 +245,17 @@ function keepTabs(scrolled: number) {
   const title = content?.querySelector<HTMLElement>('h1');
   if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.focus({ preventScroll: true }); }
   if (!tabs || !hero) return;
-  // The bar's place in the flow: under the hero, 8px apart (.component-hero's margin).
-  const natural = hero.getBoundingClientRect().bottom + scrollY + 8;
-  const stickyTop = parseFloat(getComputedStyle(tabs).top) || 0;
   // A component's tabs after Overview go further (the owner: the playground 2026-11-26, Develop and
   // Accessibility 2026-11-27): the hero scrolls out of view and the tabs stick, so the tab's body has the
   // window below them. Overview, and the specs pages, keep the page where it was.
-  const stuck = Math.max(0, natural - stickyTop);
+  const stuck = stuckAt();
   const current = tabs.querySelector('[aria-current="page"]');
   const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.navigation-tabs__tab');
-  // The hero glides away (the owner, 2026-11-27); a reduced-motion setting makes it a jump.
-  if (beyondOverview) scrollTo({ left: 0, top: stuck, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  // The hero glides away (the owner, 2026-11-27); a reduced-motion setting makes it a jump. Tabs already stuck
+  // stay put: the new body starts under them, with no scroll to see (the owner, 2026-11-29).
+  const glides = scrolled < stuck - 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (beyondOverview && glides) { scrollTo({ left: 0, top: scrolled, behavior: 'instant' }); scrollTo({ left: 0, top: stuck, behavior: 'smooth' }); }
+  else if (beyondOverview) scrollTo({ left: 0, top: stuck, behavior: 'instant' });
   else scrollTo({ left: 0, top: Math.min(scrolled, stuck), behavior: 'instant' });
   status.textContent = document.title;
 }
@@ -317,7 +326,12 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       leavePage();
       commit();
       swapHead(next, url);
+      // The header is moved between the two bodies, and Chromium's scroll follows it: no scroll anchoring, no
+      // smooth scrolling of that correction, and the position put back before anything is painted.
+      const root = document.documentElement;
+      if (tabSwitch) { root.style.overflowAnchor = 'none'; root.style.scrollBehavior = 'auto'; }
       swapBody(next, tabSwitch);
+      if (tabSwitch) scrollTo({ left: 0, top: Math.min(scrolled, stuckAt()), behavior: 'instant' });
       if (transitionEnabled) nameTransitionContent();
       for (const link of pageStyles(document)) {
         const wanted = pageStyles(next).find(sheet => new URL(sheet.getAttribute('href')!, location.origin).href === link.href);
@@ -366,6 +380,10 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
     }
   } finally {
     clearTimeout(timer);
+    // Both again, once the swapped page has had its first layout; a newer navigation keeps its own.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (request === controller) { document.documentElement.style.overflowAnchor = ''; document.documentElement.style.scrollBehavior = ''; }
+    }));
     outerSignal?.removeEventListener('abort', abortForNavigation);
     // An outgoing fade never outlives its navigation: nothing swapped in, the old page shows
     // again; swapped in and then superseded (slow theme CSS), the new page must not stay at
