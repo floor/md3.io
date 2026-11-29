@@ -99,8 +99,15 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
   // the menu shown in place): choosing an item with one shows it; the Submenus figure starts with one open.
   let inner: ReturnType<typeof build> | undefined;
   let openFor: string | undefined = submenu;
+  // A submenu leaving: it closes with material's transition (250ms), then goes.
+  const leaving = new Map<ReturnType<typeof build>, number>();
+  const retire = (old: ReturnType<typeof build>) => {
+    old.element.classList.remove('mtrl-menu--visible');
+    old.element.inert = true;
+    leaving.set(old, window.setTimeout(() => { leaving.delete(old); old.destroy(); }, 250));
+  };
   const showSubmenu = (id: string | undefined) => {
-    inner?.destroy();
+    if (inner) retire(inner);
     inner = undefined;
     for (const row of menu.element.querySelectorAll('[aria-expanded=true]')) row.setAttribute('aria-expanded', 'false');
     openFor = id;
@@ -110,7 +117,11 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
     inner.element.classList.add('mtrl-menu--submenu');
     if (section) inner.on?.('select', () => { show(false); opener.focus({ preventScroll: true }); });
     if (id === submenu && selected) inner.setSelected('custom-1-2');
+    // Placed closed, then opened: material's transition, as its own submenus.
+    inner.element.classList.remove('mtrl-menu--visible');
     place();
+    void inner.element.offsetHeight;
+    inner.element.classList.add('mtrl-menu--visible');
   };
   const onRow = (event: Event) => {
     const row = (event.target as Element).closest?.('[data-id]');
@@ -224,23 +235,25 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
     const zoom = (host as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
     const rect = (node: Element) => { const r = node.getBoundingClientRect(); return { top: r.top / zoom, right: r.right / zoom, bottom: r.bottom / zoom, left: r.left / zoom }; };
     const button = rect(opener), box = rect(host);
-    if (kind === 'fab') Object.assign(element.style, { position: 'absolute', top: 'auto', left: 'auto', transform: 'none', bottom: `${box.bottom - button.bottom}px`, right: `${box.right - button.left + 8}px` });
-    else Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto', transform: 'none',
+    if (kind === 'fab') Object.assign(element.style, { position: 'absolute', top: 'auto', left: 'auto', bottom: `${box.bottom - button.bottom}px`, right: `${box.right - button.left + 8}px` });
+    else Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto',
       ...(kind !== 'button' && kind !== 'format' ? { left: 'auto', right: `${box.right - button.right}px` } : { left: `${button.left - box.left}px`, right: 'auto' }) });
     if (inner && openFor) {
       const row = element.querySelector<HTMLElement>(`[data-id="${openFor}"]`);
       if (row) {
         row.setAttribute('aria-expanded', 'true');
         // Beside its item, moved up where it would run off the figure's bottom.
-        const r = rect(row), m = rect(element), b = box;
-        Object.assign(inner.element.style, { position: 'absolute', left: `${m.right - b.left + 4}px`, top: `${Math.max(0, Math.min(r.top - b.top - 8, b.bottom - b.top - inner.element.offsetHeight))}px`, right: 'auto', bottom: 'auto', transform: 'none' });
+        // Read from the layout, which the menu's scale, as it opens, does not move.
+        let rowTop = element.offsetTop;
+        for (let node: HTMLElement | null = row; node && node !== element; node = node.offsetParent as HTMLElement | null) rowTop += node.offsetTop;
+        Object.assign(inner.element.style, { position: 'absolute', left: `${element.offsetLeft + element.offsetWidth + 4}px`, top: `${Math.max(0, Math.min(rowTop - 8, host.clientHeight - inner.element.offsetHeight))}px`, right: 'auto', bottom: 'auto' });
       }
     }
   };
   const observer = new ResizeObserver(() => place());
   observer.observe(host);
   const frame = requestAnimationFrame(() => kit.settle(() => requestAnimationFrame(() => (submenu ? showSubmenu(submenu) : place()))));
-  return { element: host, destroy: () => { active = false; clearTimeout(leaveTimer); observer.disconnect(); cancelAnimationFrame(frame); opener.removeEventListener('click', toMenu); inner?.destroy(); menu.destroy(); destroyTrigger(); } };
+  return { element: host, destroy: () => { active = false; clearTimeout(leaveTimer); observer.disconnect(); cancelAnimationFrame(frame); opener.removeEventListener('click', toMenu); for (const [old, timer] of leaving) { clearTimeout(timer); old.destroy(); } inner?.destroy(); menu.destroy(); destroyTrigger(); } };
 };
 
 export const define = (): void => {
