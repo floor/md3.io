@@ -584,12 +584,13 @@ try {
   await page.goto(base);
   await page.screenshot({ animations: 'disabled', path: `${output}/home-mobile.png`, fullPage: true });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile landing overflows');
-  // The privacy page: the footer links to it, on every page.
+  // The global footer now belongs to the home page only.
+  assert(await page.locator('.site-footer').count() === 1, 'The home page has the footer once');
   await page.locator('.site-footer').getByRole('link', { name: 'Privacy', exact: true }).click();
   await page.waitForURL(`${base}privacy/`);
   await page.getByRole('heading', { level: 1, name: 'Privacy', exact: true }).waitFor();
   await page.goto(`${base}components/button/playground/`);
-  assert(await page.locator('.site-footer').count() === 1, 'A component page has the footer once');
+  assert(await page.locator('.site-footer').count() === 0, 'A component page still has the removed global footer');
   assert(errors.length === 0, `Browser errors: ${errors.join('\n')}`);
   await checkPlaygroundLayout(context, base, output);
   await checkInputTargets(browser, base, output);
