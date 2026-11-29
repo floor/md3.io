@@ -196,11 +196,12 @@ registerPage('site-content', (content, life) => {
   // Copy the command shown for the reader's package manager.
   for (const copy of content.querySelectorAll<HTMLButtonElement>('.doc-install__copy')) {
     life.events(copy).addEventListener('click', async () => {
-      const shown = [...copy.closest('.doc-install')!.querySelectorAll<HTMLElement>('.doc-install__command')].find(command => getComputedStyle(command).display !== 'none');
+      const shown = [...copy.closest('.doc-install')!.querySelectorAll<HTMLElement>('.doc-install__command')].find(command => command.getClientRects().length > 0);
       copy.textContent = shown && await copyText(shown.textContent!.trim()) ? 'Copied' : 'Copy failed';
       life.timeout(() => { copy.textContent = 'Copy'; }, 1600);
     });
   }
 
+  if (content.querySelector('.hero__release')) void import('./home-release').then(() => { if (life.active) mountPage('home-release'); });
   if (content.querySelector('.docs-frameworks')) void import('./docs-frameworks').then(() => { if (life.active) mountPage('docs-frameworks'); });
 });

@@ -168,10 +168,10 @@ function swapHead(next: Document, url: URL) {
   document.title = next.title;
   document.querySelectorAll(`head > :is(${headSelector})`).forEach(node => node.remove());
   for (const node of next.head.querySelectorAll(headSelector)) document.head.append(document.importNode(node, true));
-  // Keep runtime theme and package-manager choices. Server attributes such as lang,
+  // Keep runtime theme, package-manager and release choices. Server attributes such as lang,
   // dir and framework still follow the destination, then its URL/storage preference.
   for (const attribute of [...document.documentElement.attributes]) {
-    if (!attribute.name.startsWith('data-theme') && !['data-nav-drawer-leaving', 'data-site-theme', 'data-preview-mode', 'data-package-manager', 'style'].includes(attribute.name)) document.documentElement.removeAttribute(attribute.name);
+    if (!attribute.name.startsWith('data-theme') && !['data-nav-drawer-leaving', 'data-site-theme', 'data-preview-mode', 'data-package-manager', 'data-release', 'style'].includes(attribute.name)) document.documentElement.removeAttribute(attribute.name);
   }
   for (const attribute of next.documentElement.attributes) document.documentElement.setAttribute(attribute.name, attribute.value);
   let saved: string | null = null;

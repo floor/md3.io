@@ -1,3 +1,4 @@
+import { RELEASES } from './releases';
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
 import { resolve } from 'node:path';
@@ -69,27 +70,26 @@ export function installSpecifier(version: string): string {
 const libraryVersion = (): string =>
   JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')).version as string;
 
-/**
- * An install fence is authored as package names (`material`). That one name follows
- * {@link installSpecifier} for the version installed here; any other name is unchanged.
- */
-const resolveInstallPackages = (packages: string): string => {
-  const version = libraryVersion();
-  return packages.split(/\s+/).filter(Boolean).map(name => name === 'material' ? installSpecifier(version) : name).join(' ');
-};
+/** The release an install block shows until the reader chooses: the one this site is built against. */
+export const defaultRelease = () => RELEASES.find(({ specifier }) => specifier === installSpecifier(libraryVersion()))!.id;
 
 /**
  * An `install` fence (its text is the packages) as one command per package manager, with a
  * switch between them. The reader's choice is on :root[data-package-manager] before paint
- * (base.eta), and site.ts remembers it; bun without it.
+ * (base.eta), and site.ts remembers it; bun without it. `material` follows the reader's
+ * release the same way (:root[data-release], the home page's chips).
  */
 export function renderInstall(packages: string): string {
+  const names = packages.split(/\s+/).filter(Boolean);
   const options = PACKAGE_MANAGERS.map(({ id }) =>
     `<button type="button" class="doc-install__option" data-package-manager="${id}" aria-pressed="${id === 'bun'}">${id}</button>`).join('');
-  const commands = PACKAGE_MANAGERS.map(({ id, command }) =>
-    `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${packages}`, { language: 'bash' }).value}</code></pre>`).join('');
+  const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
+    `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
+  const body = names.includes('material')
+    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === defaultRelease() ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
+    : commands(names.join(' '));
   return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switch" role="group" aria-label="Package manager">${options}</div>` +
-    `<button type="button" class="doc-install__copy">Copy</button></div>${commands}</div>\n`;
+    `<button type="button" class="doc-install__copy">Copy</button></div>${body}</div>\n`;
 }
 
 /** A fence's language as highlight.js names it; nothing for a fence without one. */
@@ -209,7 +209,7 @@ function renderMarkdown(source: string, idPrefix = '') {
         examples = true;
         return renderExample(token.text);
       }
-      if (token.lang === 'install') return renderInstall(resolveInstallPackages(token.text.trim()));
+      if (token.lang === 'install') return renderInstall(token.text);
       // Every other block highlighted like the examples: the fence's first word is the
       // language (after it come docs:check's flags, such as `fragment`).
       const language = codeLanguage(token.lang);

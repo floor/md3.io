@@ -76,6 +76,7 @@
       if (ids.includes(framework)) document.documentElement.dataset.framework = framework;
     })();
     (() => { let manager; try { manager = localStorage.getItem('md3-package-manager'); } catch {} if (['npm', 'pnpm', 'yarn', 'bun'].includes(manager)) document.documentElement.dataset.packageManager = manager; })();
+    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (['latest', 'next'].includes(release)) document.documentElement.dataset.release = release; })();
   </script>
   <script type="module" src="/dist/site.js"></script>
 </head>

@@ -490,6 +490,11 @@
 .doc-install__option:hover, .doc-install__copy:hover { color: var(--text); }
 .doc-install__option:focus-visible, .doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 .doc-install__copy { font-family: inherit; }
+.doc-install__release:not(.doc-install__release--default),
+:root[data-release="latest"] .doc-install__release[data-release="next"],
+:root[data-release="next"] .doc-install__release[data-release="latest"] { display: none; }
+:root[data-release="latest"] .doc-install__release[data-release="latest"],
+:root[data-release="next"] .doc-install__release[data-release="next"] { display: block; }
 pre.doc-install__command { display: none; margin: 0; padding: 14px 18px; border: 0; border-radius: 0; background: transparent; }
 .doc-install__option[data-package-manager="bun"],
 :root[data-package-manager="npm"] .doc-install__option[data-package-manager="npm"],
