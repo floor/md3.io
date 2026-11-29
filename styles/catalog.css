@@ -243,6 +243,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; min-height: 0; box-sizing: border-box; padding-bottom: 40px; border-radius: 0; overflow: hidden; }
 /* Centred on a phone too, where a stage starts its values at the left to scroll. */
 .component-hero__scene--playground .catalog-visual.property-stage.playground { justify-content: center; }
+.component-hero__scene--playground .catalog-visual.property-stage.playground:has(> [data-playground-set]) { align-items: center; }
 /* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
    points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
 @media (min-width: 900px) {
@@ -416,6 +417,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-screen--sheet { transform: translateZ(0); contain: layout paint; }
 .property-card img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 /* The card's At a glance and Anatomy. */
+.property-card--concert { width: 400px; }
+.property-card--concert .property-scene__actions { margin-top: 12px; }
+.property-card--concert img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
 .property-card--glance { width: 320px; }
 .property-card--glance img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .property-anatomy { position: relative; width: 360px; padding: 8px 80px; }

@@ -30,6 +30,12 @@
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
 .playground .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
+/* A set: a property's values on one stage, their numbers under them. */
+.playground__set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; width: 100%; }
+.playground__set > .property-value { grid-template-columns: auto; justify-items: center; gap: 12px; }
+.playground__set > .property-value figcaption { grid-row: auto; justify-self: center; }
+/* Alone in its place (a page header): one row, zoomed to fit. */
+.playground__set--row { flex-wrap: nowrap; gap: 20px; width: max-content; }
 /* A block in its own mode: material's colours follow on it (the theme sheets match its attributes). */
 .playground[data-theme-mode] { color: var(--mtrl-sys-color-on-surface); }
 

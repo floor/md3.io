@@ -36,6 +36,35 @@ export function applyEdit(root: Element, original: string, edited: string): bool
   return true;
 }
 
+/**
+ * The same for a set (several elements of the code, one beside the other): each element of the edited code goes to
+ * the live one in its place. One the edit adds has no place in the figure, and one it removes stays.
+ */
+export function applySetEdit(root: Element, original: string, edited: string): boolean {
+  if (normalize(original) === normalize(edited)) return false;
+  const elements = (markup: string) => {
+    const template = document.createElement('template');
+    template.innerHTML = markup;
+    for (const script of template.content.querySelectorAll('script')) script.remove();
+    return [...template.content.children].filter(node => node.localName.includes('-'));
+  };
+  const was = elements(original), now = elements(edited);
+  if (!was.length || was.length !== now.length) return false;
+  let applied = false;
+  now.forEach((after, index) => {
+    const before = was[index]!, tag = after.localName;
+    if (before.localName !== tag || before.isEqualNode(after)) return;
+    const live = [...root.querySelectorAll(tag)][now.slice(0, index).filter(node => node.localName === tag).length];
+    if (!live) return;
+    const old = attributesOf(before), next = attributesOf(after);
+    for (const [name, value] of next) if (old.get(name) !== value && !/^on/i.test(name)) live.setAttribute(name, value);
+    for (const name of old.keys()) if (!next.has(name)) live.removeAttribute(name);
+    if (before.innerHTML !== after.innerHTML && !mapContent(before, after, live)) live.textContent = after.textContent;
+    applied = true;
+  });
+  return applied;
+}
+
 /** An element's tags in document order: its structure, which an edit of texts or attributes keeps. */
 const skeleton = (element: Element) => [...element.querySelectorAll('*')].map(node => node.localName).join();
 /** Its text runs with something in them, in document order. */

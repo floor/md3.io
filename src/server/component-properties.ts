@@ -13,6 +13,7 @@ import { exampleCode } from './example-block';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS } from '../shared/content/menu-properties';
 import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
 import { nameIcons } from '../shared/icon-code';
+import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
 import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
@@ -43,6 +44,8 @@ export interface PropertySection {
   menus?: boolean;
   /** A figure of the parts: its legend names them, numbered as the callouts are. */
   anatomy?: readonly string[];
+  /** Every value on one stage, one block: its code holds them all (small components, compared side by side). */
+  set?: boolean;
   /** One value alone: shown without a number or a legend. */
   single?: boolean;
   /** Each value in a block of its own, one under the other (values that act on their own, such as dialogs). */
@@ -97,23 +100,8 @@ const buttonGroup: PropertySection[] = [
     values: ['default', 'comfortable', 'compact'].map(density => ({ label: density, markup: cups({ kind: 'connected', variant: 'tonal', density }) })) },
 ];
 
-// Button: a "Label" button, as M3's figures; the sentences follow Button's own document.
+// Button: data/overview/button.json.
 const btn = (attrs: Attributes, text = 'Label') => m('button', attrs, text);
-const button: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'Five, from most to least emphasis: filled for the one main action, tonal, elevated, outlined, and text for the least.',
-    values: ['filled', 'tonal', 'elevated', 'outlined', 'text'].map(variant => ({ label: variant, markup: btn({ variant }) })) },
-  { key: 'size', title: 'Size', text: 'From xs to xl.',
-    values: ['xs', 's', 'm', 'l', 'xl'].map(size => ({ label: size, name: size.toUpperCase(), markup: btn({ size, icon: symbols.edit }) })) },
-  { key: 'shape', title: 'Shape', text: 'Round or square.',
-    values: ['round', 'square'].map(shape => ({ label: shape, markup: btn({ shape, size: 'm' }) })) },
-  { key: 'icon', title: 'Icon', text: 'An icon before the label, or after it.',
-    values: [{ label: 'none', name: 'Label only', markup: btn({}) }, { label: 'start', name: 'Leading icon', markup: btn({ icon: symbols.edit }) },
-      { label: 'end', name: 'Trailing icon', markup: btn({ icon: symbols.arrowForward, 'icon-position': 'end' }) }] },
-  { key: 'toggle', title: 'Toggle', text: 'A toggle button keeps its selected state, and changes its colours with it.',
-    values: [{ label: 'off', name: 'Toggle, not selected', markup: btn({ toggle: true, variant: 'tonal' }) }, { label: 'on', name: 'Toggle, selected', markup: btn({ toggle: true, selected: true, variant: 'tonal' }) }] },
-  { key: 'disabled', title: 'State', text: 'Disabled, a button stays visible but takes no press.',
-    values: [{ label: 'enabled', markup: btn({}) }, { label: 'disabled', markup: btn({ disabled: true }) }] },
-];
 
 // Icon button, split button, FAB, extended FAB and FAB menu: their API tables' values and wording.
 const ib = (attrs: Attributes) => m('icon-button', { icon: symbols.edit, 'aria-label': 'Edit', ...attrs });
@@ -293,7 +281,11 @@ const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy'
 // vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
 // A value may be another component's code (a split button's menu), and add to the vanilla code.
-const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string }): Partial<Record<Framework, string>> => {
+const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown> }[] }): Partial<Record<Framework, string>> => {
+  if (value.items) {
+    const codes = codeSet(value.items.map(item => ({ label: item.label, code: exampleCode({ slug: page, config: item.config, handlers: [], actions: [] }).code })));
+    return codes.vanilla ? { ...codes, vanilla: nameIcons(codes.vanilla) } : codes;
+  }
   const slug = value.slug ?? page;
   const generated = value.config ? exampleCode({ slug, config: value.config, handlers: [], actions: [] }).code : {};
   // An app bar following an element (scroll-target): the factory follows the window only, so its code follows
@@ -669,8 +661,26 @@ const dividerSections: PropertySection[] = [
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
 // layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
-type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string };
+type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown> }[] };
+/** A component's options in the JSON (an icon by its symbol's name), as its config and its element. */
+const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
+  const { template: _, label: __, items: ___, ...options } = settings;
+  const config = Object.fromEntries(Object.entries(options).map(([key, value]) => [key, /icon$/i.test(key) ? symbols[value as keyof typeof symbols] : value]));
+  const { text = '', ...rest } = config;
+  return { config, markup: m(slug, Object.fromEntries(Object.entries(rest).map(([key, value]) => [key.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`), value as string])), String(text)) };
+};
+type ElementItem = Record<string, unknown> & { label: string };
+const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.items as ElementItem[]).map(item => ({ label: item.label, ...elementOf(slug, item) }));
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
+  // The component as it is, its options the settings: one, or several in a row.
+  element: (slug, settings) => elementOf(slug, settings),
+  'element-row': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="playground__set playground__set--row" data-playground-set>${items.map(item => item.markup).join('')}</div>`, items }; },
+  // A concert's card: its photo, and what to do about it, the quieter first.
+  'concert-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Waterhouse, live', subhead: 'Saturday 12 December, 20:00 · The Old Mill' },
+    '<img slot="media" src="https://picsum.photos/id/452/720/360" width="720" height="360" alt="A crowd, arms raised, in front of a lit stage">'
+    + `<div class="property-scene__actions">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
+  // An order's card: its actions, the quieter first.
+  'order-card': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-scene" data-playground-set><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>`, items }; },
   // The alarm sound dialog, open in place, with the one option that shows the value.
   'alarm-dialog': (slug, settings) => ({ markup: surfaceOf(slug, String(settings.surface)), ...alarmDialog(settings.option as Record<string, unknown>) }),
   // A menu under its button (src/shared/content/menu-properties.ts).
@@ -724,7 +734,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   const errors = validatePlaygroundPage(spec);
   if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
   return spec.groups.map(group => ({
-    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, tools: group.tools,
+    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, tools: group.tools,
     values: group.values.map(value => {
       const template = value.content ? TEMPLATES[value.content.template] : undefined;
       if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
@@ -753,19 +763,19 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: renderFrame(resolveLayout(value.layout), made.markup),
-      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after })) }],
+      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   });
 }
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
   ...playgroundPages,
-  'button-group': buttonGroup, button, 'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
+  'button-group': buttonGroup, 'icon-button': iconButton, 'split-button': splitButton, fab: fabSections, 'extended-fab': extendedFab, 'fab-menu': fabMenu, timepicker, datepicker, 'loading-indicator': loadingIndicator, progress,
   // The app bar: its anatomy, a figure, then its playgrounds (data/overview/app-bar.json).
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   'navigation-rail': navigationRail, 'navigation-bar': navigationBar, 'navigation-drawer': navigationDrawer, tabs: tabsSections, toolbar: toolbarSections,
@@ -1233,7 +1243,11 @@ export function propertyOverview(slug: string, links: { playground: string; deve
     const stage = section.apart
       ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
-        values: section.values.map((value, index) => ({
+        values: section.set ? [{
+          key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
+          figure: `<div class="playground__set" data-playground-set>${section.values.map(figure).join('')}</div>`,
+          codes: orderedCodes(codesOf(slug, { items: section.values.map(value => ({ label: value.label, config: value.config ?? {} })) })),
+        }] : section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
           codes: orderedCodes(codesOf(slug, value)),
         })),

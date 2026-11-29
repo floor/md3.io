@@ -5,7 +5,7 @@ import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type Surface
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
-import { applyEdit, componentMarkup, frameworkMarkup } from './edit';
+import { applyEdit, applySetEdit, componentMarkup, frameworkMarkup } from './edit';
 
 type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
@@ -212,6 +212,9 @@ export const withMode = (config: ResolvedPlaygroundConfig) => <T extends Parts>(
   return { ...component, setMode, getMode };
 };
 
+/** A set's block while it shows its code, at least, in px. */
+const SET_CODE_HEIGHT = 320;
+
 /**
  * The code in the value's place, filling the block; it follows the site's mode, so the block's own mode waits
  * until the value is back. One pre per framework: the site's framework shows (vanilla when it has no other).
@@ -241,7 +244,9 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   }
   // Each framework's code as the element's markup (edit.ts): the Web Components code as it is, React, Solid,
   // Svelte and Vue translated; Vanilla's options do not map onto attributes, so it stays out of the preview.
+  const isSet = !!block.querySelector('[data-playground-set]');
   const markupOf = (pre: HTMLPreElement, code: string) => pre.dataset.framework === config.liveFramework ? code
+    : isSet ? config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null
     : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? frameworkMarkup(code) : null;
   const applied = new Map(pres.map(pre => [pre, markupOf(pre, served.get(pre)!)]));
   // A surface of its own (surface.ts) is offered the whole code and rebuilds itself from it.
@@ -263,9 +268,11 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
       const edited = markupOf(pre, pre.textContent ?? '');
       const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));
       // Applied, the edit becomes this framework's baseline: a further edit applies only what changes then.
-      if (edited && figure && applyEdit(figure, before, edited)) applied.set(pre, edited);
+      if (edited && figure && (isSet ? applySetEdit : applyEdit)(figure, before, edited)) applied.set(pre, edited);
     }
-    block.style.height = shown ? `${block.getBoundingClientRect().height}px` : '';
+    // The block keeps its height; a set's stage is low and its code long, so it grows to show some of it.
+    const height = block.getBoundingClientRect().height;
+    block.style.height = shown ? `${isSet && block.querySelector('figure') ? Math.max(height, SET_CODE_HEIGHT) : height}px` : '';
     view.hidden = !shown;
     block.classList.toggle(C.IS_CODE, shown);
     if (shown && block.dataset.themeMode) {

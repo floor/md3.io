@@ -1,0 +1,74 @@
+{
+  "component": "button",
+  "hero": {
+    "label": "hero", "name": "concert's buttons", "background": "none", "layout": "stage",
+    "content": { "template": "concert-card", "items": [
+      { "label": "interested", "text": "Interested", "variant": "tonal", "icon": "heart", "toggle": true },
+      { "label": "tickets", "text": "Get tickets", "variant": "filled" }
+    ] }
+  },
+  "glance": {
+    "label": "glance", "name": "order's buttons", "background": "none", "layout": "stage",
+    "content": { "template": "order-card", "items": [
+      { "label": "details", "text": "Details", "variant": "text" },
+      { "label": "track", "text": "Track order", "variant": "filled", "icon": "schedule" }
+    ] }
+  },
+  "groups": [
+    {
+      "key": "variant", "title": "Variant", "text": "Five, from most to least emphasis: filled for the one main action, tonal, elevated, outlined, and text for the least.",
+      "layout": "stage", "set": true,
+      "values": [
+        { "label": "filled", "content": { "template": "element", "text": "Save", "variant": "filled" } },
+        { "label": "tonal", "content": { "template": "element", "text": "Save", "variant": "tonal" } },
+        { "label": "elevated", "content": { "template": "element", "text": "Save", "variant": "elevated" } },
+        { "label": "outlined", "content": { "template": "element", "text": "Save", "variant": "outlined" } },
+        { "label": "text", "content": { "template": "element", "text": "Save", "variant": "text" } }
+      ]
+    },
+    {
+      "key": "size", "title": "Size", "text": "From xs to xl.",
+      "layout": "stage", "set": true,
+      "values": [
+        { "label": "xs", "name": "XS", "content": { "template": "element", "text": "Edit", "size": "xs", "icon": "edit" } },
+        { "label": "s", "name": "S", "content": { "template": "element", "text": "Edit", "size": "s", "icon": "edit" } },
+        { "label": "m", "name": "M", "content": { "template": "element", "text": "Edit", "size": "m", "icon": "edit" } },
+        { "label": "l", "name": "L", "content": { "template": "element", "text": "Edit", "size": "l", "icon": "edit" } },
+        { "label": "xl", "name": "XL", "content": { "template": "element", "text": "Edit", "size": "xl", "icon": "edit" } }
+      ]
+    },
+    {
+      "key": "shape", "title": "Shape", "text": "Round or square.",
+      "layout": "stage", "set": true,
+      "values": [
+        { "label": "round", "content": { "template": "element", "text": "Save", "size": "m", "shape": "round" } },
+        { "label": "square", "content": { "template": "element", "text": "Save", "size": "m", "shape": "square" } }
+      ]
+    },
+    {
+      "key": "icon", "title": "Icon", "text": "An icon before the label, or after it.",
+      "layout": "stage", "set": true,
+      "values": [
+        { "label": "none", "name": "Label only", "content": { "template": "element", "text": "Save" } },
+        { "label": "start", "name": "Leading icon", "content": { "template": "element", "text": "Edit", "icon": "edit" } },
+        { "label": "end", "name": "Trailing icon", "content": { "template": "element", "text": "Next", "icon": "arrowForward", "iconPosition": "end" } }
+      ]
+    },
+    {
+      "key": "toggle", "title": "Toggle", "text": "A toggle button keeps its selected state, and changes its colours with it.",
+      "layout": "stage", "set": true,
+      "values": [
+        { "label": "off", "name": "Toggle, not selected", "content": { "template": "element", "text": "Follow", "variant": "tonal", "toggle": true, "selected": false } },
+        { "label": "on", "name": "Toggle, selected", "content": { "template": "element", "text": "Follow", "variant": "tonal", "toggle": true, "selected": true } }
+      ]
+    },
+    {
+      "key": "disabled", "title": "State", "text": "Disabled, a button stays visible but takes no press.",
+      "layout": "stage", "set": true,
+      "values": [
+        { "label": "enabled", "content": { "template": "element", "text": "Save" } },
+        { "label": "disabled", "content": { "template": "element", "text": "Save", "disabled": true } }
+      ]
+    }
+  ]
+}

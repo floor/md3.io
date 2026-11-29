@@ -115,6 +115,22 @@ describe('an edit in a framework\'s code, as the element (components/playground/
     }
   });
 
+  test('a set\'s code holds every value, its state named once each, and reads as its elements', async () => {
+    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { exampleCode } = await import('../src/server/example-block');
+    const { codeSet } = await import('../src/server/code-set');
+    const codes = codeSet(['off', 'on'].map(label => ({ label, code: exampleCode({ slug: 'button', config: { text: 'Follow', toggle: true, selected: label === 'on' }, handlers: [], actions: [] }).code })));
+    expect(codes.html).toBe('<m-button toggle>Follow</m-button>\n<m-button selected toggle>Follow</m-button>\n');
+    expect(codes.vanilla).toContain('document.body.append(offButton.element, onButton.element);');
+    expect(codes.react).toContain('const [offSelected, setOffSelected] = useState(false);\n  const [onSelected, setOnSelected] = useState(true);');
+    expect(codes.vue).toContain('v-model="onSelected"');
+    expect(codes.svelte).toContain('bind:selected={onSelected}');
+    for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) {
+      expect(codes[framework]!.match(/from 'material\//g)).toHaveLength(1);
+      expect(componentMarkup(codes[framework]!).match(/<m-button\b/g)).toHaveLength(2);
+    }
+  });
+
   test('handlers and values that are not plain are left out', async () => {
     const { frameworkMarkup } = await import('../src/client/components/playground/edit');
     expect(frameworkMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))

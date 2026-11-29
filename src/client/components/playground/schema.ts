@@ -32,6 +32,8 @@ export interface PlaygroundGroupSpec {
   tools?: PlaygroundTools;
   /** Side by side rather than one under the other. */
   row?: boolean;
+  /** Every value on one stage, one playground, its code holding them all. */
+  set?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
 }
@@ -94,6 +96,7 @@ export function validatePlaygroundPage(spec: unknown): string[] {
         else labels.add(label);
       });
     });
+    if (group.set !== undefined && typeof group.set !== 'boolean') errors.push(`${at}.set: true or false`);
     if (group.single && group.values.length !== 1) errors.push(`${at}.single: one value only`);
   });
   for (const key of ['hero', 'glance'] as const) if (spec[key] !== undefined) checkValue(spec[key], key, errors);
