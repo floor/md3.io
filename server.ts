@@ -325,15 +325,13 @@ const primaryRail = (current: string): string => {
   }
   return markup;
 };
-/** A section page's own drawer: its groups, and on Docs every component's reference. */
+/**
+ * A section page's own drawer: its groups. Docs is the guides alone: the add-ons are not
+ * published, and their documents are not listed here in any mode (the owner, 2026-11-29).
+ */
 function sidebarEntries(groups: readonly { label: string; items: readonly { name: string; href: string }[] }[], isDocs: boolean) {
-  return [
-    // Docs' first group is its overview alone, under no header (as Components overview is).
-    ...groups.flatMap((group, index) => [...(isDocs && index === 0 ? [] : [{ name: group.label }]), ...group.items]),
-    // Docs is the guides: a component's documentation is its Develop tab. Add-ons stay here
-    // while they are public without tabs of their own.
-    ...(isDocs && addonsPublic ? [{ name: addonDocGroup.label }, ...addonDocGroup.items] : []),
-  ];
+  // Docs' first group is its overview alone, under no header (as Components overview is).
+  return groups.flatMap((group, index) => [...(isDocs && index === 0 ? [] : [{ name: group.label }]), ...group.items]);
 }
 /** Each rail destination's drawer rows, in the page, so resting on the rail fills the drawer at once. */
 let railSectionsJson = '';
