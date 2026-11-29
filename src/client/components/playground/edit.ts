@@ -173,7 +173,8 @@ function attributesIn(props: string): string[] {
  * reads (SURFACE_EVENTS.EDIT). Handlers and values that are not plain are left out; Vue's template is unwrapped.
  */
 export function componentMarkup(code: string): string {
-  return code.replace(/<\/?template>/g, '')
+  // The frameworks' slots (Vue's `<template #media>`, Svelte's `{#snippet media()}`): their content, in its place.
+  return code.replace(/<\/?template\b[^>]*>/g, '').replace(/\{#snippet [^}]*\}|\{\/snippet\}/g, '')
     .replace(/<(\/?)(M?[A-Z][A-Za-z0-9]*)\b((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*?)(\/?)>/g, (_, closing: string, name: string, props: string, selfClosing: string) => {
       const element = elementOf(name);
       if (closing) return `</${element}>`;

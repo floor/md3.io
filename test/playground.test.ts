@@ -115,6 +115,17 @@ describe('an edit in a framework\'s code, as the element (components/playground/
     }
   });
 
+  test('a card\'s slots read as its content in Vue and Svelte', async () => {
+    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { exampleCode } = await import('../src/server/example-block');
+    const { code } = exampleCode({ slug: 'card', config: { header: { title: 'Peaks' }, buttons: [{ text: 'Save', variant: 'tonal' }] }, handlers: [], actions: [] });
+    for (const framework of ['vue', 'svelte'] as const) {
+      const markup = componentMarkup(code[framework]!);
+      expect(markup).not.toMatch(/template|snippet/);
+      expect(markup.replace(/>\s+</g, '><')).toContain('<m-card headline="Peaks"><m-button variant="tonal">Save</m-button></m-card>');
+    }
+  });
+
   test('a set\'s code holds every value, its state named once each, and reads as its elements', async () => {
     const { componentMarkup } = await import('../src/client/components/playground/edit');
     const { exampleCode } = await import('../src/server/example-block');
