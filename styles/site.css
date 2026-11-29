@@ -240,7 +240,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   height: var(--site-target-size);
   transform: translateY(-50%);
 }
-:root[data-theme-mode="dark"] .framework-chips-row { --brand-ink: #e6e1e5; }
 
 /* The Showcase source panels' Copy code (material's button in its own small scope,
    playground-panel.ts showcaseCopyButton): at the panel header's right end. */
@@ -395,14 +394,11 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .compat__tile .compat__note { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--mtrl-sys-color-on-surface-variant); }
 @media (max-width: 599px) { .compat__tile .mtrl-card__media { height: 88px; } .compat__logo svg { width: 40px; height: 40px; } }
 /* The Web Components logo's near-black ink, lightened in dark mode (frameworkLogo's --brand-ink). */
-:root[data-theme-mode="dark"] .compat__logo { --brand-ink: #e6e1e5; }
+:root[data-theme-mode="dark"] { --brand-ink: #e6e1e5; }
 /* Compatible: the cards on the left, the text and code on the right; a smaller name and line. */
 .compat__tile .compat__name { font-size: 14px; line-height: 20px; }
 .compat__tile .compat__note { font-size: 12px; line-height: 16px; }
 @media (min-width: 600px) { .compat .compat__logos { order: -1; } }
-/* The JS mark fills less of its box than the other logos: a little larger to match. */
-.compat__tile--vanilla .compat__logo svg { width: 56px; height: 56px; }
-@media (max-width: 599px) { .compat__tile--vanilla .compat__logo svg { width: 46px; height: 46px; } }
 /* The Compatible cards take the Expressive cards' colour (catalog.css: surface-container-low). */
 .compat__tile.mtrl-card { background-color: var(--mtrl-sys-color-surface-container-low); }
 /* No elevation on the framework cards (hover, press, focus): the chosen one's border is the only mark. */

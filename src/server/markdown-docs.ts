@@ -16,9 +16,9 @@ const FENCE: Record<Framework, string> = { vanilla: 'js', html: 'html', react: '
 
 const isComponentDoc = (slug: string) => !isGuide(slug) && !addonDocSlugs.includes(slug) && (componentSlugs as readonly string[]).includes(slug);
 
-/** A document's Markdown address: a guide's twin, or a component's Develop tab's. */
+/** A document's Markdown address: a guide's twin (a framework's is the Frameworks page), or a component's Develop tab's. */
 export const markdownHref = (slug: string, anchor = ''): string =>
-  isGuide(slug) ? `/docs/${slug}.md` : isComponentDoc(slug)
+  slug in FRAMEWORK_GUIDES ? '/docs/frameworks.md' : isGuide(slug) ? `/docs/${slug}.md` : isComponentDoc(slug)
     ? `/components/${slug}/${anchor === 'accessibility' ? 'accessibility' : 'develop'}.md`
     : `/docs/addons/${slug}.md`;
 

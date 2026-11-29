@@ -59,8 +59,8 @@
    which is not keyboard focus, so they still go when the pointer leaves. A touch screen keeps them shown. */
 @media (hover: hover) {
   .playground .playground__reveal, .playground .playground__reveal:disabled { opacity: 0; transition: opacity 150ms linear; }
-  .playground:is(:hover, :has(:focus-visible)) .playground__reveal { opacity: 1; }
-  .playground:is(:hover, :has(:focus-visible)) .playground__reveal:disabled { opacity: 0.38; }
+  .playground:is(:hover, :has(:focus-visible), [data-playground-menu]) .playground__reveal { opacity: 1; }
+  .playground:is(:hover, :has(:focus-visible), [data-playground-menu]) .playground__reveal:disabled { opacity: 0.38; }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .playground .playground__reveal { transition: none; } }
 
@@ -81,21 +81,11 @@
 .playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + 2 * (var(--playground-button-size) + 4px)); z-index: 2; }
 .playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
 
-/* ─── The framework menu (features.ts): logos only, as wide as its button ─────────────── */
-.playground__framework-menu.mtrl-menu { min-width: 0; width: var(--playground-button-size, 40px); max-width: var(--playground-button-size, 40px); }
-.playground__framework-menu .mtrl-menu__item { min-width: 0; padding-inline: 0; justify-content: center; }
-.playground__framework-menu .mtrl-menu__item-content { justify-content: center; }
-.playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 0; }
+/* ─── The framework menu (features.ts): material's dense menu, logo and name ──────────── */
+/* A page's reset (* { padding: 0; margin: 0 }) would win over material's layered styles: its own values again. */
+.playground__framework-menu, .playground__framework-menu * { padding: revert-layer; margin: revert-layer; }
+.playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
 .playground__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
-/* The names stay for assistive technology. */
-.playground__framework-menu .mtrl-menu__item-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Monochrome logos; the chosen one and the one under the pointer keep their colours: no container colour, no
-   state layer. Keyboard focus keeps material's outline. */
-.playground__framework-menu .mtrl-menu__item:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1); opacity: 0.8; }
-/* Solid's two blues turn into one grey: its monochrome keeps their contrast. */
-.playground__framework-menu .mtrl-menu__item[data-id="solid"]:not(.mtrl-menu__item--selected, :hover, .mtrl-menu__item--active) .mtrl-menu__item-icon svg { filter: grayscale(1) contrast(2.2) brightness(0.9); opacity: 1; }
-.playground__framework-menu .mtrl-menu__item--selected { background-color: transparent; }
-.playground__framework-menu .mtrl-menu__item:is(:hover, .mtrl-menu__item--active)::before { opacity: 0; }
 
 /* ─── Frames (layouts.ts): a plain window, or a device's outline, whole or cropped ─────── */
 .playground__frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--playground-frame-width, auto); height: var(--playground-frame-height, auto); overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); text-align: start; }

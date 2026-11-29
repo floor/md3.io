@@ -68,10 +68,7 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
       `${family.name}: a native button controls the list following its header row`);
     equal(await list.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), expected.map(item => item.href),
       `${family.name}: the members follow the expected A–Z order`);
-    // A component's Develop or Accessibility tab belongs to the component.
-    const active = expected.some(item => item.href === path.replace(/(?:develop|accessibility)\/$/, ''));
-    assert(await toggle.getAttribute('aria-expanded') === String(active) && await list.isVisible() === active,
-      `${family.name}: only the current family is open on load`);
+    assert(await toggle.getAttribute('aria-expanded') === 'true' && await list.isVisible(), `${family.name}: every family is open on load`);
   }
   const current = pane.locator('a[aria-current="page"]');
   const route = path.replace(/(?:develop|accessibility)\/$/, '');
@@ -520,10 +517,9 @@ try {
     const toggle = pane.getByRole('button', { name: 'Buttons', exact: true });
     const button = pane.getByRole('link', { name: 'Button', exact: true });
     await toggle.press('Enter');
-    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Enter opens the Buttons family');
+    assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Enter closes the Buttons family');
     await toggle.press('Space');
-    assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Space closes the Buttons family');
-    await toggle.press('Space');
+    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Space opens the Buttons family');
     await page.screenshot({ animations: 'disabled', path: `${azCaptures}/sidebar-${width}.png` });
 
     for (const family of families) {

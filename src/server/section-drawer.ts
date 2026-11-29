@@ -17,7 +17,8 @@ export function drawerItems(entries: readonly Entry[]): string {
   return entries.map(entry => {
     if ('href' in entry) return link(entry);
     if ('items' in entry) {
-      return `<m-drawer-item value="${escape(entry.id)}">${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
+      // Every section starts open (the owner, 2026-11-29).
+      return `<m-drawer-item value="${escape(entry.id)}" expanded>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
     }
     return `<m-drawer-item type="section">${escape(entry.name)}</m-drawer-item>`;
   }).join('');

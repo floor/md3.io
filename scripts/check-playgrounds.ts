@@ -64,11 +64,27 @@ try {
   await view.locator('.playground__tool--framework').click();
   const menu = page.locator('.playground__framework-menu.mtrl-menu--visible');
   await menu.waitFor();
+  // The menu grows as it opens: measured once it has.
+  await until(() => menu.evaluate(node => node.getAnimations({ subtree: true }).every(animation => animation.playState !== 'running')), true, 'the menu has opened');
   const menuBox = (await menu.boundingBox())!;
-  const buttonBox = (await view.locator('.playground__tool--framework').boundingBox())!;
-  assert(Math.round(menuBox.width) === Math.round(buttonBox.width), `the menu is as wide as its button: ${menuBox.width} and ${buttonBox.width}`);
+  const items = await menu.locator('.mtrl-menu__item').evaluateAll(nodes => nodes.map(node => {
+    const text = node.querySelector('.mtrl-menu__item-text')!, box = text.getBoundingClientRect();
+    return { name: text.textContent, width: box.width, height: (node as HTMLElement).offsetHeight, start: box.left - node.getBoundingClientRect().left };
+  }));
+  assert(items.length === 6 && items.every(item => item.name && item.width > 10 && item.height === 32 && item.start > 30), `six dense rows, each with its logo, its name and its padding: ${JSON.stringify(items)}`);
+  // The pointer leaves the block for the menu: the block's buttons stay while it is open.
+  await page.mouse.move(menuBox.x + menuBox.width / 2, menuBox.y + menuBox.height / 2);
+  await page.waitForTimeout(300);
+  assert(await view.locator('.playground__tool--framework').evaluate(node => getComputedStyle(node).opacity) === '1', 'the code view\'s buttons stay while its menu is open');
+  const flagged = () => medium.evaluate(node => node.hasAttribute('data-playground-menu'));
+  assert(await flagged(), 'the block knows its menu is open');
+  await page.keyboard.press('Escape');
+  await until(flagged, false, 'Escape closes the menu and clears the flag');
+  await view.locator('.playground__tool--framework').click();
+  await menu.waitFor();
   await menu.locator('[data-id="react"]').click();
   await until(() => page.evaluate(() => document.documentElement.dataset.framework), 'react', 'the choice is the site\'s framework');
+  await until(flagged, false, 'a choice closes the menu and clears the flag');
   assert((await view.locator('pre:visible').innerText()).includes("from 'material/react'"), 'the view shows React');
   assert(await view.locator('.playground__copy').count() === 1, 'the code view has its copy button');
   await view.locator('.playground__copy').click();
