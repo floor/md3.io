@@ -146,6 +146,20 @@ try {
   assert(await page.locator('.playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
 
   assert(errors.length === 0, `page errors: ${errors.join('; ')}`);
+  // A set: a property's values on one stage, its code holding them all; edited in one framework, then in another.
+  await page.goto(`${base}/components/button-group/`, { waitUntil: 'networkidle' });
+  const set = page.locator('section[aria-labelledby="property-kind"] .playground');
+  await set.scrollIntoViewIfNeeded();
+  const labels = () => set.locator('m-button-group').evaluateAll(groups => groups.map(group => [...group.shadowRoot!.querySelectorAll('button')].map(button => button.textContent!.trim() || button.getAttribute('aria-label')).join('|')).join(' '));
+  const asServed = await labels();
+  for (const [framework, text] of [['html', 'Fortnight'], ['react', 'Quarter']] as const) {
+    await page.evaluate(id => { document.documentElement.dataset.framework = id; }, framework);
+    await set.hover();
+    await set.locator('.playground__tool--code').click();
+    await set.locator(`pre[data-framework="${framework}"]`).evaluate((pre, label) => { pre.textContent = pre.textContent!.replace('>Week<', `>${label}<`); }, text);
+    await set.locator('.playground__tool--code').click();
+    await until(labels, asServed.replace('Week', text), `a set's edit in ${framework} shows, the rest as it was`);
+  }
   console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again).');
 } finally {
   await browser.close();

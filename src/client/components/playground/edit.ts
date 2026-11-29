@@ -59,7 +59,7 @@ export function applySetEdit(root: Element, original: string, edited: string): b
     const old = attributesOf(before), next = attributesOf(after);
     for (const [name, value] of next) if (old.get(name) !== value && !/^on/i.test(name)) live.setAttribute(name, value);
     for (const name of old.keys()) if (!next.has(name)) live.removeAttribute(name);
-    if (before.innerHTML !== after.innerHTML && !mapContent(before, after, live)) live.textContent = after.textContent;
+    if (normalize(before.innerHTML) !== normalize(after.innerHTML) && !mapContent(before, after, live)) live.replaceChildren(...after.childNodes);
     applied = true;
   });
   return applied;
@@ -90,10 +90,13 @@ function mapContent(before: Element, after: Element, live: Element): boolean {
   const changes: [Text, string][] = [];
   for (let index = 0; index < was.length; index++) {
     const from = was[index]!.textContent!.trim(), to = now[index]!.textContent!.trim();
-    const target = liveTexts.find(text => !used.has(text) && text.textContent!.trim() === from);
+    // Another framework's edit may have changed the live text already: the one in the same place then.
+    const target = liveTexts.find(text => !used.has(text) && text.textContent!.trim() === from)
+      ?? (liveTexts.length === was.length && !used.has(liveTexts[index]!) ? liveTexts[index] : undefined);
     if (!target) return false;
     used.add(target);
-    if (from !== to) changes.push([target, target.textContent!.replace(from, to)]);
+    const shown = target.textContent!.trim();
+    if (from !== to) changes.push([target, shown ? target.textContent!.replace(shown, () => to) : to]);
   }
   const components = (root: Element) => [...root.querySelectorAll('*')].filter(node => node.localName.includes('-'));
   const beforeParts = components(before), afterParts = components(after);
