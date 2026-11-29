@@ -71,7 +71,8 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           const [used, expected] = await preview.evaluate(element => {
             const main = document.querySelector('main')!.getBoundingClientRect();
             const inset = 8 + Math.min(64, Math.max(12, (main.width - 16) * 0.05));
-            return [element.getBoundingClientRect().left, main.left + inset];
+            // The playground's own edge: its border stands between it and the preview.
+            return [element.closest('.playground--material')!.getBoundingClientRect().left, main.left + inset];
           });
           assert(Math.abs(used - expected) < 1, `${label}: expected the rail and the body inset before the preview (${expected}px), got ${used}px`);
         }
