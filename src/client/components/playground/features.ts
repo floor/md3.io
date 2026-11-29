@@ -6,6 +6,7 @@ import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
 import { applyEdit, applySetEdit, componentMarkup, frameworkMarkup } from './edit';
+import { fitFigure } from './fit';
 
 type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
@@ -167,31 +168,13 @@ export const withFit = <T extends Parts>(component: T): T => {
   const block = component.element;
   // A scene lays its items out itself (withRenderer).
   if (block.dataset.playgroundRenderer) { block.dataset.playgroundFitted = ''; return component; }
-  const value = block.querySelector<HTMLElement>(`:scope > .${C.VALUE}`);
-  // The figure's content, not its number: the number stays its size beside it.
-  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(`:scope > :not(.${C.CORNER}):not(.${C.CODE_VIEW})`);
+  const content = fitFigure(block);
   if (!content) { block.dataset.playgroundFitted = ''; return component; }
-  // The buttons sit in the corners, above and below a figure that is centred: a little room on each side.
-  const SIDE_ROOM = 8;
   let frame = 0;
-  const fit = () => {
-    frame = 0;
-    content.style.zoom = '';
-    const style = getComputedStyle(block);
-    const natural = content.getBoundingClientRect().width;
-    // What the figure adds beside its content: the number's column and the gap (its grid's first track).
-    const grid = value ? getComputedStyle(value) : null;
-    const around = grid ? (parseFloat(grid.gridTemplateColumns.split(' ')[0] ?? '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
-    const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
-    // A block given its height by its place (At a glance, as tall as its points) fits the figure's height too.
-    const tall = content.getBoundingClientRect().height;
-    const roomTall = block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    const scale = Math.min(natural > room && room > 0 ? room / natural : 1, tall > roomTall + 1 && roomTall > 0 ? roomTall / tall : 1);
-    if (scale < 1) content.style.zoom = String(Math.max(0.5, scale));
-  };
+  const fit = () => { frame = 0; fitFigure(block); };
   // Fitted, then shown once every component in it is drawn (playground.css keeps it hidden until then): no glimpse
-  // of it unzoomed or of a component's bare content on load (the owner, 2026-11-28 and 2026-11-29).
-  fit();
+  // of it unzoomed or of a component's bare content on load (the owner, 2026-11-28 and 2026-11-29). A figure the
+  // server drew may be shown already (firstFit).
   let live = true;
   void whenDrawn(content).then(() => {
     if (!live) return;

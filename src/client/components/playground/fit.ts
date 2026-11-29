@@ -1,0 +1,43 @@
+// A playground's figure fitted to its block. Also inlined in the page (FIRST_FIT, render.ts), so a figure the server
+// has drawn is fitted and shown before any script loads: these two functions stand alone, with no import or outer name.
+
+/**
+ * Fits the block's figure: one wider than its block (a phone's screen in a row of two), or taller than a block given
+ * its height by its place (At a glance, as tall as its points), is zoomed down. Room is kept on each side for the
+ * icon buttons. Returns the figure's content, or null for a block without one.
+ */
+export function fitFigure(block: HTMLElement): HTMLElement | null {
+  const SIDE_ROOM = 8;
+  const value = block.querySelector<HTMLElement>(':scope > .property-value');
+  // The figure's content, not its number: the number stays its size beside it.
+  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(':scope > :not(.playground__corner):not(.playground__code)');
+  if (!content) return null;
+  content.style.zoom = '';
+  const style = getComputedStyle(block);
+  const natural = content.getBoundingClientRect();
+  // What the figure adds beside its content: the number's column and the gap (its grid's first track).
+  const grid = value ? getComputedStyle(value) : null;
+  const around = grid ? (parseFloat(grid.gridTemplateColumns.split(' ')[0] || '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
+  const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
+  const roomTall = block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const scale = Math.min(natural.width > room && room > 0 ? room / natural.width : 1, natural.height > roomTall + 1 && roomTall > 0 ? roomTall / natural.height : 1);
+  if (scale < 1) content.style.zoom = String(Math.max(0.5, scale));
+  return content;
+}
+
+/**
+ * In the page, as the block is parsed: a figure whose every component the server has drawn is fitted and shown once
+ * their stylesheets have loaded. Any other figure waits for the playground's script (features.ts, withFit).
+ */
+export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknown): void {
+  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !node.localName.endsWith('-item'));
+  if (block.dataset.playgroundRenderer || !components.length || components.some(node => !node.shadowRoot)) return;
+  const sheets = components.flatMap(node => [...node.shadowRoot!.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]);
+  const look = () => {
+    if (block.dataset.playgroundFitted !== undefined || !block.isConnected) return;
+    if (document.readyState === 'loading' || !sheets.every(link => link.sheet || !link.isConnected)) { requestAnimationFrame(look); return; }
+    fit(block);
+    block.dataset.playgroundFitted = '';
+  };
+  look();
+}

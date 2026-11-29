@@ -28,6 +28,8 @@ const DEFAULT_CORNERS: Record<'open' | 'code' | 'mode', PlaygroundCorner> = { op
 const cornerOf = (kind: 'open' | 'code' | 'mode', setting: unknown): PlaygroundCorner =>
   (typeof setting === 'object' && setting && 'at' in setting && (setting as Placed).at) || DEFAULT_CORNERS[kind];
 
+import { firstFit, fitFigure } from './fit';
+
 export interface PlaygroundValue {
   /** The value's id within its section (`small`), for the code view's id. */
   key: string;
@@ -62,6 +64,14 @@ const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp
 const tool = (kind: string, icon: string, label: string, extra = '') =>
   `<button type="button" class="playground__tool playground__tool--${kind} playground__reveal" data-icon="${icon}" aria-label="${escape(label)}"${extra}></button>`;
 
+// The block's last child: a block stays its group's first and last child (its corners).
+const FIRST_FIT_CALL = '<script>window.playgroundFirstFit?.(document.currentScript.parentElement)</script>';
+/**
+ * For the head of a page with playgrounds, before its body: figures the server has drawn are fitted and shown as the
+ * page is parsed, before any script loads (the owner, 2026-11-29).
+ */
+export const FIRST_FIT = `<script>(() => { const fit = ${fitFigure.toString()}; const first = ${firstFit.toString()}; window.playgroundFirstFit = block => first(block, fit); })();</script>`;
+
 export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundValue): string {
   const tools = { ...options.tools, ...value.tools };
   const codeId = `${options.id}-${value.key}-code`;
@@ -88,7 +98,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
   const view = codes.length
     ? `<div class="playground__code" id="${codeId}" hidden>${codes.map((code, index) => `<pre class="playground__source" data-framework="${code.framework}"${index ? ' hidden' : ''}>${code.html}</pre>`).join('')}${menu}</div>`
     : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}${FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {
