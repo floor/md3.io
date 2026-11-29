@@ -78,7 +78,8 @@
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
 .playground__copy[data-state="failed"], .playground__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__copy[data-state] svg { fill: currentColor; }
-.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + 2 * (var(--playground-button-size) + 4px)); z-index: 2; }
+/* At the code's start, away from copy and close (the owner, 2026-11-29). */
+.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); inset-inline-start: var(--playground-edge); z-index: 2; }
 .playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
 
 /* ─── The framework menu (features.ts): material's dense menu, logo and name ──────────── */
