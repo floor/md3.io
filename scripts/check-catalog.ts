@@ -45,7 +45,7 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
     slug, name: components[slug].name, href: `/components/${slug}/`,
   }));
   const rows = await pane.locator('[part~="items"]').evaluate(items => [...items.children].flatMap(item => {
-    const row = item.matches('a') ? item : item.querySelector('button[aria-expanded]');
+    const row = item.matches('a') ? item : item.querySelector('[part~="item"]');
     return row ? [(row.querySelector('[part~="item-label"]')?.textContent ?? row.textContent)!.trim()] : [];
   }));
   const labels = inventory.filter(item => !families.some(family => family.slugs.some(slug => slug === item.slug))).map(item => item.name);
@@ -64,8 +64,8 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
     const id = await toggle.getAttribute('aria-controls');
     const list = pane.locator(`[id="${id}"]`);
     const expected = family.slugs.flatMap(slug => inventory.filter(item => item.slug === slug));
-    assert(await toggle.evaluate(button => button.matches('button[type="button"]') && button.nextElementSibling?.id === button.getAttribute('aria-controls')),
-      `${family.name}: a native button controls the following list`);
+    assert(await toggle.evaluate(button => button.matches('button[type="button"]') && button.closest('[part~="item"]')?.nextElementSibling?.id === button.getAttribute('aria-controls')),
+      `${family.name}: a native button controls the list following its header row`);
     equal(await list.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), expected.map(item => item.href),
       `${family.name}: the members follow the expected A–Z order`);
     // A component's Develop or Accessibility tab belongs to the component.
