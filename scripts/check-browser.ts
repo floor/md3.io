@@ -523,8 +523,10 @@ try {
       assert(await first.evaluate(pre => document.activeElement === pre), 'A code block did not take keyboard focus');
       const before = await first.evaluate(pre => pre.scrollLeft);
       await page.keyboard.press('ArrowRight');
-      await page.waitForTimeout(100);
-      assert(await first.evaluate(pre => pre.scrollLeft) > before, 'A focused code block did not scroll with the keyboard');
+      // The browser scrolls it smoothly: on a busy machine nothing has moved yet after a fixed wait.
+      let moved = before;
+      for (let i = 0; i < 40 && moved <= before; i++) { await page.waitForTimeout(50); moved = await first.evaluate(pre => pre.scrollLeft); }
+      assert(moved > before, 'A focused code block did not scroll with the keyboard');
     }
     return reading;
   };
