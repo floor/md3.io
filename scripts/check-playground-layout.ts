@@ -63,7 +63,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           assert(previewBox.x + previewBox.width <= formBox.x && Math.abs(formBox.y - previewBox.y) < 1, `${label}: the panes must sit side by side`);
           assert(previewBox.width >= 239 && formBox.width >= 288, `${label}: the panes are too narrow (${previewBox.width}/${formBox.width})`);
         }
-        assert(await page.locator('.framework-chips-row').count() === 1 && await page.locator('.preview-panel .framework-chips-row').count() === 0, `${label}: framework chips are not the one row under the heading`);
+        assert(await page.locator('.framework-chips-row').count() === 1 && await page.locator('.preview-heading .framework-chips-row').count() === 1, `${label}: framework chips are not the one row in the playground heading`);
         if (width === 840) {
           // The component list is the rail's drawer, over the page: nothing reserves room for it.
           assert(!await page.locator('main .component-list').isVisible(), `${label}: the page's own list takes room`);
@@ -162,8 +162,8 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         await page.screenshot({ animations: 'disabled', path: `${captures}/${slug}-${width}.png` });
       }
     }
-    // One framework chips row per page, never in the preview card. On a component's tabs it
-    // heads the content (beside the Overview's presentation, at the top right of Develop);
+    // One framework chips row per page: in the playground heading on Playground,
+    // at the top right of Develop;
     // on a Showcase example it sits under the title and description, 20px and 18px apart.
     for (const [label, path] of [['component', 'components/button/playground/'], ['develop', 'components/button/develop/'], ['showcase', 'showcase/settings/']] as const) {
       for (const width of [390, 1440]) {
@@ -178,9 +178,9 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           const intro = [...document.querySelectorAll('p')].find(p => p.getBoundingClientRect().bottom <= row.top + 1 && p.getBoundingClientRect().top > h1.top);
           let next = rowEl.nextElementSibling;
           while (next && next.getBoundingClientRect().height === 0) next = next.nextElementSibling;
-          return { count: rows.length, afterTitle: row.top >= h1.bottom, gap: intro ? Math.round(row.top - intro.getBoundingClientRect().bottom) : -1, below: next ? Math.round(next.getBoundingClientRect().top - row.bottom) : -1, inPreview: !!rowEl.closest('.preview-panel') };
+          return { count: rows.length, afterTitle: row.top >= h1.bottom, gap: intro ? Math.round(row.top - intro.getBoundingClientRect().bottom) : -1, below: next ? Math.round(next.getBoundingClientRect().top - row.bottom) : -1, inPreview: !!rowEl.closest('.preview-panel'), inHeading: !!rowEl.closest('.preview-heading') };
         });
-        assert(place.count === 1 && place.afterTitle && !place.inPreview, `${label} at ${width}px: not one chips row after the title, outside the preview (${JSON.stringify(place)})`);
+        assert(place.count === 1 && place.afterTitle && (label === 'component' ? place.inHeading : !place.inPreview), `${label} at ${width}px: not one chips row after the title in its expected heading (${JSON.stringify(place)})`);
         if (label === 'showcase') assert(place.gap === 20 && place.below === 18, `showcase at ${width}px: the chips row does not keep its 20px/18px gaps (${JSON.stringify(place)})`);
       }
     }
