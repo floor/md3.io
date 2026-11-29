@@ -1,0 +1,218 @@
+{
+  "component": "checkbox",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "packing list",
+    "content": {
+      "template": "packing-card",
+      "elements": [
+        {
+          "id": "tent",
+          "label": "Tent",
+          "checked": true
+        },
+        {
+          "id": "bags",
+          "label": "Sleeping bags",
+          "checked": true
+        },
+        {
+          "id": "stove",
+          "label": "Stove and gas",
+          "checked": true
+        },
+        {
+          "id": "rain",
+          "label": "Rain jackets",
+          "checked": false
+        },
+        {
+          "id": "camera",
+          "label": "Camera",
+          "checked": false
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "toppings",
+    "content": {
+      "template": "toppings",
+      "elements": [
+        {
+          "id": "all",
+          "label": "All toppings",
+          "indeterminate": true
+        },
+        {
+          "id": "mushrooms",
+          "label": "Mushrooms",
+          "checked": true
+        },
+        {
+          "id": "olives",
+          "label": "Olives",
+          "checked": false
+        },
+        {
+          "id": "peppers",
+          "label": "Peppers",
+          "checked": true
+        },
+        {
+          "id": "basil",
+          "label": "Basil",
+          "checked": false
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "state",
+      "title": "State",
+      "text": "Unchecked, checked, or indeterminate: some of the options it stands for are chosen, not all.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "unchecked",
+          "name": "Unchecked",
+          "content": {
+            "template": "element",
+            "label": "All photos",
+            "checked": false
+          }
+        },
+        {
+          "label": "checked",
+          "name": "Checked",
+          "content": {
+            "template": "element",
+            "label": "All photos",
+            "checked": true
+          }
+        },
+        {
+          "label": "indeterminate",
+          "name": "Indeterminate",
+          "content": {
+            "template": "element",
+            "label": "All photos",
+            "indeterminate": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "error",
+      "title": "Error",
+      "text": "An error shows that a required choice is missing or wrong, in every state.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "unchecked",
+          "name": "Error, unchecked",
+          "content": {
+            "template": "element",
+            "label": "I accept the terms",
+            "checked": false,
+            "error": true
+          }
+        },
+        {
+          "label": "checked",
+          "name": "Error, checked",
+          "content": {
+            "template": "element",
+            "label": "I accept the terms",
+            "checked": true,
+            "error": true
+          }
+        },
+        {
+          "label": "indeterminate",
+          "name": "Error, indeterminate",
+          "content": {
+            "template": "element",
+            "label": "I accept the terms",
+            "indeterminate": true,
+            "error": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "title": "Disabled",
+      "text": "Disabled, it keeps its state but takes no input.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "unchecked",
+          "name": "Disabled, unchecked",
+          "content": {
+            "template": "element",
+            "label": "Gift wrap",
+            "checked": false,
+            "disabled": true
+          }
+        },
+        {
+          "label": "checked",
+          "name": "Disabled, checked",
+          "content": {
+            "template": "element",
+            "label": "Gift wrap",
+            "checked": true,
+            "disabled": true
+          }
+        },
+        {
+          "label": "indeterminate",
+          "name": "Disabled, indeterminate",
+          "content": {
+            "template": "element",
+            "label": "Gift wrap",
+            "indeterminate": true,
+            "disabled": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "label",
+      "title": "Label position",
+      "text": "The label after the box, or before it.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "end",
+          "name": "Label after",
+          "content": {
+            "template": "element",
+            "label": "Remember me",
+            "labelPosition": "end"
+          }
+        },
+        {
+          "label": "start",
+          "name": "Label before",
+          "content": {
+            "template": "element",
+            "label": "Remember me",
+            "labelPosition": "start"
+          }
+        }
+      ]
+    }
+  ]
+}

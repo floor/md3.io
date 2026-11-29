@@ -274,9 +274,10 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           const nav = await checkChrome(page, destinations, viewport.width, label);
           await checkTargets(page, label);
           await page.screenshot({ path: `${captures}/${entry.name}-${viewport.width}-initial.png`, animations: 'disabled' });
+          // Before the full-page capture, after which Chromium no longer reports touch (dense mouse targets would show).
+          if (entry.name === 'home') await checkOverlays(page, captures, viewport.width);
           await page.screenshot({ path: `${captures}/${entry.name}-${viewport.width}-full.png`, animations: 'disabled', fullPage: true });
           await checkRouteFrame(page, entry);
-          if (entry.name === 'home') await checkOverlays(page, captures, viewport.width);
           if (entry.name === 'component-playground') {
             await openSettings(page);
             const field = page.getByRole('textbox', { name: 'Text', exact: true });

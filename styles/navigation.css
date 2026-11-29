@@ -199,6 +199,8 @@ body {
    `dense` attribute gives material's compact drawer (36dp rows, 48dp targets). */
 .site-drawer {
     --mtrl-drawer-child-indent: 12px;
+    /* A section's rows stand in from its title (the owner, 2026-11-29). */
+    --mtrl-drawer-section-child-indent: 16px;
     --mtrl-ref-typeface-plain: var(--font-sans);
     --mtrl-ref-typeface-brand: var(--font-sans);
 }
@@ -209,6 +211,7 @@ body {
 .site-drawer::part(item-label) { white-space: normal; overflow-wrap: anywhere; }
 @media (scripting: none) {
     .site-drawer::part(group-items) { grid-template-rows: 1fr; visibility: visible; }
+    .site-drawer::part(group-items-inner) { transform: none; opacity: 1; }
 }
 .site-nav-dialog > :is(.component-list, .section-index__links) {
     margin-block-start: 12px;

@@ -6,7 +6,8 @@ import { registerStyles } from 'material/elements';
 import createSnackbar, { type SnackbarConfig } from 'material/components/snackbar';
 import { keepFocusInCard } from './card-focus';
 import { surface } from './surface';
-import { define as defineNavigationBar } from './navigation-bar';
+import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
+import { SURFACE_EVENTS } from '../components/playground/constants';
 
 const config: SnackbarConfig = { message: 'Couldn’t send photo. Retrying in 5 seconds.', action: 'Retry', position: 'center', duration: 'indefinite' };
 
@@ -17,29 +18,74 @@ registerStyles({
     + '.catalog-snackbar .mtrl-snackbar{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%;max-width:100%;min-width:0}',
 });
 
-// The Overview's sections and glance (component-properties.ts): material shows one snackbar at a time and
-// queues the others, so each figure is its real snackbar made visible in place, never shown: it keeps its
-// action and close button, and the queue never holds it back.
-const SNACKBAR_PROPERTIES: Record<string, SnackbarConfig> = {
-  glance: { message: 'Email archived', action: 'Undo' },
-  'content-message': { message: 'Photo saved' },
-  'content-action': { message: 'Email archived', action: 'Undo' },
-  'content-close': { message: 'Connected to Wi-Fi', dismissible: true, closeLabel: 'Dismiss' },
-  'content-long': { message: 'Couldn’t send the photo. It will be sent when you’re back online.', action: 'Retry', dismissible: true, closeLabel: 'Dismiss' },
-};
-const inPlace = (snackbarConfig: SnackbarConfig) => () => {
+import { SNACKBAR_PROPERTIES } from '../../shared/content/snackbar-properties';
+
+// A property section's snackbar (components/playground) is live in place: its action or its close button
+// closes it, with material's transition, and the block's button shows it again. Material would move a shown
+// snackbar to the page's body and off it once closed: here its own visible class, inert and aria-hidden are set
+// in place, and a press on its buttons is caught before material's handlers take it away.
+const inPlace = (snackbarConfig: SnackbarConfig, section = false) => () => {
   const host = document.createElement('div');
   host.className = 'catalog-snackbar';
   const snackbar = createSnackbar({ position: 'center', duration: 'indefinite', ...snackbarConfig });
-  snackbar.element.classList.add('mtrl-snackbar--visible');
-  host.append(snackbar.element);
-  return { element: host, destroy: () => snackbar.destroy() };
+  const element = snackbar.element;
+  const kit = surfaceKit(host);
+  let shown = false;
+  const show = (open: boolean) => {
+    if (open === shown) return;
+    shown = open;
+    element.classList.toggle('mtrl-snackbar--visible', open);
+    element.inert = !open;
+    element.toggleAttribute('aria-hidden', !open);
+    if (section) kit.announce(open);
+  };
+  const onPress = (event: Event) => {
+    const button = (event.target as Element).closest?.('button');
+    if (!button || !element.contains(button)) return;
+    event.stopPropagation();
+    show(false);
+    if (button.matches('.mtrl-snackbar__action, .mtrl-snackbar__action *')) host.dispatchEvent(new CustomEvent('catalog-snackbar-action', { bubbles: true, composed: true }));
+  };
+  host.append(element);
+  if (section) {
+    host.addEventListener('click', onPress, true);
+    kit.onOpenRequest(() => show(true));
+    kit.settle(() => show(true));
+  } else {
+    // The glance: shown in place, as before.
+    element.classList.add('mtrl-snackbar--visible');
+  }
+  return { element: host, destroy: () => { host.removeEventListener('click', onPress, true); snackbar.destroy(); } };
 };
 
-export const define = (): void => {
-  for (const [suffix, snackbarConfig] of Object.entries(SNACKBAR_PROPERTIES)) surface(`md3-catalog-snackbar-${suffix}`, ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar'], inPlace(snackbarConfig));
+export const define = (visual?: Element): void | (() => void) => {
+  for (const [suffix, snackbarConfig] of Object.entries(SNACKBAR_PROPERTIES)) surface(`md3-catalog-snackbar-${suffix}`, ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], inPlace(snackbarConfig, true));
   defineCard();
-  defineNavigationBar();
+  // A mail app (component-properties.ts): a message chosen is archived and the snackbar shows; Undo brings back the
+  // last one. The page loads with one just archived.
+  const scene = visual?.querySelector<HTMLElement>('.property-app--snack'), list = scene?.querySelector('m-list');
+  if (!scene || !list) return;
+  void import('./list').then(listScene => listScene.define());
+  const loaded = scene.querySelector<HTMLTemplateElement>('template[data-archived]')?.content.firstElementChild?.cloneNode(true) as Element | undefined;
+  let archived: { item: Element; before: Element | null } | undefined = loaded && { item: loaded, before: list.children[1] ?? null };
+  const onActivate = (event: Event) => {
+    const value = (event as CustomEvent<{ value: string }>).detail?.value;
+    const item = [...list.children].find(child => child.getAttribute('value') === value);
+    if (!item) return;
+    // A row acts here; it is not a choice that stays.
+    event.preventDefault();
+    archived = { item, before: item.nextElementSibling };
+    item.remove();
+    scene.querySelector('md3-catalog-snackbar-glance')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+  };
+  const onUndo = () => {
+    if (!archived) return;
+    list.insertBefore(archived.item, archived.before?.parentElement === list ? archived.before : null);
+    archived = undefined;
+  };
+  list.addEventListener('activate', onActivate);
+  scene.addEventListener('catalog-snackbar-action', onUndo);
+  return () => { list.removeEventListener('activate', onActivate); scene.removeEventListener('catalog-snackbar-action', onUndo); };
 };
 const defineCard = (): void => surface('md3-catalog-snackbar', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar'], () => {
   const host = document.createElement('div');

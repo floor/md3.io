@@ -72,6 +72,7 @@
 .catalog-visual--list m-list { width: 320px; zoom: 0.8; border-radius: 16px; overflow: hidden; }
 .catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 148px; }
 .catalog-visual--card m-card { width: min(100%, 300px); }
+.catalog-visual--card.playground m-card { width: 100%; }
 
 /* Pinned to the card's edges, as they are to the window's. */
 .catalog-visual--navigation-rail, .catalog-visual--navigation-drawer { justify-content: flex-start; align-items: stretch; padding: 0; }
@@ -236,6 +237,25 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   scale: var(--scene-scale, 1); transform-origin: center;
 }
 .component-hero__scene > .catalog-visual { height: 100%; border-radius: 0; --catalog-stage: transparent; background: transparent; box-shadow: none; }
+/* A header whose figure is a playground (data/overview/<slug>.json): it fills the visual, over the waves. */
+/* A playground fits itself (withFit): the scene fills the tile, unscaled, rather than being scaled to it. */
+.component-hero__scene.component-hero__scene--playground { position: absolute; inset: 0; width: auto; height: auto; scale: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.component-hero__scene--playground > .playground-group { height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; min-height: 0; box-sizing: border-box; padding-bottom: 40px; border-radius: 0; overflow: hidden; }
+/* Centred on a phone too, where a stage starts its values at the left to scroll. */
+.component-hero__scene--playground .catalog-visual.property-stage.playground { justify-content: center; }
+.component-hero__scene--playground .catalog-visual.property-stage.playground:has(> [data-playground-set]) { align-items: center; }
+/* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
+   points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
+@media (min-width: 900px) {
+  .property-note__body:has(> .property-note__figure > .playground-group) { align-items: stretch; padding-bottom: 40px; }
+  .property-note__figure:has(> .playground-group) { position: relative; height: 0; min-height: 100%; }
+  .property-note__figure > .playground-group { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .property-note__figure > .playground-group > .playground { height: 100%; box-sizing: border-box; overflow: hidden; padding-bottom: 24px; }
+  .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+}
+/* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
+.property-note__figure > .playground-group > .catalog-visual.playground--no-background { border-radius: 28px; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
 /* The card's "floor" (a full-width screen with its edge, under Button's scene) is a surface
    drawn for the card: on the hero's waves the buttons stand on the art itself. */
 .component-hero__scene .catalog-frame--floor { inset: 0; border: 0; background: transparent; }
@@ -398,6 +418,118 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-screen--sheet { transform: translateZ(0); contain: layout paint; }
 .property-card img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 /* The card's At a glance and Anatomy. */
+.property-card--concert { width: 400px; }
+.property-card--concert .property-scene__actions { margin-top: 12px; }
+.property-card--concert img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card--order { width: 400px; }
+.property-card--order m-button-group:last-child { margin-bottom: 8px; }
+/* Zoomed to fit rather than narrowed. */
+.playground > .property-welcome { max-width: none; flex-shrink: 0; }
+.property-card--order img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-card--post { width: 400px; }
+.property-card--post img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
+.property-card__row > :last-child { margin-inline-start: auto; }
+.property-player { width: 480px; max-width: 100%; }
+.property-player__body { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; }
+.property-player__body > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-player__side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.property-player__track { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.property-player__track > div { display: grid; min-width: 0; }
+.property-player__track strong { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-player__track span, .property-player__times { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-player__seek m-slider { display: block; width: 100%; }
+.property-player__times { display: flex; justify-content: space-between; margin-top: -8px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.property-player__controls { display: flex; align-items: center; justify-content: center; gap: 8px; }
+@media (max-width: 599px) { .property-player { width: 288px; } .property-player__body { grid-template-columns: 1fr; gap: 12px; } .property-player__body > img { aspect-ratio: 2 / 1; } .property-player__side { gap: 8px; } }
+.property-card--form { width: 400px; }
+.property-card--form img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card--form .property-scene__actions { margin-top: 16px; }
+.property-message, .md .property-message { margin: 16px 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-card--editor { width: 520px; max-width: 100%; }
+.property-editor { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; }
+.property-editor img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-editor m-slider { display: block; width: 100%; }
+@media (max-width: 599px) { .property-card--editor { width: 320px; } .property-editor { grid-template-columns: 1fr; gap: 12px; } .property-editor img { aspect-ratio: 2 / 1; } }
+.property-scene--chips m-list { margin: 0 -16px; }
+/* A panel at a glance is wide and low, as its tile. */
+@media (min-width: 900px) {
+  .property-note__figure .property-scene:is(.property-scene--settings, .property-scene--checks, .property-scene--chips) { width: 480px; }
+  .property-note__figure .property-scene--settings { gap: 4px; }
+  .property-note__figure .property-scene--settings .property-scene__actions { position: absolute; right: 24px; bottom: 24px; }
+  .property-note__figure .property-scene--checks > p { margin-bottom: 8px; }
+  .property-note__figure .property-checks__group { grid-template-columns: 1fr 1fr; }
+}
+/* Beside their numbers, at their own width. */
+.playground__set :is(.property-switch, .property-radios) { width: auto; }
+@media (max-width: 839px) { .playground__set .property-slider:not(.property-slider--vertical) { width: 220px; } }
+/* A playground's lists are their own size, as its cards (the overview's card shrinks its list). */
+.catalog-visual--list.property-stage.playground m-list { width: 100%; zoom: 1; }
+.playground__set :is(.property-list, .property-divider:not(.property-divider--row)) { width: 300px; }
+.playground__set:has(> .property-value > :is(.property-card, .property-list, .property-divider)) { gap: 32px 24px; }
+@media (min-width: 900px) {
+  .property-note__figure .playground > .property-card { width: 440px; }
+  .property-note__figure .playground > .property-card img[slot="media"] { aspect-ratio: 4 / 1; }
+  .property-note__figure .property-scene--divided { width: 420px; }
+}
+.playground .property-scene--divided { padding: 8px 0; overflow: hidden; }
+.property-form { display: grid; gap: 16px; padding-block: 8px; }
+.property-form > * { display: block; width: 100%; }
+.property-form--loading-indicator { justify-items: center; }
+.property-form--loading-indicator > * { width: auto; }
+.property-text-field, .property-select { width: 280px; max-width: 100%; }
+.playground :is(.property-text-field, .property-select, .property-search, .property-form) > :is(m-text-field, m-select, m-search) { display: block; width: 100%; }
+.property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
+.property-app--refresh > m-list { width: 100%; }
+.playground > .property-app--refresh { height: 216px; }
+.playground > .property-app--search { height: 216px; }
+.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 0; box-sizing: border-box; }
+.property-app--search > m-search { flex: none; }
+.property-app--search > m-list { margin-inline: -12px; }
+.property-app--snack > m-list { display: block; }
+.property-app--snack > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
+.catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
+.catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
+.property-summary { margin: 0 -16px; }
+.property-summary m-list { display: block; }
+.property-divider m-list, .property-scene--divided m-list { display: block; }
+.property-app [data-for][hidden] { display: none; }
+/* An app without a device around it. */
+.playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
+.property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.property-app__lists > m-list { display: block; }
+.property-app--side, .property-app--tabs { display: flex; }
+.property-app--tabs { flex-direction: column; }
+.property-app--tabs > m-top-app-bar { position: relative; display: block; flex: none; height: 64px; }
+.property-app--tabs > m-tabs { flex: none; }
+.property-app--side > :is(m-navigation-rail, m-drawer) { flex: none; height: 100%; }
+.property-app--mail { padding: 8px 8px 0; box-sizing: border-box; height: calc(100% - 16px); }
+/* A playground's rail is its own size, as its lists (the overview's card shrinks its rail). */
+.catalog-visual--navigation-rail.playground m-navigation-rail { zoom: 1; height: 100%; }
+/* Its drawers show all their destinations. */
+.playground .property-screen--drawer { height: 480px; }
+.playground .property-screen--tall { height: 360px; }
+.property-app--mail > :is(h3, p), .property-memo > :is(h3, p) { margin: 0; padding: 8px 16px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-app--mail > h3, .property-memo > h3 { font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+.property-memo { width: 400px; max-width: 100%; box-sizing: border-box; padding-top: 12px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-memo > m-toolbar { display: block; margin-top: 16px; }
+.property-app--bar { display: flex; flex-direction: column; }
+.property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
+.property-app--bar > m-navigation-bar { flex: none; }
+.property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-app > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; right: 20px; bottom: 36px; }
+.property-album { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.property-album img { display: block; width: 100%; height: 190px; object-fit: cover; }
+/* FAB menus open upwards: room above them. */
+.catalog-visual--fab-menu .playground__set { padding-top: 232px; gap: 256px 120px; }
+/* Closed ones (Size) keep no room on a wide page: opened, they show over what is above; a narrow stage clips. */
+@media (min-width: 840px) { section[aria-labelledby="property-size"] .catalog-visual--fab-menu .playground__set { padding-top: 0; } }
+@media (max-width: 839px) { .catalog-visual--fab-menu .playground__set { flex-direction: column; padding-left: 64px; } }
+.catalog-visual--fab-menu.property-stage.playground m-fab-menu { zoom: 1; }
+.catalog-visual--extended-fab .playground__set { max-width: 640px; }
 .property-card--glance { width: 320px; }
 .property-card--glance img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .property-anatomy { position: relative; width: 360px; padding: 8px 80px; }
@@ -490,6 +622,28 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
 .catalog-visual--dialog.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 480px; }
 .property-dialog-screen > .property-surface { display: grid !important; place-items: center; zoom: 0.8; top: 80px !important; }
+/* The glance's alarm screen, after M3's layout (component-properties.ts cites the pages): a small top app bar,
+   two-line list items with leading icons and no dividers, and a switch. */
+.property-dialog-screen .alarm-bar { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 4px; flex: none; }
+.property-dialog-screen .alarm-bar__back { display: grid; place-items: center; width: 48px; height: 48px; color: var(--mtrl-sys-color-on-surface); }
+.property-dialog-screen .alarm-bar__back svg, .property-dialog-screen .alarm-list__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.property-dialog-screen .alarm-bar h3, .md .property-dialog-screen .alarm-bar h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+.property-dialog-screen .alarm-list { list-style: none; margin: 0; padding: 0; }
+.md .property-dialog-screen .alarm-list li { margin: 0; }
+.property-dialog-screen .alarm-list li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px 8px 16px; box-sizing: border-box; }
+.property-dialog-screen .alarm-list li:has(> .alarm-list__row) { padding: 0; }
+.property-dialog-screen .alarm-list__row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 8px 24px 8px 16px; cursor: pointer; }
+.property-dialog-screen .alarm-list__icon { display: grid; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-dialog-screen .alarm-list__text { display: grid; flex: 1; min-width: 0; }
+.property-dialog-screen .alarm-list__text strong { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+.property-dialog-screen .alarm-list__text > span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-dialog-screen .alarm-list m-switch { flex: none; }
+.property-dialog-screen > md3-catalog-dialog-glance.property-surface { top: 0 !important; zoom: 1; display: block !important; }
+/* Closed, the dialog's overlay has faded out: the screen under it takes the pointer again. */
+.property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
+.alarm-list__row:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
+.alarm-list__row:active { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 10%, transparent); }
+.alarm-list__row:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
 .property-device__screen.property-dialog-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 0; }
 /* A list in a flex row shrinks to its content (material, being fixed): fill the box. */
 .property-list m-list { width: 100%; }
@@ -553,6 +707,10 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual.property-note__stage:has(.property-scene--photo) { padding-bottom: 180px; }
 .catalog-visual--menu.property-note__stage { height: auto; padding: 32px 16px; display: grid; place-items: center; }
 .catalog-visual--menu.property-stage .property-value { align-self: start; }
+/* The welcome screen's top is cut: it sticks to the block's top. */
+.property-note__figure > .playground-group > .playground:has(> .property-welcome) { padding-top: 0; align-items: flex-start; }
+/* The menu's glance is a screen's corner, cut at its top and left: it sticks to the block's. */
+.property-note__figure > .playground-group > .catalog-visual--menu.property-stage.playground { padding: 0 24px 40px 0; justify-content: flex-start; align-items: flex-start; }
 /* The checkbox's glance: a parent over its group, indented as M3 nests them. */
 .property-checks { display: grid; gap: 4px; }
 .property-checks__group { display: grid; gap: 4px; padding-left: 32px; }
@@ -597,8 +755,10 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-sheet-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
 .property-shop { padding: 16px 24px; }
 .property-shop h3, .md .property-shop h3 { margin: 0 0 8px; font-size: 20px; font-weight: 400; }
-.property-shop ul { margin: 0; padding: 0; list-style: none; max-width: 300px; }
-.property-shop li { padding: 12px 0; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant); font-size: 14px; }
+.property-shop > m-list { margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
+/* Beside a standard sheet (220px), the page keeps clear of it. */
+.property-shop--beside-end { margin-inline-end: 220px; }
+.property-shop--beside-start { margin-inline-start: 220px; }
 .property-shop__filters { display: grid; gap: 4px; }
 .property-device--map { width: 300px; height: 540px; }
 .property-map { position: relative; transform: translateZ(0); overflow: hidden; }
@@ -625,20 +785,18 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-bottom .property-phone__home { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; z-index: 100; }
 .property-bottom .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Bottom sheet content: rows (56dp, an icon then the label), a grid of icon-over-label actions, people. */
-.property-sheet-rows { display: grid; margin: 0 -24px; }
-.property-sheet-row { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 0 24px; border: 0; background: none; color: var(--mtrl-sys-color-on-surface); font: 400 16px/24px Roboto, sans-serif; text-align: start; cursor: pointer; }
-.property-sheet-row:hover, .property-sheet-cell:hover, .property-sheet-person:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
-.property-sheet-row svg, .property-sheet-cell svg { width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.property-sheet-cell, .property-sheet-person { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; border: 0; border-radius: 12px; background: none; color: var(--mtrl-sys-color-on-surface); font: 400 13px/18px Roboto, sans-serif; cursor: pointer; }
-.property-sheet-divider { border: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant); margin: 12px 0; }
-.property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
-.property-sheet-people { display: grid; grid-template-columns: repeat(5, 1fr); }
+/* A list in a sheet stands on the sheet's surface: its items' container token (material's own) is transparent. */
+.property-bottom m-list.property-sheet-list { width: auto; margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
+.property-sheet-divider { margin: 12px 0; }
+/* Action tiles and people, as clickable cards (FLO-1740): icon or photo over its label, in a grid. */
+.property-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.property-sheet-people { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.property-sheet-tile { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; text-align: center; font: 400 13px/18px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-sheet-tile svg { width: 24px; height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-sheet-person img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-.property-sheet-head { display: flex; align-items: center; gap: 16px; }
-.property-sheet-head img { border-radius: 8px; }
-.property-sheet-head > span { display: grid; font: 400 16px/24px Roboto, sans-serif; }
-.property-sheet-head > span span { font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-sheet-person { min-width: 0; padding-inline: 2px; font-size: 12px; }
+.property-sheet-person > span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 .property-welcome--sheet .property-bottom { height: 480px; }
 /* Snackbar: a phone's width per figure; the glance, a mail app's bottom with its navigation bar. */
 .property-snackbar { width: 360px; max-width: 100%; }
@@ -650,11 +808,11 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-snack-screen .property-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; background: var(--mtrl-sys-color-surface-container); }
 .property-snack-screen .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Tooltip: a figure's room above or below its target; the glance, a phone's top corner. */
-.property-tooltip { min-height: 140px; display: grid; align-items: end; }
+.playground__tooltip { min-height: 140px; display: grid; align-items: end; }
 .catalog-visual--tooltip.property-note__stage:has(.property-corner) { height: auto; padding: 40px 32px 0 0; place-items: start end; overflow: hidden; }
 .property-corner--tooltip { width: 420px; height: 240px; }
-.property-tooltip-screen { padding: 0 16px; }
-.property-tooltip-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px 8px; }
+.playground__tooltip-screen { padding: 0 16px; }
+.playground__tooltip-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px 8px; }
 /* Divider: two rows of a list each, a phone's width; a row of actions for the vertical one. */
 .property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }
 .property-divider--row { display: flex; align-items: center; gap: 4px; width: auto; padding: 8px 12px; }
@@ -667,3 +825,29 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-scene--divided h3 { padding: 0 16px; }
 .property-divider-label, .md .property-divider-label { margin: 8px 16px 0; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-primary); }
 .property-scene p.property-divider-label, .md .property-scene p.property-divider-label { margin: 12px 16px 4px; }
+/* The tooltip's glance, as M3's figure: the phone's corner runs off the stage's left edge. */
+.catalog-visual--tooltip.property-note__stage:has(.property-corner) { padding: 40px 40px 0 0; place-items: start stretch; }
+.property-corner--tooltip { width: 100%; max-width: none; height: 260px; justify-self: stretch; }
+/* Add-ons' property stages (src/server/addon-properties.ts): a stepper and an autocomplete take a working
+   width, so their labels do not break; the glance's people stand in a column. */
+.catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }
+.catalog-visual--stepper :is(.property-value, .property-note__stage) > m-stepper, .catalog-visual--stepper.property-note__stage > m-stepper { display: block; width: 100%; }
+/* A skeleton's lines and block fill their value's width; a circle keeps its own size. */
+.catalog-visual--skeleton.property-stage .property-value:has(> m-skeleton:not([variant="circle"])) { width: min(100%, 240px); }
+.catalog-visual--skeleton :is(.property-value, .property-scene) > m-skeleton:not([variant="circle"]) { display: block; width: 100%; }
+.catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
+.catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
+.catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
+/* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
+.property-sheet-scrim { transition: opacity 200ms linear; }
+:is(.property-screen, .playground__screen):has([data-playground-surface="attribute"]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
+
+/* The playgrounds' success colour is the site's (src/client/success-color.ts). */
+.playground { --playground-success: var(--md3-success, #1b873f); }
+/* A layout's frame (components/playground) holds the Overview's contents: they fill its screen. */
+.playground__screen > .property-bottom { height: 100%; }
+.playground__screen > .property-map__photo { position: absolute; inset: 0; }
+/* The layers view (components/playground): a card's device frame is decoration, not a component; it goes, and
+   only the components' side views stay on the card. */
+.playground--scene.is-layers .catalog-frame { border-color: transparent; background: transparent; }
+.playground--scene.is-layers .catalog-frame__screen::after, .playground--scene.is-layers .catalog-frame__status { visibility: hidden; }

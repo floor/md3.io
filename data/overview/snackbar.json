@@ -1,0 +1,83 @@
+{
+  "component": "snackbar",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 380,
+      "homeBar": false
+    },
+    "name": "saved photo's snackbar",
+    "tools": {
+      "open": "notifications"
+    },
+    "content": {
+      "template": "photo-snackbar"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 300,
+      "homeBar": false
+    },
+    "name": "archived message's snackbar",
+    "tools": {
+      "open": "notifications"
+    },
+    "content": {
+      "template": "mail-snackbar"
+    }
+  },
+  "groups": [
+    {
+      "key": "content",
+      "title": "Content",
+      "text": "A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.",
+      "layout": "stage",
+      "tools": {
+        "open": "notifications"
+      },
+      "values": [
+        {
+          "label": "message",
+          "name": "A message",
+          "content": {
+            "template": "snackbar",
+            "surface": "content-message"
+          },
+          "tools": {
+            "open": ""
+          }
+        },
+        {
+          "label": "action",
+          "name": "With an action",
+          "content": {
+            "template": "snackbar",
+            "surface": "content-action"
+          }
+        },
+        {
+          "label": "close",
+          "name": "With a close button",
+          "content": {
+            "template": "snackbar",
+            "surface": "content-close"
+          }
+        },
+        {
+          "label": "long",
+          "name": "Two lines, an action and a close button",
+          "content": {
+            "template": "snackbar",
+            "surface": "content-long"
+          }
+        }
+      ]
+    }
+  ]
+}

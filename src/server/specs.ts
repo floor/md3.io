@@ -1,0 +1,394 @@
+// md3.io/specs/matrix: material's specs with M3, property by property (FLO-1607, the owner's
+// request of 2026-11-26). Laid out as the parity matrix the owner likes, from material's components in
+// md3.io's design: a masthead, a summary card per browser, a caution line, a controls bar (search and
+// filter chips with counts), a sticky column header, a section per component (its meters and its rows,
+// each disclosing its detail), and a tray of what the filters select, with a copy button.
+//
+// The data is material's public matrix file, schema v1 agreed with material on 2026-11-26, vendored at the
+// pinned version by `bun run specs:sync` into data/specs/<version>.json. Until material tags the
+// first real file, the page renders a labelled sample. Scores are derived here. The search, the chips and
+// the tray run in src/client/specs.ts; without scripts every row shows, details open.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { symbols } from '../shared/icons';
+import type { Database } from 'bun:sqlite';
+import { buildIndex, queryRows } from './specs-db';
+
+type Status = 'match' | 'drift' | 'no-value';
+/** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
+ *  m3.material.io, and Jetpack Compose Material 3 at its pinned version. The browsers are only the method. */
+type Ref = 'spec' | 'compose';
+interface Row {
+  id: string; property: string; aspect: string; variant?: string; state?: string;
+  spec: { value: string | null; url?: string; section?: string; read?: string } | null;
+  compose: { value: string | null; file?: string; symbol?: string; line?: number; url?: string } | null;
+  material: { value: string; engines: Record<string, string> | null };
+  status: Record<Ref, Status>;
+  note?: string; issue?: string | null;
+}
+interface Component { id: string; name: string; properties: Row[] }
+interface Matrix {
+  schema: 1; sample?: boolean; material: string; commit: string; measured: string;
+  references: { spec: { name: string; url: string; read: string }; compose: { name: string; version: string; commit: string; date: string; url: string } };
+  method: { browsers: string[]; engines: Record<string, string>; note: string };
+  components: Component[];
+}
+
+const root = resolve(import.meta.dir, '../..');
+const dir = resolve(root, 'data/specs');
+// A release is x.y.z; a pre-release import is x.y.z-pre@<commit> (Priam, 2026-11-26), newer than x.y.z-1 and older
+// than x.y.z, dropped once the tag's own file replaces it.
+const semver = (v: string) => [...v.split(/[-@]/)[0]!.split('.').map(Number), v.includes('-pre') ? 0 : 1];
+const newer = (a: string, b: string) => { const x = semver(a), y = semver(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return (y[i] ?? 0) - (x[i] ?? 0); return 0; };
+/** The vendored releases, newest first: one file per material version, data/specs/<version>.json, written by
+ *  `bun run specs:sync`. A tag never changes, so each is read once. */
+export const specsVersions = (): string[] => readdirSync(dir).map(f => /^(\d+\.\d+\.\d+(?:-pre@[0-9a-f]{7,40})?)\.json$/.exec(f)?.[1]).filter((v): v is string => !!v).sort(newer);
+const cache = new Map<string, Matrix>();
+/** The list APIs' rows carry their markup, which changes with the code: the lists ask with this revision, so a
+ *  browser never shows rows cached from an older server (the owner saw old glyphs, 2026-11-27). */
+const LIST_REV = Date.now().toString(36);
+
+// How much of Compose Material 3 the matrix measures (material's conformance/coverage.json, Priam 2026-11-27): each
+// component's Compose tokens, measured or not. The owner wants it beside every match count, so "254 of 362 match" is
+// never read as "of everything". One file per release in data/specs/coverage/<version>.json; until a release carries
+// it, main's file (main@<commit>.json, read from material's main), replaced on the tag.
+interface CoverageCount { tokens: number; measured: number; unmeasured: number; notApplicable: number; coveragePercent: number | null }
+type TokenStatus = 'measured' | 'unmeasured' | 'not-applicable';
+interface CoverageEntry { component: string; file: string; token: string; kind: string; value: string | number | null; status: TokenStatus; rowId?: string; reason?: string }
+interface Coverage { schema: 1; compose: { version: string; commit: string }; totals: CoverageCount; components: ({ component: string } & CoverageCount)[]; entries: CoverageEntry[] }
+const coverageDir = resolve(dir, 'coverage');
+let coverageCache: { key: string; coverage: Coverage | null } | null = null;
+/** The coverage for a material version: its release's file, else main's, else none. */
+export const loadCoverage = (material: string): Coverage | null => {
+  if (coverageCache?.key === material) return coverageCache.coverage;
+  const files = (() => { try { return readdirSync(coverageDir).filter(f => f.endsWith('.json')); } catch { return []; } })();
+  const file = files.find(f => f === `${material}.json`) ?? files.find(f => f.startsWith('main@'));
+  const coverage = file ? JSON.parse(readFileSync(resolve(coverageDir, file), 'utf8')) as Coverage : null;
+  coverageCache = { key: material, coverage };
+  return coverage;
+};
+const componentCoverage = (coverage: Coverage | null, id: string) => coverage?.components.find(c => c.component === id) ?? null;
+const percentText = (value: number) => `${Number.isInteger(value) ? value : value.toFixed(2).replace(/0$/, '')}%`;
+/** A coverage line: "Measures 189 of 2,069 Compose Material 3 1.5.0 tokens (9.15%)". */
+const coverageLine = (coverage: Coverage | null, count: CoverageCount | null, className: string) => {
+  if (!coverage) return '';
+  const version = escape(coverage.compose.version);
+  if (!count || count.coveragePercent === null) return `<p class="${className}">Coverage: Compose Material 3 ${version} has no component tokens to measure here.</p>`;
+  return `<p class="${className}">Measures <strong>${count.measured.toLocaleString('en')} of ${(count.measured + count.unmeasured).toLocaleString('en')}</strong> Compose Material 3 ${version} tokens (${percentText(count.coveragePercent)})</p>`;
+};
+/** The matrix at a version, or the latest; the sample until a release carries the file. Null for an unknown version. */
+export const loadMatrix = (version?: string | null): Matrix | null => {
+  const versions = specsVersions();
+  if (version && !versions.includes(version)) return null;
+  const key = version ?? versions[0] ?? 'sample';
+  if (!cache.has(key)) cache.set(key, JSON.parse(readFileSync(resolve(dir, `${key}.json`), 'utf8')) as Matrix);
+  return cache.get(key)!;
+};
+const load = (): Matrix => loadMatrix()!;
+
+const escape = (value: string): string => value.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]!);
+type Attributes = Record<string, string | number | boolean | undefined>;
+const attrs = (list: Attributes) => Object.entries(list).map(([name, value]) => value === true ? ` ${name}` : value === false || value === undefined ? '' : ` ${name}="${escape(String(value))}"`).join('');
+const m = (name: string, list: Attributes = {}, content = '') => `<m-${name}${attrs(list)}>${content}</m-${name}>`;
+
+const STATUS: Record<Status, { label: string; icon: string }> = {
+  match: { label: 'Matches', icon: symbols.check },
+  drift: { label: 'Drift', icon: symbols.close },
+  'no-value': { label: 'No value', icon: symbols.remove },
+};
+const REFS: Ref[] = ['spec', 'compose'];
+const REF: Record<Ref, string> = { spec: 'm3.material.io', compose: 'Compose' };
+const ENGINE: Record<string, string> = { chromium: 'Chromium', webkit: 'WebKit' };
+const ASPECT: Record<string, string> = { size: 'Size', spacing: 'Spacing', shape: 'Shape', colour: 'Colour', typography: 'Typography', elevation: 'Elevation', focus: 'Focus', motion: 'Motion', density: 'Density', other: 'Other' };
+const date = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const tally = (rows: Row[], ref: Ref) => ({
+  match: rows.filter(row => row.status[ref] === 'match').length,
+  drift: rows.filter(row => row.status[ref] === 'drift').length,
+  noValue: rows.filter(row => row.status[ref] === 'no-value').length,
+});
+
+const refValue = (row: Row, ref: Ref): string | null => row[ref]?.value ?? null;
+const refSource = (row: Row, ref: Ref, matrix: Matrix): string => {
+  if (ref === 'spec') {
+    const spec = row.spec;
+    if (!spec?.value) return 'The specification gives no value.';
+    return `<a class="text-link" href="${escape(spec.url ?? matrix.references.spec.url)}">m3.material.io${spec.section ? `, ${escape(spec.section)}` : ''}</a>, read ${date(spec.read ?? matrix.references.spec.read)}`;
+  }
+  const compose = row.compose;
+  if (!compose?.value) return 'Compose gives no value.';
+  const name = `${compose.file?.replace(/\.kt$/, '')}.${compose.symbol}`;
+  return `${escape(matrix.references.compose.name)} ${escape(matrix.references.compose.version)}, ${compose.url ? `<a class="text-link" href="${escape(compose.url)}${compose.line ? `#L${compose.line}` : ''}">${escape(name)}</a>` : escape(name)}`;
+};
+
+const glyph = (status: Status, ref: Ref) =>
+  `<span class="status-dot status-dot--${status}" role="img" aria-label="Against ${REF[ref]}: ${STATUS[status].label}" title="Against ${REF[ref]}: ${STATUS[status].label}"></span>`;
+
+const rowHtml = (row: Row, matrix: Matrix): string => {
+  const qualifier = [row.variant, row.state].filter(Boolean).join(' · ');
+  const detail = `matrix-detail-${row.id.replace(/[^a-z0-9-]/g, '-')}`;
+  const text = [row.property, qualifier, row.aspect, row.note ?? '', refValue(row, 'spec') ?? '', refValue(row, 'compose') ?? '', row.material.value].join(' ').toLowerCase();
+  const engines = row.material.engines ? Object.entries(row.material.engines).map(([engine, value]) => `${ENGINE[engine] ?? engine} ${escape(value)}`).join(', ') : `the same in ${matrix.method.browsers.map(b => ENGINE[b] ?? b).join(' and ')}`;
+  return `<li class="matrix-row" id="${escape(row.id)}" data-aspect="${escape(row.aspect)}" ${REFS.map(r => `data-${r}="${row.status[r]}"`).join(' ')} data-text="${escape(text)}">`
+    + `<div class="matrix-row__main">`
+    + `<div class="matrix-row__name">${m('icon-button', { icon: symbols.expandMore, 'aria-label': `Details: ${row.property}${qualifier ? `, ${qualifier}` : ''}`, 'aria-expanded': 'false', 'aria-controls': detail, class: 'matrix-row__toggle', size: 'xs' })}`
+    + `<span><a class="matrix-row__anchor" href="#${escape(row.id)}">${escape(row.property)}</a>${qualifier ? `<span class="matrix-muted">${escape(qualifier)}</span>` : ''}</span></div>`
+    + REFS.map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
+    + `<div class="matrix-row__cell matrix-row__material" data-col="material"><span class="matrix-value">${escape(row.material.value)}</span></div>`
+    + `</div><dl class="matrix-detail" id="${detail}">`
+    + REFS.map(r => `<div><dt>${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
+    + `<div><dt>material</dt><dd><strong>${escape(row.material.value)}</strong>, ${engines}</dd></div>`
+    + `<div><dt>Aspect</dt><dd>${escape(ASPECT[row.aspect] ?? row.aspect)}</dd></div>`
+    + (row.note || row.issue ? `<div><dt>Note</dt><dd>${row.note ? escape(row.note) : ''}${row.issue ? ` <a class="text-link" href="${escape(row.issue)}">Issue</a>` : ''}</dd></div>` : '')
+    + '</dl></li>';
+};
+
+/** A component's mini meter: one tick per row, coloured by its status against one reference. */
+const ticks = (rows: Row[], ref: Ref) =>
+  `<span class="matrix-ticks" role="img" aria-label="Against ${REF[ref]}: ${tally(rows, ref).match} of ${rows.length} match"><span class="matrix-ticks__label">${REF[ref]}</span>${rows.map(row => `<i class="matrix-tick matrix-tick--${row.status[ref]}"></i>`).join('')}</span>`;
+
+const percentOf = (rows: Row[], ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return measured ? Math.round((t.match / measured) * 100) : null; };
+// The method note is hidden for now (the owner, 2026-11-26); only the sample's label shows, and only on the sample.
+const caution = (matrix: Matrix) => matrix.sample ? `<p class="matrix-caution">${symbols.error}<span><strong>Sample data.</strong> These pages show the matrix's shape with a few rows; material's measured file replaces it.</span></p>` : '';
+const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="matrix-summary">${REFS.map(ref => {
+  const t = tally(rows, ref);
+  const measured = t.match + t.drift;
+  const percent = measured ? Math.round((t.match / measured) * 100) : 100;
+  return m('card', { variant: 'filled', class: 'matrix-card' },
+    `<p class="matrix-card__browser">vs ${REF[ref]}</p><p class="matrix-card__score"><strong>${t.match} of ${measured}</strong> match</p>`
+    + `<p class="matrix-card__percent">${percent}%</p>${m('progress', { variant: 'linear', value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` })}`
+    + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p>`);
+}).join('')}</div>`;
+const facts = (matrix: Matrix, rows: Row[], components: number) => `<p class="matrix-facts">References: <a class="text-link" href="${escape(matrix.references.spec.url)}">m3.material.io</a> (read ${date(matrix.references.spec.read)}) and <a class="text-link" href="${escape(matrix.references.compose.url)}">Compose Material 3 ${escape(matrix.references.compose.version)}</a> (${date(matrix.references.compose.date)}) · material ${escape(matrix.material)} · measured ${date(matrix.measured)} · ${rows.length} properties${components > 1 ? ` in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ' (the bottom app bar under Toolbar)' : ''}` : ''}</p>`;
+
+const LEGEND = `<p class="matrix-legend">Each card's strip has one mark per property: <i class="matrix-tick matrix-tick--match"></i> matches, <i class="matrix-tick matrix-tick--drift"></i> drifts, <i class="matrix-tick matrix-tick--no-value"></i> the reference gives no value. The specification states few per-state values, so its strips are mostly grey.</p>`;
+
+/** The matrix's index, as the Components page: the hero, then a card per component in its category, its
+ *  stage the component's scores against each reference. */
+export function specsIndex(sections: { id: string; name: string; items: { slug: string }[] }[]): { html: string } {
+  const matrix = load();
+  const byId = new Map(matrix.components.map(component => [component.id, component]));
+  const rows = matrix.components.flatMap(component => component.properties);
+  const card = (component: Component) => {
+    const href = `/components/${component.id}/specs/`;
+    const drift = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
+    const noValue = component.properties.filter(row => REFS.every(r => row.status[r] === 'no-value')).length;
+    const stage = `<div slot="media" class="matrix-stage">${REFS.map(ref => {
+      const percent = percentOf(component.properties, ref);
+      const t = tally(component.properties, ref);
+      return `<div class="matrix-stage__ref"><span class="matrix-stage__label">vs ${REF[ref]}<span class="matrix-stage__count">${t.match} of ${t.match + t.drift}${t.drift ? ` · ${t.drift} drift` : ''}</span></span><span class="matrix-stage__percent">${percent === null ? '—' : `${percent}%`}</span>`
+        + `${m('progress', { variant: 'linear', value: percent ?? 0, max: 100, 'aria-label': `${component.name} against ${REF[ref]}: ${percent ?? 0}% match` })}${ticks(component.properties, ref)}</div>`;
+    }).join('')}</div>`;
+    const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3>`
+      + `<p>${component.properties.length} properties · ${drift ? `${drift} drift` : 'no drift'}${noValue ? ` · ${noValue} with no value in either reference` : ''}</p>`
+      + coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage matrix-coverage--card')
+      + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: properties`)}"><span class="mtrl-button__text">Properties</span></a>`
+      + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
+    return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, stage + body);
+  };
+  const grid = sections.map(section => {
+    const items = section.items.map(item => byId.get(item.slug)).filter((c): c is Component => !!c)
+      // The bottom app bar has no page of its own here (it redirects to the toolbar): its rows count on the toolbar's card.
+      .map(c => c.id === 'toolbar' && byId.has('bottom-app-bar') ? { ...c, properties: [...c.properties, ...byId.get('bottom-app-bar')!.properties] } : c);
+    if (!items.length) return '';
+    return `<section class="component-catalog__section docs-group" aria-labelledby="matrix-${escape(section.id)}"><h2 id="matrix-${escape(section.id)}">${escape(section.name)}</h2><div class="component-grid">${items.map(card).join('')}</div></section>`;
+  }).join('');
+  return { html: `<div class="matrix-index">${facts(matrix, rows, matrix.components.length)}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${LEGEND}${grid}</div>` };
+}
+
+/** One component's properties: its scores, the controls, and its rows. */
+export function specsComponent(id: string): { html: string; name: string; toc: { id: string; title: string }[] } | null {
+  const matrix = load();
+  const component = matrix.components.find(c => c.id === id);
+  if (!component) return null;
+  const rows = component.properties;
+  const aspects = [...new Set(rows.map(row => row.aspect))];
+
+  const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">Specs</h2>`
+    + `<p class="matrix-lede">The ${escape(component.name.toLowerCase())} against Material 3's two references, property by property: the specification's value, Compose's, material's, and whether they match. <a class="text-link" href="/specs/">Every component</a></p>`
+    + facts(matrix, rows, 1) + `</header>`;
+  const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
+  const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
+  const controls = `<div class="matrix-controls" role="search">`
+    + m('text-field', { variant: 'outlined', label: 'Search properties', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
+    + `<div class="matrix-chip-groups">`
+    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => REFS.some(r => row.status[r] === st)))).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, REFS.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Aspect</span>${m('chips', { selection: 'multiple', 'aria-label': 'Aspect', class: 'matrix-chips', 'data-group': 'aspect' }, aspects.map(a => chip('aspect', a, ASPECT[a] ?? a, countBy(row => row.aspect === a))).join(''))}</div>`
+    + `</div></div>`;
+
+  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span></div>`;
+
+  const extra = id === 'toolbar' ? matrix.components.find(c => c.id === 'bottom-app-bar') : undefined;
+  const sections = [component, ...(extra ? [{ ...extra, name: 'Bottom app bar (deprecated)' }] : [])].map((component, index) => {
+    const drifts = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
+    return `<section class="matrix-section" id="${escape(component.id)}" aria-labelledby="${escape(component.id)}-title">`
+      + `<div class="matrix-section__head"><h2 id="${escape(component.id)}-title">${index ? escape(component.name) : 'Properties'}</h2>`
+      + `<span class="matrix-badge${drifts ? ' matrix-badge--drift' : ''}">${drifts ? `${drifts} drift` : 'All match'}</span>`
+      + `<span class="matrix-section__ticks">${REFS.map(r => ticks(component.properties, r)).join('')}</span></div>`
+      + `<ul class="matrix-rows">${component.properties.map(row => rowHtml(row, matrix)).join('')}</ul>`
+      + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
+  }).join('');
+
+  const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`
+    + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
+
+  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], html: `<div class="matrix" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div>${tray}</div>` };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The matrix as one list (the owner, 2026-11-26): every row, grouped by component, in a vlist that pages through
+// md3.io's API. The server renders each row's markup, so the client only places it.
+
+/** One row's line: its property, both references' values with their status, and material's value. */
+const rowLine = (row: Row): string => {
+  const qualifier = [row.variant, row.state].filter(Boolean).join(' · ');
+  return `<div class="matrix-row__main">`
+    + `<div class="matrix-row__name"><span><span class="matrix-row__anchor">${escape(row.property)}</span>${qualifier ? `<span class="matrix-muted">${escape(qualifier)}</span>` : ''}</span></div>`
+    + REFS.map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
+    + `<div class="matrix-row__cell matrix-row__material" data-col="material"><span class="matrix-value">${escape(row.material.value)}</span></div></div>`;
+};
+
+type ListItem = { id: string; group: string; html: string; csv: string[] };
+
+/** A page of the list, in component order, after the page's search and filters:
+ *  `{ items, total }` for vlist's data plugin. q searches; status, aspect take comma lists; ref is spec or compose. */
+let index: Database | null = null;
+/** The SQLite index of every vendored release (or the sample), built once per server start. */
+const specsIndexDb = (): Database => index ??= buildIndex((specsVersions().length ? specsVersions() : ['sample']).map(version => ({ version, matrix: loadMatrix(version === 'sample' ? null : version)! })));
+
+export function specsRows(params: URLSearchParams): { items: ListItem[]; total: number } | null {
+  const requested = params.get('version');
+  if (requested && !specsVersions().includes(requested)) return null;
+  const version = requested ?? specsVersions()[0] ?? 'sample';
+  const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
+  const { rows, total } = queryRows(specsIndexDb(), {
+    version, q: params.get('q') ?? '', statuses: list('status'), aspects: list('aspect'),
+    refs: list('ref').filter((r): r is Ref => REFS.includes(r as Ref)), component: params.get('component') ?? undefined,
+    offset: Math.max(0, Number(params.get('offset')) || 0), limit: Math.min(1000, Math.max(1, Number(params.get('limit')) || 50)),
+  });
+  return { total, items: rows.map(row => ({ id: row.id, group: row.componentName, html: rowLine(row), csv: [row.componentName, [row.property, row.variant, row.state].filter(Boolean).join(', '), row.aspect, row.status.spec, row.status.compose] })) };
+}
+
+const controlsFor = (rows: Row[]) => {
+  const aspects = [...new Set(rows.map(row => row.aspect))];
+  const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
+  const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
+  return `<div class="matrix-controls" role="search">`
+    + m('text-field', { variant: 'outlined', label: 'Search properties', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
+    + `<div class="matrix-chip-groups">`
+    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => REFS.some(r => row.status[r] === st)))).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, REFS.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Aspect</span>${m('chips', { selection: 'multiple', 'aria-label': 'Aspect', class: 'matrix-chips', 'data-group': 'aspect' }, aspects.map(a => chip('aspect', a, ASPECT[a] ?? a, countBy(row => row.aspect === a))).join(''))}</div>`
+    + `</div></div>`;
+};
+
+/** The list page: title and facts, the two reference cards, the method, search and filters, the column header,
+ *  the list and the tray; without scripts, every row as plain HTML. */
+export function specsList(): { html: string; name: string } {
+  const matrix = load();
+  const rows = matrix.components.flatMap(component => component.properties);
+  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every property</h2>${facts(matrix, rows, matrix.components.length)}</header>`;
+  const colhead = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span></div>`;
+  const fallback = matrix.components.map(component => `<h2 class="matrix-group">${escape(component.name)}</h2><ul class="matrix-rows">${component.properties.map(row => `<li class="matrix-row">${rowLine(row)}</li>`).join('')}</ul>`).join('');
+  // The count sits in the list's footer, as on the Coverage tab (the owner, 2026-11-27): no tray, no CSV copy.
+  const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`;
+  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${REFS.join(' ')}">${head}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p>${footer}<div class="matrix-fallback">${fallback}</div></div>` };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The derived counts (Priam's notes, 2026-11-26): worked out from the file, never stored or edited.
+type Counts = { rows: number } & Record<Ref, { match: number; drift: number; noValue: number }> & { materialOnly: number; disagree: number };
+const counts = (rows: Row[]): Counts => ({
+  rows: rows.length,
+  spec: tally(rows, 'spec'), compose: tally(rows, 'compose'),
+  // Neither reference gives a value: material's own, not a gap.
+  materialOnly: rows.filter(row => REFS.every(r => refValue(row, r) === null)).length,
+  // Both references give a value and they differ: the conflicts the owner decides.
+  disagree: rows.filter(disagrees).length,
+});
+const disagrees = (row: Row) => { const a = refValue(row, 'spec'), b = refValue(row, 'compose'); return a !== null && b !== null && a.replace(/\s+/g, '').toLowerCase() !== b.replace(/\s+/g, '').toLowerCase(); };
+
+/** The summary at a version: the release's facts, its counts overall, per component and per aspect, and the ids of
+ *  the rows whose references disagree. */
+export function specsSummary(version: string | null) {
+  const matrix = loadMatrix(version);
+  if (!matrix) return null;
+  const rows = matrix.components.flatMap(c => c.properties);
+  const aspects = [...new Set(rows.map(r => r.aspect))];
+  return {
+    schema: matrix.schema, material: matrix.material, sample: matrix.sample ?? false, measured: matrix.measured, references: matrix.references,
+    total: counts(rows),
+    components: matrix.components.map(c => ({ id: c.id, name: c.name, ...counts(c.properties) })),
+    aspects: aspects.map(a => ({ id: a, name: ASPECT[a] ?? a, ...counts(rows.filter(r => r.aspect === a)) })),
+    disagree: rows.filter(disagrees).map(r => r.id),
+    coverage: loadCoverage(matrix.material) && { compose: loadCoverage(matrix.material)!.compose, totals: loadCoverage(matrix.material)!.totals, components: loadCoverage(matrix.material)!.components },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The Coverage tab (the owner, 2026-11-27): every Compose Material 3 token of material's coverage.json in one list,
+// grouped by component, with its status: measured (linked to the matrix row that measures it), unmeasured, or not
+// applicable (with the reason). vlist pages through /api/specs/coverage/, as the Matrix tab's list does.
+const TOKEN_STATUS: Record<TokenStatus, { label: string; icon: string }> = {
+  measured: { label: 'Measured', icon: symbols.check },
+  unmeasured: { label: 'Unmeasured', icon: symbols.remove },
+  'not-applicable': { label: 'Not applicable', icon: symbols.close },
+};
+const KIND: Record<string, string> = { dp: 'Size', 'typography-role': 'Type', 'colour-role': 'Colour', elevation: 'Elevation', shape: 'Shape', opacity: 'Opacity', other: 'Other' };
+const componentName = (id: string) => load().components.find(c => c.id === id)?.name ?? id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const tokenLine = (entry: CoverageEntry): string => {
+  const status = TOKEN_STATUS[entry.status];
+  const value = entry.value === null || entry.value === undefined ? '—' : String(entry.value);
+  const name = `<span class="coverage-row__token">${escape(entry.token)}</span><span class="matrix-muted">${escape(entry.file.replace(/\.kt$/, ''))}</span>`;
+  const detail = entry.status === 'measured' && entry.rowId ? `<a class="text-link" href="/components/${escape(entry.rowId.split('/')[0]!)}/specs/#${escape(entry.rowId)}">In the matrix</a>`
+    : entry.reason ? `<span class="matrix-muted">${escape(entry.reason)}</span>` : '';
+  return `<div class="coverage-row__name">${name}</div><div class="coverage-row__cell" data-col="kind">${escape(KIND[entry.kind] ?? entry.kind)}</div>`
+    + `<div class="coverage-row__cell" data-col="value"><span class="matrix-value">${escape(value)}</span></div>`
+    + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="status-dot status-dot--${entry.status === 'measured' ? 'match' : entry.status === 'unmeasured' ? 'no-value' : 'not-applicable'}" aria-hidden="true"></span>${status.label}</div>`
+    + `<div class="coverage-row__cell" data-col="detail">${detail}</div>`;
+};
+const latestCoverage = () => loadCoverage(load().material);
+
+/** One page of the coverage list: ?q (each word a prefix of the token, file or component), ?status, ?kind, ?component. */
+export function specsCoverageRows(params: URLSearchParams): { items: { id: string; group: string; html: string; csv: string[] }[]; total: number } | null {
+  const coverage = latestCoverage();
+  if (!coverage) return null;
+  const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
+  const statuses = list('status'), kinds = list('kind'), component = params.get('component');
+  const words = (params.get('q') ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+  const order = new Map(load().components.map((c, i) => [c.id, i]));
+  const matching = coverage.entries
+    .filter(e => (!statuses.length || statuses.includes(e.status)) && (!kinds.length || kinds.includes(e.kind)) && (!component || e.component === component))
+    .filter(e => { const text = `${e.token} ${e.file} ${e.component} ${componentName(e.component)}`.toLowerCase().split(/[^a-z0-9]+/); return words.every(w => text.some(t => t.startsWith(w)) || `${e.token}`.toLowerCase().includes(w)); })
+    .sort((a, b) => (order.get(a.component) ?? 999) - (order.get(b.component) ?? 999) || a.component.localeCompare(b.component));
+  const offset = Math.max(0, Number(params.get('offset')) || 0), limit = Math.min(2500, Math.max(1, Number(params.get('limit')) || 50));
+  return { total: matching.length, items: matching.slice(offset, offset + limit).map(e => ({ id: `${e.file}/${e.token}`, group: componentName(e.component), html: tokenLine(e), csv: [componentName(e.component), e.file, e.token, e.kind, String(e.value ?? ''), e.status, e.rowId ?? e.reason ?? ''] })) };
+}
+
+/** The Coverage tab's page: the coverage line and per-status cards, search and filters, the list and the tray. */
+export function specsCoverage(): { html: string } {
+  const coverage = latestCoverage();
+  if (!coverage) return { html: '<p>No coverage file yet.</p>' };
+  const t = coverage.totals;
+  const statusCount: Record<TokenStatus, number> = { measured: t.measured, unmeasured: t.unmeasured, 'not-applicable': t.notApplicable };
+  const cards = `<div class="matrix-summary">${(['measured', 'unmeasured', 'not-applicable'] as const).map(st => m('card', { variant: 'filled', class: 'matrix-card' },
+    `<p class="matrix-card__browser">${TOKEN_STATUS[st].label}</p><p class="matrix-card__score"><strong>${statusCount[st].toLocaleString('en')}</strong> tokens</p>`)).join('')}</div>`;
+  const kinds = [...new Set(coverage.entries.map(e => e.kind))];
+  const chip = (group: string, value: string, label: string) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
+  const controls = `<div class="matrix-controls" role="search">`
+    + m('text-field', { variant: 'outlined', label: 'Search tokens', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
+    + `<div class="matrix-chip-groups">`
+    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['measured', 'unmeasured', 'not-applicable'] as const).map(st => chip('status', st, TOKEN_STATUS[st].label)).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Kind</span>${m('chips', { selection: 'multiple', 'aria-label': 'Kind', class: 'matrix-chips', 'data-group': 'kind' }, kinds.map(k => chip('kind', k, KIND[k] ?? k)).join(''))}</div>`
+    + `</div></div>`;
+  const colhead = `<div class="matrix-colhead coverage-colhead" aria-hidden="true"><span>Token</span><span data-col="kind">Kind</span><span data-col="value">Value</span><span data-col="status">Status</span><span data-col="detail">Measured by</span></div>`;
+  // The count sits in the list's footer (the owner, 2026-11-27): no tray, no CSV copy.
+  // A token several components share is an entry under each (Priam, 2026-11-27): the footer says both, so its
+  // count never reads as a mismatch with the totals.
+  const distinct = (t.measured + t.unmeasured).toLocaleString('en');
+  const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${coverage.entries.length.toLocaleString('en')}</strong> of ${coverage.entries.length.toLocaleString('en')} entries · ${distinct} distinct tokens</p>`;
+  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p></header>`;
+  return { html: `<div class="matrix matrix--list matrix--coverage">${head}${coverageLine(coverage, t, 'matrix-coverage')}${cards}${controls}${colhead}`
+    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-rev="${LIST_REV}" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
+}

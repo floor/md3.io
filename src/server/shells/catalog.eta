@@ -9,8 +9,7 @@
       <div class="page-hero__text">
         <h1><%= it.isAddons ? 'Add-ons' : 'Components' %></h1>
         <% if (it.isAddons) { %>
-        <p><code>material-addons</code> extends Material with components that use the same design tokens.</p>
-        <%~ it.install %>
+        <p>Components beyond Material 3, built on the same design tokens: plain JavaScript, web components, React, Vue, Svelte and SolidJS. Try one live, adjust the details, and copy what works.</p>
         <% } else { %>
         <p>Every Material 3 component, built for the web: plain JavaScript, web components, React, Vue, Svelte and SolidJS. Try one live, adjust the details, and copy what works.</p>
         <% } %>

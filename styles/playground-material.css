@@ -84,7 +84,7 @@
 }
 
 @media (min-width: 840px) {
-    .component-page .playground {
+    .component-page .playground--material {
         grid-template-columns: minmax(0, 1fr) clamp(288px, 35%, 380px);
     }
     .layout:has(.component-page) { min-height: calc(100dvh - var(--header-height)); }
@@ -101,7 +101,7 @@
         flex-direction: column;
         min-height: calc(100dvh - var(--header-height));
     }
-    .component-page .playground { flex: 1; align-items: stretch; }
+    .component-page .playground--material { flex: 1; align-items: stretch; }
     .playground--material .configuration { contain: size; overflow: clip; }
     .playground--material .configuration-body {
         flex: 1;
@@ -162,7 +162,8 @@
 .playground--material .configuration .ui-title { color: var(--mtrl-sys-color-on-surface-variant); }
 
 /* Copy code at the right end of the preview heading (the status dot stays beside the tabs). */
-.playground--material .preview-heading .preview-copy { margin-left: auto; }
+.playground--material .preview-heading .preview-copy, .playground--material .preview-heading .preview-code { margin-left: auto; }
+.playground--material .preview-heading:has(.preview-code) .preview-copy { margin-left: 0; }
 
 /* Switch rows: the host fills the site's row, so the switch's own
    space-between container places its slotted label left and its track at the
@@ -198,7 +199,7 @@
 
 /* Beside the fixed drawer, two columns would leave the preview too narrow to show a component. */
 @media (840px <= width < 1040px) {
-    .component-page .playground { grid-template-columns: minmax(0, 1fr); flex: none; }
+    .component-page .playground--material { grid-template-columns: minmax(0, 1fr); flex: none; }
     /* Stacked, the controls grow with the page instead of filling a window-high column. */
     .playground--material .configuration { contain: none; overflow: visible; }
     .playground--material .configuration-body { overflow-y: visible; }
@@ -208,14 +209,14 @@
    the playground's width. Without scripts it stays open, as the button cannot open it. */
 @media (scripting: enabled) {
     .playground--material:not([data-settings-open]) > .configuration { display: none; }
-    .component-page .playground:not([data-settings-open]) { grid-template-columns: minmax(0, 1fr); }
+    .component-page .playground--material:not([data-settings-open]) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (scripting: none) { .preview-settings { display: none; } }
 
 /* A component page with the overviews' hero: the hero spans the page as on the overviews,
    and what follows keeps the overview body's width and side inset. */
 .component-page:has(> .component-hero) { padding: 8px 8px 64px; }
-.component-page:has(> .component-hero) > :not(.component-hero, .component-tabs, script) {
+.component-page:has(> .component-hero) > :not(.component-hero, .navigation-tabs, script) {
     box-sizing: border-box;
     width: min(100% - 2 * clamp(12px, 5cqi, 64px), 1208px);
     margin-inline: auto;
@@ -240,3 +241,83 @@
     margin-inline: auto;
 }
 
+
+/* The owner, 2026-11-26: the playground takes the height the window has, and its settings are a side sheet of the
+   playground itself, not a second card. One surface, one outline and one corner radius hold the preview and, when
+   open, the sheet at its right edge behind a divider. */
+.component-overview--playground .playground.playground--material {
+    gap: 0;
+    align-items: stretch;
+    border: 1px solid var(--mtrl-sys-color-outline-variant);
+    border-radius: 28px;
+    overflow: clip;
+    background: var(--mtrl-sys-color-surface-container-low, var(--bg-card));
+}
+.component-overview--playground .playground.playground--material > .preview-panel { border: 0; border-radius: 0; background: transparent; }
+.component-overview--playground .playground.playground--material > .configuration.split-panel {
+    border: 0;
+    border-inline-start: 1px solid var(--mtrl-sys-color-outline-variant);
+    border-radius: 0;
+    box-shadow: none;
+}
+@media (min-width: 840px) {
+    /* Whatever height the window offers, less a margin, so a person scrolled to it sees all of it. */
+    /* At least the window below the stuck tabs (the tab switch scrolls the hero away): 88px above it, 16px under. */
+    .component-overview--playground .playground.playground--material { min-height: max(480px, calc(100dvh - var(--header-height, 0px) - 104px)); scroll-margin-top: calc(var(--header-height, 0px) + 96px); }
+    .component-overview--playground .playground.playground--material > .preview-panel { min-height: 0; }
+    .component-overview--playground .playground.playground--material .playground-space { flex: 1 1 auto; min-height: 0; }
+    .component-overview--playground .playground.playground--material[data-settings-open] > .configuration { contain: size; overflow: clip; height: 100%; display: flex; flex-direction: column; }
+    .component-overview--playground .playground.playground--material .configuration-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+}
+/* Beside the drawer the sheet still sits inside the card, below the preview. */
+@media (840px <= width < 1040px) {
+    .component-overview--playground .playground.playground--material { height: auto; }
+    .component-overview--playground .playground.playground--material > .preview-panel { min-height: 420px; }
+    .component-overview--playground .playground.playground--material > .configuration.split-panel { border-inline-start: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant); contain: none; height: auto; }
+}
+@media (width < 840px) {
+    .component-overview--playground .playground.playground--material > .preview-panel { min-height: 420px; }
+    .component-overview--playground .playground.playground--material > .configuration.split-panel { border-inline-start: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+}
+
+
+/* The playground's own page layout (the owner, 2026-11-26), not the overviews': a column from the header (hero and
+   tabs) to the footer, where the playground takes the space left between them, no more and never under 480px.
+   Every box from the content column down to the playground passes the space on. */
+@media (min-width: 840px) {
+    .content:has(.component-overview--playground) > .component-list-layout { flex: 1 0 auto; }
+    .component-page:has(> .component-overview--playground) { min-height: 0; display: flex; flex-direction: column; align-self: stretch; }
+    .component-page > .component-overview--playground { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; }
+    .component-overview--playground > .component-overview__main { flex: 1 0 auto; display: flex; flex-direction: column; }
+    .component-overview--playground > .component-overview__main > .playground { flex: 1 1 0; }
+}
+@media (min-width: 1040px) {
+    .component-overview--playground > .component-overview__main > .playground > :is(.preview-panel, .configuration) { min-height: 0; }
+}
+/* Stacked beside the drawer: the preview keeps its own height, the sheet below it grows with its rows. */
+@media (840px <= width < 1040px) {
+    .component-overview--playground > .component-overview__main > .playground { flex: 0 0 auto; }
+    .component-overview--playground > .component-overview__main > .playground > .preview-panel { height: 480px; }
+}
+
+/* The playground's heading: the component's name at its left, then the framework chips and the actions at its
+   right (the owner, 2026-11-26). The tab switch scrolls the hero and its title away. */
+.preview-heading > .playground-title { margin: 0 auto 0 8px; min-width: 0; font: 400 22px/28px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.preview-heading > .framework-chips-row { margin: 0; padding: 0; }
+.preview-heading:has(> .playground-title) :is(.preview-code, .preview-copy) { margin-left: 0; }
+
+/* The heading and the footer on the stage's own colour (the owner, 2026-11-26), and no status dot. */
+.component-overview--playground .playground.playground--material :is(.preview-heading, .preview-footer) { background: var(--mtrl-sys-color-surface-container-low); }
+.component-overview--playground .playground.playground--material .preview-dot { display: none; }
+
+/* A gap under the tabs: the playground now starts the body, its name and chips in its own heading. */
+.component-overview--playground { padding-top: 16px; }
+
+/* Copy code floats at the code view's top right, staying in place as the code scrolls. */
+.code-panel__copy { position: sticky; top: 12px; z-index: 1; float: right; height: 0; margin-right: 12px; overflow: visible; }
+.code-panel__copy .preview-copy { margin: 0; background: var(--mtrl-sys-color-surface-container-high); border-radius: 50%; }
+
+/* Everything in the heading on one centre line: even padding above and below, and the framework chips without the
+   8px offset their container keeps elsewhere (site.css, room for the selected chip's lift). */
+.component-page:has(> .component-hero) .component-overview--playground .playground--material .preview-heading { padding-block: 8px; }
+.preview-heading .framework-chips::part(container) { padding-block: 0; margin-block: 0; min-height: 0; align-items: center; }

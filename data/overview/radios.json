@@ -1,0 +1,249 @@
+{
+  "component": "radios",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "ticket choice",
+    "content": {
+      "template": "panel",
+      "scene": "Waterhouse, live",
+      "subhead": "Saturday 12 December, 20:00 · The Old Mill",
+      "photo": "452",
+      "alt": "A crowd, arms raised, in front of a lit stage",
+      "action": "Get tickets",
+      "elements": [
+        {
+          "id": "ticket",
+          "name": "ticket",
+          "ariaLabel": "Ticket",
+          "value": "seated",
+          "options": [
+            {
+              "value": "standing",
+              "label": "Standing · €32"
+            },
+            {
+              "value": "seated",
+              "label": "Seated · €45"
+            },
+            {
+              "value": "balcony",
+              "label": "Balcony · €58"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "checkout's delivery",
+    "content": {
+      "template": "panel",
+      "scene": "Delivery",
+      "action": "Continue",
+      "elements": [
+        {
+          "id": "delivery",
+          "name": "delivery",
+          "ariaLabel": "Delivery",
+          "value": "express",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard, 3 to 5 days · free"
+            },
+            {
+              "value": "express",
+              "label": "Express, next day · €9"
+            },
+            {
+              "value": "pickup",
+              "label": "Pick up in store · free"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "selection",
+      "title": "Selection",
+      "text": "One option of a set, at most: none chosen yet, or one.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "none",
+          "name": "None chosen",
+          "content": {
+            "template": "field",
+            "name": "delivery-none",
+            "ariaLabel": "Delivery",
+            "value": "",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard, 3 to 5 days"
+              },
+              {
+                "value": "express",
+                "label": "Express, next day"
+              },
+              {
+                "value": "pickup",
+                "label": "Pick up in store"
+              }
+            ]
+          }
+        },
+        {
+          "label": "one",
+          "name": "One chosen",
+          "content": {
+            "template": "field",
+            "name": "delivery-one",
+            "ariaLabel": "Delivery",
+            "value": "express",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard, 3 to 5 days"
+              },
+              {
+                "value": "express",
+                "label": "Express, next day"
+              },
+              {
+                "value": "pickup",
+                "label": "Pick up in store"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "direction",
+      "title": "Direction",
+      "text": "A column, or a row for two or three short options.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "vertical",
+          "name": "Vertical",
+          "content": {
+            "template": "field",
+            "name": "delivery-column",
+            "ariaLabel": "Delivery",
+            "value": "express",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard, 3 to 5 days"
+              },
+              {
+                "value": "express",
+                "label": "Express, next day"
+              },
+              {
+                "value": "pickup",
+                "label": "Pick up in store"
+              }
+            ],
+            "direction": "vertical"
+          }
+        },
+        {
+          "label": "horizontal",
+          "name": "Horizontal",
+          "content": {
+            "template": "field",
+            "name": "size",
+            "ariaLabel": "Size",
+            "value": "m",
+            "direction": "horizontal",
+            "options": [
+              {
+                "value": "s",
+                "label": "S"
+              },
+              {
+                "value": "m",
+                "label": "M"
+              },
+              {
+                "value": "l",
+                "label": "L"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "title": "Disabled",
+      "text": "One option out of reach, or the whole group.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "option",
+          "name": "One option disabled",
+          "content": {
+            "template": "field",
+            "name": "delivery-option",
+            "ariaLabel": "Delivery",
+            "value": "express",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard, 3 to 5 days"
+              },
+              {
+                "value": "express",
+                "label": "Express, next day"
+              },
+              {
+                "value": "pickup",
+                "label": "Pick up in store",
+                "disabled": true
+              }
+            ]
+          }
+        },
+        {
+          "label": "group",
+          "name": "Group disabled",
+          "content": {
+            "template": "field",
+            "name": "delivery-group",
+            "ariaLabel": "Delivery",
+            "value": "express",
+            "options": [
+              {
+                "value": "standard",
+                "label": "Standard, 3 to 5 days"
+              },
+              {
+                "value": "express",
+                "label": "Express, next day"
+              },
+              {
+                "value": "pickup",
+                "label": "Pick up in store"
+              }
+            ],
+            "disabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

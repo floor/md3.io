@@ -98,10 +98,10 @@ try {
       await panel.chooseMode(page, 'dark');
       await frame.locator('html[data-theme-mode="dark"]').waitFor({ state: 'attached' });
       await page.screenshot({ path: `${output}/list-anatomy-dark.png`, fullPage: true, animations: 'disabled' });
-      await page.getByRole('tab', { name: 'Code', exact: true }).click();
+      await panel.showCode(page, true);
       const configuredCode = await page.locator('#generated-code').textContent();
       assert(configuredCode?.includes('headline:') && configuredCode.includes('supportingText:') && configuredCode.includes('overline:') && configuredCode.includes('onListAction') && configuredCode.includes('kind: "divider"'), 'Code is missing configured list anatomy');
-      await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+      await panel.showCode(page, false);
       // The Variant control: two values, standard by default; segmented reaches the config,
       // the rendered class and both code panels, while standard keeps it out of the code.
       // The Variant row is material's button group: its items are the values it offers.
@@ -109,22 +109,22 @@ try {
       assert(await panel.valueOf(page, 'variant') === 'standard', 'The list does not start at the standard variant');
       await choose('variant', 'segmented');
       await frame.locator('.mtrl-list--segmented').waitFor();
-      await page.getByRole('tab', { name: 'Code', exact: true }).click();
+      await panel.showCode(page, true);
       assert((await page.locator('#generated-code').textContent())?.includes('variant: "segmented"') === true, 'The list code misses variant: "segmented"');
       await panel.chooseFramework(page, 'html');
       assert((await page.locator('#generated-code').textContent())?.includes('variant="segmented"') === true, 'The list element snippet misses variant="segmented"');
       await panel.chooseFramework(page, 'vanilla');
-      await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+      await panel.showCode(page, false);
       await choose('variant', 'standard');
       await frame.locator('.mtrl-list--standard').waitFor();
-      await page.getByRole('tab', { name: 'Code', exact: true }).click();
+      await panel.showCode(page, true);
       const standardCode = await page.locator('#generated-code').textContent();
       assert(standardCode !== null && !standardCode.includes('variant:'), 'The standard list code carries a variant');
       await panel.chooseFramework(page, 'html');
       const standardElement = await page.locator('#generated-code').textContent();
       assert(standardElement !== null && !standardElement.includes('variant='), 'The standard list element snippet carries a variant');
       await panel.chooseFramework(page, 'vanilla');
-      await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+      await panel.showCode(page, false);
     } else if (slug === 'carousel') {
       // The keyboard drives the carousel (the docs: Left and Right, Up and Down full
       // screen, Home and End to the ends); the Current slide control follows every
@@ -156,6 +156,18 @@ try {
       await frame.getByRole('button', { name: 'Open dialog' }).click();
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();
       await page.screenshot({ path: `${output}/dialog-open.png`, fullPage: true, animations: 'disabled' });
+      // The centred dialog can start below the fold. Wheel over the visible preview,
+      // as a person does: Playwright's automatic scroll does not cross this frame.
+      const previewBounds = await page.locator('#preview').boundingBox();
+      assert(previewBounds, 'Dialog preview is not visible');
+      const visibleTop = Math.max(0, previewBounds.y);
+      const visibleBottom = Math.min(page.viewportSize()!.height, previewBounds.y + previewBounds.height);
+      assert(visibleBottom > visibleTop, 'Dialog preview is outside the viewport');
+      await page.mouse.move(previewBounds.x + previewBounds.width / 2, (visibleTop + visibleBottom) / 2);
+      const beforeWheel = await page.evaluate(() => scrollY);
+      await page.mouse.wheel(0, 500);
+      await page.waitForFunction(before => scrollY > before, beforeWheel);
+      assert(await page.evaluate(() => scrollY) > beforeWheel, 'Wheel over the open dialog did not scroll the page');
       await frame.getByRole('button', { name: 'Save', exact: true }).click();
       await page.waitForFunction(() => !document.querySelector<HTMLInputElement>('#configuration [name="open"]')?.checked);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor({ state: 'hidden' });
@@ -211,13 +223,13 @@ try {
       }
     }
     await reset();
-    await page.getByRole('tab', { name: 'Code', exact: true }).click();
+    await panel.showCode(page, true);
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const source = await page.evaluate(() => navigator.clipboard.readText());
     assert(source.includes(components[slug].factory) && source === await page.locator('#generated-code').textContent(), `${slug}: copied code is stale`);
     assert(await page.locator('#generated-code .hljs-keyword').count() > 0, `${slug}: no syntax highlighting`);
-    await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+    await panel.showCode(page, false);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await panel.checkPlaygroundScroll(page, slug, 'fit');
     await page.setViewportSize({ width: 1280, height: 640 });

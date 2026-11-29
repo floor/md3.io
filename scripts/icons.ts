@@ -19,6 +19,8 @@ const names = [
   'play_arrow',
   'more_vert',
   'notifications',
+  'expand_more',
+  'remove',
   'format_bold',
   'format_indent_increase',
   'format_line_spacing',
@@ -157,6 +159,11 @@ const names = [
   // The Email example (examples/email/): reply on a message, the Drafts destination.
   'reply',
   'drafts',
+  // The bottom sheet's open button, to expand it full.
+  'keyboard_double_arrow_up',
+  // The home hero's releases: Latest and Next.
+  'verified',
+  'science',
 ];
 // Rounded, weight 400, grade 0, optical size 24: the Google Fonts defaults for the
 // Rounded style. Each symbol comes outlined (`name.svg`) and filled (`name-fill.svg`),

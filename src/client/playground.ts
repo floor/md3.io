@@ -54,16 +54,16 @@ registerPage('playground', (content, life) => {
   const elementMetaScript = content.querySelector<HTMLScriptElement>('#element-meta');
   const element: ElementMeta | null = elementMetaScript ? JSON.parse(elementMetaScript.textContent || 'null') : null;
   // The framework picker: material's single-select filter chip set in
-  // place of the tabs (playground-panel.ts). Picking a chip does what a tab click
-  // did: show that framework's code, and remember it.
+  // place of the tabs (playground-panel.ts). Picking a chip chooses the framework and
+  // remembers it; the view stays as it is.
   type ChipsHost = HTMLElement & { value: string | string[] | null };
   const frameworkChips = content.querySelector<ChipsHost>('m-chips.framework-chips');
   life.events(frameworkChips)?.addEventListener('change', event => {
     const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? frameworkChips!.value;
     const next = String(Array.isArray(value) ? value[0] ?? '' : value ?? '');
     if (!FRAMEWORKS.some(f => f.id === next) || next === framework) return;
+    // A framework chip changes what runs and what the code shows, not the view (the owner, 2026-11-26).
     selectFramework(next as Framework, false, true);
-    switchView('code');
   });
   const FRAMEWORK_KEY = 'md3-example-framework';
   let framework: Framework = 'vanilla';
@@ -144,7 +144,13 @@ registerPage('playground', (content, life) => {
     showPanel(view === 'code');
   }
   /** Shows a view on either panel: the branch every caller takes. */
-  const switchView = (view: 'live' | 'code') => (viewTabs ? selectView(view) : selectTab(content.querySelector<HTMLButtonElement>(view === 'code' ? '#code-tab' : '#live-tab')!));
+  // The Code toggle (no tabs since 2026-11-26): pressed, the code shows as a bottom sheet over the preview.
+  const codeToggle = content.querySelector<HTMLElement & { selected?: boolean }>('#code-toggle');
+  life.events(codeToggle)?.addEventListener('change', () => showPanel(Boolean(codeToggle!.selected)));
+  const switchView = (view: 'live' | 'code') => {
+    if (codeToggle) { if (codeToggle.selected !== (view === 'code')) codeToggle.selected = view === 'code'; showPanel(view === 'code'); return; }
+    if (viewTabs) selectView(view); else { const tab = content.querySelector<HTMLButtonElement>(view === 'code' ? '#code-tab' : '#live-tab'); if (tab) selectTab(tab); }
+  };
   life.events(viewTabs)?.addEventListener('change', () => selectView(String(viewTabs!.value) === 'code' ? 'code' : 'live'));
   for (const tab of tabs) {
     life.events(tab).addEventListener('click', () => selectTab(tab));

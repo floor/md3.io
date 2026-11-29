@@ -490,11 +490,18 @@
 .doc-install__option:hover, .doc-install__copy:hover { color: var(--text); }
 .doc-install__option:focus-visible, .doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 .doc-install__copy { font-family: inherit; }
+/* With a mouse the row is dense (the owner, 2026-11-29); touch keeps the 48px target. */
+@media (hover: hover) and (pointer: fine) { .doc-install__option, .doc-install__copy { min-height: 24px; padding-block: 0; } }
+.doc-install__release:not(.doc-install__release--default),
+:root[data-release="latest"] .doc-install__release[data-release="next"],
+:root[data-release="next"] .doc-install__release[data-release="latest"] { display: none; }
+:root[data-release="latest"] .doc-install__release[data-release="latest"],
+:root[data-release="next"] .doc-install__release[data-release="next"] { display: block; }
 pre.doc-install__command { display: none; margin: 0; padding: 14px 18px; border: 0; border-radius: 0; background: transparent; }
 .doc-install__option[data-package-manager="bun"],
 :root[data-package-manager="npm"] .doc-install__option[data-package-manager="npm"],
 :root[data-package-manager="pnpm"] .doc-install__option[data-package-manager="pnpm"],
-:root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: var(--bg-card-hover); color: var(--text); }
+:root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 14%, transparent); color: var(--text); }
 :root[data-package-manager]:not([data-package-manager="bun"]) .doc-install__option[data-package-manager="bun"] { background: transparent; color: var(--text-dim); }
 pre.doc-install__command[data-package-manager="bun"],
 :root[data-package-manager="npm"] pre.doc-install__command[data-package-manager="npm"],
@@ -528,24 +535,68 @@ pre.doc-install__command[data-package-manager="bun"],
    Updated line gives way to the page's, so the page shows one. */
 .framework-guide .meta { display: none; }
 
-/* A component's API, as entries: the name, its description, then its facts (type values as
-   chips, the default, parameters, return value or payload). */
-.md .api-list { display: flex; flex-direction: column; margin: 8px 0 32px; border-top: 1px solid var(--border); }
-.md .api-entry { display: grid; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--border); }
-.md .api-entry__name { font-family: var(--font-mono); font-size: var(--fs-md); color: var(--text); }
-.md .api-entry__name code { font-size: inherit; padding: 2px 8px; border-radius: 8px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-.md .api-entry__description { margin: 0; max-width: var(--measure); color: var(--text-muted); font-size: var(--fs-md); line-height: 1.6; }
-.md .api-entry__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; align-items: baseline; font-size: var(--fs-sm); }
-.md .api-entry__fact { display: contents; }
-.md .api-entry__key { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .5px; text-transform: uppercase; }
-.md .api-entry__type { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; color: var(--text-dim); }
-.md .api-entry__type code, .md .api-entry__fact code { font-size: var(--fs-sm); padding: 1px 6px; border-radius: 6px; }
-/* A long type or default wraps inside its entry instead of widening the column (a phone). */
-.md .api-entry { grid-template-columns: minmax(0, 1fr); }
-.md .api-entry :is(.api-entry__name, .api-entry__type, .api-entry__fact) code { overflow-wrap: anywhere; }
+/* A component's API as tables (server.ts, apiTables): the name on one line, values breaking only at their
+   spaces (a union between its parts, never inside a word), the description the widest column. */
+.md .md-table--api table { table-layout: auto; }
+.md .md-table--api :is(thead th, tbody td):first-child { width: auto; white-space: nowrap; }
+.md .md-table--api tbody td { vertical-align: top; }
+.md .md-table--api tbody td:last-child { min-width: 18em; color: var(--text-muted); }
+.md .md-table--api tbody td code { white-space: normal; overflow-wrap: normal; word-break: normal; }
+/* Too narrow for its columns (a phone), the table keeps a readable width and scrolls sideways in its box. */
+.md .md-table--api table { min-width: 640px; }
+.md .md-table--api tbody td:first-child code { font-size: var(--fs-sm); padding: 2px 8px; border-radius: 8px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
 
 /* Code blocks take M3's large corner (shape.corner.large, 16px), the docs' and the home's alike. */
 .md pre, .doc-install, .shaking__code, .install, #lab-code-panel pre { border-radius: var(--mtrl-sys-shape-corner-large, 16px); }
 /* An example's label and its code are one box: the label takes the top corners, the code the bottom ones. */
 .doc-example__label { border-radius: var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0 0; }
 .md .doc-example__panel pre { border-radius: 0 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px); }
+
+/* ─── The owner's pass, 2026-11-28 ───────────────────────────────────────── */
+
+/* No rules across the content: headings and breaks are spacing, not lines. */
+.md h1, .md h2 { border-bottom: 0; padding-bottom: 0; }
+.md hr { border: 0; height: 0; margin: 48px 0 0; }
+
+/* Code blocks: no outline, the large corner. */
+.md pre, .doc-install, .doc-example__label { border: 0; }
+.doc-install__bar { border-bottom: 0; }
+
+/* Every table as the home page's: a rounded outline, a tinted header, thin lines between cells. */
+.md table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; font-size: var(--fs-ui); }
+.md thead th, .md tbody td { padding: 16px 24px; border: 0; border-right: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.md tr > :last-child { border-right: 0; }
+.md tbody tr:last-child > * { border-bottom: 0; }
+.md thead th { font-weight: 400; color: var(--text-muted); font-size: inherit; text-transform: none; letter-spacing: 0; background: var(--mtrl-sys-color-surface-container-low, var(--surface-2)); }
+.md tbody td { color: var(--text); }
+.md tbody tr:hover { background: none; }
+@media (max-width: 599px) { .md thead th, .md tbody td { padding: 12px; } }
+
+/* A copy button on every code block, at its top right; it turns to a check in the success colour once copied. */
+.code-block { position: relative; }
+.code-block > pre { padding-right: 64px; }
+.code-block__copy.mtrl-icon-button { position: absolute; top: 8px; right: 8px; }
+/* As the playground's buttons: the copy button shows when the block is entered or focused within; on touch
+   screens it stays. Its acknowledgement stays while it shows; a click's focus does not keep it. */
+@media (hover: hover) {
+  .code-block > .code-block__copy { opacity: 0; transition: opacity 150ms linear; }
+  .code-block:is(:hover, :has(:focus-visible)) > .code-block__copy, .code-block > .code-block__copy[data-state] { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) { .code-block > .code-block__copy { transition: none; } }
+.code-block__copy[data-state="copied"] { color: var(--md3-success, #1b873f); }
+.code-block__copy[data-state="copied"] .mtrl-icon { color: var(--md3-success, #1b873f); }
+.code-block__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
+/* Material's ripple (every page's sheet carries it: css.ts, mtrl-ripple) spreads under the icon, so the icon
+   never leaves while it spreads. */
+.code-block__copy .mtrl-icon { position: relative; z-index: 1; }
+.code-block__copy[data-state="copied"] svg { fill: currentColor; }
+.code-block__copy[data-state="failed"] { color: var(--mtrl-sys-color-error, #b3261e); }
+.doc-example__panel .code-block > pre { margin-bottom: 0; }
+/* Under a framework's label, the button sits in the panel's corner, beside the label (the owner, 2026-11-29). */
+.doc-example__panel { position: relative; }
+.doc-example__panel > .code-block { position: static; }
+.doc-example__panel > .code-block > .code-block__copy.mtrl-icon-button { top: 6px; right: 6px; }
+@media (hover: hover) { .doc-example__panel:hover > .code-block > .code-block__copy { opacity: 1; } }
+
+/* The code blocks in vlist.io's code font (tokens.css). */
+.md pre, .md pre code, .playground__source, .playground__source code { font-family: var(--font-code); }

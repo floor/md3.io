@@ -57,7 +57,7 @@ function drawerSignature(drawer: Element) {
 function sameComponentTabs(next: Document): boolean {
   const seed = (doc: Document | Element) => doc.querySelector<HTMLElement>('.component-hero .page-hero__art')?.dataset.seed;
   const here = content ? seed(content) : undefined;
-  return !!here && here === seed(next) && !!content?.querySelector('.component-tabs') && !!next.querySelector('.component-tabs');
+  return !!here && here === seed(next) && !!content?.querySelector('.navigation-tabs') && !!next.querySelector('.navigation-tabs');
 }
 function swapBody(next: Document, keepHeader = false) {
   if (!content || !layout) throw new Error('Missing site shell');
@@ -82,11 +82,11 @@ function swapBody(next: Document, keepHeader = false) {
   if (keepHeader) {
     const fresh = (selector: string) => [...content.querySelectorAll<HTMLElement>(selector)].find(node => !oldChildren.some(old => old.contains(node)));
     const kept = (selector: string) => [...content.querySelectorAll<HTMLElement>(selector)].find(node => oldChildren.some(old => old.contains(node)));
-    for (const selector of ['.component-hero', '.component-tabs']) {
+    for (const selector of ['.component-hero', '.navigation-tabs']) {
       const old = kept(selector), incoming = fresh(selector);
       if (!old || !incoming) continue;
       // The destination's current tab, on the bar that stays.
-      if (selector === '.component-tabs') for (const link of old.querySelectorAll('a')) {
+      if (selector === '.navigation-tabs') for (const link of old.querySelectorAll('a')) {
         const current = incoming.querySelector(`a[href="${CSS.escape(link.getAttribute('href') ?? '')}"]`)?.getAttribute('aria-current');
         if (current) link.setAttribute('aria-current', current); else link.removeAttribute('aria-current');
       }
@@ -155,7 +155,7 @@ function pageScripts(doc: Document, origin = location.origin) {
     // Third-party scripts the host injects into every page (Cloudflare Web Analytics in
     // production) already run once in the shell; they are not page modules.
     if (src.origin !== origin) return [];
-    const match = /^\/dist\/(catalog|examples|playground-material|playground|styles|theme-app|colour-lab)(?:\.[a-f0-9]{10})?\.js$/.exec(src.pathname);
+    const match = /^\/dist\/(catalog|examples|playground-material|playground|styles|theme-app|colour-lab|specs)(?:\.[a-f0-9]{10})?\.js$/.exec(src.pathname);
     if (/^\/dist\/site(?:\.[a-f0-9]{10})?\.js$/.test(src.pathname)) return [];
     if (!match) throw new Error('Unmanaged page script');
     return [{ src, name: match[1]! }];
@@ -168,10 +168,10 @@ function swapHead(next: Document, url: URL) {
   document.title = next.title;
   document.querySelectorAll(`head > :is(${headSelector})`).forEach(node => node.remove());
   for (const node of next.head.querySelectorAll(headSelector)) document.head.append(document.importNode(node, true));
-  // Keep runtime theme and package-manager choices. Server attributes such as lang,
+  // Keep runtime theme, package-manager and release choices. Server attributes such as lang,
   // dir and framework still follow the destination, then its URL/storage preference.
   for (const attribute of [...document.documentElement.attributes]) {
-    if (!attribute.name.startsWith('data-theme') && !['data-nav-drawer-leaving', 'data-site-theme', 'data-preview-mode', 'data-package-manager', 'style'].includes(attribute.name)) document.documentElement.removeAttribute(attribute.name);
+    if (!attribute.name.startsWith('data-theme') && !['data-nav-drawer-leaving', 'data-site-theme', 'data-preview-mode', 'data-package-manager', 'data-release', 'style'].includes(attribute.name)) document.documentElement.removeAttribute(attribute.name);
   }
   for (const attribute of next.documentElement.attributes) document.documentElement.setAttribute(attribute.name, attribute.value);
   let saved: string | null = null;
@@ -231,7 +231,7 @@ function hashTarget(url: URL) {
  * any navigation, without scrolling.
  */
 function keepTabs(scrolled: number) {
-  const tabs = content?.querySelector<HTMLElement>('.component-tabs');
+  const tabs = content?.querySelector<HTMLElement>('.navigation-tabs');
   const hero = content?.querySelector<HTMLElement>('.component-hero');
   const title = content?.querySelector<HTMLElement>('h1');
   if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.focus({ preventScroll: true }); }
@@ -239,7 +239,16 @@ function keepTabs(scrolled: number) {
   // The bar's place in the flow: under the hero, 8px apart (.component-hero's margin).
   const natural = hero.getBoundingClientRect().bottom + scrollY + 8;
   const stickyTop = parseFloat(getComputedStyle(tabs).top) || 0;
-  scrollTo({ left: 0, top: Math.min(scrolled, Math.max(0, natural - stickyTop)), behavior: 'instant' });
+  // A component's tabs after Overview go further (the owner: the playground 2026-11-26, Develop and
+  // Accessibility 2026-11-27): the hero scrolls out of view and the tabs stick, so the tab's body has the
+  // window below them. Overview, and the specs pages, keep the page where it was.
+  const stuck = Math.max(0, natural - stickyTop);
+  const current = tabs.querySelector('[aria-current="page"]');
+  const beyondOverview = !hero.classList.contains('specs-hero') && !!current && current !== tabs.querySelector('.navigation-tabs__tab');
+  // The hero glides away (the owner, 2026-11-27) with the tabs' own motion (2026-11-28): their indicator's
+  // 450ms and emphasized-decelerate curve. A reduced-motion setting makes it a jump.
+  if (beyondOverview) glideTo(stuck);
+  else scrollTo({ left: 0, top: Math.min(scrolled, stuck), behavior: 'instant' });
   status.textContent = document.title;
 }
 function restore(url: URL, position?: [number, number]) {
@@ -346,7 +355,7 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       leaving?.cancel();
       leaving = undefined;
       // A tab switch fades in only the body under the tabs; any other page fades in whole.
-      const incoming = tabSwitch ? [...content!.querySelectorAll<HTMLElement>('.component-tabs ~ *')] : [content!];
+      const incoming = tabSwitch ? [...content!.querySelectorAll<HTMLElement>('.navigation-tabs ~ *')] : [content!];
       if (motion && swapped) for (const element of incoming) element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 210, easing: 'cubic-bezier(0, 0, 0.2, 1)' });
     }
   } catch {
@@ -432,4 +441,31 @@ if (shell && content && layout) {
       void navigate(url, positions.get(key()), () => {});
     });
   }
+}
+
+// The navigation tabs' indicator motion (navigation-tabs.css): 450ms, cubic-bezier(0.05, 0.7, 0.1, 1).
+const GLIDE_MS = 450;
+/** cubic-bezier(0.05, 0.7, 0.1, 1) at time t: x(s) solved for s by bisection, then y(s). */
+const emphasizedDecelerate = (t: number): number => {
+  const curve = (a: number, b: number, s: number) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
+  let low = 0, high = 1;
+  for (let step = 0; step < 24; step++) { const mid = (low + high) / 2; if (curve(0.05, 0.1, mid) < t) low = mid; else high = mid; }
+  return curve(0.7, 1, (low + high) / 2);
+};
+let glide = 0;
+/** Scrolls the window to `top` with the tabs' motion; a reduced-motion setting, or a wheel or touch, ends it. */
+function glideTo(top: number): void {
+  cancelAnimationFrame(glide);
+  const from = scrollY;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(top - from) < 1) { scrollTo({ left: 0, top, behavior: 'instant' }); return; }
+  const start = performance.now();
+  const stop = () => { cancelAnimationFrame(glide); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+  addEventListener('wheel', stop, { passive: true, once: true });
+  addEventListener('touchstart', stop, { passive: true, once: true });
+  const frame = (now: number) => {
+    const t = Math.min(1, (now - start) / GLIDE_MS);
+    scrollTo({ left: 0, top: from + (top - from) * emphasizedDecelerate(t), behavior: 'instant' });
+    if (t < 1) glide = requestAnimationFrame(frame); else stop();
+  };
+  glide = requestAnimationFrame(frame);
 }

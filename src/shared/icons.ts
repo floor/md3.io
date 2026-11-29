@@ -15,6 +15,8 @@ import brush from '../../icons/brush.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
 import checkBox from '../../icons/check_box.svg' with { type: 'text' };
+import remove from '../../icons/remove.svg' with { type: 'text' };
+import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
 import notifications from '../../icons/notifications.svg' with { type: 'text' };
 import lightMode from '../../icons/light_mode.svg' with { type: 'text' };
 import formatClear from '../../icons/format_clear.svg' with { type: 'text' };
@@ -60,6 +62,11 @@ import tab from '../../icons/tab.svg' with { type: 'text' };
 import undo from '../../icons/undo.svg' with { type: 'text' };
 import videocamOff from '../../icons/videocam_off.svg' with { type: 'text' };
 import alarm from '../../icons/alarm.svg' with { type: 'text' };
+import code from '../../icons/code.svg' with { type: 'text' };
+import layers from '../../icons/layers.svg' with { type: 'text' };
+import filterList from '../../icons/filter_list.svg' with { type: 'text' };
+import expandLess from '../../icons/expand_less.svg' with { type: 'text' };
+import keyboardDoubleArrowUp from '../../icons/keyboard_double_arrow_up.svg' with { type: 'text' };
 import bluetooth from '../../icons/bluetooth.svg' with { type: 'text' };
 import link from '../../icons/link.svg' with { type: 'text' };
 import wifi from '../../icons/wifi.svg' with { type: 'text' };
@@ -67,6 +74,10 @@ import stars from '../../icons/stars.svg' with { type: 'text' };
 import podcasts from '../../icons/podcasts.svg' with { type: 'text' };
 import inboxFill from '../../icons/inbox-fill.svg' with { type: 'text' };
 import starsFill from '../../icons/stars-fill.svg' with { type: 'text' };
+import playArrowFill from '../../icons/play_arrow-fill.svg' with { type: 'text' };
+import pauseFill from '../../icons/pause-fill.svg' with { type: 'text' };
+import skipPreviousFill from '../../icons/skip_previous-fill.svg' with { type: 'text' };
+import skipNextFill from '../../icons/skip_next-fill.svg' with { type: 'text' };
 import article from '../../icons/article.svg' with { type: 'text' };
 import barChart from '../../icons/bar_chart.svg' with { type: 'text' };
 import bedtime from '../../icons/bedtime.svg' with { type: 'text' };
@@ -135,6 +146,8 @@ export const symbols = {
   brush: trim(brush),
   check: trim(check),
   checkBox: trim(checkBox),
+  remove: trim(remove),
+  expandMore: trim(expandMore),
   notifications: trim(notifications),
   lightMode: trim(lightMode),
   formatClear: trim(formatClear),
@@ -193,6 +206,11 @@ export const symbols = {
   videocamOff: trim(videocamOff),
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: trim(alarm),
+  code: trim(code),
+  layers: trim(layers),
+  filterList: trim(filterList),
+  expandLess: trim(expandLess),
+  keyboardDoubleArrowUp: trim(keyboardDoubleArrowUp),
   bluetooth: trim(bluetooth),
   link: trim(link),
   wifi: trim(wifi),
@@ -200,6 +218,10 @@ export const symbols = {
   podcasts: trim(podcasts),
   inboxFill: trim(inboxFill),
   starsFill: trim(starsFill),
+  playArrowFill: trim(playArrowFill),
+  pauseFill: trim(pauseFill),
+  skipPreviousFill: trim(skipPreviousFill),
+  skipNextFill: trim(skipNextFill),
   article: trim(article),
   barChart: trim(barChart),
   bedtime: trim(bedtime),
@@ -269,6 +291,8 @@ const files: Record<keyof typeof symbols, string> = {
   brush: 'brush',
   check: 'check',
   checkBox: 'check_box',
+  remove: 'remove',
+  expandMore: 'expand_more',
   notifications: 'notifications',
   lightMode: 'light_mode',
   formatClear: 'format_clear',
@@ -327,6 +351,11 @@ const files: Record<keyof typeof symbols, string> = {
   videocamOff: 'videocam_off',
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: 'alarm',
+  code: 'code',
+  layers: 'layers',
+  filterList: 'filter_list',
+  expandLess: 'expand_less',
+  keyboardDoubleArrowUp: 'keyboard_double_arrow_up',
   bluetooth: 'bluetooth',
   link: 'link',
   wifi: 'wifi',
@@ -334,6 +363,10 @@ const files: Record<keyof typeof symbols, string> = {
   podcasts: 'podcasts',
   inboxFill: 'inbox-fill',
   starsFill: 'stars-fill',
+  playArrowFill: 'play_arrow-fill',
+  pauseFill: 'pause-fill',
+  skipPreviousFill: 'skip_previous-fill',
+  skipNextFill: 'skip_next-fill',
   article: 'article',
   barChart: 'bar_chart',
   bedtime: 'bedtime',

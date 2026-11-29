@@ -1,0 +1,411 @@
+{
+  "component": "navigation-rail",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "tablet-side",
+      "width": 600,
+      "height": 420
+    },
+    "name": "photo app's rail",
+    "content": {
+      "template": "places",
+      "frame": "side",
+      "ariaLabel": "Photos",
+      "items": [
+        {
+          "id": "photos",
+          "label": "Photos",
+          "icon": "photoLibrary",
+          "active": true
+        },
+        {
+          "id": "explore",
+          "label": "Explore",
+          "icon": "explore"
+        },
+        {
+          "id": "sharing",
+          "label": "Sharing",
+          "icon": "groups",
+          "badge": true,
+          "badgeLabel": "New"
+        }
+      ],
+      "lists": {
+        "photos": [
+          [
+            "Saturday at the lake",
+            "24 photos",
+            "Today"
+          ],
+          [
+            "Strawberry market",
+            "9 photos",
+            "Yesterday"
+          ],
+          [
+            "Old town walk",
+            "41 photos",
+            "Nov 22"
+          ],
+          [
+            "Mountain cabin",
+            "63 photos",
+            "Nov 15"
+          ]
+        ],
+        "explore": [
+          [
+            "Mountains",
+            "212 photos"
+          ],
+          [
+            "Food",
+            "98 photos"
+          ],
+          [
+            "Water",
+            "156 photos"
+          ]
+        ],
+        "sharing": [
+          [
+            "Sam Holt",
+            "Shared Photos from the lake",
+            "New"
+          ],
+          [
+            "Family",
+            "18 people",
+            "Nov 20"
+          ]
+        ]
+      }
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "tablet-side",
+      "width": 640,
+      "height": 440
+    },
+    "name": "mail app's rail",
+    "content": {
+      "template": "places",
+      "frame": "side",
+      "ariaLabel": "Mail",
+      "expanded": true,
+      "expandedWidth": 220,
+      "items": [
+        {
+          "id": "inbox",
+          "label": "Inbox",
+          "icon": "inbox",
+          "activeIcon": "inboxFill",
+          "active": true,
+          "badge": "3",
+          "badgeLabel": "3 unread"
+        },
+        {
+          "id": "outbox",
+          "label": "Outbox",
+          "icon": "send"
+        },
+        {
+          "id": "favorites",
+          "label": "Favorites",
+          "icon": "heart",
+          "activeIcon": "heartFill"
+        },
+        {
+          "id": "trash",
+          "label": "Trash",
+          "icon": "delete"
+        }
+      ],
+      "lists": {
+        "inbox": [
+          [
+            "Ali Connors",
+            "Brunch this weekend?",
+            "10:12"
+          ],
+          [
+            "Sandra Adams",
+            "Summer barbecue",
+            "9:41"
+          ],
+          [
+            "Trevor Hansen",
+            "The train tickets",
+            "Thu"
+          ],
+          [
+            "Britta Holt",
+            "Birthday gift",
+            "Wed"
+          ],
+          [
+            "Lee Chen",
+            "Recipe to try",
+            "Mon"
+          ]
+        ],
+        "outbox": [
+          [
+            "To Ali Connors",
+            "Re: Brunch this weekend?",
+            "Sending"
+          ],
+          [
+            "To the team",
+            "Notes from Friday",
+            "Sending"
+          ]
+        ],
+        "favorites": [
+          [
+            "Sandra Adams",
+            "Summer barbecue",
+            "9:41"
+          ],
+          [
+            "Mia Torres",
+            "Holiday photos",
+            "Oct 28"
+          ]
+        ],
+        "trash": [
+          [
+            "Newsletter",
+            "This week in gardening",
+            "Tue"
+          ],
+          [
+            "Store",
+            "Your receipt",
+            "Oct 27"
+          ]
+        ]
+      }
+    }
+  },
+  "groups": [
+    {
+      "key": "expanded",
+      "title": "Expanded",
+      "text": "Collapsed, its labels under the icons, or expanded, with the labels beside them.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "false",
+          "name": "Collapsed",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "showToggle": false,
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        },
+        {
+          "label": "true",
+          "name": "Expanded",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "expanded": true,
+            "expandedWidth": 220,
+            "showToggle": false,
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "badges",
+      "title": "Badges",
+      "text": "A destination can carry a badge, a count or a dot.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Without badges",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "showToggle": false,
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        },
+        {
+          "label": "on",
+          "name": "With badges",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "showToggle": false,
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true,
+                "badge": "8",
+                "badgeLabel": "8 new"
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill",
+                "badge": true,
+                "badgeLabel": "New"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "toggle",
+      "title": "Menu button",
+      "text": "Its menu button expands and collapses it; a rail can go without.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "on",
+          "name": "With the menu button",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without it",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "showToggle": false,
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

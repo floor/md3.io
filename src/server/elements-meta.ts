@@ -47,8 +47,8 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
   },
   'navigation-drawer': {
     // A section headline's text is its `sectionLabel`.
-    name: 'drawer-item', declaration: 'drawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value' },
-    selected: { key: 'active', equals: true, value: 'id' },
+    name: 'drawer-item', declaration: 'drawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value', activeIcon: 'selected-icon' },
+    selected: { key: 'active', equals: true, value: 'id' }, nested: { key: 'items' },
   },
   list: {
     name: 'list-item', declaration: 'listItem', from: 'items', text: 'headline', keys: { id: 'value' },
@@ -67,7 +67,10 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
     flags: { type: { divider: 'divider', gap: 'gap' } }, nested: { key: 'submenu', flag: 'hasSubmenu' },
   },
   select: { name: 'select-option', declaration: 'selectOption', from: 'options', text: 'text', keys: { id: 'value' } },
-  'split-button': { name: 'menu-item', declaration: 'menuItem', from: 'items', text: 'text', keys: { id: 'value' } },
+  'split-button': {
+    name: 'menu-item', declaration: 'menuItem', from: 'items', text: 'text', keys: { id: 'value' },
+    flags: { type: { divider: 'divider', gap: 'gap' } }, nested: { key: 'submenu', flag: 'hasSubmenu' },
+  },
   'fab-menu': { name: 'fab-menu-item', declaration: 'fabMenuItem', from: 'items', text: 'text', keys: { id: 'value' } },
   // Suggestions are strings, each one's text.
   search: { name: 'search-suggestion', declaration: 'searchSuggestion', from: 'suggestions', text: 'text' },
@@ -93,9 +96,11 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     compressible: { attribute: 'no-compress', values: { false: true }, ignore: [true] },
     scrollable: { attribute: 'no-scroll', values: { false: true }, ignore: [true] },
     scrolled: { call: { method: 'setScrollState' }, ignore: [false] },
+    // The element the bar follows (the element's own attribute; the factory follows the window).
+    scrollTarget: { attribute: 'scroll-target' },
   },
   // `flat` is the element's way of saying `elevated: false`.
-  toolbar: { elevated: { attribute: 'flat', values: { false: true }, ignore: [true] } },
+  toolbar: { ariaLabel: { attribute: 'aria-label' }, elevated: { attribute: 'flat', values: { false: true }, ignore: [true] } },
   // The bar has a FAB when one is slotted.
   'bottom-app-bar': { hasFab: { ignore: [true, false] }, visible: { call: { method: 'hide', when: false }, ignore: [true] } },
   card: {
@@ -111,6 +116,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     'actions.align': { ignore: ['start'] },
   },
   carousel: { snap: { ignore: [true] } },
+  slider: { ariaLabel: { attribute: 'aria-label', same: 'label' } },
   // The trigger is the anchor.
   menu: { opener: { ignore: ['#menu-trigger'] }, color: { ignore: ['standard'] }, closeOnSelect: { attribute: 'no-close-on-select', values: { false: true }, ignore: [true] } },
   'split-button': { text: { text: true } },
@@ -205,8 +211,10 @@ const slotted: Record<string, Slotted[]> = {
     { from: 'actions', element: 'icon-button', add: 'addAction' },
     { from: 'fab', element: 'fab', slot: 'fab', add: 'addFab' },
   ],
+  // The content as a tree, as the sheets' (the owner, 2026-11-28: the code represents the preview): a plain
+  // `<p>` parses to the same child, and the Overview's radios are written whole.
   dialog: [
-    { from: 'content', element: 'p', native: true, markup: true },
+    { from: 'content', element: 'p', native: true, markupTree: true },
     { from: 'buttons', element: 'button', slot: 'actions', closes: 'closeDialog' },
   ],
   // A named set's content is a native tree the sheet has no template of its own for;

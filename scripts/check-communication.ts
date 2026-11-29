@@ -134,7 +134,7 @@ try {
       await page.getByRole('heading', { name: 'Tooltip', exact: true }).hover();
       // Focus leaves the preview for a parent page control first (the panel has no
       // Reset now; the page's Develop tab stands in).
-      await page.locator('.component-tabs').getByRole('link', { name: 'Develop', exact: true }).focus();
+      await page.locator('.navigation-tabs').getByRole('link', { name: 'Develop', exact: true }).focus();
       await target.focus();
       await frame.getByRole('tooltip').waitFor();
       assert(await target.getAttribute('aria-describedby') === await frame.getByRole('tooltip').getAttribute('id'), 'Tooltip is not associated with its target');
@@ -193,14 +193,14 @@ try {
     await page.evaluate(() => scrollTo(0, 0));
     await panel.leaveRail(page);
     if (await page.locator('.site-rail-drawer[data-open]').count()) await page.screenshot({ path: `${output}/${slug}-rail-drawer-open.png` });
-    await page.getByRole('tab', { name: 'Code', exact: true }).click();
+    await panel.showCode(page, true);
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const source = await page.evaluate(() => navigator.clipboard.readText());
     assert(source.includes(components[slug].factory) && source === await page.locator('#generated-code').textContent(), `${slug}: copied code is stale`);
     new Bun.Transpiler({ loader: 'js' }).transformSync(source);
     assert(await page.locator('#generated-code .hljs-keyword').count() > 0, `${slug}: no syntax highlighting`);
-    await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+    await panel.showCode(page, false);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await panel.checkPlaygroundScroll(page, slug, 'fit');
     await page.setViewportSize({ width: 1280, height: 640 });

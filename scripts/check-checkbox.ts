@@ -33,7 +33,7 @@ try {
   // The list opens a component's Overview; its Playground tab holds the preview.
   await page.waitForURL(url => url.pathname === '/components/checkbox/');
   // While the playground is hidden (playgroundPublic) it has no tab: open it by its address.
-  if (playgroundPublic) await page.locator('.component-tabs a[href="/components/checkbox/playground/"]').click();
+  if (playgroundPublic) await page.locator('.navigation-tabs a[href="/components/checkbox/playground/"]').click();
   else await page.goto(new URL('/components/checkbox/playground/', page.url()).href);
   await page.waitForURL(url => url.pathname === '/components/checkbox/playground/');
   const frame = page.frameLocator('#preview');
@@ -99,13 +99,13 @@ try {
     assert(source.includes(`checked: ${state === 'checked'}`) && source.includes(`indeterminate: ${state === 'indeterminate'}`), `${what}: generated code does not match ${state}`);
   };
   const copyCode = async () => {
-    await page.getByRole('tab', { name: 'Code', exact: true }).click();
+    await panel.showCode(page, true);
     await page.evaluate(() => navigator.clipboard.writeText(''));
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert(copied && copied === await code(), 'Copied checkbox code differs from displayed code');
-    await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+    await panel.showCode(page, false);
     return copied;
   };
 
@@ -126,9 +126,9 @@ try {
 
   // A theme or tab change restyles the preview without recreating it.
   const originalParent = await parentBox.elementHandle();
-  await page.getByRole('tab', { name: 'Code', exact: true }).click();
+  await panel.showCode(page, true);
   assert(await page.locator('#generated-code .hljs-keyword').count() > 0, 'Checkbox code is not highlighted');
-  await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+  await panel.showCode(page, false);
   await panel.chooseTheme(page, 'Ocean');
   await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'ocean');
   assert(await originalParent!.evaluate(element => element.isConnected), 'Theme or tab change recreated the checkboxes');
@@ -267,10 +267,10 @@ try {
     !copied.includes('required') && !copied.includes('error'), 'Copied checkbox code is incomplete');
 
   // Reset: back to the parent and children, in the viewer's preview appearance.
-  await page.getByRole('tab', { name: 'Code', exact: true }).click();
+  await panel.showCode(page, true);
   // The material panel's way back is the Scenario select's Default (it has no Reset).
   await panel.backToDefault(page);
-  await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+  await panel.showCode(page, false);
   await parentBox.waitFor();
   await assertFamily('indeterminate', ['Tomato'], 'Reset');
   await assertFamilyCode('indeterminate');
@@ -287,7 +287,7 @@ try {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Checkbox mobile layout overflows');
   await page.screenshot({ path: `${output}/checkbox-mobile.png`, fullPage: true, animations: 'disabled' });
   await page.goto(`${server.url}components/checkbox/develop/`);
-  assert(await page.locator('.component-tabs a', { hasText: 'Overview' }).getAttribute('href') === '/components/checkbox/', 'Checkbox Develop tab links to the wrong playground');
+  assert(await page.locator('.navigation-tabs a', { hasText: 'Overview' }).getAttribute('href') === '/components/checkbox/', 'Checkbox Develop tab links to the wrong playground');
   assert(errors.length === 0, errors.join('\n'));
   console.log('Checkbox browser checks passed.');
 } finally {

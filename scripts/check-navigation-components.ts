@@ -196,13 +196,18 @@ try {
       }
     }
     await reset();
-    await page.getByRole('tab', { name: 'Code', exact: true }).click();
+    const codeToggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+    await codeToggle.click();
+    await page.getByRole('region', { name: 'Code', exact: true }).waitFor();
+    assert(await codeToggle.getAttribute('aria-pressed') === 'true', `${slug}: Code toggle is not selected`);
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const source = await page.evaluate(() => navigator.clipboard.readText());
     assert(source.includes(components[slug].factory) && source === await page.locator('#generated-code').textContent(), `${slug}: copied code is stale`);
     assert(await page.locator('#generated-code .hljs-keyword').count() > 0, `${slug}: no syntax highlighting`);
-    await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+    await codeToggle.click();
+    await page.getByRole('region', { name: 'Preview', exact: true }).waitFor();
+    assert(await codeToggle.getAttribute('aria-pressed') === 'false', `${slug}: Code toggle did not return to preview`);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await panel.checkPlaygroundScroll(page, slug, 'fit');
     await page.setViewportSize({ width: 1280, height: 640 });

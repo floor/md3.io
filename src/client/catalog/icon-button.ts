@@ -2,6 +2,16 @@
 import 'material/elements/css/icon-button';
 import { defineIconButton } from 'material/elements';
 
-export const define = (): void => {
+export const define = (visual?: Element): void | (() => void) => {
   defineIconButton();
+  // A figure's scene may hold one.
+  if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
+  const element = visual?.querySelector<HTMLElement>('.property-player');
+  if (!element) return;
+  let stop: (() => void) | undefined, gone = false;
+  void Promise.all([import('./slider'), import('./player')]).then(([slider, { player }]) => {
+    slider.define();
+    if (!gone) stop = player(element);
+  });
+  return () => { gone = true; stop?.(); };
 };

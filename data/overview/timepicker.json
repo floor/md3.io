@@ -1,0 +1,143 @@
+{
+  "component": "timepicker",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "time picker",
+    "content": {
+      "template": "picker",
+      "surface": "type-dial",
+      "type": "dial",
+      "value": "11:00"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "time entry",
+    "content": {
+      "template": "picker",
+      "surface": "type-input",
+      "type": "input",
+      "value": "11:00"
+    }
+  },
+  "groups": [
+    {
+      "key": "type",
+      "title": "Input mode",
+      "text": "A clock dial, or keyboard entry; people can switch between them with the toggle in the dialog.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "dial",
+          "name": "Dial",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "type-dial",
+            "type": "dial"
+          }
+        },
+        {
+          "label": "input",
+          "name": "Input",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "type-input",
+            "type": "input"
+          }
+        }
+      ]
+    },
+    {
+      "key": "format",
+      "title": "Clock format",
+      "text": "How the time is shown: 12-hour or 24-hour. The value is 24-hour either way.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "12h",
+          "name": "12-hour",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "format-12h",
+            "format": "12h"
+          }
+        },
+        {
+          "label": "24h",
+          "name": "24-hour",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "format-24h",
+            "format": "24h"
+          }
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "title": "Orientation",
+      "text": "The dialog's layout: horizontal puts the dial beside the time.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "vertical",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "orientation-vertical",
+            "orientation": "vertical"
+          }
+        },
+        {
+          "label": "horizontal",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "orientation-horizontal",
+            "orientation": "horizontal"
+          }
+        }
+      ]
+    },
+    {
+      "key": "seconds",
+      "title": "Seconds",
+      "text": "Seconds can be added to the time and the value.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Without seconds",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "seconds-off",
+            "showSeconds": false
+          }
+        },
+        {
+          "label": "on",
+          "name": "With seconds",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "seconds-on",
+            "showSeconds": true
+          }
+        }
+      ]
+    }
+  ]
+}

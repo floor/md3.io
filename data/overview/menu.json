@@ -1,0 +1,49 @@
+{
+  "component": "menu",
+  "hero": { "label": "hero", "name": "photo's menu", "background": "none", "layout": "stage", "content": { "template": "menu", "surface": "hero" } },
+  "glance": { "label": "glance", "name": "editor's menu", "background": "none", "layout": "stage", "content": { "template": "menu", "surface": "glance" } },
+  "groups": [
+    {
+      "key": "variant", "title": "Variant", "text": "Vertical menus, M3 Expressive's: rounded, with colour styles, selection and a submenu; their groups set apart by a gap or a divider.",
+      "layout": "stage", "row": true,
+      "values": [
+        { "label": "gap", "name": "Vertical menu with gap", "content": { "template": "menu", "surface": "variant-gap" } },
+        { "label": "divider", "name": "Vertical menu with divider", "content": { "template": "menu", "surface": "variant-divider" } }
+      ]
+    },
+    {
+      "key": "baseline", "title": "Baseline", "text": "The earlier menu, still available: square corners and the standard colours.",
+      "layout": "stage", "single": true,
+      "values": [{ "label": "baseline", "name": "Baseline menu", "content": { "template": "menu", "surface": "variant-baseline" } }]
+    },
+    {
+      "key": "layout", "title": "Layout", "text": "Standard, one list; or grouped, its items in groups apart, here opened from a split button.",
+      "layout": "stage", "row": true,
+      "values": [
+        { "label": "standard", "name": "Standard", "content": { "template": "menu", "surface": "layout-standard" } },
+        { "label": "grouped", "name": "Grouped", "content": { "template": "menu", "surface": "layout-grouped" } }
+      ]
+    },
+    {
+      "key": "submenu", "title": "Submenus", "text": "An item can open a submenu beside it, without covering it; best on large screens, where there is room.",
+      "layout": "stage", "single": true,
+      "values": [{ "label": "submenu", "name": "A submenu open beside its item", "content": { "template": "menu", "surface": "submenu" } }]
+    },
+    {
+      "key": "color", "title": "Color", "text": "Standard, on a surface colour; or vibrant, in the tertiary colours, to stand out.",
+      "layout": "stage", "row": true,
+      "values": [
+        { "label": "standard", "name": "Standard", "content": { "template": "menu", "surface": "color-standard" } },
+        { "label": "vibrant", "name": "Vibrant", "content": { "template": "menu", "surface": "color-vibrant" } }
+      ]
+    },
+    {
+      "key": "density", "title": "Density", "text": "Dense items are shorter, for long menus and pointer use.",
+      "layout": "stage", "row": true,
+      "values": [
+        { "label": "default", "name": "Default", "content": { "template": "menu", "surface": "density-default" } },
+        { "label": "dense", "name": "Dense", "content": { "template": "menu", "surface": "density-dense" } }
+      ]
+    }
+  ]
+}

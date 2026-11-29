@@ -26,7 +26,7 @@ html[data-theme-mode="light"] { color-scheme: light; }
 .eyebrow, .feature-index { color: var(--text-dim); font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: 1.2px; }
 .text-link, .doc-toolbar a { color: var(--accent-text); text-decoration: none; font-size: var(--fs-ui); }
 .text-link:hover, .doc-toolbar a:hover { text-decoration: underline; }
-.playground { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.playground.playground--material { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .preview-panel { border: 1px solid var(--border); background: var(--bg-card); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 /* The playground panel clips its rounded corners but is not a scroll container: a control that
    pokes outside it must not let the browser scroll the panel to reveal it (#11). Browsers
@@ -139,7 +139,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .document-layout { display: flex; min-width: 0; }
 .document-layout .md { min-width: 0; flex: 1; width: 100%; padding: var(--document-padding); }
 .doc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
-.doc-toc { display: none; width: 190px; flex-shrink: 0; position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow: auto; margin: 44px 20px 0 0; align-self: flex-start; }
+.doc-toc { display: none; width: 190px; flex-shrink: 0; position: sticky; top: 190px; max-height: calc(100vh - 210px); overflow: auto; margin: 108px 20px 0 0; align-self: flex-start; }
 .doc-toc a {
   display: flex; align-items: center; min-height: var(--site-target-size); padding: 3px 0 3px 16px;
   border-inline-start: 2px solid var(--mtrl-sys-color-outline-variant);
@@ -147,6 +147,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   transition: color 150ms, border-color 150ms;
 }
 .doc-toc a:hover { color: var(--text); }
+/* Subsections, under their section (the owner, 2026-11-28): indented by their level on the same track. */
+.doc-toc a.doc-toc__sub--3 { padding-inline-start: 28px; }
 /* The section being read: a primary bar on the track, and primary text. Not bolder: a wider
    title would wrap and move the list as the reader scrolls. */
 .doc-toc a[aria-current] { border-inline-start-color: var(--mtrl-sys-color-primary); color: var(--mtrl-sys-color-primary); }
@@ -170,7 +172,11 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .shaking > * { min-width: 0; }
 .shaking h2 { font-size: var(--fs-xl); margin: 6px 0 12px; }
 .shaking p { font-size: var(--fs-base); color: var(--text-muted); max-width: 56ch; }
-.shaking__code { margin: 20px 0; padding: 16px 18px; background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--fs-ui); overflow-x: auto; }
+.shaking__code { margin: 20px 0; padding: 16px 20px; background: var(--bg-code); border: 0; border-radius: var(--mtrl-sys-shape-corner-large, 16px); font-family: var(--font-code); font-size: var(--fs-ui); line-height: 1.55; overflow-x: auto; }
+/* The home page's code boxes take the documentation's look; their copy button is small, at the top end. */
+.code-block--home { margin: 20px 0; }
+.code-block--home .shaking__code { margin: 0; padding-inline-end: 52px; }
+.code-block--home > .code-block__copy.mtrl-icon-button { top: 8px; right: 8px; }
 .shaking__note { font-size: var(--fs-ui) !important; }
 .shaking__note strong { color: var(--text); }
 .shaking__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-content: center; }
@@ -245,17 +251,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .component-page, .page-wrap.component-tab-page { container-type: inline-size; }
 .page-wrap.component-tab-page { padding: 8px 8px 64px; }
 .component-hero { margin-block-end: 8px; }
-.component-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: var(--mtrl-sys-color-surface-container-low); }
-.component-tabs__tab {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; min-width: 0; padding-inline: 12px;
-  border-radius: 999px; color: var(--mtrl-sys-color-on-surface-variant); font-size: var(--fs-md); text-decoration: none; white-space: nowrap;
-  transition: background-color 150ms ease;
-}
-.component-tabs__tab:hover { background: var(--mtrl-sys-color-surface-container-high); }
-.component-tabs__tab[aria-current] { background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-.component-tabs__tab:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
-.component-tabs__tab .inline-icon { width: 20px; height: 20px; flex: none; }
-@media (width < 600px) { .component-tabs__tab .inline-icon { display: none; } }
 /* The Develop and Accessibility pages: the article starts under the tabs. */
 /* The tab pages' body: the Overview's width and inset, under the tabs. */
 .component-tab-page > .component-overview {
@@ -281,20 +276,25 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
    line above the text, which then keeps the column's full width. */
 .component-tab-page .component-frameworks { margin: 0 0 16px; }
 @media (width >= 840px) { .component-tab-page .component-frameworks { float: right; margin: 0 0 16px 24px; } }
-:is(.component-lede, .component-tab-page) .framework-chips::part(label),
-:is(.component-lede, .component-tab-page) .framework-chips::part(checkmark) { display: none; }
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(label),
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(checkmark) { display: none; }
 /* Selected, the chip keeps its logo (material swaps it for the checkmark). */
-:is(.component-lede, .component-tab-page) .framework-chips::part(leading-icon) { display: inline-flex !important; width: 18px !important; opacity: 1 !important; margin: 0 !important; }
-:is(.component-lede, .component-tab-page) .framework-chips::part(action) { padding-inline: 11px; gap: 0; }
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(leading-icon) { display: inline-flex !important; width: 18px !important; opacity: 1 !important; margin: 0 !important; }
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(action) { padding-inline: 11px; gap: 0; }
 /* Six icon chips fit any width: shown whole, not in a scroller that clips the last. */
-:is(.component-lede, .component-tab-page) .framework-chips::part(container) { overflow: visible; }
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(container) { overflow: visible; }
 .component-lede > .framework-chips-row, .component-tab-page .component-frameworks { max-width: 100%; min-width: 0; }
 /* A component's Overview: its sections, and "On this page" at the right, as on Develop. */
 .component-overview { display: flex; gap: 32px; min-width: 0; }
 .component-overview__main { flex: 1; min-width: 0; }
+/* The list's column is declared, not taken by the list: it comes last in the page, and the content
+   would first be laid out without it, then move. */
+@media (min-width: 1200px) {
+  .component-tab-page:not(.specs-tab-page) > .component-overview { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
+}
 .component-overview__toc { margin: 32px 0 0; }
-/* On Develop and Accessibility the article starts at the top: the list starts with it. */
-.component-tab-page .component-overview__toc { margin-top: 0; }
+/* On a component's tabs the list starts 64px below the content's top (the owner, 2026-11-28). */
+.component-tab-page .component-overview__toc { margin-top: 64px; }
 
 /* 92px between a component's tabs and its content, on every tab. */
 .component-page > .component-overview > .component-overview__main > .component-lede { margin-block-start: 92px; }
@@ -311,6 +311,11 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .site-footer__links a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: var(--site-target-size); min-width: var(--site-target-size); padding-inline: 4px; text-decoration: none; }
 .site-footer__links a:hover { color: var(--text); text-decoration: underline; }
 .site-footer__links .inline-icon { width: 14px; height: 14px; }
+.site-footer__logo { width: 16px; height: 16px; flex: none; }
+.site-footer__links a:has(.site-footer__logo) { gap: 6px; }
+/* The outer links' text lines up with the page's edges, their targets' padding outside them. */
+.site-footer > .site-footer__links:first-child > a:first-child { margin-inline-start: calc(-1 * var(--site-footer-link-pad, 4px)); }
+.site-footer > .site-footer__links:last-child > a:last-child { margin-inline-end: calc(-1 * var(--site-footer-link-pad, 4px)); }
 /* On every page but the home (whose footer sits in its own column), the footer closes the
    main column, inside its side margins. */
 /* The overviews' body width and inset (page-wrap's 8px, then clamp(12px, 5cqi, 64px), at
@@ -330,23 +335,13 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .content > :is(.component-list-layout, .component-tab-layout) > .page-wrap { padding-bottom: 0; }
 /* An icon-only chip is 40px wide: its touch area (material's ::before, 48px tall) widens to
    48px around it, so the row keeps its width on a phone. */
-:is(.component-lede, .component-tab-page) .framework-chips::part(action)::before { inset-inline: -4px; }
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(action)::before { inset-inline: -4px; }
 /* The drawers' section headers (Guides, Add-ons…) stand apart from their rows: the primary
    colour, weight 600. */
 m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weight: 600; }
 
 /* A component's tabs stay in reach, as on m3.material.io: the bar sticks under the header,
    and once stuck it narrows to the body's width with a shadow (site-content.ts marks it). */
-.component-tabs {
-  position: sticky; top: calc(var(--header-height) + 8px); z-index: 20;
-  box-sizing: border-box; width: 100%; margin-inline: auto;
-  transition: width 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms linear;
-}
-.component-tabs[data-stuck] {
-  width: min(100% - 2 * clamp(12px, 5cqi, 64px), 1208px);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent);
-}
-@media (prefers-reduced-motion: reduce) { .component-tabs { transition: none; } }
 /* A section reached from On this page lands below the stuck tabs. */
 :is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground { scroll-margin-top: calc(var(--header-height) + 96px); }
 /* A tab's body is at least the window's height, so a short tab (Accessibility) still lets the
@@ -377,18 +372,18 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 
 /* Compatible: logos; the hovered, else the chosen, framework's code shows. */
 .compat__code { display: grid; }
+/* The site's framework choice (set before paint, saved for every page) shows its snippet and marks its tile. */
 .compat__snippet { grid-area: 1 / 1; visibility: hidden; margin: 20px 0; }
+:is(:root[data-framework="vanilla"], :root:not([data-framework])) .compat__snippet--vanilla, :root[data-framework="html"] .compat__snippet--html,
+:root[data-framework="react"] .compat__snippet--react, :root[data-framework="vue"] .compat__snippet--vue,
+:root[data-framework="svelte"] .compat__snippet--svelte, :root[data-framework="solid"] .compat__snippet--solid { visibility: visible; }
+.compat__code.code-block--home .compat__snippet { margin: 0; }
+.compat__code.code-block--home > .code-block__copy { grid-area: 1 / 1; }
 .compat__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 0; margin: 0; padding: 0; align-content: center; }
 .compat__logos { gap: 16px; }
 /* Code blocks: M3 corner large (16px), after the rules above that set smaller corners. */
 .md pre, .doc-install, .shaking__code, .install { border-radius: var(--mtrl-sys-shape-corner-large, 16px); }
 /* Only the chosen framework's code shows. */
-.compat:has(.compat__tile--vanilla input:checked) .compat__snippet--vanilla { visibility: visible; }
-.compat:has(.compat__tile--html input:checked) .compat__snippet--html { visibility: visible; }
-.compat:has(.compat__tile--react input:checked) .compat__snippet--react { visibility: visible; }
-.compat:has(.compat__tile--vue input:checked) .compat__snippet--vue { visibility: visible; }
-.compat:has(.compat__tile--svelte input:checked) .compat__snippet--svelte { visibility: visible; }
-.compat:has(.compat__tile--solid input:checked) .compat__snippet--solid { visibility: visible; }
 /* Structure only (no border, padding or colour of our own): the logo's size, one line each for the name and its use. */
 .compat__logo svg { display: block; width: 48px; height: 48px; }
 .compat__name, .compat__note { display: block; }
@@ -410,6 +405,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 @media (max-width: 599px) { .compat__tile--vanilla .compat__logo svg { width: 46px; height: 46px; } }
 /* The Compatible cards take the Expressive cards' colour (catalog.css: surface-container-low). */
 .compat__tile.mtrl-card { background-color: var(--mtrl-sys-color-surface-container-low); }
+/* No elevation on the framework cards (hover, press, focus): the chosen one's border is the only mark. */
+.compat__tile.mtrl-card, .compat__tile.mtrl-card:is(:hover, :active, :focus-within) { box-shadow: none; }
 /* An example's label and its code are one box: the label takes the top corners, the code the bottom ones. */
 .doc-example__label { border-radius: var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0 0; }
 .md .doc-example__panel pre { border-radius: 0 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px); }
@@ -422,3 +419,10 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .compat__tile { position: relative; }
 .compat__radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .compat__tile:has(.compat__radio:focus-visible) { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: 2px; }
+/* The chosen framework's card: a border at reduced opacity, drawn over the media so it runs all round. */
+.compat__tile::after { content: ''; position: absolute; inset: 0; border: 3px solid transparent; border-radius: inherit; pointer-events: none; z-index: 2; }
+:is(:root[data-framework="vanilla"], :root:not([data-framework])) .compat__tile--vanilla::after, :root[data-framework="html"] .compat__tile--html::after,
+:root[data-framework="react"] .compat__tile--react::after, :root[data-framework="vue"] .compat__tile--vue::after,
+:root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
+/* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
+.page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }

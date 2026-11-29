@@ -16,7 +16,7 @@ let cached: { version: string; commit: string; date: string; rows: SizeRow[] } |
 export function materialSizes(version: string) {
   if (cached) return cached;
   const file = readFileSync(resolve(root, 'data/material-sizes.md'), 'utf8');
-  const copied = /^<!-- material ([\d.]+),/.exec(file)?.[1];
+  const copied = /^<!-- material ([\w.-]+),/.exec(file)?.[1];
   if (copied !== version) throw new Error(`data/material-sizes.md is for material ${copied}, the site pins ${version}: run bun run sizes:sync`);
   const [, commit = '', date = ''] = /Measured at ([0-9a-f]+) on (\d{4}-\d{2}-\d{2})/.exec(file) ?? [];
   const table = /<!-- size-table -->\r?\n([\s\S]*?)\r?\n<!-- \/size-table -->/.exec(file)?.[1];

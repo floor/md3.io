@@ -1,0 +1,270 @@
+{
+  "component": "text-field",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "sign-up fields",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Create an account",
+        "subhead": "Two fields, then your inbox",
+        "actions": [
+          [
+            "text",
+            "Sign in instead"
+          ],
+          [
+            "filled",
+            "Continue"
+          ]
+        ]
+      },
+      "elements": [
+        {
+          "id": "name",
+          "label": "Name",
+          "value": "Ada Vale",
+          "autocomplete": "name",
+          "leadingIcon": "person"
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "type": "email",
+          "autocomplete": "email",
+          "leadingIcon": "mail",
+          "supportingText": "We send a link to confirm it"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "delivery form's fields",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Deliver to",
+        "subhead": "Order 2041",
+        "actions": [
+          [
+            "filled",
+            "Save"
+          ]
+        ]
+      },
+      "elements": [
+        {
+          "id": "who",
+          "label": "Name",
+          "value": "Ada Vale",
+          "autocomplete": "name"
+        },
+        {
+          "id": "note",
+          "label": "Note for the driver",
+          "maxLength": 60
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Filled, with more emphasis; or outlined, lighter, for forms with many fields.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "filled",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "variant": "filled",
+            "value": "Ada Vale"
+          }
+        },
+        {
+          "label": "outlined",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "variant": "outlined",
+            "value": "Ada Vale"
+          }
+        }
+      ]
+    },
+    {
+      "key": "icons",
+      "title": "Icons",
+      "text": "An icon before the text says what the field is for; one after it can act on it, such as clearing it.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "leading",
+          "name": "Leading icon",
+          "content": {
+            "template": "field",
+            "label": "Search",
+            "leadingIcon": "search"
+          }
+        },
+        {
+          "label": "trailing",
+          "name": "Trailing icon, an action",
+          "content": {
+            "template": "field",
+            "label": "Search",
+            "value": "Mirror lake",
+            "leadingIcon": "search",
+            "trailingIcon": "close",
+            "trailingIconLabel": "Clear"
+          }
+        }
+      ]
+    },
+    {
+      "key": "affixes",
+      "title": "Prefix and suffix",
+      "text": "Fixed text before or after the value, such as a currency or a unit.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "prefix",
+          "name": "Prefix",
+          "content": {
+            "template": "field",
+            "label": "Amount",
+            "prefixText": "€",
+            "value": "24.00"
+          }
+        },
+        {
+          "label": "suffix",
+          "name": "Suffix",
+          "content": {
+            "template": "field",
+            "label": "Weight",
+            "suffixText": "kg",
+            "value": "12"
+          }
+        }
+      ]
+    },
+    {
+      "key": "supporting",
+      "title": "Supporting text",
+      "text": "A line under the field: a hint, a character count, or what is wrong.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "hint",
+          "name": "Supporting text",
+          "content": {
+            "template": "field",
+            "label": "Email",
+            "supportingText": "We only use it for your receipt"
+          }
+        },
+        {
+          "label": "count",
+          "name": "Character count",
+          "content": {
+            "template": "field",
+            "label": "Nickname",
+            "value": "Ada",
+            "maxLength": 20
+          }
+        },
+        {
+          "label": "error",
+          "name": "Error",
+          "content": {
+            "template": "field",
+            "label": "Email",
+            "value": "ada@",
+            "error": true,
+            "supportingText": "Enter an email address, such as ada@example.com"
+          }
+        }
+      ]
+    },
+    {
+      "key": "state",
+      "title": "State",
+      "text": "Disabled, it shows its value and takes no input; read only, it can be focused and copied, not changed.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "enabled",
+          "name": "Enabled",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "value": "Ada Vale"
+          }
+        },
+        {
+          "label": "readonly",
+          "name": "Read only",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "value": "Ada Vale",
+            "readonly": true
+          }
+        },
+        {
+          "label": "disabled",
+          "name": "Disabled",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "value": "Ada Vale",
+            "disabled": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "density",
+      "title": "Density",
+      "text": "Compact fields are shorter, for dense forms and pointer use.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "value": "Ada Vale"
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "value": "Ada Vale",
+            "density": "compact"
+          }
+        }
+      ]
+    }
+  ]
+}

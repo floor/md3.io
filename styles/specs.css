@@ -1,0 +1,175 @@
+/* The specs matrix (src/server/specs.ts), laid out as the parity matrix the owner likes:
+   masthead, a summary card per browser, a caution line, the controls bar, a sticky column header, a section
+   per component with its rows, and a tray of the selection. md3.io's tokens, both themes. */
+.specs-page { box-sizing: border-box; width: min(100% - 2 * clamp(16px, 4vw, 48px), 1208px); margin: 40px auto 120px; color: var(--text); }
+.matrix { --matrix-cols: minmax(0, 1fr) repeat(2, minmax(120px, 200px)) minmax(88px, 140px); }
+.matrix[data-only="spec"], .matrix[data-only="compose"] { --matrix-cols: minmax(0, 1fr) minmax(120px, 200px) minmax(88px, 140px); }
+
+/* Masthead */
+.matrix-eyebrow { margin: 0 0 8px; font: 500 12px/16px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.matrix-masthead h1 { margin: 0 0 12px; font: 400 clamp(32px, 4.5vw, 52px)/1.12 var(--font-sans); letter-spacing: -0.5px; }
+.matrix-lede { max-width: 68ch; margin: 0 0 12px; font-size: var(--fs-md); line-height: 1.6; color: var(--text-muted); }
+.matrix-facts { margin: 0 0 28px; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+
+/* Summary cards, one per browser */
+.matrix-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.matrix-card { display: block; }
+.matrix-card :is(p) { margin: 0; }
+.matrix-card__browser { font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
+.matrix-card__score { margin-top: 8px !important; font-size: 16px; }
+.matrix-card__score strong { font-weight: 500; }
+.matrix-card__percent { margin: 4px 0 12px !important; font: 400 36px/44px var(--font-sans); }
+.matrix-card m-progress { display: block; width: 100%; }
+.matrix-card__rest { margin-top: 12px !important; font-size: 13px; color: var(--text-muted); }
+.matrix-card::part(card), .matrix-card .mtrl-card { padding: 20px; }
+
+/* Caution line */
+.matrix-caution { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 12px 16px; border-radius: 12px; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); font-size: 14px; line-height: 1.5; }
+.matrix-caution svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+
+/* Controls bar */
+.matrix-controls { display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: var(--mtrl-sys-color-surface-container-low, var(--surface-2)); }
+.matrix-search { display: block; max-width: 420px; }
+.matrix-chip-groups { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.matrix-chip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.matrix-chip-group > span { font: 500 12px/16px var(--font-sans); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
+
+/* Sticky column header */
+.matrix-colhead { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: var(--matrix-cols); gap: 0; margin-top: 24px; padding: 10px 16px; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--bg, var(--mtrl-sys-color-surface)); font: 500 12px/16px var(--font-sans); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
+.matrix-colhead > span:not(:first-child) { text-align: right; padding-right: 12px; }
+
+/* Sections */
+.matrix-section { padding-top: 24px; scroll-margin-top: 120px; }
+.matrix-section--empty .matrix-rows { display: none; }
+.matrix-section__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 16px 12px; }
+.matrix-section__head h2 { margin: 0; font: 400 24px/32px var(--font-sans); }
+.matrix-section__head h2 a { color: inherit; text-decoration: none; }
+.matrix-section__head h2 a:hover { text-decoration: underline; }
+.matrix-badge { padding: 2px 10px; border-radius: 10px; font: 500 12px/18px var(--font-sans); background: color-mix(in srgb, var(--mtrl-sys-color-primary) 14%, transparent); color: var(--mtrl-sys-color-primary); }
+.matrix-badge--drift { background: var(--mtrl-sys-color-error-container); color: var(--mtrl-sys-color-on-error-container); }
+.matrix-section__ticks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; }
+.matrix-ticks { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--text-muted); }
+.matrix-ticks__label { margin-right: 6px; }
+.matrix-tick { width: 6px; height: 14px; border-radius: 2px; background: var(--mtrl-sys-color-outline-variant); }
+.matrix-tick--match { background: var(--md3-success); }
+.matrix-tick--drift { background: var(--mtrl-sys-color-error); }
+.matrix-detail em { font-style: normal; color: var(--text-muted); }
+.matrix-empty { margin: 0; padding: 8px 16px; font-size: 14px; color: var(--text-muted); }
+
+/* Rows */
+.matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 16px; overflow: hidden; }
+.matrix-row { scroll-margin-top: 120px; }
+.matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-row:target { background: var(--mtrl-sys-color-secondary-container); }
+.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 52px; padding: 0 16px 0 8px; }
+.matrix-row__name { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.matrix-row__name > span { display: grid; min-width: 0; }
+.matrix-row__anchor { color: var(--text); text-decoration: none; font-size: 15px; }
+.matrix-row__anchor:hover { text-decoration: underline; }
+.matrix-muted { font-size: 12px; color: var(--text-muted); }
+.matrix-row__cell { min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-right: 12px; }
+.matrix-row__material { justify-content: flex-end; }
+.matrix-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.matrix[data-only="spec"] [data-col="compose"], .matrix[data-only="compose"] [data-col="spec"] { display: none; }
+.matrix-row__toggle { flex: none; transition: rotate 150ms; }
+.matrix-row--open .matrix-row__toggle { rotate: 180deg; }
+
+/* A row's detail: open without scripts; with them, behind the row's disclosure. */
+.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding: 4px 16px 16px 52px; font-size: 14px; }
+.matrix--scripted .matrix-row:not(.matrix-row--open) .matrix-detail { display: none; }
+.matrix--scripted .matrix-row:not(.matrix-row--open) :target + .matrix-detail { display: grid; }
+.matrix-detail div { display: grid; gap: 2px; }
+.matrix-detail dt { font: 500 12px/16px var(--font-sans); letter-spacing: 0.3px; color: var(--text-muted); }
+.matrix-detail dd { margin: 0; line-height: 1.5; }
+.matrix-detail strong { font-weight: 500; }
+
+/* The tray: what the filters select, and the copy */
+.matrix-tray { position: fixed; z-index: 3; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 20px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-high, var(--surface-2)); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15), 0 8px 24px rgb(0 0 0 / 0.12); }
+.matrix-tray__count { margin: 0; font-size: 14px; }
+.matrix-tray__count[data-copied]::after { content: ' · copied'; color: var(--mtrl-sys-color-primary); }
+.matrix--list.matrix--scripted .matrix-fallback, .matrix--list:not(.matrix--scripted) .matrix-list { display: none; }
+.matrix-list { height: min(70vh, 720px); border: 1px solid var(--mtrl-sys-color-outline-variant); border-radius: 16px; overflow: hidden; }
+.matrix-list .matrix-row { height: 100%; display: grid; align-items: center; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+.matrix-group { margin: 0; padding: 0 16px; height: 100%; display: flex; align-items: center; font: 500 16px/24px var(--font-sans); background: var(--mtrl-sys-color-surface-container-low); }
+.matrix-fallback .matrix-group { height: 48px; margin-top: 16px; border-radius: 12px; }
+.matrix:not(.matrix--scripted) .matrix-tray, .matrix:not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
+@media (max-width: 599px) {
+  .matrix { --matrix-cols: minmax(0, 1fr) repeat(2, 44px) 0; }
+  .matrix-row__cell .matrix-value, .matrix-row__material, .matrix-colhead > [data-col="material"] { display: none; }
+  .matrix-row__cell { justify-content: center; padding: 0; }
+  .matrix-colhead > span:not(:first-child) { text-align: center; padding: 0; font-size: 10px; }
+  .matrix-tray { left: 16px; right: 16px; bottom: calc(80px + 12px + env(safe-area-inset-bottom)); justify-content: space-between; }
+  .matrix-detail { padding-left: 16px; }
+}
+.matrix-detail dd { overflow-wrap: anywhere; }
+
+/* The index, as the Components page: each card's stage shows the component's scores against both references. */
+.matrix-index .matrix-facts, .matrix-index .matrix-summary, .matrix-index .matrix-caution { margin-inline: 0; }
+.matrix-index .matrix-summary { margin-top: 8px; }
+.matrix-stage { display: grid; align-content: center; gap: 20px; min-height: 200px; box-sizing: border-box; padding: 28px 32px; }
+.matrix-stage__ref { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.matrix-stage__label { font: 500 13px/18px var(--font-sans); color: var(--text-muted); }
+.matrix-stage__percent { font: 400 32px/36px var(--font-sans); color: var(--text); }
+.matrix-stage__ref m-progress { grid-column: 1 / -1; display: block; width: 100%; }
+.matrix-stage__ref .matrix-ticks { grid-column: 1 / -1; }
+.matrix-stage__ref .matrix-ticks__label { display: none; }
+/* "Specs" is longer than "Components": a step smaller, so it fits its tile. */
+.specs-hero .page-hero__text h1 { font-size: clamp(40px, 15.5cqi, 104px); }
+
+/* On a component's page the matrix sits in the article (.md): its own type, not the article's. */
+.md .matrix h2#matrix-summary { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
+.md .matrix .matrix-section__head h2 { margin: 0; padding: 0; border: 0; font: 400 24px/32px var(--font-sans); }
+.md .matrix p { margin-block: 0; }
+.md .matrix .matrix-lede, .md .matrix .matrix-facts { margin-bottom: 12px; }
+.md .matrix a.matrix-row__anchor { color: var(--text); text-decoration: none; }
+.md .matrix .matrix-card p, .md .matrix .matrix-card__rest { font-size: 13px; line-height: 1.5; }
+.md .matrix p.matrix-card__browser, .md .matrix p.matrix-card__score { font-size: 14px; }
+.md .matrix p.matrix-card__percent { font-size: 36px; line-height: 44px; }
+.md .matrix .matrix-caution { font-size: 14px; }
+.md .matrix ul.matrix-rows { margin: 0; padding: 0; }
+.md .matrix li.matrix-row { margin: 0; }
+.md .matrix .matrix-detail { margin: 0; }
+.matrix-stage__count { display: block; font-weight: 400; font-size: 12px; }
+.matrix-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 24px; font-size: 13px; color: var(--text-muted); }
+.matrix-legend .matrix-tick { display: inline-block; vertical-align: middle; }
+
+/* Under the tabs, the matrix's own heading and facts. */
+.specs-tab-page .matrix-list-title { margin: 0 0 8px; font: 400 28px/36px var(--font-sans); }
+.specs-tab-page .matrix-index .component-catalog__section { margin-top: 32px; }
+/* How much of Compose Material 3 the matrix measures (specs.ts coverageLine), above the match cards. */
+.matrix-coverage { margin: 0 0 12px; color: var(--mtrl-sys-color-on-surface-variant); font-size: var(--fs-sm, 14px); }
+.matrix-coverage strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
+.matrix-coverage--card { margin: 4px 0 0; font-size: var(--fs-xs, 12px); }
+/* The Coverage tab (specs.ts specsCoverage): token, kind, value, status, and the row that measures it or the reason. */
+.matrix--coverage { --matrix-cols: minmax(0, 1.4fr) 88px minmax(80px, 140px) 140px minmax(0, 1fr); }
+.matrix--coverage .matrix-colhead > span { text-align: left; padding: 0 12px 0 0; }
+.matrix--coverage .matrix-list .matrix-row { grid-template-columns: var(--matrix-cols); padding: 0 16px; gap: 0; font-size: 14px; }
+.coverage-row__name { min-width: 0; display: flex; flex-direction: column; }
+.coverage-row__token { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coverage-row__name .matrix-muted, .coverage-row__cell .matrix-muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.coverage-row__cell { min-width: 0; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coverage-row__status { display: flex; align-items: center; gap: 6px; }
+.coverage-row__status--unmeasured { color: var(--mtrl-sys-color-on-surface-variant); }
+@media (max-width: 599px) {
+  .matrix--coverage { --matrix-cols: minmax(0, 1fr) 104px; }
+  .matrix--coverage :is(.coverage-row__cell, .matrix-colhead > span):is([data-col="kind"], [data-col="value"], [data-col="detail"]),
+  .matrix--coverage .matrix-colhead > span:nth-child(2), .matrix--coverage .matrix-colhead > span:nth-child(3), .matrix--coverage .matrix-colhead > span:nth-child(5) { display: none; }
+}
+/* The list tabs (Matrix, Coverage): no rule under the column header, the count in the list's footer.
+   One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
+   green for a match or a measured token, red for a drift only, grey for no value or an unmeasured token, a grey ring
+   for not applicable (Priam for the owner, 2026-11-27).
+   The green is an M3 custom colour harmonized to the theme (src/client/success-color.ts); a fixed green until then. */
+:root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
+.status-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.status-dot--match { background: var(--md3-success); }
+.status-dot--drift { background: var(--mtrl-sys-color-error); }
+.status-dot--no-value { background: var(--mtrl-sys-color-outline-variant); }
+/* Not applicable: outside the count, a ring rather than a dot. Red stays for a real defect (a drift). */
+.status-dot--not-applicable { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-outline); }
+.matrix--list .matrix-colhead { border-bottom: 0; }
+.coverage-row__status { gap: 8px; }
+.matrix--list .matrix-list { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.matrix-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+.matrix-footer strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
+.matrix--list:not(.matrix--scripted) .matrix-footer { display: none; }

@@ -6,7 +6,7 @@ import { define as defineIconButton } from './icon-button';
 import { glanceLists } from './glance';
 
 export const define = (visual?: Element): void | (() => void) => {
-  defineButton();
+  defineButton(visual);
   defineIconButton();
   defineButtonGroup();
   return glanceLists(visual);

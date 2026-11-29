@@ -1,7 +1,7 @@
 <div class="component-list-layout component-list-layout--detail">
 <%~ include('component-list', it) %>
 <div class="page-wrap component-page" id="component-content" tabindex="-1" data-component="<%= it.slug %>">
-  <% if (it.componentHeader) { %><%~ it.componentHeader %><div class="component-overview component-overview--playground"><div class="component-overview__main"><div class="component-lede"><div class="framework-chips-row playground--material"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script><%~ it.panel.frameworks %></div></div><% } else { %>
+  <% if (it.componentHeader) { %><%~ it.componentHeader %><div class="component-overview component-overview--playground"><div class="component-overview__main"><% } else { %>
   <header class="page-heading">
     <div class="page-heading__top">
       <a class="text-link component-list-up" href="<%= it.isAddons ? '/addons/' : '/components/' %>"><%~ it.icon('arrow_back') %> <%= it.isAddons ? 'All add-ons' : 'All components' %></a>
@@ -21,15 +21,15 @@
     <div class="preview-panel">
       <div class="panel-heading preview-heading">
         <%~ it.panel.tabs %>
+        <% if (it.componentHeader) { %><%/* The component's name and the framework chips sit in the playground's own heading (the owner, 2026-11-26): the hero has scrolled away. A visual label; the h1 stays in the hero. */%><p class="playground-title" aria-hidden="true"><%= it.component.name %></p><div class="framework-chips-row"><%~ it.panel.frameworks %></div><% } %>
         <span class="preview-dot" aria-hidden="true"></span>
         <%~ it.panel.appearance %>
-        <%~ it.panel.copy %>
-        <% if (it.panel.codepen) { %><%~ it.panel.codepen %><% } %>
+        <% if (it.panel.code) { %><%~ it.panel.code %><% } %>
         <% if (it.panel.settings) { %><%~ it.panel.settings %><% } %>
       </div>
       <div class="playground-space">
-        <div id="live-panel" class="playground-view" role="tabpanel" aria-label="Preview"><iframe id="preview" title="Interactive <%= it.component.name.toLowerCase() %> preview, from the material library" src="/preview/<%= it.slug %>/"></iframe></div>
-        <div id="code-panel" class="playground-view code-panel" role="tabpanel" aria-label="Code" tabindex="0" hidden>
+        <div id="live-panel" class="playground-view" role="region" aria-label="Preview"><iframe id="preview" title="Interactive <%= it.component.name.toLowerCase() %> preview, from the material library" src="/preview/<%= it.slug %>/"></iframe></div>
+        <div id="code-panel" class="playground-view code-panel" role="region" aria-label="Code" tabindex="0" hidden><%/* Copy code floats on the code view, so it shows only with the code (the owner, 2026-11-26). */%><div class="code-panel__copy"><%~ it.panel.copy %></div>
           <% if (it.isAddons && !it.element) { %><p class="framework-note">Use this add-on’s Vanilla factory in any framework.</p><% } else if (!it.element) { %><p class="framework-note">Web Components, React, Vue, Svelte and SolidJS come with the <%= it.component.name.toLowerCase() %> web component; the vanilla factory works in any of them today.</p><% } %>
           <pre><code id="generated-code" class="hljs language-javascript"></code></pre>
         </div>

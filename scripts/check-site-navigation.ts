@@ -216,6 +216,7 @@ try {
   }
 
   if (addonsPublic) for (const width of [390, 1440]) {
+    const detailCurrent = width < 600 ? 'location' : 'page';
     await size(width);
     await goto('/components/button/');
     await nav.getByRole('link', { name: 'Add-ons', exact: true }).click();
@@ -226,20 +227,20 @@ try {
     await page.locator('.component-card').getByRole('link', { name: 'Avatar', exact: true }).click();
     await page.waitForURL(url('/addons/avatar/'));
     await page.getByRole('heading', { name: 'Avatar', level: 1, exact: true }).waitFor();
-    assert.equal(await nav.getByRole('link', { name: 'Add-ons', exact: true }).getAttribute('aria-current'), 'location');
-    const current = page.locator('main m-drawer.site-drawer a[aria-current="page"][href="/addons/avatar/"]');
+    assert.equal(await nav.getByRole('link', { name: 'Add-ons', exact: true }).getAttribute('aria-current'), detailCurrent);
+    const current = page.locator('m-drawer.site-drawer a[aria-current="page"][href="/addons/avatar/"]');
     await current.waitFor({ state: 'attached' });
     await page.goBack();
     await page.waitForURL(url('/addons/'));
     await page.getByRole('heading', { name: 'Add-ons', level: 1, exact: true }).waitFor();
     assert.equal(await page.locator('.component-card').count(), 7, 'Back restores the add-on overview cards');
     assert.equal(await nav.getByRole('link', { name: 'Add-ons', exact: true }).getAttribute('aria-current'), 'page');
-    await page.locator('main m-drawer.site-drawer a[aria-current="page"][href="/addons/"]').waitFor({ state: 'attached' });
+    await page.locator('m-drawer.site-drawer a[aria-current="page"][href="/addons/"]').waitFor({ state: 'attached' });
     await page.goBack();
     await page.waitForURL(url('/components/button/'));
     await page.getByRole('heading', { name: 'Button', level: 1, exact: true }).waitFor();
-    assert.equal(await nav.getByRole('link', { name: 'Components', exact: true }).getAttribute('aria-current'), 'location');
-    await page.locator('main m-drawer.site-drawer a[aria-current="page"][href="/components/button/"]').waitFor({ state: 'attached' });
+    assert.equal(await nav.getByRole('link', { name: 'Components', exact: true }).getAttribute('aria-current'), detailCurrent);
+    await page.locator('m-drawer.site-drawer a[aria-current="page"][href="/components/button/"]').waitFor({ state: 'attached' });
     await page.goForward();
     await page.waitForURL(url('/addons/'));
     await page.getByRole('heading', { name: 'Add-ons', level: 1, exact: true }).waitFor();
@@ -247,21 +248,21 @@ try {
     await page.waitForURL(url('/addons/avatar/'));
     await page.getByRole('heading', { name: 'Avatar', level: 1, exact: true }).waitFor();
     await current.waitFor({ state: 'attached' });
-    await page.getByRole('link', { name: 'Docs', exact: true }).and(page.locator('main a')).click();
-    await page.waitForURL(url('/docs/addons/avatar/'));
-    const menu = page.locator('#section-index');
-    if (width === 390) await menu.locator('summary').click();
-    const drawer = menu.getByRole('navigation', { name: 'Docs links', exact: true });
-    const selected = drawer.locator('a[aria-current="page"][href="/docs/addons/avatar/"]');
-    await selected.waitFor();
-    const headings = await drawer.locator('[part~="section-label"]').allTextContents();
-    assert.equal(headings.at(-2), 'How it works');
-    assert.equal(headings.at(-1), 'Add-ons');
+    // Add-on documentation belongs to its Develop tab, not the removed Docs index.
+    await page.locator('.navigation-tabs').getByRole('link', { name: 'Develop', exact: true }).click();
+    await page.waitForURL(url('/addons/avatar/develop/'));
+    await page.locator('.navigation-tabs a[aria-current="page"][href="/addons/avatar/develop/"]').waitFor();
+    assert.equal(await nav.getByRole('link', { name: 'Add-ons', exact: true }).getAttribute('aria-current'), detailCurrent);
+    // This touch context uses the modal drawer even at desktop widths.
+    await page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true }).click();
+    const drawer = page.getByRole('navigation', { name: 'Add-ons list', exact: true });
+    await drawer.locator('a[aria-current="page"][href="/addons/avatar/"]').waitFor();
+    await page.keyboard.press('Escape');
   }
   for (const slug of ['colorpicker', 'form']) {
     const response = await page.request.get(url(`/docs/components/${slug}/?ref=legacy`), { maxRedirects: 0 });
     assert.equal(response.status(), 301);
-    assert.equal(response.headers()['location'], `/docs/addons/${slug}/?ref=legacy`);
+    assert.equal(response.headers()['location'], `/addons/${slug}/develop/?ref=legacy`);
   }
 
   const railCaptures = resolve(output, 'drawer-pane');
@@ -297,7 +298,7 @@ try {
       assert.equal(selectedStyle.opacity, '1', 'active indicator fills the pill');
       assert.equal(selectedStyle.border, '0px');
       activeFills.add(selectedStyle.background);
-      const family = themedPage.locator('.site-rail-drawer .site-drawer button[aria-expanded]').first();
+      const family = themedPage.locator('.site-rail-drawer .site-drawer [part~="item"]:has(> button[aria-expanded])').first();
       const familyStyle = await itemStyle(family);
       for (const prop of ['height', 'padding', 'radius'] as const) assert.equal(familyStyle[prop], selectedStyle[prop], `family ${prop}`);
 

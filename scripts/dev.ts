@@ -14,14 +14,43 @@
 // used to run under `bun --watch`, which restarted it in the middle of material's build --
 // material deletes dist and renames the new one in -- so it died on a missing module and,
 // its watched files gone, never came back.
-import { existsSync, readdirSync, realpathSync, watch } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, renameSync, symlinkSync, unlinkSync, watch } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { Subprocess } from 'bun';
 
 const root = resolve(import.meta.dir, '..');
-// node_modules/material links its files one by one into the material checkout; follow one link
-// to find that checkout.
+
+// A local material (2026-11-27): a .material-local file at the root, holding a material checkout's
+// path, serves md3.io against that checkout's dist instead of npm's material, to try material fixes before they are released.
+// node_modules/material becomes a link to the checkout, the npm copy waits beside it, and it comes back when dev
+// stops; package.json and bun.lock do not change. The checkout is built by its own team (under their lock), never
+// here: dev watches its dist and rebuilds md3.io when it changes.
+const installed = resolve(root, 'node_modules/material');
+const npmCopy = resolve(root, 'node_modules/.material-npm');
+// A file, not an environment variable: pm2 keeps a process's environment across restarts, so a variable would outlive
+// its test; the file is read at each start, and `bun run material:npm` removes it.
+const switchFile = resolve(root, '.material-local');
+const localPath = existsSync(switchFile) ? readFileSync(switchFile, 'utf8').trim() : '';
+const localMaterial = localPath ? resolve(localPath) : null;
+const restoreMaterial = () => {
+  if (!existsSync(npmCopy)) return;
+  if (lstatSync(installed, { throwIfNoEntry: false })?.isSymbolicLink()) unlinkSync(installed);
+  renameSync(npmCopy, installed);
+  console.log('material: back to the npm copy.');
+};
+if (localMaterial) {
+  if (!existsSync(resolve(localMaterial, 'dist/index.js'))) throw new Error(`.material-local: ${localMaterial} has no dist: build the checkout first.`);
+  restoreMaterial(); // a dev that did not stop cleanly left its link
+  renameSync(installed, npmCopy);
+  symlinkSync(localMaterial, installed, 'dir');
+  const { version } = await Bun.file(resolve(localMaterial, 'package.json')).json() as { version: string };
+  console.log(`material: the local checkout ${localMaterial} (${version}), not npm's.`);
+} else restoreMaterial();
+process.on('exit', () => { if (localMaterial) restoreMaterial(); });
+// Bun links file:../material file by file; follow one link to find the checkout (npm's copy is its own root).
 const mtrlRoot = dirname(realpathSync(resolve(root, 'node_modules/material/package.json')));
+// material's sources are watched and built only when md3.io links a checkout the old way (file:../material).
+const mtrlSources = !localMaterial && mtrlRoot !== installed && existsSync(resolve(mtrlRoot, 'src'));
 
 type Step = 'mtrl' | 'link' | 'site' | 'server';
 const order: Step[] = ['mtrl', 'link', 'site', 'server'];
@@ -124,13 +153,14 @@ const schedule = (from: Step) => {
 };
 
 const on = (path: string, step: Step) => watch(path, { recursive: true }, () => schedule(step));
-on(resolve(mtrlRoot, 'src'), 'mtrl');
+if (mtrlSources) on(resolve(mtrlRoot, 'src'), 'mtrl');
+if (localMaterial) on(resolve(localMaterial, 'dist'), 'site');
 for (const dir of ['src/client', 'src/shared', 'icons', 'styles']) on(resolve(root, dir), 'site');
 on(resolve(root, 'src/server'), 'server');
 on(resolve(root, 'server.ts'), 'server');
 on(resolve(root, 'docs'), 'server');
 on(resolve(root, 'examples'), 'site');
-console.log(`Watching ${mtrlRoot}/src, src/client, src/shared, src/server, server.ts, styles, icons, docs and examples. Live reload on port ${liveReloadPort}.`);
+console.log(`Watching ${localMaterial ? `${localMaterial}/dist` : mtrlSources ? `${mtrlRoot}/src` : 'npm\'s material (fixed)'}, src/client, src/shared, src/server, server.ts, styles, icons, docs and examples. Live reload on port ${liveReloadPort}.`);
 
 schedule('site');
 

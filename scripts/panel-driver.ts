@@ -19,17 +19,25 @@ export async function openSettings(page: Page): Promise<void> {
   await page.locator('#configuration').waitFor({ state: 'attached' });
   // The playground sits below the page's hero and tabs: bring it into view at once (the
   // site scrolls smoothly, which keeps an element moving while a click waits for it).
-  await page.evaluate(() => document.querySelector('.playground')?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.evaluate(() => document.querySelector('.playground.playground--material')?.scrollIntoView({ block: 'start', behavior: 'instant' }));
   const toggle = page.locator('#settings-toggle');
   if (!await toggle.count()) return;
   // After a client navigation the page's script may not have wired the button yet: press
   // again until the sheet is open.
   for (let attempt = 0; attempt < 20; attempt++) {
-    if (await page.locator('.playground[data-settings-open]').count()) return;
+    if (await page.locator('.playground.playground--material[data-settings-open]').count()) return;
     if (attempt % 4 === 0) await toggle.click();
     await page.waitForTimeout(100);
   }
-  await page.locator('.playground[data-settings-open]').waitFor();
+  await page.locator('.playground.playground--material[data-settings-open]').waitFor();
+}
+
+/** Selects the component playground's view without toggling an already selected view off. */
+export async function showCode(page: Page, code: boolean): Promise<void> {
+  const toggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+  if (await toggle.getAttribute('aria-pressed') !== String(code)) await toggle.click();
+  await page.locator(code ? '#code-panel' : '#live-panel').waitFor();
+  if (await toggle.getAttribute('aria-pressed') !== String(code)) throw new Error('Code toggle did not select the requested playground view');
 }
 
 /** The select element (material or native) carrying `name`, or null. */
@@ -301,7 +309,7 @@ export async function slide(page: Page, name: string, value: string): Promise<vo
   await inPanel(page, `input[name="${name}"]`).fill(value);
 }
 
-/** A wide, tall playground fits the window. A short window uses document scrolling. */
+/** A tall playground fits the window; its last configuration row remains reachable at every width. */
 export async function checkPlaygroundScroll(page: Page, label: string, scroll: 'fit' | 'page'): Promise<void> {
   const metrics = await page.evaluate(() => {
     const root = document.documentElement;
@@ -309,7 +317,7 @@ export async function checkPlaygroundScroll(page: Page, label: string, scroll: '
     const body = form.querySelector('.configuration-body')!;
     return {
       // The playground itself fits the window; the page may continue below it (previous and next).
-      width: innerWidth, height: innerHeight, scrollWidth: root.scrollWidth, playgroundHeight: Math.round(document.querySelector('.playground')!.getBoundingClientRect().height),
+      width: innerWidth, height: innerHeight, scrollWidth: root.scrollWidth, playgroundHeight: Math.round(document.querySelector('.playground.playground--material')!.getBoundingClientRect().height),
       formOverflow: getComputedStyle(form).overflowY, bodyOverflow: getComputedStyle(body).overflowY,
     };
   });
@@ -319,8 +327,11 @@ export async function checkPlaygroundScroll(page: Page, label: string, scroll: '
     if (metrics.playgroundHeight > metrics.height + 1) throw new Error(`${label}: playground does not fit the tall window: ${JSON.stringify(metrics)}`);
     return;
   }
-  if (metrics.formOverflow !== 'visible' || metrics.bodyOverflow !== 'visible') {
-    throw new Error(`${label}: configuration has its own scroll in a short or narrow window: ${JSON.stringify(metrics)}`);
+  // Wide layouts keep the settings inside the card and scroll its body. Below
+  // 840px the stacked controls grow with the document instead.
+  const nested = metrics.width >= 840;
+  if (metrics.formOverflow !== (nested ? 'clip' : 'visible') || metrics.bodyOverflow !== (nested ? 'auto' : 'visible')) {
+    throw new Error(`${label}: configuration uses the wrong scroll container: ${JSON.stringify(metrics)}`);
   }
   const last = inPanel(page, '.ui-row:visible').last();
   const reachable = await last.evaluate(element => {
@@ -329,7 +340,10 @@ export async function checkPlaygroundScroll(page: Page, label: string, scroll: '
     const bar = document.querySelector('.site-primary-bar')?.getBoundingClientRect();
     const bottom = bar?.height ? bar.top : innerHeight;
     const row = element.getBoundingClientRect();
-    return row.top >= header.bottom && row.bottom <= bottom + 1;
+    const body = element.closest('.configuration-body')!;
+    const scroller = body.getBoundingClientRect();
+    const inside = getComputedStyle(body).overflowY !== 'auto' || row.top >= scroller.top && row.bottom <= scroller.bottom + 1;
+    return inside && row.top >= header.bottom && row.bottom <= bottom + 1;
   });
   if (!reachable) throw new Error(`${label}: the final configuration row is obscured`);
 }

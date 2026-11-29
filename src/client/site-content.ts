@@ -2,19 +2,34 @@ import { containsFocus, currentFocus, initSiteNavigation } from './site-navigati
 import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
 import { drawWaves } from './hero-waves';
+import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
+import { symbols } from '../shared/icons';
+import { mountSuccessColor } from './success-color';
+import { createCodeCopy } from './components/code-copy';
+import { rootFramework } from './components/playground/adapters';
+const tabComponents = new WeakMap<HTMLElement, NavigationTabsComponent>();
+const playgrounds = new WeakMap<HTMLElement, { destroy(): void }>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
   // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
   for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) drawWaves(tile);
   // A component's tab bar sticks under the header; stuck, it narrows (site.css).
-  const tabBar = content.querySelector<HTMLElement>('.component-tabs');
+  const tabBar = content.querySelector<HTMLElement>('.navigation-tabs');
   if (tabBar) {
+    // A tab switch keeps the bar (client-navigation), so its component, and a ripple still spreading, stay;
+    // it goes once the bar has left the page.
+    const navigationTabs = tabComponents.get(tabBar) ?? createNavigationTabs({ element: tabBar });
+    tabComponents.set(tabBar, navigationTabs);
+    life.add(() => requestAnimationFrame(() => { if (!tabBar.isConnected) { navigationTabs.destroy(); tabComponents.delete(tabBar); } }));
     let frame = 0;
     const mark = () => {
       frame = 0;
       const top = parseFloat(getComputedStyle(tabBar).top) || 0;
-      const stuck = tabBar.getBoundingClientRect().top <= top + 0.5 && scrollY > 0;
+      // It narrows only once the page scrolls on past the point where it sticks (the owner, 2026-11-27): a tab
+      // switch that lands the bar there (client-navigation's keepTabs) leaves it full width.
+      const hero = content.querySelector<HTMLElement>('.component-hero');
+      const stuck = hero ? hero.getBoundingClientRect().bottom + 8 < top - 1 : tabBar.getBoundingClientRect().top <= top + 0.5 && scrollY > 0;
       tabBar.toggleAttribute('data-stuck', stuck);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(mark); };
@@ -130,14 +145,66 @@ registerPage('site-content', (content, life) => {
     });
   }
 
+  // Every code block has a copy button (components/code-copy). The install blocks keep their own Copy; a
+  // property block's code view has its own (components/playground).
+  const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command, .playground__source)');
+  if (codeBlocks.length || content.querySelector('.playground__source')) mountSuccessColor(life);
+  for (const pre of codeBlocks) {
+    if (pre.parentElement?.classList.contains('code-block')) continue;
+    const block = document.createElement('div');
+    block.className = 'code-block';
+    pre.before(block);
+    block.append(pre);
+    const copy = createCodeCopy({ text: () => pre.textContent ?? '', size: 'xs' });
+    block.append(copy.element);
+    life.add(() => copy.destroy());
+  }
+
+  // The home page's code: a small copy button at the top. The Compatible box shows one snippet of six (its tiles
+  // choose), so it copies the one shown.
+  for (const box of content.querySelectorAll<HTMLElement>('.shaking__code:not(.compat__snippet), .compat__code')) {
+    if (box.closest('.code-block') || box.querySelector(':scope > .code-block__copy')) continue;
+    let host = box;
+    if (box.localName === 'pre') { host = document.createElement('div'); box.before(host); host.append(box); }
+    host.classList.add('code-block', 'code-block--home');
+    const shown = () => [...host.querySelectorAll<HTMLElement>('pre')].find(pre => getComputedStyle(pre).visibility !== 'hidden');
+    const copy = createCodeCopy({ text: () => shown()?.textContent ?? '', size: 'xs' });
+    host.append(copy.element);
+    life.add(() => copy.destroy());
+    mountSuccessColor(life);
+  }
+
+  // The home page's framework tiles share the site's framework choice (docs, examples, playgrounds): they show the
+  // one saved, and a tile chosen is saved for every page.
+  const compatRadios = [...content.querySelectorAll<HTMLInputElement>('.compat__radio')];
+  if (compatRadios.length) {
+    const framework = rootFramework('md3-example-framework');
+    const saved = compatRadios.find(radio => radio.value === framework.get());
+    if (saved) saved.checked = true;
+    for (const radio of compatRadios) life.events(radio).addEventListener('change', () => { if (radio.checked) framework.set(radio.value); });
+  }
+
+  // The Overview's property blocks (components/playground): their icon buttons, code view and own mode.
+  const blocks = content.querySelectorAll<HTMLElement>('.playground:not(.playground--material)');
+  if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
+    if (!life.active) return;
+    for (const element of blocks) {
+      // A tab switch keeps the header and its figure (client-navigation): its block stays too, as the tab bar's.
+      const block = playgrounds.get(element) ?? createPlayground(sitePlayground(element));
+      playgrounds.set(element, block);
+      life.add(() => requestAnimationFrame(() => { if (!element.isConnected) { block.destroy(); playgrounds.delete(element); } }));
+    }
+  });
+
   // Copy the command shown for the reader's package manager.
   for (const copy of content.querySelectorAll<HTMLButtonElement>('.doc-install__copy')) {
     life.events(copy).addEventListener('click', async () => {
-      const shown = [...copy.closest('.doc-install')!.querySelectorAll<HTMLElement>('.doc-install__command')].find(command => getComputedStyle(command).display !== 'none');
+      const shown = [...copy.closest('.doc-install')!.querySelectorAll<HTMLElement>('.doc-install__command')].find(command => command.getClientRects().length > 0);
       copy.textContent = shown && await copyText(shown.textContent!.trim()) ? 'Copied' : 'Copy failed';
       life.timeout(() => { copy.textContent = 'Copy'; }, 1600);
     });
   }
 
+  if (content.querySelector('.hero__release')) void import('./home-release').then(() => { if (life.active) mountPage('home-release'); });
   if (content.querySelector('.docs-frameworks')) void import('./docs-frameworks').then(() => { if (life.active) mountPage('docs-frameworks'); });
 });

@@ -87,22 +87,25 @@ describe('scoped tokens', () => {
 });
 
 describe('the Add-ons catalog', () => {
-  test('Avatar has a server-rendered card, playground and documentation', async () => {
+  test('Avatar has a server-rendered card, and the component pages: Overview, Playground and Develop', async () => {
     const overview = await get('/addons/');
     expect(overview).toContain('<h1>Add-ons</h1>');
     expect(overview).toContain('href="/addons/avatar/"');
     expect(overview).toContain('<m-avatar ');
     const detail = await get('/addons/avatar/');
     expect(detail).toContain('<h1>Avatar</h1>');
-    expect(detail).toContain('src="/preview/avatar/"');
-    expect(detail).toContain('href="/docs/addons/avatar/"');
+    // An add-on's pages are a component's (the owner, 2026-11-27): the header and tabs, the playground on its tab.
+    expect(detail).toContain('class="navigation-tabs"');
+    expect(detail).toContain('href="/addons/avatar/develop/"');
+    expect(await get('/addons/avatar/playground/')).toContain('src="/preview/avatar/"');
     if (showcasePublic) {
       expect(detail).toContain('href="/showcase/email/"');
       expect(detail).toContain('href="/showcase/settings/"');
     }
     // A hidden section's pages answer for review and are marked noindex.
     if (!addonsPublic) expect(detail).toContain('<meta name="robots" content="noindex" />');
-    expect(await get('/docs/addons/avatar/')).toContain('href="/addons/avatar/"');
+    expect(await get('/addons/avatar/develop/')).toContain('href="/addons/avatar/"');
+    expect((await handleRequest(new Request('http://md3.test/docs/addons/avatar/'))).headers.get('Location')).toBe('/addons/avatar/develop/');
     expect((await handleRequest(new Request('http://md3.test/components/avatar/'))).status).toBe(404);
   });
 });

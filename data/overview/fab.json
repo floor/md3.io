@@ -1,0 +1,164 @@
+{
+  "component": "fab",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 380
+    },
+    "name": "album's FAB",
+    "content": {
+      "template": "album-app",
+      "elements": [
+        {
+          "id": "add",
+          "icon": "addAPhoto",
+          "ariaLabel": "Add a photo",
+          "size": "medium"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 260
+    },
+    "name": "notes' FAB",
+    "content": {
+      "template": "list-app",
+      "scene": "Notes",
+      "rows": [
+        [
+          "Shopping list",
+          "Milk, eggs, bread"
+        ],
+        [
+          "Trip",
+          "Book the train"
+        ],
+        [
+          "Ideas",
+          "A garden bench"
+        ]
+      ],
+      "elements": [
+        {
+          "id": "new",
+          "icon": "add",
+          "ariaLabel": "New note"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Its colour style: a container colour, or the colour itself.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "primary-container",
+          "name": "Primary Container",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "primary-container"
+          }
+        },
+        {
+          "label": "secondary-container",
+          "name": "Secondary Container",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "secondary-container"
+          }
+        },
+        {
+          "label": "tertiary-container",
+          "name": "Tertiary Container",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "tertiary-container"
+          }
+        },
+        {
+          "label": "primary",
+          "name": "Primary",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "primary"
+          }
+        },
+        {
+          "label": "secondary",
+          "name": "Secondary",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "secondary"
+          }
+        },
+        {
+          "label": "tertiary",
+          "name": "Tertiary",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "tertiary"
+          }
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "Default, medium or large: the container, the icon and the corner.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "default",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "size": "default"
+          }
+        },
+        {
+          "label": "medium",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "size": "medium"
+          }
+        },
+        {
+          "label": "large",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "size": "large"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,23 +6,30 @@ import { materialTokens } from './playground-panel';
 
 const root = resolve(import.meta.dir, '../..');
 const style = (name: string) => resolve(root, 'styles', `${name}.css`);
-const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax'] as const;
+// mtrl-ripple: material's ripple, from its base sheet, once for every page (mtrlRipple).
+const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax', 'mtrl-ripple'] as const;
 // The overview cards' actions are material's buttons (links with its button classes).
 const catalog = [...shell, 'site', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button', 'mtrl:menu', 'component:playground'] as const;
 
 export const stylesheetBundles = {
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
   // The home's calls to action are material's buttons (links with its button classes).
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
-  home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:card'],
+  home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:card'],
   // Docs, a component playground, and every other page: the shell, without the homepage.
-  page: [...shell, 'site', 'search'],
+  page: [...shell, 'site', 'search', 'mtrl:icon-button'],
+  // The specs matrix (src/server/specs.ts).
+  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': materialPanel,
-  'component-tab': [...shell, 'site', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'],
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground'],
+  // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'addons:styles'],
+  // A component's specs matrix: the component pages' layout, with the matrix's sheet.
+  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
@@ -45,6 +52,15 @@ export type StylesheetBundle = keyof typeof stylesheetBundles;
  * base layer, scoped to the embedded apps and the popups they put on <body>. Colour comes
  * from the theme the app shows.
  */
+/** material's ripple alone (its container, its wave, the keyframes and the reduced-motion rule), from base.css. */
+export function mtrlRipple(css = readFileSync(resolve(root, 'node_modules/material/dist/styles/base.css'), 'utf8')): string {
+  const start = css.indexOf('.mtrl-ripple{');
+  const end = css.indexOf('}}', css.indexOf('@keyframes mtrl-ripple-expand')) + 2;
+  const reduced = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\.mtrl-ripple-wave\.active\{[^}]*\}\s*\.mtrl-ripple-wave\{[^}]*\}\}/)?.[0] ?? '';
+  if (start < 0 || end < 2) throw new Error('mtrl base.css: ripple not found');
+  return `${css.slice(start, end)}\n${reduced}`;
+}
+
 export function mtrlTokens(css = readFileSync(resolve(root, 'node_modules/material/dist/styles/base.css'), 'utf8')): string {
   const start = css.indexOf(':root{--mtrl-ref-typeface');
   const ripple = css.indexOf('.mtrl-ripple{');
@@ -57,7 +73,9 @@ export function mtrlTokens(css = readFileSync(resolve(root, 'node_modules/materi
 const fileFor = (name: string) => name === 'preupgrade'
   ? resolve(root, 'node_modules/material/dist/elements/preupgrade.css')
   : name.startsWith('mtrl:') ? resolve(root, 'node_modules/material/dist/styles', `${name.slice(5)}.css`)
+  : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
+  : name.startsWith('component:') ? resolve(root, 'src/client/components', name.slice(10), `${name.slice(10)}.css`)
   : style(name);
 
 type Token = { kind: 'raw' | 'string' | 'space' | 'keep'; value: string };
@@ -161,6 +179,7 @@ export function minifyCss(css: string): string {
 export function bundleCss(name: StylesheetBundle): string {
   const css = stylesheetBundles[name].map(file => {
     if (file === 'mtrl-tokens') return mtrlTokens();
+    if (file === 'mtrl-ripple') return mtrlRipple();
     return readFileSync(fileFor(file), 'utf8');
   }).join('\n')
     // material's scoped baseline tokens for the header's buttons and a component page's

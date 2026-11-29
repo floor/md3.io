@@ -5,6 +5,8 @@
 import 'material/elements/css/tabs';
 import createTabs from 'material/components/tabs';
 import { symbols } from '../../shared/icons';
+import { defineTabs } from 'material/elements';
+import { glanceLists } from './glance';
 import { surface } from './surface';
 
 const destinations = [['inbox', 'Inbox', symbols.inbox], ['favorites', 'Favorites', symbols.heart], ['sent', 'Sent', symbols.send]] as const;
@@ -14,13 +16,13 @@ const tabs = (config: Record<string, unknown>) => () => createTabs({
   tabs: destinations.map(([value, text, icon]) => ({ value, text, ...(config.icons === false ? {} : { icon }), state: value === 'inbox' ? 'active' : undefined })),
   ...(config.variant ? { variant: config.variant as 'primary' | 'secondary' } : {}),
 });
-/** The Overview's property sections: `md3-catalog-tabs-<property>-<value>` (component-properties.ts). */
-const TABS_PROPERTIES: Record<string, Record<string, unknown>> = {
-  'variant-primary': { variant: 'primary' }, 'variant-secondary': { variant: 'secondary' },
-  'icons-on': {}, 'icons-off': { icons: false },
-};
 
-export const define = (): void => {
+export const define = (visual?: Element): void | (() => void) => {
   surface('md3-catalog-tabs', ['badge', 'progress', 'button', 'tabs'], tabs({}));
-  for (const [suffix, config] of Object.entries(TABS_PROPERTIES)) surface(`md3-catalog-tabs-${suffix}`, ['badge', 'progress', 'button', 'tabs'], tabs(config));
+  // The Overview's playgrounds: the element itself.
+  defineTabs();
+  // A figure's scene may hold one.
+  if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
+  if (visual?.querySelector('m-top-app-bar')) void import('./app-bar').then(scene => scene.define());
+  return glanceLists(visual);
 };

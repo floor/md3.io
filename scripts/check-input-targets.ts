@@ -6,9 +6,16 @@ import * as panel from './panel-driver';
 
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const targetSize = 48;
+/** A dense drawer's section toggle: 48 wide, as tall as its 36dp row, so it takes no tap from the next row (the owner, 2026-11-29). */
+const denseToggleHeight = 36;
 
 export async function checkTargets(targets: Locator, description: string, allowEmpty = false) {
   if (!allowEmpty) await targets.first().waitFor();
+  // Hit testing needs the drawer to have finished moving into view.
+  const disclosures = targets.and(targets.page().locator('m-drawer[dense] [part~="item-toggle"]'));
+  for (const disclosure of await disclosures.all()) {
+    if (await disclosure.isVisible()) await disclosure.scrollIntoViewIfNeeded();
+  }
   const targetBoxes = await targets.evaluateAll((nodes, layout) => nodes.flatMap(node => {
     if (node.matches(':disabled, [aria-disabled="true"]') || layout && node.matches('[type="file"], [tabindex="-1"][aria-hidden="true"]')) return [];
     // Follow the hosts when checking whether a shadow control is in a demo or
@@ -25,6 +32,36 @@ export async function checkTargets(targets: Locator, description: string, allowE
       && !node.matches('.mtrl-switch__input') ? node.labels?.[0] : null;
     const target = field ?? label ?? node;
     const bounds = target.getBoundingClientRect();
+    const root = target.getRootNode();
+    if (target.matches('[part~="item-toggle"]') && root instanceof ShadowRoot && root.host.matches('m-drawer[dense]')) {
+      // The round disclosure is smaller than its hit area. Test real points,
+      // including nested shadow roots, rather than trusting its CSS outset.
+      const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+      const containsPoint = (px: number, py: number) => {
+        let hit = document.elementFromPoint(px, py);
+        while (hit?.shadowRoot) {
+          const inner = hit.shadowRoot.elementFromPoint(px, py);
+          if (!inner || inner === hit) break;
+          hit = inner;
+        }
+        return !!hit && (hit === target || target.contains(hit));
+      };
+      const span = (horizontal: boolean) => {
+        if (!containsPoint(x, y)) return 0;
+        let total = 0;
+        for (const direction of [-1, 1]) {
+          let inside = 0, outside = 64;
+          for (let attempt = 0; attempt < 14; attempt++) {
+            const distance = (inside + outside) / 2;
+            if (containsPoint(x + (horizontal ? direction * distance : 0), y + (horizontal ? 0 : direction * distance))) inside = distance;
+            else outside = distance;
+          }
+          total += inside;
+        }
+        return total;
+      };
+      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName, denseToggle: true }];
+    }
     const hitPart = target.matches('.mtrl-chip__action') ? '::before'
       : target.matches('.component-card h3 a, .doc-card h3 a, .mtrl-button, .mtrl-icon-button, .site-icon-button, .mtrl-drawer__item, .mtrl-menu__item, .mtrl-select, [part~="field"], .mtrl-slider__container, [part~="toggle-type"], [part~="cancel"], [part~="confirm"], .mtrl-text-field__trailing-icon')
         ? '::after' : null;
@@ -34,11 +71,12 @@ export async function checkTargets(targets: Locator, description: string, allowE
       width: Math.max(bounds.width, expanded ? parseFloat(hit.width) || 0 : 0),
       height: Math.max(bounds.height, expanded ? parseFloat(hit.height) || 0 : 0),
       name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName,
+      denseToggle: false,
     }];
   }), allowEmpty);
   assert(allowEmpty || targetBoxes.length > 0, `${description}: no visible controls`);
-  const undersized = targetBoxes.filter(({ width, height }) => width < targetSize - 0.1 || height < targetSize - 0.1);
-  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48 × 48px`);
+  const undersized = targetBoxes.filter(({ width, height, denseToggle }) => width < targetSize - 0.1 || height < (denseToggle ? denseToggleHeight : targetSize) - 0.1);
+  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48 × 48px (a dense drawer's toggle, 48 × 36px)`);
 }
 
 async function edge(page: Page, target: Locator, input: 'touch' | 'pointer', side: 'left' | 'right' | 'top' | 'top-right' = 'top') {
@@ -187,14 +225,16 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await web.press('Space');
       await page.waitForFunction(() => String((document.querySelector('m-chips.framework-chips') as HTMLElement & { value?: string })?.value) === 'html');
 
-      const tabs = page.getByRole('tablist', { name: 'Playground view' });
-      await checkTargets(tabs.getByRole('tab'), `${width}px preview tabs`);
-      const liveTab = tabs.getByRole('tab', { name: 'Preview', exact: true });
-      await tabs.getByRole('tab', { name: 'Code', exact: true }).press('ArrowLeft');
-      assert(await liveTab.evaluate(node => (node.getRootNode() as ShadowRoot).activeElement === node), 'ArrowLeft moves focus to the live tab');
-      await liveTab.press('Enter');
-      await page.getByRole('tabpanel', { name: 'Preview', exact: true }).waitFor();
+      // The tab pair was replaced by one Code toggle: retain hit-size and keyboard checks.
+      const codeToggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+      await checkTargets(codeToggle, `${width}px Code toggle`);
+      await codeToggle.press('Enter');
+      await page.getByRole('region', { name: 'Code', exact: true }).waitFor();
+      assert.equal(await codeToggle.getAttribute('aria-pressed'), 'true', 'Enter opens code');
       await checkTargets(page.getByRole('button', { name: 'Copy code', exact: true }), `${width}px copy control`);
+      await codeToggle.press('Space');
+      await page.getByRole('region', { name: 'Preview', exact: true }).waitFor();
+      assert.equal(await codeToggle.getAttribute('aria-pressed'), 'false', 'Space returns to preview');
 
       const config = page.locator('#configuration');
       const text = config.getByRole('textbox', { name: 'Text', exact: true });

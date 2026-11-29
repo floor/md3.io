@@ -1,0 +1,214 @@
+{
+  "component": "progress",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "upload's progress",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Uploading 3 photos",
+        "subhead": "Saturday at the lake",
+        "actions": [
+          [
+            "text",
+            "Cancel"
+          ],
+          [
+            "tonal",
+            "Hide"
+          ]
+        ]
+      },
+      "value": 60,
+      "shape": "wavy",
+      "thickness": "thick",
+      "ariaLabel": "Uploading 3 photos"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "download's progress",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Lisbon, offline map",
+        "subhead": "86 of 120 MB",
+        "actions": [
+          [
+            "tonal",
+            "Stop"
+          ]
+        ]
+      },
+      "value": 72,
+      "showLabel": true,
+      "ariaLabel": "Downloading the map"
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "A line, or a circle.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "linear",
+          "content": {
+            "template": "field",
+            "variant": "linear",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "circular",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shape",
+      "title": "Shape",
+      "text": "A flat or a wavy active indicator.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "flat",
+          "name": "Flat line",
+          "content": {
+            "template": "field",
+            "shape": "flat",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "wavy",
+          "name": "Wavy line",
+          "content": {
+            "template": "field",
+            "shape": "wavy",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "flat-circle",
+          "name": "Flat circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "shape": "flat",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "wavy-circle",
+          "name": "Wavy circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "shape": "wavy",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        }
+      ]
+    },
+    {
+      "key": "thickness",
+      "title": "Thickness",
+      "text": "Thin (4px) or thick (8px).",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "thin",
+          "content": {
+            "template": "field",
+            "thickness": "thin",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "thick",
+          "content": {
+            "template": "field",
+            "thickness": "thick",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        }
+      ]
+    },
+    {
+      "key": "indeterminate",
+      "title": "Type",
+      "text": "A value from 0 to the maximum, or activity without a value.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "determinate",
+          "name": "Determinate, at 60%",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "indeterminate",
+          "name": "Indeterminate",
+          "content": {
+            "template": "field",
+            "indeterminate": true,
+            "ariaLabel": "Progress"
+          }
+        }
+      ]
+    },
+    {
+      "key": "label",
+      "title": "Percentage",
+      "text": "The value can be shown as a percentage beside the indicator.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Without the percentage",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "on",
+          "name": "With the percentage",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "showLabel": true
+          }
+        }
+      ]
+    }
+  ]
+}

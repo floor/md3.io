@@ -1,0 +1,357 @@
+{
+  "component": "chips",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "message's chips",
+    "content": {
+      "template": "message",
+      "elements": [
+        {
+          "id": "to",
+          "ariaLabel": "To",
+          "chips": [
+            {
+              "label": "Ada Vale",
+              "value": "ada-vale",
+              "type": "input",
+              "leadingIcon": "person",
+              "removeLabel": "Remove Ada Vale"
+            },
+            {
+              "label": "Sam Holt",
+              "value": "sam-holt",
+              "type": "input",
+              "leadingIcon": "person",
+              "removeLabel": "Remove Sam Holt"
+            }
+          ]
+        },
+        {
+          "id": "replies",
+          "ariaLabel": "Quick replies",
+          "chips": [
+            {
+              "label": "Nine works",
+              "value": "nine-works",
+              "type": "suggestion"
+            },
+            {
+              "label": "Make it ten",
+              "value": "make-it-ten",
+              "type": "suggestion"
+            },
+            {
+              "label": "I will drive",
+              "value": "i-will-drive",
+              "type": "suggestion"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "restaurant's filters",
+    "content": {
+      "template": "restaurants",
+      "elements": [
+        {
+          "id": "filters",
+          "ariaLabel": "Filters",
+          "multiSelect": true,
+          "chips": [
+            {
+              "label": "Open now",
+              "value": "open-now",
+              "type": "filter",
+              "selected": true
+            },
+            {
+              "label": "Terrace",
+              "value": "terrace",
+              "type": "filter"
+            },
+            {
+              "label": "Vegetarian",
+              "value": "vegetarian",
+              "type": "filter",
+              "selected": true
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "ariaLabel": "Actions",
+          "chips": [
+            {
+              "label": "Book a table",
+              "value": "book-a-table",
+              "type": "assist",
+              "leadingIcon": "calendarToday"
+            },
+            {
+              "label": "Share",
+              "value": "share",
+              "type": "assist",
+              "leadingIcon": "share"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "type",
+      "title": "Type",
+      "text": "Assist chips start an action; filter chips narrow content; input chips hold what a person entered; suggestion chips offer what they might want.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "assist",
+          "name": "Assist",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Event",
+            "chips": [
+              {
+                "label": "Add to calendar",
+                "value": "add-to-calendar",
+                "type": "assist",
+                "leadingIcon": "calendarToday"
+              },
+              {
+                "label": "Share",
+                "value": "share",
+                "type": "assist",
+                "leadingIcon": "share"
+              }
+            ]
+          }
+        },
+        {
+          "label": "filter",
+          "name": "Filter",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Filters",
+            "multiSelect": true,
+            "chips": [
+              {
+                "label": "Open now",
+                "value": "open-now",
+                "type": "filter",
+                "selected": true
+              },
+              {
+                "label": "Terrace",
+                "value": "terrace",
+                "type": "filter"
+              }
+            ]
+          }
+        },
+        {
+          "label": "input",
+          "name": "Input",
+          "content": {
+            "template": "field",
+            "ariaLabel": "People",
+            "chips": [
+              {
+                "label": "Ada Vale",
+                "value": "ada-vale",
+                "type": "input",
+                "leadingIcon": "person",
+                "removeLabel": "Remove Ada Vale"
+              },
+              {
+                "label": "Sam Holt",
+                "value": "sam-holt",
+                "type": "input",
+                "leadingIcon": "person",
+                "removeLabel": "Remove Sam Holt"
+              }
+            ]
+          }
+        },
+        {
+          "label": "suggestion",
+          "name": "Suggestion",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Suggestions",
+            "chips": [
+              {
+                "label": "Tonight",
+                "value": "tonight",
+                "type": "suggestion"
+              },
+              {
+                "label": "Near me",
+                "value": "near-me",
+                "type": "suggestion"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "elevated",
+      "title": "Elevation",
+      "text": "Flat, with an outline; or elevated, where the chip sits over an image or a busy surface.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "flat",
+          "name": "Flat",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Share",
+            "chips": [
+              {
+                "label": "Share",
+                "value": "share",
+                "type": "assist",
+                "leadingIcon": "share"
+              }
+            ]
+          }
+        },
+        {
+          "label": "elevated",
+          "name": "Elevated",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Share",
+            "chips": [
+              {
+                "label": "Share",
+                "value": "share",
+                "type": "assist",
+                "leadingIcon": "share",
+                "elevated": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "selection",
+      "title": "Selection",
+      "text": "Filter chips: one choice at a time, or several.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "single",
+          "name": "Single",
+          "content": {
+            "template": "field",
+            "ariaLabel": "When",
+            "multiSelect": false,
+            "chips": [
+              {
+                "label": "Today",
+                "value": "today",
+                "type": "filter",
+                "selected": true
+              },
+              {
+                "label": "Tomorrow",
+                "value": "tomorrow",
+                "type": "filter"
+              },
+              {
+                "label": "This week",
+                "value": "this-week",
+                "type": "filter"
+              }
+            ]
+          }
+        },
+        {
+          "label": "multiple",
+          "name": "Multiple",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Filters",
+            "multiSelect": true,
+            "chips": [
+              {
+                "label": "Vegetarian",
+                "value": "vegetarian",
+                "type": "filter",
+                "selected": true
+              },
+              {
+                "label": "Terrace",
+                "value": "terrace",
+                "type": "filter",
+                "selected": true
+              },
+              {
+                "label": "Open now",
+                "value": "open-now",
+                "type": "filter"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "title": "Disabled",
+      "text": "Disabled, a chip stays visible but takes no input.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "enabled",
+          "name": "Enabled",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Filters",
+            "multiSelect": true,
+            "chips": [
+              {
+                "label": "Terrace",
+                "value": "terrace",
+                "type": "filter"
+              }
+            ]
+          }
+        },
+        {
+          "label": "disabled",
+          "name": "Disabled",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Filters",
+            "multiSelect": true,
+            "chips": [
+              {
+                "label": "Terrace",
+                "value": "terrace",
+                "type": "filter",
+                "disabled": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

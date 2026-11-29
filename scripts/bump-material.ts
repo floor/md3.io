@@ -1,7 +1,7 @@
 // A material bump, start to push-ready (decided 2026-11-27): bun run bump:material [version]
 //
 //   1. refuses while the last nightly browser suite failed (scripts/nightly-browser.ts)
-//   2. installs material at the version (npm's latest when none is given)
+//   2. installs material at the version (npm's next when none is given: md3.io runs on it, the owner, 2026-11-29)
 //   3. resyncs the sizes and pins the theme generator fixture from that version's tag
 //   4. builds, then runs typecheck, the unit tests, docs:check and the targeted browser checks
 //
@@ -33,8 +33,8 @@ if (nightly && !nightly.ok) {
 if (!nightly) console.warn('bump: no nightly browser result yet; going on.');
 else if (Date.now() - Date.parse(nightly.at) > 36 * 3600_000) console.warn(`bump: the last nightly browser result is from ${nightly.at}; is md3.io-nightly running?`);
 
-const version = process.argv[2] ?? (JSON.parse(await text('https://registry.npmjs.org/material/latest')) as { version: string }).version;
-if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`bump: ${version} is not a version`);
+const version = process.argv[2] ?? (JSON.parse(await text('https://registry.npmjs.org/material/next')) as { version: string }).version;
+if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) throw new Error(`bump: ${version} is not a version`);
 console.log(`bump: material ${version}`);
 
 run('bun', 'add', `material@${version}`);
