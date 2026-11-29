@@ -346,8 +346,8 @@ function createCopy(config: ResolvedPlaygroundConfig, text: () => string) {
 }
 
 /**
- * The code view's framework button: its icon the site framework's logo, material's menu of the frameworks'
- * logos (names for assistive technology). The choice is the page's (config.framework), so every code view
+ * The code view's framework button: its icon the site framework's logo, material's dense menu of the
+ * frameworks, logo and name. While it is open the block's buttons stay shown. The choice is the page's (config.framework), so every code view
  * follows.
  */
 export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
@@ -360,9 +360,10 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
   const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.buttonSize, class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
-  const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end' } as never);
-  // The menu may open outside the block: it carries the block's button size (playground.css) itself.
-  (menu as unknown as { element: HTMLElement }).element.style.setProperty('--playground-button-size', getComputedStyle(component.element).getPropertyValue('--playground-button-size') || '28px');
+  const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-end', dense: true } as never);
+  // The menu may open outside the block: the pointer leaves the block to reach it.
+  menu.on?.('open', () => component.element.setAttribute('data-playground-menu', ''));
+  menu.on?.('close', () => component.element.removeAttribute('data-playground-menu'));
   const show = () => {
     const id = current();
     button.icon.setIcon(logos.get(id)?.svg ?? '');
