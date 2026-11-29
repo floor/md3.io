@@ -196,6 +196,8 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
   }
   // The menu's own listeners, again on one rebuilt from edited code.
   const wire = () => {
+    // As material marks a left-end menu when it opens it (menu/features/position.js): it grows from its opener's side, up.
+    if (kind === 'fab') menu.element.classList.add('mtrl-menu--position-top');
     if (selected && entries.some(entry => 'id' in entry && entry.id === selected)) menu.setSelected(selected);
     if (selected) menu.on?.('select', onSelect);
     if (section) menu.on?.('select', onChoose);
@@ -235,7 +237,9 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
     const zoom = (host as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
     const rect = (node: Element) => { const r = node.getBoundingClientRect(); return { top: r.top / zoom, right: r.right / zoom, bottom: r.bottom / zoom, left: r.left / zoom }; };
     const button = rect(opener), box = rect(host);
-    if (kind === 'fab') Object.assign(element.style, { position: 'absolute', top: 'auto', left: 'auto', bottom: `${box.bottom - button.bottom}px`, right: `${box.right - button.left + 8}px` });
+    // An absolute offset starts inside the frame's border, a rect outside it.
+    const frameBorder = parseFloat(getComputedStyle(host).borderBottomWidth) || 0;
+    if (kind === 'fab') Object.assign(element.style, { position: 'absolute', top: 'auto', left: 'auto', bottom: `${box.bottom - frameBorder - button.bottom}px`, right: `${box.right - frameBorder - button.left + 8}px` });
     else Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto',
       ...(kind !== 'button' && kind !== 'format' ? { left: 'auto', right: `${box.right - button.right}px` } : { left: `${button.left - box.left}px`, right: 'auto' }) });
     if (inner && openFor) {
