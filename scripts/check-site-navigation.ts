@@ -164,7 +164,7 @@ try {
   const buttons = directory.getByRole('button', { name: 'Buttons', exact: true });
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'desktop client visit retains the open family');
   await buttons.click();
-  assert.equal(await buttons.getAttribute('aria-expanded'), 'false', 'the destination family starts collapsed');
+  assert.equal(await buttons.getAttribute('aria-expanded'), 'false', 'a click closes the family');
   await desk.locator('.component-card h3').getByRole('link', { name: 'Icon button', exact: true }).click();
   await desk.waitForURL(url('/components/icon-button/'));
   const current = directory.getByRole('link', { name: 'Icon button', exact: true });
