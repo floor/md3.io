@@ -255,6 +255,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   .property-note__figure:has(> .playground-group) { position: relative; height: 0; min-height: 100%; }
   .property-note__figure > .playground-group { height: 100%; grid-template-rows: minmax(0, 1fr); }
   .property-note__figure > .playground-group > .playground { height: 100%; box-sizing: border-box; overflow: hidden; padding-bottom: 24px; }
+  /* The FAB menu's is taller than its points (the owner, 2026-11-29): its menu opens whole inside it. */
+  .property-note__body:has(> .property-note__figure > .playground-group > .catalog-visual--fab-menu) { grid-auto-rows: minmax(304px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; left: 0; right: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
