@@ -35,28 +35,33 @@ try {
 
   const originalButton = await button.elementHandle();
   const previewHeight = (await page.locator('.preview-panel').boundingBox())!.height;
-  assert(await page.locator('.preview-heading > #copy-code').isVisible(), 'Live preview did not show Copy code in the preview heading');
-  await page.getByRole('tab', { name: 'Code', exact: true }).click();
-  assert(await page.getByRole('tabpanel', { name: 'Code', exact: true }).isVisible(), 'Code did not open in the playground');
+  const codeToggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+  const codePanel = page.getByRole('region', { name: 'Code', exact: true });
+  const copyCode = page.locator('#code-panel #copy-code');
+  // Copy belongs to code view now; the removed tabs/heading action are not controls to test.
+  assert(!await copyCode.isVisible(), 'Live preview exposed the code-only Copy action');
+  const switchView = async (code: boolean, keyboard = false) => {
+    if (keyboard) { await codeToggle.focus(); await codeToggle.press('Enter'); }
+    else await codeToggle.click();
+    await page.locator(code ? '#code-panel' : '#live-panel').waitFor();
+    assert(await codeToggle.getAttribute('aria-pressed') === String(code), 'Code toggle did not announce its selected view');
+  };
+  await switchView(true);
+  assert(await codePanel.isVisible(), 'Code did not open in the playground');
   assert(await page.locator('#generated-code .hljs-keyword').count() > 0 && await page.locator('#generated-code .hljs-string').count() > 0, 'JavaScript syntax highlighting is missing');
   const darkKeywordColor = await page.locator('#generated-code .hljs-keyword').first().evaluate(element => getComputedStyle(element).color);
-  // Copy code sits in the preview heading, material's xs button, in both views.
-  assert(await page.locator('.preview-heading > #copy-code').isVisible(), 'Code view did not show Copy code in the preview heading');
+  assert(await copyCode.isVisible(), 'Code view did not show its Copy action');
   assert(!await page.locator('#preview').isVisible(), 'Preview remains visible in code view');
   assert(Math.abs((await page.locator('.preview-panel').boundingBox())!.height - previewHeight) < 1, 'Switching views changes playground height');
-  await page.getByRole('tab', { name: 'Preview', exact: true }).focus();
-  await page.keyboard.press('Enter');
-  assert(await page.getByRole('tab', { name: 'Preview', exact: true }).getAttribute('aria-selected') === 'true', 'Keyboard tab switching failed');
-  // Copy code stays in the heading in Live preview too: copying needs no view switch.
-  assert(await page.locator('.preview-heading > #copy-code').isVisible(), 'Live preview lost Copy code from the heading');
+  await switchView(false, true);
+  assert(!await copyCode.isVisible(), 'Closing code left its Copy action visible');
   assert(await originalButton!.evaluate(node => node === node.ownerDocument.querySelector('button')), 'Switching views recreated the component');
-  await page.getByRole('tab', { name: 'Code', exact: true }).focus();
-  await page.keyboard.press('Enter');
+  await switchView(true, true);
   await panel.openSettings(page);
   await page.getByRole('textbox', { name: 'Text', exact: true }).fill('Code view update');
   assert((await page.locator('#generated-code').textContent())?.includes('Code view update'), 'Code view does not update with the configuration');
   await page.screenshot({ animations: 'disabled', path: `${output}/button-code-desktop.png`, fullPage: true });
-  await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+  await switchView(false);
   await preview.getByRole('button', { name: 'Code view update', exact: true }).waitFor();
   await page.getByRole('textbox', { name: 'Text', exact: true }).fill('<img src=x onerror=alert(1)>');
   assert((await page.locator('#generated-code').textContent())?.includes('<img src=x onerror=alert(1)>'), 'Highlighting changed literal code content');
@@ -98,7 +103,7 @@ try {
   assert(await preview.locator('html').getAttribute('data-theme-mode') === 'light', "The site's mode did not reach the preview");
   await page.locator('#theme-toggle').click();
   await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.themeMode === 'dark');
-  await page.getByRole('tab', { name: 'Code', exact: true }).click();
+  await switchView(true);
   await page.getByRole('button', { name: 'Copy code', exact: true }).click();
   await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -124,7 +129,7 @@ try {
     return document.documentElement.dataset.theme === 'ocean' && getComputedStyle(document.documentElement).backgroundColor === surface;
   });
   await page.screenshot({ animations: 'disabled', path: `${output}/button-configured.png`, fullPage: true });
-  await page.getByRole('tab', { name: 'Preview', exact: true }).click();
+  await switchView(false);
   // The pilot has no Reset: the Scenario select's Default is the way back.
   assert(await page.getByRole('button', { name: 'Reset', exact: true }).count() === 0, 'The material panel still shows Reset');
   await page.locator('#scenario').click();
@@ -571,7 +576,7 @@ try {
   await page.screenshot({ animations: 'disabled', path: `${output}/button-mobile.png`, fullPage: true });
   const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')].map(element => ({ tag: element.tagName, class: element.className, width: element.getBoundingClientRect().width, right: element.getBoundingClientRect().right })).filter(item => item.right > innerWidth + 1));
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Mobile page overflows horizontally: ${JSON.stringify(overflow)}`);
-  await page.getByRole('tab', { name: 'Code', exact: true }).click();
+  await switchView(true);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile code view overflows the page');
   await page.screenshot({ animations: 'disabled', path: `${output}/button-code-mobile.png`, fullPage: true });
   await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Docs', exact: true }).click();
@@ -579,12 +584,13 @@ try {
   await page.goto(base);
   await page.screenshot({ animations: 'disabled', path: `${output}/home-mobile.png`, fullPage: true });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile landing overflows');
-  // The privacy page: the footer links to it, on every page.
+  // The global footer now belongs to the home page only.
+  assert(await page.locator('.site-footer').count() === 1, 'The home page has the footer once');
   await page.locator('.site-footer').getByRole('link', { name: 'Privacy', exact: true }).click();
   await page.waitForURL(`${base}privacy/`);
   await page.getByRole('heading', { level: 1, name: 'Privacy', exact: true }).waitFor();
   await page.goto(`${base}components/button/playground/`);
-  assert(await page.locator('.site-footer').count() === 1, 'A component page has the footer once');
+  assert(await page.locator('.site-footer').count() === 0, 'A component page still has the removed global footer');
   assert(errors.length === 0, `Browser errors: ${errors.join('\n')}`);
   await checkPlaygroundLayout(context, base, output);
   await checkInputTargets(browser, base, output);

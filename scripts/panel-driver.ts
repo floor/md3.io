@@ -19,17 +19,25 @@ export async function openSettings(page: Page): Promise<void> {
   await page.locator('#configuration').waitFor({ state: 'attached' });
   // The playground sits below the page's hero and tabs: bring it into view at once (the
   // site scrolls smoothly, which keeps an element moving while a click waits for it).
-  await page.evaluate(() => document.querySelector('.playground')?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.evaluate(() => document.querySelector('.playground.playground--material')?.scrollIntoView({ block: 'start', behavior: 'instant' }));
   const toggle = page.locator('#settings-toggle');
   if (!await toggle.count()) return;
   // After a client navigation the page's script may not have wired the button yet: press
   // again until the sheet is open.
   for (let attempt = 0; attempt < 20; attempt++) {
-    if (await page.locator('.playground[data-settings-open]').count()) return;
+    if (await page.locator('.playground.playground--material[data-settings-open]').count()) return;
     if (attempt % 4 === 0) await toggle.click();
     await page.waitForTimeout(100);
   }
-  await page.locator('.playground[data-settings-open]').waitFor();
+  await page.locator('.playground.playground--material[data-settings-open]').waitFor();
+}
+
+/** Selects the component playground's view without toggling an already selected view off. */
+export async function showCode(page: Page, code: boolean): Promise<void> {
+  const toggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+  if (await toggle.getAttribute('aria-pressed') !== String(code)) await toggle.click();
+  await page.locator(code ? '#code-panel' : '#live-panel').waitFor();
+  if (await toggle.getAttribute('aria-pressed') !== String(code)) throw new Error('Code toggle did not select the requested playground view');
 }
 
 /** The select element (material or native) carrying `name`, or null. */
@@ -309,7 +317,7 @@ export async function checkPlaygroundScroll(page: Page, label: string, scroll: '
     const body = form.querySelector('.configuration-body')!;
     return {
       // The playground itself fits the window; the page may continue below it (previous and next).
-      width: innerWidth, height: innerHeight, scrollWidth: root.scrollWidth, playgroundHeight: Math.round(document.querySelector('.playground')!.getBoundingClientRect().height),
+      width: innerWidth, height: innerHeight, scrollWidth: root.scrollWidth, playgroundHeight: Math.round(document.querySelector('.playground.playground--material')!.getBoundingClientRect().height),
       formOverflow: getComputedStyle(form).overflowY, bodyOverflow: getComputedStyle(body).overflowY,
     };
   });

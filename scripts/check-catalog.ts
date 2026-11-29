@@ -342,7 +342,8 @@ try {
   await visual('tooltip').getByText('Photos upload in full quality', { exact: false }).waitFor();
   // The time picker card shows the picker itself: an hour on its dial is chosen in place.
   await visual('timepicker').scrollIntoViewIfNeeded();
-  await visual('timepicker').getByRole('option', { name: "3 o'clock", exact: true }).click();
+  await visual('timepicker').getByRole('option', { name: 'Hour 3 of 12', exact: true }).click();
+  await visual('timepicker').getByRole('radio', { name: "Select hour: 3 o'clock", exact: true }).waitFor();
   await staysOnOverview('timepicker');
   await openClose('bottom-sheet', 'Show bottom sheet',
     async () => { await page.getByText('Plan your visit').waitFor({ state: 'visible' }); },
@@ -580,9 +581,10 @@ try {
       assert(await detailPane.locator('a[aria-current="page"]').getAttribute('href') === '/addons/avatar/', 'Avatar is current in the detail drawer');
       await dismissSectionList(page);
     }
-    await page.frameLocator('#preview').getByText('Ada Lovelace', { exact: true }).waitFor();
-    assert(await page.locator('.device__bar').count() === 0, 'Add-on playgrounds have no device chooser, like component playgrounds');
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Add-on playground fits the viewport');
+    // Avatar opens its Overview now: its live example is in the hero, not an iframe.
+    await page.locator('.component-hero__scene m-avatar:defined').getByText('Ada Lovelace', { exact: true }).waitFor();
+    assert(await page.locator('.device__bar').count() === 0, 'Add-on overviews have no device chooser');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Add-on overview fits the viewport');
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ animations: 'disabled', path: `${addonCaptures}/avatar-${width}.png` });
   }

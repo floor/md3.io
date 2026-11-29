@@ -187,14 +187,16 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await web.press('Space');
       await page.waitForFunction(() => String((document.querySelector('m-chips.framework-chips') as HTMLElement & { value?: string })?.value) === 'html');
 
-      const tabs = page.getByRole('tablist', { name: 'Playground view' });
-      await checkTargets(tabs.getByRole('tab'), `${width}px preview tabs`);
-      const liveTab = tabs.getByRole('tab', { name: 'Preview', exact: true });
-      await tabs.getByRole('tab', { name: 'Code', exact: true }).press('ArrowLeft');
-      assert(await liveTab.evaluate(node => (node.getRootNode() as ShadowRoot).activeElement === node), 'ArrowLeft moves focus to the live tab');
-      await liveTab.press('Enter');
-      await page.getByRole('tabpanel', { name: 'Preview', exact: true }).waitFor();
+      // The tab pair was replaced by one Code toggle: retain hit-size and keyboard checks.
+      const codeToggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+      await checkTargets(codeToggle, `${width}px Code toggle`);
+      await codeToggle.press('Enter');
+      await page.getByRole('region', { name: 'Code', exact: true }).waitFor();
+      assert.equal(await codeToggle.getAttribute('aria-pressed'), 'true', 'Enter opens code');
       await checkTargets(page.getByRole('button', { name: 'Copy code', exact: true }), `${width}px copy control`);
+      await codeToggle.press('Space');
+      await page.getByRole('region', { name: 'Preview', exact: true }).waitFor();
+      assert.equal(await codeToggle.getAttribute('aria-pressed'), 'false', 'Space returns to preview');
 
       const config = page.locator('#configuration');
       const text = config.getByRole('textbox', { name: 'Text', exact: true });

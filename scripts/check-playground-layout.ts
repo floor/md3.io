@@ -33,8 +33,6 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
   const frame = page.frameLocator('#preview');
   const revealFrame = () => page.locator('#preview').evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const form = page.locator('#configuration');
-  const live = page.getByRole('tab', { name: 'Preview', exact: true });
-  const codeTab = page.getByRole('tab', { name: 'Code', exact: true });
   const copy = page.getByRole('button', { name: 'Copy code', exact: true });
   const code = page.locator('#generated-code');
   const longText = 'A longer button label to check keyboard focus and horizontally scrollable code';
@@ -51,7 +49,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           const rail = await page.locator('#site-primary-rail').boundingBox();
           assert(rail && Math.abs(rail.width - 96) < 1, `${label}: the collapsed rail must reserve 96px`);
         }
-        await live.click();
+        await panel.showCode(page, false);
         await panel.openSettings(page);
         const preview = page.locator('.preview-panel');
         const previewBox = await preview.boundingBox();
@@ -65,7 +63,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           assert(previewBox.x + previewBox.width <= formBox.x && Math.abs(formBox.y - previewBox.y) < 1, `${label}: the panes must sit side by side`);
           assert(previewBox.width >= 239 && formBox.width >= 288, `${label}: the panes are too narrow (${previewBox.width}/${formBox.width})`);
         }
-        assert(await page.locator('.framework-chips-row').count() === 1 && await page.locator('.preview-panel .framework-chips-row').count() === 0, `${label}: framework chips are not the one row under the heading`);
+        assert(await page.locator('.framework-chips-row').count() === 1 && await page.locator('.preview-heading .framework-chips-row').count() === 1, `${label}: framework chips are not the one row in the playground heading`);
         if (width === 840) {
           // The component list is the rail's drawer, over the page: nothing reserves room for it.
           assert(!await page.locator('main .component-list').isVisible(), `${label}: the page's own list takes room`);
@@ -81,7 +79,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
 
         await panel.chooseFramework(page, 'vanilla');
         await panel.chooseFramework(page, 'react');
-        await live.click();
+        await panel.showCode(page, false);
         const scenario = slug === 'button' ? 'save' : slug === 'datepicker' ? 'profile-form' : 'location-permission';
         await panel.chooseScenario(page, scenario);
         if (slug === 'button') {
@@ -143,7 +141,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         const iframe = await page.locator('#preview').elementHandle();
         const originalForm = await form.elementHandle();
         const state = await form.evaluate(element => JSON.stringify([...new FormData(element as HTMLFormElement)]));
-        await codeTab.click();
+        await panel.showCode(page, true);
         await copy.click();
         await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
         const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -159,13 +157,13 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         assert(await form.evaluate(element => JSON.stringify([...new FormData(element as HTMLFormElement)])) === state, `${label}: resize lost configuration`);
         assert(await page.locator('#code-panel').isVisible() && await code.textContent() === copied, `${label}: resize lost the selected view or framework`);
         await page.setViewportSize({ width, height });
-        await live.click();
+        await panel.showCode(page, false);
         await page.evaluate(() => scrollTo(0, 0));
         await page.screenshot({ animations: 'disabled', path: `${captures}/${slug}-${width}.png` });
       }
     }
-    // One framework chips row per page, never in the preview card. On a component's tabs it
-    // heads the content (beside the Overview's presentation, at the top right of Develop);
+    // One framework chips row per page: in the playground heading on Playground,
+    // at the top right of Develop;
     // on a Showcase example it sits under the title and description, 20px and 18px apart.
     for (const [label, path] of [['component', 'components/button/playground/'], ['develop', 'components/button/develop/'], ['showcase', 'showcase/settings/']] as const) {
       for (const width of [390, 1440]) {
@@ -180,9 +178,9 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           const intro = [...document.querySelectorAll('p')].find(p => p.getBoundingClientRect().bottom <= row.top + 1 && p.getBoundingClientRect().top > h1.top);
           let next = rowEl.nextElementSibling;
           while (next && next.getBoundingClientRect().height === 0) next = next.nextElementSibling;
-          return { count: rows.length, afterTitle: row.top >= h1.bottom, gap: intro ? Math.round(row.top - intro.getBoundingClientRect().bottom) : -1, below: next ? Math.round(next.getBoundingClientRect().top - row.bottom) : -1, inPreview: !!rowEl.closest('.preview-panel') };
+          return { count: rows.length, afterTitle: row.top >= h1.bottom, gap: intro ? Math.round(row.top - intro.getBoundingClientRect().bottom) : -1, below: next ? Math.round(next.getBoundingClientRect().top - row.bottom) : -1, inPreview: !!rowEl.closest('.preview-panel'), inHeading: !!rowEl.closest('.preview-heading') };
         });
-        assert(place.count === 1 && place.afterTitle && !place.inPreview, `${label} at ${width}px: not one chips row after the title, outside the preview (${JSON.stringify(place)})`);
+        assert(place.count === 1 && place.afterTitle && (label === 'component' ? place.inHeading : !place.inPreview), `${label} at ${width}px: not one chips row after the title in its expected heading (${JSON.stringify(place)})`);
         if (label === 'showcase') assert(place.gap === 20 && place.below === 18, `showcase at ${width}px: the chips row does not keep its 20px/18px gaps (${JSON.stringify(place)})`);
       }
     }
