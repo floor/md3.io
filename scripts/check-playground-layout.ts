@@ -33,8 +33,6 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
   const frame = page.frameLocator('#preview');
   const revealFrame = () => page.locator('#preview').evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const form = page.locator('#configuration');
-  const live = page.getByRole('tab', { name: 'Preview', exact: true });
-  const codeTab = page.getByRole('tab', { name: 'Code', exact: true });
   const copy = page.getByRole('button', { name: 'Copy code', exact: true });
   const code = page.locator('#generated-code');
   const longText = 'A longer button label to check keyboard focus and horizontally scrollable code';
@@ -51,7 +49,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           const rail = await page.locator('#site-primary-rail').boundingBox();
           assert(rail && Math.abs(rail.width - 96) < 1, `${label}: the collapsed rail must reserve 96px`);
         }
-        await live.click();
+        await panel.showCode(page, false);
         await panel.openSettings(page);
         const preview = page.locator('.preview-panel');
         const previewBox = await preview.boundingBox();
@@ -81,7 +79,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
 
         await panel.chooseFramework(page, 'vanilla');
         await panel.chooseFramework(page, 'react');
-        await live.click();
+        await panel.showCode(page, false);
         const scenario = slug === 'button' ? 'save' : slug === 'datepicker' ? 'profile-form' : 'location-permission';
         await panel.chooseScenario(page, scenario);
         if (slug === 'button') {
@@ -143,7 +141,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         const iframe = await page.locator('#preview').elementHandle();
         const originalForm = await form.elementHandle();
         const state = await form.evaluate(element => JSON.stringify([...new FormData(element as HTMLFormElement)]));
-        await codeTab.click();
+        await panel.showCode(page, true);
         await copy.click();
         await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
         const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -159,7 +157,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         assert(await form.evaluate(element => JSON.stringify([...new FormData(element as HTMLFormElement)])) === state, `${label}: resize lost configuration`);
         assert(await page.locator('#code-panel').isVisible() && await code.textContent() === copied, `${label}: resize lost the selected view or framework`);
         await page.setViewportSize({ width, height });
-        await live.click();
+        await panel.showCode(page, false);
         await page.evaluate(() => scrollTo(0, 0));
         await page.screenshot({ animations: 'disabled', path: `${captures}/${slug}-${width}.png` });
       }

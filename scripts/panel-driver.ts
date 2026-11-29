@@ -32,6 +32,14 @@ export async function openSettings(page: Page): Promise<void> {
   await page.locator('.playground.playground--material[data-settings-open]').waitFor();
 }
 
+/** Selects the component playground's view without toggling an already selected view off. */
+export async function showCode(page: Page, code: boolean): Promise<void> {
+  const toggle = page.locator('.preview-heading').getByRole('button', { name: 'Code', exact: true });
+  if (await toggle.getAttribute('aria-pressed') !== String(code)) await toggle.click();
+  await page.locator(code ? '#code-panel' : '#live-panel').waitFor();
+  if (await toggle.getAttribute('aria-pressed') !== String(code)) throw new Error('Code toggle did not select the requested playground view');
+}
+
 /** The select element (material or native) carrying `name`, or null. */
 async function selectFor(page: Page, name: string): Promise<Locator | null> {
   for (const selector of [`m-select[name="${name}"]`, `select[name="${name}"]`]) {
