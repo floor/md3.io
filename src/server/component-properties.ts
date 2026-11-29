@@ -863,12 +863,10 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   'icon-button': { bugs: [
     'At density −3 a small icon button stays 32px tall, where M3\'s density scale gives 28dp.',
     'The keyboard focus ring is 2px wide, where M3\'s focus ring is 3dp (colour and offset match).',
-    'An icon button created with <code>shape: undefined</code> loses its round shape at sizes other than small; fixed in material 3.16.6.',
   ] },
   'button-group': { missing: ['A variant, size or width per button: every button takes the group\'s, so a wide filled action between tonal icons, as in M3\'s figures, is not possible.'], bugs: ['The group follows its buttons\' height at every density level, so at −3 it inherits the small button\'s 32px floor (M3: 28dp).'] },
   'split-button': { missing: ['Density: the split button keeps its height at every density level.'], bugs: [
     'A selected split button shows no state layer on its trailing half, where M3 applies one without changing the colour.',
-    'The menu icon is not optically offset when unselected (M3: −1, −1, −2, −3 and −6dp from XS to XL).',
     'At rest, the inner corners at sizes M, L and XL are 4dp rounder than M3: 8, 12 and 16px instead of 4, 8 and 12dp.',
     'At sizes XS and S the 48px touch area is shifted upward, so a press just below the button misses.',
   ] },
@@ -891,10 +889,8 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   select: { bugs: [
     'When the field sits near the bottom of the window, the popup opens above it, but the selected option can be scrolled out of view; a fix is in review.',
     'Options are 48px tall when the popup opens in the top layer and 44px when it opens inline, where M3 uses one height.',
-    'The popup uses the expressive menu surface (surface-container-low, 16px corners), where M3\'s dropdown uses the standard menu surface (surface-container, 4dp corners).',
     'The trailing arrow turns primary when the field has focus, where M3 keeps it on-surface-variant, or error when the field is in error.',
   ] },
-  search: { bugs: ['A search bar with no trailing actions leaves 8px at its end, where M3 specifies 16dp.'] },
   menu: { missing: ['An inline or static display: only one menu can be open on a page at a time, always in the top layer, so a page cannot show several menus open side by side (this page shows each in place, never opened).'],
     bugs: [
       'In the vibrant colour style, a leading icon keeps its resting colour on hover, focus and press, where M3\'s newest tokens switch it to tertiary; Compose itself does not apply this yet.',
@@ -902,17 +898,14 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     ] },
   // M3's side sheet figure (the owner's reference, 2026-11-26): a back icon in the header, for a region within the sheet.
   // Confirmed by material's side-sheet table (Priam, 2026-11-26, Chromium and WebKit).
-  'side-sheet': { missing: ['A back icon in the header, to go back from another region within the sheet.', 'The detached variant, with 16dp corners all round, apart from the window\'s edge.', 'A built-in row of actions at the bottom of the sheet.'],
-    bugs: ['The headline uses the on-surface colour, where M3 uses on-surface-variant.'] },
+  'side-sheet': { missing: ['A back icon in the header, to go back from another region within the sheet.', 'The detached variant, with 16dp corners all round, apart from the window\'s edge.', 'A built-in row of actions at the bottom of the sheet.'] },
   // Surfaces, from material's specs matrix (Priam, checked 2026-11-26 against material 3.16.6; m3.material.io
   // read that day, Compose Material 3 tokens 41.1.19 and 1.4.0). Divider: no known deviation.
   tooltip: { missing: ['A rich tooltip\'s subhead and its one or two buttons; planned for the next minor release.'], bugs: [
     'A plain tooltip hides about 0.1s after the pointer leaves its trigger, where the M3 guidelines keep it for 1.5s.',
     'Two tooltips can be visible at once (one from keyboard focus, one from the pointer), where M3 shows one at a time.',
     'Tooltips keep their 150ms fade when the system asks for reduced motion.',
-    'The gap between a plain tooltip and its trigger is 8px, where M3 specifies 4dp.',
   ] },
-  snackbar: { bugs: ['The close button is a 40px button, so its icon sits 8px from the button\'s edges, where M3 allots a 48dp area with 12dp around the icon.'] },
   'bottom-sheet': { bugs: [
     'At full height the sheet reaches the top of the window, where the M3 website keeps 56dp of clearance (72dp on compact windows).',
     'On a window just over 640px wide the sheet keeps 30px on each side, where the M3 website asks for at least 56dp.',

@@ -209,6 +209,7 @@ body {
 .site-drawer::part(item-label) { white-space: normal; overflow-wrap: anywhere; }
 @media (scripting: none) {
     .site-drawer::part(group-items) { grid-template-rows: 1fr; visibility: visible; }
+    .site-drawer::part(group-items-inner) { transform: none; opacity: 1; }
 }
 .site-nav-dialog > :is(.component-list, .section-index__links) {
     margin-block-start: 12px;

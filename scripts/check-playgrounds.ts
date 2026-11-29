@@ -22,7 +22,7 @@ try {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`${base}/components/dialog/`, { waitUntil: 'networkidle' });
-  const size = page.locator('.playground-group').first();
+  const size = page.locator('.property-section .playground-group').first();
   const blocks = size.locator('.playground');
   assert(await blocks.count() === 3, 'Size has three blocks');
   const medium = blocks.nth(1);
@@ -117,7 +117,7 @@ try {
   // A sheet, as itself (its open attribute): its close button closes it and its scrim fades, the block's button
   // opens it again; a modal figure's scrim closes it.
   await page.goto(`${base}/components/side-sheet/`, { waitUntil: 'networkidle' });
-  const sideBlock = page.locator('.playground').nth(1);
+  const sideBlock = page.locator('.property-section .playground').nth(1);
   await sideBlock.scrollIntoViewIfNeeded();
   const sideSheet = sideBlock.locator('m-side-sheet');
   const sideOpen = () => sideSheet.evaluate(node => node.hasAttribute('open'));
@@ -133,7 +133,7 @@ try {
 
   // A snackbar, in place: its action closes it and it stays in the page; the block's button shows it again.
   await page.goto(`${base}/components/snackbar/`, { waitUntil: 'networkidle' });
-  const snackBlock = page.locator('.playground').nth(1);
+  const snackBlock = page.locator('.property-section .playground').nth(1);
   await snackBlock.scrollIntoViewIfNeeded();
   const snack = snackBlock.locator('md3-catalog-snackbar-content-action');
   const snackShown = () => snack.evaluate(node => node.shadowRoot!.querySelector('.mtrl-snackbar')!.classList.contains('mtrl-snackbar--visible'));
@@ -143,7 +143,7 @@ try {
   await snackBlock.hover();
   await snackBlock.locator('.playground__tool--open').click();
   await until(snackShown, true, 'the block\'s button shows it again');
-  assert(await page.locator('.playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
+  assert(await page.locator('.property-section .playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
 
   // On load, with the components' scripts late, a figure is never shown before its components are drawn.
   for (const slug of ['split-button', 'button', 'fab-menu', 'menu']) {
