@@ -66,7 +66,8 @@ factory's options, or the id is allocated. Keep a pinned group id to `[A-Za-z0-9
 ```
 
 The factory's row scrolls by default; `scrollable: false` divides it evenly between the tabs
-(fixed tabs). The web component takes the tabs, `variant` and the selection.
+(fixed tabs). The web component takes the tabs, `variant`, the selection and `scrollable="false"`
+(from 3.17.0-next.4).
 
 Set the `responsive` option on `createTabs` to switch a tab group's layout on narrow screens.
 The behaviour is a plugin: import `tabsResponsive` from `material/components/tabs/responsive`
