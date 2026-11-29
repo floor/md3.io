@@ -1180,6 +1180,7 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     bugs: [
       'In the vibrant colour style, a leading icon keeps its resting colour on hover, focus and press, where M3\'s newest tokens switch it to tertiary; Compose itself does not apply this yet.',
       'A menu placed in a scrolling container with the <code>container</code> option chooses its side from the window, not the container, so the container can cut it off and focusing an item can scroll the menu over its button; a fix is in progress. Menus without <code>container</code> are not affected.',
+      'A dense vertical menu, and its submenus, have no space on the left and right of their items: an item\'s hover and selection reach the menu\'s edges, where the default density keeps 4px.',
     ] },
   // M3's side sheet figure (the owner's reference, 2026-11-26): a back icon in the header, for a region within the sheet.
   // Confirmed by material's side-sheet table (Priam, 2026-11-26, Chromium and WebKit).
