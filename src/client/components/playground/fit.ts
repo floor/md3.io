@@ -7,7 +7,8 @@
  * icon buttons. Returns the figure's content, or null for a block without one.
  */
 export function fitFigure(block: HTMLElement): HTMLElement | null {
-  const SIDE_ROOM = 8;
+  // On a phone the block's own padding is less than the buttons' (6px from the edge, 28px wide).
+  const SIDE_ROOM = block.clientWidth < 400 ? 12 : 8;
   const value = block.querySelector<HTMLElement>(':scope > .property-value');
   // The figure's content, not its number: the number stays its size beside it.
   const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(':scope > :not(.playground__corner):not(.playground__code)');
