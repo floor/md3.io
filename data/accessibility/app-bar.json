@@ -213,8 +213,8 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 in every variant.",
-      "**Reduced motion:** with the system's setting, height, color, shadow and headline size transitions on scroll collapse to 0.01ms.",
-      "**Text size:** the headline is 22px in a small or center bar (24px in medium, 28px in large). Doubling the page's root font size leaves it at 22px.",
+      "**Reduced motion:** with the system's setting, height, color, shadow and headline size transitions on scroll happen at once.",
+      "**Text size:** the headline is 22px in a small or center bar (24px in medium, 28px in large) and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
       "**Right to left:** the leading button moves to the right, the trailing actions move to the left, and the headline aligns to the right."
     ]
   },
@@ -227,6 +227,6 @@
     ]
   },
   "issues": [
-    "**A long centered headline overflows the bar instead of truncating:** in `type: 'center'`, the absolutely positioned `.mtrl-top-app-bar__headline` has no maximum width, so a long title extends past the leading and trailing buttons."
+    "**A long centered headline overflows the bar** instead of truncating, extending past the leading and trailing buttons."
   ]
 }

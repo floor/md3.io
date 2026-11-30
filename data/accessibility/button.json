@@ -156,7 +156,10 @@
       "variants": ["filled", "tonal", "outlined", "elevated", "text"]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant.",
+      "**Reduced motion:** selection colors and the hover shadow still fade with the system’s setting.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the buttons follow the reading direction; their Tab order stays the same."
     ]
   },
   "app": {
@@ -169,6 +172,7 @@
     ]
   },
   "issues": [
-    "**Forced colors:** in Chromium, filled, tonal and elevated buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned."
+    "**Forced colors:** in Chromium, filled, tonal and elevated buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned.",
+    "**Reduced motion:** in Chromium, the hover shadow still animates for 425ms with the system’s setting."
   ]
 }

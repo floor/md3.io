@@ -257,14 +257,31 @@
     ]
   },
   "targets": {
-    "text": "Each icon button and the paired FAB can be pressed over at least 48 by 48px: icon buttons draw at 40 by 40px with a 48 by 48px target, and the paired FAB is 56 by 56px.",
-    "least": 48,
-    "figures": [],
-    "parts": [
-      "first",
-      "second",
-      "last",
-      "fab"
+    "text": "Most actions have 44 by 48px targets, or 48 by 44px in a vertical bar. The last action has 48 by 48px and the paired FAB has 56 by 56px.",
+    "least": 44,
+    "figures": [
+      {
+        "name": "Floating",
+        "set": {
+          "variant": "floating"
+        },
+        "stops": 4
+      },
+      {
+        "name": "Docked",
+        "set": {
+          "variant": "docked"
+        },
+        "stops": 4
+      },
+      {
+        "name": "Vertical",
+        "set": {
+          "variant": "floating",
+          "orientation": "vertical"
+        },
+        "stops": 4
+      }
     ]
   },
   "display": {
@@ -289,6 +306,7 @@
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the action icon has at least 7.2:1 in every variant.",
       "**Reduced motion:** with the system's setting, hiding and collapsing transitions on scroll collapse to 0.01ms.",
+      "**Text size:** page zoom enlarges the icons and their press areas.",
       "**Right to left:** the item order and the paired FAB's start or end side mirror, and `Left` and `Right` trade directions."
     ]
   },
@@ -299,5 +317,8 @@
       "Set `toggle: true` on actions that switch a state on and off so they carry `aria-pressed` in the tree.",
       "Do not place a docked toolbar and a navigation bar on the same screen."
     ]
-  }
+  },
+  "issues": [
+    "**Touch targets:** 44px spacing makes neighbouring press areas overlap. Most actions fall short of a 48px square."
+  ]
 }

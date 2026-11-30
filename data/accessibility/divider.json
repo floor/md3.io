@@ -29,6 +29,7 @@
   },
   "display": {
     "points": [
+      "**Right to left:** an inset divider indents from the right edge instead of the left.",
       "The line is 1px thick."
     ]
   },

@@ -149,7 +149,9 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the label has at least 13.1:1.",
-      "**Text size:** the text grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it."
+      "**Reduced motion:** the box’s color changes without a transition.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the box moves to the right of its label."
     ]
   },
   "app": {

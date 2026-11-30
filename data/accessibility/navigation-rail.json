@@ -349,7 +349,7 @@
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.8:1 in every variant.",
       "**Reduced motion:** with the system's setting, expanding and collapsing the rail happen at once.",
-      "**Text size:** the destination label is 12px when collapsed and 14px when expanded. Doubling the page's root font size leaves it at 12px and 14px.",
+      "**Text size:** the destination label is 12px when collapsed and 14px when expanded, and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
       "**Right to left:** in an expanded rail, the icon and label mirror from right to left while the vertical focus order stays top to bottom."
     ]
   },

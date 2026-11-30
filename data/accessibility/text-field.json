@@ -256,7 +256,10 @@
       ]
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 8.4:1 for the label in every variant."
+      "**Contrast** in the baseline theme, light and dark, is at least 8.4:1 for the label in every variant.",
+      "**Reduced motion:** the floating label moves without a transition.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the label and trailing action trade sides, and entered text follows the reading direction."
     ]
   },
   "issues": [

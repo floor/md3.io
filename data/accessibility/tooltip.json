@@ -110,7 +110,9 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the tooltip text has at least 8.1:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the tooltip text has at least 8.1:1 in every variant.",
+      "**Reduced motion:** the popup still fades for 150ms with the system’s setting.",
+      "**Text size:** plain text stays at 12px when the base text size doubles; rich text is 14px. Page zoom enlarges both."
     ]
   },
   "app": {
@@ -119,6 +121,32 @@
     "points": [
       "The tooltip has no control of its own. Keep actions on its target or in a menu.",
       "Focus and hover show it. Moving the pointer onto the tooltip keeps it visible."
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the trigger once. Its ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "target",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Trigger",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  },
+  "targets": {
+    "text": "The trigger can be pressed over 48 by 48px. The tooltip itself has no control.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Trigger",
+        "set": {},
+        "stops": 1
+      }
     ]
   }
 }
