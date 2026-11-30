@@ -1,7 +1,7 @@
 // React: material/react wraps the same elements.
 import { useLayoutEffect, useRef, useState } from "react";
 import type { SnackbarElement } from "material/elements";
-import { BottomSheet, Button, ButtonGroup, ButtonGroupItem, Card, Chip, Chips, Dialog, Drawer, DrawerItem, ExtendedFab, IconButton, Menu, MenuItem, Search, Snackbar, TextField, TopAppBar } from "material/react";
+import { BottomSheet, Button, ButtonGroup, ButtonGroupItem, Card, Chip, Chips, Dialog, NavigationDrawer, NavigationDrawerItem, ExtendedFab, IconButton, Menu, MenuItem, Search, Snackbar, TextField, AppBar } from "material/react";
 import { DEFAULTS, LABELS, ADD_ICON, CLOSE_ICON, GRID_ICON, LIST_ICON, MENU_ICON, MORE_ICON, SEARCH_ICON,
   categoryItems, categoryLabels, editedLabel, emptyLabel, labelOf, nextEdit, noteGroups, noteTitle, observeCompact, status, visible,
   type Category, type LabelId, type Note, type State } from "./shared";
@@ -122,7 +122,7 @@ export default function Notes() {
 
   return (
     <section className="notes" ref={shell} data-compact={compact}>
-      <TopAppBar headline="Notes" noScroll>
+      <AppBar headline="Notes" noScroll>
         {compact && <IconButton slot="leading" className="notes__menu" icon={MENU_ICON}
           ariaLabel="Open categories" onClick={() => setDrawerOpen(true)} />}
         <div slot="trailing" className="notes__tools">
@@ -134,19 +134,19 @@ export default function Notes() {
             <ButtonGroupItem icon={LIST_ICON} value="list" ariaLabel="List view" />
           </ButtonGroup>}
         </div>
-      </TopAppBar>
+      </AppBar>
       {compact && <div className="notes__mobile-search" hidden={!searchOpen}>{search}</div>}
       <div className="notes__workspace">
-        <Drawer key={String(compact)} className="notes__drawer" modal={compact} open={!compact || drawerOpen}
+        <NavigationDrawer key={String(compact)} className="notes__drawer" modal={compact} open={!compact || drawerOpen}
           width="216" value={s.category} ariaLabel="Categories" onClose={closeDrawer}
           onChange={(e) => {
             setS(prev => ({ ...prev, category: e.detail.value as Category }));
             if (compact) setDrawerOpen(false);
           }}>
-          {items.slice(0, 2).map(item => <DrawerItem key={item.id} value={item.id} badge={item.badge}>{item.label}</DrawerItem>)}
-          <DrawerItem type="section">Labels</DrawerItem>
-          {items.slice(2).map(item => <DrawerItem key={item.id} value={item.id} badge={item.badge}>{item.label}</DrawerItem>)}
-        </Drawer>
+          {items.slice(0, 2).map(item => <NavigationDrawerItem key={item.id} value={item.id} badge={item.badge}>{item.label}</NavigationDrawerItem>)}
+          <NavigationDrawerItem type="section">Labels</NavigationDrawerItem>
+          {items.slice(2).map(item => <NavigationDrawerItem key={item.id} value={item.id} badge={item.badge}>{item.label}</NavigationDrawerItem>)}
+        </NavigationDrawer>
         <div className="notes__content">
           <output className="notes__status" role="status">{status(s)}</output>
           {groups.length === 0 ? <div className="notes__empty"><p>{emptyLabel(s)}</p>

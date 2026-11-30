@@ -60,15 +60,15 @@ describe('App bar naming and compatibility', () => {
     }
   });
 
-  test('Navigation drawer is renamed without changing the installed API or deprecating it', async () => {
+  test('Navigation drawer uses its current name, and is not deprecated', async () => {
     for (const path of ['/components/navigation-drawer/', '/components/navigation-drawer/develop/']) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(/<h1\b[^>]*>Navigation drawer<\/h1>/.test(await response.text())).toBe(true);
     }
     const meta = elementMeta('navigation-drawer')!;
-    expect(meta.name).toBe('drawer');
-    expect(meta.children?.name).toBe('drawer-item');
+    expect(meta.name).toBe('navigation-drawer');
+    expect(meta.children?.name).toBe('navigation-drawer-item');
     expect(components['navigation-drawer'].factory).toBe('createNavigationDrawer');
     expect(componentCode('navigation-drawer', initialComponentState('navigation-drawer'))).toContain('createNavigationDrawer');
     expect(componentDeprecations['navigation-drawer']).toBeUndefined();

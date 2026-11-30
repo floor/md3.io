@@ -3,7 +3,7 @@
 import { onCleanup, onMount } from "solid-js";
 import { createStore } from "solid-js/store";
 import type { SnackbarElement } from "material/elements";
-import { Button, Dialog, IconButton, List, ListItem, Progress, Snackbar, Switch, TextField, TopAppBar } from "material/solid";
+import { Button, Dialog, IconButton, List, ListItem, Progress, Snackbar, Switch, TextField, AppBar } from "material/solid";
 import { Avatar } from "material-addons/solid";
 import { DEFAULTS, ICONS, mountRowControls, activate, announces, dialog, groups, isNetwork, reduce, wifiRow, type Action, type Row } from "./shared";
 
@@ -28,11 +28,11 @@ export default function Settings() {
   </div>;
   const details = () => dialog(s);
   return <section class="settings">
-    <TopAppBar headline={s.screen === "wifi" ? "Wi-Fi" : "Settings"} type="small" noScroll>
+    <AppBar headline={s.screen === "wifi" ? "Wi-Fi" : "Settings"} type="small" noScroll>
       {s.screen === "wifi" && <IconButton slot="leading" icon={ICONS.back} ariaLabel="Back" onClick={() => send({ type: "back" })} />}
       <IconButton slot="trailing" icon={ICONS.search} ariaLabel="Search settings" onClick={() => send({ type: "search" })} />
       <IconButton class="settings__mobile" slot="trailing" icon={ICONS.more} ariaLabel="Device information" onClick={() => send({ type: "row", id: "version" })} />
-    </TopAppBar>
+    </AppBar>
     <div class="settings__content">
       {s.searching && <div class="settings__search"><TextField label="Search settings" type="search" value={s.query} onInput={e => send({ type: "query", value: e.detail.value })} /></div>}
       {s.screen === "home" ? <div class="settings__grid">

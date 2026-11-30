@@ -1,8 +1,8 @@
 // Vue: material/vue wraps the same elements, and material-addons/vue the avatar.
 import { computed, defineComponent, nextTick, reactive, ref } from "vue";
 import {
-  MButton, MCheckbox, MChip, MChips, MDialog, MDrawer, MDrawerItem, MExtendedFab, MIconButton,
-  MNavigationRail, MNavigationRailItem, MSearch, MSnackbar, MTextField, MTopAppBar,
+  MButton, MCheckbox, MChip, MChips, MDialog, MNavigationDrawer, MNavigationDrawerItem, MExtendedFab, MIconButton,
+  MNavigationRail, MNavigationRailItem, MSearch, MSnackbar, MTextField, MAppBar,
 } from "material/vue";
 import { MAvatar } from "material-addons/vue";
 import {
@@ -19,8 +19,8 @@ const messages = mailbox();
 
 export default defineComponent({
   components: {
-    MAvatar, MButton, MCheckbox, MChip, MChips, MDialog, MDrawer, MDrawerItem, MExtendedFab, MIconButton,
-    MNavigationRail, MNavigationRailItem, MSearch, MSnackbar, MTextField, MTopAppBar,
+    MAvatar, MButton, MCheckbox, MChip, MChips, MDialog, MNavigationDrawer, MNavigationDrawerItem, MExtendedFab, MIconButton,
+    MNavigationRail, MNavigationRailItem, MSearch, MSnackbar, MTextField, MAppBar,
   },
   setup() {
     const s = reactive<MailState>(initialState());
@@ -114,18 +114,18 @@ export default defineComponent({
         <MNavigationRailItem v-for="f in FOLDERS" :key="f.id" :value="f.id" :label="f.label" :icon="f.icon"
           :selected-icon="f.activeIcon" :badge="badges[f.id]?.badge" :badge-label="badges[f.id]?.label" />
       </MNavigationRail>
-      <MDrawer class="mail__drawer" modal :headline="RAIL_LABEL" :value="s.folder" :open="s.drawer"
+      <MNavigationDrawer class="mail__drawer" modal :headline="RAIL_LABEL" :value="s.folder" :open="s.drawer"
         @close="hideDrawer" @change="onRail">
-        <MDrawerItem v-for="f in FOLDERS" :key="f.id" :value="f.id" :label="f.label" :icon="f.icon"
+        <MNavigationDrawerItem v-for="f in FOLDERS" :key="f.id" :value="f.id" :label="f.label" :icon="f.icon"
           :selected-icon="f.activeIcon" :badge="badges[f.id]?.badge" />
-      </MDrawer>
+      </MNavigationDrawer>
       <div class="mail__main">
         <div class="mail__list-pane">
-          <MTopAppBar class="mail__bar" :headline="folderName(s.folder)" no-scroll>
+          <MAppBar class="mail__bar" :headline="folderName(s.folder)" no-scroll>
             <template #leading>
               <MIconButton class="mail__menu" :icon="icons.menu" :aria-label="MENU_LABEL" @click="showDrawer" />
             </template>
-          </MTopAppBar>
+          </MAppBar>
           <header class="mail__top">
             <MSearch :placeholder="SEARCH_PLACEHOLDER" no-expand-on-focus full-width @input="onQuery" />
             <MChips :aria-label="CHIPS_LABEL" selection="single" @change="onLabel">

@@ -2,8 +2,8 @@
 <script lang="ts">
   import { tick as flush } from "svelte";
   import {
-    Button, Checkbox, Chip, Chips, Dialog, Drawer, DrawerItem, ExtendedFab, IconButton,
-    NavigationRail, NavigationRailItem, Search, Snackbar, TextField, TopAppBar,
+    Button, Checkbox, Chip, Chips, Dialog, NavigationDrawer, NavigationDrawerItem, ExtendedFab, IconButton,
+    NavigationRail, NavigationRailItem, Search, Snackbar, TextField, AppBar,
   } from "material/svelte";
   import { Avatar } from "material-addons/svelte";
   import {
@@ -86,21 +86,21 @@
         badge={badges[f.id]?.badge} badgeLabel={badges[f.id]?.label} />
     {/each}
   </NavigationRail>
-  <Drawer class="mail__drawer" modal headline={RAIL_LABEL} value={s.folder} open={s.drawer}
+  <NavigationDrawer class="mail__drawer" modal headline={RAIL_LABEL} value={s.folder} open={s.drawer}
     onclose={() => closeDrawer(s)}
     onchange={(e: CustomEvent<{ value: string }>) => setFolder(s, e.detail.value as FolderId)}>
     {#each FOLDERS as f (f.id)}
-      <DrawerItem value={f.id} label={f.label} icon={f.icon} selectedIcon={f.activeIcon}
+      <NavigationDrawerItem value={f.id} label={f.label} icon={f.icon} selectedIcon={f.activeIcon}
         badge={badges[f.id]?.badge} />
     {/each}
-  </Drawer>
+  </NavigationDrawer>
   <div class="mail__main">
     <div class="mail__list-pane">
-      <TopAppBar class="mail__bar" headline={folderName(s.folder)} noScroll>
+      <AppBar class="mail__bar" headline={folderName(s.folder)} noScroll>
         {#snippet leading()}
           <IconButton class="mail__menu" icon={icons.menu} ariaLabel={MENU_LABEL} onclick={() => openDrawer(s)} />
         {/snippet}
-      </TopAppBar>
+      </AppBar>
       <header class="mail__top">
         <Search placeholder={SEARCH_PLACEHOLDER} noExpandOnFocus fullWidth oninput={(e: CustomEvent<{ value: string }>) => setQuery(s, messages, e.detail.value)} />
         <Chips ariaLabel={CHIPS_LABEL} selection="single" onchange={(e: CustomEvent<{ value: string | null }>) => setLabel(s, messages, e.detail.value ?? null)}>

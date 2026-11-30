@@ -1,7 +1,7 @@
 /** @jsxImportSource solid-js — this file's JSX is Solid's, not React's; tsc reads it. */
 // Solid: material/solid wraps the same elements.
 import { createSignal, For, Show, onCleanup, onMount } from "solid-js";
-import { BottomSheet, Button, ButtonGroup, ButtonGroupItem, Card, Chip, Chips, Dialog, Drawer, DrawerItem, ExtendedFab, IconButton, Menu, MenuItem, Search, Snackbar, TextField, TopAppBar } from "material/solid";
+import { BottomSheet, Button, ButtonGroup, ButtonGroupItem, Card, Chip, Chips, Dialog, NavigationDrawer, NavigationDrawerItem, ExtendedFab, IconButton, Menu, MenuItem, Search, Snackbar, TextField, AppBar } from "material/solid";
 import { DEFAULTS, LABELS, ADD_ICON, CLOSE_ICON, GRID_ICON, LIST_ICON, MENU_ICON, MORE_ICON, SEARCH_ICON,
   categoryItems, categoryLabels, editedLabel, emptyLabel, labelOf, nextEdit, noteGroups, noteTitle, observeCompact, status, visible,
   type Category, type LabelId, type Note, type State } from "./shared";
@@ -69,16 +69,16 @@ export default function Notes() {
   const search = () => <Search class="notes__search" placeholder="Search notes" value={s().query}
     onInput={(e) => setS(prev => ({ ...prev, query: e.detail.value }))} />;
   const drawer = (modal: boolean) => (
-    <Drawer class="notes__drawer" modal={modal} open={!modal || drawerOpen()}
+    <NavigationDrawer class="notes__drawer" modal={modal} open={!modal || drawerOpen()}
       width="216" value={s().category} ariaLabel="Categories" onClose={closeDrawer}
       onChange={(e) => {
         setS(prev => ({ ...prev, category: e.detail.value as Category }));
         if (modal) setDrawerOpen(false);
       }}>
-      <For each={items().slice(0, 2)}>{item => <DrawerItem value={item.id} badge={item.badge}>{item.label}</DrawerItem>}</For>
-      <DrawerItem type="section">Labels</DrawerItem>
-      <For each={items().slice(2)}>{item => <DrawerItem value={item.id} badge={item.badge}>{item.label}</DrawerItem>}</For>
-    </Drawer>
+      <For each={items().slice(0, 2)}>{item => <NavigationDrawerItem value={item.id} badge={item.badge}>{item.label}</NavigationDrawerItem>}</For>
+      <NavigationDrawerItem type="section">Labels</NavigationDrawerItem>
+      <For each={items().slice(2)}>{item => <NavigationDrawerItem value={item.id} badge={item.badge}>{item.label}</NavigationDrawerItem>}</For>
+    </NavigationDrawer>
   );
   const noteCard = (note: Note) => {
     const more = `notes-more-${note.id}`;
@@ -128,7 +128,7 @@ export default function Notes() {
 
   return (
     <section class="notes" ref={shell} data-compact={compact()}>
-      <TopAppBar headline="Notes" noScroll>
+      <AppBar headline="Notes" noScroll>
         <Show when={compact()}>
           <IconButton slot="leading" class="notes__menu" icon={MENU_ICON}
             ariaLabel="Open categories" onClick={() => setDrawerOpen(true)} />
@@ -146,7 +146,7 @@ export default function Notes() {
             </ButtonGroup>
           </Show>
         </div>
-      </TopAppBar>
+      </AppBar>
       <Show when={compact()}><div class="notes__mobile-search" hidden={!searchOpen()}>{search()}</div></Show>
       <div class="notes__workspace">
         <Show when={compact()} fallback={drawer(false)}>{drawer(true)}</Show>

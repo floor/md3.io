@@ -2,8 +2,8 @@
 import { Fragment, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
-  Button, Checkbox, Chips, Chip, Dialog, Drawer, DrawerItem, ExtendedFab, IconButton,
-  NavigationRail, NavigationRailItem, Search, Snackbar, TextField, TopAppBar,
+  Button, Checkbox, Chips, Chip, Dialog, NavigationDrawer, NavigationDrawerItem, ExtendedFab, IconButton,
+  NavigationRail, NavigationRailItem, Search, Snackbar, TextField, AppBar,
 } from "material/react";
 import { Avatar } from "material-addons/react";
 import type { DialogElement, SnackbarElement } from "material/elements";
@@ -78,23 +78,23 @@ export default function Email() {
           );
         })}
       </NavigationRail>
-      <Drawer className="mail__drawer" modal headline={RAIL_LABEL} value={s.folder} open={s.drawer}
+      <NavigationDrawer className="mail__drawer" modal headline={RAIL_LABEL} value={s.folder} open={s.drawer}
         onClose={() => set((d) => { closeDrawer(d); })}
         onChange={(e) => set((d) => { setFolder(d, e.detail.value as FolderId); })}>
         {FOLDERS.map((f) => {
           const badge = badgeFor(messages, f.id);
           return (
-            <DrawerItem key={f.id} value={f.id} label={f.label} icon={f.icon} selectedIcon={f.activeIcon}
+            <NavigationDrawerItem key={f.id} value={f.id} label={f.label} icon={f.icon} selectedIcon={f.activeIcon}
               badge={badge?.badge} />
           );
         })}
-      </Drawer>
+      </NavigationDrawer>
       <div className="mail__main">
         <div className="mail__list-pane">
-          <TopAppBar className="mail__bar" headline={folderName(s.folder)} noScroll>
+          <AppBar className="mail__bar" headline={folderName(s.folder)} noScroll>
             <IconButton slot="leading" className="mail__menu" icon={icons.menu} ariaLabel={MENU_LABEL}
               onClick={() => set((d) => { openDrawer(d); })} />
-          </TopAppBar>
+          </AppBar>
           <header className="mail__top">
             <Search placeholder={SEARCH_PLACEHOLDER} noExpandOnFocus fullWidth
               onInput={(e) => set((d) => { setQuery(d, messages, e.detail.value); })} />

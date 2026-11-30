@@ -74,10 +74,10 @@ const mailboxes: Record<string, string[][]> = {
 const mailNames: Record<string, string> = { inbox: 'Inbox', outbox: 'Outbox', favorites: 'Favorites', trash: 'Trash', work: 'Work', travel: 'Travel' };
 const unread = mailboxes.inbox!.filter(row => row[3] === 'unread').length;
 const mailItems = (count = true) => [
-  m('drawer-item', { value: 'inbox', icon: symbols.inbox, 'selected-icon': symbols.inboxFill, ...(count ? { badge: unread, 'badge-label': `${unread} unread` } : {}) }, 'Inbox'),
-  m('drawer-item', { value: 'outbox', icon: symbols.send }, 'Outbox'), m('drawer-item', { value: 'favorites', icon: symbols.heart }, 'Favorites'), m('drawer-item', { value: 'trash', icon: symbols.delete }, 'Trash'),
-  m('drawer-item', { type: 'divider' }), m('drawer-item', { type: 'section' }, 'Personal folders'),
-  m('drawer-item', { value: 'work', icon: symbols.folder }, 'Work'), m('drawer-item', { value: 'travel', icon: symbols.folder }, 'Travel'),
+  m('navigation-drawer-item', { value: 'inbox', icon: symbols.inbox, 'selected-icon': symbols.inboxFill, ...(count ? { badge: unread, 'badge-label': `${unread} unread` } : {}) }, 'Inbox'),
+  m('navigation-drawer-item', { value: 'outbox', icon: symbols.send }, 'Outbox'), m('navigation-drawer-item', { value: 'favorites', icon: symbols.heart }, 'Favorites'), m('navigation-drawer-item', { value: 'trash', icon: symbols.delete }, 'Trash'),
+  m('navigation-drawer-item', { type: 'divider' }), m('navigation-drawer-item', { type: 'section' }, 'Personal folders'),
+  m('navigation-drawer-item', { value: 'work', icon: symbols.folder }, 'Work'), m('navigation-drawer-item', { value: 'travel', icon: symbols.folder }, 'Travel'),
 ].join('');
 
 // Navigation: rail, bar, drawer and app bar as elements, each in a phone-width box; tabs and

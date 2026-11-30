@@ -2,7 +2,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { SnackbarElement } from "material/elements";
-  import { Button, Dialog, IconButton, List, ListItem, Progress, Snackbar, Switch, TextField, TopAppBar } from "material/svelte";
+  import { Button, Dialog, IconButton, List, ListItem, Progress, Snackbar, Switch, TextField, AppBar } from "material/svelte";
   import { Avatar } from "material-addons/svelte";
   import { DEFAULTS, ICONS, mountRowControls, activate, announces, dialog, groups, isNetwork, reduce, wifiRow, type Action, type Row } from "./shared";
   onMount(() => mountRowControls());
@@ -30,7 +30,7 @@
 {/snippet}
 
 <section class="settings">
-  <TopAppBar headline={s.screen === "wifi" ? "Wi-Fi" : "Settings"} type="small" noScroll>
+  <AppBar headline={s.screen === "wifi" ? "Wi-Fi" : "Settings"} type="small" noScroll>
     {#snippet leading()}
     {#if s.screen === "wifi"}<IconButton icon={ICONS.back} ariaLabel="Back" onclick={() => send({ type: "back" })} />{/if}
     {/snippet}
@@ -40,7 +40,7 @@
     <IconButton class="settings__mobile" icon={ICONS.more} ariaLabel="Device information" onclick={() => send({ type: "row", id: "version" })} />
     </div>
     {/snippet}
-  </TopAppBar>
+  </AppBar>
   <div class="settings__content">
     {#if s.searching}<div class="settings__search"><TextField label="Search settings" type="search" value={s.query} oninput={e => send({ type: "query", value: e.detail.value })} /></div>{/if}
     {#if s.screen === "home"}

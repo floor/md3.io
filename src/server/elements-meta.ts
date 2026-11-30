@@ -47,7 +47,7 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
   },
   'navigation-drawer': {
     // A section headline's text is its `sectionLabel`.
-    name: 'drawer-item', declaration: 'drawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value', activeIcon: 'selected-icon' },
+    name: 'navigation-drawer-item', declaration: 'navigationDrawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value', activeIcon: 'selected-icon' },
     selected: { key: 'active', equals: true, value: 'id' }, nested: { key: 'items' },
   },
   list: {
@@ -295,8 +295,8 @@ function slottedMeta<T extends Slotted | Trigger>(entry: T): Omit<T, 'attributes
 
 export function elementMeta(slug: string): ElementMeta | null {
   // Registry keys are camelCase (`iconButton`); playground slugs are kebab-case.
-  // The app bar is written with its current name (m-app-bar; the m-top-app-bar it replaces is deprecated).
-  const key = camel(slug === 'navigation-drawer' ? 'drawer' : slug);
+  // The app bar and the navigation drawer are written with their current names (m-top-app-bar and m-drawer are deprecated).
+  const key = camel(slug);
   const element = registry[key];
   if (!element) return null;
   const spec = element.spec;

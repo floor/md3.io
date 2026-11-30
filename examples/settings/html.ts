@@ -15,7 +15,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, attributes: Reco
 const div = (className: string) => element("div", { class: className });
 const paragraph = (text: string) => Object.assign(document.createElement("p"), { textContent: text });
 const shell = element("section", { class: "settings" });
-const bar = element("m-top-app-bar", { headline: "Settings", type: "small", "no-scroll": true });
+const bar = element("m-app-bar", { headline: "Settings", type: "small", "no-scroll": true });
 const back = element("m-icon-button", { slot: "leading", icon: ICONS.back, "aria-label": "Back" });
 back.addEventListener("click", () => send({ type: "back" }));
 const searchAction = element("m-icon-button", { slot: "trailing", icon: ICONS.search, "aria-label": "Search settings" });

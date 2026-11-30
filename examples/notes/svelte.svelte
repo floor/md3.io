@@ -1,13 +1,13 @@
 <!-- Svelte: material/svelte wraps the same elements; bind: keeps their live state. -->
 <script lang="ts">
   import "material/elements/css/top-app-bar";
-  import { defineTopAppBar } from "material/elements";
-  import { BottomSheet, Button, ButtonGroup, ButtonGroupItem, Card, Chip, Chips, Dialog, Drawer, DrawerItem, ExtendedFab, IconButton, Menu, MenuItem, Search, Snackbar, TextField } from "material/svelte";
+  import { defineAppBar } from "material/elements";
+  import { BottomSheet, Button, ButtonGroup, ButtonGroupItem, Card, Chip, Chips, Dialog, NavigationDrawer, NavigationDrawerItem, ExtendedFab, IconButton, Menu, MenuItem, Search, Snackbar, TextField } from "material/svelte";
   import { DEFAULTS, LABELS, ADD_ICON, CLOSE_ICON, GRID_ICON, LIST_ICON, MENU_ICON, MORE_ICON, SEARCH_ICON,
     categoryItems, categoryLabels, editedLabel, emptyLabel, labelOf, nextEdit, noteGroups, noteTitle, observeCompact, status, visible,
     type Category, type LabelId, type Note, type State } from "./shared";
 
-  defineTopAppBar();
+  defineAppBar();
   // Svelte drops a slot attribute on a child it does not treat as a custom-element slot,
   // so the tools never reach the bar. Assign the slot once the node is in the bar.
   const slotTrailing = (node: HTMLElement) => {
@@ -87,7 +87,7 @@
 <section class="notes" bind:this={shell} data-compact={compact}>
   <!-- The bar is the element. A slot attribute on these children is discarded by the
        Svelte compiler, so the slot is assigned once the node is in the bar. -->
-  <m-top-app-bar headline="Notes" no-scroll>
+  <m-app-bar headline="Notes" no-scroll>
     {#if compact}
       <IconButton bind:this={menu} class="notes__menu" icon={MENU_ICON} ariaLabel="Open categories"
         onclick={() => (drawerOpen = true)} />
@@ -105,26 +105,26 @@
         </ButtonGroup>
       {/if}
     </div>
-  </m-top-app-bar>
+  </m-app-bar>
   {#if compact}
     <div class="notes__mobile-search" hidden={!searchOpen}>{@render search()}</div>
   {/if}
   <div class="notes__workspace">
     {#key compact}
-      <Drawer class="notes__drawer" modal={compact} open={!compact || drawerOpen} width="216"
+      <NavigationDrawer class="notes__drawer" modal={compact} open={!compact || drawerOpen} width="216"
         value={s.category} ariaLabel="Categories" onclose={closeDrawer}
         onchange={(e) => {
           s = { ...s, category: e.detail.value as Category };
           if (compact) drawerOpen = false;
         }}>
         {#each items.slice(0, 2) as item (item.id)}
-          <DrawerItem value={item.id} badge={item.badge}>{item.label}</DrawerItem>
+          <NavigationDrawerItem value={item.id} badge={item.badge}>{item.label}</NavigationDrawerItem>
         {/each}
-        <DrawerItem type="section">Labels</DrawerItem>
+        <NavigationDrawerItem type="section">Labels</NavigationDrawerItem>
         {#each items.slice(2) as item (item.id)}
-          <DrawerItem value={item.id} badge={item.badge}>{item.label}</DrawerItem>
+          <NavigationDrawerItem value={item.id} badge={item.badge}>{item.label}</NavigationDrawerItem>
         {/each}
-      </Drawer>
+      </NavigationDrawer>
     {/key}
     <div class="notes__content">
       <output class="notes__status" role="status">{status(s)}</output>

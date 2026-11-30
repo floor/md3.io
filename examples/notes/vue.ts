@@ -1,12 +1,12 @@
 // Vue: material/vue wraps the same elements; v-model binds their live state.
 import { defineComponent, onMounted, onUnmounted, ref } from "vue";
-import { MBottomSheet, MButton, MButtonGroup, MButtonGroupItem, MCard, MChip, MChips, MDialog, MDrawer, MDrawerItem, MExtendedFab, MIconButton, MMenu, MMenuItem, MSearch, MSnackbar, MTextField, MTopAppBar } from "material/vue";
+import { MBottomSheet, MButton, MButtonGroup, MButtonGroupItem, MCard, MChip, MChips, MDialog, MNavigationDrawer, MNavigationDrawerItem, MExtendedFab, MIconButton, MMenu, MMenuItem, MSearch, MSnackbar, MTextField, MAppBar } from "material/vue";
 import { DEFAULTS, LABELS, ADD_ICON, CLOSE_ICON, GRID_ICON, LIST_ICON, MENU_ICON, MORE_ICON, SEARCH_ICON,
   categoryItems, categoryLabels, editedLabel, emptyLabel, labelOf, nextEdit, noteGroups, noteTitle, observeCompact, status, visible,
   type Category, type LabelId, type Note, type State } from "./shared";
 
 export default defineComponent({
-  components: { MBottomSheet, MButton, MButtonGroup, MButtonGroupItem, MCard, MChip, MChips, MDialog, MDrawer, MDrawerItem, MExtendedFab, MIconButton, MMenu, MMenuItem, MSearch, MSnackbar, MTextField, MTopAppBar },
+  components: { MBottomSheet, MButton, MButtonGroup, MButtonGroupItem, MCard, MChip, MChips, MDialog, MNavigationDrawer, MNavigationDrawerItem, MExtendedFab, MIconButton, MMenu, MMenuItem, MSearch, MSnackbar, MTextField, MAppBar },
   setup() {
     const s = ref<State>({ ...DEFAULTS, notes: DEFAULTS.notes.map((n) => ({ ...n, labels: [...n.labels] })) });
     const draft = ref<{ note: Note | null; title: string; text: string; labels: LabelId[] } | null>(null);
@@ -84,7 +84,7 @@ export default defineComponent({
   },
   template: `
     <section class="notes" ref="shell" :data-compact="compact">
-      <MTopAppBar headline="Notes" noScroll>
+      <MAppBar headline="Notes" noScroll>
         <MIconButton v-if="compact" slot="leading" class="notes__menu" :icon="MENU_ICON"
           ariaLabel="Open categories" @click="drawerOpen = true" />
         <div slot="trailing" class="notes__tools">
@@ -99,17 +99,17 @@ export default defineComponent({
             </MButtonGroup>
           </template>
         </div>
-      </MTopAppBar>
+      </MAppBar>
       <div v-if="compact" class="notes__mobile-search" :hidden="!searchOpen">
         <MSearch class="notes__search" placeholder="Search notes" :value="s.query" @input="s = { ...s, query: $event.detail.value }" />
       </div>
       <div class="notes__workspace">
-        <MDrawer :key="String(compact)" class="notes__drawer" :modal="compact" :open="!compact || drawerOpen"
+        <MNavigationDrawer :key="String(compact)" class="notes__drawer" :modal="compact" :open="!compact || drawerOpen"
           width="216" :value="s.category" ariaLabel="Categories" @close="closeDrawer" @change="chooseCategory($event.detail.value)">
-          <MDrawerItem v-for="item in items().slice(0, 2)" :key="item.id" :value="item.id" :badge="item.badge">{{ item.label }}</MDrawerItem>
-          <MDrawerItem type="section">Labels</MDrawerItem>
-          <MDrawerItem v-for="item in items().slice(2)" :key="item.id" :value="item.id" :badge="item.badge">{{ item.label }}</MDrawerItem>
-        </MDrawer>
+          <MNavigationDrawerItem v-for="item in items().slice(0, 2)" :key="item.id" :value="item.id" :badge="item.badge">{{ item.label }}</MNavigationDrawerItem>
+          <MNavigationDrawerItem type="section">Labels</MNavigationDrawerItem>
+          <MNavigationDrawerItem v-for="item in items().slice(2)" :key="item.id" :value="item.id" :badge="item.badge">{{ item.label }}</MNavigationDrawerItem>
+        </MNavigationDrawer>
         <div class="notes__content">
           <output class="notes__status" role="status">{{ status(s) }}</output>
           <div v-if="groups().length === 0" class="notes__empty">

@@ -3,8 +3,8 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { createStore, produce } from "solid-js/store";
 import {
-  Button, Checkbox, Chip, Chips, Dialog, Drawer, DrawerItem, ExtendedFab, IconButton,
-  NavigationRail, NavigationRailItem, Search, Snackbar, TextField, TopAppBar,
+  Button, Checkbox, Chip, Chips, Dialog, NavigationDrawer, NavigationDrawerItem, ExtendedFab, IconButton,
+  NavigationRail, NavigationRailItem, Search, Snackbar, TextField, AppBar,
 } from "material/solid";
 import { Avatar } from "material-addons/solid";
 import type { DialogElement, SnackbarElement } from "material/elements";
@@ -81,22 +81,22 @@ export default function Email() {
           )}
         </For>
       </NavigationRail>
-      <Drawer class="mail__drawer" modal headline={RAIL_LABEL} value={s.folder} open={s.drawer}
+      <NavigationDrawer class="mail__drawer" modal headline={RAIL_LABEL} value={s.folder} open={s.drawer}
         onClose={() => update((d) => { closeDrawer(d); })}
         onChange={(e: CustomEvent<{ value: string }>) => update((d) => { setFolder(d, e.detail.value as FolderId); })}>
         <For each={FOLDERS}>
           {(f) => (
-            <DrawerItem value={f.id} label={f.label} icon={f.icon} selectedIcon={f.activeIcon}
+            <NavigationDrawerItem value={f.id} label={f.label} icon={f.icon} selectedIcon={f.activeIcon}
               badge={badges()[f.id]?.badge} />
           )}
         </For>
-      </Drawer>
+      </NavigationDrawer>
       <div class="mail__main">
         <div class="mail__list-pane">
-          <TopAppBar class="mail__bar" headline={folderName(s.folder)} noScroll>
+          <AppBar class="mail__bar" headline={folderName(s.folder)} noScroll>
             <IconButton slot="leading" class="mail__menu" icon={icons.menu} ariaLabel={MENU_LABEL}
               onClick={() => update((d) => { openDrawer(d); })} />
-          </TopAppBar>
+          </AppBar>
           <header class="mail__top">
             <Search placeholder={SEARCH_PLACEHOLDER} noExpandOnFocus fullWidth
               onInput={(e: CustomEvent<{ value: string }>) => update((d) => { setQuery(d, messages, e.detail.value); })} />

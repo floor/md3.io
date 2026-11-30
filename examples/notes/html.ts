@@ -18,7 +18,7 @@ const iconButton = (icon: string, label: string) => {
   button.setAttribute("aria-label", label);
   return button;
 };
-const bar = document.createElement("m-top-app-bar");
+const bar = document.createElement("m-app-bar");
 bar.setAttribute("headline", "Notes");
 bar.setAttribute("no-scroll", "");
 const menuButton = iconButton(MENU_ICON, "Open categories");
@@ -77,19 +77,19 @@ content.append(statusLine, rows);
 workspace.append(drawerSlot, content);
 
 const createCategories = (modal: boolean) => {
-  const drawer = document.createElement("m-drawer");
+  const drawer = document.createElement("m-navigation-drawer");
   drawer.setAttribute("aria-label", "Categories");
   drawer.setAttribute("width", "216");
   drawer.toggleAttribute(modal ? "modal" : "open", true);
   drawer.setAttribute("value", s.category);
   for (const { id, label, badge } of categoryItems(s)) {
     if (id === "ideas") {
-      const section = document.createElement("m-drawer-item");
+      const section = document.createElement("m-navigation-drawer-item");
       section.setAttribute("type", "section");
       section.textContent = "Labels";
       drawer.append(section);
     }
-    const item = document.createElement("m-drawer-item");
+    const item = document.createElement("m-navigation-drawer-item");
     item.setAttribute("value", id);
     item.setAttribute("badge", badge);
     item.textContent = label;

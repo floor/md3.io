@@ -31,14 +31,14 @@ const el = <T extends HTMLElement = HTMLElement>(tag: string, attrs: Record<stri
 // The static skeleton.
 const section = el("section", { class: "mail", "data-reading": "false" });
 const rail = el<HTMLElement & { value: string }>("m-navigation-rail", { "aria-label": RAIL_LABEL, value: s.folder });
-const drawer = el<HTMLElement & { value: string; open: boolean }>("m-drawer", {
+const drawer = el<HTMLElement & { value: string; open: boolean }>("m-navigation-drawer", {
   class: "mail__drawer", modal: "", headline: RAIL_LABEL, value: s.folder,
 });
 for (const f of FOLDERS) {
   const railItem = el("m-navigation-rail-item", {
     value: f.id, label: f.label, icon: f.icon, "selected-icon": f.activeIcon,
   });
-  const drawerItem = el("m-drawer-item", {
+  const drawerItem = el("m-navigation-drawer-item", {
     value: f.id, label: f.label, icon: f.icon, "selected-icon": f.activeIcon,
   });
   const badge = badgeFor(messages, f.id);
@@ -52,7 +52,7 @@ for (const f of FOLDERS) {
 }
 const main = el("div", { class: "mail__main" });
 const listPane = el("div", { class: "mail__list-pane" });
-const bar = el("m-top-app-bar", { class: "mail__bar", headline: folderName(s.folder), "no-scroll": "" });
+const bar = el("m-app-bar", { class: "mail__bar", headline: folderName(s.folder), "no-scroll": "" });
 const menuBtn = el("m-icon-button", { slot: "leading", class: "mail__menu", icon: icons.menu, "aria-label": MENU_LABEL });
 bar.append(menuBtn);
 const top = el("header", { class: "mail__top" });
@@ -173,7 +173,7 @@ function update(): void {
     drawer.toggleAttribute("open", s.drawer);
     for (const f of FOLDERS) {
       const railItem = rail.querySelector(`m-navigation-rail-item[value="${f.id}"]`)!;
-      const drawerItem = drawer.querySelector(`m-drawer-item[value="${f.id}"]`)!;
+      const drawerItem = drawer.querySelector(`m-navigation-drawer-item[value="${f.id}"]`)!;
       const badge = badgeFor(messages, f.id);
       if (badge) {
         railItem.setAttribute("badge", badge.badge);

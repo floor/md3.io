@@ -1,12 +1,12 @@
 // Vue: reactive state and the generated Material adapters.
 import { computed, defineComponent, onMounted, onBeforeUnmount, ref } from "vue";
 import type { SnackbarElement } from "material/elements";
-import { MButton, MDialog, MIconButton, MList, MListItem, MProgress, MSnackbar, MSwitch, MTextField, MTopAppBar } from "material/vue";
+import { MButton, MDialog, MIconButton, MList, MListItem, MProgress, MSnackbar, MSwitch, MTextField, MAppBar } from "material/vue";
 import { MAvatar } from "material-addons/vue";
 import { DEFAULTS, ICONS, mountRowControls, activate, announces, dialog, groups, isNetwork, reduce, wifiRow, type Action } from "./shared";
 
 export default defineComponent({
-  components: { MAvatar, MButton, MDialog, MIconButton, MList, MListItem, MProgress, MSnackbar, MSwitch, MTextField, MTopAppBar },
+  components: { MAvatar, MButton, MDialog, MIconButton, MList, MListItem, MProgress, MSnackbar, MSwitch, MTextField, MAppBar },
   setup() {
     let dispose: (() => void) | undefined;
     onMounted(() => { dispose = mountRowControls(); });
@@ -21,11 +21,11 @@ export default defineComponent({
   },
   template: `
     <section class="settings">
-      <MTopAppBar :headline="s.screen === 'wifi' ? 'Wi-Fi' : 'Settings'" type="small" no-scroll>
+      <MAppBar :headline="s.screen === 'wifi' ? 'Wi-Fi' : 'Settings'" type="small" no-scroll>
         <MIconButton v-if="s.screen === 'wifi'" slot="leading" :icon="ICONS.back" aria-label="Back" @click="send({ type: 'back' })" />
         <MIconButton slot="trailing" :icon="ICONS.search" aria-label="Search settings" @click="send({ type: 'search' })" />
         <MIconButton class="settings__mobile" slot="trailing" :icon="ICONS.more" aria-label="Device information" @click="send({ type: 'row', id: 'version' })" />
-      </MTopAppBar>
+      </MAppBar>
       <div class="settings__content">
         <div v-if="s.searching" class="settings__search"><MTextField label="Search settings" type="search" :value="s.query" @input="send({ type: 'query', value: $event.detail.value })" /></div>
         <div v-if="s.screen === 'home'" class="settings__grid">

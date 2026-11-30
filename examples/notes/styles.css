@@ -22,13 +22,13 @@
   border-radius: 16px;
   background-color: var(--mtrl-sys-color-surface-container);
 }
-.notes m-top-app-bar {
+.notes m-app-bar {
   position: relative;
   z-index: 3;
   display: block;
   height: 64px;
 }
-.notes m-top-app-bar::part(top-app-bar) {
+.notes m-app-bar::part(top-app-bar) {
   position: absolute;
   inset: 0;
   width: auto;
