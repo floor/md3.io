@@ -6,8 +6,8 @@ status: published
 
 # Tooltips
 
-A tooltip is a short label for another element, shown on hover and on focus: it names an icon
-button, or says what a control does, in a few words. It holds nothing to act on. See the
+A tooltip adds a short description to another element, shown on hover and on focus. It says
+what a control does in a few words. It holds nothing to act on. See the
 [M3 tooltips guidelines](https://m3.material.io/components/tooltips/overview).
 
 ## Usage
@@ -103,11 +103,7 @@ A tooltip has no events.
 
 ## Accessibility
 
-- A `tooltip`, and its target's `aria-describedby` names it: the label is read as the target's
-  description. It does not name the target; an icon button still needs its own `ariaLabel`.
-- Focus shows it as the pointer does, and `Escape` hides it without moving focus.
-- The pointer can move from the target onto the tooltip without it hiding.
-- Hidden, it is `aria-hidden`.
+<!-- accessibility -->
 
 ## Styling
 

@@ -1,0 +1,304 @@
+{
+  "component": "snackbar",
+  "figure": {
+    "label": "keyboard",
+    "name": "snackbar's keyboard",
+    "content": {
+      "template": "opener",
+      "opener": "Archive message",
+      "message": "Message archived",
+      "action": "Undo",
+      "dismissible": true,
+      "compactClose": true,
+      "duration": "indefinite"
+    }
+  },
+  "parts": {
+    "opener": {
+      "role": "button",
+      "name": "Archive message"
+    },
+    "status": {
+      "role": "status",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "action": {
+      "role": "button",
+      "name": "Undo",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "F8"
+        ]
+      }
+    },
+    "close": {
+      "role": "button",
+      "name": "Dismiss",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "F8",
+          "Tab"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Show a message, then try its shortcut and buttons. Depending on the keyboard, F8 may need Fn.",
+    "rows": [
+      {
+        "on": "Opener button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Shows the message without moving focus.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "event": "open",
+            "focus": "opener"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "event": "open",
+            "focus": "opener"
+          }
+        ]
+      },
+      {
+        "on": "Page",
+        "keys": [
+          "F8"
+        ],
+        "does": "Moves focus to Undo while the message is shown. No modifier keys are held.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter",
+              "F8"
+            ],
+            "focus": "action"
+          }
+        ]
+      },
+      {
+        "on": "Snackbar",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Moves between Undo and Dismiss, or on to the page.",
+        "checks": [
+          {
+            "from": "action",
+            "press": [
+              "Tab"
+            ],
+            "focus": "close"
+          },
+          {
+            "from": "close",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "action"
+          }
+        ]
+      },
+      {
+        "on": "Action button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Runs the action, closes and returns focus.",
+        "checks": [
+          {
+            "from": "action",
+            "press": [
+              "Enter"
+            ],
+            "event": "action",
+            "focus": "opener",
+            "gone": "status"
+          },
+          {
+            "from": "action",
+            "press": [
+              "Space"
+            ],
+            "event": "action",
+            "focus": "opener",
+            "gone": "status"
+          }
+        ]
+      },
+      {
+        "on": "Close button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Closes the message and returns focus.",
+        "checks": [
+          {
+            "from": "close",
+            "press": [
+              "Enter"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "status"
+          },
+          {
+            "from": "close",
+            "press": [
+              "Space"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "status"
+          }
+        ]
+      },
+      {
+        "on": "Inside the snackbar",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Closes it and returns focus. Escape outside leaves it open.",
+        "checks": [
+          {
+            "from": "action",
+            "press": [
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "status"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Enter",
+              "Escape"
+            ],
+            "focus": "opener",
+            "states": [
+              {
+                "part": "action",
+                "of": "aria-keyshortcuts",
+                "is": "F8"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Showing the snackbar leaves focus alone. F8 moves it to the action button. Tab reaches the close button; Shift+Tab returns to the action button. Closing while focus is inside returns it where it came from. The ring is 3px, 2px away from the action button.",
+    "ring": {
+      "part": "action",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Message",
+        "role": "status",
+        "name": "—",
+        "state": "Polite live region; the message is its text; showing it leaves focus alone"
+      },
+      {
+        "part": "Action button",
+        "role": "button",
+        "name": "Its action label",
+        "state": "aria-keyshortcuts gives F8 by default"
+      },
+      {
+        "part": "Close button",
+        "role": "button",
+        "name": "Its closeLabel, Dismiss by default",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed tree",
+        "root": "opener",
+        "tree": "- button \"Archive message\""
+      },
+      {
+        "name": "open tree",
+        "root": "status",
+        "after": "action",
+        "tree": "- status:\n  - text: Message archived\n  - button \"Undo\"\n  - button \"Dismiss\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "The action and compact close buttons draw 40px tall. They can be pressed over at least 48 by 48px. The regular close button draws 48 by 48px.",
+    "least": 48,
+    "figures": [],
+    "parts": [
+      "action",
+      "close"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 4.3,
+      "part": "action",
+      "variants": [
+        {
+          "name": "regular close",
+          "attributes": {
+            "compact-close": null
+          }
+        },
+        {
+          "name": "compact close",
+          "attributes": {
+            "compact-close": ""
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the action text has at least 4.3:1 in every variant, with the focus on it."
+    ]
+  },
+  "app": {
+    "text": "Say what happened. If the action can undo it, label it Undo.",
+    "example": "snackbar:\n  message: Message archived\n  action: Undo\n  on action: undoArchive()\n  action archive:\n    open",
+    "points": [
+      "With an action, it stays until used or dismissed by default.",
+      "A timed message pauses while the pointer is over it or focus is inside it.",
+      "Give the close button a useful closeLabel. Keep a non-character focusShortcut such as F8, or turn it off explicitly."
+    ]
+  },
+  "issues": [
+    "**Focused action:** In Chromium's dark baseline theme, Undo's text has 4.3:1 contrast when reached with F8, below 4.5:1."
+  ]
+}

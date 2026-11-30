@@ -176,17 +176,7 @@ activation.
 
 ## Accessibility
 
-- The list is a `list` named by `ariaLabel`, each row a `listitem`, a divider a `separator`.
-- A selectable row holds a button named by the headline and described by the supporting text,
-  with `aria-pressed` for its selection. With `trackSelection`, each row's action is a button
-  with `aria-pressed`: that is this option's contract and it stays. For a single-select listbox
-  of options (`role="listbox"` and `role="option"` with `aria-selected`), wrap the list with
-  `withSingleSelectListbox`. `Up`, `Down`, `Home` and `End` move between
-  the enabled rows; `Enter` or `Space` selects.
-- A disabled row is `aria-disabled` and its button disabled. Leading icons are hidden from
-  assistive tech. A trailing control without a name of its own is named by the row's headline
-  and described by its supporting text; a name the app gives — `ariaLabel`, a label, an
-  `aria-labelledby` — wins.
+<!-- accessibility -->
 
 ## Styling
 

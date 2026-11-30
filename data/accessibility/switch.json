@@ -1,0 +1,317 @@
+{
+  "component": "switch",
+  "figure": {
+    "label": "keyboard",
+    "name": "switch's keyboard",
+    "content": {
+      "template": "element-column",
+      "elements": [
+        {
+          "id": "photos",
+          "label": "Back up photos",
+          "supportingText": "Uses about 2 GB",
+          "checked": false
+        },
+        {
+          "id": "terms",
+          "label": "Terms of service",
+          "error": true,
+          "required": true,
+          "supportingText": "Accept to continue"
+        },
+        {
+          "id": "mobile",
+          "label": "Mobile data",
+          "disabled": true
+        }
+      ]
+    }
+  },
+  "parts": {
+    "photos": {
+      "role": "switch",
+      "name": "Back up photos"
+    },
+    "terms": {
+      "role": "switch",
+      "name": "Terms of service"
+    },
+    "mobile": {
+      "role": "switch",
+      "name": "Mobile data"
+    },
+    "checked": {
+      "role": "switch",
+      "name": "Back up photos",
+      "reach": {
+        "from": "photos",
+        "press": [
+          "Space"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Try two switches and one disabled switch. The value changes as soon as you press a key.",
+    "rows": [
+      {
+        "on": "Switches",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to the next or the previous enabled switch.",
+        "checks": [
+          {
+            "press": [
+              "Tab"
+            ],
+            "from": "photos",
+            "focus": "terms"
+          },
+          {
+            "press": [
+              "Shift+Tab"
+            ],
+            "from": "terms",
+            "focus": "photos"
+          }
+        ]
+      },
+      {
+        "on": "Switch",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Turns it on or off and keeps the focus on it.",
+        "checks": [
+          {
+            "press": [
+              "Enter"
+            ],
+            "from": "photos",
+            "focus": "photos",
+            "event": "change",
+            "states": [
+              {
+                "part": "photos",
+                "of": "checked",
+                "is": "true"
+              },
+              {
+                "part": "photos",
+                "of": "description",
+                "is": "Uses about 2 GB"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Space"
+            ],
+            "from": "photos",
+            "focus": "photos",
+            "event": "change",
+            "states": [
+              {
+                "part": "photos",
+                "of": "checked",
+                "is": "true"
+              },
+              {
+                "part": "photos",
+                "of": "description",
+                "is": "Uses about 2 GB"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Enter"
+            ],
+            "from": "checked",
+            "focus": "photos",
+            "event": "change",
+            "states": [
+              {
+                "part": "photos",
+                "of": "checked",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Space"
+            ],
+            "from": "checked",
+            "focus": "photos",
+            "event": "change",
+            "states": [
+              {
+                "part": "photos",
+                "of": "checked",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab follows the switches’ order and skips the disabled one, in both reading directions. The ring is 3px, 2px away from the track. A pointer shows no ring.",
+    "ring": {
+      "part": "photos",
+      "on": ".mtrl-switch__track",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Supporting text is its description.",
+    "rows": [
+      {
+        "part": "Switch",
+        "role": "switch",
+        "name": "Its label, or `ariaLabel`",
+        "state": "Checked or unchecked"
+      },
+      {
+        "part": "Switch in error",
+        "role": "switch",
+        "name": "Its label, or `ariaLabel`",
+        "state": "Invalid, with `error`"
+      },
+      {
+        "part": "Disabled switch",
+        "role": "switch",
+        "name": "Its label, or `ariaLabel`",
+        "state": "Disabled, with `disabled`"
+      }
+    ],
+    "trees": [
+      {
+        "name": "unchecked tree",
+        "root": "photos",
+        "tree": "- switch \"Back up photos\""
+      },
+      {
+        "name": "checked tree",
+        "root": "photos",
+        "after": "checked",
+        "tree": "- switch \"Back up photos\" [checked]"
+      },
+      {
+        "name": "error tree",
+        "root": "terms",
+        "tree": "- switch \"Terms of service\" [invalid]"
+      },
+      {
+        "name": "disabled tree",
+        "root": "mobile",
+        "tree": "- switch \"Mobile data\" [disabled]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "The switch can be pressed over at least 48 by 48px, with or without a visible label. Its label is part of that area.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "With a label",
+        "set": {
+          "elements": [
+            {
+              "id": "photos",
+              "label": "Back up photos",
+              "supportingText": "Uses about 2 GB",
+              "checked": false
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Without a label",
+        "set": {
+          "elements": [
+            {
+              "id": "photos",
+              "ariaLabel": "Back up photos"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
+  },
+  "display": {
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the label has at least 13.1:1 in every variant.",
+      "**Focus:** keyboard focus adds a state layer at 0.10 opacity.",
+      "**Right to left:** the handle starts on the right and moves left when checked."
+    ],
+    "contrast": {
+      "least": 13.1,
+      "part": "photos",
+      "on": ".mtrl-switch__label",
+      "variants": [
+        {
+          "name": "Off",
+          "attributes": {
+            "checked": null,
+            "error": null
+          }
+        },
+        {
+          "name": "On",
+          "attributes": {
+            "checked": "",
+            "error": null
+          }
+        },
+        {
+          "name": "Error off",
+          "attributes": {
+            "checked": null,
+            "error": ""
+          }
+        },
+        {
+          "name": "Error on",
+          "attributes": {
+            "checked": "",
+            "error": ""
+          }
+        }
+      ]
+    }
+  },
+  "app": {
+    "text": "Use a label that says what turns on, and add supporting text when the consequence needs explaining.",
+    "example": "switch:\n  label: Back up photos\n  supportingText: Uses about 2 GB\n  checked: false",
+    "points": [
+      "When a visible label needs context, give `ariaLabel`, such as “Photo album access”.",
+      "`error` sets `aria-invalid`; the supporting text is still its description."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, the handle has no edge against its track in either state, with or without an error. The track keeps a 2px edge, and the checked icon stays visible. A fix is planned."
+  ]
+}

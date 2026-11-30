@@ -1,0 +1,317 @@
+{
+  "component": "bottom-sheet",
+  "figure": {
+    "label": "keyboard",
+    "name": "bottom sheet's keyboard",
+    "content": {
+      "template": "opener",
+      "opener": "Open filters",
+      "variant": "modal",
+      "title": "Filters",
+      "content": "Choose which places to show."
+    }
+  },
+  "parts": {
+    "opener": {
+      "role": "button",
+      "name": "Open filters"
+    },
+    "sheet": {
+      "role": "dialog",
+      "name": "Filters",
+      "in": "page",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "handle": {
+      "role": "button",
+      "name": "Expand sheet",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab"
+        ]
+      }
+    },
+    "close": {
+      "role": "button",
+      "name": "Close sheet",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Enter"
+        ]
+      }
+    },
+    "headline": {
+      "role": "heading",
+      "name": "Filters",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Open the sheet, then try its handle. Enter and Space change its height without dragging.",
+    "rows": [
+      {
+        "on": "Opener button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens the sheet. A modal sheet moves the focus inside it.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "event": "open",
+            "states": [
+              {
+                "part": "sheet",
+                "of": "open",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "event": "open",
+            "states": [
+              {
+                "part": "sheet",
+                "of": "open",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Modal sheet",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to its controls and stays inside. This example has only the handle.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter",
+              "Tab"
+            ],
+            "focus": "handle"
+          },
+          {
+            "from": "handle",
+            "press": [
+              "Tab"
+            ],
+            "focus": "handle"
+          },
+          {
+            "from": "handle",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "handle"
+          }
+        ]
+      },
+      {
+        "on": "Handle, half open",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Expands the sheet. The handle keeps the focus and is named “Close sheet.”",
+        "checks": [
+          {
+            "from": "handle",
+            "press": [
+              "Enter"
+            ],
+            "event": "expand",
+            "focus": "close"
+          },
+          {
+            "from": "handle",
+            "press": [
+              "Space"
+            ],
+            "event": "expand",
+            "focus": "close"
+          }
+        ]
+      },
+      {
+        "on": "Handle, fully open",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Closes the sheet and returns the focus to its opener.",
+        "checks": [
+          {
+            "from": "close",
+            "press": [
+              "Enter"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          },
+          {
+            "from": "close",
+            "press": [
+              "Space"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          }
+        ]
+      },
+      {
+        "on": "Sheet",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Closes a modal sheet. A standard sheet closes only when the focus is inside it.",
+        "checks": [
+          {
+            "from": "handle",
+            "press": [
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Enter",
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Opening a modal sheet focuses its container. Tab reaches the handle; closing returns the focus to the opener. A standard sheet leaves the focus where it was. The ring is 3px, drawn inside the handle.",
+    "ring": {
+      "part": "handle",
+      "width": "3px",
+      "offset": "-3px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Modal sheet",
+        "role": "dialog",
+        "name": "Its title",
+        "state": "Modal; the page behind it is inert"
+      },
+      {
+        "part": "Headline",
+        "role": "heading",
+        "name": "Its title",
+        "state": "Level 2"
+      },
+      {
+        "part": "Drag handle",
+        "role": "button",
+        "name": "“Expand sheet” when half open; “Close sheet” when open fully",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed tree",
+        "root": "opener",
+        "tree": "- button \"Open filters\""
+      },
+      {
+        "name": "open tree",
+        "root": "sheet",
+        "after": "handle",
+        "tree": "- dialog \"Filters\":\n  - button \"Expand sheet\"\n  - heading \"Filters\" [level=2]\n  - paragraph: Choose which places to show."
+      },
+      {
+        "name": "expanded tree",
+        "root": "sheet",
+        "after": "close",
+        "tree": "- dialog \"Filters\":\n  - button \"Close sheet\"\n  - heading \"Filters\" [level=2]\n  - paragraph: Choose which places to show."
+      }
+    ]
+  },
+  "targets": {
+    "text": "The handle draws a 32 by 4px bar. Its button can be pressed over at least 48 by 48px.",
+    "least": 48,
+    "figures": [],
+    "parts": [
+      "handle"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.4,
+      "part": "headline",
+      "on": ".mtrl-bottom-sheet__content",
+      "variants": [
+        {
+          "name": "modal",
+          "attributes": {
+            "modal": ""
+          }
+        },
+        {
+          "name": "standard",
+          "attributes": {
+            "modal": null
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant."
+    ]
+  },
+  "app": {
+    "text": "Give the sheet a title that describes its content.",
+    "example": "bottom-sheet:\n  variant: modal\n  title: Share\n  content: Anyone with the link can view it.\n  action share:\n    open",
+    "points": [
+      "Without a title, give `ariaLabel`, or `aria-label` on `<m-bottom-sheet>`.",
+      "Provide the content and its controls. A modal sheet keeps Tab inside; a standard sheet leaves the page usable.",
+      "A click on the scrim closes a modal sheet. `closeOnScrimClick` and `closeOnEscape` can turn dismissal off.",
+      "If you remove the handle or turn off dismissal, provide another way to close the sheet."
+    ]
+  },
+  "issues": [
+    "**Closed sheets:** The web component can trap Tab on the hidden handle of a closed modal sheet, including the example on this page. With a closed standard sheet or the factory, Tab reaches a hidden control and then moves on. The handle is outside the window and missing from the tree. A fix is planned."
+  ]
+}

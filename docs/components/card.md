@@ -217,17 +217,7 @@ The web component's activation is the native `click`.
 
 ## Accessibility
 
-- A card is an `article`, or a `button` with a tab stop for `Enter` and `Space` when clickable
-  without promoted child actions. `interactive` alone changes hover and press states; the card
-  remains an `article` and takes no focus.
-- The headline is an `h3` and names the article; `aria.label` or `aria.labelledby` overrides it.
-  The subtitle is a paragraph, and the header and content carry no role of their own.
-- `makeDraggable()` keeps `aria-grabbed` in step during a drag; `draggable: true` does not set
-  it.
-- A clickable card is one control by default. With `promoteChildActions: true` (or
-  `promote-child-actions` on `<m-card>`), child actions make it an `article` with no card tab stop:
-  Tab reaches the children, child activation does not activate the card, and no development
-  warning is emitted.
+<!-- accessibility -->
 
 ## Styling
 

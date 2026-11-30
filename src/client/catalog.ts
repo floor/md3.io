@@ -92,6 +92,8 @@ registerPage('catalog', (content, life) => {
         if (!life.active) return;
         const cleanup = module.define(entry.target);
         if (cleanup) life.add(cleanup);
+        if (entry.target.querySelector('[data-opener]')) void import('./catalog/opener').then(({ opener }) => opener(entry.target));
+        if ((entry.target as HTMLElement).dataset.marks) void import('./catalog/marks').then(({ marks }) => { if (life.active) life.add(marks(entry.target as HTMLElement)); });
         wireSheetTriggers(entry.target);
       }).catch(error => console.error(`Could not load the ${slug} card`, error));
     }

@@ -10,6 +10,7 @@ import { components, componentSlugs } from '../shared/components';
 import { docsDir, documentSource, FRAMEWORK_GUIDES, guideGroups, isGuide, addonDocSlugs } from './content';
 import { exampleCode, parseExample } from './example-block';
 import { SITE } from './seo';
+import { withoutFigures } from './accessibility';
 
 /** The fence language of each framework's code, as Markdown readers know them. */
 const FENCE: Record<Framework, string> = { vanilla: 'js', html: 'html', react: 'tsx', vue: 'vue', svelte: 'svelte', solid: 'tsx' };
@@ -47,7 +48,7 @@ export function documentMarkdown(slug: string): string {
       readFileSync(resolve(docsDir, `${guide}.md`), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').replace(/^# /m, '## ')).join('\n\n');
     source = source.replace('<!-- framework-guides -->', guides);
   }
-  return absoluteLinks(expandExamples(source)).trim() + '\n';
+  return absoluteLinks(expandExamples(withoutFigures(source))).trim() + '\n';
 }
 
 /** A component's Develop or Accessibility tab: its document split at `## Accessibility`. */

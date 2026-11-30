@@ -188,12 +188,7 @@ dispatches `action` with `{ value, index }`.
 
 ## Accessibility
 
-- The container has `role="group"` and an `aria-label`, `"Button group"` unless you name it.
-- In a selection group every button has `aria-pressed`, kept in step whether the selection
-  changed by a press or a method.
-- Name icon-only buttons with `ariaLabel`; nothing warns when one is missing.
-- `Tab` moves through the buttons, native `<button>`s that `Space` and `Enter` activate. The
-  group adds no arrow-key navigation.
+<!-- accessibility -->
 
 ## Styling
 

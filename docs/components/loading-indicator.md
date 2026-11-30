@@ -98,11 +98,7 @@ A loading indicator has no events. The web component's attributes are `size`, `c
 
 ## Accessibility
 
-- A `progressbar`, named by `ariaLabel`: say what is loading. The canvas is hidden.
-- Determinate, it has `aria-valuemin`, `aria-valuemax` and `aria-valuenow` from 0 to 100;
-  looping, none of them.
-- Under `prefers-reduced-motion` it shows the shapes in turn, without morphing or turning.
-- It is not focusable; don't move focus to it.
+<!-- accessibility -->
 
 ## Styling
 

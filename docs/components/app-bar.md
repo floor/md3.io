@@ -102,12 +102,7 @@ The bar emits no events: `onScroll` reports the scrolled state, once per change.
 
 ## Accessibility
 
-- The bar is a `<header role="banner">`. Its default accessible name in the current library
-  is `Top app bar`; set `ariaLabel` (or the web component's `aria-label`) to name the app bar.
-- The headline is an `<h1>`: it is the screen's top-level heading, so the screen should not
-  have another. A long headline is cut with an ellipsis and stays whole for assistive tech.
-- The bar has no keyboard behaviour of its own: its buttons are in the tab order, and each
-  icon button needs its `ariaLabel`.
+<!-- accessibility -->
 
 ## Styling
 

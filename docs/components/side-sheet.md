@@ -100,12 +100,7 @@ The web component dispatches them too, without a detail.
 
 ## Accessibility
 
-- A modal sheet is a `dialog` with `aria-modal`, a standard one `complementary`; the title
-  names either. Without a title, give the web component an `aria-label`.
-- Opening a modal sheet focuses it, and closing it gives focus back. `Tab` stays inside it and
-  the page behind it is inert, in the top layer or not.
-- `Escape` closes a modal sheet from anywhere, and a standard one from inside it; a click on
-  the scrim closes a modal sheet. Each can be turned off. The close button is named "Close".
+<!-- accessibility -->
 
 ## Styling
 

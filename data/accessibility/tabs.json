@@ -1,0 +1,298 @@
+{
+  "component": "tabs",
+  "figure": {
+    "label": "keyboard",
+    "content": {
+      "template": "element",
+      "ariaLabel": "Library",
+      "tabs": [
+        {
+          "value": "books",
+          "text": "Books",
+          "state": "active"
+        },
+        {
+          "value": "films",
+          "text": "Films",
+          "disabled": true
+        },
+        {
+          "value": "music",
+          "text": "Music"
+        },
+        {
+          "value": "photos",
+          "text": "Photos"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "list": {
+      "role": "tablist",
+      "name": "Library"
+    },
+    "selected": {
+      "role": "tab",
+      "name": "Books"
+    },
+    "next": {
+      "role": "tab",
+      "name": "Music",
+      "reach": {
+        "from": "selected",
+        "press": [
+          "ArrowRight"
+        ]
+      }
+    },
+    "last": {
+      "role": "tab",
+      "name": "Photos",
+      "reach": {
+        "from": "selected",
+        "press": [
+          "End"
+        ]
+      }
+    },
+    "activated": {
+      "role": "tab",
+      "name": "Music",
+      "reach": {
+        "from": "selected",
+        "press": [
+          "ArrowRight",
+          "Enter"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches the selected tab. The arrow keys move focus within the row.",
+    "rows": [
+      {
+        "on": "Tab",
+        "keys": [
+          "Left",
+          "Right"
+        ],
+        "does": "Moves focus between available tabs and wraps at the ends. Left and Right follow the reading direction.",
+        "checks": [
+          {
+            "from": "selected",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "next",
+            "states": [
+              {
+                "part": "selected",
+                "of": "aria-selected",
+                "is": "true"
+              },
+              {
+                "part": "next",
+                "of": "aria-selected",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "selected",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "last",
+            "states": [
+              {
+                "part": "selected",
+                "of": "aria-selected",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "next",
+            "states": [
+              {
+                "part": "selected",
+                "of": "aria-selected",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Tab",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Moves focus to the first or last available tab.",
+        "checks": [
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "selected"
+          },
+          {
+            "from": "selected",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Focused tab",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects the focused tab.",
+        "checks": [
+          {
+            "from": "next",
+            "press": [
+              "Enter"
+            ],
+            "focus": "next",
+            "event": "change",
+            "states": [
+              {
+                "part": "selected",
+                "of": "aria-selected",
+                "is": "false"
+              },
+              {
+                "part": "next",
+                "of": "aria-selected",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "next",
+            "press": [
+              "Space"
+            ],
+            "focus": "next",
+            "event": "change",
+            "states": [
+              {
+                "part": "selected",
+                "of": "aria-selected",
+                "is": "false"
+              },
+              {
+                "part": "next",
+                "of": "aria-selected",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the selected tab and then leaves the row. The ring is 3px, drawn inside the tab.",
+    "ring": {
+      "part": "selected",
+      "width": "3px",
+      "offset": "-3px"
+    },
+    "figures": [
+      {
+        "name": "Left-to-right text",
+        "dir": "ltr",
+        "set": {},
+        "stops": 1
+      },
+      {
+        "name": "Right-to-left text",
+        "dir": "rtl",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Row",
+        "role": "tablist",
+        "name": "Its label",
+        "state": ""
+      },
+      {
+        "part": "Tab",
+        "role": "tab",
+        "name": "Its label",
+        "state": "Selected when active"
+      },
+      {
+        "part": "Unavailable tab",
+        "role": "tab",
+        "name": "Its label",
+        "state": "Disabled, with `disabled`"
+      }
+    ],
+    "trees": [
+      {
+        "name": "initial tablist tree",
+        "root": "list",
+        "tree": "- tablist \"Library\":\n  - tab \"Books\" [selected]\n  - tab \"Films\" [disabled]\n  - tab \"Music\"\n  - tab \"Photos\""
+      },
+      {
+        "name": "tablist tree after selection",
+        "root": "list",
+        "after": "activated",
+        "tree": "- tablist \"Library\":\n  - tab \"Books\"\n  - tab \"Films\" [disabled]\n  - tab \"Music\" [selected]\n  - tab \"Photos\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "An unselected text tab can be pressed over at least 46.5 by 46.5px.",
+    "least": 46.5,
+    "parts": [
+      "next",
+      "last"
+    ],
+    "figures": []
+  },
+  "display": {
+    "contrast": {
+      "part": "selected",
+      "least": 6.1,
+      "variants": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "points": [
+      "**Contrast** in the baseline theme, light and dark, is at least 6.1:1 for the selected tab label in every variant."
+    ]
+  },
+  "issues": [
+    "Pressing the bottom 1px of an unselected tab does not activate it."
+  ],
+  "app": {
+    "text": "Give the row a name that describes its tabs. Give an icon-only tab a label.",
+    "example": "tabs:\n  ariaLabel: Library\n  tabs:\n    - { value: books, text: Books, state: active }\n    - { value: music, text: Music }",
+    "points": [
+      "Give each panel the `tabpanel` role. Link it to the tab by ID and use `aria-labelledby` to name it from the tab.",
+      "The factory can select on arrow movement with `autoActivate`."
+    ]
+  }
+}
