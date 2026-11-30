@@ -7,7 +7,7 @@ const skipped = (node: Element): boolean => {
   return root instanceof ShadowRoot && (root.host.getAttribute('tabindex') === '-1' || skipped(root.host));
 };
 // A host that delegates its focus is no stop: the control inside it is.
-const controls = (figure: Element) => inside(figure).filter(node => node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0
+const controls = (figure: Element) => inside(figure).filter(node => node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0 && !node.matches(':disabled')
   && !node.shadowRoot?.delegatesFocus && !skipped(node))
   // A native input that takes no room is its label (a radio).
   .map(node => !node.getBoundingClientRect().width && (node as HTMLInputElement).labels?.[0] || node)
