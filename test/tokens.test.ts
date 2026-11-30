@@ -17,7 +17,8 @@ describe('mtrl tokens', () => {
     const rootBlock = /:root\)?\{([^}]*--mtrl-sys-color-primary:[^}]*)\}/.exec(baseCss)![1]!;
     const primary = /--mtrl-sys-color-primary:\s*([^;]+);/.exec(rootBlock)![1]!.trim().toLowerCase();
     expect(baseline.light.get('primary')).toBe(primary);
-    expect(themeTokens.baseline!.light.primary!.value).toBe(primary);
+    expect(themeTokens.baseline!.light.primary!.inherited).toBe(false);
+    expect(themeTokens.baseline!.light.primary!.value).toMatch(/^#[0-9a-f]{6}$/);
   });
   test('-rgb twins are not roles', () => {
     expect([...allRoles].some(role => role.endsWith('-rgb'))).toBe(false);
@@ -37,15 +38,15 @@ describe('mtrl tokens', () => {
     }
   });
   test('a role a theme leaves out is inherited and marked so', () => {
-    // material 3.16.2 fills shadow and scrim in every theme; ocean's dark block still
-    // leaves out the fixed roles, which come from its light block.
-    const ocean = themeTokens.ocean!;
-    expect(ocean.dark['primary-fixed']).toEqual({ value: ocean.light['primary-fixed']!.value, inherited: true, from: 'ocean light' });
+    // The public applyScheme API leaves fixed roles alone: these inherit base.css
+    // in the generated sheets and in copied code.
+    const blue = themeTokens['blue-baseline']!;
+    expect(blue.dark['primary-fixed']).toEqual({ value: blue.light['primary-fixed']!.value, inherited: true, from: 'baseline' });
   });
   test('every role the color page lists exists in the CSS', () => {
     const listed = colorGroups.flatMap(group => group.roles);
     expect(listed.length).toBeGreaterThan(30);
-    for (const role of listed) expect(baseCss.includes(`--mtrl-sys-color-${role}:`) || themes.some(theme => readFileSync(resolve(import.meta.dir, `../node_modules/material/dist/themes/${theme}.css`), 'utf8').includes(`--mtrl-sys-color-${role}:`)), role).toBe(true);
+    for (const role of listed) expect(baseCss.includes(`--mtrl-sys-color-${role}:`) || themes.some(theme => readFileSync(resolve(import.meta.dir, `../dist/material/themes/${theme}.css`), 'utf8').includes(`--mtrl-sys-color-${role}:`)), role).toBe(true);
   });
   test('the type scale has 15 roles with numeric sizes', () => {
     expect(typescale.map(style => style.role)).toEqual(TYPE_ROLES);

@@ -92,9 +92,9 @@ try {
   // the panel together.
   assert(await page.locator('.preview-heading #preview-theme').count() === 0, 'The playground heading still has its own theme select');
   assert(await page.locator('#site-primary-rail .header__themes #theme-picker, .header .header__themes #theme-picker').first().isVisible(), 'The shell has no Themes button');
-  await panel.chooseTheme(page, 'Ocean');
+  await panel.chooseTheme(page, 'Blue');
   await panel.chooseMode(page, 'dark');
-  await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'ocean');
+  await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'blue-baseline');
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'dark', 'The site is not in the dark mode it chose');
   await page.locator('#theme-toggle').click();
   const lightKeywordColor = await page.locator('#generated-code .hljs-keyword').first().evaluate(element => getComputedStyle(element).color);
@@ -108,7 +108,7 @@ try {
   await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   assert(copied === await page.locator('#generated-code').textContent(), 'Copied code differs from the highlighted source');
-  assert(copied.includes('Save changes') && copied.includes('disabled: true') && copied.includes('material/themes/ocean'), 'Copied code is stale');
+  assert(copied.includes('Save changes') && copied.includes('disabled: true') && copied.includes("createSchemeByName('#0061a4'"), 'Copied code is stale');
   // Material's component CSS stays in the frame and the elements' shadow roots. The
   // page may load the chosen theme's sheet (one appearance for the whole site): its
   // roles land on <html data-theme> itself (layout step 8: the site's own colours
@@ -126,7 +126,7 @@ try {
     const surface = getComputedStyle(probe).color;
     probe.remove();
     // The page's background is on <html> (styles/shell.css); the body is transparent over it.
-    return document.documentElement.dataset.theme === 'ocean' && getComputedStyle(document.documentElement).backgroundColor === surface;
+    return document.documentElement.dataset.theme === 'blue-baseline' && getComputedStyle(document.documentElement).backgroundColor === surface;
   });
   await page.screenshot({ animations: 'disabled', path: `${output}/button-configured.png`, fullPage: true });
   await switchView(false);
@@ -152,14 +152,14 @@ try {
     const code = await page.locator('#generated-code').textContent();
     assert(code?.includes(`dataset.theme = '${theme}'`) && code.includes(`dataset.themeMode = '${mode}'`), 'Generated code lost the saved appearance');
   };
-  await assertAppearance('ocean', 'dark');
+  await assertAppearance('blue-baseline', 'dark');
   // Filled controls and accent-tinted surfaces keep AA contrast in a dark theme
   // and a light one: text on a role fill is that role's on-pair (white on a dark
   // theme's light primary was 1.7:1). Covers the Styles toggles (checked and
   // not), the primary buttons, and every surface the primary-container fill
   // paints — the search dialog's active result, blockquotes, the Colour Lab's
   // checked segments — plus the accent-glow wash behind the Styles "Aa".
-  for (const [theme, mode] of [['ocean', 'dark'], ['baseline', 'dark'], ['forest', 'dark'], ['forest', 'light']] as const) {
+  for (const [theme, mode] of [['blue-baseline', 'dark'], ['baseline', 'dark'], ['green-baseline', 'dark'], ['green-baseline', 'light']] as const) {
     const themedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await themedContext.addInitScript(([t, m]) => {
       localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: t, mode: m }));
@@ -256,7 +256,7 @@ try {
     const loadingFrame = loadingPage.frameLocator('#preview');
     await loadingFrame.locator('#stage').waitFor({ state: 'attached' });
     assert(await loadingFrame.locator('html').getAttribute('data-theme-mode') === 'dark', 'Preview waits for a bundle to apply dark mode');
-    assert(await loadingFrame.locator('html').getAttribute('data-theme') === 'ocean', 'Preview waits for a bundle to apply the saved color theme');
+    assert(await loadingFrame.locator('html').getAttribute('data-theme') === 'blue-baseline', 'Preview waits for a bundle to apply the saved color theme');
     await loadingPage.waitForFunction(() => {
       const doc = document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument;
       return doc?.body && getComputedStyle(doc.body).backgroundColor === 'rgb(25, 28, 30)';
@@ -294,16 +294,16 @@ try {
   await openComponentList();
   await componentList.getByRole('link', { name: 'Icon button', exact: true }).click();
   await openPlayground('icon-button');
-  await assertAppearance('ocean', 'dark');
+  await assertAppearance('blue-baseline', 'dark');
   await page.reload();
-  await assertAppearance('ocean', 'dark');
+  await assertAppearance('blue-baseline', 'dark');
   // A subsequent choice must replace the previous preference on the next component.
-  await panel.chooseTheme(page, 'Forest');
+  await panel.chooseTheme(page, 'Green');
   await panel.chooseMode(page, 'light');
   await openComponentList();
   await componentList.getByRole('link', { name: 'Button group', exact: true }).click();
   await openPlayground('button-group');
-  await assertAppearance('forest', 'light');
+  await assertAppearance('green-baseline', 'light');
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'light', 'The site mode and the preview mode moved apart');
   await page.evaluate(() => localStorage.setItem('md3-preview-appearance', '{invalid json'));
   await page.reload();

@@ -1,3 +1,4 @@
+import { codeWithTheme } from './theme-code';
 // The playground's code in every framework, for components that exist as web components.
 //
 // The code is generated from the same configuration object as the vanilla code
@@ -922,7 +923,7 @@ const componentNames = (meta: ElementMeta, p: Plan, name: (element: string) => s
  * (styles, theme, registering the elements: the framework guides have it) and adds
  * its handlers and actions.
  */
-export type CodeContext = { theme: string; mode: string; example?: undefined } | { theme?: undefined; mode?: undefined; example: ExampleParts };
+export type CodeContext = { theme: string; mode: string; contrast?: string; example?: undefined } | { theme?: undefined; mode?: undefined; example: ExampleParts };
 
 /**
  * The base stylesheet is all a generated tab imports: the framework adapters (React,
@@ -1228,7 +1229,7 @@ function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
 }
 
 /** The component's code in a framework other than vanilla. */
-export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+function unthemedFrameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
   if (meta.name === 'stepper' && !context.example) return stepperDemoCode(framework, config as StepperConfig, context);
   const p = plan(meta, config);
   if (context.example) {
@@ -1244,4 +1245,9 @@ export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: El
     case 'vue': return vue(meta, p, context);
     case 'svelte': return svelte(meta, p, context);
   }
+}
+
+export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+  const code = unthemedFrameworkCode(framework, meta, config, context);
+  return context.example ? code : codeWithTheme(framework, code, context);
 }

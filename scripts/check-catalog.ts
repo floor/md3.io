@@ -11,7 +11,7 @@ import { resolve } from 'node:path';
 import { addonDocGroup, docGroups } from '../src/server/content';
 import { componentSlugs, components } from '../src/shared/components';
 import { addonSlugs, addons, playgroundHref } from '../src/shared/addons';
-import { baseline, themeTokens } from '../src/server/tokens';
+import { themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
@@ -362,7 +362,7 @@ try {
     const value = getComputedStyle(probe).backgroundColor;
     probe.remove();
     return value;
-  }, [baseline[mode].get('primary')!, baseline[mode].get('surface')!] as const);
+  }, [themeTokens.baseline![mode].primary!.value, themeTokens.baseline![mode].surface!.value] as const);
   // The filled button (no variant): the card's first button is tonal.
   const filled = () => page.locator('.catalog-visual--button m-button:not([variant])').first().evaluate(element => getComputedStyle(element.shadowRoot!.querySelector('button')!).backgroundColor);
   const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(part => parseInt(part, 16)).join(', ')})`;
@@ -372,18 +372,18 @@ try {
     await page.locator('.catalog-visual--button m-button').first().evaluate(element => Promise.all(element.shadowRoot!.getAnimations().map(animation => animation.finished.catch(() => undefined))));
   };
   await setMode('light');
-  assert(await surface() === await stage('light') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
+  assert(await surface() === await stage('light') && await filled() === rgb(themeTokens.baseline!.light.primary!.value), 'Light site: the visuals are not mtrl baseline light');
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-light.png`, fullPage: true });
   await setMode('dark');
-  assert(await surface() === await stage('dark') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');
+  assert(await surface() === await stage('dark') && await filled() === rgb(themeTokens.baseline!.dark.primary!.value!), 'Dark site: the visuals are not mtrl baseline dark');
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-dark.png`, fullPage: true });
   // The page around them takes the same roles at the root (layout step 8): the
   // site's own colours follow the chosen theme from <html data-theme>.
-  assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim()) === baseline.dark.get('primary'), 'The chosen theme’s roles are not on :root');
+  assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim()) === themeTokens.baseline!.dark.primary!.value, 'The chosen theme’s roles are not on :root');
   // And the previews follow the chosen theme: with Spring saved, then Ocean
   // dark, a filled preview takes each theme's primary (this fails with
   // Baseline tokens pinned on .catalog-visual).
-  for (const [theme, mode, hex] of [['spring', 'light', themeTokens.spring!.light.primary!.value], ['ocean', 'dark', themeTokens.ocean!.dark.primary!.value]] as const) {
+  for (const [theme, mode, hex] of [['spring', 'light', themeTokens['green-baseline']!.light.primary!.value], ['ocean', 'dark', themeTokens['blue-baseline']!.dark.primary!.value]] as const) {
     const themedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await themedContext.addInitScript(([t2, m]) => {
       localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: t2, mode: m }));

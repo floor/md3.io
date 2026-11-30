@@ -76,7 +76,7 @@ registerPage('playground', (content, life) => {
   function currentCode(): { text: string; language: string } {
     const language = FRAMEWORKS.find(f => f.id === framework)!.language;
     if (framework === 'vanilla' || !element) return { text: componentCode(slug, state), language: 'javascript' };
-    return { text: frameworkCode(framework, element, elementConfig(slug, state), { theme: String(state.theme), mode: String(state.mode) }), language };
+    return { text: frameworkCode(framework, element, elementConfig(slug, state), { theme: String(state.theme), mode: String(state.mode), contrast: String(state.contrast ?? 'standard') }), language };
   }
   // Only a choice made here is saved: a page without the element shows vanilla
   // without forgetting the framework picked elsewhere.
@@ -112,7 +112,9 @@ registerPage('playground', (content, life) => {
   const themeInput = content.querySelector<HTMLInputElement>('input[data-appearance="theme"]')!;
   const modeInput = content.querySelector<HTMLInputElement>('input[data-appearance="mode"]')!;
   const panelScopes = [...content.querySelectorAll<HTMLElement>('.playground--material')];
-  function applyAppearance(theme: string, mode: string) {
+  function applyAppearance(theme: string, mode: string, contrast = document.documentElement.dataset.themeContrast ?? 'standard') {
+    const contrastInput = content.querySelector<HTMLInputElement>('input[data-appearance="contrast"]');
+    if (contrastInput) contrastInput.value = contrast;
     themeInput.value = theme;
     modeInput.value = mode;
     document.documentElement.dataset.previewMode = mode;
@@ -394,8 +396,8 @@ registerPage('playground', (content, life) => {
   life.events(form).addEventListener('change', onEdit);
   // The site stored the choice already (site.ts); the page applies it and the preview follows.
   life.events(window).addEventListener('md3:appearance', event => {
-    const { theme, mode } = (event as CustomEvent<{ theme: string; mode: string }>).detail;
-    applyAppearance(theme, mode);
+    const { theme, mode, contrast } = (event as CustomEvent<{ theme: string; mode: string; contrast: string }>).detail;
+    applyAppearance(theme, mode, contrast);
     update();
   });
   life.events(form).addEventListener('submit', event => event.preventDefault());

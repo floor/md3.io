@@ -123,7 +123,7 @@ describe('preview configuration and generated code', () => {
   test('copied code uses the same config as the live preview and safely quotes text', () => {
     const state = normalizeComponentState('button', { text: 'Say "hello"\n</script>', icon: 'heart', disabled: true, size: 'xl', theme: 'ocean', mode: 'dark' });
     const source = componentCode('button', state);
-    expect(source).toContain("import 'material/themes/ocean'");
+    expect(source).toContain("createSchemeByName('#0061a4'");
     expect(source).toContain("dataset.themeMode = 'dark'");
     expect(source).toContain("import favoriteIcon from './icons/favorite.svg?raw';");
     // The icons are imports: bind each imported name to its file's SVG.

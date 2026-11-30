@@ -26,7 +26,9 @@ describe('the material playground panel', () => {
     // The header's Themes control is material's own: the icon button rendered on the
     // server, the menu's items inert until the first click loads the menu.
     expect(html).toMatch(/<m-icon-button [^>]*id="theme-picker"/);
-    expect(html).toContain('<m-menu-item value="ocean">Ocean</m-menu-item>');
+    expect(html).toContain('value="color:blue"');
+    expect(html).toContain('value="group-contrast"');
+    expect(html).not.toContain('value="ocean"');
     expect(html).toMatch(/<template id="theme-menu-template"/);
     // Every row is the site's own: label on the left, control on the right,
     // the element named for the input inside it (an outside label alone does
@@ -72,7 +74,7 @@ describe('the material playground panel', () => {
     expect(light).toBeGreaterThan(dark);
     // Every theme's sheets are named in a compact map; the chosen theme's main sheet
     // is written into the head for the panel's first paint, and no contrast.css.
-    expect(html).toMatch(/<script type="application\/json" id="theme-sheets">\{"baseline":\["[a-f0-9]{10}","[a-f0-9]{10}"\]/);
+    expect(html).toMatch(/<script type="application\/json" id="theme-sheets">\{"baseline":\["[a-f0-9]{10}",null\]/);
     expect(html).not.toContain('id="contrast-sheet"');
     // The glue module loads, and only this page maps it.
     expect(html).toContain('"/dist/playground-material.js":');

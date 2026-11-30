@@ -21,6 +21,8 @@ export const withSetup = () => (app: App) => {
   app.state.set('variant', variant);
   app.state.set('contrast', contrast);
   app.teardown.add(app.source.connect());
+  if (variant !== null) app.state.set('variant', variant);
+  if (contrast !== null) app.state.set('contrast', contrast);
   if (seed && /^#?[0-9a-f]{6}$/i.test(seed)) {
     const value = `#${seed.replace('#', '').toLowerCase()}`;
     // The engine loads here too. A rejected import must not stay unhandled; the select

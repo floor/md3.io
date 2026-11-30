@@ -612,11 +612,12 @@ function create(state: ComponentState) {
     }
   }
 }
-const fingerprint = ({ theme, mode, ...state }: ComponentState) => JSON.stringify(state);
+const fingerprint = ({ theme, mode, contrast, ...state }: ComponentState) => JSON.stringify(state);
 function render(state: ComponentState, reset = false) {
   // The theme's sheets load on first use (theme-sheets.ts); the mode applies at once.
   applyTheme(document, String(state.theme));
   document.documentElement.dataset.themeMode = String(state.mode);
+  document.documentElement.dataset.themeContrast = String(state.contrast ?? 'standard');
   document.documentElement.style.colorScheme = String(state.mode);
   if (!reset && current && fingerprint(current) === fingerprint(state)) { current = state; return; }
   generation++;
@@ -643,5 +644,6 @@ render(normalizeComponentState(slug, {
   ...scenarioOptions,
   theme: document.documentElement.dataset.theme,
   mode: document.documentElement.dataset.themeMode,
+  contrast: document.documentElement.dataset.themeContrast,
 }));
 post({ type: 'md3:ready' });

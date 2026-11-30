@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root } from './content';
 import { themeTokens } from './tokens';
+import { themeChoices, themeLabel } from '../shared/theme-choice';
 import { themes } from '../shared/button';
 import { HEX, THEME_ROLES, VARIANTS, themeColors, type ColorSpec, type CoreColor } from '../shared/theme-engine';
 
@@ -71,6 +72,8 @@ function readOptional(file: string): string | undefined {
 }
 
 export function originFor(name: string, directory = themeDirectory): ColorSpec | undefined {
+  const choice = themeChoices.find(c => c.theme === name);
+  if (choice?.variant) return { source: choice.seed, variant: choice.variant, contrast: 0 };
   // These themes' colours are set by hand, even if incidental metadata is present.
   if (HAND_KEPT.has(name)) return undefined;
   try {
@@ -83,7 +86,7 @@ export function originFor(name: string, directory = themeDirectory): ColorSpec |
   return header ? originOf(header) : undefined;
 }
 
-const label = (name: string) => (name.charAt(0).toUpperCase() + name.slice(1)).replaceAll('-', ' ');
+const label = themeLabel;
 const describe = (spec: ColorSpec) => [
   `seed ${spec.source}`, VARIANTS.find(entry => entry.name === spec.variant)?.label ?? spec.variant,
   ...(spec.core?.secondary ? [`secondary ${spec.core.secondary}`] : []), ...(spec.contrast ? [`contrast ${spec.contrast}`] : []),

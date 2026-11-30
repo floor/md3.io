@@ -183,9 +183,9 @@ try {
     if (slug === 'progress' || slug === 'loading-indicator') await canvasPainted();
     // Appearance changes should repaint the current component without replacing it.
     await frame.locator('#stage > *').first().evaluate(element => element.setAttribute('data-appearance-check', 'retained'));
-    await panel.chooseTheme(page, 'Ocean');
+    await panel.chooseTheme(page, 'Blue');
     await panel.chooseMode(page, 'dark');
-    await frame.locator('html[data-theme="ocean"][data-theme-mode="dark"]').waitFor();
+    await frame.locator('html[data-theme="blue-baseline"][data-theme-mode="dark"]').waitFor();
     assert(await frame.locator('#stage > [data-appearance-check="retained"]').count() === 1, `${slug}: appearance recreated the component`);
     if (slug === 'progress' || slug === 'loading-indicator') await canvasPainted();
     await page.screenshot({ path: `${output}/${slug}-desktop.png`, fullPage: true, animations: 'disabled' });
@@ -209,7 +209,7 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}: mobile page overflows horizontally`);
     await page.screenshot({ path: `${output}/${slug}-mobile.png`, fullPage: true, animations: 'disabled' });
     await reset();
-    assert(await page.evaluate(() => document.documentElement.dataset.siteTheme) === 'ocean', 'Reset discarded the selected theme');
+    assert(await page.evaluate(() => document.documentElement.dataset.siteTheme) === 'blue-baseline', 'Reset discarded the selected theme');
     await page.setViewportSize({ width: 1440, height: 900 });
     assert(errors.length === 0, errors.join('\n'));
   }

@@ -1,3 +1,5 @@
+import { resolveTheme } from './theme-choice';
+import { codeWithTheme } from './theme-code';
 import type { ToolbarConfig, ToolbarButtonItem } from 'material/components/toolbar';
 import { embeddedImports, embeddedIn } from './embedded-elements';
 import { symbols } from './icons';
@@ -268,7 +270,9 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
   }
   if (slug === 'search') state.searchContentDefault = !state.searchSet || state.searchSet === 'default';
   if (slug === 'timepicker') state.timeContentDefault = !state.timeSet || state.timeSet === 'default';
-  state.theme = themes.find(theme => theme === raw.theme) ?? 'baseline';
+  const appearance = resolveTheme({ theme: raw.theme, contrast: raw.contrast });
+  state.theme = appearance.theme;
+  if (appearance.contrast !== 'standard') state.contrast = appearance.contrast; else delete state.contrast;
   state.mode = raw.mode === 'dark' ? 'dark' : 'light';
   return state;
 }
@@ -337,7 +341,7 @@ export function elementConfig(slug: ComponentSlug, state: ComponentState): Recor
   }
 }
 /** The vanilla code of a playground, with its icons as named constants (`editIcon`). */
-export function componentCode(slug: ComponentSlug, state: ComponentState): string {
+function unthemedComponentCode(slug: ComponentSlug, state: ComponentState): string {
   return nameIcons(buildComponentCode(slug, state), trailingHandler(slug, state)?.icons ?? []);
 }
 
@@ -600,4 +604,8 @@ function containmentCode(slug: ComponentSlug, state: ComponentState): string {
   return `import { ${component.factory}${hasTrigger ? ', createButton' : ''} } from 'material';\n${styles}${embedded}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
     `${before}${define}${slug === 'card' && state.media && !art || slug === 'carousel' || slug === 'list' && ['image', 'video'].includes(String(state.leading)) ? '// Replace the demo image paths with your own images.\n' : ''}const ${component.variable} = ${component.factory}(${config});\n${setup}\n// When the view is removed:\n// ${component.variable}.destroy();\n${slug === 'list' && state.trailing === 'control' ? '// list.element.removeEventListener(\'click\', onListAction);\n' : hasTrigger ? '// trigger.destroy();\n' : slug === 'divider' ? '// container.remove();\n' : ''}`;
+}
+
+export function componentCode(slug: ComponentSlug, state: ComponentState): string {
+  return codeWithTheme('vanilla', unthemedComponentCode(slug, state), { theme: String(state.theme), mode: String(state.mode), contrast: String(state.contrast ?? 'standard') });
 }

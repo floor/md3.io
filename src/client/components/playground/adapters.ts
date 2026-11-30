@@ -14,6 +14,7 @@ export interface FrameworkAdapter {
 export interface AppearanceAdapter {
   mode(): 'light' | 'dark';
   theme(): string;
+  contrast?(): string;
   subscribe(listener: () => void): () => void;
 }
 
@@ -25,7 +26,7 @@ export function watchRoot(listener: Listener): () => void {
   listeners.add(listener);
   if (!observer) {
     observer = new MutationObserver(() => { for (const each of listeners) each(); });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode', 'data-framework'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-theme-mode', 'data-theme-contrast', 'data-framework'] });
   }
   return () => {
     listeners.delete(listener);
@@ -52,6 +53,7 @@ export function rootAppearance(): AppearanceAdapter {
   return {
     mode: () => (root().dataset.themeMode === 'dark' ? 'dark' : 'light'),
     theme: () => root().dataset.theme ?? '',
+    contrast: () => root().dataset.themeContrast ?? 'standard',
     subscribe: watchRoot,
   };
 }

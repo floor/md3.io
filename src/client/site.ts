@@ -86,7 +86,7 @@ themePicker?.addEventListener('click', async () => {
   // first click, which makes it, opens it from here.
   if (menuMade) return;
   const module = await loadMenu();
-  const menu = module.themeMenu(theme => setAppearance({ theme }), expanded);
+  const menu = module.themeMenu(choice => setAppearance(choice), expanded);
   if (!menu) return;
   menuMade = true;
   module.markTheme(currentAppearance().theme);
