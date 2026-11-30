@@ -386,9 +386,9 @@
       },
       {
         "part": "Month announcement",
-        "role": "Live region",
-        "name": "The month and year",
-        "state": "Polite"
+        "role": "generic",
+        "name": "—",
+        "state": "The month and year are its text; aria-live=\"polite\""
       }
     ],
     "trees": [
