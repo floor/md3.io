@@ -348,7 +348,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
       rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
     const content = `<div class="property-app__lists">${shown}</div>`;
     // Over a bar: material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server.
-    if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'feed', 'feed-label': String((options as Record<string, unknown>).ariaLabel ?? 'Content') }, `<div slot="feed">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`)}</div>` };
+    if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`)}</div>` };
     return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
