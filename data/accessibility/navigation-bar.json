@@ -276,7 +276,7 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.1:1 in every variant.",
-      "**Reduced motion:** with the system's setting, the active pill, icon color and hide-on-scroll transition happen at once.",
+      "**Reduced motion:** with the system's setting, the active pill, icon color and `hide()` transition happen at once.",
       "**Text size:** the destination label is 12px. Doubling the page's root font size leaves it at 12px.",
       "**Right to left:** the row reverses from right to left, and `Left` and `Right` trade directions."
     ]
@@ -290,6 +290,6 @@
     ]
   },
   "issues": [
-    "**A hidden bar stays in the Tab order:** calling `hide()` (or hiding on scroll) slides the bar off screen without marking it `inert`, so Tab still reaches its destinations."
+    "**A hidden bar stays in the Tab order:** calling `hide()` slides the bar off screen without marking it `inert`, so Tab still reaches its destinations (when hidden on scroll, focusing a destination reveals the bar)."
   ]
 }
