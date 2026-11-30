@@ -163,7 +163,8 @@ try {
           // A part an overlay carries is reached by its keys first; then the honest
           // target is met as a pointer meets it: nothing in the figure focused, settled.
           if (reach) { await part(reach.from).focus(); await press(reach.press); await part(name).waitFor(); }
-          await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+          // An overlay closes when the focus leaves what opened it.
+          else await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
           await page.waitForTimeout(600);
           sizes.push(await part(name).evaluate(element => {
             // A native input that takes no room is pressed through its label (a radio).
@@ -183,10 +184,12 @@ try {
           }));
         }
         if (process.argv.includes('--ratios')) console.log(`${slug} targets ${sizes.join(', ')}`);
-        for (const size of sizes) {
+        // A figure's controls come first, in order; a figure may have a least of its own (a compact field).
+        const leasts = spec.targets.figures.flatMap(({ stops, least }) => Array<number>(stops).fill(least ?? spec.targets!.least));
+        for (const [index, size] of sizes.entries()) {
           const [width, height] = size.split(' × ').map(Number);
           // A browser answers in whole pixels: a target that starts on part of one reads up to a pixel less.
-          expect(Math.min(width!, height!) >= spec.targets.least - 1, at(`a target is ${size}`));
+          expect(Math.min(width!, height!) >= (leasts[index] ?? spec.targets.least) - 1, at(`a target is ${size}`));
         }
         const said = spec.targets.figures.reduce((sum, { stops }) => sum + stops, spec.targets.parts?.length ?? 0);
         expect(sizes.length === said, at(`${sizes.length} targets are measured, not ${said}`));

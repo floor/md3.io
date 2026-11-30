@@ -484,14 +484,31 @@
     ]
   },
   "targets": {
-    "text": "An option in the popup can be pressed over at least 48 by 48px.",
+    "text": "The default field can be pressed over 56px of height and the compact one over 40px; supporting text, when there is some, opens the list too. An option can be pressed over at least 48 by 48px. The dashed areas are measured on these fields.",
     "least": 48,
     "parts": [
       "first",
       "second",
       "fourth"
     ],
-    "figures": []
+    "figures": [
+      {
+        "name": "Default",
+        "set": {
+          "supportingText": null
+        },
+        "stops": 1
+      },
+      {
+        "name": "Compact",
+        "set": {
+          "density": "compact",
+          "supportingText": null
+        },
+        "stops": 1,
+        "least": 40
+      }
+    ]
   },
   "display": {
     "contrast": {
@@ -507,7 +524,7 @@
     ]
   },
   "issues": [
-    "The compact field has a 40px target height, below 48px."
+    "The compact field without supporting text has a 40px target height, below 48px."
   ],
   "app": {
     "text": "Give the field a visible label and make each option clear on its own.",
