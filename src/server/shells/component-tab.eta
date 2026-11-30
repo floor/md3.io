@@ -3,9 +3,9 @@
 <div class="page-wrap component-tab-page" id="component-content" tabindex="-1" data-component="<%= it.slug %>"><%~ it.componentHeader %>
 <%/* The same layout as the Overview: the sections, then On this page at the right. */%>
 <div class="component-overview"><div class="component-overview__main">
-  <article class="md">
+  <article class="md" id="page-content-top" tabindex="-1">
     <%~ it.frameworksRow %>
     <%~ it.html %>
   </article>
-</div><aside class="doc-toc component-overview__toc" aria-label="On this page"><h2 class="ui-title">ON THIS PAGE</h2><% it.toc.forEach(item => { %><a href="#<%= item.id %>"<% if (item.level > 2) { %> class="doc-toc__sub doc-toc__sub--<%= item.level %>"<% } %>><%= item.title %></a><% }); %></aside></div><% if (it.pager) { %><div class="component-tab-pager"><%~ it.pager %></div><% } %></div>
+</div><%~ it.onThisPage %></div><% if (it.pager) { %><div class="component-tab-pager"><%~ it.pager %></div><% } %></div>
 </div>

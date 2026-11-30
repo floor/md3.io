@@ -79,11 +79,13 @@ registerPage('site-content', (content, life) => {
     const markCurrent = () => {
       frame = 0;
       const shown = links.filter(link => link.getClientRects().length);
-      const line = innerHeight / 5;
+      const tabs = content.querySelector<HTMLElement>('.navigation-tabs');
+      const chrome = tabs ? (parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight : 0;
+      const line = Math.max(innerHeight / 5, chrome + 1);
       let current: HTMLAnchorElement | undefined = shown[0];
       for (const link of shown) {
         const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-        if (heading && heading.getBoundingClientRect().top <= line) current = link;
+        if (heading?.getClientRects().length && heading.getBoundingClientRect().top <= line) current = link;
       }
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = shown.at(-1);
       for (const link of links) {

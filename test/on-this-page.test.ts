@@ -12,3 +12,24 @@ test('component and add-on introductions keep their named anchor without an extr
     expect(html).toContain('property-note__figure');
   }
 });
+
+import { renderOnThisPage } from '../src/server/on-this-page';
+import { handleRequest } from '../server';
+test('one shared contents renderer adds each kind of page title, keeps subsection levels and hides a title alone', () => {
+  for (const [path, title] of [['/components/button/', 'Overview'], ['/components/button/develop/', 'Develop'], ['/components/button/accessibility/', 'Accessibility'], ['/addons/avatar/', 'Overview'], ['/addons/avatar/develop/', 'Develop']]) {
+    const html = renderOnThisPage({ path: path!, title: 'Unused component title', component: true, toc: [{ id: 'section', title: 'Section', level: 3 }] });
+    expect(html).toContain(`<a href="#page-content-top" aria-current="location">${title}</a>`);
+    expect(html).toContain('class="doc-toc__sub doc-toc__sub--3"');
+  }
+  expect(renderOnThisPage({ path: '/docs/start/', title: 'A <title>', component: false, toc: [{ id: 'first', title: 'First' }] })).toContain('>A &lt;title&gt;</a>');
+  expect(renderOnThisPage({ path: '/docs/start/', title: 'Start', component: false, toc: [] })).toBe('');
+  expect(renderOnThisPage({ path: '/components/button/accessibility/', title: 'Button', component: true, toc: [{ id: 'accessibility', title: 'Accessibility' }] })).toBe('');
+  expect(renderOnThisPage({ path: '/docs/frameworks/', title: 'Frameworks', component: false, toc: [], tocs: [{ framework: 'react', items: [{ id: 'react-start', title: 'Start' }] }] })).toContain('data-for-framework="react"');
+});
+test('served component tabs, add-ons and Docs link the page title to a real content anchor', async () => {
+  for (const [path, title] of [['/components/button/', 'Overview'], ['/components/button/develop/', 'Develop'], ['/addons/avatar/', 'Overview'], ['/addons/avatar/develop/', 'Develop'], ['/docs/getting-started/', 'Getting started']]) {
+    const html = await (await handleRequest(new Request('http://localhost'+path))).text();
+    expect(html).toContain('id="page-content-top" tabindex="-1"');
+    expect(html).toContain(`<a href="#page-content-top" aria-current="location">${title}</a>`);
+  }
+});
