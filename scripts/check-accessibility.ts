@@ -149,7 +149,10 @@ try {
             const answers = (px: number, py: number) => {
               let hit = document.elementFromPoint(px, py);
               while (hit?.shadowRoot) { const deeper = hit.shadowRoot.elementFromPoint(px, py); if (!deeper || deeper === hit) break; hit = deeper; }
-              return !!hit && (hit === control || control.contains(hit));
+              // In the flattened tree, as the page's own figures measure (src/client/catalog/marks.ts).
+              for (let node: Element | null = hit; node; node = node.assignedSlot ?? node.parentElement) if (node === control) return true;
+              const root = control.getRootNode();
+              return root instanceof ShadowRoot && hit === root.host && root.elementsFromPoint(px, py).includes(control);
             };
             const reach = (dx: number, dy: number) => { let far = 0; while (far < 200 && answers(x + dx * (far + 0.5), y + dy * (far + 0.5))) far += 0.5; return far; };
             return `${Math.round(reach(-1, 0) + reach(1, 0))} × ${Math.round(reach(0, -1) + reach(0, 1))}`;

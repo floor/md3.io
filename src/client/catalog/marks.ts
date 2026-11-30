@@ -15,7 +15,10 @@ function pressable(control: HTMLElement): DOMRect {
       if (!deeper || deeper === hit) break;
       hit = deeper;
     }
-    return !!hit && (hit === control || control.contains(hit));
+    // In the flattened tree: text slotted in a control answers as the control's host, an element as itself.
+    for (let node: Element | null = hit; node; node = node.assignedSlot ?? node.parentElement) if (node === control) return true;
+    const root = control.getRootNode();
+    return root instanceof ShadowRoot && hit === root.host && root.elementsFromPoint(px, py).includes(control);
   };
   const reach = (dx: number, dy: number) => {
     let far = 0;
