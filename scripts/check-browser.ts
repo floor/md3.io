@@ -1,3 +1,4 @@
+import { resolveTheme, THEME_COLORS, THEME_STYLES } from '../src/shared/theme-choice';
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -150,7 +151,13 @@ try {
     }));
     assert(now.site === `${theme}/${mode}` && now.form === `${theme}/${mode}`, `Appearance lost the saved preference: ${JSON.stringify(now)}`);
     const code = await page.locator('#generated-code').textContent();
-    assert(code?.includes(`dataset.theme = '${theme}'`) && code.includes(`dataset.themeMode = '${mode}'`), 'Generated code lost the saved appearance');
+    const choice = resolveTheme(theme);
+    if (choice.color === 'purple') assert(code?.includes(`dataset.theme = '${theme}'`) && code.includes(`dataset.themeMode = '${mode}'`), 'Generated code lost the saved appearance');
+    else {
+      const seed = THEME_COLORS.find(c => c.id === choice.color)!.seed;
+      const variant = THEME_STYLES.find(s => s.id === choice.style)!.variant;
+      assert(code?.includes(`applyScheme(createSchemeByName('${seed}', { variant: '${variant}', mode: '${mode}', contrast: 0 }))`), 'Generated code lost the saved appearance');
+    }
   };
   await assertAppearance('blue-baseline', 'dark');
   // Filled controls and accent-tinted surfaces keep AA contrast in a dark theme

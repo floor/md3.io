@@ -18,7 +18,7 @@ describe('mtrl tokens', () => {
     const primary = /--mtrl-sys-color-primary:\s*([^;]+);/.exec(rootBlock)![1]!.trim().toLowerCase();
     expect(baseline.light.get('primary')).toBe(primary);
     expect(themeTokens.baseline!.light.primary!.inherited).toBe(false);
-    expect(themeTokens.baseline!.light.primary!.value).toMatch(/^#[0-9a-f]{6}$/);
+    expect(themeTokens.baseline!.light.primary!.value).toBe(primary);
   });
   test('-rgb twins are not roles', () => {
     expect([...allRoles].some(role => role.endsWith('-rgb'))).toBe(false);

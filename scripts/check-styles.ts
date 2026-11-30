@@ -5,7 +5,7 @@
 // respects reduced motion, the preview's dialog closes with Escape, and
 // every page fits a 375 px phone in both site themes.
 // BASE_URL checks a running server; without it the check serves the site itself.
-import { themeTokens } from '../src/server/tokens';
+import { baseline } from '../src/server/tokens';
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -183,14 +183,14 @@ try {
   console.log('Checking /styles/themes/');
   await page.goto(`${base}/styles/themes/`);
   const themeCss = await (await fetch(`${base}/dist/material/themes/orange-baseline.css`)).text();
-  const declared = (css: string, role: string) => [...css.slice(0, css.indexOf('[data-theme-mode=dark]')).matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? themeTokens['orange-baseline']!.light[role]?.value;
+  const declared = (css: string, role: string) => [...css.slice(0, css.indexOf('[data-theme-mode=dark]')).matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? baseline.light.get(role);
   const orangePrimary = declared(themeCss, 'primary')!;
   // mtrl's theme CSS is the light block, the dark block, then the contrast levels' blocks
   // (mtrl 0.10.6), which declare the same roles again: the scheme the card shows by default
   // is what comes before the first of those.
   const standard = (css: string) => { const contrast = css.indexOf('[data-theme-contrast'); return contrast < 0 ? css : css.slice(0, contrast); };
   const darkCss = standard(themeCss).slice(themeCss.indexOf('[data-theme-mode=dark]'));
-  const declaredDark = (role: string) => [...darkCss.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? themeTokens['orange-baseline']!.dark[role]?.value;
+  const declaredDark = (role: string) => [...darkCss.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? baseline.light.get(role);
   const orangeDarkPrimary = declaredDark('primary')!;
   assert(orangeDarkPrimary && orangeDarkPrimary !== orangePrimary, 'orange has its own dark primary');
   // The card is in the site's mode: orange's primary for that mode.
@@ -223,7 +223,7 @@ try {
   // Share: the link opens the same theme, whatever this browser saved since.
   const shared = page.url();
   await pickTheme('Blue');
-  await until(() => page.locator('.theme-app__note').textContent().then(text => !!text?.includes('seed #0061a4')), true, 'A color preset names the source seed used for its variants');
+  await until(() => page.locator('.theme-app__note').textContent().then(text => !!text?.startsWith('Generated from seed #0061a4, Tonal Spot')), true, 'A color preset names the source seed used for its variants');
   // Ten switches: listeners and elements stay flat, and a switch paints within a frame.
   // A theme picked here is the site's appearance (appearance.ts), so the header loads that
   // theme's two sheets once (theme-sheets.ts): a bounded cache, at most one pair per theme,
@@ -384,7 +384,7 @@ try {
   const roleHex = (css: string, role: string, mode: string) => {
     const at = css.indexOf('[data-theme-mode=dark]');
     const part = mode === 'light' ? css.slice(0, at) : standard(css).slice(at);
-    return [...part.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? themeTokens.baseline![mode as 'light' | 'dark'][role]?.value;
+    return [...part.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? baseline.light.get(role);
   };
   const tiles = () => page.locator('.md3-scheme-card [data-role]').evaluateAll(elements => Object.fromEntries(elements.map(element => [(element as HTMLElement).dataset.role!, (element as HTMLElement).dataset.hex!])));
   const pickVariant = async (label: string) => {

@@ -51,6 +51,8 @@ try {
   const page = await context.newPage();
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${base}/components/button/`);
+  await page.locator('.playground').first().waitFor();
+  const figureSamples = await page.locator('pre[data-framework]').allTextContents();
   await page.locator('#theme-picker').click();
   const menu = page.locator('m-menu[anchor="theme-picker"]');
   await menu.locator('[role="menuitem"]').first().waitFor();
@@ -75,11 +77,13 @@ try {
   assert.equal(await menu.locator('m-menu-item[value="group-color"]').getAttribute('supporting-text'), 'Blue');
   assert.equal(await menu.locator('m-menu-item[value="group-contrast"]').getAttribute('supporting-text'), 'Standard');
   await page.keyboard.press('Escape');
-  // Every framework's Overview code follows the page color; the first code button is the Overview playground.
-  await page.locator('.playground').first().locator('.playground__tool--code').click();
-  const code = page.locator('pre[data-framework]');
-  assert.equal(await code.count() >= 6, true);
-  for (const framework of ['vanilla', 'html', 'react', 'solid', 'vue', 'svelte']) assert.match(await code.evaluateAll((pres, framework) => pres.filter(p => (p as HTMLElement).dataset.framework === framework).map(p => p.textContent).join('\n'), framework), /createSchemeByName\('#0061a4'/, `${framework}: Overview code seed`);
+  assert.deepEqual(await page.locator('pre[data-framework]').allTextContents(), figureSamples, 'property figures keep their small app-level snippets when the palette changes');
+  await page.goto(`${base}/components/button/playground/?theme=blue-baseline&mode=light`);
+  await page.waitForFunction(() => !!document.getElementById('generated-code')?.textContent);
+  for (const framework of ['vanilla', 'html', 'react', 'solid', 'vue', 'svelte']) {
+    await page.locator('m-chips.framework-chips').evaluate((host, framework) => host.dispatchEvent(new CustomEvent('change', { detail: { value: framework }, bubbles: true })), framework);
+    assert.match(await page.locator('#generated-code').textContent() ?? '', /createSchemeByName\('#0061a4'/, `${framework}: full example seed`);
+  }
   for (const mode of ['light', 'dark']) for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/components/?theme=baseline&mode=${mode}`);

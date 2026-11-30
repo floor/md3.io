@@ -85,17 +85,15 @@ describe('color, style and contrast', () => {
     expect(count).toBe(792);
     console.log(`Container contrast: ${count} pairs; worst ${worst.ratio.toFixed(6)}:1 (${worst.at})`);
   });
-  test('all six framework snippets use the actual seed, variant, mode and contrast; retheming preserves edits', () => {
+  test('full non-purple examples use the actual seed, variant, mode and contrast without setup markers or root attributes', () => {
     const state = normalizeComponentState('button', { theme: 'teal-vibrant', mode: 'dark', contrast: 'high' });
     for (const framework of ['vanilla', 'html', 'react', 'solid', 'vue', 'svelte'] as const) {
       const code = framework === 'vanilla' ? componentCode('button', state) : frameworkCode(framework, elementMeta('button')!, elementConfig('button', state), { theme: String(state.theme), mode: String(state.mode), contrast: String(state.contrast ?? 'standard') });
       expect(code, framework).toContain("createSchemeByName('#006a6a', { variant: 'vibrant', mode: 'dark', contrast: 1 })");
       expect(code).not.toContain('material/themes/teal');
-      const next = codeWithTheme(framework, code + '\n// My own edit\n', { theme: 'pink-content', mode: 'light', contrast: 'medium' });
-      expect(next).toContain('// My own edit');
-      expect(next).not.toContain('#006a6a');
-      expect(next).toContain("createSchemeByName('#b42579', { variant: 'content', mode: 'light', contrast: 0.5 })");
-      expect(codeWithTheme(framework, next, { theme: 'pink-content', mode: 'light', contrast: 'medium' })).toBe(next);
+      expect(code).not.toContain('Theme choice');
+      expect(code).not.toContain('document.documentElement.dataset');
+      expect([...code.matchAll(/createSchemeByName\('/g)]).toHaveLength(1);
     }
   });
 });

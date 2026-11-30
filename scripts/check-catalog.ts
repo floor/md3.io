@@ -378,7 +378,7 @@ try {
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-dark.png`, fullPage: true });
   // The page around them takes the same roles at the root (layout step 8): the
   // site's own colours follow the chosen theme from <html data-theme>.
-  assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim()) === themeTokens.baseline!.dark.primary!.value, 'The chosen theme’s roles are not on :root');
+  assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim()) === baseline.dark.get('primary'), 'The chosen theme’s roles are not on :root');
   // And the previews follow the chosen theme: with Spring saved, then Ocean
   // dark, a filled preview takes each theme's primary (this fails with
   // Baseline tokens pinned on .catalog-visual).

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { themes } from '../src/shared/button';
-import { baseline, shapeScale, shapeUsage, themeBase, themeTokens } from '../src/server/tokens';
+import { baseline, shapeScale, shapeUsage, themeBase } from '../src/server/tokens';
 import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from '../src/shared/m3-shape';
 import { SHAPE_GALLERY } from '../src/shared/shape-gallery';
 import { SHAPE_NAMES } from '../src/shared/shape-library';
@@ -95,7 +95,7 @@ describe('Styles pages', () => {
     const json = /<script type="application\/json" id="color-tokens">([\s\S]*?)<\/script>/.exec(html)![1]!;
     const data = JSON.parse(json) as { themes: Record<string, { light: Record<string, unknown>; dark: Record<string, unknown> }> };
     expect(Object.keys(data.themes)).toEqual([...themes]);
-    expect(data.themes.baseline!.light.primary).toBe(themeTokens.baseline!.light.primary!.value);
+    expect(data.themes.baseline!.light.primary).toBe(baseline.light.get('primary')!);
     expect(json).not.toContain('<');
     expect(html).toContain('data-copy="var(--mtrl-sys-color-primary-container)"');
   });

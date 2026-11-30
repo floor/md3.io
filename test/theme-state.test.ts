@@ -30,7 +30,7 @@ describe('theme state', () => {
     expect(normalize({ shape: { corners: { medium: 12 } } }, base)).toEqual(defaultState());
   });
   test('an old link with the global roundness still opens, without it', () => {
-    const old = serialize({ v: 1, base: 'blue-baseline', mode: 'light', shape: { roundness: 150, corners: { small: 3 } } } as never);
+    const old = serialize({ v: 1, base: 'ocean', mode: 'light', shape: { roundness: 150, corners: { small: 3 } } } as never);
     expect(parse(old, base)).toEqual({ v: 1, base: 'blue-baseline', mode: 'light', shape: { corners: { small: 3 } } });
     expect(parse(serialize({ v: 1, base: 'baseline', mode: 'dark', shape: { roundness: 200 } } as never), base)).toEqual({ v: 1, base: 'baseline', mode: 'dark' });
   });
@@ -48,7 +48,7 @@ describe('theme state', () => {
     expect(css).toContain("createSchemeByName('#0061a4', { variant: 'tonal-spot', mode: 'dark', contrast: 0 })");
     expect(css).toContain('<html data-theme="blue-baseline" data-theme-mode="dark" data-theme-contrast="standard">');
     expect(css).toContain('  /* Shape */\n  --mtrl-sys-shape-corner-small: 4px;');
-    expect(toCss(defaultState(), base)).toContain("import 'material/themes/baseline';");
+    expect(toCss(defaultState(), base)).not.toContain('material/themes/');
   });
   test('the colour theme files are CSS and JSON only: SCSS is gone', () => {
     expect(Object.keys(themeState).filter(key => key.startsWith('colorTheme'))).toEqual(['colorThemeCss', 'colorThemeJson']);

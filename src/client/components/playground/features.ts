@@ -1,4 +1,3 @@
-import { codeWithTheme } from '../../../shared/theme-code';
 import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
@@ -275,18 +274,6 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   const applied = new Map(pres.map(pre => [pre, markupOf(pre, served.get(pre)!)]));
   // A surface of its own (surface.ts) is offered the whole code and rebuilds itself from it.
   const offered = new Map(served);
-  const refreshThemes = () => {
-    const context = { theme: appearance.theme(), mode: block.dataset.ownMode ?? block.dataset.themeMode ?? appearance.mode(), contrast: appearance.contrast?.() ?? 'standard' };
-    for (const pre of pres) {
-      const next = codeWithTheme(pre.dataset.framework ?? 'html', pre.textContent ?? '', context);
-      if (pre.textContent !== next) pre.textContent = next;
-      served.set(pre, codeWithTheme(pre.dataset.framework ?? 'html', served.get(pre)!, context));
-      offered.set(pre, codeWithTheme(pre.dataset.framework ?? 'html', offered.get(pre)!, context));
-    }
-  };
-  refreshThemes();
-  component.cleanups.push(appearance.subscribe(refreshThemes));
-
   const offer = (pre: HTMLPreElement): boolean => {
     const code = pre.textContent ?? '';
     const surface = block.querySelector(`[${C.SURFACE}="events"]`);
@@ -298,7 +285,6 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   const isCodeShown = () => !view.hidden;
   let motion: Animation | undefined;
   const showCode = (shown: boolean) => {
-    if (shown) { refreshThemes(); void import('../../code-highlight').then(({ highlightCode }) => { for (const pre of pres) { const text = pre.textContent ?? ''; pre.innerHTML = highlightCode(text, pre.dataset.framework ?? 'html'); } }); }
     if (shown === isCodeShown()) return;
     const pre = shownPre();
     const before = pre ? applied.get(pre) : null;
