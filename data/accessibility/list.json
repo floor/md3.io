@@ -220,7 +220,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches each enabled row from top to bottom; a disabled row is skipped. The ring is 3px, drawn inside the row. A pointer shows no ring.",
+    "text": "Tab reaches the enabled rows from top to bottom. The ring is 3px, drawn inside the row.",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -325,7 +325,7 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 in every variant.",
-      "**Text size:** the headline is 16px and the supporting text is 14px. Doubling the page's root font size leaves them at 16px and 14px.",
+      "**Text size:** the 16px headline and 14px supporting text keep their sizes when the base text size doubles. Page zoom enlarges them.",
       "**Right to left:** the leading and trailing slots trade places, and the order of the rows stays the same."
     ]
   },
@@ -339,5 +339,64 @@
   },
   "issues": [
     "**Row text is repeated in the tree:** the row's button takes the headline as its name and the supporting text as its description, and those text elements also stay in the tree beside the button in the `listitem`."
-  ]
+  ],
+  "targets": {
+    "text": "Rows have 56px targets with one line, 72px with two and 88px with three. The segmented row has a 56px target. The full row can be pressed.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "One line",
+        "set": {
+          "items": [
+            {
+              "id": "walk",
+              "headline": "Morning walk"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Two lines",
+        "set": {
+          "items": [
+            {
+              "id": "walk",
+              "headline": "Morning walk",
+              "supportingText": "Thirty minutes outside"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Three lines",
+        "set": {
+          "items": [
+            {
+              "id": "walk",
+              "headline": "Morning walk",
+              "supportingText": "Thirty minutes outside",
+              "overline": "Today",
+              "lines": 3
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Segmented",
+        "set": {
+          "variant": "segmented",
+          "items": [
+            {
+              "id": "walk",
+              "headline": "Morning walk"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
+  }
 }

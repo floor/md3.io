@@ -263,13 +263,26 @@
     ]
   },
   "targets": {
-    "text": "An unselected text tab can be pressed over at least 46.5 by 46.5px.",
-    "least": 46.5,
-    "parts": [
-      "next",
-      "last"
-    ],
-    "figures": []
+    "text": "A selected text tab can be pressed over 45px of height in the primary figure and 46px in the secondary one. The other enabled tabs have 48px targets.",
+    "least": 45,
+    "figures": [
+      {
+        "name": "Primary",
+        "set": {
+          "variant": "primary"
+        },
+        "stops": 3,
+        "least": 45
+      },
+      {
+        "name": "Secondary",
+        "set": {
+          "variant": "secondary"
+        },
+        "stops": 3,
+        "least": 46
+      }
+    ]
   },
   "display": {
     "contrast": {
@@ -281,7 +294,10 @@
       ]
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 6.1:1 for the selected tab label in every variant."
+      "**Contrast** in the baseline theme, light and dark, is at least 6.1:1 for the selected tab label in every variant.",
+      "**Reduced motion:** the indicator changes at once with the system’s setting.",
+      "**Text size:** labels stay at 14px when the base text size doubles. Page zoom enlarges them.",
+      "**Right to left:** tab order mirrors. Books remains the first stop for Tab."
     ]
   },
   "issues": [
