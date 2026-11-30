@@ -71,14 +71,15 @@ try {
         if (!reach) {
           await part(name).focus();
           if (!(await hasFocus(part(name)))) await walkTo(name);
+          if (!(await hasFocus(part(name)))) throw new Error(`the probe's focus could not start on ${name}: ${await focused(page)}`);
         } else {
           await part(reach.from).focus();
           if (!(await hasFocus(part(reach.from)))) await walkTo(reach.from);
+          if (!(await hasFocus(part(reach.from)))) throw new Error(`the probe's focus could not start on ${reach.from}: ${await focused(page)}`);
           await press(reach.press);
           await part(name).waitFor();
           await page.waitForTimeout(150);
         }
-        if (!(await hasFocus(part(name)))) throw new Error(`the probe's focus could not start on ${name}: ${await focused(page)}`);
       };
       /** WebKit keeps the focus off a component's inside until the reader tabs to it: walk from before the figure, as a reader does. */
       const walkTo = async (name: string) => {
