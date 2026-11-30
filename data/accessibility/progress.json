@@ -7,37 +7,31 @@
       "template": "element-row",
       "elements": [
         { "id": "labelled", "value": 40, "showLabel": true, "ariaLabel": "Installing update" },
-        { "id": "bar", "value": 40, "ariaLabel": "Uploading photo" },
         { "id": "waiting", "indeterminate": true, "ariaLabel": "Loading messages" },
-        { "id": "plain", "value": 40 },
-        { "id": "paused", "value": 40, "disabled": true, "ariaLabel": "Paused upload" }
+        { "id": "plain", "value": 40 }
       ]
     }
   },
   "parts": {
     "labelled": { "role": "progressbar", "name": "Installing update" },
-    "bar": { "role": "progressbar", "name": "Uploading photo" },
     "waiting": { "role": "progressbar", "name": "Loading messages" },
-    "plain": { "role": "progressbar", "name": "Loading" },
-    "paused": { "role": "progressbar", "name": "Paused upload" }
+    "plain": { "role": "progressbar", "name": "Loading" }
   },
   "keyboard": {
     "text": "A progress indicator has no keys.",
     "rows": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The canvas it is drawn on is not in the tree. It sets `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Indeterminate, it has no `aria-valuenow`. Without `ariaLabel` the name is Loading. With `showLabel`, the percentage is in the tree. Disabled, it sets `aria-disabled`.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The canvas it is drawn on is not in the tree. It sets `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Indeterminate, it has no `aria-valuenow`. Without `ariaLabel` the name is Loading. With `showLabel`, the percentage is in the tree.",
     "rows": [
       { "part": "Progress indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
       { "part": "Indeterminate indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
       { "part": "Labelled indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" }
     ],
     "trees": [
-      { "name": "tree", "root": "bar", "tree": "- progressbar \"Uploading photo\"" },
       { "name": "indeterminate tree", "root": "waiting", "tree": "- progressbar \"Loading messages\"" },
       { "name": "labelled tree", "root": "labelled", "tree": "- progressbar \"Installing update\": 40%" },
-      { "name": "default name", "root": "plain", "tree": "- progressbar \"Loading\"" },
-      { "name": "disabled tree", "root": "paused", "tree": "- progressbar \"Paused upload\"" }
+      { "name": "default name", "root": "plain", "tree": "- progressbar \"Loading\"" }
     ]
   },
   "display": {

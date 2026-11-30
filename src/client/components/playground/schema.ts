@@ -42,6 +42,8 @@ export interface PlaygroundGroupSpec {
   set?: boolean;
   /** A set's values one under the other (wide ones), their numbers beside them. */
   stack?: boolean;
+  /** A set's values two to a row: one property across, another down. */
+  pairs?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
 }

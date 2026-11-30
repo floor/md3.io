@@ -42,7 +42,7 @@ export interface PropertySection {
    *  `vanilla` writes the vanilla code out where the generator has none. */
   values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[] }[];
   /** The stage lays the values out in a column (wide or tall values). */
-  stack?: boolean;
+  stack?: boolean; pairs?: boolean;
   /** Room above each value for an open menu, and between them. */
   menus?: boolean;
   /** A figure of the parts: its legend names them, numbered as the callouts are. */
@@ -551,7 +551,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   const errors = validatePlaygroundPage(spec);
   if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
   return spec.groups.map(group => ({
-    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, tools: group.tools,
+    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, pairs: group.pairs, tools: group.tools,
     values: group.values.map(value => {
       const made = makeValue(slug, value);
       return {
@@ -1041,7 +1041,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.set ? [{
           key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
-          figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
+          figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
           codes: orderedCodes(codesOf(slug, { items: section.values.flatMap(value => value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]) })),
         }] : section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,

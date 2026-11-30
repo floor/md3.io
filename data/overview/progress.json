@@ -23,7 +23,6 @@
       },
       "value": 60,
       "shape": "wavy",
-      "thickness": "thick",
       "ariaLabel": "Uploading 3 photos"
     }
   },
@@ -83,6 +82,7 @@
       "text": "A flat or a wavy active indicator.",
       "layout": "stage",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "flat",
