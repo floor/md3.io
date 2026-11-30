@@ -130,11 +130,7 @@ these tables are hand-written: keep them in line with the code, and add no prose
 
 ## Accessibility
 
-- A native `<button>`, named by its label, or by `ariaLabel`. Collapsed, the label is hidden
-  from view and still names the button.
-- `Tab` focuses it; `Space` and `Enter` activate it. Disabled, it leaves the tab order.
-- Focus shows as a 2dp `outline` ring, 2dp from the edge.
-- The label is one line, cut off with an ellipsis past 280dp: keep it to one or two words.
+<!-- accessibility -->
 
 ## Styling
 

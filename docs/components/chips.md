@@ -190,18 +190,7 @@ The web component's `change` carries `{ value }`, and `remove` the removed chip'
 
 ## Accessibility
 
-- A set is a `grid` named by its visible label through `aria-labelledby`, with a `row`, and a
-  `gridcell` for each chip; `aria-multiselectable` tells whether several can be selected.
-- The set is one `Tab` stop. The arrow keys move between chips, following the reading
-  direction; `Home` and `End` go to the first and last.
-- A chip with one action is its cell, which takes focus and carries `aria-selected`; `Space` and
-  `Enter` activate it. A chip with two actions keeps two native buttons in its cell, and the
-  arrows reach both.
-- On its own, a filter or input chip is `role="checkbox"` with `aria-checked`; assist and
-  suggestion chips are plain buttons.
-- A removed input chip's focus moves to the chip that took its place, or the previous one.
-- Chips and remove buttons have 48dp touch targets. Keyboard focus draws a 3dp focus ring, 2dp
-  outside the chip.
+<!-- accessibility -->
 
 ## Styling
 

@@ -104,7 +104,7 @@
     }
   },
   "keyboard": {
-    "text": "Each button is a Tab stop. Try a single choice and a group where several choices can stay selected.",
+    "text": "Tab reaches every button. Try a single choice and a group where several choices can stay selected.",
     "rows": [
       {
         "on": "Buttons",
@@ -327,7 +327,7 @@
     ]
   },
   "focus": {
-    "text": "Focus follows the buttons' order in both reading directions. The group itself is not a stop. The ring is 3px, 2px away from the button.",
+    "text": "Focus follows the buttons' order in both reading directions. Tab does not reach the group itself. The ring is 3px, 2px away from the button.",
     "ring": {
       "part": "day",
       "width": "3px",
@@ -393,19 +393,19 @@
     ]
   },
   "readers": {
-    "text": "What the browser exposes for the groups and their native buttons. Pressed follows selection, including when the app changes the value.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "Group",
         "role": "group",
-        "name": "`ariaLabel`, or Button group by default",
+        "name": "`ariaLabel`",
         "state": ""
       },
       {
         "part": "Selection button",
         "role": "button",
         "name": "Its text, or `ariaLabel`",
-        "state": "Pressed or not pressed; disabled when disabled"
+        "state": "Pressed or not pressed"
       }
     ],
     "trees": [
@@ -434,7 +434,7 @@
     ]
   },
   "targets": {
-    "text": "The extra-small and compact buttons can be pressed over at least 48 by 48px, beyond their 32px visible height. Both standard and connected groups keep that height for the target.",
+    "text": "The extra-small and compact buttons can be pressed over at least 48 by 48px, beyond their 32px visible height. Standard and connected groups keep that target height.",
     "least": 48,
     "figures": [
       {
@@ -602,7 +602,7 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the labels have at least 5.8:1 in all five variants, selected or not selected."
+      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant."
     ]
   },
   "app": {
@@ -611,10 +611,11 @@
     "points": [
       "Give icon-only buttons `ariaLabel`. Missing names do not raise a warning.",
       "Use `selection` for choices and `required` when one choice must stay selected. Let the group keep `aria-pressed` in step with selection.",
-      "A plain action group uses `selection: none`; its buttons still take Tab, Enter and Space."
+      "A plain action group uses `selection: none`; its buttons still take Tab, Enter and Space.",
+      "The default group name is Button group. Give it a name that explains these choices."
     ]
   },
   "issues": [
-    "**Forced colors:** in Chromium, the connected group’s filled, tonal, elevated and text buttons have no visible edge against the page, selected or not selected. Outlined keeps a 1px border. A fix is planned."
+    "**Forced colors:** in Chromium, the connected group’s filled, tonal and elevated buttons have no visible edge against the page, selected or not selected. Outlined keeps a 1px border. A fix is planned."
   ]
 }
