@@ -27,7 +27,7 @@ export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>
     if (kind === 'style' && THEME_STYLES.some(s => s.id === value)) onSelect({ style: value });
     if (kind === 'contrast' && THEME_CONTRASTS.includes(value as never)) onSelect({ contrast: value as Appearance['contrast'] });
   });
-  return menu;
+  return made;
 }
 export function markTheme(theme: string): void {
   const choice = resolveTheme({ theme, contrast: document.documentElement.dataset.themeContrast });
@@ -37,10 +37,8 @@ export function markTheme(theme: string): void {
   };
   for (const menu of menus.values()) for (const item of menu.querySelectorAll('m-menu-item')) {
     const value = item.getAttribute('value') ?? '';
-    if (value.startsWith('group-')) {
-      const kind = value.slice(6);
-      set(item, 'supporting-text', kind === 'color' ? THEME_COLORS.find(c => c.id === choice.color)!.label
-        : kind === 'style' ? THEME_STYLES.find(s => s.id === choice.style)!.label : choice.contrast[0]!.toUpperCase()+choice.contrast.slice(1));
+    if (value === 'group-contrast') {
+      set(item, 'supporting-text', choice.contrast[0]!.toUpperCase()+choice.contrast.slice(1));
       continue;
     }
     const [kind, id] = value.split(':');
