@@ -228,6 +228,34 @@ function hashTarget(url: URL) {
   try { id = decodeURIComponent(url.hash.slice(1)); } catch { id = url.hash.slice(1); }
   return document.getElementById(id) ?? document.getElementById(`${document.documentElement.dataset.framework}-${id}`);
 }
+let landing: AbortController | undefined;
+/**
+ * Arrives on an anchor at once, and stays on it while the page draws: the figures above it take their size after it
+ * has landed (a picker's is all drawn on the client). Until the reader moves, or for a few seconds.
+ */
+function land(target: HTMLElement) {
+  landing?.abort();
+  const { signal } = landing = new AbortController();
+  const stop = () => landing?.signal === signal && landing.abort();
+  // Each frame: a page that shrinks and grows back between two frames moves its scroll, and no size changes.
+  let top = NaN;
+  const stay = () => {
+    if (signal.aborted) return;
+    if (!target.isConnected) { stop(); return; }
+    if (target.getBoundingClientRect().top !== top) {
+      target.scrollIntoView({ behavior: 'instant' });
+      top = target.getBoundingClientRect().top;
+    }
+    requestAnimationFrame(stay);
+  };
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) addEventListener(type, stop, { passive: true, capture: true, signal });
+  setTimeout(stop, 8000);
+  // The browser's own scroll anchoring would move the page again, after it.
+  const { style } = document.documentElement;
+  style.overflowAnchor = 'none';
+  signal.addEventListener('abort', () => { style.overflowAnchor = ''; });
+  stay();
+}
 /** Where the component tabs stick: the scroll at which the hero has left and the bar meets its sticky top. */
 function stuckAt(): number {
   const tabs = content?.querySelector<HTMLElement>('.navigation-tabs');
@@ -268,7 +296,7 @@ function restore(url: URL, position?: [number, number]) {
   // A new page starts where it lands, at once: the site's smooth scrolling (shell.css) is for
   // moving within a page, not for arriving on another.
   if (position) scrollTo({ left: position[0], top: position[1], behavior: 'instant' });
-  else if (url.hash) hashTarget(url)?.scrollIntoView({ behavior: 'instant' });
+  else if (url.hash) { const anchor = hashTarget(url); if (anchor) land(anchor); }
   else scrollTo({ left: 0, top: 0, behavior: 'instant' });
   status.textContent = document.title;
 }
@@ -415,6 +443,11 @@ function parsePage(html: string): Document {
   };
   attach(page);
   return page;
+}
+// A reload, or a return, has its own scroll to go back to.
+if (location.hash && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'navigate') {
+  const anchor = hashTarget(new URL(location.href));
+  if (anchor) land(anchor);
 }
 if (shell && content && layout) {
   if (api) {
