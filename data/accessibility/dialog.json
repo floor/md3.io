@@ -184,7 +184,8 @@
     ],
     "contrast": {
       "least": 4.5,
-      "part": "first"
+      "part": "first",
+      "focused": true
     }
   },
   "app": {
