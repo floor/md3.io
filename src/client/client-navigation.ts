@@ -31,7 +31,7 @@ document.body.append(status);
 function eligible(url: URL) {
   // These HTML documents deliberately have a different shell and no site router.
   // Keep their native history entry rather than first committing an API intercept.
-  const frame = /^\/preview\//.test(url.pathname) || url.pathname === '/styles/frame/' || /^\/showcase\/[^/]+\/frame\//.test(url.pathname);
+  const frame = /^\/preview\//.test(url.pathname) || url.pathname === '/styles/frame/';
   return !frame && url.origin === location.origin && /^https?:$/.test(url.protocol);
 }
 function excluded(link: Element | null | undefined) {
@@ -99,7 +99,7 @@ function swapBody(next: Document, keepHeader = false) {
   if (replacement && persistentDrawer && nextSignature !== signature) {
     // Another section: use the destination's server-rendered drawer, exactly as a direct
     // load does. Re-filling a live drawer with another section's items can leave its
-    // shadow list unrendered (blank Showcase drawer after Docs -> Showcase).
+    // shadow list unrendered (a blank drawer after Docs).
     const previous = persistentDrawer;
     persistentDrawer = replacement;
     if (previous.closest('#navigation-drawer-parking')) previous.remove();

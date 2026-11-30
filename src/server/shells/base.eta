@@ -111,5 +111,5 @@
     <button type="button" class="site-icon-button site-nav-button" id="site-nav-close" aria-label="Close navigation" autofocus><%~ it.icon('close') %></button>
     <%~ include('primary-links', { ...it, withHome: true }) %>
   </dialog>
-  <%~ include('search', { icon: it.icon, showcasePublic: it.showcasePublic }) %>
+  <%~ include('search', { icon: it.icon }) %>
 </body></html>

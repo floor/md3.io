@@ -66,9 +66,7 @@ The lazily created progress instance is exposed as `progress`, so the public pro
 controls the displayed indicator. An optional lean stylesheet,
 `material/styles/button-filled-small-round`, covers buttons configured `variant: 'filled'`,
 `size: 's'` and `shape: 'round'`; other variants, sizes or shapes, including changes through
-setters, need `material/styles/button`. Recipes built on buttons, such as an
-upload with progress, a form submission or a multi-step process, are planned for
-[Showcase](/showcase/).
+setters, need `material/styles/button`.
 
 ## API
 

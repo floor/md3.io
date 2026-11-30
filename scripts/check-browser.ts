@@ -322,8 +322,6 @@ try {
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
     { name: 'docs', path: 'docs/frameworks/' },
-    // This route redirects to Showcase once the rename lands.
-    { name: 'example', path: 'examples/settings/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },

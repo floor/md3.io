@@ -159,8 +159,7 @@ for (const dir of ['src/client', 'src/shared', 'icons', 'styles']) on(resolve(ro
 on(resolve(root, 'src/server'), 'server');
 on(resolve(root, 'server.ts'), 'server');
 on(resolve(root, 'docs'), 'server');
-on(resolve(root, 'examples'), 'site');
-console.log(`Watching ${localMaterial ? `${localMaterial}/dist` : mtrlSources ? `${mtrlRoot}/src` : 'npm\'s material (fixed)'}, src/client, src/shared, src/server, server.ts, styles, icons, docs and examples. Live reload on port ${liveReloadPort}.`);
+console.log(`Watching ${localMaterial ? `${localMaterial}/dist` : mtrlSources ? `${mtrlRoot}/src` : 'npm\'s material (fixed)'}, src/client, src/shared, src/server, server.ts, styles, icons and docs. Live reload on port ${liveReloadPort}.`);
 
 schedule('site');
 

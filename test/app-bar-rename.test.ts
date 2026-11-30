@@ -5,7 +5,6 @@ import { elementMeta } from '../src/server/elements-meta';
 import { frameworkCode } from '../src/shared/frameworks';
 import { searchSite } from '../src/server/search';
 import { sitemapPages } from '../src/server/seo';
-import { examplesUsingComponent } from '../src/server/examples';
 
 const get = (path: string, method = 'GET') => handleRequest(new Request(`http://localhost${path}`, { method }));
 
@@ -23,7 +22,7 @@ describe('App bar naming and compatibility', () => {
     }
   });
 
-  test('canonical pages, sitemap, search and showcase links use App bar', async () => {
+  test('canonical pages, sitemap and search use App bar', async () => {
     for (const path of ['/components/app-bar/', '/components/app-bar/develop/']) {
       const response = await get(path);
       expect(response.status).toBe(200);
@@ -37,7 +36,6 @@ describe('App bar naming and compatibility', () => {
     expect(paths).toContain('/components/app-bar/');
     expect(paths).not.toContain('/components/top-app-bar/');
     expect(searchSite('createAppBar').find(result => result.section === 'Components')).toMatchObject({ title: 'App bar', url: '/components/app-bar/' });
-    expect(examplesUsingComponent('app-bar').map(example => example.slug).sort()).toEqual(['email', 'notes', 'settings']);
   });
 
   test('frame styles retain the installed Material CSS name', async () => {
@@ -74,7 +72,6 @@ describe('App bar naming and compatibility', () => {
     expect(componentDeprecations['navigation-drawer']).toBeUndefined();
     expect(searchSite('createNavigationDrawer').find(result => result.section === 'Components')).toMatchObject({ title: 'Navigation drawer', url: '/components/navigation-drawer/' });
     expect(sitemapPages().map(page => page.path)).not.toContain('/components/drawer/');
-    expect(examplesUsingComponent('navigation-drawer').map(example => example.slug).sort()).toEqual(['email','notes']);
   });
 
   test('modal and closed Navigation drawer samples use the same human-readable opener', () => {

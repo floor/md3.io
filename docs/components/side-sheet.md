@@ -54,8 +54,7 @@ side-sheet:
   content: Overview, specs, accessibility.
 ```
 
-`toggle()` opens a closed sheet and closes an open one. Recipes such as filters applied on
-close are planned for [Showcase](/showcase/).
+`toggle()` opens a closed sheet and closes an open one.
 
 ## API
 

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
 import { SECTIONS, searchSite, tokenize } from '../src/server/search';
-import { addonsPublic, showcasePublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 
 
 const components = (query: string) => searchSite(query).filter(result => result.section === 'Components').map(result => result.url);
@@ -45,11 +45,7 @@ describe('site search', () => {
       section: 'Add-ons', group: 'Add-on', title: 'Avatar',
     });
   });
-  test('an example is found by its name', () => {
-    if (!showcasePublic) { expect(searchSite('settings').some(result => result.section === 'Showcase')).toBe(false); return; }
-    expect(searchSite('settings').find(result => result.section === 'Showcase')?.url).toBe('/showcase/settings/');
-  });
-  test('results come one per page, grouped Components, Add-ons, Styles, Docs, Showcase', () => {
+  test('results come one per page, grouped Components, Add-ons, Styles, Docs', () => {
     const results = searchSite('dialog', 50);
     expect(new Set(results.map(result => result.url.split('#')[0])).size).toBe(results.length);
     const order = results.map(result => SECTIONS.indexOf(result.section));

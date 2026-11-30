@@ -4,8 +4,7 @@ import { resolve } from 'node:path';
 import { chromium, type Locator } from 'playwright';
 import { handleRequest } from '../server';
 import { guideGroups } from '../src/server/content';
-import { examples } from '../src/server/examples';
-import { addonsPublic, showcasePublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 import { stylePages } from '../src/server/styles';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
@@ -13,10 +12,8 @@ const browser = await chromium.launch();
 const output = resolve(import.meta.dir, '../analysis/browser/site-navigation');
 await mkdir(output, { recursive: true });
 const url = (path: string) => new URL(path, server.url).href;
-const showcaseLabel = 'Showcase';
-const showcasePath = '/showcase/';
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-const destinations = ['Components', ...(addonsPublic ? ['Add-ons'] : []), ...(stylesPublic ? ['Styles'] : []), ...(showcasePublic ? [showcaseLabel] : []), 'Docs'];
+const destinations = ['Components', ...(addonsPublic ? ['Add-ons'] : []), ...(stylesPublic ? ['Styles'] : []), 'Docs'];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -193,7 +190,6 @@ try {
   const sections = [
     { label: 'Docs', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.flatMap(group => group.items).map(item => item.href)] },
     ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
-    ...(showcasePublic ? [{ label: showcaseLabel, path: `${showcasePath}${examples[0]!.slug}/`, hrefs: [showcasePath, ...examples.map(example => `${showcasePath}${example.slug}/`)] }] : []),
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -368,18 +364,10 @@ try {
 
   await searchTrigger.click();
   const search = page.getByRole('dialog', { name: 'Search the site' });
-  const searchField = search.getByRole('combobox', { name: showcasePublic ? `Search components, docs and ${showcaseLabel.toLowerCase()}` : 'Search components and docs', exact: true });
-  if (showcasePublic) {
-    await searchField.fill(examples[0]!.title);
-    const exampleResult = search.locator(`a[href="${showcasePath}${examples[0]!.slug}/"]`);
-    await exampleResult.waitFor();
-    await exampleResult.click();
-    await page.waitForURL(url(`${showcasePath}${examples[0]!.slug}/`));
-  } else {
-    await searchField.fill('Switch');
-    await search.locator('a[href="/components/switch/"]').first().click();
-    await page.waitForURL(url('/components/switch/'));
-  }
+  const searchField = search.getByRole('combobox', { name: 'Search components and docs', exact: true });
+  await searchField.fill('Switch');
+  await search.locator('a[href="/components/switch/"]').first().click();
+  await page.waitForURL(url('/components/switch/'));
 
   if (stylesPublic) {
   await goto('/styles/');
@@ -452,7 +440,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === showcaseLabel ? showcasePath : name === 'Docs' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Docs' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Card', exact: true }).click(), path: '/components/card/' },
   ];
@@ -487,12 +475,9 @@ try {
     assert.equal(hostedPage.url(), url(visit.path), `${visit.label}: the address is the real path`);
     assert.deepEqual(await head(), loaded, `${visit.label}: the head after client navigation matches a direct load`);
   }
-  // Crossing sections repeatedly must leave each section's drawer drawn (it once went
-  // blank on Showcase after Components -> Showcase -> Components -> Showcase -> Docs -> Showcase).
+  // Crossing sections repeatedly must leave each section's drawer drawn.
   await hostedPage.goto(url('/components/button/'));
-  const crossings: [string, string][] = showcasePublic
-    ? [['Showcase', showcasePath], ['Components', '/components/'], ['Showcase', showcasePath], ['Docs', '/docs/'], [showcaseLabel, showcasePath], ['Styles', '/styles/'], [showcaseLabel, showcasePath]]
-    : [['Docs', '/docs/'], ['Components', '/components/'], ['Docs', '/docs/'], ['Components', '/components/'], ['Docs', '/docs/']];
+  const crossings: [string, string][] = [['Docs', '/docs/'], ['Components', '/components/'], ['Docs', '/docs/'], ['Components', '/components/'], ['Docs', '/docs/']];
   if (addonsPublic) crossings.push(['Add-ons', '/addons/']);
   for (const [name, path] of crossings) {
     await hostedNav.getByRole('link', { name, exact: true }).click();

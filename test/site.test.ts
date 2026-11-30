@@ -91,17 +91,11 @@ describe('site routes and documentation', () => {
     expect(await head.text()).toBe('');
     expect((await get('/', 'POST')).status).toBe(405);
   });
-  test('the old Examples URLs answer 301 to their Showcase twin, query kept', async () => {
-    for (const [from, to] of [
-      ['/examples/', '/showcase/'],
-      ['/examples/settings/', '/showcase/settings/'],
-      ['/examples/settings/?framework=react', '/showcase/settings/?framework=react'],
-      ['/examples/settings/?framework=react&from=x', '/showcase/settings/?framework=react&from=x'],
-      ['/examples/settings/frame/vue/', '/showcase/settings/frame/vue/'],
-    ] as const) {
+  test('the removed Showcase, and the Examples before it, answer 301 to the components', async () => {
+    for (const from of ['/showcase/', '/showcase/settings/', '/showcase/settings/frame/vue/', '/examples/', '/examples/settings/?framework=react']) {
       const response = await get(from);
       expect(response.status, from).toBe(301);
-      expect(response.headers.get('Location'), from).toBe(to);
+      expect(response.headers.get('Location'), from).toBe('/components/');
     }
   });
   test('the retired segmented button URL redirects to the button group', async () => {
@@ -895,15 +889,15 @@ describe('sheet filters are Material controls', () => {
 });
 
 test('hidden sections are served for review but never linked or indexed', async () => {
-  const { addonsPublic, showcasePublic } = await import('../src/shared/visibility');
+  const { addonsPublic } = await import('../src/shared/visibility');
   const get = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
   const components = await get('/components/button/');
   const rail = [...components.matchAll(/class="site-nav-link__label"[^>]*>([^<]*)</g)].map(match => match[1]);
   expect(rail).toContain('Docs');
   expect(rail).not.toContain('Documentation');
   expect(rail.includes('Add-ons')).toBe(addonsPublic);
-  expect(rail.includes('Showcase')).toBe(showcasePublic);
-  for (const [hidden, path] of [[!addonsPublic, '/addons/avatar/'], [!showcasePublic, '/showcase/booking/']] as const) {
+  expect(rail).not.toContain('Showcase');
+  for (const [hidden, path] of [[!addonsPublic, '/addons/avatar/']] as const) {
     const html = await get(path);
     expect(html.includes('<meta name="robots" content="noindex" />')).toBe(hidden);
   }
@@ -918,9 +912,8 @@ test('the autocomplete preview loads the listbox sheet its popup is drawn with',
 });
 
 test('documents do not link into hidden sections', async () => {
-  const { showcasePublic } = await import('../src/shared/visibility');
   for (const path of ['/docs/components/button/', '/docs/getting-started/']) {
     const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
-    expect(/href="\/showcase\//.test(html)).toBe(showcasePublic);
+    expect(/href="\/showcase\//.test(html)).toBe(false);
   }
 });

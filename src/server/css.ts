@@ -34,7 +34,6 @@ export const stylesheetBundles = {
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
   // Examples add the device chooser's Material button group and frame styles.
-  examples: [...shell, 'site', 'search', 'examples', 'mtrl:button', 'mtrl:button-group', 'device-frame'],
   styles: [...shell, 'site', 'search', 'styles-pages'],
   // Colour Lab's real components, with colour scoped to its preview stage.
   'colour-lab': [...shell, 'site', 'search', 'roboto', 'mtrl-tokens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:fab', 'mtrl:card', 'mtrl:text-field', 'mtrl:checkbox', 'mtrl:radios', 'mtrl:switch', 'mtrl:slider', 'mtrl:chips', 'mtrl:badge', 'colour-lab'],

@@ -58,8 +58,7 @@ loading-indicator:
     set value: 0.6
 ```
 
-`stop()` freezes it on its current frame, and `start()` runs it again. Recipes such as a
-button that shows it while its action runs are planned for [Showcase](/showcase/).
+`stop()` freezes it on its current frame, and `start()` runs it again.
 
 ## API
 

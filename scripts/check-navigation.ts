@@ -4,26 +4,25 @@ import { resolve } from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { handleRequest } from '../server';
 import * as panel from './panel-driver';
-import { addonsPublic, showcasePublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const browser = await chromium.launch();
 const output = resolve(import.meta.dir, '../analysis/browser/client-navigation');
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
-const paths = ['/components/button/', '/docs/frameworks/', '/showcase/', '/showcase/settings/', '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const paths = ['/components/button/', '/docs/frameworks/', '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
   return page.locator('#content').evaluate(main => {
     const clone = main.cloneNode(true) as HTMLElement;
-    clone.querySelectorAll('script, style, noscript, [role="status"], #playground-status, #styles-status, #example-status, #theme-app, #colour-lab, .device__bar, #generated-code').forEach(node => node.remove());
+    clone.querySelectorAll('script, style, noscript, [role="status"], #playground-status, #styles-status, #theme-app, #colour-lab, #generated-code').forEach(node => node.remove());
     return clone.textContent?.replace(/\s+/g, ' ').trim();
   });
 }
 async function settled(page: Page) {
   if (await page.locator('#preview').count()) await page.frameLocator('#preview').locator('#stage > *').first().waitFor({ state: 'attached' });
-  if (await page.locator('#example-frame').count()) await page.frameLocator('#example-frame').locator('body > *').first().waitFor();
   if (await page.locator('#theme-app').count()) await page.locator('#theme-app button').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
 }
@@ -41,7 +40,7 @@ async function listenerCount(page: Page) {
 // The shell's one section drawer, beside the rail.
 const RAIL_DRAWER = '.site-rail-drawer m-drawer';
 // The sections with a drawer: a hidden section (src/shared/visibility.ts) has none.
-const drawerSections = ['components', 'docs', ...(stylesPublic ? ['styles'] : []), ...(showcasePublic ? ['showcase'] : []), ...(addonsPublic ? ['addons'] : [])];
+const drawerSections = ['components', 'docs', ...(stylesPublic ? ['styles'] : []), ...(addonsPublic ? ['addons'] : [])];
 try {
   // Both paths run the same navigation and widget assertions; removing the API before
   // modules load exercises Safari/older-browser click and popstate enhancement.
@@ -131,10 +130,6 @@ try {
       if (path === '/docs/frameworks/') {
         await page.locator('.docs-frameworks m-chips').getByRole('gridcell', { name: 'React', exact: true }).click();
         await page.waitForFunction(() => document.documentElement.dataset.framework === 'react');
-      }
-      if (path === '/showcase/settings/') {
-        await page.locator('m-chips.framework-chips').getByRole('gridcell', { name: 'Web Components', exact: true }).click();
-        await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#example-frame')?.src.includes('/frame/html/'));
       }
       if (path === '/styles/typography/') {
         await page.locator('#type-sample').fill('Navigation remains interactive');

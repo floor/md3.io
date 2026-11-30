@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
-import { addonsPublic, showcasePublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Browser, Frame, Locator, Page } from 'playwright';
-import { examples } from '../examples';
 import { stylePages } from '../src/server/styles';
 import { checkTargets as checkTargetAreas } from './check-input-targets';
 import { openSettings } from './panel-driver';
@@ -35,7 +34,6 @@ type RouteCase = {
   name: string;
   path: string;
   frame?: string;
-  runFrame?: (frame: Frame) => Promise<void>;
 };
 
 type Box = { x: number; y: number; width: number; height: number };
@@ -56,7 +54,6 @@ async function geometry(page: Page) {
       frames: [...document.querySelectorAll('main iframe[title]')].map(frame => ({
         key: frame.id || frame.getAttribute('src') || frame.getAttribute('data-src'),
         title: frame.getAttribute('title'), box: box(frame), autosize: frame.hasAttribute('data-autosize'),
-        toolbarHeight: box(frame.closest('.device')?.querySelector('.device__bar') ?? null)?.height ?? 0,
       })),
     };
   });
@@ -85,7 +82,7 @@ async function checkTargets(page: Page, label: string) {
   const selector = [
     'button', 'summary', 'select', 'textarea', 'input:not([type="hidden"])',
     '.header__logo', '.site-nav-link', '.mtrl-drawer__item', '.doc-toc a', '.site-footer__links a',
-    '.component-card h3 a', 'a.styles-card', 'a.doc-card', 'a.example-card', '.hero__actions a.mtrl-button', '.page-nav__link', '.not-found > a',
+    '.component-card h3 a', 'a.styles-card', 'a.doc-card', '.hero__actions a.mtrl-button', '.page-nav__link', '.not-found > a',
     '.page-heading__top a', '.doc-toolbar a', '.catalog-note a', '.lab-api-link', '.lab-upload', '.search-dialog__result',
     '[part~="container"].mtrl-slider__container',
   ].join(', ');
@@ -119,16 +116,10 @@ async function checkRouteFrame(page: Page, entry: RouteCase) {
     const target = page.locator(entry.frame);
     await target.waitFor();
     const frame = await loadedFrame(target);
-    if (entry.frame === '#example-frame') {
-      await frame.locator('#app > *').first().waitFor();
-      await entry.runFrame?.(frame);
-      assert(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${entry.path}: the embedded app fits its frame`);
-    } else {
-      const button = frame.getByRole('button', { name: 'Button', exact: true });
-      await button.click();
-      await page.getByRole('status').filter({ hasText: 'Button clicked' }).waitFor();
-      await page.evaluate(() => scrollTo(0, 0));
-    }
+    const button = frame.getByRole('button', { name: 'Button', exact: true });
+    await button.click();
+    await page.getByRole('status').filter({ hasText: 'Button clicked' }).waitFor();
+    await page.evaluate(() => scrollTo(0, 0));
   }
   const preview = page.locator('#styles-preview');
   if (await preview.count()) {
@@ -185,20 +176,12 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
   const captures = resolve(output, 'page-layout');
   await mkdir(captures, { recursive: true });
   const url = (path: string) => new URL(path, base).href;
-  const showcase = '/showcase/';
   const routes: RouteCase[] = [
     ...fixedRoutes.map(([name, path, frame]) => ({ name, path, frame })),
-    { name: 'showcase-overview', path: showcase },
-    ...await Promise.all(examples.map(async ({ slug }) => ({
-      name: `showcase-${slug}`,
-      path: `${showcase}${slug}/`,
-      frame: '#example-frame',
-      runFrame: (await import(`../examples/${slug}/check.ts`)).checkFrame as RouteCase['runFrame'],
-    }))),
     ...stylePages.map(({ href }) => ({ name: href.replace(/^\/|\/$/g, '').replaceAll('/', '-'), path: href })),
   ];
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-  const destinations = ['/components/', ...(addonsPublic ? ['/addons/'] : []), ...(stylesPublic ? ['/styles/'] : []), ...(showcasePublic ? [showcase] : []), '/docs/'];
+  const destinations = ['/components/', ...(addonsPublic ? ['/addons/'] : []), ...(stylesPublic ? ['/styles/'] : []), '/docs/'];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {
@@ -242,11 +225,6 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
             await frame.waitForLoadState('load');
             await frame.evaluate(() => document.fonts.ready);
           }
-          if (entry.frame === '#example-frame') {
-            const deviceButton = page.locator('.device__bar button').first();
-            await deviceButton.waitFor({ state: 'attached' });
-            if (viewport.width >= 600) await deviceButton.waitFor();
-          }
           const settled = await geometry(page);
           stableBox(cold.header, settled.header, ['x', 'y', 'width', 'height'], 1, `${label} header`);
           stableBox(cold.main, settled.main, ['x', 'y', 'width'], 1, `${label} main`);
@@ -259,12 +237,8 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           for (const [index, frame] of cold.frames.entries()) {
             const final = settled.frames[index]!;
             if (frame.box || final.box) {
-              // On a phone the script holds the Mobile frame, so the iframe box
-              // changes once the module runs. Horizontal overflow is still rejected.
-              if (viewport.width < 600 && entry.frame === '#example-frame') continue;
-              // The Showcase toolbar accounts for the frame's vertical move.
               // The Shape gallery below the fold negotiates its own height.
-              const expected = frame.box && { ...frame.box, y: frame.box.y + final.toolbarHeight - frame.toolbarHeight };
+              const expected = frame.box;
               const keys: (keyof Box)[] = frame.autosize ? ['x', 'width'] : ['x', 'y', 'width', 'height'];
               stableBox(expected, final.box, keys, 8, `${label} ${frame.title}`);
             }
@@ -307,5 +281,5 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
   } finally {
     await context.close();
   }
-  console.log(`Page layout checks passed: ${measurements.length} cold loads and resizes across ${viewports.length} widths (${showcase}).`);
+  console.log(`Page layout checks passed: ${measurements.length} cold loads and resizes across ${viewports.length} widths.`);
 }

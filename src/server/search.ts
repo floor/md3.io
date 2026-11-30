@@ -5,7 +5,6 @@
 //     and its children's, the framework component names, every attribute and event.
 //   - Docs:       every markdown document, one entry per section, so a match in a
 //                 section links to its heading's anchor.
-//   - Showcase:   title, description, the components used, and the side panel text.
 //   - Styles:     the Styles pages, with the colour roles and type scale roles they list.
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
@@ -15,15 +14,14 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { docsDir } from './content';
 import { elementMeta } from './elements-meta';
-import { examples } from './examples';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, playgroundHref } from '../shared/addons';
-import { showcasePublic, stylesPublic } from '../shared/visibility';
+import { stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Docs', 'Showcase'] as const;
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Docs'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -144,17 +142,6 @@ function docDocuments(): IndexDocument[] {
   });
 }
 
-function exampleDocuments(): IndexDocument[] {
-  return examples.map(example => ({
-    id: `examples:${example.slug}`, section: 'Showcase', title: example.title, heading: '', group: '',
-    description: example.description,
-    tags: example.components.flatMap(slug => [slug, `m-${slug}`]).join(' '),
-    api: example.components.map(slug => components[slug as keyof typeof components]?.name ?? slug).join(' '),
-    body: plainText([...example.about, ...example.how].join(' ')),
-    url: `/showcase/${example.slug}/`, page: `/showcase/${example.slug}/`,
-  }));
-}
-
 /** The Styles pages; the colour and typography pages list their roles, spaced and hyphenated. */
 function styleDocuments(): IndexDocument[] {
   const roleWords = (role: string) => `${role} ${role.replaceAll('-', ' ')}`;
@@ -189,7 +176,7 @@ function styleDocuments(): IndexDocument[] {
 }
 
 const started = performance.now();
-const documents = [...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...docDocuments(), ...(showcasePublic ? exampleDocuments() : [])];
+const documents = [...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...docDocuments()];
 const titles = new Map(documents.filter(document => document.title).map(document => [document.page, document.title]));
 
 const index = new MiniSearch<IndexDocument>({
@@ -232,7 +219,7 @@ function textSnippet(body: string, description: string, terms: string[]): string
   return `${start > 0 ? '…' : ''}${body.slice(start, end).trim()}${end < body.length ? '…' : ''}`;
 }
 
-/** Ranked results, the best entry of each page, grouped Components · Styles · Docs · Showcase. */
+/** Ranked results, the best entry of each page, grouped Components · Styles · Docs. */
 export function searchSite(query: string, limit = DEFAULT_LIMIT): SearchResult[] {
   const q = query.trim();
   if (!q) return [];

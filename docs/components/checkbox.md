@@ -51,8 +51,6 @@ checkbox:
     set error: false
 ```
 
-A parent with its children, from the M3 guidelines, is planned for [Showcase](/showcase/).
-
 ## API
 
 <!-- API: generated from mtrl's types and <m-checkbox>'s spec in a later step. Until then these

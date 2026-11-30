@@ -53,7 +53,7 @@ const names = [
   'chevron_right',
   'first_page',
   'last_page',
-  // The device chooser (src/client/device-frame.ts).
+  // Devices.
   'desktop_windows',
   'screen_rotation',
   'smartphone',
@@ -156,7 +156,7 @@ const names = [
   // The search dialog's key hints (src/server/shells/search.eta): ↓ and ↵ as icons.
   'arrow_downward',
   'keyboard_return',
-  // The Email example (examples/email/): reply on a message, the Drafts destination.
+  // A mail app's figures: reply on a message, the Drafts destination.
   'reply',
   'drafts',
   // The bottom sheet's open button, to expand it full.

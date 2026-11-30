@@ -47,7 +47,7 @@ navigation-drawer:
   headline: Workspace
   items:
     - { id: home, label: Home, icon: homeIcon, href: /, active: true }
-    - { id: projects, label: Projects, icon: inboxIcon, href: /showcase/ }
+    - { id: projects, label: Projects, icon: inboxIcon, href: /components/ }
     - { id: settings, label: Settings, icon: settingsIcon, href: /styles/ }
 ```
 
@@ -70,7 +70,7 @@ const drawer = createNavigationDrawer({
       icon: inboxIcon,
       expanded: true,
       items: [
-        { id: 'active', label: 'Active', href: '/showcase/' },
+        { id: 'active', label: 'Active', href: '/components/' },
         { id: 'archived', label: 'Archived', href: '/docs/' },
       ],
     },
@@ -121,8 +121,7 @@ navigation-drawer:
 A choice emits `select` with `{ id, label, index, originalEvent }`, `index` counting the
 destinations only; the web component dispatches `change` with `{ value }`, the destination's
 id. `setActive()`, `setBadge()` and `setItems()` keep the drawer in step with the app, and emit
-nothing. Recipes such as a drawer that follows the route, or labels that load late, are planned
-for [Showcase](/showcase/).
+nothing.
 
 ## API
 

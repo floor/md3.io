@@ -76,9 +76,6 @@ text-field:
   leadingIcon: labelIcon
 ```
 
-A password field with a reveal button, and validating an email as it is left, are planned for
-[Showcase](/showcase/).
-
 ## API
 
 <!-- API: generated from mtrl's types and <m-text-field>'s spec in a later step. Until then these
