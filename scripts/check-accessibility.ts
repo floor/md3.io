@@ -42,7 +42,7 @@ try {
     const browser = await engine.launch();
     // WebKit's Tab stops at every control with the system's setting only; Alt+Tab always does.
     const key = (name: string) => engine === webkit ? name.replace(/(^|\+)Tab$/, '$1Alt+Tab') : name;
-    for (const slug of slugs) {
+    const check = async (slug: string) => {
       const spec = accessibilitySpec(slug)!;
       const element = spec.element ?? `m-${slug}`;
       const at = (what: string) => `${engine.name()} ${slug}: ${what}`;
@@ -50,8 +50,12 @@ try {
       const page = await context.newPage();
       page.on('pageerror', error => failures.push(at(error.message)));
       const open = async () => {
-        await page.goto(`${server.url}components/${slug}/accessibility/`);
-        await page.locator(`${FIGURE} .playground[data-playground-fitted]`).waitFor();
+        const ready = async () => {
+          await page.goto(`${server.url}components/${slug}/accessibility/`);
+          await page.locator(`${FIGURE} .playground[data-playground-fitted]`).waitFor();
+        };
+        // A slow load is not the page's fault: once more.
+        await ready().catch(ready);
         await page.locator(FIGURE).scrollIntoViewIfNeeded();
         await page.waitForTimeout(300);
       };
@@ -215,7 +219,17 @@ try {
         }
       }
       await context.close();
-    }
+    };
+    // Several pages at a time, each in its own context; one that breaks is a failure of its own, not the end of the run.
+    const waiting = [...slugs];
+    const worker = async () => {
+      for (let slug = waiting.shift(); slug; slug = waiting.shift()) {
+        const before = failures.length;
+        try { await check(slug); } catch (error) { failures.push(`${engine.name()} ${slug}: stopped: ${String(error).split('\n').slice(0, 3).join(' ').slice(0, 220)}`); }
+        if (process.argv.includes('--all')) console.log(`${engine.name()} ${slug}: ${failures.length === before ? 'pass' : failures.slice(before).map(failure => failure.split('\n')[0]).join(' | ')}`);
+      }
+    };
+    await Promise.all(Array.from({ length: process.argv.includes('--all') ? 3 : 1 }, worker));
     await browser.close();
   }
 } finally {
