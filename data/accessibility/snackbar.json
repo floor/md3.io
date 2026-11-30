@@ -320,7 +320,8 @@
             "compact-close": ""
           }
         }
-      ]
+      ],
+      "focused": true
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the action text has at least 4.3:1 in every variant, with the focus on it.",

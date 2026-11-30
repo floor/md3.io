@@ -708,7 +708,8 @@
             "color": "tertiary"
           }
         }
-      ]
+      ],
+      "focused": true
     }
   },
   "app": {

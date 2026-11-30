@@ -582,8 +582,38 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
       codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   }));
 }
-/** One value's figure alone, drawn by the server. */
-export const valueFigure = (slug: string, value: PlaygroundValueSpec): string => serverRender(makeValue(slug, value).markup);
+const idRefAttributes = new Set(['for', 'headers', 'form', 'list', 'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details', 'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'popovertarget', 'commandfor']);
+const paintRefAttributes = new Set(['style', 'fill', 'stroke', 'clip-path', 'filter', 'mask', 'marker-start', 'marker-mid', 'marker-end']);
+
+/** One value's figure alone, with its own ids so related elements bind within this copy. */
+export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: string): string {
+  const markup = makeValue(slug, value).markup;
+  const ids = new Map<string, string>();
+  const scoped = new HTMLRewriter().on('[id]', {
+    element(element) {
+      const id = element.getAttribute('id')!;
+      const replacement = `${scope}-${id}`;
+      ids.set(id, replacement);
+      element.setAttribute('id', replacement);
+    },
+  }).transform(markup);
+  if (!ids.size) return serverRender(markup);
+  const references = new HTMLRewriter().on('*', {
+    element(element) {
+      for (const [attribute, text] of [...element.attributes]) {
+        let next = text;
+        if (idRefAttributes.has(attribute)) next = text.replace(/\S+/g, id => ids.get(id) ?? id);
+        if ((attribute === 'href' || attribute === 'xlink:href') && text.startsWith('#')) {
+          const target = ids.get(text.slice(1));
+          if (target) next = `#${target}`;
+        }
+        if (paintRefAttributes.has(attribute)) next = next.replace(/url\(#([^)]*)\)/g, (original, id: string) => ids.has(id) ? `url(#${ids.get(id)})` : original);
+        if (next !== text) element.setAttribute(attribute, next);
+      }
+    },
+  }).transform(scoped);
+  return serverRender(references);
+}
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */

@@ -436,7 +436,8 @@
           "template": "picker"
         },
         "stops": 8,
-        "passive": true
+        "passive": true,
+        "measure": "button[data-date][tabindex=\"0\"], button:not([data-date]):not([tabindex=\"-1\"])"
       }
     ],
     "parts": [

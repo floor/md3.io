@@ -222,9 +222,16 @@ try {
               const host = document.querySelector(`${figure} ${element}`)!;
               for (const [attribute, value] of Object.entries(attributes)) { if (value === null) host.removeAttribute(attribute); else host.setAttribute(attribute, value); }
             }, { figure: FIGURE, element, mode, attributes });
-            if (spec.parts[name]!.reach) await start(name);
+            if (spec.parts[name]!.reach || contrast.focused) await start(name);
+            const measured = part(name).first();
+            if (!contrast.focused && await hasFocus(measured)) await measured.evaluate(control => {
+              let active = control.ownerDocument.activeElement;
+              while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+              if (active instanceof HTMLElement) active.blur();
+            });
             await page.waitForTimeout(500);
-            const ratio = await part(name).first().evaluate((control, selector) => {
+            expect(await hasFocus(measured) === (contrast.focused ?? false), at(`${variant || name}, ${mode}: unexpected focus state during the contrast measurement`));
+            const ratio = await measured.evaluate((control, selector) => {
               const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
               // What is painted: the text's color over every background behind it, from the page up.
               type Layer = [color: string, alpha: number];

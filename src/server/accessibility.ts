@@ -44,7 +44,7 @@ export interface AccessibilitySpec {
   /** What can be pressed: in the figures, and `parts` the check reaches and measures in the live example. */
   targets?: { text: string; least: number; figures: AccessibilityFigure[]; parts?: string[] };
   /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant: a `variant`, or the element's attributes (`null` takes one away). */
-  display: { contrast?: { least: number; part: string; on?: string; variants?: (string | { name: string; attributes: Record<string, string | null>; part?: string; on?: string })[] }; points: string[] };
+  display: { contrast?: { least: number; part: string; on?: string; focused?: boolean; variants?: (string | { name: string; attributes: Record<string, string | null>; part?: string; on?: string })[] }; points: string[] };
   app: { text: string; example?: string; points: string[] };
   issues?: string[];
 }
