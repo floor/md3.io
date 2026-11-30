@@ -1,0 +1,305 @@
+{
+  "component": "extended-fab",
+  "figure": {
+    "label": "keyboard",
+    "name": "extended FAB's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        {
+          "id": "compose",
+          "text": "Compose",
+          "icon": "edit"
+        },
+        {
+          "id": "stop",
+          "text": "Add stop",
+          "icon": "add",
+          "collapseOnScroll": true
+        }
+      ]
+    }
+  },
+  "parts": {
+    "compose": {
+      "role": "button",
+      "name": "Compose"
+    },
+    "stop": {
+      "role": "button",
+      "name": "Add stop"
+    },
+    "collapsed": {
+      "role": "button",
+      "name": "Add stop",
+      "reach": {
+        "from": "stop",
+        "press": [
+          "PageDown"
+        ]
+      }
+    },
+    "expanded": {
+      "role": "button",
+      "name": "Add stop",
+      "reach": {
+        "from": "stop",
+        "press": [
+          "PageDown",
+          "PageUp"
+        ]
+      }
+    },
+    "visibleCollapsed": {
+      "role": "button",
+      "name": "Add stop",
+      "reach": {
+        "from": "stop",
+        "press": [
+          "ArrowDown"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Try an expanded button and one that shrinks as the page scrolls. Both keep their names when the label is hidden.",
+    "rows": [
+      {
+        "on": "Buttons",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to the next or the previous enabled button, even when a label is hidden.",
+        "checks": [
+          {
+            "from": "compose",
+            "press": [
+              "Tab"
+            ],
+            "focus": "stop"
+          },
+          {
+            "from": "stop",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "compose"
+          }
+        ]
+      },
+      {
+        "on": "Button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Presses it, keeping the focus on it.",
+        "checks": [
+          {
+            "from": "compose",
+            "press": [
+              "Enter"
+            ],
+            "event": "click",
+            "focus": "compose"
+          },
+          {
+            "from": "compose",
+            "press": [
+              "Space"
+            ],
+            "event": "click",
+            "focus": "compose"
+          }
+        ]
+      },
+      {
+        "on": "Page, with collapseOnScroll",
+        "keys": [
+          "PageDown"
+        ],
+        "does": "Scrolls down and shrinks the button. Its name and focus stay.",
+        "checks": [
+          {
+            "from": "stop",
+            "press": [
+              "PageDown"
+            ],
+            "focus": "stop",
+            "states": [
+              {
+                "part": "stop",
+                "of": "offsetWidth",
+                "is": "56"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Page, with collapseOnScroll",
+        "keys": [
+          "PageUp"
+        ],
+        "does": "Scrolls up and expands the button, keeping its focus.",
+        "checks": [
+          {
+            "from": "collapsed",
+            "press": [
+              "PageUp"
+            ],
+            "event": "expand",
+            "focus": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Focus follows the buttons’ order in both reading directions. Collapsing does not add a stop. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "compose",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "The browser exposes a native button, named by its label or `ariaLabel`. The hidden label still names a collapsed button.",
+    "rows": [
+      {
+        "part": "Expanded button",
+        "role": "button",
+        "name": "Its label, or `ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Collapsed button",
+        "role": "button",
+        "name": "Its hidden label, or `ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Disabled button",
+        "role": "button",
+        "name": "Its label, or `ariaLabel`",
+        "state": "Disabled"
+      }
+    ],
+    "trees": [
+      {
+        "name": "expanded tree",
+        "root": "compose",
+        "tree": "- button \"Compose\""
+      },
+      {
+        "name": "collapsed tree",
+        "root": "stop",
+        "after": "collapsed",
+        "tree": "- button \"Add stop\""
+      },
+      {
+        "name": "expanded again tree",
+        "root": "stop",
+        "after": "expanded",
+        "tree": "- button \"Add stop\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "At the small size, the target is 56px tall. Collapsed, it is 56px wide; expanded, it widens with the label.",
+    "least": 56,
+    "figures": [
+      {
+        "name": "Small, expanded",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "text": "Compose",
+              "icon": "edit",
+              "size": "small"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ],
+    "parts": [
+      "visibleCollapsed"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 4.9,
+      "part": "compose",
+      "variants": [
+        {
+          "name": "primary-container",
+          "attributes": {
+            "variant": "primary-container"
+          }
+        },
+        {
+          "name": "secondary-container",
+          "attributes": {
+            "variant": "secondary-container"
+          }
+        },
+        {
+          "name": "tertiary-container",
+          "attributes": {
+            "variant": "tertiary-container"
+          }
+        },
+        {
+          "name": "primary",
+          "attributes": {
+            "variant": "primary"
+          }
+        },
+        {
+          "name": "secondary",
+          "attributes": {
+            "variant": "secondary"
+          }
+        },
+        {
+          "name": "tertiary",
+          "attributes": {
+            "variant": "tertiary"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the enabled label has at least 4.9:1 in all six color variants."
+    ]
+  },
+  "app": {
+    "text": "Keep the label to one or two words, and use `ariaLabel` when it needs context.",
+    "example": "extended-fab:\n  icon: editIcon\n  text: Compose\n  on click: createItem()",
+    "points": [
+      "The label stays on one line and is cut off with an ellipsis beyond 280px.",
+      "Disabled buttons leave the tab order and do not take Enter or Space.",
+      "Leave room beneath a fixed button so it does not cover another action."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, all six color variants have no visible edge against the page: their backgrounds match it, their borders are 0px, and their shadows disappear. A fix is planned."
+  ]
+}
