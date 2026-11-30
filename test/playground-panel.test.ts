@@ -26,10 +26,23 @@ describe('the material playground panel', () => {
     // The header's Themes control is material's own: the icon button rendered on the
     // server, the menu's items inert until the first click loads the menu.
     expect(html).toMatch(/<m-icon-button [^>]*id="theme-picker"/);
+    const colorButton = html.match(/<m-icon-button [^>]*id="color-picker"[^>]*>/)?.[0] ?? '';
+    const styleButton = html.match(/<m-icon-button [^>]*id="theme-picker"[^>]*>/)?.[0] ?? '';
+    expect(colorButton).toContain('aria-label="Color"');
+    expect(styleButton).toContain('aria-label="Style"');
+    expect(html.indexOf('id="color-picker"')).toBeLessThan(html.indexOf('id="theme-picker"'));
     expect(html).toMatch(/<m-menu-item value="color:blue" icon="[^"]+">Blue<\/m-menu-item>/);
     expect(html).toContain('value="group-contrast"');
     expect(html).not.toContain('value="ocean"');
     expect(html).toMatch(/<template id="theme-menu-template"/);
+    const colorMenu = html.match(/<template id="color-menu-template">([\s\S]*?)<\/template>/)![1]!;
+    const styleMenu = html.match(/<template id="theme-menu-template"[^>]*>([\s\S]*?)<\/template>/)![1]!;
+    expect([...colorMenu.matchAll(/value="color:/g)]).toHaveLength(6);
+    expect([...styleMenu.matchAll(/value="style:/g)]).toHaveLength(9);
+    expect(styleMenu).toContain('<m-menu-item divider></m-menu-item>');
+    expect(styleMenu).not.toContain('value="group-style"');
+    expect(styleMenu).not.toContain('value="group-color"');
+    expect(colorMenu).not.toContain('value="style:');
     // Every row is the site's own: label on the left, control on the right,
     // the element named for the input inside it (an outside label alone does
     // not reach it), the elements at compact density, the groups at xs.
