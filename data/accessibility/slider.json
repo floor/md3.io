@@ -1,0 +1,503 @@
+{
+  "component": "slider",
+  "figure": {
+    "label": "keyboard",
+    "content": {
+      "template": "field",
+      "label": "Price",
+      "ariaLabel": "Price",
+      "range": true,
+      "min": 0,
+      "max": 100,
+      "value": 20,
+      "secondValue": 70,
+      "step": 2,
+      "showValue": true
+    }
+  },
+  "parts": {
+    "lower": {
+      "role": "slider",
+      "name": "Price minimum"
+    },
+    "upper": {
+      "role": "slider",
+      "name": "Price maximum"
+    },
+    "movedLower": {
+      "role": "slider",
+      "name": "Price minimum",
+      "reach": {
+        "from": "lower",
+        "press": [
+          "ArrowRight"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Use the keyboard to adjust either handle of the range.",
+    "rows": [
+      {
+        "on": "Handle",
+        "keys": [
+          "Right",
+          "Left",
+          "Up",
+          "Down"
+        ],
+        "does": "Moves one step. Along the track, the arrows follow its direction, including right-to-left and reversed vertical tracks. Across the track, Up or Right raises the value and Down or Left lowers it.",
+        "checks": [
+          {
+            "from": "lower",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "22"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "22"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "18"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "18"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "22"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "22"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "18"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "18"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Handle",
+        "keys": [
+          "Shift+Right",
+          "Shift+Left",
+          "Shift+Up",
+          "Shift+Down"
+        ],
+        "does": "Moves ten steps, up to the handle’s limit.",
+        "checks": [
+          {
+            "from": "lower",
+            "press": [
+              "Shift+ArrowRight"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "40"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "40"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "Shift+ArrowLeft"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "0"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "0"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "Shift+ArrowUp"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "40"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "40"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "Shift+ArrowDown"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "0"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Handle",
+        "keys": [
+          "Page Up",
+          "Page Down"
+        ],
+        "does": "Moves one tenth of the steps, with a jump of at least one step and at most ten.",
+        "checks": [
+          {
+            "from": "lower",
+            "press": [
+              "PageUp"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "30"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "30"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "PageDown"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "10"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "10"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Handle",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Moves to the handle’s minimum or maximum. On a range, the other handle sets one of these limits.",
+        "checks": [
+          {
+            "from": "lower",
+            "press": [
+              "Home"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "0"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "0"
+              }
+            ]
+          },
+          {
+            "from": "lower",
+            "press": [
+              "End"
+            ],
+            "focus": "lower",
+            "event": "change",
+            "states": [
+              {
+                "part": "lower",
+                "of": "aria-valuenow",
+                "is": "70"
+              },
+              {
+                "part": "upper",
+                "of": "aria-valuemin",
+                "is": "70"
+              }
+            ]
+          },
+          {
+            "from": "upper",
+            "press": [
+              "Home"
+            ],
+            "focus": "upper",
+            "event": "change",
+            "states": [
+              {
+                "part": "upper",
+                "of": "aria-valuenow",
+                "is": "20"
+              },
+              {
+                "part": "lower",
+                "of": "aria-valuemax",
+                "is": "20"
+              }
+            ]
+          },
+          {
+            "from": "upper",
+            "press": [
+              "End"
+            ],
+            "focus": "upper",
+            "event": "change",
+            "states": [
+              {
+                "part": "upper",
+                "of": "aria-valuenow",
+                "is": "100"
+              },
+              {
+                "part": "lower",
+                "of": "aria-valuemax",
+                "is": "100"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Range handle",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Moves between the lower and upper handles.",
+        "checks": [
+          {
+            "from": "lower",
+            "press": [
+              "Tab"
+            ],
+            "focus": "upper"
+          },
+          {
+            "from": "upper",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "lower"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the lower handle and then the upper handle in either text direction. It skips disabled handles. The ring is 3px, 2px away from the handle.",
+    "ring": {
+      "part": "lower",
+      "pseudo": "::before",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left-to-right text",
+        "dir": "ltr",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Right-to-left text",
+        "dir": "rtl",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Disabled slider",
+        "set": {
+          "disabled": true
+        },
+        "stops": 0
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Each handle reports its orientation, current value, and limits. The other handle sets one limit in a range.",
+    "rows": [
+      {
+        "part": "Lower handle",
+        "role": "slider",
+        "name": "The label with “minimum”",
+        "state": ""
+      },
+      {
+        "part": "Upper handle",
+        "role": "slider",
+        "name": "The label with “maximum”",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "lower handle tree",
+        "root": "lower",
+        "tree": "- slider \"Price minimum\""
+      },
+      {
+        "name": "upper handle tree",
+        "root": "upper",
+        "tree": "- slider \"Price maximum\""
+      }
+    ]
+  },
+  "app": {
+    "text": "Give the slider a label. Use a unit that makes the value useful.",
+    "example": "slider:\n  label: Price\n  range: true\n  showValue: true\n  min: 0\n  max: 100\n  step: 2\n  value: 20\n  secondValue: 70",
+    "points": [
+      "Use `label` or the web component’s `aria-label` to name the slider. Use `show-value` to show the value while adjusting the web component.",
+      "When using the factory, a custom `valueFormatter` supplies `aria-valuetext` for values such as speeds with units."
+    ]
+  },
+  "targets": {
+    "text": "A handle in the example can be pressed over 14 by 44px. The track also takes pointer presses across its height of at least 48px.",
+    "least": 14,
+    "parts": [
+      "lower",
+      "upper"
+    ],
+    "figures": []
+  },
+  "display": {
+    "contrast": {
+      "part": "movedLower",
+      "on": ".mtrl-slider__value",
+      "least": 10.1,
+      "variants": [
+        {
+          "name": "primary",
+          "attributes": {
+            "color": "primary"
+          }
+        },
+        {
+          "name": "secondary",
+          "attributes": {
+            "color": "secondary"
+          }
+        },
+        {
+          "name": "tertiary",
+          "attributes": {
+            "color": "tertiary"
+          }
+        },
+        {
+          "name": "error",
+          "attributes": {
+            "color": "error"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast** in the baseline theme, light and dark, is at least 10.1:1 for the visible value label in every color variant."
+    ]
+  }
+}
