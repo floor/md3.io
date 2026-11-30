@@ -176,11 +176,14 @@ try {
       }
       if (spec.display.contrast) {
         await open();
-        const { least, variants } = spec.display.contrast;
+        const contrast = spec.display.contrast;
+        const { least, variants } = contrast;
         for (const mode of ['light', 'dark']) {
           for (const asked of variants ?? ['']) {
-            const { name: variant, attributes, part: name = spec.display.contrast.part, on = spec.display.contrast.on }: { name: string; attributes: Record<string, string | null>; part?: string; on?: string }
-              = typeof asked === 'string' ? { name: asked, attributes: asked ? { variant: asked } : {} } : asked;
+            const set: { name: string; attributes: Record<string, string | null>; part?: string; on?: string } = typeof asked === 'string' ? { name: asked, attributes: asked ? { variant: asked } : {} } : asked;
+            const { name: variant, attributes } = set;
+            const name = set.part ?? contrast.part;
+            const on = set.on ?? contrast.on;
             // Each from the page as it loads, so an overlay opens in its own variant.
             await open();
             await page.evaluate(({ figure, element, mode, attributes }) => {
