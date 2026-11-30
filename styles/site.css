@@ -419,3 +419,5 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 :root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
 /* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
 .page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }
+/* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
+#content :is(h2, h3, h4, section, article)[tabindex="-1"]:focus { outline: none; }

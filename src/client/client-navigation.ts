@@ -232,16 +232,25 @@ let landing: AbortController | undefined;
 /**
  * Arrives on an anchor at once, and stays on it while the page draws: the figures above it take their size after it
  * has landed (a picker's is all drawn on the client). Until the reader moves, or for a few seconds.
+ * A scroll that is not ours, on a page that did not change, is the reader's (Find in page, a screen reader).
  */
 function land(target: HTMLElement) {
   landing?.abort();
   const { signal } = landing = new AbortController();
   const stop = () => landing?.signal === signal && landing.abort();
   // Each frame: a page can shrink and grow back between two, or grow under an anchor it was too short to reach.
+  let changed = true, left = 0, height = 0, place = 0;
+  const changes = new MutationObserver(() => { changed = true; });
+  changes.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  signal.addEventListener('abort', () => changes.disconnect());
   const stay = () => {
     if (signal.aborted) return;
     if (!target.isConnected) { stop(); return; }
+    const { scrollHeight } = document.documentElement;
+    const top = target.getBoundingClientRect().top + scrollY;
+    if (!changed && scrollHeight === height && Math.abs(top - place) < 1 && Math.abs(scrollY - left) > 1) { stop(); return; }
     target.scrollIntoView({ behavior: 'instant' });
+    changed = false; left = scrollY; height = scrollHeight; place = top;
     requestAnimationFrame(stay);
   };
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) addEventListener(type, stop, { passive: true, capture: true, signal });
@@ -287,13 +296,15 @@ function keepTabs(scrolled: number) {
   status.textContent = document.title;
 }
 function restore(url: URL, position?: [number, number]) {
-  const target = content?.querySelector<HTMLElement>('h1') ?? content;
+  // Tab goes on from where the page lands: its anchor, or its title.
+  const anchor = !position && url.hash ? hashTarget(url) : null;
+  const target = anchor ?? content?.querySelector<HTMLElement>('h1') ?? content;
   if (target) { if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.focus({ preventScroll: true }); }
   // A new page starts where it lands, at once: the site's smooth scrolling (shell.css) is for
   // moving within a page, not for arriving on another.
   if (position) scrollTo({ left: position[0], top: position[1], behavior: 'instant' });
-  else if (url.hash) { const anchor = hashTarget(url); if (anchor) land(anchor); }
-  else scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  else if (anchor) land(anchor);
+  else if (!url.hash) scrollTo({ left: 0, top: 0, behavior: 'instant' });
   status.textContent = document.title;
 }
 /** Dynamic imports cannot be cancelled; stop waiting on them when a visit expires. */
