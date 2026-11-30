@@ -6,7 +6,8 @@ import { glanceLists } from './glance';
 
 export const define = (visual?: Element): void | (() => void) => {
   defineNavigationBar();
-  // A figure's scene may hold one.
+  // A figure's scene may be a scaffold, and hold lists.
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
   return glanceLists(visual);
 };

@@ -522,6 +522,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app--mail > h3, .property-memo > h3 { font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
 .property-memo { width: 400px; max-width: 100%; box-sizing: border-box; padding-top: 12px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface); }
 .property-memo > m-toolbar { display: block; margin-top: 16px; }
+/* A scene in material's scaffold: its list goes edge to edge. */
+.property-app--scaffold > m-scaffold { display: block; height: 100%; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-app--scaffold m-list { display: block; }
 .property-app--bar { display: flex; flex-direction: column; }
 .property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
 .property-app--bar > m-navigation-bar { flex: none; }
