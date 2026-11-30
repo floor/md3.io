@@ -102,13 +102,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- The input has `role="switch"` and is named by its label; supporting text describes it through
-  `aria-describedby`, and the error state sets `aria-invalid`.
-- `Tab` focuses it; `Space` and `Enter` toggle it, as the M3 switch accessibility guidance has it.
-- Keyboard focus draws a 0.10 state layer on the handle and a 3dp focus ring around the track; a
-  pointer shows no ring.
-- In right-to-left layouts the handle runs from right to left.
-- When the label is ambiguous, set `ariaLabel`: "Photo album access" rather than "Photo album".
+<!-- accessibility -->
 
 ## Styling
 
