@@ -65,7 +65,7 @@
     "text": "Open the sheet, then try its handle. Enter and Space change its height without dragging.",
     "rows": [
       {
-        "on": "Opener",
+        "on": "Opener button",
         "keys": [
           "Enter",
           "Space"
@@ -161,7 +161,7 @@
         ]
       },
       {
-        "on": "Handle, expanded",
+        "on": "Handle, fully open",
         "keys": [
           "Enter",
           "Space"
@@ -219,7 +219,7 @@
     ]
   },
   "focus": {
-    "text": "Opening a modal sheet focuses its container. Tab reaches the handle; closing returns the focus to the opener. A standard sheet leaves the focus where it was. The handle’s ring is 3px wide, inset by 3px.",
+    "text": "Opening a modal sheet focuses its container. Tab reaches the handle; closing returns the focus to the opener. A standard sheet leaves the focus where it was. The ring is 3px, drawn inside the handle.",
     "ring": {
       "part": "handle",
       "width": "3px",
@@ -228,19 +228,13 @@
     "figures": []
   },
   "readers": {
-    "text": "What the browser exposes to assistive technology. A screen reader chooses how to say it.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "Modal sheet",
         "role": "dialog",
-        "name": "Its title, or `ariaLabel` (`aria-label` on the element)",
+        "name": "Its title",
         "state": "Modal; the page behind it is inert"
-      },
-      {
-        "part": "Standard sheet",
-        "role": "region",
-        "name": "Its title, or `ariaLabel` (`aria-label` on the element)",
-        "state": "The page stays usable"
       },
       {
         "part": "Headline",
@@ -276,7 +270,7 @@
     ]
   },
   "targets": {
-    "text": "The handle draws a 32 by 4px bar. Its button and pressable area are 48 by 48px.",
+    "text": "The handle draws a 32 by 4px bar. Its button can be pressed over at least 48 by 48px.",
     "least": 48,
     "figures": [],
     "parts": [
@@ -304,7 +298,7 @@
       ]
     },
     "points": [
-      "**Contrast:** In the baseline theme, the headline and body have at least 8.4:1 in modal and standard sheets, in light and dark."
+      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant."
     ]
   },
   "app": {
@@ -318,6 +312,6 @@
     ]
   },
   "issues": [
-    "**Closed sheets:** The web component can trap Tab on the hidden handle of a closed modal sheet, including the example on this page. A closed standard sheet and the factory also leave a hidden Tab stop. The handle is outside the window and missing from what the browser tells assistive technology. A fix is planned."
+    "**Closed sheets:** The web component can trap Tab on the hidden handle of a closed modal sheet, including the example on this page. With a closed standard sheet or the factory, Tab reaches a hidden control and then moves on. The handle is outside the window and missing from the tree. A fix is planned."
   ]
 }

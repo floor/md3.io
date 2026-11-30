@@ -77,14 +77,14 @@
     }
   },
   "keyboard": {
-    "text": "One stop per visible destination and section chevron for Tab, and the arrow keys to move along the list and into sections. Try it here.",
+    "text": "Tab reaches each visible destination and section chevron in turn, and the arrow keys move along the list and into sections. Try it here.",
     "rows": [
       {
         "on": "Page",
         "keys": [
           "Tab"
         ],
-        "does": "Goes to each visible enabled destination and section chevron in turn.",
+        "does": "Goes to each visible destination and section chevron in turn.",
         "checks": [
           {
             "from": "first",
@@ -316,7 +316,7 @@
     ]
   },
   "focus": {
-    "text": "Tab visits each visible destination and section chevron from top to bottom; a closed section's children are inert and skipped. The ring is 3px, 2px outside the pill or chevron button.",
+    "text": "Tab reaches each visible destination and section chevron from top to bottom; a closed section's children are inert and skipped. A modal drawer keeps focus inside until it closes. The ring is 3px, 2px away from the pill or chevron button. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -338,19 +338,19 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. A standard drawer is a `navigation` landmark; a modal drawer is a `dialog` with `aria-modal=\"true\"`. Both take their name from `ariaLabel`, or `headline`, or `\"Navigation\"`. A destination with `href` is a native `link` instead of a `button`.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A standard drawer is a `navigation` landmark; a modal drawer is a `dialog` with `aria-modal=\"true\"`. Both take their name from `ariaLabel`, or `headline`, or `\"Navigation\"`. A destination with `href` is a native `link` instead of a `button`, and a divider is a `separator`. A section opens by itself when one of its destinations becomes active.",
     "rows": [
       {
         "part": "Drawer",
         "role": "navigation",
         "name": "`ariaLabel`, or `headline`, or `\"Navigation\"`",
-        "state": "In `variant: 'modal'`, `dialog` (`aria-modal=\"true\"`)"
+        "state": ""
       },
       {
         "part": "Destination",
         "role": "button",
-        "name": "Its `label` (plus trailing `badge` text; `link` with `href`)",
-        "state": "Current page (`aria-current=\"page\"`) when active; disabled"
+        "name": "Its `label` (`link` with `href`)",
+        "state": "Current page (`aria-current=\"page\"`) when active"
       },
       {
         "part": "Section chevron",
@@ -363,12 +363,6 @@
         "role": "group",
         "name": "The section's `label` (`aria-labelledby`)",
         "state": "`inert` while collapsed"
-      },
-      {
-        "part": "Divider",
-        "role": "separator",
-        "name": "None",
-        "state": ""
       }
     ],
     "trees": [
@@ -386,7 +380,7 @@
     ]
   },
   "targets": {
-    "text": "Standard rows are 56px tall. Dense rows (`dense: true`) are 36px tall to the eye and extend a 48px centered target; where dense rows stack without a gap, the next row's 48px target extends 6px into the row above it, leaving 36px of pressable height on an upper row.",
+    "text": "Standard rows are 56px tall and can be pressed over at least 48 by 48px. Dense rows (`dense: true`) are 36px tall to the eye and extend a 48px centered target; where dense rows stack without a gap, the next row's 48px target extends 6px into the row above it, leaving 36px of pressable height on an upper row.",
     "least": 36,
     "figures": [
       {
@@ -451,9 +445,9 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the destination labels have at least 8.8:1 against the drawer.",
+      "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.8:1 in every variant.",
       "**Reduced motion:** with the system's setting, opening and closing the drawer or a section and switching the active pill happen at once.",
-      "**Text size:** the label grows with the page's zoom. It is set in pixels (14px) on a single line with ellipsis truncation, so the browser's own text size does not change it.",
+      "**Text size:** the destination label is 14px. Doubling the page's root font size leaves it at 14px.",
       "**Right to left:** the sheet anchors to the right edge at `position: 'start'`, the icon and label mirror, and `Left` and `Right` trade directions on sections."
     ]
   },
@@ -467,7 +461,6 @@
   },
   "issues": [
     "**Dense rows overlap vertically and reduce an upper row's hit height to 36px:** at `dense: true`, rows are 36px tall with a 48px centered `::after` target, so the next row in DOM order extends 6px into the row above it and leaves 24px above center plus 12px below.",
-    "**Non-selectable section headers repeat their label in the accessibility tree:** the header renders `<span class=\"mtrl-drawer__item-label\">` beside the `<button class=\"mtrl-drawer__item-toggle\">` named by the same label without hiding the text span.",
-    "**Badges have no separate accessible label:** `.mtrl-drawer__item-badge` is rendered as plain text inside the destination without a `badgeLabel` option, so a count like `\"24\"` is read as raw digits after the label."
+    "**Non-selectable section headers repeat their label in the tree:** the header renders `<span class=\"mtrl-drawer__item-label\">` beside the `<button class=\"mtrl-drawer__item-toggle\">` named by the same label without hiding the text span."
   ]
 }
