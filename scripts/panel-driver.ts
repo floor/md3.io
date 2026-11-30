@@ -153,7 +153,7 @@ export async function chooseTheme(page: Page, label: string): Promise<void> {
   // The site header's Themes control: material's icon button and menu (one theme for
   // the whole site, preview and panel). The button toggles the menu: open it only if
   // its items are not showing, then pick.
-  const value = await page.locator('#theme-menu-template').evaluate((template, wanted) =>
+  const value = await page.locator('#color-menu-template').evaluate((template, wanted) =>
     [...(template as HTMLTemplateElement).content.querySelectorAll('m-menu-item')].find(item => item.textContent?.trim() === wanted)?.getAttribute('value') ?? '', label);
   const wanted = await page.evaluate(value => {
     const root = document.documentElement;
@@ -163,8 +163,7 @@ export async function chooseTheme(page: Page, label: string): Promise<void> {
   await clickUntil(page, async () => {
     const item = page.getByRole('menuitem', { name: label, exact: true });
     if (!await item.isVisible().catch(() => false)) {
-      if (await page.locator('#theme-picker').getAttribute('aria-expanded') !== 'true') await page.locator('#theme-picker').click();
-      await page.locator('m-menu[anchor="theme-picker"] [data-id="group-color"]').click();
+      if (await page.locator('#color-picker').getAttribute('aria-expanded') !== 'true') await page.locator('#color-picker').click();
     }
     await item.click();
   }, () => page.evaluate(wanted => document.documentElement.dataset.siteTheme === wanted, theme), `theme ${label}`);
