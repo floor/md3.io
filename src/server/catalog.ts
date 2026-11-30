@@ -98,7 +98,7 @@ const visuals: Record<ComponentSlug, string> = {
   // A surface: M3's fixed tab row, which <m-tabs> has no attribute for.
   tabs: `<${SURFACES.tabs}></${SURFACES.tabs}>`,
   menu: `<${SURFACES.menu}></${SURFACES.menu}>`,
-  'app-bar': m('top-app-bar', { headline: 'My library', 'no-scroll': true },
+  'app-bar': m('app-bar', { headline: 'My library', 'no-scroll': true },
     m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })),
   // A surface: <m-toolbar>'s item hosts take a tabindex, which a card's link must not hold.
   toolbar: `<${SURFACES.toolbar}></${SURFACES.toolbar}>`,

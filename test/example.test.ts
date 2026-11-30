@@ -193,8 +193,8 @@ describe('slotted children a factory takes through a method', () => {
     expect(code(bar, 'html')).toContain('<m-icon-button slot="leading" aria-label="Back"></m-icon-button>');
   });
   test('Vue and Svelte fill each declared slot with their own syntax; React and Solid keep the attribute', () => {
-    expect(code(bar, 'vue')).toContain('<MTopAppBar headline="Inbox">\n    <template #leading>\n      <MIconButton :icon="backIcon" aria-label="Back" />\n    </template>\n    <template #trailing>\n      <MIconButton :icon="searchIcon" aria-label="Search" />\n    </template>\n  </MTopAppBar>');
-    expect(code(bar, 'svelte')).toContain('<TopAppBar headline="Inbox">\n  {#snippet leading()}\n    <IconButton icon={backIcon} ariaLabel="Back" />\n  {/snippet}\n  {#snippet trailing()}\n    <IconButton icon={searchIcon} ariaLabel="Search" />\n  {/snippet}\n</TopAppBar>');
+    expect(code(bar, 'vue')).toContain('<MAppBar headline="Inbox">\n    <template #leading>\n      <MIconButton :icon="backIcon" aria-label="Back" />\n    </template>\n    <template #trailing>\n      <MIconButton :icon="searchIcon" aria-label="Search" />\n    </template>\n  </MAppBar>');
+    expect(code(bar, 'svelte')).toContain('<AppBar headline="Inbox">\n  {#snippet leading()}\n    <IconButton icon={backIcon} ariaLabel="Back" />\n  {/snippet}\n  {#snippet trailing()}\n    <IconButton icon={searchIcon} ariaLabel="Search" />\n  {/snippet}\n</AppBar>');
     expect(code(bar, 'react')).toContain('<IconButton slot="leading" icon={backIcon} ariaLabel="Back" />');
     expect(code(bar, 'solid')).toContain('<IconButton slot="leading" icon={backIcon} ariaLabel="Back" />');
   });

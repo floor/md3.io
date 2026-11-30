@@ -84,7 +84,7 @@ const mailItems = (count = true) => [
 // toolbar as catalog surfaces, one per value (src/client/catalog/tabs.ts and toolbar.ts).
 const screen = (content: string, kind = 'wide') => `<div class="property-screen property-screen--${kind}">${content}</div>`;
 // The app bar is laid out absolutely inside its element: the box gives it the large type's height.
-const appBar = (type: string) => screen(m('top-app-bar', { type, headline: 'My library', 'no-scroll': true },
+const appBar = (type: string) => screen(m('app-bar', { type, headline: 'My library', 'no-scroll': true },
   m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })), 'appbar');
 // The top of a phone: an app bar over a list that scrolls under it. With `scrollTarget` the bar follows
 // that list (its scrolled state, and a medium or large bar compresses), as the app bar's document says.
@@ -95,7 +95,7 @@ const phoneTop = (type: string, follow = false, scrolled = false) => {
   const id = `property-scroll-${++screens}`;
   // The phone's status bar (the time, signal, battery), as the overview cards' frames show it.
   return `<div class="property-top property-top--${type}"><div class="property-top__screen">${statusBar}<div class="property-top__body">`
-    + m('top-app-bar', { type, headline: 'My library', ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
+    + m('app-bar', { type, headline: 'My library', ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
       m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' }))
     // The library, material's list (FLO-1740), in the element the bar follows as it scrolls.
     + `<div class="property-top__list" id="${id}" tabindex="0" aria-label="My library"${scrolled ? ' data-start-scroll' : ''}>`
@@ -103,11 +103,11 @@ const phoneTop = (type: string, follow = false, scrolled = false) => {
     + `</div></div></div></div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
-const variantBar = (type: string) => `<div class="property-bar property-bar--${type}">` + m('top-app-bar', { type, headline: 'Headline', 'no-scroll': true },
+const variantBar = (type: string, insetLayout?: string) => `<div class="property-bar property-bar--${type}">` + m('app-bar', { type, headline: 'Headline', 'no-scroll': true, ...(insetLayout ? { 'inset-layout': insetLayout } : {}) },
   m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' }) + m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })
   + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })) + '</div>';
 // The medium bar's anatomy, as M3's figure: container, leading button, trailing icons, headline.
-const appBarAnatomy = () => `<div class="property-anatomy property-anatomy--bar"><div class="property-bar property-bar--medium">` + m('top-app-bar', { type: 'medium', headline: 'Headline', 'no-scroll': true, 'data-anatomy': true, 'data-part-shadow': '[class*=headline]:4:bottom' },
+const appBarAnatomy = () => `<div class="property-anatomy property-anatomy--bar"><div class="property-bar property-bar--medium">` + m('app-bar', { type: 'medium', headline: 'Headline', 'no-scroll': true, 'data-anatomy': true, 'data-part-shadow': '[class*=headline]:4:bottom' },
   m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back', 'data-part': '2', 'data-part-side': 'top' }) + m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search', 'data-part': '3', 'data-part-side': 'top' })
   + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite', 'data-part': '3', 'data-part-side': 'top' })) + '</div></div>';
 // The app bar's anatomy, a numbered figure; its variants and scroll states are playgrounds (data/overview/app-bar.json).
@@ -336,7 +336,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     const shown = Object.entries(lists).map(([place, rows], at) => m('list', { 'aria-label': place, selection: 'none', 'data-for': place, ...(at ? { hidden: true } : {}) },
       rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
     const content = `<div class="property-app__lists">${shown}</div>`;
-    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : frame === 'bar' ? content + markup : m('top-app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
+    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : frame === 'bar' ? content + markup : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
@@ -449,7 +449,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
-  'app-bar-variant': (_, settings) => ({ markup: variantBar(String(settings.type)),
+  'app-bar-variant': (_, settings) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined),
     config: { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' }, actions: [{ icon: symbols.search, ariaLabel: 'Search' }, { icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
   'app-bar-phone': (_, settings) => ({ markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true),
     config: { leading: { icon: symbols.menu, ariaLabel: 'Open navigation' }, actions: [{ icon: symbols.heart, ariaLabel: 'Favorite' }] } }),

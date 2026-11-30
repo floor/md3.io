@@ -46,17 +46,17 @@ describe('App bar naming and compatibility', () => {
     expect(html.includes('/styles/top-app-bar')).toBe(true);
   });
 
-  test('the installed TopAppBar API remains in working framework samples', () => {
+  test('the framework samples use the current name, not the deprecated TopAppBar', () => {
     const state = initialComponentState('app-bar');
     expect(components['app-bar'].factory).toBe('createAppBar');
     expect(componentCode('app-bar', state)).toContain('createAppBar');
     const meta = elementMeta('app-bar')!;
-    expect(meta.name).toBe('top-app-bar');
+    expect(meta.name).toBe('app-bar');
     expect(meta.slotted?.length).toBeGreaterThan(0);
     for (const framework of ['html', 'react', 'vue', 'svelte', 'solid'] as const) {
       const code = frameworkCode(framework, meta, elementConfig('app-bar', state), { theme: 'baseline', mode: 'light' });
-      expect(code).toMatch(/m-top-app-bar|TopAppBar/);
-      expect(code).not.toMatch(/<m-app-bar|\bcreateAppBar\b/);
+      expect(code).toMatch(/<m-app-bar|\bM?AppBar\b/);
+      expect(code).not.toMatch(/top-app-bar|TopAppBar/);
     }
   });
 
