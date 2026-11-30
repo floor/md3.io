@@ -121,5 +121,5 @@ export const define = (): void => {
   defineSwitch();
   defineRadios();
   surface('md3-catalog-dialog', styles, () => dialogSurface());
-  figure('md3-catalog-dialog-figure', styles, (options, scene) => dialogSurface({ options, scene: scene.in === 'alarm', section: scene.in !== 'alarm' }, scene.sized === true));
+  figure('md3-catalog-dialog-figure', styles, (options, scene) => dialogSurface({ options, scene: scene.in === 'alarm', section: scene.in !== 'alarm' && scene.in !== 'marks' }, scene.sized === true));
 };

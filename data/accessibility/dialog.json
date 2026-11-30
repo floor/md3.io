@@ -122,6 +122,34 @@
       }
     ]
   },
+  "focus": {
+    "text": "Opening the dialog focuses its first button. Tab reaches the second and returns to the first. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "set": {
+          "template": "open-dialog"
+        },
+        "stops": 2,
+        "dir": "ltr",
+        "passive": true
+      },
+      {
+        "name": "Right to left",
+        "set": {
+          "template": "open-dialog"
+        },
+        "stops": 2,
+        "dir": "rtl",
+        "passive": true
+      }
+    ]
+  },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
@@ -150,7 +178,9 @@
   "display": {
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the text of its buttons has at least 4.5:1, with the focus on it.",
-      "**Reduced motion:** with the system's setting, it fades in and out."
+      "**Reduced motion:** the dialog fades in place.",
+      "**Text size:** raising the page’s base font to 24px leaves the heading at 24px.",
+      "**Right to left:** the two buttons trade sides."
     ],
     "contrast": {
       "least": 4.5,
@@ -166,9 +196,18 @@
     ]
   },
   "targets": {
-    "text": "Its buttons are 40px tall and can be pressed over at least 48 by 48px.",
+    "text": "Its buttons are 40px tall and can be pressed over at least 48 by 48px. The dashed areas are measured in the figure.",
     "least": 48,
-    "figures": [],
+    "figures": [
+      {
+        "name": "Dialog buttons",
+        "set": {
+          "template": "open-dialog"
+        },
+        "stops": 2,
+        "passive": true
+      }
+    ],
     "parts": [
       "first",
       "last"
