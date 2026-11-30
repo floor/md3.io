@@ -1,0 +1,240 @@
+{
+  "component": "app-bar",
+  "figure": {
+    "label": "keyboard",
+    "name": "app bar's keyboard",
+    "content": {
+      "template": "app-bar-variant",
+      "type": "small"
+    },
+    "config": {
+      "type": "small",
+      "title": "Headline",
+      "scrollable": false
+    }
+  },
+  "parts": {
+    "bar": {
+      "role": "banner",
+      "name": "Top app bar"
+    },
+    "headline": {
+      "role": "heading",
+      "name": "Headline"
+    },
+    "back": {
+      "role": "button",
+      "name": "Back"
+    },
+    "search": {
+      "role": "button",
+      "name": "Search"
+    },
+    "favorite": {
+      "role": "button",
+      "name": "Favorite"
+    }
+  },
+  "keyboard": {
+    "text": "The app bar has no composite keyboard handler of its own: Tab visits the leading navigation button and each trailing action button in DOM order, and Enter or Space activates the focused button. Try it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Moves focus from the leading button through each trailing action button, then leaves the bar.",
+        "checks": [
+          {
+            "from": "back",
+            "press": [
+              "Tab"
+            ],
+            "focus": "search"
+          },
+          {
+            "from": "search",
+            "press": [
+              "Tab"
+            ],
+            "focus": "favorite"
+          }
+        ]
+      },
+      {
+        "on": "Page",
+        "keys": [
+          "Shift + Tab"
+        ],
+        "does": "Moves focus backward through the trailing actions to the leading button.",
+        "checks": [
+          {
+            "from": "favorite",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "search"
+          },
+          {
+            "from": "search",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "back"
+          }
+        ]
+      },
+      {
+        "on": "Button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Activates the focused leading or trailing button.",
+        "checks": [
+          {
+            "from": "back",
+            "press": [
+              "Enter"
+            ],
+            "event": "click",
+            "focus": "back"
+          },
+          {
+            "from": "search",
+            "press": [
+              "Space"
+            ],
+            "event": "click",
+            "focus": "search"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab visits the leading button first and then each trailing action button from start to end; the headline is not a focus stop. Each icon button shows a 3px focus ring, 2px outside its circular bounds.",
+    "ring": {
+      "part": "back",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 3
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 3
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. material renders the headline as an `<h1>` (in this page's demo figures it is given `role=\"presentation\"` so the documentation page keeps one level-1 heading).",
+    "rows": [
+      {
+        "part": "Bar",
+        "role": "banner",
+        "name": "`aria-label` on `<m-app-bar>`, or `\"Top app bar\"`",
+        "state": ""
+      },
+      {
+        "part": "Headline",
+        "role": "heading",
+        "name": "Its `title` (`headline` on `<m-app-bar>`)",
+        "state": "Level 1 (`<h1>`)"
+      },
+      {
+        "part": "Leading button",
+        "role": "button",
+        "name": "Its `aria-label` (falls back to `\"Navigation\"` in the factory)",
+        "state": ""
+      },
+      {
+        "part": "Trailing action",
+        "role": "button",
+        "name": "Its `aria-label` (or button `text`)",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "small bar tree",
+        "root": "bar",
+        "tree": "- banner \"Top app bar\":\n  - button \"Back\"\n  - text: Headline\n  - button \"Search\"\n  - button \"Favorite\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "At the default `standard` inset, icon buttons in the leading and trailing slots expand to 48 × 48px. At `insetLayout: 'wide'`, the buttons draw at 40 × 40px with 8px between trailing buttons and keep a centered 48 × 48px touch target.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Standard inset",
+        "set": {
+          "type": "small"
+        },
+        "stops": 3
+      },
+      {
+        "name": "Wide inset",
+        "set": {
+          "type": "small",
+          "insetLayout": "wide"
+        },
+        "stops": 3
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 14.3,
+      "part": "bar",
+      "on": ".mtrl-top-app-bar__headline",
+      "variants": [
+        {
+          "name": "small",
+          "attributes": {
+            "type": "small"
+          }
+        },
+        {
+          "name": "medium",
+          "attributes": {
+            "type": "medium"
+          }
+        },
+        {
+          "name": "large",
+          "attributes": {
+            "type": "large"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 against the bar surface.",
+      "**Reduced motion:** with the system's setting, height, color, shadow, and headline size transitions on scroll collapse to 0.01ms.",
+      "**Text size:** the headline grows with the page's zoom. It is set in pixels (22px in small and center, 24px in medium, 28px in large) on a single line with ellipsis truncation, so the browser's own text size does not change it.",
+      "**Right to left:** the leading button moves to the right, the trailing actions move to the left, and the headline aligns to the right."
+    ]
+  },
+  "app": {
+    "text": "Give every icon-only leading and trailing button an `aria-label` (or `ariaLabel` in the JavaScript config) that names its action, such as `\"Back\"`, `\"Open navigation\"`, or `\"Search\"`.",
+    "example": "app-bar:\n  type: small\n  title: Inbox\n  leading:\n    icon: menuIcon\n    ariaLabel: Open navigation\n  actions:\n    - { icon: searchIcon, ariaLabel: Search mail }\n    - { icon: filterIcon, ariaLabel: Filter messages }",
+    "points": [
+      "Pair the leading menu button with `aria-expanded` and `aria-controls` when it opens and closes a navigation drawer or rail.",
+      "Keep the `title` concise so it identifies the current screen before single-line truncation."
+    ]
+  },
+  "issues": [
+    "**The JavaScript factory has no `ariaLabel` option:** `<m-app-bar>` forwards its `aria-label` attribute to the inner `<header role=\"banner\">`, whereas `createAppBar` always sets `aria-label=\"Top app bar\"` unless overridden on `bar.element`.",
+    "**The landmark role and heading level cannot be changed:** the bar always renders `<header role=\"banner\">` and `<h1>`, even when placed inside a secondary pane or dialog that already has a page banner and level-1 heading.",
+    "**The headline never wraps across lines:** `.mtrl-top-app-bar__headline` uses `white-space: nowrap` and `text-overflow: ellipsis` in `medium` and `large` bars as well as `small` ones."
+  ]
+}

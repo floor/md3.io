@@ -30,7 +30,8 @@ const hasFocus = async (part: Locator) => await part.count() === 1 && part.evalu
   return node === element || (!!element.id && node?.getAttribute('aria-activedescendant') === element.id);
 });
 /** An attribute, or a property as text (`value`, `checked`). */
-const stateOf = (part: Locator, name: string) => part.evaluate((element, key) => key in element && !key.startsWith('aria-') ? String((element as unknown as Record<string, unknown>)[key]) : element.getAttribute(key), name);
+const stateOf = (part: Locator, name: string) => name === 'description' ? part.evaluate(element => (element.ariaDescribedByElements ?? [])
+  .map(by => (by.textContent!.trim() || by.shadowRoot?.querySelector('[role="tooltip"]')?.textContent?.trim() || '')).join(' ')) : part.evaluate((element, key) => key in element && !key.startsWith('aria-') ? String((element as unknown as Record<string, unknown>)[key]) : element.getAttribute(key), name);
 
 try {
   for (const slug of slugs) {
@@ -56,8 +57,8 @@ try {
       };
       // An open dialog or menu may be in the top layer, outside the figure: such a part says `"in": "page"`.
       const part = (name: string) => {
-        const { role, name: label, in: place } = spec.parts[name]!;
-        return (place === 'page' ? page.locator('body') : page.locator(FIGURE)).getByRole(role as 'button', { name: label, exact: true });
+        const { role, name: label, in: place, hidden } = spec.parts[name]!;
+        return (place === 'page' ? page.locator('body') : page.locator(FIGURE)).getByRole(role as 'button', { name: label, exact: true, includeHidden: hidden });
       };
       const press = async (keys: readonly string[]) => { for (const name of keys) { await page.keyboard.press(key(name)); await page.waitForTimeout(150); } };
       /** Puts the focus on a part as a reader would: from where its `reach` starts, with its keys. */
@@ -186,16 +187,26 @@ try {
             const ratio = await part(name).first().evaluate((control, selector) => {
               const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
               // What is painted: the text's color over every background behind it, from the page up.
-              const behind: string[] = [];
+              type Layer = [color: string, alpha: number];
+              const behind: Layer[] = [];
               const text = selector ? control.querySelector(selector) ?? (control.getRootNode() as ParentNode).querySelector(selector)! : control;
-              for (let node: Element | null = text; node; node = node.assignedSlot ?? node.parentElement ?? ((node.getRootNode() as ShadowRoot).host ?? null)) behind.unshift(getComputedStyle(node).backgroundColor);
-              const light = (...colors: string[]) => {
+              for (let node: Element | null = text; node; node = node.assignedSlot ?? node.parentElement ?? ((node.getRootNode() as ShadowRoot).host ?? null)) {
+                // Its own background, then the state layers it paints over itself: hover, focus and pressed are pseudo-elements.
+                const box = node.getBoundingClientRect();
+                const over: Layer[] = (['::before', '::after'] as const).flatMap(pseudo => {
+                  const layer = getComputedStyle(node!, pseudo);
+                  const covers = parseFloat(layer.width) >= box.width * 0.9 && parseFloat(layer.height) >= box.height * 0.9;
+                  return layer.content !== 'none' && layer.position === 'absolute' && layer.visibility === 'visible' && covers ? [[layer.backgroundColor, Number(layer.opacity)] as Layer] : [];
+                });
+                behind.unshift([getComputedStyle(node).backgroundColor, 1], ...over);
+              }
+              const light = (...colors: Layer[]) => {
                 paint.clearRect(0, 0, 1, 1);
-                for (const color of ['#fff', ...colors]) { paint.fillStyle = color; paint.fillRect(0, 0, 1, 1); }
+                for (const [color, alpha] of [['#fff', 1] as Layer, ...colors]) { paint.globalAlpha = alpha; paint.fillStyle = color; paint.fillRect(0, 0, 1, 1); }
                 const [r, g, b] = [...paint.getImageData(0, 0, 1, 1).data].slice(0, 3).map(value => { const share = value / 255; return share <= 0.03928 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4; });
                 return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
               };
-              const [a, b] = [light(...behind, getComputedStyle(text).color), light(...behind)].sort((x, y) => y - x);
+              const [a, b] = [light(...behind, [getComputedStyle(text).color, 1]), light(...behind)].sort((x, y) => y - x);
               return (a! + 0.05) / (b! + 0.05);
             }, on ?? '');
             expect(ratio >= least, at(`${variant || name}, ${mode}: the text has ${ratio.toFixed(2)}:1`));

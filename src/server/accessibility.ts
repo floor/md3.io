@@ -6,12 +6,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { PlaygroundValueSpec } from '../client/components/playground/schema';
 
-/** A part's state after the keys: an attribute (`aria-checked`) or a property (`value`), as text. */
+/** A part's state after the keys: an attribute (`aria-checked`), a property (`value`), or its `description`, as text. */
 export interface AccessibilityState { part: string; of: string; is: string }
 /** Keys pressed from a part, and what is then true: the focus, an event of the component, states, a part gone. */
 export interface AccessibilityCheck { from: string; press: string[]; focus?: string; event?: string; states?: AccessibilityState[]; gone?: string }
 /** A part as assistive technology knows it; `in: "page"` for one in the top layer, `reach` for one that keys open. */
-export interface AccessibilityPart { role: string; name?: string; in?: 'page'; reach?: { from: string; press: string[] } }
+/** `hidden`: on screen, but not in the tree (a tooltip, whose words its trigger has as a description). */
+export interface AccessibilityPart { role: string; name?: string; in?: 'page'; hidden?: true; reach?: { from: string; press: string[] } }
 /** A value of a figure: its options over the component's, and how many controls it has. */
 export interface AccessibilityFigure { name: string; dir?: 'ltr' | 'rtl'; set: Record<string, unknown>; stops: number }
 export interface AccessibilitySpec {

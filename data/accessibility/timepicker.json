@@ -1,0 +1,625 @@
+{
+  "component": "timepicker",
+  "figure": {
+    "label": "keyboard",
+    "name": "time picker's keyboard",
+    "content": {
+      "template": "opener",
+      "opener": "Choose alarm time",
+      "title": "Select time",
+      "value": "14:30",
+      "format": "12h",
+      "type": "dial",
+      "orientation": "vertical"
+    }
+  },
+  "parts": {
+    "opener": {
+      "role": "button",
+      "name": "Choose alarm time"
+    },
+    "dialog": {
+      "role": "dialog",
+      "name": "Select time",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "hour": {
+      "role": "radio",
+      "name": "Select hour: 2 o'clock",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "minute": {
+      "role": "radio",
+      "name": "Select minutes: 30 minutes"
+    },
+    "pm": {
+      "role": "radio",
+      "name": "PM",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab"
+        ]
+      }
+    },
+    "am": {
+      "role": "radio",
+      "name": "AM",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab"
+        ]
+      }
+    },
+    "dial": {
+      "role": "option",
+      "name": "Hour 2 of 12",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Tab"
+        ]
+      }
+    },
+    "one": {
+      "role": "option",
+      "name": "Hour 1 of 12"
+    },
+    "three": {
+      "role": "option",
+      "name": "Hour 3 of 12"
+    },
+    "twelve": {
+      "role": "option",
+      "name": "Hour 12 of 12"
+    },
+    "eleven": {
+      "role": "option",
+      "name": "Hour 11 of 12"
+    },
+    "changedHour": {
+      "role": "radio",
+      "name": "Select hour: 3 o'clock"
+    },
+    "inputMode": {
+      "role": "button",
+      "name": "Toggle input picker",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Tab",
+          "Tab"
+        ]
+      }
+    },
+    "dialMode": {
+      "role": "button",
+      "name": "Toggle dial picker",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Enter"
+        ]
+      }
+    },
+    "inputHour": {
+      "role": "spinbutton",
+      "name": "Hour"
+    },
+    "cancel": {
+      "role": "button",
+      "name": "Cancel",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab"
+        ]
+      }
+    },
+    "ok": {
+      "role": "button",
+      "name": "OK",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab",
+          "Tab"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Open the picker, move around the dial, or switch to typing. Changes stay in a draft until OK.",
+    "rows": [
+      {
+        "on": "Opener",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens the picker and focuses the hour selector.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "event": "open",
+            "focus": "hour"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "event": "open",
+            "focus": "hour"
+          }
+        ]
+      },
+      {
+        "on": "Hour or minute selector",
+        "keys": [
+          "Left",
+          "Right",
+          "Up",
+          "Down"
+        ],
+        "does": "Changes which unit the dial edits.",
+        "checks": [
+          {
+            "from": "hour",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "minute"
+          },
+          {
+            "from": "hour",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "minute"
+          },
+          {
+            "from": "hour",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "minute"
+          },
+          {
+            "from": "hour",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "minute"
+          }
+        ]
+      },
+      {
+        "on": "Picker",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Moves between the selectors, the period, the dial and the action buttons.",
+        "checks": [
+          {
+            "from": "hour",
+            "press": [
+              "Tab"
+            ],
+            "focus": "pm"
+          },
+          {
+            "from": "dial",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "pm"
+          }
+        ]
+      },
+      {
+        "on": "Dial number",
+        "keys": [
+          "Left",
+          "Right",
+          "Up",
+          "Down"
+        ],
+        "does": "Moves focus to the previous or next number, wrapping at the ends.",
+        "checks": [
+          {
+            "from": "dial",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "one"
+          },
+          {
+            "from": "dial",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "three"
+          },
+          {
+            "from": "dial",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "one"
+          },
+          {
+            "from": "dial",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "three"
+          }
+        ]
+      },
+      {
+        "on": "Dial number",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or last number: 12 and 11 on this hour dial.",
+        "checks": [
+          {
+            "from": "dial",
+            "press": [
+              "Home"
+            ],
+            "focus": "twelve"
+          },
+          {
+            "from": "dial",
+            "press": [
+              "End"
+            ],
+            "focus": "eleven"
+          }
+        ]
+      },
+      {
+        "on": "Dial number",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects the focused number in the draft. OK commits it.",
+        "checks": [
+          {
+            "from": "dial",
+            "press": [
+              "ArrowRight",
+              "Enter"
+            ],
+            "event": "input",
+            "states": [
+              {
+                "part": "changedHour",
+                "of": "aria-checked",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "dial",
+            "press": [
+              "ArrowRight",
+              "Space"
+            ],
+            "event": "input",
+            "states": [
+              {
+                "part": "changedHour",
+                "of": "aria-checked",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Input toggle",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Switches from the dial to number fields.",
+        "checks": [
+          {
+            "from": "inputMode",
+            "press": [
+              "Enter"
+            ],
+            "states": [
+              {
+                "part": "inputHour",
+                "of": "value",
+                "is": "02"
+              }
+            ]
+          },
+          {
+            "from": "inputMode",
+            "press": [
+              "Space"
+            ],
+            "states": [
+              {
+                "part": "inputHour",
+                "of": "value",
+                "is": "02"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Picker",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Cancels the draft, closes the picker and returns focus.",
+        "checks": [
+          {
+            "from": "hour",
+            "press": [
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "dialog"
+          }
+        ]
+      },
+      {
+        "on": "Cancel",
+        "keys": [
+          "Enter"
+        ],
+        "does": "Closes without committing the draft.",
+        "checks": [
+          {
+            "from": "cancel",
+            "press": [
+              "Enter"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "dialog"
+          }
+        ]
+      },
+      {
+        "on": "OK",
+        "keys": [
+          "Enter"
+        ],
+        "does": "Commits the draft, closes and returns focus.",
+        "checks": [
+          {
+            "from": "ok",
+            "press": [
+              "Enter"
+            ],
+            "event": "confirm",
+            "focus": "opener",
+            "gone": "dialog"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The hour selector gets focus first. Tab goes to AM or PM, the dial, the input toggle, Cancel and OK. Each radio group has one Tab stop. In input mode, the named number fields replace the selectors and dial. A focused dial number has a 3px ring, 2px away. The Tab sequence and dial arrow direction are the same in left-to-right and right-to-left text.",
+    "ring": {
+      "part": "dial",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology. A screen reader chooses how to say it.",
+    "rows": [
+      {
+        "part": "Picker",
+        "role": "dialog",
+        "name": "Its title",
+        "state": "Modal; the page behind it is inert"
+      },
+      {
+        "part": "Time selectors",
+        "role": "radiogroup",
+        "name": "Time",
+        "state": "The active unit is checked"
+      },
+      {
+        "part": "Period selectors",
+        "role": "radiogroup",
+        "name": "AM or PM",
+        "state": "The current period is checked; absent in 24-hour mode"
+      },
+      {
+        "part": "Dial",
+        "role": "listbox",
+        "name": "Hour, Minute or Second",
+        "state": "One selected option; unavailable numbers are disabled"
+      },
+      {
+        "part": "Dial number",
+        "role": "option",
+        "name": "Its unit and position, such as Hour 2 of 12",
+        "state": "Selected when chosen"
+      },
+      {
+        "part": "Input field",
+        "role": "spinbutton",
+        "name": "Hour, Minute or Second",
+        "state": "Its current number"
+      },
+      {
+        "part": "Mode toggle",
+        "role": "button",
+        "name": "Toggle input picker or Toggle dial picker",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed tree",
+        "root": "opener",
+        "tree": "- button \"Choose alarm time\""
+      },
+      {
+        "name": "dial tree",
+        "root": "dialog",
+        "after": "hour",
+        "tree": "- dialog \"Select time\":\n  - text: Select time\n  - radiogroup \"Time\":\n    - 'radio \"Select hour: 2 o''clock\" [checked]': \"02\"\n    - text: \":\"\n    - 'radio \"Select minutes: 30 minutes\"': \"30\"\n  - radiogroup \"AM or PM\":\n    - radio \"AM\"\n    - radio \"PM\" [checked]\n  - listbox \"Hour\":\n    - option \"Hour 12 of 12\": \"12\"\n    - option \"Hour 1 of 12\": \"1\"\n    - option \"Hour 2 of 12\" [selected]: \"2\"\n    - option \"Hour 3 of 12\": \"3\"\n    - option \"Hour 4 of 12\": \"4\"\n    - option \"Hour 5 of 12\": \"5\"\n    - option \"Hour 6 of 12\": \"6\"\n    - option \"Hour 7 of 12\": \"7\"\n    - option \"Hour 8 of 12\": \"8\"\n    - option \"Hour 9 of 12\": \"9\"\n    - option \"Hour 10 of 12\": \"10\"\n    - option \"Hour 11 of 12\": \"11\"\n  - button \"Toggle input picker\"\n  - button \"Cancel\"\n  - button \"OK\""
+      },
+      {
+        "name": "input tree",
+        "root": "dialog",
+        "after": "dialMode",
+        "tree": "- dialog \"Select time\":\n  - text: Select time\n  - spinbutton \"Hour\": \"02\"\n  - text: \"Hour :\"\n  - spinbutton \"Minute\": \"30\"\n  - text: Minute\n  - radiogroup \"AM or PM\":\n    - radio \"AM\"\n    - radio \"PM\" [checked]\n  - button \"Toggle dial picker\"\n  - button \"Cancel\"\n  - button \"OK\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "The dial numbers are 48 by 48px. The input toggle and action buttons are 40px tall; AM and PM are about 39px tall, including their pressable areas.",
+    "least": 38.5,
+    "figures": [],
+    "parts": [
+      "dial",
+      "inputMode",
+      "cancel",
+      "ok",
+      "pm",
+      "am"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 7.6,
+      "part": "dialog",
+      "on": ".mtrl-time-picker__title",
+      "variants": [
+        {
+          "name": "dial, 12h, vertical",
+          "attributes": {
+            "type": "dial",
+            "format": "12h",
+            "orientation": "vertical"
+          }
+        },
+        {
+          "name": "dial, 12h, horizontal",
+          "attributes": {
+            "type": "dial",
+            "format": "12h",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "name": "dial, 24h, vertical",
+          "attributes": {
+            "type": "dial",
+            "format": "24h",
+            "orientation": "vertical"
+          }
+        },
+        {
+          "name": "dial, 24h, horizontal",
+          "attributes": {
+            "type": "dial",
+            "format": "24h",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "name": "input, 12h, vertical",
+          "attributes": {
+            "type": "input",
+            "format": "12h",
+            "orientation": "vertical"
+          }
+        },
+        {
+          "name": "input, 12h, horizontal",
+          "attributes": {
+            "type": "input",
+            "format": "12h",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "name": "input, 24h, vertical",
+          "attributes": {
+            "type": "input",
+            "format": "24h",
+            "orientation": "vertical"
+          }
+        },
+        {
+          "name": "input, 24h, horizontal",
+          "attributes": {
+            "type": "input",
+            "format": "24h",
+            "orientation": "horizontal"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** The title has at least 7.6:1 in the baseline theme, light and dark, in dial and input modes, both layouts and both time formats."
+    ]
+  },
+  "app": {
+    "text": "Give the picker a title, a button to open it and somewhere to show the chosen time.",
+    "example": "timepicker:\n  title: Select time\n  value: '14:30'\n  action pick: open",
+    "points": [
+      "Use minTime, maxTime and the minute and second steps to constrain the choices.",
+      "The dial and fields edit a draft. Cancel, Escape and the scrim discard it; OK commits it.",
+      "The input toggle provides a typing alternative to the dial."
+    ]
+  },
+  "issues": [
+    "**Small targets:** In Chromium, the mode toggle is 40 by 40px, the action buttons are 40px tall, and AM and PM are about 39px tall, including their pressable areas. These are below 48px."
+  ]
+}

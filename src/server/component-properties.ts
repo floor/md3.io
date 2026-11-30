@@ -273,6 +273,8 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
   let markup = element!.trim();
   const add = (selector: string | undefined, attribute: string) => {
+    // One named by its id (a tooltip's trigger): its tag, from the code.
+    if (selector?.startsWith('#')) selector = `${new RegExp(`<([a-z-]+)(?=[^>]* id="${selector.slice(1)}")`).exec(markup)?.[1] ?? selector}[id="${selector.slice(1)}"]`;
     const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])*)(?::nth-of-type\((\d+)\))?$/.exec(selector) : null;
     if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
     const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<m-${slug}(?=[\\s>])`);

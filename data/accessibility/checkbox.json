@@ -61,7 +61,7 @@
         "keys": [
           "Enter"
         ],
-        "does": "Leaves it as it is: Enter is the form's.",
+        "does": "Does not change it. In a form, it submits the form.",
         "checks": [
           {
             "from": "box",
@@ -81,7 +81,7 @@
     ]
   },
   "focus": {
-    "text": "The ring is 3px, 2px away from the box. A pointer shows none.",
+    "text": "The ring is 3px, 2px away from the box. A pointer shows no ring.",
     "ring": {
       "part": "box",
       "on": ".mtrl-checkbox__icon",

@@ -361,7 +361,7 @@
     ]
   },
   "targets": {
-    "text": "Each half can be pressed over at least 48 by 48px, whatever its size. The outlines are measured on these buttons.",
+    "text": "Each half can be pressed over at least 48 by 48px, whatever its size. The dashed areas are measured on these buttons.",
     "least": 48,
     "figures": [
       {
@@ -415,6 +415,7 @@
   },
   "issues": [
     "**The open menu has no name**, and is announced as a menu within a menu. A fix is planned.",
-    "**Forced colors:** in Chromium the buttons have no edge, only their text and the chevron. A fix is planned."
+    "**Forced colors:** in Chromium the buttons have no edge, only their text and the chevron. A fix is planned.",
+    "**Tab in the open menu** goes back to the trailing button, where it should go on. A fix is planned."
   ]
 }

@@ -290,7 +290,6 @@
   },
   "issues": [
     "**Row text is repeated in the accessibility tree:** the row's button is named by the headline and described by the supporting text, and those text elements also stay exposed beside the button in the `listitem`.",
-    "**Overline and trailing text are not linked to the row's button:** the button references only the headline (`aria-labelledby`) and supporting text (`aria-describedby`), so `overline` and `trailing` text are omitted when focus lands on the button.",
-    "**Every row is a Tab stop by default:** unless wrapped with `withSingleSelectListbox` in JavaScript (which `<m-list>` does not expose), `Tab` steps through every enabled row instead of entering and leaving the list as one stop, and `Down` and `Up` stop at the ends instead of wrapping."
+    "**Overline and trailing text are not linked to the row's button:** the button references only the headline (`aria-labelledby`) and supporting text (`aria-describedby`), so `overline` and `trailing` text are omitted when focus lands on the button."
   ]
 }
