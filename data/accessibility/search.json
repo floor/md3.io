@@ -606,5 +606,10 @@
       "Name custom trailing actions with `ariaLabel`, including an avatar that can be pressed.",
       "Handle `change` for submissions and `select` for a chosen suggestion."
     ]
-  }
+  },
+  "issues": [
+    "Tab from the clear button or Shift+Tab from the back button leaves the view open after focus moves outside.",
+    "Tab pressed while the view is still opening can move focus outside and then back to the field.",
+    "Space pressed while the view is still opening can go to the query."
+  ]
 }
