@@ -121,7 +121,7 @@
   },
   "display": {
     "contrast": {
-      "least": 4.9,
+      "least": 6.4,
       "part": "compose",
       "on": ".mtrl-fab__icon",
       "variants": [
@@ -164,7 +164,7 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 4.9:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 6.4:1 in every variant."
     ]
   },
   "app": {
