@@ -49,8 +49,9 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the label has at least 8.4:1 in every variant.",
-      "In a right-to-left layout a linear indicator grows from the right.",
-      "With reduced motion, an indeterminate indicator stays still."
+      "**Reduced motion:** with the system's setting, an indeterminate indicator stays still.",
+      "**Text size:** the label is 12px and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Right to left:** a linear indicator grows from the right."
     ]
   },
   "app": {
