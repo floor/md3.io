@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-10-02
+updated: 2026-11-30
 status: published
 ---
 
@@ -209,7 +209,8 @@ wait for hydration. The element is registered in the browser on first mount, nev
 
 Until then, the server's `<m-switch>` has no shadow root. Import the pre-upgrade stylesheet
 once, in the root layout, so each element has its final box from the first paint and nothing
-shifts when it upgrades:
+shifts when it upgrades. To send the shadow roots themselves, import `material/ssr/react` there
+too ([Server rendering](server-rendering.md#the-shadow-root-from-the-server)):
 
 ```tsx
 import type { ReactNode } from 'react';

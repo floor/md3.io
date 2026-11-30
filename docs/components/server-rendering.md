@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-29
+updated: 2026-11-30
 status: published
 ---
 
@@ -114,9 +114,11 @@ first paint and the upgrade.
   runs, not at first paint. It moves nothing when it does.
 - **Size, not behaviour.** Before upgrade an element looks right but does nothing: it ignores
   clicks.
-- **What a person does first is lost.** On a page drawn with declarative shadow DOM, upgrading
-  replaces what is inside an element: focus, typed text and checked boxes are lost. Measured on
-  3.16.13 and 3.17.0-next.2, in Chromium, Firefox and WebKit.
+- **Some of what a person does first is lost.** On a page drawn with declarative shadow DOM, a
+  text field keeps the text typed before its script, and a checkbox, a switch and radio buttons
+  keep what was chosen. Focus is lost, so the next keys go nowhere, and a password is cleared.
+  Checked on 3.17.0-next.6, in Chromium, Firefox and WebKit. A focused destination of a
+  navigation bar or rail keeps its focus.
 - **A form sent before the script has no values** for `material`'s text fields and checkboxes, not
   even their defaults.
 
@@ -171,6 +173,31 @@ framework in the server bootstrap:
 | Vue | `material/ssr/vue` |
 | Svelte | `material/ssr/svelte` |
 | Solid | `material/ssr/solid` |
+
+Importing a bridge acts on the whole server process, not on the file that imports it: once
+loaded, every route it renders has shadow roots, and a route rendered before has none. Import it
+where every request passes.
+
+In Next.js's App Router that is the root layout, in development and in production:
+
+```tsx react
+import type { ReactNode } from 'react';
+import 'material/ssr/react';
+import 'material/styles/base';
+import 'material/elements/preupgrade.css';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+Not in one page, which changes the others only once it has been requested; and not in
+`instrumentation.js`, which has no effect on pages built by `next build`. Checked on Next.js 16
+with 3.17.0-next.6.
 
 Before upgrade, each toolbar item is its own tab stop; after upgrade, the toolbar is one.
 

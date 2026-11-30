@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-05
+updated: 2026-11-30
 status: published
 ---
 
@@ -94,7 +94,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 |-------|------|-------------|
 | `id` | `string` | Unique identifier |
 | `label` | `string` | Label text |
-| `icon` | `string` | Icon markup |
+| `icon` | `string` | Required: icon markup. The element draws no destination for an item without one; the factory throws |
 | `activeIcon` | `string` | Icon markup while active, for a filled variant |
 | `href` | `string` | Renders the destination as a link |
 | `badge` | `string \| number \| boolean` | A large badge with text, or `true` for a dot |
