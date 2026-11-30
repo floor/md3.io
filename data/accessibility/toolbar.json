@@ -61,7 +61,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches the toolbar's active item and then the paired FAB; the arrow keys, Home, and End move between the toolbar's items (inside a text field in the toolbar, those keys stay with the caret). Try it here.",
+    "text": "Tab reaches the toolbar's active item and then the paired FAB; the arrow keys, Home, and End move between the toolbar's items (inside a text field in the toolbar, those keys leave focus in the field). Try it here.",
     "rows": [
       {
         "on": "Page",
@@ -257,7 +257,7 @@
     ]
   },
   "targets": {
-    "text": "Each icon button and the paired FAB can be pressed over at least 48 by 48px: icon buttons draw at 40 by 40px (or inside a 48px collapsed docked bar) with a 48 by 48px target, and the paired FAB is 56 by 56px.",
+    "text": "Each icon button and the paired FAB can be pressed over at least 48 by 48px: icon buttons draw at 40 by 40px with a 48 by 48px target, and the paired FAB is 56 by 56px.",
     "least": 48,
     "figures": [],
     "parts": [

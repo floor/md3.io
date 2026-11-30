@@ -36,7 +36,7 @@
     }
   },
   "keyboard": {
-    "text": "The app bar has no composite keyboard handler of its own: Tab reaches the leading navigation button and each trailing action button in DOM order, and Enter or Space activates the focused button. Try it here.",
+    "text": "Tab reaches the leading navigation button and each trailing action button in DOM order, and Enter or Space activates the focused button. Try it here.",
     "rows": [
       {
         "on": "Page",
@@ -135,7 +135,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. material renders the headline as an `<h1>`, so the screen should not have another (in this page's demo figures it is given `role=\"presentation\"` so the documentation page keeps one level-1 heading). A long headline is cut with an ellipsis visually and stays whole in the tree.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. material renders the headline as an `<h1>` (in this page's demo figures it is given `role=\"presentation\"` so the documentation page keeps one level-1 heading). In small, medium, and large bars, a long headline is cut with an ellipsis visually and stays whole in the tree.",
     "rows": [
       {
         "part": "Bar",
@@ -146,7 +146,7 @@
       {
         "part": "Leading button",
         "role": "button",
-        "name": "Its `aria-label` (falls back to `\"Navigation\"` in the factory)",
+        "name": "Its `aria-label`",
         "state": ""
       },
       {
@@ -225,5 +225,8 @@
       "Pair the leading menu button with `aria-expanded` and `aria-controls` when it opens and closes a navigation drawer or rail.",
       "Keep the `title` concise so it identifies the current screen before single-line truncation."
     ]
-  }
+  },
+  "issues": [
+    "**A long centered headline overflows the bar instead of truncating:** in `type: 'center'`, the absolutely positioned `.mtrl-top-app-bar__headline` has no maximum width, so a long title extends past the leading and trailing buttons."
+  ]
 }
