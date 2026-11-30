@@ -7,6 +7,7 @@ import createIconButton from 'material/components/icon-button';
 import createTooltip from 'material/components/tooltip';
 import { symbols } from '../../shared/icons';
 import { figure, surface } from './surface';
+import { define as defineTooltipElement } from './openers/tooltip';
 
 // Shown, material puts a tooltip on <body>, fixed beside its target. Here each stays in the
 // card, in the flow above its button, without the arrow.
@@ -82,6 +83,7 @@ const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
 };
 
 export const define = (): void => {
+  defineTooltipElement();
   figure('md3-catalog-tooltip-figure', ['icon-button', 'tooltip', 'catalog-tooltips'], (options, scene) => tooltipFigure(options as never, scene.in === 'corner'));
   defineCard();
 };

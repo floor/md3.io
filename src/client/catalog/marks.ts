@@ -8,7 +8,10 @@ const skipped = (node: Element): boolean => {
 };
 // A host that delegates its focus is no stop: the control inside it is.
 const controls = (figure: Element) => inside(figure).filter(node => node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0
-  && !node.shadowRoot?.delegatesFocus && !skipped(node) && node.getBoundingClientRect().width > 0);
+  && !node.shadowRoot?.delegatesFocus && !skipped(node))
+  // A native input that takes no room is its label (a radio).
+  .map(node => !node.getBoundingClientRect().width && (node as HTMLInputElement).labels?.[0] || node)
+  .filter(node => node.getBoundingClientRect().width > 0);
 
 /** How far from its centre a control answers the pointer, in each direction. */
 function pressable(control: HTMLElement): DOMRect {

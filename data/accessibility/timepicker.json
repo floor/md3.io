@@ -161,7 +161,7 @@
     "text": "Open the picker, move around the dial, or switch to typing. Changes stay in a draft until OK.",
     "rows": [
       {
-        "on": "Opener",
+        "on": "Opener button",
         "keys": [
           "Enter",
           "Space"
@@ -409,7 +409,7 @@
         ]
       },
       {
-        "on": "Cancel",
+        "on": "Cancel button",
         "keys": [
           "Enter"
         ],
@@ -427,7 +427,7 @@
         ]
       },
       {
-        "on": "OK",
+        "on": "Confirm button",
         "keys": [
           "Enter"
         ],
@@ -447,7 +447,7 @@
     ]
   },
   "focus": {
-    "text": "The hour selector gets focus first. Tab goes to AM or PM, the dial, the input toggle, Cancel and OK. Each radio group has one Tab stop. In input mode, the named number fields replace the selectors and dial. A focused dial number has a 3px ring, 2px away. The Tab sequence and dial arrow direction are the same in left-to-right and right-to-left text.",
+    "text": "The hour selector gets focus first. Tab reaches the chosen period, the dial, the input toggle, the cancel button and the confirm button. Tab reaches one radio in each group. In input mode, the named number fields replace the selectors and dial. The ring is 3px, 2px away from the dial number. The Tab sequence and dial arrow direction are the same in left-to-right and right-to-left text.",
     "ring": {
       "part": "dial",
       "width": "3px",
@@ -456,7 +456,7 @@
     "figures": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology. A screen reader chooses how to say it.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "Picker",
@@ -474,13 +474,13 @@
         "part": "Period selectors",
         "role": "radiogroup",
         "name": "AM or PM",
-        "state": "The current period is checked; absent in 24-hour mode"
+        "state": "The current period is checked"
       },
       {
         "part": "Dial",
         "role": "listbox",
-        "name": "Hour, Minute or Second",
-        "state": "One selected option; unavailable numbers are disabled"
+        "name": "Hour",
+        "state": "One selected option"
       },
       {
         "part": "Dial number",
@@ -491,13 +491,25 @@
       {
         "part": "Input field",
         "role": "spinbutton",
-        "name": "Hour, Minute or Second",
+        "name": "Hour or Minute",
         "state": "Its current number"
       },
       {
         "part": "Mode toggle",
         "role": "button",
         "name": "Toggle input picker or Toggle dial picker",
+        "state": ""
+      },
+      {
+        "part": "Cancel button",
+        "role": "button",
+        "name": "Its cancelText, Cancel by default",
+        "state": ""
+      },
+      {
+        "part": "Confirm button",
+        "role": "button",
+        "name": "Its confirmText, OK by default",
         "state": ""
       }
     ],
@@ -522,7 +534,7 @@
     ]
   },
   "targets": {
-    "text": "The dial numbers are 48 by 48px. The input toggle and action buttons are 40px tall; AM and PM are about 39px tall, including their pressable areas.",
+    "text": "The dial numbers can be pressed over at least 48 by 48px. The input toggle and action buttons can be pressed over 40px in height; the period buttons over 38.5px in height.",
     "least": 38.5,
     "figures": [],
     "parts": [
@@ -607,7 +619,7 @@
       ]
     },
     "points": [
-      "**Contrast:** The title has at least 7.6:1 in the baseline theme, light and dark, in dial and input modes, both layouts and both time formats."
+      "**Contrast:** in the baseline theme, light and dark, the title has at least 7.6:1 in every variant."
     ]
   },
   "app": {

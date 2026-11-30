@@ -53,7 +53,7 @@
     "text": "Open the sheet, then try its Close button.",
     "rows": [
       {
-        "on": "Opener",
+        "on": "Opener button",
         "keys": [
           "Enter",
           "Space"
@@ -181,7 +181,7 @@
     ]
   },
   "focus": {
-    "text": "A modal sheet focuses its container when opened. Tab reaches Close; closing returns the focus to the opener. The order is the same in both reading directions. A standard sheet leaves the focus where it was. Close has a 3px ring, 2px away.",
+    "text": "A modal sheet focuses its container when opened. Tab reaches the close button; closing returns the focus to the opener. The order is the same in both reading directions. A standard sheet leaves the focus where it was. The ring is 3px, 2px away from the close button.",
     "ring": {
       "part": "close",
       "width": "3px",
@@ -190,19 +190,13 @@
     "figures": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology. A screen reader chooses how to say it.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "Modal sheet",
         "role": "dialog",
-        "name": "Its title, or `ariaLabel` without one",
+        "name": "Its title",
         "state": "Modal; the page behind it is inert"
-      },
-      {
-        "part": "Standard sheet",
-        "role": "complementary",
-        "name": "Its title, or `ariaLabel` without one",
-        "state": "The page stays usable"
       },
       {
         "part": "Headline",
@@ -232,7 +226,7 @@
     ]
   },
   "targets": {
-    "text": "Close is 40 by 40px to the eye, with a pressable area of 48 by 48px.",
+    "text": "The close button is 40 by 40px to the eye. It can be pressed over at least 48 by 48px.",
     "least": 48,
     "figures": [],
     "parts": [
@@ -260,7 +254,7 @@
       ]
     },
     "points": [
-      "**Contrast:** In the baseline theme, the headline and body have at least 8.4:1 in modal and standard sheets, in light and dark."
+      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant."
     ]
   },
   "app": {
@@ -274,6 +268,6 @@
     ]
   },
   "issues": [
-    "**Closed sheets:** The web component can trap Tab on the hidden Close button of a closed modal sheet, including the example on this page. A closed standard sheet and the factory also leave a hidden Tab stop. A fix is planned."
+    "**Closed sheets:** The web component can trap Tab on the hidden close button of a closed modal sheet, including the example on this page. With a closed standard sheet or the factory, Tab reaches a hidden control and then moves on. A fix is planned."
   ]
 }
