@@ -7,10 +7,13 @@
     "name": "date range picker",
     "content": {
       "template": "picker",
-      "surface": "selection-range",
       "label": "Select dates",
       "variant": "modal",
-      "selectionMode": "range"
+      "selectionMode": "range",
+      "value": [
+        "{day+7}",
+        "{day+11}"
+      ]
     }
   },
   "glance": {
@@ -20,9 +23,9 @@
     "name": "date entry",
     "content": {
       "template": "picker",
-      "surface": "variant-modal-input",
       "label": "Select date",
-      "variant": "modal-input"
+      "variant": "modal-input",
+      "value": "{day+7}"
     }
   },
   "groups": [
@@ -38,8 +41,8 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "variant-docked",
-            "variant": "docked"
+            "variant": "docked",
+            "value": "{day+7}"
           }
         },
         {
@@ -47,8 +50,8 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "variant-modal",
-            "variant": "modal"
+            "variant": "modal",
+            "value": "{day+7}"
           }
         },
         {
@@ -57,8 +60,8 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "variant-modal-input",
-            "variant": "modal-input"
+            "variant": "modal-input",
+            "value": "{day+7}"
           }
         }
       ]
@@ -75,8 +78,8 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "selection-single",
-            "variant": "modal"
+            "variant": "modal",
+            "value": "{day+7}"
           }
         },
         {
@@ -84,9 +87,12 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "selection-range",
             "variant": "modal",
-            "selectionMode": "range"
+            "selectionMode": "range",
+            "value": [
+              "{day+7}",
+              "{day+11}"
+            ]
           }
         }
       ]
@@ -104,9 +110,9 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "view-day",
             "variant": "modal",
-            "initialView": "day"
+            "initialView": "day",
+            "value": "{day+7}"
           }
         },
         {
@@ -115,9 +121,9 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "view-month",
             "variant": "modal",
-            "initialView": "month"
+            "initialView": "month",
+            "value": "{day+7}"
           }
         },
         {
@@ -126,9 +132,9 @@
           "content": {
             "template": "picker",
             "label": "Select date",
-            "surface": "view-year",
             "variant": "modal",
-            "initialView": "year"
+            "initialView": "year",
+            "value": "{day+7}"
           }
         }
       ]

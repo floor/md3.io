@@ -365,7 +365,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   tooltip: (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="playground__tooltip">${surfaceOf(slug, surface)}</div>` }; },
   'tooltip-corner': (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${surfaceOf(slug, surface)}</div></div>` }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
-  picker: (slug, settings) => { const { surface, template: _, ...config } = settings as { surface: string; template: string }; return { config, markup: `<md3-catalog-${slug}-${surface} class="property-picker"></md3-catalog-${slug}-${surface}>` }; },
+  picker: (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(config))}"></md3-catalog-${slug}-figure>` }; },
   // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
   'mail-snackbar': slug => { const row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
     return { config: { ...SNACKBAR_PROPERTIES.glance! }, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${surfaceOf(slug, 'glance')}</div>` }; },
@@ -483,6 +483,12 @@ const SHEET_CODE: Record<string, string> = {
 const SIDE_SHEET_CODE = `<div>${[['Floor lamps', true], ['Table lamps', true], ['Pendants', false], ['Under €100', false]].map(([label, checked]) => `<m-checkbox${checked ? ' checked=""' : ''}>${label}</m-checkbox>`).join('')}</div>`;
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
+/** A day ahead in the JSON (`{day+7}`), written when the page is served: the figure and its code have the same one. */
+const withDays = (html: string): string => html.replace(/\{day\+(\d+)\}/g, (_, days: string) => {
+  const day = new Date();
+  day.setDate(day.getDate() + Number(days));
+  return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+});
 /** A component's playground groups from its JSON, validated; a template it names must exist. */
 function playgroundSections(slug: string): PropertySection[] | undefined {
   const file = resolve(OVERVIEW, `${slug}.json`);
@@ -515,13 +521,13 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
   const made: Made = template ? template(slug, value.content!) : { markup: '' };
   // The page's options first in the code and over the template's, which adds what it shows (a sheet's content).
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
-  return renderPlaygrounds({
+  return withDays(renderPlaygrounds({
     id: `playground-${key}`, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
       codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
-  });
+  }));
 }
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
@@ -964,5 +970,5 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   }).join('');
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);
-  return { html: `<div class="property-sections">${note}${html}${issues}</div>`, toc: [...(note ? [{ id: 'property-expressive', title: 'At a glance' }] : []), ...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
+  return { html: withDays(`<div class="property-sections">${note}${html}${issues}</div>`), toc: [...(note ? [{ id: 'property-expressive', title: 'At a glance' }] : []), ...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
 }

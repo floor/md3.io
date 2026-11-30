@@ -152,3 +152,21 @@ describe('an edit in a framework\'s code, as the element (components/playground/
       .toBe('<m-button variant="filled">Save</m-button>');
   });
 });
+
+describe('a picker figure and its code', () => {
+  // The preview once had dates its code did not (the owner, 2026-11-30): both come from the figure's options.
+  test('show the same value', async () => {
+    const { handleRequest } = await import('../server');
+    for (const slug of ['datepicker', 'timepicker']) {
+      const html = await (await handleRequest(new Request(`http://localhost/components/${slug}/`))).text();
+      expect(html).not.toContain('{day+');
+      const blocks = html.split(`<md3-catalog-${slug}-figure `).slice(1);
+      expect(blocks.length).toBeGreaterThan(5);
+      for (const block of blocks) {
+        const options = JSON.parse(/config="([^"]*)"/.exec(block)![1]!.replaceAll('&quot;', '"')) as { value: string | string[] };
+        const code = block.replace(/<[^>]*>/g, '').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
+        for (const value of [options.value].flat()) expect(code, `${slug} ${value}`).toContain(value);
+      }
+    }
+  });
+});
