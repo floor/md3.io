@@ -35,10 +35,15 @@ export function marks(visual: HTMLElement): () => void {
     const base = visual.getBoundingClientRect();
     const drawn: string[] = [];
     for (const figure of visual.querySelectorAll('.marks__value')) {
-      controls(figure).forEach((control, index) => {
+      const all = controls(figure);
+      const tops = all.map(control => control.getBoundingClientRect().top);
+      const stacked = all.length > 1 && Math.max(...tops) - Math.min(...tops) > 24;
+      all.forEach((control, index) => {
         if (visual.dataset.marks === 'focus') {
           const box = control.getBoundingClientRect();
-          drawn.push(`<span class="property-number marks__number" style="left:${box.left - base.left + box.width / 2}px;top:${box.top - base.top - 12}px">${index + 1}</span>`);
+          // Stacked, beside each, where its line starts; in a row, above each.
+          const [left, top] = stacked ? [getComputedStyle(figure).direction === 'rtl' ? box.right - base.left + 24 : box.left - base.left - 24, box.top - base.top + box.height / 2 + 12] : [box.left - base.left + box.width / 2, box.top - base.top - 12];
+          drawn.push(`<span class="property-number marks__number" style="left:${left}px;top:${top}px">${index + 1}</span>`);
         } else {
           const box = pressable(control);
           drawn.push(`<span class="marks__target" style="left:${box.left - base.left}px;top:${box.top - base.top}px;width:${box.width}px;height:${box.height}px"></span>`
