@@ -1,0 +1,180 @@
+{
+  "component": "fab",
+  "figure": {
+    "label": "keyboard",
+    "name": "FAB's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        {
+          "id": "compose",
+          "icon": "edit",
+          "ariaLabel": "Compose"
+        },
+        {
+          "id": "delete",
+          "icon": "delete",
+          "ariaLabel": "Delete",
+          "disabled": true
+        }
+      ]
+    }
+  },
+  "parts": {
+    "compose": {
+      "role": "button",
+      "name": "Compose"
+    },
+    "delete": {
+      "role": "button",
+      "name": "Delete"
+    }
+  },
+  "keyboard": {
+    "text": "An enabled FAB is one Tab stop. Disabled, it leaves the tab order.",
+    "rows": [
+      {
+        "on": "FAB",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Presses the button, keeping the focus on it.",
+        "checks": [
+          {
+            "from": "compose",
+            "press": [
+              "Enter"
+            ],
+            "focus": "compose",
+            "event": "click"
+          },
+          {
+            "from": "compose",
+            "press": [
+              "Space"
+            ],
+            "focus": "compose",
+            "event": "click"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The keyboard focus ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "compose",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "The browser exposes a native button, named by `ariaLabel`.",
+    "rows": [
+      {
+        "part": "FAB",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Disabled FAB",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": "Disabled"
+      }
+    ],
+    "trees": [
+      {
+        "name": "button tree",
+        "root": "compose",
+        "tree": "- button \"Compose\""
+      },
+      {
+        "name": "disabled tree",
+        "root": "delete",
+        "tree": "- button \"Delete\" [disabled]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "The smallest current FAB is 56 by 56px. Its target has the same size.",
+    "least": 56,
+    "figures": [
+      {
+        "name": "Default size",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "default"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 4.9,
+      "part": "compose",
+      "on": ".mtrl-fab__icon",
+      "variants": [
+        {
+          "name": "primary-container",
+          "attributes": {
+            "variant": "primary-container"
+          }
+        },
+        {
+          "name": "secondary-container",
+          "attributes": {
+            "variant": "secondary-container"
+          }
+        },
+        {
+          "name": "tertiary-container",
+          "attributes": {
+            "variant": "tertiary-container"
+          }
+        },
+        {
+          "name": "primary",
+          "attributes": {
+            "variant": "primary"
+          }
+        },
+        {
+          "name": "secondary",
+          "attributes": {
+            "variant": "secondary"
+          }
+        },
+        {
+          "name": "tertiary",
+          "attributes": {
+            "variant": "tertiary"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the icon has at least 4.9:1 in all six color variants."
+    ]
+  },
+  "app": {
+    "text": "Give `ariaLabel` a name that describes the action. Change it when the icon changes.",
+    "example": "fab:\n  icon: addIcon\n  ariaLabel: Create new item\n  on click: createItem()",
+    "points": [
+      "A fixed FAB covers the content beneath it. Leave space at the end of a scrolling view so it does not hide another action."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, all six color variants have no visible edge against the page: their backgrounds match it, their borders are 0px, and their shadows disappear. A fix is planned."
+  ]
+}

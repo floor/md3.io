@@ -114,11 +114,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- A native `<button>`, named only by `ariaLabel`. When the icon changes, change the label with
-  it.
-- `Tab` focuses it; `Space` and `Enter` activate it. Disabled, it leaves the tab order.
-- Focus shows as a 2dp `outline` ring, 2dp from the edge.
-- A fixed FAB covers the content under it: leave room at the end of a scrolling view.
+<!-- accessibility -->
 
 ## Styling
 

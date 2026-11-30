@@ -1,0 +1,620 @@
+{
+  "component": "button-group",
+  "figure": {
+    "label": "keyboard",
+    "name": "button group's keyboard",
+    "content": {
+      "template": "element-column",
+      "elements": [
+        {
+          "id": "period",
+          "kind": "connected",
+          "selection": "single",
+          "required": true,
+          "variant": "tonal",
+          "ariaLabel": "Period",
+          "buttons": [
+            {
+              "text": "Day",
+              "value": "day",
+              "selected": true
+            },
+            {
+              "text": "Week",
+              "value": "week"
+            }
+          ]
+        },
+        {
+          "id": "formatting",
+          "kind": "standard",
+          "selection": "multi",
+          "variant": "outlined",
+          "ariaLabel": "Formatting",
+          "buttons": [
+            {
+              "text": "Bold",
+              "value": "bold"
+            },
+            {
+              "text": "Italic",
+              "value": "italic"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "period": {
+      "role": "group",
+      "name": "Period"
+    },
+    "formatting": {
+      "role": "group",
+      "name": "Formatting"
+    },
+    "day": {
+      "role": "button",
+      "name": "Day"
+    },
+    "week": {
+      "role": "button",
+      "name": "Week"
+    },
+    "bold": {
+      "role": "button",
+      "name": "Bold"
+    },
+    "italic": {
+      "role": "button",
+      "name": "Italic"
+    },
+    "selectedWeek": {
+      "role": "button",
+      "name": "Week",
+      "reach": {
+        "from": "week",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "selectedBold": {
+      "role": "button",
+      "name": "Bold",
+      "reach": {
+        "from": "bold",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "both": {
+      "role": "button",
+      "name": "Italic",
+      "reach": {
+        "from": "bold",
+        "press": [
+          "Space",
+          "Tab",
+          "Space"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Each button is a Tab stop. Try a single choice and a group where several choices can stay selected.",
+    "rows": [
+      {
+        "on": "Buttons",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to the next or the previous button, including across groups.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "Tab"
+            ],
+            "focus": "week"
+          },
+          {
+            "from": "week",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "day"
+          },
+          {
+            "from": "week",
+            "press": [
+              "Tab"
+            ],
+            "focus": "bold"
+          }
+        ]
+      },
+      {
+        "on": "Buttons",
+        "keys": [
+          "Left",
+          "Right",
+          "Up",
+          "Down"
+        ],
+        "does": "Leaves focus on the same button. The group adds no arrow-key navigation.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "day"
+          },
+          {
+            "from": "day",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "day"
+          },
+          {
+            "from": "day",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "day"
+          },
+          {
+            "from": "day",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "day"
+          }
+        ]
+      },
+      {
+        "on": "Single-choice button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects it and clears the other choice.",
+        "checks": [
+          {
+            "from": "week",
+            "press": [
+              "Enter"
+            ],
+            "focus": "week",
+            "event": "change",
+            "states": [
+              {
+                "part": "week",
+                "of": "aria-pressed",
+                "is": "true"
+              },
+              {
+                "part": "day",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "week",
+            "press": [
+              "Space"
+            ],
+            "focus": "week",
+            "event": "change",
+            "states": [
+              {
+                "part": "week",
+                "of": "aria-pressed",
+                "is": "true"
+              },
+              {
+                "part": "day",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Last selected button, with required",
+        "keys": [
+          "Space"
+        ],
+        "does": "Keeps the required choice selected.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "Space"
+            ],
+            "focus": "day",
+            "states": [
+              {
+                "part": "day",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Multiple-choice button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects or clears it without clearing the other buttons.",
+        "checks": [
+          {
+            "from": "bold",
+            "press": [
+              "Enter"
+            ],
+            "focus": "bold",
+            "event": "change",
+            "states": [
+              {
+                "part": "bold",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "bold",
+            "press": [
+              "Space"
+            ],
+            "focus": "bold",
+            "event": "change",
+            "states": [
+              {
+                "part": "bold",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "bold",
+            "press": [
+              "Space",
+              "Space"
+            ],
+            "states": [
+              {
+                "part": "bold",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "bold",
+            "press": [
+              "Space",
+              "Tab",
+              "Space"
+            ],
+            "states": [
+              {
+                "part": "bold",
+                "of": "aria-pressed",
+                "is": "true"
+              },
+              {
+                "part": "italic",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Focus follows the buttons' order in both reading directions. The group itself is not a stop. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "day",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {
+          "elements": [
+            {
+              "id": "period",
+              "kind": "connected",
+              "selection": "single",
+              "required": true,
+              "variant": "tonal",
+              "ariaLabel": "Period",
+              "buttons": [
+                {
+                  "text": "Day",
+                  "value": "day",
+                  "selected": true
+                },
+                {
+                  "text": "Week",
+                  "value": "week"
+                }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {
+          "elements": [
+            {
+              "id": "period",
+              "kind": "connected",
+              "selection": "single",
+              "required": true,
+              "variant": "tonal",
+              "ariaLabel": "Period",
+              "buttons": [
+                {
+                  "text": "Day",
+                  "value": "day",
+                  "selected": true
+                },
+                {
+                  "text": "Week",
+                  "value": "week"
+                }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser exposes for the groups and their native buttons. Pressed follows selection, including when the app changes the value.",
+    "rows": [
+      {
+        "part": "Group",
+        "role": "group",
+        "name": "`ariaLabel`, or Button group by default",
+        "state": ""
+      },
+      {
+        "part": "Selection button",
+        "role": "button",
+        "name": "Its text, or `ariaLabel`",
+        "state": "Pressed or not pressed; disabled when disabled"
+      }
+    ],
+    "trees": [
+      {
+        "name": "single-choice tree",
+        "root": "period",
+        "tree": "- group \"Period\":\n  - button \"Day\" [pressed]\n  - button \"Week\""
+      },
+      {
+        "name": "changed choice tree",
+        "root": "period",
+        "after": "selectedWeek",
+        "tree": "- group \"Period\":\n  - button \"Day\"\n  - button \"Week\" [pressed]"
+      },
+      {
+        "name": "multiple-choice tree",
+        "root": "formatting",
+        "tree": "- group \"Formatting\":\n  - button \"Bold\"\n  - button \"Italic\""
+      },
+      {
+        "name": "two selected tree",
+        "root": "formatting",
+        "after": "both",
+        "tree": "- group \"Formatting\":\n  - button \"Bold\" [pressed]\n  - button \"Italic\" [pressed]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "The extra-small and compact buttons can be pressed over at least 48 by 48px, beyond their 32px visible height. Both standard and connected groups keep that height for the target.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Standard extra small",
+        "set": {
+          "elements": [
+            {
+              "id": "period",
+              "kind": "standard",
+              "selection": "single",
+              "required": true,
+              "variant": "tonal",
+              "ariaLabel": "Period",
+              "buttons": [
+                {
+                  "text": "Day",
+                  "value": "day",
+                  "selected": true
+                },
+                {
+                  "text": "Week",
+                  "value": "week"
+                }
+              ],
+              "size": "xs"
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Connected extra small",
+        "set": {
+          "elements": [
+            {
+              "id": "period",
+              "kind": "connected",
+              "selection": "single",
+              "required": true,
+              "variant": "tonal",
+              "ariaLabel": "Period",
+              "buttons": [
+                {
+                  "text": "Day",
+                  "value": "day",
+                  "selected": true
+                },
+                {
+                  "text": "Week",
+                  "value": "week"
+                }
+              ],
+              "size": "xs"
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Connected compact small",
+        "set": {
+          "elements": [
+            {
+              "id": "period",
+              "kind": "connected",
+              "selection": "single",
+              "required": true,
+              "variant": "tonal",
+              "ariaLabel": "Period",
+              "buttons": [
+                {
+                  "text": "Day",
+                  "value": "day",
+                  "selected": true
+                },
+                {
+                  "text": "Week",
+                  "value": "week"
+                }
+              ],
+              "size": "s",
+              "density": "compact"
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "part": "week",
+      "least": 5.8,
+      "variants": [
+        {
+          "name": "filled unselected",
+          "attributes": {
+            "variant": "filled",
+            "value": "day"
+          }
+        },
+        {
+          "name": "tonal unselected",
+          "attributes": {
+            "variant": "tonal",
+            "value": "day"
+          }
+        },
+        {
+          "name": "outlined unselected",
+          "attributes": {
+            "variant": "outlined",
+            "value": "day"
+          }
+        },
+        {
+          "name": "elevated unselected",
+          "attributes": {
+            "variant": "elevated",
+            "value": "day"
+          }
+        },
+        {
+          "name": "text unselected",
+          "attributes": {
+            "variant": "text",
+            "value": "day"
+          }
+        },
+        {
+          "name": "filled selected",
+          "attributes": {
+            "variant": "filled",
+            "value": "week"
+          }
+        },
+        {
+          "name": "tonal selected",
+          "attributes": {
+            "variant": "tonal",
+            "value": "week"
+          }
+        },
+        {
+          "name": "outlined selected",
+          "attributes": {
+            "variant": "outlined",
+            "value": "week"
+          }
+        },
+        {
+          "name": "elevated selected",
+          "attributes": {
+            "variant": "elevated",
+            "value": "week"
+          }
+        },
+        {
+          "name": "text selected",
+          "attributes": {
+            "variant": "text",
+            "value": "week"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the labels have at least 5.8:1 in all five variants, selected or not selected."
+    ]
+  },
+  "app": {
+    "text": "Name the group for the choices it holds, and each button for its action.",
+    "example": "button-group:\n  kind: connected\n  selection: single\n  required: true\n  variant: tonal\n  ariaLabel: Period\n  buttons:\n    - { text: Day, value: day, selected: true }\n    - { text: Week, value: week }\n    - { text: Month, value: month }",
+    "points": [
+      "Give icon-only buttons `ariaLabel`. Missing names do not raise a warning.",
+      "Use `selection` for choices and `required` when one choice must stay selected. Let the group keep `aria-pressed` in step with selection.",
+      "A plain action group uses `selection: none`; its buttons still take Tab, Enter and Space."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, the connected group’s filled, tonal, elevated and text buttons have no visible edge against the page, selected or not selected. Outlined keeps a 1px border. A fix is planned."
+  ]
+}
