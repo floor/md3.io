@@ -153,7 +153,10 @@ const libraryFacts = (): Record<string, string> => {
   // material's per-component measurement (src/server/material-sizes.ts): the Bundle size guide.
   const measured = materialSizes(libraryVersion());
   const row = (name: string) => measured.rows.find(entry => entry.name === name)!;
-  return facts = { version: libraryVersion(), sizes, stylesheet: String(Math.round(Number(stylesheet))),
+  // The home page's three figures, as sizes.ts has them: the components shown, the core, and the least one adds.
+  const shown = measured.rows.filter(entry => entry.slug);
+  const kb = (cell: string) => Math.abs(Number.parseFloat(cell));
+  return facts = { version: libraryVersion(), sizes, count: String(shown.length), core: kb(row('core').gzip).toFixed(1), least: Math.min(...shown.map(entry => kb(entry.vsCore))).toFixed(1), stylesheet: String(Math.round(Number(stylesheet))),
     sizeTable: sizeTableMarkdown(libraryVersion()), sizeCommit: measured.commit, sizeDate: measured.date,
     sizeCore: row('core').gzip, sizeAll: row('all').gzip, sizeButton: row('button').gzip, sizeButtonCore: row('button').vsCore, sizeCount: String(measured.rows.filter(entry => entry.name !== 'core' && entry.name !== 'all').length) };
 };

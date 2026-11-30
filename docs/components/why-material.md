@@ -12,83 +12,21 @@ components, plain JavaScript factories, web components, and framework bindings. 
 sets out what it ships, what a page downloads, and the limits to check before choosing it.
 See [Getting started](getting-started.md) for installation.
 
+- **Material 3 Expressive, today.** Google's latest Material Design, built for the web: the new
+  shapes, motion and components, in {{material.count}} components.
+- **One library, every stack.** Plain JavaScript factories, web components, and React, Vue, Svelte
+  and Solid components, with server rendering. In TypeScript.
+- **Small by design.** Tree-shakable, with zero runtime dependencies: a {{material.core}} KB core, then
+  each component adds from {{material.least}} KB gzip. [See every size](bundle-size.md)
+
 ## Material 3 and Expressive coverage
 
 Google describes [M3 Expressive as an evolution of Material 3](https://m3.material.io/blog/building-with-m3-expressive),
 with new and updated components, spring motion, and changes to shape, colour and typography.
 It does not replace every baseline component. `material` combines baseline components with
-Expressive controls and styling; the table below describes its shipped scope, rather than
-claiming that every option in the design guidelines is implemented.
-
-These are the library's **37 components**, grouped as in the [component catalogue](/components/).
-Each link opens the reference for that component's options and limitations.
-
-### Actions
-
-| Component | What ships |
-|-----------|------------|
-| [Buttons](button.md) | Filled, tonal, elevated, outlined and text; Expressive sizes and round or square shapes. |
-| [Icon buttons](icon-button.md) | Standard, filled, tonal and outlined; toggles, Expressive sizes, shapes and widths. |
-| [Button groups](button-group.md) | Standard and connected groups, with selection and shape changes. |
-| [Split buttons](split-button.md) | A main action paired with a menu action. |
-| [FABs](fab.md) | Floating primary actions, size and colour variants. |
-| [Extended FABs](extended-fab.md) | A labelled floating action, with size variants and extension or collapse. |
-| [FAB menu](fab-menu.md) | Related actions opened from a FAB; rendered in the browser, not by the SSR renderer. |
-
-### Selection & input
-
-| Component | What ships |
-|-----------|------------|
-| [Checkbox](checkbox.md) | Selected, unselected, indeterminate and error states. |
-| [Switch](switch.md) | On/off state, optional icons and form participation. |
-| [Radio button](radios.md) | Mutually exclusive choices with keyboard navigation. |
-| [Chips](chips.md) | Assist, filter, input and suggestion chips. |
-| [Sliders](slider.md) | Standard, centred and range sliders, discrete steps and Expressive sizes. |
-| [Text fields](text-field.md) | Filled and outlined fields, multiline input, labels, affixes and validation. |
-| [Select](select.md) | A field with a menu of options. |
-| [Search](search.md) | A search bar and a docked or full-screen search view. |
-| [Date pickers](datepicker.md) | Docked and modal pickers, typed input, full-screen and range selection. |
-| [Time pickers](timepicker.md) | Clock dial or keyboard input in a modal. |
-
-### Navigation
-
-| Component | What ships |
-|-----------|------------|
-| [Navigation rail](navigation-rail.md) | Expressive collapsed and expanded rails. |
-| [Navigation bar](navigation-bar.md) | Destinations with labels below or beside icons, badges and hiding on scroll. |
-| [Navigation drawer](navigation-drawer.md) | Baseline standard and modal navigation drawers. |
-| [Tabs](tabs.md) | Primary and secondary tabs with keyboard navigation. |
-| [Menus](menu.md) | Baseline and Expressive vertical menus. |
-| [App bars](app-bar.md) | Small, centre-aligned, medium and large bars; medium and large compress on scroll. |
-| [Toolbars](toolbar.md) | Expressive docked and floating toolbars, horizontal or vertical layouts, colour variants and scroll behavior. |
-
-Google's [toolbar overview](https://m3.material.io/components/toolbars/overview) recommends the
-docked toolbar in place of the bottom app bar. Docked toolbars now support scroll collapse with
-`scrollBehavior: 'collapse'`. **Floating-toolbar collapse is not done yet:** floating toolbars
-can hide on scroll with `scrollBehavior: 'exit'`, but `'collapse'` has no effect on them; it does
-not turn a floating toolbar into a smaller control or FAB.
-
-### Containment
-
-| Component | What ships |
-|-----------|------------|
-| [Cards](card.md) | Elevated, filled and outlined cards. |
-| [Lists](list.md) | Rows with leading and trailing content, supporting text and selection. |
-| [Carousel](carousel.md) | Multi-browse, uncontained, hero, centre-aligned hero and full-screen layouts. |
-| [Divider](divider.md) | Horizontal and vertical separators, including inset variants. |
-| [Dialogs](dialog.md) | Modal decisions and short tasks, with focus management. |
-| [Bottom sheets](bottom-sheet.md) | Standard and modal sheets anchored to the bottom. |
-| [Side sheets](side-sheet.md) | Standard and modal sheets at the side. |
-
-### Communication
-
-| Component | What ships |
-|-----------|------------|
-| [Badges](badge.md) | A dot or a short count/status label. |
-| [Progress indicators](progress.md) | Linear and circular, determinate and indeterminate, flat and Expressive wavy indicators. |
-| [Loading indicator](loading-indicator.md) | The Expressive morphing-shape indicator for short waits. |
-| [Snackbar](snackbar.md) | A brief message with an optional action. |
-| [Tooltips](tooltip.md) | Hover and focus descriptions, placement and timing; plain and rich colour variants. |
+Expressive controls and styling, without claiming every option of the design guidelines: the
+[component catalogue](/components/) has all {{material.count}} components, and each page its options,
+limits and known issues.
 
 The colour roles, shape tokens and motion are shared across these components. See
 [Theming](theming.md) for customisation and [Architecture](architecture.md) for how the same
@@ -104,8 +42,7 @@ package when this site is built, so it follows each release.
 
 {{material.sizes}}
 
-The full stylesheet is **about {{material.stylesheet}} kB gzip**, against a **63.75 kB** gzip
-[CI budget](https://github.com/floor/material/blob/v{{material.version}}/scripts/budgets.ts#L33).
+The full stylesheet is **about {{material.stylesheet}} kB gzip**.
 The [release changelog](https://github.com/floor/material/blob/v{{material.version}}/CHANGELOG.md)
 records the underlying package measurements.
 
