@@ -414,7 +414,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 5.8:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 5.8:1 in every variant.",
+      "**Reduced motion:** the selected icon’s color still fades with the system’s setting.",
+      "**Text size:** the icons keep their size when the page’s base text size increases. Zoom enlarges the whole button.",
+      "**Right to left:** the buttons follow the reading direction; their Tab order stays the same."
     ]
   },
   "app": {

@@ -264,8 +264,9 @@
   "display": {
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the label has at least 13.1:1 in every variant.",
-      "**Focus:** keyboard focus adds a state layer at 0.10 opacity.",
-      "**Right to left:** the handle starts on the right and moves left when checked."
+      "**Reduced motion:** the handle changes position without a slide.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the track moves to the left of the label; its handle starts on the right and moves left when checked."
     ],
     "contrast": {
       "least": 13.1,
