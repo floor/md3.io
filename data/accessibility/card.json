@@ -1,0 +1,110 @@
+{
+  "component": "card",
+  "figure": {
+    "label": "keyboard",
+    "name": "card's keyboard",
+    "content": {
+      "template": "element",
+      "variant": "outlined",
+      "clickable": true,
+      "header": { "title": "Unsaved changes" },
+      "content": { "text": "Your edits have not been published yet." }
+    }
+  },
+  "parts": {
+    "card": {
+      "role": "button",
+      "name": "Unsaved changes"
+    }
+  },
+  "keyboard": {
+    "text": "Tab skips a card. `clickable` makes it one stop, and Enter and Space press it. `interactive` adds no stop. With `promoteChildActions`, a clickable card that has an action is not a stop either: Tab goes to the action.",
+    "rows": [
+      {
+        "on": "Card",
+        "keys": ["Enter", "Space"],
+        "does": "Presses it.",
+        "checks": [
+          {
+            "from": "card",
+            "press": ["Enter"],
+            "event": "click",
+            "focus": "card"
+          },
+          {
+            "from": "card",
+            "press": ["Space"],
+            "event": "click",
+            "focus": "card"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The ring is 3px, 2px away from the card.",
+    "ring": {
+      "part": "card",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. A card with a title is an article of that name, and with no name it has no role. The title is a heading and a subtitle is a paragraph. The header and the body have no role of their own. Actions are a group of buttons. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Card",
+        "role": "button",
+        "name": "Its title, or `aria.label`",
+        "state": "Disabled, with `disabled`"
+      }
+    ],
+    "trees": [
+      {
+        "name": "tree",
+        "root": "card",
+        "tree": "- button \"Unsaved changes\":\n  - heading \"Unsaved changes\" [level=3]\n  - text: Your edits have not been published yet."
+      }
+    ]
+  },
+  "targets": {
+    "text": "The actions can be pressed over at least 48px. The outlines are measured on this card.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "With actions",
+        "set": {
+          "clickable": false,
+          "buttons": [
+            { "text": "Explore", "variant": "text" },
+            { "text": "Save", "variant": "tonal" }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 9.4,
+      "part": "card",
+      "on": ".mtrl-card__header-title",
+      "variants": ["elevated", "filled", "outlined"]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the title has at least 9.4:1 in every variant.",
+      "**Text size:** the title is 22px. Doubling the page's root font size leaves it at 22px."
+    ]
+  },
+  "app": {
+    "text": "Give the card a title. Make the whole card the action only when it holds no other control.",
+    "example": "card:\n  variant: outlined\n  clickable: true\n  header: { title: Unsaved changes }\n  content: { text: Your edits have not been published yet. }",
+    "points": [
+      "Leave actions out of a clickable card, or set `promoteChildActions` so the card is an article and Tab stops on the actions.",
+      "`interactive` is the hover and the press, and Tab still skips the card.",
+      "`aria.label` names the card instead of the title.",
+      "`draggable` does not set `aria-grabbed`. `makeDraggable()` sets it false until a drag starts."
+    ]
+  }
+}
