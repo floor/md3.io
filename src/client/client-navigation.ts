@@ -237,15 +237,11 @@ function land(target: HTMLElement) {
   landing?.abort();
   const { signal } = landing = new AbortController();
   const stop = () => landing?.signal === signal && landing.abort();
-  // Each frame: a page that shrinks and grows back between two frames moves its scroll, and no size changes.
-  let top = NaN;
+  // Each frame: a page can shrink and grow back between two, or grow under an anchor it was too short to reach.
   const stay = () => {
     if (signal.aborted) return;
     if (!target.isConnected) { stop(); return; }
-    if (target.getBoundingClientRect().top !== top) {
-      target.scrollIntoView({ behavior: 'instant' });
-      top = target.getBoundingClientRect().top;
-    }
+    target.scrollIntoView({ behavior: 'instant' });
     requestAnimationFrame(stay);
   };
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) addEventListener(type, stop, { passive: true, capture: true, signal });
