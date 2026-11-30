@@ -286,7 +286,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* The list's column is declared, not taken by the list: it comes last in the page, and the content
    would first be laid out without it, then move. */
 @media (min-width: 1200px) {
-  .component-tab-page:not(.specs-tab-page) > .component-overview { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
+  .component-tab-page:not(.specs-tab-page) > .component-overview:has(> .doc-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
 }
 .component-overview__toc { margin: 32px 0 0; }
 /* On a component's tabs the list starts 64px below the content's top (the owner, 2026-11-28). */
@@ -339,7 +339,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* A component's tabs stay in reach, as on m3.material.io: the bar sticks under the header,
    and once stuck it narrows to the body's width with a shadow (site-content.ts marks it). */
 /* A section reached from On this page lands below the stuck tabs. */
-:is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground { scroll-margin-top: calc(var(--header-height) + 96px); }
+:is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground, #property-expressive { scroll-margin-top: calc(var(--header-height) + 96px); }
 /* A tab's body is at least the window's height, so a short tab (Accessibility) still lets the
    bar stay at the top after a switch. */
 :is(.component-page, .component-tab-page) > .component-overview { min-height: calc(100dvh - var(--header-height)); }
@@ -419,5 +419,6 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 :root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
 /* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
 .page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }
+
 /* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
 [data-landed]:focus { outline: none; }

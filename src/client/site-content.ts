@@ -62,43 +62,79 @@ registerPage('site-content', (content, life) => {
   }
   const docToc = content.querySelector('.doc-toc');
   if (docToc) {
+    const links = [...docToc.querySelectorAll<HTMLAnchorElement>('a')];
+    const targetOf = (link: HTMLAnchorElement) => link.hasAttribute('data-page-top')
+      ? content.querySelector<HTMLElement>('h1') : document.getElementById(decodeURIComponent(link.hash.slice(1)));
     const tocHidden = matchMedia('(width < 1200px)');
     life.events(tocHidden).addEventListener('change', () => {
       const focused = currentFocus();
       if (!tocHidden.matches || !(focused instanceof HTMLAnchorElement) || !docToc.contains(focused)) return;
-      const id = focused.getAttribute('href')?.slice(1) ?? '';
-      const target = document.getElementById(id) ?? document.getElementById('content');
-      if (target && !target.hasAttribute('tabindex')) target.tabIndex = -1;
-      target?.focus();
+      const target = targetOf(focused);
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.dataset.landed = '';
+        target.focus({ preventScroll: true });
+      }
     });
 
-    // The section being read is marked in the list: the last heading that has
-    // reached the top fifth of the window, or the last one at the page's end.
-    const links = [...docToc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
     let frame = 0;
+    let clicked: HTMLAnchorElement | undefined;
+    let readerUntil = 0;
+    let lastScroll = scrollY;
     const markCurrent = () => {
       frame = 0;
       const shown = links.filter(link => link.getClientRects().length);
-      const line = innerHeight / 5;
       let current: HTMLAnchorElement | undefined = shown[0];
-      for (const link of shown) {
-        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-        if (heading && heading.getBoundingClientRect().top <= line) current = link;
+      // Each heading's own margin is its landing line, including the different margins in Docs.
+      for (const link of shown.slice(1)) {
+        const heading = targetOf(link);
+        if (heading?.getClientRects().length && heading.getBoundingClientRect().top <= (parseFloat(getComputedStyle(heading).scrollMarginTop) || 0) + 2) current = link;
       }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = shown.at(-1);
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = shown.at(-1);
+      // A bottom-clamped destination can never reach its margin. Keep the entry the reader chose
+      // until the reader actually scrolls; the landing itself and layout shifts do not release it.
+      if (clicked && shown.includes(clicked)) current = clicked;
       for (const link of links) {
-        if (link === current) link.setAttribute('aria-current', 'location');
+        if (link === current) { if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location'); }
         else link.removeAttribute('aria-current');
       }
     };
     const schedule = () => { frame ||= requestAnimationFrame(markCurrent); };
-    life.events(window).addEventListener('scroll', schedule, { passive: true });
+    life.events(docToc).addEventListener('click', event => {
+      const mouse = event as MouseEvent;
+      if (mouse.button !== 0 || mouse.metaKey || mouse.ctrlKey || mouse.altKey || mouse.shiftKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a');
+      if (!link || !links.includes(link)) return;
+      clicked = link;
+      readerUntil = 0;
+      schedule();
+    });
+    const readerIntent = () => { readerUntil = performance.now() + 500; };
+    for (const type of ['wheel', 'touchmove']) life.events(window).addEventListener(type, readerIntent, { passive: true });
+    life.events(window).addEventListener('pointerdown', event => {
+      // Prose and control clicks may resize the page; only a scrollbar press means scrolling.
+      if (event.target === root && event.clientX >= root.clientWidth) readerUntil = Infinity;
+    });
+    life.events(window).addEventListener('pointerup', () => { if (readerUntil === Infinity) readerIntent(); });
+    life.events(window).addEventListener('keydown', event => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) readerIntent();
+    });
+    life.events(window).addEventListener('scroll', () => {
+      if (performance.now() <= readerUntil && scrollY !== lastScroll) clicked = undefined;
+      lastScroll = scrollY;
+      schedule();
+    }, { passive: true });
+    life.events(window).addEventListener('popstate', () => {
+      // Fragment clicks also emit popstate. Only a different history destination releases the choice.
+      if (clicked?.hash !== location.hash) clicked = undefined;
+      schedule();
+    });
     life.events(window).addEventListener('resize', schedule);
     life.add(() => cancelAnimationFrame(frame));
-    // A framework switch changes which headings are shown.
-    const observer = new MutationObserver(schedule);
+    // Framework changes and figures taking their final size change which heading has reached its margin.
+    const observer = life.observer(new MutationObserver(schedule));
     observer.observe(root, { attributes: true, attributeFilter: ['data-framework'] });
-    life.add(() => observer.disconnect());
+    life.observer(new ResizeObserver(schedule)).observe(content);
     markCurrent();
   }
 
