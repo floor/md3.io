@@ -281,7 +281,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 6.4:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 6.4:1 in every variant.",
+      "**Reduced motion:** the hover shadow still fades with the system’s setting.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the leading icon moves to the right of the label."
     ]
   },
   "app": {
@@ -294,6 +297,7 @@
     ]
   },
   "issues": [
-    "**Forced colors:** in Chromium, all six color variants have no visible edge against the page: their backgrounds match it, their borders are 0px, and their shadows disappear. A fix is planned."
+    "**Forced colors:** in Chromium, all six color variants have no visible edge against the page: their backgrounds match it, their borders are 0px, and their shadows disappear. A fix is planned.",
+    "**Reduced motion:** in Chromium, the hover shadow still animates for 300ms with the system’s setting."
   ]
 }
