@@ -63,7 +63,7 @@ const itemsControl = {
 };
 
 export const buttonGroupComponent = {
-  group: 'Actions', name: 'Button group', factory: 'createButtonGroup', variable: 'buttonGroup',
+  group: 'Actions', name: 'Button groups', factory: 'createButtonGroup', variable: 'buttonGroup',
   description: 'Bring related actions together. Explore connected shapes and single or multiple selection.',
   summary: 'Related actions. Shared shapes. Flexible selection.',
   styles: ['progress', 'button', 'icon-button', 'button-group'],

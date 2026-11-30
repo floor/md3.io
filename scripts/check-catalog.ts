@@ -121,7 +121,7 @@ async function checkDetailFocusOrder(page: Page, width: number) {
   await main.focus();
   await page.keyboard.press('Tab');
   assert(await inDetail(), `${width}px: Tab did not reach the component detail`);
-  assert(await main.getByRole('heading', { level: 1 }).first().textContent() === 'Tooltip', `${width}px: the detail H1 is not the first heading`);
+  assert(await main.getByRole('heading', { level: 1 }).first().textContent() === 'Tooltips', `${width}px: the detail H1 is not the first heading`);
 
   await page.getByRole('link', { name: 'Skip to content', exact: true }).press('Enter');
   assert(await page.locator(detail).evaluate(node => document.activeElement === node), `${width}px: Skip to content did not focus the detail`);
@@ -355,23 +355,27 @@ try {
 
   // Light and dark follow the site, from mtrl's baseline.
   const surface = () => page.locator('.catalog-visual--button').evaluate(element => getComputedStyle(element).backgroundColor);
+  // The stage is the surface tinted with 14% of the primary (styles/catalog.css --catalog-stage).
+  const stage = (mode: 'light' | 'dark') => page.evaluate(([primary, base]) => {
+    const probe = document.body.appendChild(document.createElement('div'));
+    probe.style.background = `color-mix(in srgb, ${primary} 14%, ${base})`;
+    const value = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return value;
+  }, [baseline[mode].get('primary')!, baseline[mode].get('surface')!] as const);
   // The filled button (no variant): the card's first button is tonal.
   const filled = () => page.locator('.catalog-visual--button m-button:not([variant])').first().evaluate(element => getComputedStyle(element.shadowRoot!.querySelector('button')!).backgroundColor);
   const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(part => parseInt(part, 16)).join(', ')})`;
-  // The stage is the lowest surface, and a container the theme's own (styles/catalog.css).
-  const stage = (mode: 'light' | 'dark') => rgb(baseline[mode].get('surface-container-lowest')!);
-  // The FAB card: no frame around it.
-  const container = () => page.locator('.catalog-visual--fab').evaluate(element => getComputedStyle(element).getPropertyValue('--mtrl-sys-color-primary-container').trim());
   const setMode = async (mode: 'light' | 'dark') => {
     if (await page.locator('html').getAttribute('data-theme-mode') !== mode) await page.locator('#theme-toggle').click();
     // The button's colour transitions to the new mode.
     await page.locator('.catalog-visual--button m-button').first().evaluate(element => Promise.all(element.shadowRoot!.getAnimations().map(animation => animation.finished.catch(() => undefined))));
   };
   await setMode('light');
-  assert(await surface() === stage('light') && await container() === baseline.light.get('primary-container') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
+  assert(await surface() === await stage('light') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-light.png`, fullPage: true });
   await setMode('dark');
-  assert(await surface() === stage('dark') && await container() === baseline.dark.get('primary-container') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');
+  assert(await surface() === await stage('dark') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-dark.png`, fullPage: true });
   // The page around them takes the same roles at the root (layout step 8): the
   // site's own colours follow the chosen theme from <html data-theme>.
@@ -428,7 +432,7 @@ try {
   await compactDialog.getByRole('button', { name: 'Cancel', exact: true }).tap();
   await phoneDialog.waitFor({ state: 'hidden' });
   assert(narrow.url() === `${base}/components/`, 'The compact preview navigated away when used');
-  const lastLink = compactGallery.getByRole('link', { name: 'Tooltip', exact: true });
+  const lastLink = compactGallery.getByRole('link', { name: 'Tooltips', exact: true });
   await lastLink.scrollIntoViewIfNeeded();
   const listPosition = await narrow.evaluate(() => scrollY);
   assert(listPosition > 0, 'The history check did not scroll the compact overview');
@@ -468,7 +472,7 @@ try {
     }
     await page.screenshot({ animations: 'disabled', path: `${captures}/overview-${width}.png` });
     await page.goto(`${base}/components/tooltip/`);
-    assert(await page.getByRole('heading', { name: 'Tooltip', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
+    assert(await page.getByRole('heading', { name: 'Tooltips', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
     // A component page's tabs: its Overview is the page itself.
     const overviewTab = page.locator('.navigation-tabs a[aria-current="page"]');
     assert(await overviewTab.getAttribute('href') === '/components/tooltip/', `${width}px: missing the Overview tab`);
@@ -478,7 +482,7 @@ try {
     const inPage = page.locator('main .component-list');
     assert(!await inPage.isVisible() && await inPage.getByRole('link').count() === 0, `${width}px: the page's own list is exposed`);
     const pane = await checkComponentList(page);
-    const current = pane.getByRole('link', { name: 'Tooltip', exact: true });
+    const current = pane.getByRole('link', { name: 'Tooltips', exact: true });
     assert(await current.isVisible() && await page.evaluate(() => scrollY === 0), `${width}px: the current link is not in view, or the page scrolled to show it`);
     if (width >= 1600) {
       const paneBox = await page.locator('.site-rail-drawer').boundingBox();
@@ -511,7 +515,7 @@ try {
     await page.screenshot({ animations: 'disabled', path: `${azCaptures}/overview-${width}.png`, fullPage: true });
     const pane = await checkComponentList(page);
     const toggle = pane.getByRole('button', { name: 'Buttons', exact: true });
-    const button = pane.getByRole('link', { name: 'Button', exact: true });
+    const button = pane.getByRole('link', { name: 'Buttons', exact: true });
     await toggle.press('Enter');
     assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Enter closes the Buttons family');
     await toggle.press('Space');

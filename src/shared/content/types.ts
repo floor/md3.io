@@ -51,6 +51,7 @@ export interface Scenario {
 export interface ComponentDefinition<Config = unknown> {
   /** The playground group the component sits under (Actions, Navigation, ...). */
   group: string;
+  /** The name people read, as https://m3.material.io/components lists it (read 2026-11-30). */
   name: string;
   /** The material factory the docs' Vanilla code calls (`createToolbar`). */
   factory: string;

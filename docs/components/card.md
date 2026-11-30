@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# Card
+# Cards
 
 A card groups the content and actions about one subject on one surface: a title, media,
 supporting text and buttons. Use cards when each item needs its own title, media and

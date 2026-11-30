@@ -115,10 +115,10 @@ try {
     // Start with a real drawer click (including the selected-pill API and section state).
     await page.locator(RAIL_DRAWER).getByRole('button', { name: 'Navigation', exact: true }).click();
     const visits = await page.evaluate(() => (window as any).visits.length);
-    await page.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon button', exact: true }).click();
+    await page.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon buttons', exact: true }).click();
     await page.waitForFunction(n => (window as any).visits.length === n + 1, visits);
     assert.equal(await drawer!.evaluate((node, selector) => node === document.querySelector(selector), RAIL_DRAWER), true);
-    await page.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon button', exact: true }).getAttribute('aria-current').then(value => assert.equal(value, 'page'));
+    await page.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon buttons', exact: true }).getAttribute('aria-current').then(value => assert.equal(value, 'page'));
     // Sections start open: the one the click closed stays closed, the others open.
     assert.deepEqual(await drawer!.evaluate(node => ['navigation', 'buttons', 'sheets'].map(id => (node as any).isSectionExpanded(id))), [false, true, true], 'the drawer sections keep their state');
     // The playground and its settings are on the Playground tab since the component tabs.
@@ -227,7 +227,7 @@ try {
       await exit.waitForLoadState('load');
       await exit.goBack();
       await exit.waitForURL(href('/components/button/'));
-      await exit.waitForFunction(() => document.querySelector('#content h1')?.textContent === 'Button').catch(async error => {
+      await exit.waitForFunction(() => document.querySelector('#content h1')?.textContent === 'Buttons').catch(async error => {
         console.error('Back destination:', fallback, kind, exit.url(), await exit.locator('h1').allTextContents());
         throw error;
       });
@@ -261,9 +261,9 @@ try {
   await capture.goto(href('/components/button/')); await settled(capture);
   await capture.screenshot({ path: resolve(output, '01-before.png') });
   const liveDrawer = await capture.locator(RAIL_DRAWER).elementHandle();
-  await capture.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon button', exact: true }).click();
+  await capture.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon buttons', exact: true }).click();
   await capture.screenshot({ path: resolve(output, '02-click.png') });
-  await capture.waitForFunction(() => location.pathname === '/components/icon-button/' && document.querySelector('h1')?.textContent === 'Icon button');
+  await capture.waitForFunction(() => location.pathname === '/components/icon-button/' && document.querySelector('h1')?.textContent === 'Icon buttons');
   await settled(capture);
   await capture.waitForFunction(() => !document.getAnimations().some(animation => animation.playState === 'running'));
   assert.equal(await capture.evaluate(() => (window as any).viewTransitions), 0, 'a page change fades the content, without a document view transition');

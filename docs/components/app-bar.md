@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# App bar
+# App bars
 
 An app bar shows the current screen's title, a navigation button and the screen's most
 important actions. M3 has four types: **small** and **center-aligned**, one 64dp row, and

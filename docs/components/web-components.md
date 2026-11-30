@@ -51,7 +51,7 @@ defineMenu();
 To defer a closed menu, load `material/elements/preupgrade/menu.css` before upgrade, then defer
 both `material/elements/menu` and `material/elements/css/menu`. Call `defineMenu()` when both
 imports resolve; callers must await registration before using element methods. Initially open
-menus need eager registration and ready styles. See [Menu](../components/menu/#deferred-delivery).
+menus need eager registration and ready styles. See [Menus](../components/menu/#deferred-delivery).
 
 ## Attributes and properties
 

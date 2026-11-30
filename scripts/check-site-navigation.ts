@@ -105,7 +105,7 @@ try {
       assert.equal(await rail.getAttribute('inert'), '');
       const section = modal.getByRole('navigation', { name: 'Component list', exact: true });
       assert.equal(await page.locator('.component-list').count(), 1, 'the drawer uses a single component list');
-      assert.equal(await section.getByRole('link', { name: 'Button', exact: true }).getAttribute('aria-current'), 'page');
+      assert.equal(await section.getByRole('link', { name: 'Buttons', exact: true }).getAttribute('aria-current'), 'page');
       const last = section.getByRole('link').last();
       await page.keyboard.press('Shift+Tab');
       assert.equal(await focused(last), true);
@@ -145,7 +145,7 @@ try {
       // A client visit retains the Buttons section opened on the Button page.
       const buttons = directory.getByRole('button', { name: 'Buttons', exact: true });
       assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'client navigation retains the open Buttons family');
-      await directory.getByRole('link', { name: 'Icon button', exact: true }).click();
+      await directory.getByRole('link', { name: 'Icon buttons', exact: true }).click();
       await page.waitForURL(url('/components/icon-button/'));
     }
   }
@@ -164,9 +164,9 @@ try {
   assert.equal(await directory.getByRole('button', { name: 'Sheets', exact: true }).getAttribute('aria-expanded'), 'true', 'every family starts open');
   await buttons.click();
   assert.equal(await buttons.getAttribute('aria-expanded'), 'false', 'a click closes the family');
-  await desk.locator('.component-card h3').getByRole('link', { name: 'Icon button', exact: true }).click();
+  await desk.locator('.component-card h3').getByRole('link', { name: 'Icon buttons', exact: true }).click();
   await desk.waitForURL(url('/components/icon-button/'));
-  const current = directory.getByRole('link', { name: 'Icon button', exact: true });
+  const current = directory.getByRole('link', { name: 'Icon buttons', exact: true });
   await current.waitFor();
   assert.equal(await current.getAttribute('aria-current'), 'page', 'the destination item becomes current');
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'client navigation opens the collapsed destination family');
@@ -236,7 +236,7 @@ try {
     await page.locator('m-drawer.site-drawer a[aria-current="page"][href="/addons/"]').waitFor({ state: 'attached' });
     await page.goBack();
     await page.waitForURL(url('/components/button/'));
-    await page.getByRole('heading', { name: 'Button', level: 1, exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Buttons', level: 1, exact: true }).waitFor();
     assert.equal(await nav.getByRole('link', { name: 'Components', exact: true }).getAttribute('aria-current'), detailCurrent);
     await page.locator('m-drawer.site-drawer a[aria-current="page"][href="/components/button/"]').waitFor({ state: 'attached' });
     await page.goForward();
@@ -443,7 +443,7 @@ try {
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
       path: name === 'Docs' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
-    { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Card', exact: true }).click(), path: '/components/card/' },
+    { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];
   const directHead = async (path: string) => {
     const direct = await hosted.newPage();

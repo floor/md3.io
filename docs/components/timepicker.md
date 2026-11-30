@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# Time picker
+# Time pickers
 
 A time picker asks for a time of day, on a clock dial or by typing it, in a modal dialog: a
 meeting, an alarm, a delivery window. It renders no field of its own; the app opens it from

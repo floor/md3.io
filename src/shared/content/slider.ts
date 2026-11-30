@@ -33,7 +33,7 @@ const sliderScenarios: readonly Scenario[] = [
 ];
 
 export const sliderComponent = {
-  group: 'Selection & input', name: 'Slider', factory: 'createSlider', variable: 'slider',
+  group: 'Selection & input', name: 'Sliders', factory: 'createSlider', variable: 'slider',
   description: 'Choose a value or a range. Explore track sizes, steps, colors, and value indicators.',
   summary: 'Values and ranges along a track.', styles: ['slider'],
   scenarios: sliderScenarios,

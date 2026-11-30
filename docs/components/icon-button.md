@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: published
 ---
 
-# Icon button
+# Icon buttons
 
 An icon button is a button whose whole label is its icon: for an action people recognize
 without words, where space is tight, as in a toolbar, an app bar or media controls. As a

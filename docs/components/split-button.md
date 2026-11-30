@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# Split button
+# Split buttons
 
 A split button pairs one action with a button that opens more choices: Save, with "Save a
 copy" behind the chevron; Send, with "Schedule send". Use it when one action is the obvious

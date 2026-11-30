@@ -292,7 +292,7 @@ try {
     await page.locator("#preview").waitFor();
   };
   await openComponentList();
-  await componentList.getByRole('link', { name: 'Icon button', exact: true }).click();
+  await componentList.getByRole('link', { name: 'Icon buttons', exact: true }).click();
   await openPlayground('icon-button');
   await assertAppearance('ocean', 'dark');
   await page.reload();
@@ -301,7 +301,7 @@ try {
   await panel.chooseTheme(page, 'Forest');
   await panel.chooseMode(page, 'light');
   await openComponentList();
-  await componentList.getByRole('link', { name: 'Button group', exact: true }).click();
+  await componentList.getByRole('link', { name: 'Button groups', exact: true }).click();
   await openPlayground('button-group');
   await assertAppearance('forest', 'light');
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'light', 'The site mode and the preview mode moved apart');

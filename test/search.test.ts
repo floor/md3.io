@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
-import { SECTIONS, searchSite, tokenize } from '../src/server/search';
+import { SECTIONS, nameForms, searchSite, tokenize } from '../src/server/search';
+import { componentSlugs, components as componentRegistry } from '../src/shared/components';
 import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 
 
@@ -13,7 +14,7 @@ describe('site search', () => {
   });
   test('an attribute finds its component first', () => {
     const [first] = searchSite('peek-height');
-    expect(first).toMatchObject({ section: 'Components', title: 'Bottom sheet', url: '/components/bottom-sheet/' });
+    expect(first).toMatchObject({ section: 'Components', title: 'Bottom sheets', url: '/components/bottom-sheet/' });
     expect(first!.snippet).toContain('peek-height');
     expect(searchSite('peek')[0]!.url).toBe('/components/bottom-sheet/');
   });
@@ -55,6 +56,22 @@ describe('site search', () => {
     if (!stylesPublic) { expect(searchSite('typography').some(result => result.section === 'Styles')).toBe(false); return; }
     expect(searchSite('typography')[0]).toMatchObject({ section: 'Styles', url: '/styles/typography/' });
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
+  });
+  test('a singular or plural name finds that component first', () => {
+    expect(componentSlugs).toHaveLength(36);
+    for (const slug of componentSlugs) {
+      for (const query of nameForms(componentRegistry[slug].name)) {
+        expect(searchSite(query)[0]?.url, query).toBe(`/components/${slug}/`);
+      }
+    }
+  });
+  test('these names open their own page, written out', () => {
+    expect(searchSite('button')[0]?.url).toBe('/components/button/');
+    expect(searchSite('fab')[0]?.url).toBe('/components/fab/');
+    expect(searchSite('dialog')[0]?.url).toBe('/components/dialog/');
+    expect(searchSite('text field')[0]?.url).toBe('/components/text-field/');
+    expect(searchSite('date picker')[0]?.url).toBe('/components/datepicker/');
+    expect(searchSite('progress indicator')[0]?.url).toBe('/components/progress/');
   });
   test('an empty or blank query has no results', () => {
     expect(searchSite('')).toEqual([]);
