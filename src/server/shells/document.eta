@@ -1,4 +1,4 @@
-<div class="page-wrap"><div class="document-layout"><article class="md" id="page-content-top" tabindex="-1">
+<div class="page-wrap"><div class="document-layout"><article class="md">
   <div class="doc-toolbar"><a href="/docs/"><%~ it.icon('arrow_back') %> Docs</a><% if (it.playground) { %><a href="<%= it.playground %>">Open playground <%~ it.icon('arrow_outward') %></a><% } %></div>
   <%~ it.html %>
 </article><%~ it.onThisPage %></div><% if (it.pager) { %><div class="doc-pager"><%~ it.pager %></div><% } %></div>

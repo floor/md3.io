@@ -345,7 +345,6 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-screen--appbar { width: 360px; height: 160px; }
 .property-screen--appbar m-app-bar { position: relative; display: block; height: 100%; }
 /* A component's M3 Expressive note: the points beside the component in a phone screen (component-properties.ts). */
-.property-note h2, .md .property-note h2 { margin: 0 0 16px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
 .property-note__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; align-items: start; }
 @media (min-width: 900px) { .property-note__body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 .property-note__points p { margin: 0 0 8px; }

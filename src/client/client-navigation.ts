@@ -253,7 +253,7 @@ function land(target: HTMLElement) {
     changed = false; left = scrollY; height = scrollHeight; place = top;
     requestAnimationFrame(stay);
   };
-  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) addEventListener(type, stop, { passive: true, capture: true, signal });
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click', 'popstate']) addEventListener(type, stop, { passive: true, capture: true, signal });
   setTimeout(stop, 8000);
   // The browser's own scroll anchoring would move the page again, after it.
   const { style } = document.documentElement;
@@ -279,7 +279,7 @@ function keepTabs(scrolled: number) {
   const tabs = content?.querySelector<HTMLElement>('.navigation-tabs');
   const hero = content?.querySelector<HTMLElement>('.component-hero');
   const title = content?.querySelector<HTMLElement>('h1');
-  if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.focus({ preventScroll: true }); }
+  if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.dataset.landed = ''; title.focus({ preventScroll: true }); }
   if (!tabs || !hero) return;
   // A component's tabs after Overview go further (the owner: the playground 2026-11-26, Develop and
   // Accessibility 2026-11-27): the hero scrolls out of view and the tabs stick, so the tab's body has the
@@ -305,6 +305,7 @@ function restore(url: URL, position?: [number, number]) {
       target.tabIndex = -1;
       if (target === anchor) target.dataset.landed = '';
     }
+    if (/^H[1-6]$/.test(target.tagName)) target.dataset.landed = '';
     target.focus({ preventScroll: true });
   }
   // A new page starts where it lands, at once: the site's smooth scrolling (shell.css) is for
@@ -464,9 +465,33 @@ if (location.hash && (performance.getEntriesByType('navigation')[0] as Performan
   if (anchor) land(anchor);
 }
 if (shell && content && layout) {
+  // The first contents entry is a page visit: the hero and title, not the article below them.
+  // Without script its ordinary page URL has the same destination.
+  document.addEventListener('click', event => {
+    const link = event.composedPath().find(node => node instanceof HTMLAnchorElement) as HTMLAnchorElement | undefined;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !link?.matches('.doc-toc [data-page-top]')) return;
+    event.preventDefault();
+    request?.abort();
+    landing?.abort();
+    remember();
+    const url = new URL(location.href);
+    url.hash = '';
+    if (url.href !== location.href) {
+      fallbackKey = crypto.randomUUID();
+      history.pushState({ md3Navigation: fallbackKey }, '', url);
+    }
+    renderedURL = url.href;
+    restore(url);
+    remember();
+  });
   if (api) {
     api.addEventListener('navigate', event => {
       const url = new URL(event.destination.url);
+      if (event.canIntercept && url.hash && url.pathname === location.pathname && url.search === location.search && event.sourceElement instanceof HTMLAnchorElement && event.sourceElement.closest('.doc-toc')) {
+        remember();
+        event.intercept({ focusReset: 'manual', scroll: 'manual', handler: () => { request?.abort(); renderedURL = url.href; restore(url); remember(); } });
+        return;
+      }
       if (!event.canIntercept || event.hashChange || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;
       // Do not intercept replaceState/pushState used by framework chips and theme links.
       if (event.navigationType !== 'traverse' && !event.sourceElement) return;
@@ -490,8 +515,7 @@ if (shell && content && layout) {
           history.pushState({ md3Navigation: fallbackKey }, '', url);
         }
         renderedURL = url.href;
-        const target = hashTarget(url);
-        if (target) { if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.focus({ preventScroll: true }); target.scrollIntoView(); }
+        restore(url);
         remember();
         return;
       }

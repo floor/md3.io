@@ -682,7 +682,7 @@ describe('documentation front matter', () => {
   test('the badge and the date sit under the title', async () => {
     // A component's tab header carries the title; the document starts with its meta line.
     const html = await (await handleRequest(new Request('http://localhost/components/button/develop/'))).text();
-    expect(html).toMatch(/<article class="md"[^>]*>\s*(?:<div class="framework-chips-row[\s\S]*?<\/div>\s*)?<div class="meta"><span class="meta__badge meta__badge--published">Published<\/span><span class="meta__item">Updated <time datetime="\d{4}-\d{2}-\d{2}">/);
+    expect(html).toMatch(/<article class="md">\s*(?:<div class="framework-chips-row[\s\S]*?<\/div>\s*)?<div class="meta"><span class="meta__badge meta__badge--published">Published<\/span><span class="meta__item">Updated <time datetime="\d{4}-\d{2}-\d{2}">/);
   });
 });
 

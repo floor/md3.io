@@ -13,6 +13,6 @@ export function renderOnThisPage({ path, title, toc, tocs, component }: {
   if (!items.length && !(tocs ?? []).some(guide => guide.items.length)) return '';
   const link = (item: ContentsItem) => `<a href="#${escape(item.id)}"${item.level && item.level > 2 ? ` class="doc-toc__sub doc-toc__sub--${item.level}"` : ''}>${escape(item.title)}</a>`;
   return `<aside class="doc-toc${component ? ' component-overview__toc' : ''}" aria-label="On this page"><h2 class="ui-title">ON THIS PAGE</h2>`
-    + `<a href="#page-content-top" aria-current="location">${escape(name)}</a>` + items.map(link).join('')
+    + `<a href="${escape(path)}" data-page-top aria-current="location">${escape(name)}</a>` + items.map(link).join('')
     + (tocs ?? []).map(guide => `<div class="doc-toc__framework" data-for-framework="${escape(guide.framework)}">${guide.items.map(link).join('')}</div>`).join('') + '</aside>';
 }

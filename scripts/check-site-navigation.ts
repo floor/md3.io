@@ -1,3 +1,4 @@
+import { checkContentsNavigation } from './check-contents-navigation';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -508,26 +509,7 @@ try {
     assert.equal(nested, 0, `${path}: no scroller inside the drawer competes with the pane`);
   }
   await hosted.unrouteAll({ behavior: 'ignoreErrors' });
-  // The contents list starts at the page body, before the first real section.
-  await hostedPage.setViewportSize({ width: 1440, height: 900 });
-  for (const [path, title] of [['/components/button/', 'Overview'], ['/components/button/develop/', 'Develop'], ['/addons/avatar/', 'Overview'], ['/docs/getting-started/', 'Getting started']]) {
-    await hostedPage.goto(url(path!));
-    const toc = hostedPage.getByRole('complementary', { name: 'On this page', exact: true });
-    const first = toc.locator('a').first();
-    assert.equal(await first.textContent(), title);
-    assert.equal(await first.getAttribute('href'), '#page-content-top');
-    await hostedPage.waitForFunction(() => document.querySelector('.doc-toc a[aria-current]')?.getAttribute('href') === '#page-content-top');
-    const section = toc.locator('a:visible').nth(1);
-    await section.click();
-    await hostedPage.waitForFunction(href => document.querySelector('.doc-toc a[aria-current]')?.getAttribute('href') === href, await section.getAttribute('href'));
-    await first.click();
-    await hostedPage.waitForFunction(() => document.querySelector('.doc-toc a[aria-current]')?.getAttribute('href') === '#page-content-top');
-    // The current section changes before a smooth return has finished moving.
-    await hostedPage.waitForTimeout(1000);
-    assert.ok(await hostedPage.locator('#page-content-top').evaluate(node => node.getBoundingClientRect().top >= document.querySelector('.header')!.getBoundingClientRect().bottom - 1), `${path}: the title target clears the header`);
-  }
-  await hostedPage.goto(url('/components/button/accessibility/'));
-  assert.equal(await hostedPage.locator('.doc-toc').count(), 0, 'a page with only its title has no contents list');
+  await checkContentsNavigation(browser, server.url.href, output);
   await hosted.close();
   console.log(`Site navigation checks passed at ${widths.join(', ')}px, with 599/600 and 839/840 transitions. Captures: ${output}`);
 } finally {

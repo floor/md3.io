@@ -3,7 +3,7 @@
 <div class="page-wrap component-tab-page" id="component-content" tabindex="-1" data-component="<%= it.slug %>"><%~ it.componentHeader %>
 <%/* The same layout as the Overview: the sections, then On this page at the right. */%>
 <div class="component-overview"><div class="component-overview__main">
-  <article class="md" id="page-content-top" tabindex="-1">
+  <article class="md">
     <%~ it.frameworksRow %>
     <%~ it.html %>
   </article>
