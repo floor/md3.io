@@ -1,0 +1,68 @@
+{
+  "component": "progress",
+  "figure": {
+    "label": "keyboard",
+    "name": "progress indicator's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        { "id": "labelled", "value": 40, "showLabel": true, "ariaLabel": "Installing update" },
+        { "id": "bar", "value": 40, "ariaLabel": "Uploading photo" },
+        { "id": "waiting", "indeterminate": true, "ariaLabel": "Loading messages" },
+        { "id": "plain", "value": 40 },
+        { "id": "paused", "value": 40, "disabled": true, "ariaLabel": "Paused upload" }
+      ]
+    }
+  },
+  "parts": {
+    "labelled": { "role": "progressbar", "name": "Installing update" },
+    "bar": { "role": "progressbar", "name": "Uploading photo" },
+    "waiting": { "role": "progressbar", "name": "Loading messages" },
+    "plain": { "role": "progressbar", "name": "Loading" },
+    "paused": { "role": "progressbar", "name": "Paused upload" }
+  },
+  "keyboard": {
+    "text": "A progress indicator has no keys.",
+    "rows": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The canvas it is drawn on is not in the tree. It sets `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Indeterminate, it has no `aria-valuenow`. Without `ariaLabel` the name is Loading. With `showLabel`, the percentage is in the tree.",
+    "rows": [
+      { "part": "Progress indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
+      { "part": "Indeterminate indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
+      { "part": "Labelled indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" }
+    ],
+    "trees": [
+      { "name": "tree", "root": "bar", "tree": "- progressbar \"Uploading photo\"" },
+      { "name": "indeterminate tree", "root": "waiting", "tree": "- progressbar \"Loading messages\"" },
+      { "name": "labelled tree", "root": "labelled", "tree": "- progressbar \"Installing update\": 40%" },
+      { "name": "default name", "root": "plain", "tree": "- progressbar \"Loading\"" },
+      { "name": "disabled tree", "root": "paused", "tree": "- progressbar \"Paused upload\"" }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.4,
+      "part": "labelled",
+      "on": ".mtrl-progress__label",
+      "variants": ["linear", "circular"]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the label has at least 8.4:1 in every variant.",
+      "In a right-to-left layout a linear indicator grows from the right.",
+      "With reduced motion, an indeterminate indicator stays still."
+    ]
+  },
+  "app": {
+    "text": "Name what is in progress.",
+    "example": "progress:\n  value: 40\n  ariaLabel: Uploading photo",
+    "points": [
+      "Say what is loading. Without `ariaLabel` the name is Loading.",
+      "Keep the stop indicator unless the track has a 3:1 contrast with what is around it.",
+      "Use `showLabel` when the percentage should be in the tree."
+    ]
+  },
+  "issues": [
+    "A disabled indicator sets `aria-disabled`. Its tree does not say it is disabled."
+  ]
+}
