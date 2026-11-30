@@ -31,7 +31,7 @@
     }
   },
   "keyboard": {
-    "text": "An enabled FAB is one Tab stop. Disabled, it leaves the tab order.",
+    "text": "Tab reaches an enabled FAB and skips a disabled one.",
     "rows": [
       {
         "on": "FAB",
@@ -62,7 +62,7 @@
     ]
   },
   "focus": {
-    "text": "The keyboard focus ring is 3px, 2px away from the button.",
+    "text": "The ring is 3px, 2px away from the button.",
     "ring": {
       "part": "compose",
       "width": "3px",
@@ -71,7 +71,7 @@
     "figures": []
   },
   "readers": {
-    "text": "The browser exposes a native button, named by `ariaLabel`.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "FAB",
@@ -83,7 +83,7 @@
         "part": "Disabled FAB",
         "role": "button",
         "name": "`ariaLabel`",
-        "state": "Disabled"
+        "state": "Disabled, with `disabled`"
       }
     ],
     "trees": [
@@ -100,7 +100,7 @@
     ]
   },
   "targets": {
-    "text": "The smallest current FAB is 56 by 56px. Its target has the same size.",
+    "text": "The FAB can be pressed over at least 48 by 48px. The default size shown here is 56 by 56px.",
     "least": 56,
     "figures": [
       {
@@ -164,7 +164,7 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the icon has at least 4.9:1 in all six color variants."
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 4.9:1 in every variant."
     ]
   },
   "app": {

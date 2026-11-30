@@ -110,10 +110,10 @@
     ]
   },
   "readers": {
-    "text": "Each control is a native button. Its text names it, or `ariaLabel` when it has only an icon. These are the browser's trees, not a screen reader's words.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       { "part": "Button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "" },
-      { "part": "Disabled button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Disabled" },
+      { "part": "Disabled button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Disabled, with `disabled`" },
       { "part": "Toggle button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Pressed or not pressed, with `toggle`" }
     ],
     "trees": [
@@ -124,7 +124,7 @@
     ]
   },
   "targets": {
-    "text": "The extra-small button is 32px tall and the small one is 40px tall, but both can be pressed over at least 48 by 48px. Round and square have the same target here.",
+    "text": "The extra-small and small buttons can be pressed over at least 48 by 48px. Their visible heights are 32px and 40px. Round and square have the same target here.",
     "least": 48,
     "figures": [
       {
@@ -156,7 +156,7 @@
       "variants": ["filled", "tonal", "outlined", "elevated", "text"]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, enabled button text has at least 5.8:1 in all five variants."
+      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant."
     ]
   },
   "app": {
@@ -169,6 +169,6 @@
     ]
   },
   "issues": [
-    "**Forced colors:** in Chromium, filled, tonal, elevated and text buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned."
+    "**Forced colors:** in Chromium, filled, tonal and elevated buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned."
   ]
 }
