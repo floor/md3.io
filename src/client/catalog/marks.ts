@@ -26,12 +26,21 @@ const controls = (figure: HTMLElement, focus: boolean) => {
 };
 
 /** How far from its centre a control answers the pointer, in each direction. */
-function pressable(control: HTMLElement): DOMRect {
-  const box = control.getBoundingClientRect();
+function pressable(control: HTMLElement, box: DOMRect, visual: HTMLElement, frame: DOMRect): DOMRect | undefined {
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
+  const { clientWidth, clientHeight } = document.documentElement;
+  if (box.left < 0 || box.top < 0 || box.right > clientWidth || box.bottom > clientHeight) return;
+  let covered = false;
   const answers = (px: number, py: number) => {
     let hit = document.elementFromPoint(px, py);
+    if (!hit || !visual.contains(hit)) {
+      // The figure may clip a wide control. A hit outside that edge ends the
+      // target; a hit over the control inside the figure can be a sticky header.
+      if (px >= Math.max(box.left, frame.left) && px < Math.min(box.right, frame.right)
+        && py >= Math.max(box.top, frame.top) && py < Math.min(box.bottom, frame.bottom)) covered = true;
+      return false;
+    }
     while (hit?.shadowRoot) {
       const deeper = hit.shadowRoot.elementFromPoint(px, py);
       if (!deeper || deeper === hit) break;
@@ -48,7 +57,7 @@ function pressable(control: HTMLElement): DOMRect {
     return far;
   };
   const [left, right, up, down] = [reach(-1, 0), reach(1, 0), reach(0, -1), reach(0, 1)];
-  return new DOMRect(x - left, y - up, left + right, up + down);
+  if (!covered && left + right > 0 && up + down > 0) return new DOMRect(x - left, y - up, left + right, up + down);
 }
 
 /** Where each size is written: above its target, or, where that place is another target's (a list's items), beside it,
@@ -82,14 +91,18 @@ function sizePlaces(boxes: DOMRect[], frame: DOMRect): { side: 'above' | 'right'
 }
 
 export function marks(visual: HTMLElement): () => void {
+  const focus = visual.dataset.marks === 'focus';
   const layer = document.createElement('div');
   layer.className = 'marks__layer';
   layer.setAttribute('aria-hidden', 'true');
   visual.append(layer);
+  // Store figure-relative measurements so they survive scrolling in either direction.
+  const measured = new Map<HTMLElement, DOMRect>();
+  let remaining = false;
   const place = () => {
     const base = visual.getBoundingClientRect();
     const drawn: string[] = [];
-    const focus = visual.dataset.marks === 'focus';
+    remaining = false;
     for (const [at, figure] of [...visual.querySelectorAll<HTMLElement>('.marks__value')].entries()) {
       const surface = figure.querySelector<HTMLElement>(':scope > .marks__surface');
       // The diagram is inert between measurements, so Tab can never enter its open overlay.
@@ -102,32 +115,67 @@ export function marks(visual: HTMLElement): () => void {
         if (first > 0) all.push(...all.splice(0, first));
         const tops = all.map(control => control.getBoundingClientRect().top);
         const stacked = all.length > 1 && Math.max(...tops) - Math.min(...tops) > 24;
-        all.forEach((control, index) => {
-          if (focus) {
+        if (focus) {
+          all.forEach((control, index) => {
             const box = control.getBoundingClientRect();
             // Stacked, beside each, where its line starts; in a row, above each.
             const [left, top] = stacked ? [getComputedStyle(figure).direction === 'rtl' ? box.right - base.left + 24 : box.left - base.left - 24, box.top - base.top + box.height / 2 + 12] : [box.left - base.left + box.width / 2, box.top - base.top - 12];
             drawn.push(`<span class="property-number marks__number" data-marks-value="${at}" style="left:${left}px;top:${top}px">${index + 1}</span>`);
-          }
-        });
-        if (!focus) {
-          const boxes = all.map(pressable);
-          const sides = sizePlaces(boxes, base);
+          });
+        } else {
+          const boxes = all.flatMap(control => {
+            const cached = measured.get(control);
+            if (cached) return [cached];
+            const box = pressable(control, control.getBoundingClientRect(), visual, base);
+            if (!box) { remaining = true; return []; }
+            const relative = new DOMRect(box.left - base.left, box.top - base.top, box.width, box.height);
+            measured.set(control, relative);
+            return [relative];
+          });
+          const sides = sizePlaces(boxes, new DOMRect(0, 0, base.width, base.height));
           boxes.forEach((box, index) => {
             const { side, left, top } = sides[index]!;
-            drawn.push(`<span class="marks__target" style="left:${box.left - base.left}px;top:${box.top - base.top}px;width:${box.width}px;height:${box.height}px"></span>`
-              + `<span class="marks__size marks__size--${side}" data-marks-value="${at}" style="left:${left - base.left}px;top:${top - base.top}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
+            drawn.push(`<span class="marks__target" style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></span>`
+              + `<span class="marks__size marks__size--${side}" data-marks-value="${at}" style="left:${left}px;top:${top}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
           });
         }
       } finally { if (surface) surface.inert = true; }
     }
     layer.innerHTML = drawn.join('');
   };
-  // What can be pressed is only known of what is in the window.
   let seen = false;
-  const onView = new IntersectionObserver(entries => { seen = entries.some(entry => entry.isIntersecting); if (seen) requestAnimationFrame(place); }, { threshold: [0, 0.5, 1] });
+  let frame = 0;
+  const stopScroll = () => window.removeEventListener('scroll', schedule, true);
+  const schedule = () => {
+    if (!seen || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!seen) return;
+      place();
+      if (remaining) window.addEventListener('scroll', schedule, { capture: true, passive: true });
+      else stopScroll();
+    });
+  };
+  const onView = new IntersectionObserver(([entry]) => {
+    seen = entry!.isIntersecting;
+    if (seen) schedule();
+    else stopScroll();
+  });
   onView.observe(visual);
-  const resize = new ResizeObserver(() => { if (seen) place(); });
+  const invalidate = () => {
+    measured.clear();
+    if (!focus) layer.replaceChildren();
+    schedule();
+  };
+  const resize = new ResizeObserver(invalidate);
   resize.observe(visual);
-  return () => { onView.disconnect(); resize.disconnect(); layer.remove(); };
+  if (!focus) window.addEventListener('resize', invalidate);
+  return () => {
+    onView.disconnect();
+    resize.disconnect();
+    if (!focus) window.removeEventListener('resize', invalidate);
+    stopScroll();
+    cancelAnimationFrame(frame);
+    layer.remove();
+  };
 }
