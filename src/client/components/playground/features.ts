@@ -323,7 +323,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
       block.dataset.ownMode = block.dataset.themeMode;
       delete block.dataset.themeMode; delete block.dataset.theme; delete block.dataset.themeContrast;
     } else if (!shown && block.dataset.ownMode) {
-      block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = appearance.theme();
+      block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = appearance.theme(); block.dataset.themeContrast = appearance.contrast?.() ?? 'standard';
       delete block.dataset.ownMode;
     }
     button?.element.setAttribute('aria-expanded', String(shown));
