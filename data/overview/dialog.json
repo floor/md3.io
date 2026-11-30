@@ -6,7 +6,11 @@
     "layout": "stage",
     "name": "alarm's dialog",
     "content": {
-      "template": "alarm-screen"
+      "template": "alarm-screen",
+      "option": {
+        "size": "small",
+        "divider": true
+      }
     }
   },
   "glance": {
@@ -19,10 +23,11 @@
     },
     "content": {
       "template": "alarm-dialog",
-      "surface": "size-small",
       "option": {
-        "size": "small"
-      }
+        "size": "small",
+        "divider": true
+      },
+      "sized": true
     }
   },
   "groups": [
@@ -39,30 +44,33 @@
           "label": "small",
           "content": {
             "template": "alarm-dialog",
-            "surface": "size-small",
             "option": {
-              "size": "small"
-            }
+              "size": "small",
+              "divider": true
+            },
+            "sized": true
           }
         },
         {
           "label": "medium",
           "content": {
             "template": "alarm-dialog",
-            "surface": "size-medium",
             "option": {
-              "size": "medium"
-            }
+              "size": "medium",
+              "divider": true
+            },
+            "sized": true
           }
         },
         {
           "label": "large",
           "content": {
             "template": "alarm-dialog",
-            "surface": "size-large",
             "option": {
-              "size": "large"
-            }
+              "size": "large",
+              "divider": true
+            },
+            "sized": true
           }
         }
       ]
@@ -82,9 +90,9 @@
           "name": "With dividers",
           "content": {
             "template": "alarm-dialog",
-            "surface": "dividers-on",
             "option": {
-              "divider": true
+              "divider": true,
+              "size": "small"
             }
           }
         },
@@ -93,9 +101,9 @@
           "name": "Without dividers",
           "content": {
             "template": "alarm-dialog",
-            "surface": "dividers-off",
             "option": {
-              "divider": false
+              "divider": false,
+              "size": "small"
             }
           }
         }

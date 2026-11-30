@@ -108,7 +108,7 @@ try {
   await page.goto(`${base}/components/menu/`, { waitUntil: 'networkidle' });
   const menuBlock = page.locator('section[aria-labelledby="property-variant"] .playground').first();
   await menuBlock.scrollIntoViewIfNeeded();
-  const surfaceMenu = menuBlock.locator('md3-catalog-menu-variant-gap');
+  const surfaceMenu = menuBlock.locator('md3-catalog-menu-figure');
   const menuShown = () => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu')!.classList.contains('mtrl-menu--visible'));
   await until(menuShown, true, 'the menu shows open as the page loads');
   const menuHeight = Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height));
@@ -151,7 +151,7 @@ try {
   await page.goto(`${base}/components/snackbar/`, { waitUntil: 'networkidle' });
   const snackBlock = page.locator('.property-section .playground').nth(1);
   await snackBlock.scrollIntoViewIfNeeded();
-  const snack = snackBlock.locator('md3-catalog-snackbar-content-action');
+  const snack = snackBlock.locator('md3-catalog-snackbar-figure');
   const snackShown = () => snack.evaluate(node => node.shadowRoot!.querySelector('.mtrl-snackbar')!.classList.contains('mtrl-snackbar--visible'));
   await until(snackShown, true, 'the snackbar shows as the page loads');
   await snack.getByRole('button', { name: 'Undo' }).click();

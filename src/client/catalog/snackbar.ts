@@ -5,7 +5,7 @@ import 'material/elements/css/button';
 import { registerStyles } from 'material/elements';
 import createSnackbar, { type SnackbarConfig } from 'material/components/snackbar';
 import { keepFocusInCard } from './card-focus';
-import { surface } from './surface';
+import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
 import { SURFACE_EVENTS } from '../components/playground/constants';
 
@@ -18,13 +18,11 @@ registerStyles({
     + '.catalog-snackbar .mtrl-snackbar{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%;max-width:100%;min-width:0}',
 });
 
-import { SNACKBAR_PROPERTIES } from '../../shared/content/snackbar-properties';
-
 // A property section's snackbar (components/playground) is live in place: its action or its close button
 // closes it, with material's transition, and the block's button shows it again. Material would move a shown
 // snackbar to the page's body and off it once closed: here its own visible class, inert and aria-hidden are set
 // in place, and a press on its buttons is caught before material's handlers take it away.
-const inPlace = (snackbarConfig: SnackbarConfig, section = false) => () => {
+const inPlace = (snackbarConfig: SnackbarConfig) => {
   const host = document.createElement('div');
   host.className = 'catalog-snackbar';
   const snackbar = createSnackbar({ position: 'center', duration: 'indefinite', ...snackbarConfig });
@@ -37,7 +35,7 @@ const inPlace = (snackbarConfig: SnackbarConfig, section = false) => () => {
     element.classList.toggle('mtrl-snackbar--visible', open);
     element.inert = !open;
     element.toggleAttribute('aria-hidden', !open);
-    if (section) kit.announce(open);
+    kit.announce(open);
   };
   const onPress = (event: Event) => {
     const button = (event.target as Element).closest?.('button');
@@ -47,19 +45,14 @@ const inPlace = (snackbarConfig: SnackbarConfig, section = false) => () => {
     if (button.matches('.mtrl-snackbar__action, .mtrl-snackbar__action *')) host.dispatchEvent(new CustomEvent('catalog-snackbar-action', { bubbles: true, composed: true }));
   };
   host.append(element);
-  if (section) {
-    host.addEventListener('click', onPress, true);
-    kit.onOpenRequest(() => show(true));
-    kit.settle(() => show(true));
-  } else {
-    // The glance: shown in place, as before.
-    element.classList.add('mtrl-snackbar--visible');
-  }
+  host.addEventListener('click', onPress, true);
+  kit.onOpenRequest(() => show(true));
+  kit.settle(() => show(true));
   return { element: host, destroy: () => { host.removeEventListener('click', onPress, true); snackbar.destroy(); } };
 };
 
 export const define = (visual?: Element): void | (() => void) => {
-  for (const [suffix, snackbarConfig] of Object.entries(SNACKBAR_PROPERTIES)) surface(`md3-catalog-snackbar-${suffix}`, ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], inPlace(snackbarConfig, true));
+  figure('md3-catalog-snackbar-figure', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], options => inPlace(options as never));
   defineCard();
   // A mail app (component-properties.ts): a message chosen is archived and the snackbar shows; Undo brings back the
   // last one. The page loads with one just archived.
@@ -76,7 +69,7 @@ export const define = (visual?: Element): void | (() => void) => {
     event.preventDefault();
     archived = { item, before: item.nextElementSibling };
     item.remove();
-    scene.querySelector('md3-catalog-snackbar-glance')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+    scene.querySelector('md3-catalog-snackbar-figure')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
   };
   const onUndo = () => {
     if (!archived) return;

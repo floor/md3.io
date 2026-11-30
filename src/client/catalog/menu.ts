@@ -12,9 +12,8 @@ import createSplitButton from 'material/components/split-button';
 import createFab from 'material/components/fab';
 import 'material/elements/css/fab';
 import 'material/elements/css/split-button';
-import { symbols } from '../../shared/icons';
 import { menuDefaults } from './defaults';
-import { surface } from './surface';
+import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
 import { registerStyles } from 'material/elements';
 
@@ -33,7 +32,7 @@ registerStyles({
     + '.catalog-menu__bar>span{display:grid}.catalog-menu__bar span span{font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)}',
 });
 
-import { MENU_PROPERTIES, type Entries, type Item } from '../../shared/content/menu-properties';
+import type { Entries, Item, MenuScene } from '../../shared/content/menu-properties';
 
 // The items declared in edited code, as <m-menu> reads them; an icon comes from the item it was (by its value).
 const declared = (parent: Element, was: Entries): Entries => [...parent.children].filter(child => child.localName === 'm-menu-item').map(child => {
@@ -47,14 +46,18 @@ const declared = (parent: Element, was: Entries): Entries => [...parent.children
     disabled: child.hasAttribute('disabled'), ...(submenu.length ? { hasSubmenu: true, submenu } : {}) };
 }) as Entries;
 
-const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigger: kind = 'button', submenu }: (typeof MENU_PROPERTIES)[string], section = false) => () => {
+// A figure, from its code's options (the menu's, and its trigger's; or the split button's, whose menu it is) and its scene.
+const openMenu = (options: Record<string, unknown>, { kind = 'button', selected, submenu }: MenuScene) => {
+  const { items, trigger: triggerOptions, ...rest } = options as { items: Entries; trigger?: Record<string, unknown> };
+  const ownEntries = items, ownConfig = (kind === 'split' ? {} : rest) as Partial<MenuConfig>, section = true;
   let config = ownConfig, entries = ownEntries;
   const host = document.createElement('div');
   host.className = `catalog-menu catalog-menu--${kind}`;
+  const { component, ...control } = triggerOptions ?? {};
   let opener: HTMLElement;
   let destroyTrigger: () => void;
   if (kind === 'fab') {
-    const fab = createFab({ icon: symbols.edit, ariaLabel: 'Edit', variant: 'primary-container', size: 'medium' } as never);
+    const fab = createFab(control as never);
     const page = document.createElement('div');
     page.className = 'catalog-menu__page';
     page.innerHTML = '<p>The harbour was quiet that morning. Boats knocked gently against the pier, and the gulls waited on the posts for the first nets to come in. <mark>Mara had walked down before sunrise to see the light change over the water</mark>, a habit she had kept since the summer her grandfather taught her to row. She sat on the stone steps, coat buttoned to the chin, and watched the town wake behind her one window at a time.</p>';
@@ -62,13 +65,12 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
     opener = fab.element;
     destroyTrigger = () => fab.destroy();
   } else if (kind === 'split') {
-    const split = createSplitButton({ text: 'Label', icon: symbols.edit, trailingLabel: 'More options', variant: 'tonal' } as never);
+    const split = createSplitButton(rest as never);
     host.append(split.element);
     opener = split.trailingElement;
     destroyTrigger = () => split.destroy();
   } else {
-    const trigger = kind === 'button' || kind === 'format' ? createButton({ text: kind === 'format' ? 'Format' : 'Edit', ...(kind === 'format' ? {} : { icon: symbols.edit }), variant: kind === 'format' ? 'text' : 'tonal' } as never)
-      : createIconButton({ icon: symbols.moreVert, ariaLabel: kind === 'photo' ? 'Photo options' : 'More options', variant: kind === 'icon' ? 'tonal' : 'standard' } as never);
+    const trigger = component === 'icon-button' ? createIconButton(control as never) : createButton(control as never);
     if (kind === 'photo') {
       const card = document.createElement('div');
       card.className = 'catalog-menu__photo';
@@ -84,7 +86,7 @@ const openMenu = ({ config: ownConfig = {}, entries: ownEntries, selected, trigg
   // items keep their own handlers (hover, press, choose, the arrow keys); its button moves focus into it.
   let active = true;
   const build = (items: Entries, owner: HTMLElement) => {
-    const built = createMenu({ ...menuDefaults, ...config, openSubmenuOnHover: false, items, opener: document.createElement('span'), container: owner, layer: undefined, closeOnClickOutside: false } as MenuConfig);
+    const built = createMenu({ ...config, openSubmenuOnHover: false, items, opener: document.createElement('span'), container: owner, layer: undefined, closeOnClickOutside: false } as MenuConfig);
     const element = built.element;
     element.classList.add('mtrl-menu--visible', 'catalog-menu__shown');
     element.removeAttribute('aria-hidden');
@@ -269,5 +271,5 @@ export const define = (): void => {
     host.append(trigger.element, menu.element);
     return { element: host, destroy: () => { menu.destroy(); trigger.destroy(); } };
   });
-  for (const [suffix, entry] of Object.entries(MENU_PROPERTIES)) surface(`md3-catalog-menu-${suffix}`, styles, openMenu(entry, true));
+  figure('md3-catalog-menu-figure', styles, (options, scene) => openMenu(options, scene as MenuScene));
 };

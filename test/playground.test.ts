@@ -177,20 +177,27 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
     .map(([, source]) => Object.fromEntries([...`${source} `.matchAll(/([a-z][\w-]*)(?:="([^"]*)")?(?=[\s>])/g)].map(([, key, value]) => [key!, value ?? ''])));
   // Page-only: hooks and classes; the app bar's scroll target, an id the page makes unique.
   const pageOnly = (name: string) => /^(class|style|id|slot|scroll-target|data-.*)$/.test(name);
-  // Figures a catalog script draws, which this test cannot read yet: the list only shrinks. The pickers' are built from
-  // their code's options (the test above).
-  const SCRIPTED: Record<string, number> = { tooltip: 6, dialog: 7, menu: 12, snackbar: 8, datepicker: 10, timepicker: 12 };
-
   test('every figure has its code\'s options, or declares why not', async () => {
     const { figuresOf, PLAYGROUND_PAGES } = await import('../src/server/component-properties');
     const { elementMeta } = await import('../src/server/elements-meta');
-    const scripted: Record<string, number> = {}, wrong: string[] = [];
-    let compared = 0;
+    const { exampleCode } = await import('../src/server/example-block');
+    const wrong: string[] = [];
+    let compared = 0, drawn = 0;
     for (const slug of PLAYGROUND_PAGES) {
       const meta = elementMeta(slug)!;
       const names = [`m-${meta.name}`, ...(meta.children ? [`m-${meta.children.name}`] : [])];
-      for (const { at, markup, html, preview } of figuresOf(slug)) {
-        if (markup.includes('<md3-catalog-') && !tagsOf(markup, names[0]!).length) { scripted[slug] = (scripted[slug] ?? 0) + 1; continue; }
+      for (const { at, slug: own, markup, html, preview } of figuresOf(slug)) {
+        // One a catalog script draws is given its options: its code must be what they write. Only the picker's, the
+        // dialog's and the like being open is the script's to do.
+        const given = /<md3-catalog-[a-z]+-figure [^>]*\bconfig="([^"]*)"/.exec(markup)?.[1];
+        if (given) {
+          const options = JSON.parse(given.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')) as Record<string, unknown>;
+          const written = [options, { ...options, open: true }].map(config => { try { return exampleCode({ slug: own, config, handlers: [], actions: [] }).code.html; } catch { return null; } });
+          if (!written.includes(html)) wrong.push(`${slug} ${at}: its code is not what its figure is given`);
+          drawn++;
+          continue;
+        }
+        if (markup.includes('<md3-catalog-')) { wrong.push(`${slug} ${at}: drawn by a script from options of its own`); continue; }
         // What the code's script sets (an icon) is not in its markup.
         const byScript = new Set([...html.matchAll(/setAttribute\('([\w-]+)'/g)].map(match => match[1]!));
         const found: string[] = [];
@@ -198,9 +205,9 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
           const code = tagsOf(html, name), shown = tagsOf(markup, name);
           if (name === names[0] && code.length !== shown.length) wrong.push(`${slug} ${at}: ${code.length} ${name} in the code, ${shown.length} shown`);
           code.forEach((attributes, index) => {
-            const own = shown[index];
-            if (!own) return;
-            for (const key of new Set([...Object.keys(attributes), ...Object.keys(own)])) if (!pageOnly(key) && !byScript.has(key) && attributes[key] !== own[key]) found.push(key);
+            const other = shown[index];
+            if (!other) return;
+            for (const key of new Set([...Object.keys(attributes), ...Object.keys(other)])) if (!pageOnly(key) && !byScript.has(key) && attributes[key] !== other[key]) found.push(key);
           });
         }
         compared++;
@@ -210,7 +217,7 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(scripted).toEqual(SCRIPTED);
+    expect(drawn).toBe(55);
     expect(compared).toBeGreaterThan(340);
   });
 

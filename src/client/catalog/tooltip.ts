@@ -6,7 +6,7 @@ import { registerStyles } from 'material/elements';
 import createIconButton from 'material/components/icon-button';
 import createTooltip from 'material/components/tooltip';
 import { symbols } from '../../shared/icons';
-import { surface } from './surface';
+import { figure, surface } from './surface';
 
 // Shown, material puts a tooltip on <body>, fixed beside its target. Here each stays in the
 // card, in the flow above its button, without the arrow.
@@ -31,22 +31,18 @@ const items = [
   { icon: symbols.settings, label: 'Upload settings', text: 'Photos upload in full quality. Change it any time in Settings.', variant: 'rich' },
 ] as const;
 
-// The Overview's figures (component-properties.ts): each real tooltip shown in place under or over its target.
-type Figure = { variant: 'plain' | 'rich'; text: string; icon: string; label: string; scene?: boolean; caret?: boolean };
-const FIGURES: Record<string, Figure> = {
-  'variant-plain': { variant: 'plain', text: 'Add to playlist', icon: symbols.playlistAdd, label: 'Add to playlist' },
-  'variant-rich': { variant: 'rich', text: 'Photos upload in full quality. Change it any time in Settings.', icon: symbols.settings, label: 'Upload settings' },
-  'caret-off': { variant: 'plain', text: 'Add to playlist', icon: symbols.playlistAdd, label: 'Add to playlist', caret: false },
-  'caret-on': { variant: 'plain', text: 'Add to playlist', icon: symbols.playlistAdd, label: 'Add to playlist', caret: true },
-  glance: { variant: 'plain', text: 'Notifications', icon: symbols.notifications, label: 'Notifications', scene: true },
-};
-const figure = ({ variant, text, icon, label, scene, caret }: Figure) => () => {
+// The Overview's figures (component-properties.ts), from their code's options: each real tooltip shown in place
+// under or over its target; in the scene, at a screen's top corner, shown by the pointer and keyboard focus.
+interface TooltipOptions { target: Record<string, unknown>; text: string; variant?: 'plain' | 'rich'; position?: string; caret?: boolean }
+const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
+  const { target: targetOptions, caret } = options;
   const host = document.createElement('div');
-  host.className = scene ? 'catalog-tooltips catalog-tooltips--scene' : `catalog-tooltips${caret === undefined ? '' : caret ? ' catalog-tooltips--caret' : ' catalog-tooltips--nocaret'}`;
+  // Without its caret a tooltip is 4dp from its target, with it 8dp (docs/components/tooltip.md).
+  host.className = scene ? 'catalog-tooltips catalog-tooltips--scene' : `catalog-tooltips ${caret ? 'catalog-tooltips--caret' : 'catalog-tooltips--nocaret'}`;
   const item = document.createElement('div');
   item.className = 'catalog-tooltips__item';
-  const target = createIconButton({ icon, ariaLabel: label, variant: scene ? 'standard' : 'tonal' } as never);
-  const tooltip = createTooltip({ text, variant, target: target.element, position: scene ? 'bottom' : 'top', showOnHover: !!scene, showOnFocus: !!scene, ...(caret === undefined ? {} : { caret }) });
+  const target = createIconButton(targetOptions as never);
+  const tooltip = createTooltip({ ...options, target: target.element, showOnHover: scene, showOnFocus: scene } as never);
   if (scene) {
     // As M3's figure: the screen's top corner, Settings, Notifications and the account, each named by its
     // own plain tooltip, shown on hover and keyboard focus; Notifications' shows at rest, as in the figure.
@@ -86,7 +82,7 @@ const figure = ({ variant, text, icon, label, scene, caret }: Figure) => () => {
 };
 
 export const define = (): void => {
-  for (const [suffix, entry] of Object.entries(FIGURES)) surface(`md3-catalog-tooltip-${suffix}`, ['icon-button', 'tooltip', 'catalog-tooltips'], figure(entry));
+  figure('md3-catalog-tooltip-figure', ['icon-button', 'tooltip', 'catalog-tooltips'], (options, scene) => tooltipFigure(options as never, scene.in === 'corner'));
   defineCard();
 };
 const defineCard = (): void => surface('md3-catalog-tooltip', ['icon-button', 'tooltip', 'catalog-tooltips'], () => {

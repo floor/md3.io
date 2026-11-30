@@ -644,7 +644,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-dialog-screen .alarm-list__text strong { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
 .property-dialog-screen .alarm-list__text > span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-dialog-screen .alarm-list m-switch { flex: none; }
-.property-dialog-screen > md3-catalog-dialog-glance.property-surface { top: 0 !important; zoom: 1; display: block !important; }
+.property-dialog-screen > md3-catalog-dialog-figure.property-surface { top: 0 !important; zoom: 1; display: block !important; }
 /* Closed, the dialog's overlay has faded out: the screen under it takes the pointer again. */
 .property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
 .alarm-list__row:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
@@ -812,7 +812,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-welcome--snack { width: 400px; }
 .property-snack-screen { display: flex; flex-direction: column; height: 400px; background: var(--mtrl-sys-color-surface); }
 .property-snack-screen .property-phone__list { flex: 1; overflow-y: auto; margin: 0; }
-.property-snack-screen > md3-catalog-snackbar-glance { display: block; margin: 0 0 8px; }
+.property-snack-screen > md3-catalog-snackbar-figure { display: block; margin: 0 0 8px; }
 .property-snack-screen .property-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; background: var(--mtrl-sys-color-surface-container); }
 .property-snack-screen .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Tooltip: a figure's room above or below its target; the glance, a phone's top corner. */

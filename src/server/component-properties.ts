@@ -10,8 +10,7 @@ import { statusBar } from './catalog';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
-import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS } from '../shared/content/menu-properties';
-import { SNACKBAR_PROPERTIES } from '../shared/content/snackbar-properties';
+import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
@@ -145,16 +144,16 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
 
 // The dialog sections' values: the alarm sound dialog with the one option that shows it.
 const alarmDialog = (option: Record<string, unknown>) => {
-  const [key, value] = Object.entries(option)[0]!;
+  const lines = Object.entries(option).map(([key, value]) => `  ${key}: ${JSON.stringify(value).replace(/"/g, "'")},`).join('\n');
   return {
     // Its content, the four sounds, as every framework's code writes it (the preview's radios, nothing chosen).
-    config: { title: 'Alarm sound', ...option, content: `<m-radios name="alarm-sound">${['None', 'Bright', 'Chimes', 'Waves'].map(label => `<m-radio value="${label.toLowerCase()}">${label}</m-radio>`).join('')}</m-radios>`,
+    config: { title: 'Alarm sound', ...option, open: true, content: `<m-radios name="alarm-sound">${['None', 'Bright', 'Chimes', 'Waves'].map(label => `<m-radio value="${label.toLowerCase()}">${label}</m-radio>`).join('')}</m-radios>`,
       buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true }] },
     vanilla: `import { createDialog, createRadios } from 'material';
 
 const dialog = createDialog({
   title: 'Alarm sound',
-  ${key}: ${JSON.stringify(value).replace(/"/g, "'")},
+${lines}
   buttons: [
     { text: 'Cancel', variant: 'text', closeDialog: true },
     { text: 'OK', variant: 'text', closeDialog: true },
@@ -168,7 +167,9 @@ dialog.getContentElement().append(sounds.element);
 dialog.open();`,
   };
 };
-const surfaceOf = (slug: string, suffix: string) => `<md3-catalog-${slug}-${suffix} class="property-surface" data-playground-surface="events"></md3-catalog-${slug}-${suffix}>`;
+/** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
+const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
+  `<md3-catalog-${slug}-figure class="property-surface" data-playground-surface="events" config="${escape(JSON.stringify(config))}"${scene ? ` scene="${escape(JSON.stringify(scene))}"` : ''}></md3-catalog-${slug}-figure>`;
 // Containment: card as elements; dialog as catalog surfaces, one per value (catalog/dialog.ts);
 // the sheets standard (not modal), open in a screen box.
 // The card's anatomy, as M3's figure: numbered callouts on its parts (catalog/card.ts places them
@@ -230,12 +231,14 @@ const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symb
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
-  const { config = {}, entries, selected, trigger = 'button' } = MENU_PROPERTIES[suffix]!;
-  const markup = `<div class="property-menu">${surfaceOf('menu', suffix)}</div>`;
+  const { config = {}, entries, selected, trigger = 'button', submenu } = MENU_PROPERTIES[suffix]!;
+  const scene: MenuScene = { kind: trigger, selected, submenu };
   // The code holds the menu and what opens it, as the figure: a button, a FAB, or the split button whose menu it is.
-  if (trigger === 'split') return { label, name, markup, slug: 'split-button', config: { ...MENU_SPLIT, items: entries } };
+  const options = trigger === 'split' ? { ...MENU_SPLIT, items: entries } : { trigger: MENU_TRIGGERS[trigger], ...config, items: entries };
+  const markup = `<div class="property-menu">${figureOf('menu', options, { ...scene })}</div>`;
+  if (trigger === 'split') return { label, name, markup, slug: 'split-button', config: options };
   // The selected item: the factory's only (FLO-1769: m-menu-item has no selected attribute).
-  return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: { trigger: MENU_TRIGGERS[trigger], ...config, items: entries } };
+  return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: options };
 };
 
 // Search: the bar, and its view open with suggestions, as M3's figures; a mail app's search at a glance.
@@ -243,10 +246,7 @@ const avatarImg = '<img src="https://picsum.photos/id/64/80/80" alt="" width="30
 // Snackbar: each figure the real snackbar, in place at a phone's width (src/client/catalog/snackbar.ts), in a
 // property block: its action or close button closes it, the block's button shows it again. A message alone has
 // nothing that closes it, so no button to show it again.
-const snack = (suffix: string, label: string, name: string, closes = true) => ({
-  label, name, markup: `<div class="property-snackbar">${surfaceOf('snackbar', suffix)}</div>`,
-  config: { ...SNACKBAR_PROPERTIES[suffix]! } as Record<string, unknown>, ...(closes ? {} : { tools: { open: '' } }),
-});
+const snack = (config: Record<string, unknown>) => `<div class="property-snackbar">${figureOf('snackbar', config)}</div>`;
 
 // An add-on's Overview follows a component's (the owner, 2026-11-27): ./addon-properties.ts.
 
@@ -298,7 +298,7 @@ const elementsOf = (slug: string, settings: Record<string, unknown>) => (setting
 // start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
 // setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
 // a 64dp small app bar, a 72dp two-line item.
-const alarmScreen = () => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
+const alarmScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
       + `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
       + '<ul class="alarm-list">'
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
@@ -307,7 +307,7 @@ const alarmScreen = () => `<div class="property-device property-device--dialog">
       + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
       // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
-      + `</ul>${surfaceOf('dialog', 'glance')}</div></div>`;
+      + `</ul>${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
 /** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (components/playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
@@ -372,17 +372,17 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   'search-view': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search property-search--open">${markup.replace('<m-search', '<m-search data-shown-open')}</div>` }; },
   'search-app': (slug, settings) => { const { markup, config } = searchElement(slug, { ...settings, rows: undefined }); return { config, markup: `<div class="property-app property-app--search">${markup}${m('list', { 'aria-label': 'Results', selection: 'none' }, (settings.rows as string[][]).map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': trailing!, 'leading-avatar': headline!.charAt(0) })).join(''))}</div>` }; },
   // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or at the top of a phone.
-  tooltip: (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="playground__tooltip">${surfaceOf(slug, surface)}</div>` }; },
-  'tooltip-corner': (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${surfaceOf(slug, surface)}</div></div>` }; },
+  tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
+  'tooltip-corner': (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${figureOf(slug, config, { in: 'corner' })}</div></div>` }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
   picker: (slug, settings) => { const { template: _, ...options } = settings, config = { ...options, open: true }; return { config, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }; },
   // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
-  'mail-snackbar': slug => { const row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
-    return { config: { ...SNACKBAR_PROPERTIES.glance! }, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${surfaceOf(slug, 'glance')}</div>` }; },
+  'mail-snackbar': (slug, settings) => { const { template: _, ...config } = settings, row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
+    return { config, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${figureOf(slug, config)}</div>` }; },
   // A photo saved.
-  'photo-snackbar': slug => ({ config: { ...SNACKBAR_PROPERTIES['content-hero']! }, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/840/640" alt="Strawberries in a punnet" width="840" height="640">${surfaceOf(slug, 'content-hero')}</div>` }),
+  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/840/640" alt="Strawberries in a punnet" width="840" height="640">${figureOf(slug, config)}</div>` }; },
   // A clock's alarm settings, the dialog over them.
-  'alarm-screen': () => ({ markup: alarmScreen(), ...alarmDialog({ size: 'small' }) }),
+  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
   // What to pack: a list to tick.
@@ -449,11 +449,11 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // An order's card: its actions, the quieter first.
   'order-card': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-scene" data-playground-set><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>`, items }; },
   // The alarm sound dialog, open in place, with the one option that shows the value.
-  'alarm-dialog': (slug, settings) => ({ markup: surfaceOf(slug, String(settings.surface)), ...alarmDialog(settings.option as Record<string, unknown>) }),
+  'alarm-dialog': (slug, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: figureOf(slug, made.config, { sized: settings.sized === true }), ...made }; },
   // A menu under its button (src/shared/content/menu-properties.ts).
-  menu: (_, settings) => { const { label: _l, name: _n, ...made } = menuOf(String(settings.surface), '', ''); return made; },
-  // A snackbar, live in place (src/shared/content/snackbar-properties.ts).
-  snackbar: (_, settings) => { const { markup, config } = snack(String(settings.surface), '', ''); return { markup, config }; },
+  menu: (_, settings) => { const { label: _l, name: _n, ...made } = menuOf(String(settings.figure), '', ''); return made; },
+  // A snackbar, live in place (src/client/catalog/snackbar.ts).
+  snackbar: (_, settings) => { const { template: _t, ...config } = settings; return { config, markup: snack(config) }; },
   // A shop's lamps, the side sheet its filters.
   'shop-side-sheet': (slug, settings, options) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(options.position ?? 'end'))}${settings.modal ? scrim : ''}${sheetElement(slug, options, filters())}` }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
@@ -506,7 +506,7 @@ function makeValue(slug: string, value: PlaygroundValueSpec): Made {
   return { ...made, markup: shown.markup };
 }
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
-export function figuresOf(slug: string): { at: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
+export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return [];
   const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
@@ -515,7 +515,7 @@ export function figuresOf(slug: string): { at: string; markup: string; html: str
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
     const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items });
-    return { at, markup: made.markup, html: codes.html ?? '', preview: value.preview };
+    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', preview: value.preview };
   });
 }
 /** A component's playground groups from its JSON, validated; a template it names must exist. */
@@ -721,7 +721,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Arrow keys move through it; Escape closes it and returns focus to its button.</li></ul>',
     // A photo in a gallery, its menu open from the more button.
     // A photo in a gallery, its menu open from the more button (a catalog surface, as the sections' menus).
-    stage: surfaceOf('menu', 'glance'),
     caption: 'An editor\'s FAB opens its menu in front of the page: Undo and Redo, then Cut, Copy and Paste.', kind: 'menu',
   },
   // The button family at a glance: each in a small scene of its own, a card on the stage.
