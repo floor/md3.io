@@ -52,7 +52,7 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the label has at least 6.4:1 in every variant.",
-      "The label is 11px."
+      "**Text size:** the label is 11px and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it."
     ]
   },
   "app": {

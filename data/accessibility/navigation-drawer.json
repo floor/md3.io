@@ -447,7 +447,7 @@
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.8:1 in every variant.",
       "**Reduced motion:** with the system's setting, opening and closing the drawer or a section and switching the active pill happen at once.",
-      "**Text size:** the destination label is 14px. Doubling the page's root font size leaves it at 14px.",
+      "**Text size:** the destination label is 14px and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
       "**Right to left:** the sheet anchors to the right edge at `position: 'start'`, the icon and label mirror, and `Left` and `Right` trade directions on sections."
     ]
   },
@@ -460,7 +460,7 @@
     ]
   },
   "issues": [
-    "**Dense rows overlap vertically and reduce an upper row's hit height to 36px:** at `dense: true`, rows are 36px tall with a 48px centered `::after` target, so the next row in DOM order extends 6px into the row above it and leaves 24px above center plus 12px below.",
-    "**Non-selectable section headers repeat their label in the tree:** the header renders `<span class=\"mtrl-drawer__item-label\">` beside the `<button class=\"mtrl-drawer__item-toggle\">` named by the same label without hiding the text span."
+    "**Stacked dense rows have a 36px pressable height** on an upper row because the next row's 48px target extends 6px into the row above it.",
+    "**Expandable section headers repeat their label in the tree**, exposing a plain text node beside the chevron button of the same name."
   ]
 }
