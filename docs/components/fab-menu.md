@@ -6,7 +6,7 @@ status: draft
 
 # FAB menu
 
-A FAB menu opens from [FABs](fab.md) to offer two to six related actions: reply, reply all
+A FAB menu opens from a [FAB](fab.md) to offer two to six related actions: reply, reply all
 and forward, say, where one FAB would force a choice. Use it only from a FAB, a medium FAB or a
 large FAB. Don't pair it with a floating toolbar or a navigation rail. See the
 [M3 FAB menu guidelines](https://m3.material.io/components/fab-menu/overview).

@@ -8,7 +8,7 @@ status: published
 
 An extended FAB is a floating action button with a label: for a screen's primary action where
 an icon alone would be a guess, such as "Compose" or "Add to cart". Where the icon is
-unambiguous, use [FABs](/docs/components/fab/). See the
+unambiguous, use a [FAB](/docs/components/fab/). See the
 [M3 extended FAB guidelines](https://m3.material.io/components/extended-fab/overview).
 
 ## Usage

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
-import { SECTIONS, searchSite, tokenize } from '../src/server/search';
+import { SECTIONS, nameForms, searchSite, tokenize } from '../src/server/search';
+import { componentSlugs, components as componentRegistry } from '../src/shared/components';
 import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 
 
@@ -55,6 +56,14 @@ describe('site search', () => {
     if (!stylesPublic) { expect(searchSite('typography').some(result => result.section === 'Styles')).toBe(false); return; }
     expect(searchSite('typography')[0]).toMatchObject({ section: 'Styles', url: '/styles/typography/' });
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
+  });
+  test('a singular or plural name finds that component first', () => {
+    expect(componentSlugs).toHaveLength(36);
+    for (const slug of componentSlugs) {
+      for (const query of nameForms(componentRegistry[slug].name)) {
+        expect(searchSite(query)[0]?.url, query).toBe(`/components/${slug}/`);
+      }
+    }
   });
   test('an empty or blank query has no results', () => {
     expect(searchSite('')).toEqual([]);
