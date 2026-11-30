@@ -453,7 +453,26 @@
       "width": "3px",
       "offset": "2px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Left to right",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 6,
+        "dir": "ltr",
+        "passive": true
+      },
+      {
+        "name": "Right to left",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 6,
+        "dir": "rtl",
+        "passive": true
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -534,9 +553,19 @@
     ]
   },
   "targets": {
-    "text": "The dial numbers can be pressed over at least 48 by 48px. The input toggle and action buttons can be pressed over 40px in height; the period buttons over 38.5px in height.",
+    "text": "The hour and minute selectors can be pressed over 96 by 80px, and the dial numbers over at least 48 by 48px. The input toggle and action buttons have 40px of height and the period buttons at least 38.5px. The dashed areas are measured in the figure.",
     "least": 38.5,
-    "figures": [],
+    "figures": [
+      {
+        "name": "Dial and buttons",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 8,
+        "passive": true,
+        "measure": ".mtrl-time-picker__hours, .mtrl-time-picker__minutes, .mtrl-time-picker__period-am, .mtrl-time-picker__period-pm, .mtrl-time-picker__dial-number[tabindex=\"0\"], .mtrl-time-picker__toggle-type, .mtrl-time-picker__cancel, .mtrl-time-picker__confirm"
+      }
+    ],
     "parts": [
       "dial",
       "inputMode",
@@ -619,7 +648,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the title has at least 7.6:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the title has at least 7.6:1 in every variant.",
+      "**Reduced motion:** the picker appears at once.",
+      "**Text size:** raising the page’s base font to 24px leaves the title at 12px.",
+      "**Right to left:** the period and the input toggle change sides. The hour is still to the left of the minute."
     ]
   },
   "app": {

@@ -390,7 +390,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
   'tooltip-corner': (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${figureOf(slug, config, { in: 'corner' })}</div></div>` }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
-  picker: (slug, settings) => { const { template: _, ...options } = settings, config = { ...options, open: true }; return { config, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }; },
+  picker: (slug, { template: _, opener: __, ...options }) => ({ config: { ...options, open: true }, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }),
   // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
   'mail-snackbar': (slug, settings) => { const { template: _, ...config } = settings, row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
     return { config, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${figureOf(slug, config)}</div>` }; },
@@ -465,10 +465,20 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   'order-card': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-scene" data-playground-set><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>`, items }; },
   // The alarm sound dialog, open in place, with the one option that shows the value.
   'alarm-dialog': (slug, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: figureOf(slug, made.config, { sized: settings.sized === true }), ...made }; },
+  // The dialog stays open in a figure that documents its parts. The separate keyboard example opens a real modal.
+  'open-dialog': (slug, { template: _, opener: __, ...config }) => ({
+    config, markup: figureOf(slug, config, { in: 'marks' }),
+  }),
   // A menu under its button (src/shared/content/menu-properties.ts).
   menu: (_, settings) => { const { label: _l, name: _n, ...made } = menuOf(String(settings.figure), '', ''); return made; },
   // A snackbar, live in place (src/client/catalog/snackbar.ts).
-  snackbar: (_, settings) => { const { template: _t, ...config } = settings; return { config, markup: snack(config) }; },
+  snackbar: (_, { template: __, opener: ___, ...config }) => ({ config, markup: snack(config) }),
+  // A standard sheet held in a small viewport, so its controls can be measured at their own size.
+  'open-sheet': (slug, { template: _, opener: __, ...settings }) => {
+    const config = { ...settings, variant: 'standard' };
+    const { markup } = elementOf(slug, config);
+    return { config, markup: `<div class="marks__sheet">${markup.replace(/^<m-[\w-]+/, '$& open')}</div>` };
+  },
   // A shop's lamps, the side sheet its filters.
   'shop-side-sheet': (slug, settings, options) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(options.position ?? 'end'))}${settings.modal ? scrim : ''}${sheetElement(slug, options, filters())}` }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
@@ -572,8 +582,38 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
       codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   }));
 }
-/** One value's figure alone, drawn by the server. */
-export const valueFigure = (slug: string, value: PlaygroundValueSpec): string => serverRender(makeValue(slug, value).markup);
+const idRefAttributes = new Set(['for', 'headers', 'form', 'list', 'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details', 'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'popovertarget', 'commandfor']);
+const paintRefAttributes = new Set(['style', 'fill', 'stroke', 'clip-path', 'filter', 'mask', 'marker-start', 'marker-mid', 'marker-end']);
+
+/** One value's figure alone, with its own ids so related elements bind within this copy. */
+export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: string): string {
+  const markup = makeValue(slug, value).markup;
+  const ids = new Map<string, string>();
+  const scoped = new HTMLRewriter().on('[id]', {
+    element(element) {
+      const id = element.getAttribute('id')!;
+      const replacement = `${scope}-${id}`;
+      ids.set(id, replacement);
+      element.setAttribute('id', replacement);
+    },
+  }).transform(markup);
+  if (!ids.size) return serverRender(markup);
+  const references = new HTMLRewriter().on('*', {
+    element(element) {
+      for (const [attribute, text] of [...element.attributes]) {
+        let next = text;
+        if (idRefAttributes.has(attribute)) next = text.replace(/\S+/g, id => ids.get(id) ?? id);
+        if ((attribute === 'href' || attribute === 'xlink:href') && text.startsWith('#')) {
+          const target = ids.get(text.slice(1));
+          if (target) next = `#${target}`;
+        }
+        if (paintRefAttributes.has(attribute)) next = next.replace(/url\(#([^)]*)\)/g, (original, id: string) => ids.has(id) ? `url(#${ids.get(id)})` : original);
+        if (next !== text) element.setAttribute(attribute, next);
+      }
+    },
+  }).transform(scoped);
+  return serverRender(references);
+}
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
