@@ -4,7 +4,7 @@ updated: 2026-11-19
 status: published
 ---
 
-# Date picker
+# Date pickers
 
 A date picker lets people select a date, or a range of dates. M3 has four forms: a
 **docked** calendar under its field, a **modal** dialog, a **modal date input** for typing,

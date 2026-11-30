@@ -53,7 +53,7 @@ const textFieldScenarios: readonly Scenario[] = [
   },
 ];
 export const textFieldComponent = {
-  group: 'Selection & input', name: 'Text field', factory: 'createTextField', variable: 'textField',
+  group: 'Selection & input', name: 'Text fields', factory: 'createTextField', variable: 'textField',
   description: 'Enter text with helpful context. Explore field styles, input types, icons, and validation states.',
   summary: 'Text entry with labels and feedback.', styles: ['text-field'],
   scenarios: textFieldScenarios,

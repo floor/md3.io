@@ -109,7 +109,7 @@ const bottomSheetScenarios: readonly Scenario[] = [
 ];
 
 export const bottomSheetComponent = {
-  group: 'Containment', name: 'Bottom sheet', factory: 'createBottomSheet', variable: 'sheet',
+  group: 'Containment', name: 'Bottom sheets', factory: 'createBottomSheet', variable: 'sheet',
   description: 'Reveal more from the bottom edge. Try partial and expanded states, or drag the handle.',
   summary: 'Supporting content from the bottom edge.', styles: ['progress', 'button', 'bottom-sheet'],
   scenarios: bottomSheetScenarios,

@@ -4,7 +4,7 @@ updated: 2026-09-30
 status: published
 ---
 
-# Bottom sheet
+# Bottom sheets
 
 A bottom sheet holds secondary content anchored to the bottom of the screen: sharing
 options, filters, the details of a place on a map. A **modal** sheet covers the page with a

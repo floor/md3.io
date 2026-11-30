@@ -47,18 +47,18 @@ try {
   assert(await page.getByRole('combobox', { name: 'Search components and docs' }).isVisible(), 'the input is a labelled combobox');
 
   // Results: Bottom sheet under Components, the match marked.
-  await typeQuery('peek', 'Bottom sheet');
+  await typeQuery('peek', 'Bottom sheets');
   const groups = await page.locator('.search-dialog__group-label').allTextContents();
   assert(groups[0] === 'Components', `Components comes first, got ${groups.join(', ')}`);
   const first = page.locator('.search-dialog__group').first().getByRole('option').first();
-  assert((await first.locator('.search-dialog__result-title').textContent()) === 'Bottom sheet', 'Bottom sheet is the first component');
+  assert((await first.locator('.search-dialog__result-title').textContent()) === 'Bottom sheets', 'Bottom sheets is the first component');
   assert((await first.locator('mark').allTextContents()).includes('peek'), 'the match is marked');
   assert(await page.getByRole('listbox', { name: 'Search results' }).isVisible(), 'results are a named listbox');
   assert(await first.getAttribute('aria-selected') === 'true', 'the first result is active');
   assert(await input.getAttribute('aria-activedescendant') === await first.getAttribute('id'), 'the input points at the active result');
 
   // Arrows move, Enter opens.
-  await typeQuery('dialog', 'Dialog');
+  await typeQuery('dialog', 'Dialogs');
   const options = page.locator('#search-listbox').getByRole('option');
   const count = await options.count();
   assert(count > 2, 'dialog has several results');
@@ -93,7 +93,7 @@ try {
 
   // /?q= opens the search on its term (the home page's SearchAction), and leaves the address.
   await page.goto(`${base}/?q=dialog`);
-  await page.locator('.search-dialog__result').first().filter({ hasText: 'Dialog' }).waitFor();
+  await page.locator('.search-dialog__result').first().filter({ hasText: 'Dialogs' }).waitFor();
   assert(await isOpen() && await input.inputValue() === 'dialog', '/?q=dialog opens the search on "dialog"');
   assert(new URL(page.url()).search === '', `the query leaves the address, got ${page.url()}`);
   await page.keyboard.press('Escape');

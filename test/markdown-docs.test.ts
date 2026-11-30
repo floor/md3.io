@@ -26,12 +26,12 @@ describe('Markdown for AI tools', () => {
     expect([guide.status, guide.type]).toEqual([200, 'text/markdown; charset=utf-8']);
     expect(guide.body).toStartWith('# Theming');
     const develop = await get('/components/slider/develop.md');
-    expect(develop.body).toStartWith('# Slider');
+    expect(develop.body).toStartWith('# Sliders');
     expect(develop.body).not.toContain('```example');
     expect(develop.body).toContain("```js\nimport { createSlider } from 'material';");
     expect(develop.body).not.toMatch(/^## Accessibility/m);
     const accessibility = await get('/components/slider/accessibility.md');
-    expect(accessibility.body).toStartWith('# Slider: accessibility');
+    expect(accessibility.body).toStartWith('# Sliders: accessibility');
     expect(accessibility.body).toContain('role="slider"');
     const full = (await get('/llms-full.txt')).body;
     expect(full).not.toContain('{{material.');

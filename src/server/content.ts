@@ -7,6 +7,7 @@ import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon } from '../shared/addons';
+import { components } from '../shared/components';
 import { isHiddenPath } from '../shared/visibility';
 
 export const root = resolve(import.meta.dir, '../..');
@@ -30,7 +31,7 @@ export const GUIDES = ['why-material', 'getting-started', 'upgrading', 'architec
 export const FRAMEWORK_GUIDES: Record<string, string> = { vanilla: 'vanilla', 'web-components': 'html', react: 'react', vue: 'vue', svelte: 'svelte', solid: 'solid' };
 /** The Frameworks page with one framework chosen, and an anchor in its guide. */
 export const frameworkHref = (id: string, anchor = '') => `/docs/frameworks/?framework=${id}${anchor ? `#${id}-${anchor}` : ''}`;
-const names: Record<string, string> = { frameworks: 'Frameworks', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', fab: 'FAB', 'extended-fab': 'Extended FAB', 'text-field': 'Text field', datepicker: 'Date picker', timepicker: 'Time picker', radios: 'Radio buttons', 'app-bar': 'App bar', 'bottom-app-bar': 'Bottom app bar', 'fab-menu': 'FAB menu' };
+const names: Record<string, string> = { frameworks: 'Frameworks', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -47,7 +48,8 @@ export const docAnchorHref = (slug: string, anchor = '') => !isGuide(slug) && an
   ? `/${addonDocuments.has(slug) ? 'addons' : 'components'}/${slug}/accessibility/`
   : `${docHref(slug)}${anchor ? `#${anchor}` : ''}`;
 export const documentFile = (slug: string) => `docs/${addonDocuments.has(slug) ? 'addons' : 'components'}/${slug}.md`;
-export const componentName = (slug: string) => isAddon(slug) ? addons[slug].name : names[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll('-', ' ');
+/** A component's name is the registry's (one source). A guide's is `names`, or its slug in title case. */
+export const componentName = (slug: string) => isAddon(slug) ? addons[slug].name : slug in components ? components[slug as keyof typeof components].name : names[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll('-', ' ');
 const slugs = new Set([...markdownSlugs(docsDir), ...addonDocSlugs].filter(slug => !(slug in FRAMEWORK_GUIDES)));
 export const docSlugs = [...slugs];
 /** The package managers of an `install` block, in switch order, with their add commands. */

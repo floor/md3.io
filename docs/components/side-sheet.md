@@ -4,7 +4,7 @@ updated: 2026-09-30
 status: published
 ---
 
-# Side sheet
+# Side sheets
 
 A side sheet holds content that supports the page, docked to its side: filters beside a list
 of results, the details of a selected item. A **modal** sheet covers the page with a scrim

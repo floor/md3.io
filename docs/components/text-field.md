@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: published
 ---
 
-# Text field
+# Text fields
 
 A text field lets people enter free-form text: a name, an email address, a password, a
 paragraph. Use one whenever the answer can't be picked from a list. It wraps a native

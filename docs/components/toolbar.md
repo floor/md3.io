@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: draft
 ---
 
-# Toolbar
+# Toolbars
 
 A toolbar holds the actions for the current page or the current selection: icon buttons, a
 few buttons, a text field. M3 Expressive has two. The **docked** toolbar spans the bottom of
