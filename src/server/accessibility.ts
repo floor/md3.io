@@ -30,8 +30,8 @@ export interface AccessibilitySpec {
   readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; trees: { name: string; root: string; after?: string; tree: string }[] };
   /** What can be pressed: in figures, and `parts` the check reaches and measures (an overlay's, which no figure holds open). */
   targets?: { text: string; least: number; figures: AccessibilityFigure[]; parts?: string[] };
-  /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant. */
-  display: { contrast?: { least: number; part: string; on?: string; variants?: string[] }; points: string[] };
+  /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant: a `variant`, or the element's attributes (`null` takes one away). */
+  display: { contrast?: { least: number; part: string; on?: string; variants?: (string | { name: string; attributes: Record<string, string | null> })[] }; points: string[] };
   app: { text: string; example?: string; points: string[] };
   issues?: string[];
 }

@@ -159,14 +159,17 @@ try {
         await open();
         const { least, part: name, on, variants } = spec.display.contrast;
         for (const mode of ['light', 'dark']) {
-          for (const variant of variants ?? ['']) {
-            await page.evaluate(({ figure, element, mode, variant }) => {
+          for (const asked of variants ?? ['']) {
+            const { name: variant, attributes } = typeof asked === 'string' ? { name: asked, attributes: asked ? { variant: asked } : {} } : asked;
+            // Each from the page as it loads, so an overlay opens in its own variant.
+            await open();
+            await page.evaluate(({ figure, element, mode, attributes }) => {
               document.documentElement.dataset.theme = 'baseline';
               document.documentElement.dataset.themeMode = mode;
-              if (variant) document.querySelector(`${figure} ${element}`)!.setAttribute('variant', variant);
-            }, { figure: FIGURE, element, mode, variant });
-            // In an overlay, once it is open: it stays so through the modes and the variants.
-            if (spec.parts[name]!.reach && !(await part(name).first().isVisible().catch(() => false))) await start(name);
+              const host = document.querySelector(`${figure} ${element}`)!;
+              for (const [attribute, value] of Object.entries(attributes)) { if (value === null) host.removeAttribute(attribute); else host.setAttribute(attribute, value); }
+            }, { figure: FIGURE, element, mode, attributes: attributes as Record<string, string | null> });
+            if (spec.parts[name]!.reach) await start(name);
             await page.waitForTimeout(500);
             const ratio = await part(name).first().evaluate((control, selector) => {
               const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
