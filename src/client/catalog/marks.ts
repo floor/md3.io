@@ -51,6 +51,36 @@ function pressable(control: HTMLElement): DOMRect {
   return new DOMRect(x - left, y - up, left + right, up + down);
 }
 
+/** Where each size is written: above its target, or, where that place is another target's (a list's items), beside it,
+ * a stack's all in one column. Without room beside, a wide target carries its own, at its end; else it stays above. */
+function sizePlaces(boxes: DOMRect[], frame: DOMRect): { side: 'above' | 'right' | 'left' | 'inside'; left: number; top: number }[] {
+  const [width, height, gap] = [44, 16, 16];
+  const free = (left: number, top: number, own: number) => left >= frame.left && left + width <= frame.right
+    && !boxes.some((box, index) => index !== own && left < box.right && box.left < left + width && top < box.bottom && box.top < top + height);
+  const above = boxes.map((box, index) => free(box.left + box.width / 2 - width / 2, box.top - 4 - height, index));
+  // A stack: same start, one under the other, at most a row left out between two (a disabled one).
+  const stack = (from: number): number[] => {
+    const found = [from];
+    for (const at of found) boxes.forEach((box, index) => {
+      const [upper, lower] = box.top < boxes[at]!.top ? [box, boxes[at]!] : [boxes[at]!, box];
+      if (!found.includes(index) && Math.abs(box.left - boxes[at]!.left) < 1 && lower.top - upper.bottom <= upper.height + 2) found.push(index);
+    });
+    return found;
+  };
+  return boxes.map((box, index) => {
+    const centre = { side: 'above' as const, left: box.left + box.width / 2, top: box.top - 4 };
+    const members = stack(index);
+    if (members.every(member => above[member])) return centre;
+    const top = box.top + box.height / 2;
+    const beside = (left: number) => members.every(member => free(left, boxes[member]!.top + boxes[member]!.height / 2 - height / 2, member));
+    const right = Math.max(...members.map(member => boxes[member]!.right)) + gap;
+    if (beside(right)) return { side: 'right', left: right, top };
+    if (beside(box.left - gap - width)) return { side: 'left', left: box.left - gap, top };
+    if (box.width >= 160) return { side: 'inside', left: box.right - gap, top };
+    return centre;
+  });
+}
+
 export function marks(visual: HTMLElement): () => void {
   const layer = document.createElement('div');
   layer.className = 'marks__layer';
@@ -78,12 +108,17 @@ export function marks(visual: HTMLElement): () => void {
             // Stacked, beside each, where its line starts; in a row, above each.
             const [left, top] = stacked ? [getComputedStyle(figure).direction === 'rtl' ? box.right - base.left + 24 : box.left - base.left - 24, box.top - base.top + box.height / 2 + 12] : [box.left - base.left + box.width / 2, box.top - base.top - 12];
             drawn.push(`<span class="property-number marks__number" data-marks-value="${at}" style="left:${left}px;top:${top}px">${index + 1}</span>`);
-          } else {
-            const box = pressable(control);
-            drawn.push(`<span class="marks__target" style="left:${box.left - base.left}px;top:${box.top - base.top}px;width:${box.width}px;height:${box.height}px"></span>`
-              + `<span class="marks__size" data-marks-value="${at}" style="left:${box.left - base.left + box.width / 2}px;top:${box.top - base.top - 4}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
           }
         });
+        if (!focus) {
+          const boxes = all.map(pressable);
+          const sides = sizePlaces(boxes, base);
+          boxes.forEach((box, index) => {
+            const { side, left, top } = sides[index]!;
+            drawn.push(`<span class="marks__target" style="left:${box.left - base.left}px;top:${box.top - base.top}px;width:${box.width}px;height:${box.height}px"></span>`
+              + `<span class="marks__size marks__size--${side}" data-marks-value="${at}" style="left:${left - base.left}px;top:${top - base.top}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
+          });
+        }
       } finally { if (surface) surface.inert = true; }
     }
     layer.innerHTML = drawn.join('');
