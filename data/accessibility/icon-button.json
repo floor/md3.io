@@ -234,7 +234,7 @@
     ]
   },
   "readers": {
-    "text": "Each control is a native button, named by `ariaLabel`. These are the states the browser exposes.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "Icon button",
@@ -246,7 +246,7 @@
         "part": "Disabled icon button",
         "role": "button",
         "name": "`ariaLabel`",
-        "state": "Disabled"
+        "state": "Disabled, with `disabled`"
       },
       {
         "part": "Toggle icon button",
@@ -280,7 +280,7 @@
     ]
   },
   "targets": {
-    "text": "Extra-small and small narrow icon buttons can be pressed over 48 by 48px, beyond their visible edges. Round and square have the same target. The target stays 48 by 48px when density shrinks the container.",
+    "text": "The narrow extra-small and small icon buttons can be pressed over at least 48 by 48px, beyond their visible edges. Round and square have the same target. Density keeps that target when it shrinks the container.",
     "least": 48,
     "figures": [
       {
@@ -414,7 +414,7 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the icon has at least 5.8:1 in all four variants, selected or not selected."
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 5.8:1 in every variant."
     ]
   },
   "app": {
@@ -427,6 +427,6 @@
     ]
   },
   "issues": [
-    "**Forced colors:** in Chromium, filled, tonal and standard icon buttons have no visible edge against the page, selected or not selected. Outlined keeps a 1px border. A fix is planned."
+    "**Forced colors:** in Chromium, filled and tonal icon buttons have no visible edge against the page, selected or not selected. Outlined keeps a 1px border. A fix is planned."
   ]
 }
