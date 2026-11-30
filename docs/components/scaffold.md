@@ -6,8 +6,9 @@ status: published
 
 # Scaffold
 
-The scaffold is the frame of an app's page: bars at the top and bottom, rails at the sides, and one or two
-panes between them, arranged by the width the scaffold is given.
+The scaffold is a frame for a screen, or for any part of one: bars at the top and bottom, rails at the sides, and one
+or two panes between them, arranged by the space it is given. A whole app's page can be one; so can a card, a dialog's
+content or a phone-sized preview, since it follows its own box and not the window.
 
 The scaffold is a preview in 3.17.0: it is in `material@next` from 3.17.0-next.4, and its names and options may
 still change before 3.17.0. It is opt-in: nothing in `material`, `material/styles` or `material/elements`
@@ -35,6 +36,36 @@ document.body.append(scaffold.element);
 
 The scaffold fills the height of the box it is in, so give that box one: `height: 100dvh` on the page's root, for
 example. Each pane scrolls on its own.
+
+## A small one
+
+A scaffold in a box of 360 by 420px: the bars keep their places and the list between them scrolls.
+
+```html
+<div class="preview">
+  <m-scaffold layout="feed" feed-label="Inbox">
+    <m-app-bar slot="top" headline="Inbox" no-scroll></m-app-bar>
+    <m-list slot="feed" aria-label="Mail" selection="none">
+      <m-list-item headline="Ada Vale" supporting-text="Lunch on Friday?"></m-list-item>
+      <m-list-item headline="Sam Holt" supporting-text="The train tickets"></m-list-item>
+    </m-list>
+    <m-navigation-bar slot="bottom" value="mail">
+      <m-navigation-bar-item value="mail" icon="…">Mail</m-navigation-bar-item>
+      <m-navigation-bar-item value="chat" icon="…">Chat</m-navigation-bar-item>
+    </m-navigation-bar>
+  </m-scaffold>
+</div>
+```
+
+```css
+.preview {
+  width: 360px;
+  height: 420px;
+  overflow: hidden;
+}
+```
+
+For one pane use `feed`, and name it with `feed-label`. Two panes need a box of at least 840px, whatever the window.
 
 ## Layouts
 
