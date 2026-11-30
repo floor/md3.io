@@ -423,3 +423,5 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* The contents list returns to the start of the body, below the fixed chrome. */
 #page-content-top { scroll-margin-top: calc(var(--header-height) + 16px); }
 .component-tab-page #page-content-top { scroll-margin-top: calc(var(--header-height) + 96px); }
+/* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
+[data-landed]:focus { outline: none; }
