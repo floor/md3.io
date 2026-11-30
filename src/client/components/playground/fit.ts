@@ -29,6 +29,9 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   const scale = Math.min(natural.width > room + SIDE_ROOM * 2 + 0.5 && room > 0 ? room / natural.width : 1, natural.height > roomTall + 1 && roomTall > 0 ? roomTall / natural.height : 1);
   // Times the zoom its page gives it (a dialog's surface), which this one replaces.
   if (scale < 1) content.style.zoom = String(Math.max(0.5, scale) * (parseFloat(getComputedStyle(content).zoom) || 1));
+  // What no zoom fits (a row of extra large groups on a phone) scrolls sideways in its block; the buttons' targets, 4px
+  // past its edge, are no reason to.
+  block.toggleAttribute('data-playground-wide', block.scrollWidth - block.clientWidth > 8);
   return content;
 }
 

@@ -56,6 +56,10 @@
 .playground > .playground__corner--top-end { top: var(--playground-edge); inset-inline-end: var(--playground-edge); flex-direction: row-reverse; }
 .playground > .playground__corner--bottom-start { bottom: var(--playground-edge); inset-inline-start: var(--playground-edge); }
 .playground > .playground__corner--bottom-end { bottom: var(--playground-edge); inset-inline-end: var(--playground-edge); flex-direction: row-reverse; }
+/* Nothing scrolls in a block, save what no zoom fits: a figure is fitted to it (fit.ts). Where a narrow stage scrolls (styles/catalog.css), the
+   buttons' 48px targets, past its edge, made it scroll by 4px (the owner, 2026-11-30). */
+.catalog-visual.property-stage.playground { overflow: visible; justify-content: safe center; }
+.catalog-visual.property-stage.playground[data-playground-wide] { overflow: auto hidden; }
 .playground .playground__tool { color: var(--mtrl-sys-color-on-surface-variant); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
 /* Disabled (the open button while its component is open): material's 38%. */
