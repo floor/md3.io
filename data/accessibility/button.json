@@ -23,7 +23,7 @@
     }
   },
   "keyboard": {
-    "text": "Tab reaches Save, skips disabled Delete, then reaches Follow. Try the buttons here.",
+    "text": "Tab skips disabled buttons. Try an action and a toggle here.",
     "rows": [
       {
         "on": "Buttons",
@@ -40,7 +40,7 @@
         ]
       },
       {
-        "on": "Save",
+        "on": "Button",
         "keys": ["Enter", "Space"],
         "does": "Presses the button.",
         "checks": [
@@ -49,7 +49,7 @@
         ]
       },
       {
-        "on": "Follow",
+        "on": "Toggle button",
         "keys": ["Enter", "Space"],
         "does": "Selects or clears the toggle button, keeping the focus on it.",
         "checks": [
@@ -82,7 +82,7 @@
     ]
   },
   "focus": {
-    "text": "Save comes first in either reading direction. The ring is 3px, 2px away from the button.",
+    "text": "Focus follows the buttons' order in both reading directions. The ring is 3px, 2px away from the button.",
     "ring": { "part": "save", "width": "3px", "offset": "2px" },
     "figures": [
       {
@@ -112,9 +112,9 @@
   "readers": {
     "text": "Each control is a native button. Its text names it, or `ariaLabel` when it has only an icon. These are the browser's trees, not a screen reader's words.",
     "rows": [
-      { "part": "Save", "role": "button", "name": "Save", "state": "" },
-      { "part": "Delete", "role": "button", "name": "Delete", "state": "Disabled" },
-      { "part": "Follow", "role": "button", "name": "Follow", "state": "Pressed or not pressed, with `toggle`" }
+      { "part": "Button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "" },
+      { "part": "Disabled button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Disabled" },
+      { "part": "Toggle button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Pressed or not pressed, with `toggle`" }
     ],
     "trees": [
       { "name": "action tree", "root": "save", "tree": "- button \"Save\"" },
