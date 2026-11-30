@@ -142,9 +142,14 @@ try {
           const figure = page.locator('[data-marks="focus"]');
           await figure.scrollIntoViewIfNeeded();
           await figure.locator('.marks__number').first().waitFor();
-          const numbers = (await figure.locator('.marks__number').allTextContents()).join();
-          const said = spec.focus.figures.flatMap(({ stops }) => Array.from({ length: stops }, (_, index) => index + 1)).join();
-          expect(numbers === said, at(`the focus figure's numbers are ${numbers}, not ${said}`));
+          for (const [index, { name, stops, start, passive }] of spec.focus.figures.entries()) {
+            const value = figure.locator('.marks__value').nth(index);
+            const numbers = (await figure.locator(`.marks__number[data-marks-value="${index}"]`).allTextContents()).join();
+            const said = Array.from({ length: stops }, (_, step) => step + 1).join();
+            expect(numbers === said, at(`${name}: the focus numbers are ${numbers}, not ${said}`));
+            if (start) expect(await value.getAttribute('data-marks-start-found') !== null, at(`${name}: no focus control matches ${start}`));
+            if (passive) expect(await value.locator('.marks__surface[inert]').count() === 1, at(`${name}: the diagram is in the Tab order`));
+          }
         }
       }
       if (spec.targets) {
@@ -155,7 +160,12 @@ try {
           await figure.scrollIntoViewIfNeeded();
           await figure.locator('.marks__size').first().waitFor();
           await page.waitForTimeout(300);
-          sizes.push(...await figure.locator('.marks__size').allTextContents());
+          for (const [index, { name, stops, passive }] of spec.targets.figures.entries()) {
+            const measured = await figure.locator(`.marks__size[data-marks-value="${index}"]`).allTextContents();
+            expect(measured.length === stops, at(`${name}: ${measured.length} drawn targets, not ${stops}`));
+            if (passive) expect(await figure.locator('.marks__value').nth(index).locator('.marks__surface[inert]').count() === 1, at(`${name}: the diagram is in the Tab order`));
+            sizes.push(...measured);
+          }
         }
         for (const name of spec.targets.parts ?? []) {
           await open();
@@ -212,9 +222,16 @@ try {
               const host = document.querySelector(`${figure} ${element}`)!;
               for (const [attribute, value] of Object.entries(attributes)) { if (value === null) host.removeAttribute(attribute); else host.setAttribute(attribute, value); }
             }, { figure: FIGURE, element, mode, attributes });
-            if (spec.parts[name]!.reach) await start(name);
+            if (spec.parts[name]!.reach || contrast.focused) await start(name);
+            const measured = part(name).first();
+            if (!contrast.focused && await hasFocus(measured)) await measured.evaluate(control => {
+              let active = control.ownerDocument.activeElement;
+              while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+              if (active instanceof HTMLElement) active.blur();
+            });
             await page.waitForTimeout(500);
-            const ratio = await part(name).first().evaluate((control, selector) => {
+            expect(await hasFocus(measured) === (contrast.focused ?? false), at(`${variant || name}, ${mode}: unexpected focus state during the contrast measurement`));
+            const ratio = await measured.evaluate((control, selector) => {
               const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
               // What is painted: the text's color over every background behind it, from the page up.
               type Layer = [color: string, alpha: number];

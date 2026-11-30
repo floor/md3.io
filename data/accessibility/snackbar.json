@@ -219,7 +219,26 @@
       "width": "3px",
       "offset": "2px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Left to right",
+        "set": {
+          "template": "snackbar"
+        },
+        "stops": 2,
+        "dir": "ltr",
+        "passive": true
+      },
+      {
+        "name": "Right to left",
+        "set": {
+          "template": "snackbar"
+        },
+        "stops": 2,
+        "dir": "rtl",
+        "passive": true
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -258,9 +277,27 @@
     ]
   },
   "targets": {
-    "text": "The action and compact close buttons draw 40px tall. They can be pressed over at least 48 by 48px. The regular close button draws 48 by 48px.",
+    "text": "The action and compact close buttons draw 40px tall. They can be pressed over at least 48 by 48px. The regular close button draws 48 by 48px. The dashed areas are measured in the figure.",
     "least": 48,
-    "figures": [],
+    "figures": [
+      {
+        "name": "Compact close",
+        "set": {
+          "template": "snackbar"
+        },
+        "stops": 2,
+        "passive": true
+      },
+      {
+        "name": "Regular close",
+        "set": {
+          "template": "snackbar",
+          "compactClose": false
+        },
+        "stops": 2,
+        "passive": true
+      }
+    ],
     "parts": [
       "action",
       "close"
@@ -283,10 +320,14 @@
             "compact-close": ""
           }
         }
-      ]
+      ],
+      "focused": true
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the action text has at least 4.3:1 in every variant, with the focus on it."
+      "**Contrast:** in the baseline theme, light and dark, the action text has at least 4.3:1 in every variant, with the focus on it.",
+      "**Reduced motion:** the snackbar fades in without growing.",
+      "**Text size:** raising the page’s base font to 24px leaves the message at 14px.",
+      "**Right to left:** the action and close button move to the left of the message."
     ]
   },
   "app": {
