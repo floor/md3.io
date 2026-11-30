@@ -536,7 +536,7 @@
   },
   "display": {
     "contrast": {
-      "least": 4,
+      "least": 5.6,
       "part": "first",
       "on": ".mtrl-menu__item-text",
       "variants": [
@@ -571,7 +571,7 @@
       ]
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 4.0:1 for the item label with the focus on it in every variant."
+      "**Contrast** in the baseline theme, light and dark, is at least 5.6:1 for the item label with the focus on it in every variant."
     ]
   },
   "app": {
@@ -586,7 +586,6 @@
     "The main menu exposes two unnamed menu roles, one inside the other. A fix is planned.",
     "Forward Tab closes the web component's menu and leaves focus on its opener. A fix is planned.",
     "Right opens a submenu whose opener is disabled. A fix is planned.",
-    "Vertical items have a 44px target height. Dense items have a 32px target height. Both are below 48px. A fix is planned.",
-    "The focused vibrant item label measures 4.07:1 in dark mode, below 4.5:1."
+    "Vertical items have a 44px target height. Dense items have a 32px target height. Both are below 48px. A fix is planned."
   ]
 }
