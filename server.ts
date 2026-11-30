@@ -320,7 +320,7 @@ const primaryRail = (current: string): string => {
   let markup = railCache.get(current);
   if (!markup) {
     // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
-    const items = [{ label: 'Material', href: '/', icon: 'cookie_shape' }, ...primaryDestinations]
+    const items = [{ label: 'Material', href: '/', icon: 'pixel_circle' }, ...primaryDestinations]
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}">${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
