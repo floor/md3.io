@@ -37,6 +37,12 @@ export const withThemeSource = (config: { themes: ThemeData[] }) => (app: App) =
       listed: config.themes.filter(theme => !isVariantTheme(theme.name)).map(theme => ({ ...theme, label: THEME_COLORS.find(c => c.id === resolveTheme(theme.name).color)?.label ?? theme.label })),
       get: (name: string): ThemeData => byName.get(name) ?? fallback,
       has: (name: string) => byName.has(name),
+      persistScheme: (variant: string, contrast: number) => {
+        const name = app.state.get('theme') as string;
+        if (byName.get(name)?.seed) return;
+        const choice = choiceFromScheme(name, variant, contrast);
+        themeStore.set({ base: choice.theme, contrast: choice.contrast });
+      },
       current: (): ThemeData => byName.get(app.state.get('theme') as string) ?? fallback,
       /** A built-in theme goes through the store; one made here only into the state. */
       select: (name: string) => {
