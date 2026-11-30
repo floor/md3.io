@@ -361,7 +361,9 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
     // drawer stay live throughout. Only a closing modal drawer uses a view transition, to slide
     // out over the whole window while the page changes behind it.
     const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tabSwitch = sameComponentTabs(next);
+    // A same-page link is an ordinary page visit, including the first contents entry.
+    // Only a move to a different component tab keeps the hero and sticky bar in place.
+    const tabSwitch = new URL(renderedURL).pathname !== url.pathname && sameComponentTabs(next);
     const scrolled = scrollY;
     const modalClosing = !!document.querySelector<HTMLDialogElement>('#site-nav-dialog')?.open;
     const transitionEnabled = motion && modalClosing && !!document.startViewTransition;
@@ -465,39 +467,10 @@ if (location.hash && (performance.getEntriesByType('navigation')[0] as Performan
   if (anchor) land(anchor);
 }
 if (shell && content && layout) {
-  // The first contents entry is a page visit: the hero and title, not the article below them.
-  // Without script its ordinary page URL has the same destination.
-  document.addEventListener('click', event => {
-    const link = event.composedPath().find(node => node instanceof HTMLAnchorElement) as HTMLAnchorElement | undefined;
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !link?.matches('.doc-toc [data-page-top]')) return;
-    event.preventDefault();
-    request?.abort();
-    landing?.abort();
-    remember();
-    const url = new URL(location.href);
-    url.hash = '';
-    if (url.href !== location.href) {
-      fallbackKey = crypto.randomUUID();
-      history.pushState({ md3Navigation: fallbackKey }, '', url);
-    }
-    renderedURL = url.href;
-    restore(url);
-    remember();
-  });
   if (api) {
     api.addEventListener('navigate', event => {
       const url = new URL(event.destination.url);
-      const samePage = url.pathname === location.pathname && url.search === location.search;
-      const contentsLink = event.sourceElement instanceof HTMLAnchorElement && event.sourceElement.closest('.doc-toc');
-      if (event.canIntercept && samePage && (event.navigationType === 'traverse' || url.hash && contentsLink)) {
-        // Contents landings use manual scrolling. Their history entries need the saved position too,
-        // including the hashless page-top entry; native fragment restoration would return to the section.
-        const position = event.navigationType === 'traverse' ? positions.get(event.destination.key) : undefined;
-        remember();
-        event.intercept({ focusReset: 'manual', scroll: 'manual', handler: async () => { request?.abort(); landing?.abort(); renderedURL = url.href; restore(url, position); remember(); } });
-        return;
-      }
-      if (!event.canIntercept || event.hashChange || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;
+      if (!event.canIntercept || event.hashChange && !!url.hash || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;
       // Do not intercept replaceState/pushState used by framework chips and theme links.
       if (event.navigationType !== 'traverse' && !event.sourceElement) return;
       remember();
