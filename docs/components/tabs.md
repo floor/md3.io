@@ -184,13 +184,7 @@ The web component's `change` carries `{ value }`.
 
 ## Accessibility
 
-- The row is a `tablist`, each tab a `tab` with `aria-selected`, and a panel supplied as above
-  a `tabpanel` linked by `aria-controls`. Name the row with `aria-label` when nothing else on
-  the page does.
-- The row is one Tab stop, on the selected tab. The arrows move focus between tabs, following
-  the reading direction; `Home` and `End` go to the ends; disabled tabs are skipped.
-- `Space` or `Enter` selects the focused tab; with `autoActivate`, every arrow press selects.
-- The 3dp focus ring is drawn inside the tab, so the row's edge never clips it.
+<!-- accessibility -->
 
 ## Styling
 
