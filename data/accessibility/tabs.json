@@ -263,7 +263,7 @@
     ]
   },
   "targets": {
-    "text": "A selected text tab can be pressed over 45px of height in the primary figure and 46px in the secondary one. The other enabled tabs have 48px targets.",
+    "text": "A selected text tab can be pressed over 45px of height in the primary figure and 46px in the secondary one. The other enabled tabs have 47px targets.",
     "least": 45,
     "figures": [
       {
