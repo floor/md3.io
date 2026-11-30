@@ -1,4 +1,4 @@
-import './search';
+import './search-launcher';
 import './client-navigation';
 import { startClocks } from './clock';
 import { applyTheme } from './theme-sheets';
