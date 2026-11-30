@@ -14,6 +14,9 @@ registerPage('site-content', (content, life) => {
   initSiteNavigation(content, life);
   // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
   for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) drawWaves(tile);
+  // Previous and next are tabs too: their ripple.
+  const pager = content.querySelector<HTMLElement>('.page-nav');
+  if (pager) { const pagerTabs = createNavigationTabs({ element: pager }); life.add(() => pagerTabs.destroy()); }
   // A component's tab bar sticks under the header; stuck, it narrows (site.css).
   const tabBar = content.querySelector<HTMLElement>('.navigation-tabs');
   if (tabBar) {
