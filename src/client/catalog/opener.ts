@@ -3,6 +3,7 @@
 const kinds: Record<string, () => Promise<{ define: () => void }>> = {
   dialog: () => import('./openers/dialog'),
   datepicker: () => import('./openers/datepicker'),
+  timepicker: () => import('./openers/timepicker'),
   'bottom-sheet': () => import('./openers/bottom-sheet'),
   'side-sheet': () => import('./openers/side-sheet'),
 };
