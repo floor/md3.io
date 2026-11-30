@@ -58,14 +58,14 @@
     }
   },
   "keyboard": {
-    "text": "One stop per enabled destination for Tab, and the left and right arrows to move along the row. Try it here.",
+    "text": "Tab reaches each destination in turn, and the left and right arrows move along the row. Try it here.",
     "rows": [
       {
         "on": "Page",
         "keys": [
           "Tab"
         ],
-        "does": "Goes to the first enabled destination, then to each enabled destination in turn.",
+        "does": "Goes to the first destination, then to each destination in turn.",
         "checks": [
           {
             "from": "first",
@@ -89,7 +89,7 @@
           "Right",
           "Left"
         ],
-        "does": "Goes to the next or the previous enabled destination, and around at the ends; reversed in right-to-left.",
+        "does": "Goes to the next or the previous destination, and around at the ends; reversed in right-to-left.",
         "checks": [
           {
             "from": "first",
@@ -120,7 +120,7 @@
           "Home",
           "End"
         ],
-        "does": "Goes to the first or the last enabled destination.",
+        "does": "Goes to the first or the last destination.",
         "checks": [
           {
             "from": "first",
@@ -181,7 +181,7 @@
     ]
   },
   "focus": {
-    "text": "The destinations are visited in order from start to end; in right-to-left, the row reverses and the first destination is on the right. The ring is 3px, 2px outside the pill indicator.",
+    "text": "Tab reaches the destinations in order from start to end; in right-to-left, the row reverses and the first destination is on the right. The ring is 3px, 2px away from the pill. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "on": ".mtrl-navigation-bar__indicator",
@@ -204,7 +204,7 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. A destination is a `button`, or a `link` when it has `href`. A badge appends its `badgeLabel` (or its count, or `\"New notification\"` for an unlabelled dot) to the destination's `aria-label` after a comma.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A destination is a `button`, or a `link` when it has `href`. A badge appends its `badgeLabel` (or its count, or `\"New notification\"` for an unlabeled dot) to the destination's `aria-label` after a comma.",
     "rows": [
       {
         "part": "Bar",
@@ -216,7 +216,7 @@
         "part": "Destination",
         "role": "button",
         "name": "Its `label`, plus `, <badge>` when badged (`link` with `href`)",
-        "state": "Current page (`aria-current=\"page\"`) when active; disabled"
+        "state": "Current page (`aria-current=\"page\"`) when active"
       }
     ],
     "trees": [
@@ -234,7 +234,7 @@
     ]
   },
   "targets": {
-    "text": "Each destination fills its share of the bar's width and is 64px tall in both vertical and horizontal layouts. The outlines are measured on both layouts.",
+    "text": "Each destination fills its share of the bar's width, is 64px tall, and can be pressed over at least 48 by 48px in both vertical and horizontal layouts.",
     "least": 48,
     "figures": [
       {
@@ -275,9 +275,9 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the destination labels have at least 8.1:1 against the bar in both layouts.",
+      "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.1:1 in every variant.",
       "**Reduced motion:** with the system's setting, the active pill, icon color and hide-on-scroll transition happen at once.",
-      "**Text size:** the label grows with the page's zoom. It is set in pixels (12px) on a single line with ellipsis truncation, so the browser's own text size does not change it.",
+      "**Text size:** the destination label is 12px. Doubling the page's root font size leaves it at 12px.",
       "**Right to left:** the row reverses from right to left, and `Left` and `Right` trade directions."
     ]
   },
@@ -290,7 +290,6 @@
     ]
   },
   "issues": [
-    "**No separate accessible label per destination:** each destination takes its `aria-label` from the visible `label` (plus any badge), with no `ariaLabel` option to expand an abbreviated visible label.",
-    "**Labels truncate on one line instead of wrapping:** `.mtrl-navigation-bar__label` sets `white-space: nowrap` and `text-overflow: ellipsis` inside a fixed 64px vertical (or 40px horizontal) content box, so long or zoomed labels clip with an ellipsis rather than wrapping to two lines."
+    "**A hidden bar stays in the Tab order:** calling `hide()` (or hiding on scroll) slides the bar off screen without marking it `inert`, so Tab still reaches its destinations."
   ]
 }

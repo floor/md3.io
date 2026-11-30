@@ -36,7 +36,7 @@
     }
   },
   "keyboard": {
-    "text": "The app bar has no composite keyboard handler of its own: Tab visits the leading navigation button and each trailing action button in DOM order, and Enter or Space activates the focused button. Try it here.",
+    "text": "The app bar has no composite keyboard handler of its own: Tab reaches the leading navigation button and each trailing action button in DOM order, and Enter or Space activates the focused button. Try it here.",
     "rows": [
       {
         "on": "Page",
@@ -113,7 +113,7 @@
     ]
   },
   "focus": {
-    "text": "Tab visits the leading button first and then each trailing action button from start to end; the headline is not a focus stop. Each icon button shows a 3px focus ring, 2px outside its circular bounds.",
+    "text": "Tab reaches the leading button first and then each trailing action button from start to end; the headline is not in the Tab order. The ring is 3px, 2px away from the button. A pointer shows no ring.",
     "ring": {
       "part": "back",
       "width": "3px",
@@ -135,19 +135,13 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. material renders the headline as an `<h1>` (in this page's demo figures it is given `role=\"presentation\"` so the documentation page keeps one level-1 heading).",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. material renders the headline as an `<h1>`, so the screen should not have another (in this page's demo figures it is given `role=\"presentation\"` so the documentation page keeps one level-1 heading). A long headline is cut with an ellipsis visually and stays whole in the tree.",
     "rows": [
       {
         "part": "Bar",
         "role": "banner",
         "name": "`aria-label` on `<m-app-bar>`, or `\"Top app bar\"`",
         "state": ""
-      },
-      {
-        "part": "Headline",
-        "role": "heading",
-        "name": "Its `title` (`headline` on `<m-app-bar>`)",
-        "state": "Level 1 (`<h1>`)"
       },
       {
         "part": "Leading button",
@@ -171,7 +165,7 @@
     ]
   },
   "targets": {
-    "text": "At the default `standard` inset, icon buttons in the leading and trailing slots expand to 48 × 48px. At `insetLayout: 'wide'`, the buttons draw at 40 × 40px with 8px between trailing buttons and keep a centered 48 × 48px touch target.",
+    "text": "Each leading and trailing icon button can be pressed over at least 48 by 48px: at the default `standard` inset the buttons are 48 by 48px, and at `insetLayout: 'wide'` they draw at 40 by 40px with 8px between trailing buttons and a 48 by 48px target.",
     "least": 48,
     "figures": [
       {
@@ -218,9 +212,9 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 against the bar surface.",
-      "**Reduced motion:** with the system's setting, height, color, shadow, and headline size transitions on scroll collapse to 0.01ms.",
-      "**Text size:** the headline grows with the page's zoom. It is set in pixels (22px in small and center, 24px in medium, 28px in large) on a single line with ellipsis truncation, so the browser's own text size does not change it.",
+      "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 in every variant.",
+      "**Reduced motion:** with the system's setting, height, color, shadow and headline size transitions on scroll collapse to 0.01ms.",
+      "**Text size:** the headline is 22px in a small or center bar (24px in medium, 28px in large). Doubling the page's root font size leaves it at 22px.",
       "**Right to left:** the leading button moves to the right, the trailing actions move to the left, and the headline aligns to the right."
     ]
   },
@@ -231,10 +225,5 @@
       "Pair the leading menu button with `aria-expanded` and `aria-controls` when it opens and closes a navigation drawer or rail.",
       "Keep the `title` concise so it identifies the current screen before single-line truncation."
     ]
-  },
-  "issues": [
-    "**The JavaScript factory has no `ariaLabel` option:** `<m-app-bar>` forwards its `aria-label` attribute to the inner `<header role=\"banner\">`, whereas `createAppBar` always sets `aria-label=\"Top app bar\"` unless overridden on `bar.element`.",
-    "**The landmark role and heading level cannot be changed:** the bar always renders `<header role=\"banner\">` and `<h1>`, even when placed inside a secondary pane or dialog that already has a page banner and level-1 heading.",
-    "**The headline never wraps across lines:** `.mtrl-top-app-bar__headline` uses `white-space: nowrap` and `text-overflow: ellipsis` in `medium` and `large` bars as well as `small` ones."
-  ]
+  }
 }
