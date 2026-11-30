@@ -864,7 +864,7 @@ const expressiveNote = (slug: string): string => {
   const note = NOTES[slug];
   if (!note) return '';
   return (note.advice ? `<p class="property-advice" role="note">${note.advice}</p>` : '')
-    + `<section class="property-note" aria-labelledby="property-expressive"><h2 id="property-expressive">At a glance</h2><div class="property-note__body">`
+    + `<section class="property-note" id="property-expressive" aria-label="Overview"><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
     // A page whose JSON declares its glance shows it as a playground; the others, their stage.
     + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage ?? ''}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
@@ -1002,5 +1002,5 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   }).join('');
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);
-  return { html: withDays(`<div class="property-sections">${note}${html}${issues}</div>`), toc: [...(note ? [{ id: 'property-expressive', title: 'At a glance' }] : []), ...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
+  return { html: withDays(`<div class="property-sections">${note}${html}${issues}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
 }

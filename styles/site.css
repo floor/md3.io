@@ -339,7 +339,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* A component's tabs stay in reach, as on m3.material.io: the bar sticks under the header,
    and once stuck it narrows to the body's width with a shadow (site-content.ts marks it). */
 /* A section reached from On this page lands below the stuck tabs. */
-:is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground { scroll-margin-top: calc(var(--header-height) + 96px); }
+:is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground, #property-expressive { scroll-margin-top: calc(var(--header-height) + 96px); }
 /* A tab's body is at least the window's height, so a short tab (Accessibility) still lets the
    bar stay at the top after a switch. */
 :is(.component-page, .component-tab-page) > .component-overview { min-height: calc(100dvh - var(--header-height)); }
