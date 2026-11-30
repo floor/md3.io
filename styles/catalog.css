@@ -326,6 +326,10 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 }
 /* A small corner, as m3.material.io's figures: M3's medium corner (12px). */
 .catalog-visual.property-stage { border-radius: var(--mtrl-sys-shape-corner-medium, 12px); }
+/* A figure's picker is built in a shadow root of ours, where material's @property rules register nothing: here, for the
+   page, so its dial's hand moves. An <m-timepicker> registers its own. */
+@property --mtrl-time-picker-angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --mtrl-time-picker-radius { syntax: "<length>"; inherits: true; initial-value: 101px; }
 /* A picker shown open in a property stage keeps its own width: in a flex row it would shrink below its calendar or its fields. */
 .property-picker { display: block; width: max-content; flex-shrink: 0; }
 .property-value:has(.property-picker) { flex-shrink: 0; }
