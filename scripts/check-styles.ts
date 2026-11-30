@@ -447,6 +447,7 @@ try {
   for (const role of THEME_ROLES) if (roundTrip[role] !== undefined) assert(roundTrip[role] === orangeVibrantHigh[role], `orange × Vibrant × High ${role}: ${roundTrip[role]}, the engine gives ${orangeVibrantHigh[role]}`);
   await pickVariant('Tonal Spot');
   await setContrast('Standard');
+  await until(() => page.locator('html').getAttribute('data-theme-contrast'), 'standard', 'Standard contrast updates the shared appearance before changing source');
   // Blue's baseline sheet and a variant generated from its documented source seed.
   const blueCss = await (await fetch(`${base}/dist/material/themes/blue-baseline.css`)).text();
   await pickTheme('Blue');

@@ -11,7 +11,7 @@ import { replacePageURL } from './page-lifecycle';
 // and a change made anywhere else (the header) arrives as `md3:appearance` and is
 // applied without saving. Its own key (`md3-styles-theme`) keeps the rest.
 import { defaultState, normalize, parse, serialize, type SectionKey, type ThemeBase, type ThemeState } from '../shared/theme-state';
-import { LEGACY_THEME_COLORS } from '../shared/theme-choice';
+import { LEGACY_THEME_COLORS, resolveTheme } from '../shared/theme-choice';
 import { APPEARANCE_KEY, currentAppearance, onAppearance, setAppearance } from './appearance';
 
 const STORAGE_KEY = 'md3-styles-theme';
@@ -29,7 +29,8 @@ function load(): { state: ThemeState; fromLink: boolean } {
   const linked = url.searchParams.get('theme');
   if (linked !== null && (themeBase.themes.includes(linked) || Object.hasOwn(LEGACY_THEME_COLORS, linked))) {
     const saved = parse(read(STORAGE_KEY) ?? '', themeBase) ?? defaultState();
-    return { state: normalize({ ...saved, base: linked, contrast: url.searchParams.get('contrast') ?? (linked === 'highcontrast' ? 'high' : saved.contrast) }, themeBase), fromLink: true };
+    const choice = resolveTheme({ theme: linked, variant: url.searchParams.get('variant'), contrast: url.searchParams.get('contrast') ?? saved.contrast });
+    return { state: normalize({ ...saved, base: choice.theme, contrast: choice.contrast }, themeBase), fromLink: true };
   }
   if (linked !== null) {
     url.searchParams.delete('theme');

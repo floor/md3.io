@@ -4,7 +4,7 @@
 // which the app follows. Both land in `app.state`.
 import { themeStore } from '../../theme-store';
 import type { App } from '../core/foundation';
-import { THEME_COLORS, resolveTheme } from '../../../shared/theme-choice';
+import { THEME_COLORS, resolveTheme, choiceFromScheme } from '../../../shared/theme-choice';
 
 /** mtrl's variant themes (baseline's seed through another variant): a variant here, not a theme. */
 export const isVariantTheme = (name: string) => resolveTheme(name).style !== 'baseline';
@@ -41,8 +41,14 @@ export const withThemeSource = (config: { themes: ThemeData[] }) => (app: App) =
       /** A built-in theme goes through the store; one made here only into the state. */
       select: (name: string) => {
         if (!byName.has(name)) return;
+        const old = byName.get(app.state.get('theme') as string) ?? fallback;
+        const variant = (app.state.get('variant') as string | null) ?? old.spec?.variant ?? 'tonal-spot';
+        const contrast = (app.state.get('contrast') as number | null) ?? old.spec?.contrast ?? 0;
         app.state.set('theme', name);
-        if (!byName.get(name)!.seed) themeStore.set({ base: name });
+        if (!byName.get(name)!.seed) {
+          const choice = choiceFromScheme(name, variant, contrast);
+          themeStore.set({ base: choice.theme, contrast: choice.contrast });
+        }
       },
       /** Adds (or replaces) a theme made here, and shows it. */
       add: (theme: ThemeData) => {

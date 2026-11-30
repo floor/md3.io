@@ -45,8 +45,15 @@ export function resolveTheme(raw: unknown, config = THEME_CONFIG): ThemeChoice {
     }
     if (name === 'highcontrast') contrast = 'high';
   }
+  const askedStyle = config.styles.find(s => s.id === input.variant || s.variant !== null && s.variant === input.variant);
+  if (askedStyle) style = askedStyle.id;
   if (color !== 'purple' && (style === 'rainbow' || style === 'fruit-salad')) style = 'baseline';
   return { color, style, contrast, theme: color === 'purple' ? style : `${color}-${style}` };
+}
+/** The Styles editor's scheme controls and the header use the same choice. */
+export function choiceFromScheme(theme: string, variant: string, contrast: number): ThemeChoice {
+  return resolveTheme({ color: resolveTheme(theme).color, style: variant === 'tonal-spot' || variant === 'original' ? 'baseline' : variant,
+    contrast: contrast === 1 ? 'high' : contrast === 0.5 ? 'medium' : 'standard' });
 }
 export const themeChoices = THEME_COLORS.flatMap(color => THEME_STYLES
   .filter(style => color.id === 'purple' || style.variant !== null)
@@ -65,7 +72,7 @@ export function initializeTheme(): void {
   let input: unknown = saved;
   if (linked) {
     const known = resolveTheme(linked).theme === linked || Object.hasOwn(THEME_CONFIG.legacy, linked);
-    if (known) input = { theme: linked, contrast: params.get('contrast') ?? saved.contrast };
+    if (known) input = { theme: linked, variant: params.get('variant'), contrast: params.get('contrast') ?? saved.contrast };
     else if (linked.length <= 4096) try {
       const state = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(linked.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
       if (state.v === 1) { input = { theme: state.base, contrast: state.contrast }; if (state.mode === 'light' || state.mode === 'dark') chosenMode = state.mode; }

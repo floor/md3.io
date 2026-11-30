@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
-import { themeChoices, themeNames, resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeBootScript } from '../src/shared/theme-choice';
+import { themeChoices, themeNames, resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeBootScript, choiceFromScheme } from '../src/shared/theme-choice';
 import { choicePalette, choiceSheet } from '../scripts/theme-chooser-sheets';
 import { contrastRatio } from '../src/shared/color';
 import { normalize, serialize } from '../src/shared/theme-state';
@@ -44,6 +44,12 @@ describe('color, style and contrast', () => {
     const attrs: Record<string, string> = {};
     new Function('document', 'localStorage', 'location', 'matchMedia', themeBootScript())({ documentElement: { dataset: attrs, style: {} } }, { getItem: () => null, setItem() {} }, { search: '?theme=' + serialize({ v: 1, base: 'teal-vibrant', mode: 'light', contrast: 'high' }) }, () => ({ matches: false }));
     expect(attrs).toMatchObject({ theme: 'teal-vibrant', themeMode: 'light', themeContrast: 'high' });
+  });
+  test('scheme controls preserve contrast when a source changes, and style links resolve before paint', () => {
+    expect(choiceFromScheme('blue-baseline', 'tonal-spot', 0)).toEqual(resolveTheme('blue-baseline'));
+    expect(choiceFromScheme('blue-baseline', 'vibrant', 1)).toEqual(resolveTheme({ theme: 'blue-vibrant', contrast: 'high' }));
+    expect(resolveTheme({ theme: 'orange-baseline', variant: 'vibrant', contrast: 'high' })).toEqual(resolveTheme({ theme: 'orange-vibrant', contrast: 'high' }));
+    expect(resolveTheme({ theme: 'blue-baseline', variant: 'rainbow' }).theme).toBe('blue-baseline');
   });
   test('a fresh browser follows the system without storing a manual mode', () => {
     const values = new Map<string, string>();
