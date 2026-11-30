@@ -51,6 +51,15 @@ describe('color, style and contrast', () => {
     expect(resolveTheme({ theme: 'orange-baseline', variant: 'vibrant', contrast: 'high' })).toEqual(resolveTheme({ theme: 'orange-vibrant', contrast: 'high' }));
     expect(resolveTheme({ theme: 'blue-baseline', variant: 'rainbow' }).theme).toBe('blue-baseline');
   });
+  test('a component variant query does not change the global palette style', () => {
+    const run = (pathname: string) => {
+      const attrs: Record<string, string> = {};
+      new Function('document', 'localStorage', 'location', 'matchMedia', themeBootScript())({ documentElement: { dataset: attrs, style: {} } }, { getItem: () => null, setItem() {} }, { pathname, search: '?theme=blue-baseline&variant=vibrant' }, () => ({ matches: true }));
+      return attrs.theme;
+    };
+    expect(run('/components/toolbar/playground/')).toBe('blue-baseline');
+    expect(run('/styles/themes/')).toBe('blue-vibrant');
+  });
   test('a fresh browser follows the system without storing a manual mode', () => {
     const values = new Map<string, string>();
     const attrs: Record<string, string> = {};

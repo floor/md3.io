@@ -29,7 +29,7 @@ function load(): { state: ThemeState; fromLink: boolean } {
   const linked = url.searchParams.get('theme');
   if (linked !== null && (themeBase.themes.includes(linked) || Object.hasOwn(LEGACY_THEME_COLORS, linked))) {
     const saved = parse(read(STORAGE_KEY) ?? '', themeBase) ?? defaultState();
-    const choice = resolveTheme({ theme: linked, variant: url.searchParams.get('variant'), contrast: url.searchParams.get('contrast') ?? saved.contrast });
+    const choice = resolveTheme({ theme: linked, variant: url.pathname === '/styles/themes/' ? url.searchParams.get('variant') : null, contrast: url.searchParams.get('contrast') ?? saved.contrast });
     return { state: normalize({ ...saved, base: choice.theme, contrast: choice.contrast }, themeBase), fromLink: true };
   }
   if (linked !== null) {

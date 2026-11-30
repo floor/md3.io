@@ -72,7 +72,7 @@ export function initializeTheme(): void {
   let input: unknown = saved;
   if (linked) {
     const known = resolveTheme(linked).theme === linked || Object.hasOwn(THEME_CONFIG.legacy, linked);
-    if (known) input = { theme: linked, variant: params.get('variant'), contrast: params.get('contrast') ?? saved.contrast };
+    if (known) input = { theme: linked, variant: location.pathname === '/styles/themes/' ? params.get('variant') : null, contrast: params.get('contrast') ?? saved.contrast };
     else if (linked.length <= 4096) try {
       const state = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(linked.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
       if (state.v === 1) { input = { theme: state.base, contrast: state.contrast }; if (state.mode === 'light' || state.mode === 'dark') chosenMode = state.mode; }
