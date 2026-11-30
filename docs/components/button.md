@@ -191,10 +191,7 @@ are not called while the button is disabled.
 
 ## Accessibility
 
-- A native `<button>`, named by its label, or by `ariaLabel` when it has only an icon.
-- `Tab` focuses it; `Enter` and `Space` activate it.
-- Disabled, it leaves the tab order and its handlers are not called.
-- `type: 'submit'` submits the form it is in; the web component submits its host's form.
+<!-- accessibility -->
 
 ## Styling
 
