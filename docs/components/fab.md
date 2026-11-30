@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: published
 ---
 
-# FAB
+# FABs
 
 A floating action button (FAB) carries the one action a screen is for: compose, add, start. It
 floats above the content, holds an icon and no label, and there is at most one in view. When

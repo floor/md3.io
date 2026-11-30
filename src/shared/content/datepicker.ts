@@ -76,7 +76,7 @@ const datepickerScenarios: readonly Scenario[] = [
 ];
 
 export const datepickerComponent = {
-  group: 'Selection & input', name: 'Date picker', factory: 'createDatePicker', variable: 'datePicker',
+  group: 'Selection & input', name: 'Date pickers', factory: 'createDatePicker', variable: 'datePicker',
   description: 'Choose a date or enter one by keyboard. Explore calendar and input modes, ranges, and selection limits.',
   summary: 'Calendar and keyboard entry for dates and ranges.', styles: ['datepicker'],
   scenarios: datepickerScenarios,

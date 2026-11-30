@@ -44,15 +44,15 @@ component below looks right to you.
 
 | Component | In 3.17 | To keep 3.16: option | Attribute |
 |-----------|---------|----------------------|-----------|
-| App bar | Edge icon buttons of 48dp, 4dp from the edge; medium and large titles 16dp from the edge | `insetLayout: 'wide'` | `inset-layout="wide"` |
-| Card, clickable | A press ripples | `ripple: false` | `no-ripple` |
-| List, segmented | Rows have 10dp above and below | `rowSpacing: 'lines'` | `row-spacing="lines"` |
-| List, segmented | Unselected rows are on `surface` | `tone: 'surface-container'` | `tone="surface-container"` |
+| App bars | Edge icon buttons of 48dp, 4dp from the edge; medium and large titles 16dp from the edge | `insetLayout: 'wide'` | `inset-layout="wide"` |
+| Cards, clickable | A press ripples | `ripple: false` | `no-ripple` |
+| Lists, segmented | Rows have 10dp above and below | `rowSpacing: 'lines'` | `row-spacing="lines"` |
+| Lists, segmented | Unselected rows are on `surface` | `tone: 'surface-container'` | `tone="surface-container"` |
 | Select | The list is on `surface-container`, with 4dp corners | `popupSurface: 'expressive'` | `popup-surface="expressive"` |
 | Snackbar | The close button is 48dp, 12dp on either side of its icon | `compactClose: true` | `compact-close` |
-| Split button | The closed chevron is offset optically, mirrored in right-to-left | `chevronAlignment: 'center'` | `chevron-alignment="center"` |
-| Time picker | The dial moves with the fast spatial spring | `dialSpring: 'default-spatial'` | `dial-spring="default-spatial"` |
-| Tooltip | No caret, 4dp from its anchor | `caret: true` (a 16 × 8dp caret, 8dp from its anchor) | `caret` |
+| Split buttons | The closed chevron is offset optically, mirrored in right-to-left | `chevronAlignment: 'center'` | `chevron-alignment="center"` |
+| Time pickers | The dial moves with the fast spatial spring | `dialSpring: 'default-spatial'` | `dial-spring="default-spatial"` |
+| Tooltips | No caret, 4dp from its anchor | `caret: true` (a 16 × 8dp caret, 8dp from its anchor) | `caret` |
 
 Two components change through custom properties:
 
@@ -106,7 +106,7 @@ The dialog's `large` size is deprecated and leaves in 4.0. `medium` has the same
 ## New in 3.17
 
 - [Scaffold](../scaffold/): `<m-scaffold>` and `createScaffold`, a page's frame.
-- [App bar](../app-bar/): `scrollTarget` on `createAppBar()`, as `scroll-target` on the element.
+- [App bars](../app-bar/): `scrollTarget` on `createAppBar()`, as `scroll-target` on the element.
 - [Tabs](../tabs/): `scrollable="false"` on `<m-tabs>`, for fixed tabs.
 - [Carousel](../carousel/): `addSlides(slides, index?)`, several slides with one layout.
 - [Chips](../chips/): `selectable: false` on an input chip keeps its action and removal, without a selection.

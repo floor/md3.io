@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# List
+# Lists
 
 A list is a continuous, vertical index of text and images: a headline per row, with an
 overline, supporting text, and leading and trailing content such as an icon, an avatar or a

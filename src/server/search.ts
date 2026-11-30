@@ -96,7 +96,8 @@ function componentDocuments(): IndexDocument[] {
     return {
       id: `components:${slug}`, section: addon ? 'Add-ons' : 'Components', title: component.name, heading: '', group: componentDeprecations[slug] ? 'Deprecated' : addon ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component',
       description: component.description,
-      tags: [slug, ...elements.map(name => `m-${name}`)].join(' '),
+      // Both name forms, so "checkboxes" finds Checkbox and "buttons" finds Buttons.
+      tags: [slug, ...nameForms(component.name), ...elements.map(name => `m-${name}`)].join(' '),
       api: [
         component.factory,
         ...(slug === 'app-bar' ? ['createTopAppBar'] : slug === 'navigation-drawer' ? ['createDrawer'] : []),
@@ -219,13 +220,63 @@ function textSnippet(body: string, description: string, terms: string[]): string
   return `${start > 0 ? '…' : ''}${body.slice(start, end).trim()}${end < body.length ? '…' : ''}`;
 }
 
+/**
+ * The name people read, and its other number, so a search for either form can
+ * prefer that component. "Buttons" is already plural; "Checkbox" is singular.
+ */
+export function nameForms(name: string): [string, string] {
+  const lower = name.toLowerCase();
+  const words = lower.split(' ');
+  const last = words.at(-1)!;
+  const irregularSingular: Record<string, string> = { checkboxes: 'checkbox', searches: 'search', switches: 'switch' };
+  const irregularPlural: Record<string, string> = { checkbox: 'checkboxes', search: 'searches', switch: 'switches' };
+  const head = words.slice(0, -1);
+  if (last in irregularSingular || (last.endsWith('s') && !last.endsWith('ss'))) {
+    const singularLast = irregularSingular[last] ?? last.slice(0, -1);
+    return [[...head, singularLast].join(' '), lower];
+  }
+  return [lower, [...head, irregularPlural[last] ?? `${last}s`].join(' ')];
+}
+
+/** A query that is exactly one component's singular or plural name opens that page. */
+const exactComponentPage = new Map<string, string>();
+for (const slug of componentSlugs) {
+  const url = `/components/${slug}/`;
+  for (const form of nameForms(components[slug].name)) {
+    const previous = exactComponentPage.get(form);
+    if (previous && previous !== url) throw new Error(`Search name "${form}" is both ${previous} and ${url}`);
+    exactComponentPage.set(form, url);
+  }
+}
+
 /** Ranked results, the best entry of each page, grouped Components · Styles · Docs. */
 export function searchSite(query: string, limit = DEFAULT_LIMIT): SearchResult[] {
   const q = query.trim();
   if (!q) return [];
+  const ordered = ranked(q, limit);
+  // An exact token inside a longer name outranks the component's own plural:
+  // "button" in "Button groups" beats "Buttons". When the query is that
+  // component's singular or plural name, its own page comes first.
+  const own = exactComponentPage.get(q.toLowerCase());
+  if (!own) return ordered;
+  let index = ordered.findIndex(result => result.url === own);
+  if (index < 0) {
+    const found = ranked(q, 200).find(result => result.url === own);
+    if (!found) return ordered;
+    ordered.unshift(found);
+    return ordered.slice(0, limit);
+  }
+  if (index > 0) {
+    const [hit] = ordered.splice(index, 1);
+    ordered.unshift(hit!);
+  }
+  return ordered;
+}
+
+function ranked(query: string, limit: number): SearchResult[] {
   const seen = new Set<string>();
   const results: SearchResult[] = [];
-  for (const hit of index.search(q)) {
+  for (const hit of index.search(query)) {
     if (seen.has(hit.page as string)) continue;
     seen.add(hit.page as string);
     const terms = [...new Set([...hit.terms, ...hit.queryTerms])];

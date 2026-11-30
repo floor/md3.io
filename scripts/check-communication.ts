@@ -131,7 +131,7 @@ try {
       await target.press('Escape');
       await frame.getByRole('tooltip').waitFor({ state: 'hidden' });
       await checked('visible', false);
-      await page.getByRole('heading', { name: 'Tooltip', exact: true }).hover();
+      await page.getByRole('heading', { name: 'Tooltips', exact: true }).hover();
       // Focus leaves the preview for a parent page control first (the panel has no
       // Reset now; the page's Develop tab stands in).
       await page.locator('.navigation-tabs').getByRole('link', { name: 'Develop', exact: true }).focus();

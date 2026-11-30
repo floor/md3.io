@@ -54,7 +54,7 @@ describe('page head', () => {
       '<meta property="og:image:width" content="1200" />',
       '<meta name="twitter:card" content="summary_large_image" />',
       '<meta name="twitter:image" content="https://md3.io/og-image.png" />',
-      '<meta name="twitter:title" content="Button API and examples – Material Design 3 | md3.io" />',
+      '<meta name="twitter:title" content="Buttons API and examples – Material Design 3 | md3.io" />',
       '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />',
       '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
       '<meta name="theme-color" content="#0c0c10" media="(prefers-color-scheme: dark)" />',
@@ -74,7 +74,7 @@ describe('structured data', () => {
   });
   test('every other page has its trail: Home, its section, the page', async () => {
     const trail = async (path: string) => jsonLd(await (await get(path)).text()).map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
-    expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Button: Develop https://md3.io/components/button/develop/']]]);
+    expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
     expect(await trail('/docs/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Docs https://md3.io/docs/', 'Theming https://md3.io/docs/theming/']]]);
     expect(await trail('/components/switch/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Switch https://md3.io/components/switch/']]]);
     expect(await trail('/styles/color/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Color https://md3.io/styles/color/']]]);

@@ -42,7 +42,7 @@ const buttonScenarios: readonly Scenario[] = [
   },
 ];
 export const buttonComponent = {
-  group: 'Actions', name: 'Button', factory: 'createButton', variable: 'button',
+  group: 'Actions', name: 'Buttons', factory: 'createButton', variable: 'button',
   description: 'One action, many expressions. Find the right fit for yours.',
   summary: 'Five variants. Five sizes. Your next action.',
   styles: ['progress', 'button'],

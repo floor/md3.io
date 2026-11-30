@@ -104,7 +104,7 @@ describe('Styles pages', () => {
     expect(html.match(/class="type-card" data-role=/g)?.length).toBe(15);
     expect(html).toContain('data-copy="mtrl-display-large"');
     // Where mtrl uses a role, read from its component styles, linked to the playground
-    expect(html).toMatch(/data-role="label-large"[\s\S]*?Used by [^<]*<a href="\/components\/button\/">Button<\/a>/);
+    expect(html).toMatch(/data-role="label-large"[\s\S]*?Used by [^<]*<a href="\/components\/button\/">Buttons<\/a>/);
     expect(html).toContain('data-copy="mtrl-font-bold"');
   });
 });

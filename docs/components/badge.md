@@ -4,7 +4,7 @@ updated: 2026-09-30
 status: published
 ---
 
-# Badge
+# Badges
 
 A badge shows a count or a status on another element: unread messages on an icon, a new
 item in a navigation bar. A **large** badge holds up to four characters; a **small** one is a

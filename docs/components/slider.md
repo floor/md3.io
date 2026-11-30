@@ -4,7 +4,7 @@ updated: 2026-11-05
 status: published
 ---
 
-# Slider
+# Sliders
 
 A slider lets people choose a value, or a range of values, along a track: a volume, a
 brightness, a price range. M3 has three: **standard**, **centered** (from a midpoint, for

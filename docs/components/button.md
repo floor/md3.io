@@ -4,7 +4,7 @@ updated: 2026-11-19
 status: published
 ---
 
-# Button
+# Buttons
 
 A button lets people take an action with one tap: save, send, add to cart. M3 has five,
 from most to least emphasis: **filled** for the one main action, **tonal**, **elevated**,

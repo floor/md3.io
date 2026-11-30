@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: published
 ---
 
-# Button group
+# Button groups
 
 A button group is a row, or a column, of buttons that belong together: a formatting toolbar, a
 set of views, a unit picker. **Standard** groups space their buttons apart, each its own
