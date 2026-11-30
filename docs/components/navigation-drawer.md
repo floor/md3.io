@@ -200,19 +200,7 @@ expandable section, which the `expanded` attribute starts open.
 
 ## Accessibility
 
-- A standard drawer is a `navigation` landmark, a modal one a `dialog` with `aria-modal`; both
-  are named by `ariaLabel`, or the headline, or "Navigation". Name them when a page has more
-  than one navigation landmark.
-- Each destination is a button in the tab order — a native `<a>` when it has an `href` —
-  and the current one carries `aria-current="page"`; disabled ones are `aria-disabled` and
-  out of the tab order. Dividers are separators.
-- An expandable section's chevron is a button with `aria-expanded`, named by the section, with a
-  tab stop of its own; a collapsed section's children are inert, out of the tab order and unreachable by the arrow keys. A section
-  opens by itself to reveal the destination made active, `setActive()` included.
-- `Up` and `Down` move between destinations and wrap, `Home` and `End` go to the ends, and
-  `Enter` or `Space` activates — on a chevron it opens or closes the section. `ArrowRight`
-  and `ArrowLeft` open and close sections, following the reading direction.
-- A modal drawer keeps focus inside and the page behind inert until it closes.
+<!-- accessibility -->
 
 ## Styling
 
