@@ -106,7 +106,11 @@ try {
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#content [data-mtrl-ssr]')].filter(element => !element.shadowRoot).map(element => element.localName)), [], `${path}: swapped elements lost their shadow roots`);
       assert.deepEqual(await page.locator('head script[type="application/ld+json"]').allTextContents(), await direct.locator('head script[type="application/ld+json"]').allTextContents());
       await direct.close();
-      assert.equal(await page.evaluate(() => document.activeElement?.matches('h1, #content')), true, `focus moves to content (active: ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 250))})`);
+      // Focus goes to the section the address names, or to the title: Tab goes on from there.
+      const anchor = path.split('#')[1];
+      assert.equal(await page.evaluate(id => id
+        ? document.activeElement === (document.getElementById(id) ?? document.getElementById(`${document.documentElement.dataset.framework}-${id}`))
+        : !!document.activeElement?.matches('h1, #content'), anchor), true, `${path}: focus moves to content (active: ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 250))})`);
     };
     // Start with a real drawer click (including the selected-pill API and section state).
     await page.locator(RAIL_DRAWER).getByRole('button', { name: 'Navigation', exact: true }).click();
