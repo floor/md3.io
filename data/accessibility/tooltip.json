@@ -94,7 +94,7 @@
       {
         "name": "shown popup tree",
         "root": "tip",
-        "after": "shownTarget",
+        "after": "tip",
         "tree": ""
       }
     ]
