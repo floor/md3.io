@@ -32,7 +32,7 @@ describe('Markdown for AI tools', () => {
     expect(develop.body).not.toMatch(/^## Accessibility/m);
     const accessibility = await get('/components/slider/accessibility.md');
     expect(accessibility.body).toStartWith('# Slider: accessibility');
-    expect(accessibility.body).toContain('role="slider"');
+    expect(accessibility.body).toContain('| Lower handle | `slider` | The label with “minimum” |  |');
     const full = (await get('/llms-full.txt')).body;
     expect(full).not.toContain('{{material.');
     // The add-ons are not published: nothing names them, and every Markdown link answers.
