@@ -147,6 +147,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     title: { attribute: 'headline' },
     dragHandle: { attribute: 'no-drag-handle', values: { false: true }, ignore: [true] },
     maxWidth: { ignore: [640] },
+    ariaLabel: { attribute: 'aria-label' },
     closeOnScrimClick: { attribute: 'no-close-on-scrim-click', values: { false: true }, ignore: [true] },
     closeOnEscape: { attribute: 'no-close-on-escape', values: { false: true }, ignore: [true] },
   },

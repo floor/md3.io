@@ -378,6 +378,11 @@ function plan(meta: ElementMeta, config: Config): Plan {
     open = firstValue(meta.open);
     for (const state of meta.states ?? []) states.push({ name: state.property, value: firstValue(state), events: state.events, ...(state.opens ? { opens: true as const } : {}) });
   }
+  // Without one, the open state is the element's own attribute (a figure shown open).
+  else if (meta.open?.config !== undefined && meta.open.config in config && !Object.values(meta.attributes).some(attribute => attribute.config === meta.open!.config)) {
+    if (firstValue(meta.open)) setAttr(openName(meta), true);
+    for (const state of meta.states ?? []) if (firstValue(state)) setAttr(state.property, true);
+  }
   const stateNames = new Set(open === undefined ? [] : [openName(meta), ...states.map(state => state.name)]);
   let model: Plan['model'];
   const attributes = meta.form && !meta.attributes.name

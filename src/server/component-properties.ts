@@ -20,7 +20,7 @@ import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant }
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
 import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
-import { validatePlaygroundPage, type PlaygroundPageSpec } from '../client/components/playground/schema';
+import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/components/playground/schema';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -132,6 +132,11 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
     generated.vanilla = exampleCode({ slug, config: factoryConfig, handlers: [], actions: [] }).code.vanilla
       + `\n// It follows the library's scrolling: the factory follows the window, so the list tells it.\nconst library = document.getElementById('${target}');\nlibrary.addEventListener('scroll', () => topBar.setScrollState(library.scrollTop > 0));\n`;
   }
+  // The date picker's factory has no open option: its code opens it.
+  if (slug === 'datepicker' && value.config?.open) {
+    const { open: _, ...factoryConfig } = value.config;
+    generated.vanilla = `${exampleCode({ slug, config: factoryConfig, handlers: [], actions: [] }).code.vanilla}datePicker.open();\n`;
+  }
   // Icons as named imports (`visibilityIcon`), as the other frameworks' code has them, not their markup.
   if (generated.vanilla && value.after) generated.vanilla += value.after;
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
@@ -212,8 +217,7 @@ const phoneSheet = (photo: string, alt: string, content: string, handle = true) 
   + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
   + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
 // A phone's bottom sheet without its phone: the layout draws the frame (data/overview/bottom-sheet.json).
-const sheetOnPhoto = (photo: string, alt: string, content: string, handle = true) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
-  + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content) + '</div>';
+const sheetOnPhoto = (photo: string, alt: string, content: string, options: Record<string, unknown>) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">${sheetElement('bottom-sheet', options, content)}</div>`;
 const musicContent = m('list', { 'aria-label': 'Album', selection: 'none', class: 'property-sheet-list' },
   m('list-item', { headline: 'Sunday morning', 'supporting-text': 'Various artists', 'leading-image': 'https://picsum.photos/id/160/112/112' })) + sheetDivider()
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
@@ -304,7 +308,13 @@ const alarmScreen = () => `<div class="property-device property-device--dialog">
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
       // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
       + `</ul>${surfaceOf('dialog', 'glance')}</div></div>`;
-const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>) => Made> = {
+/** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (components/playground). */
+const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
+  const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
+  return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
+};
+/** A template: what it shows, from its settings and the value's options, which the code is written from too. */
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
@@ -365,7 +375,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   tooltip: (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="playground__tooltip">${surfaceOf(slug, surface)}</div>` }; },
   'tooltip-corner': (slug, settings) => { const { surface, ...options } = settings as { surface: string }; const { template: _, ...config } = withIcons(options); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${surfaceOf(slug, surface)}</div></div>` }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
-  picker: (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(config))}"></md3-catalog-${slug}-figure>` }; },
+  picker: (slug, settings) => { const { template: _, ...options } = settings, config = { ...options, open: true }; return { config, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }; },
   // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
   'mail-snackbar': slug => { const row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
     return { config: { ...SNACKBAR_PROPERTIES.glance! }, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${surfaceOf(slug, 'glance')}</div>` }; },
@@ -445,8 +455,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // A snackbar, live in place (src/shared/content/snackbar-properties.ts).
   snackbar: (_, settings) => { const { markup, config } = snack(String(settings.surface), '', ''); return { markup, config }; },
   // A shop's lamps, the side sheet its filters.
-  'shop-side-sheet': (_, settings) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(settings.position ?? 'end'))}${settings.modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220,
-    position: String(settings.position ?? 'end'), ...(settings.closeButton === false ? { 'no-close-button': true } : {}) }, filters()) }),
+  'shop-side-sheet': (slug, settings, options) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(options.position ?? 'end'))}${settings.modal ? scrim : ''}${sheetElement(slug, options, filters())}` }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
   'app-bar-variant': (_, settings) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined),
@@ -455,14 +464,11 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     config: { leading: { icon: symbols.menu, ariaLabel: 'Open navigation' }, actions: [{ icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
   // A city's photo, the bottom sheet a restaurant in it. Each sheet's code holds its content (SHEET_CODE), as the
   // figure shows it (the owner, 2026-11-28: the code represents the playground).
-  'restaurant-bottom-sheet': (_, settings) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen',
-    // Without its handle the sheet starts 18px higher (24px of room for the handle's 42px, less its spacing): the same peek shows the same.
-    'peek-height': settings.dragHandle === false ? 172 : 196,
-    ...(settings.expanded ? { expanded: true } : {}), ...(settings.dragHandle === false ? { 'no-drag-handle': true } : {}) }, place()) }),
+  'restaurant-bottom-sheet': (slug, settings, options) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}${sheetElement(slug, options, place())}` }),
   // A photo's actions, a list in a sheet without its handle: the bottom sheet's At a glance (as M3's figure).
-  'photo-actions-bottom-sheet': () => ({ config: { content: SHEET_CODE.photoActions }, markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), false) }),
-  'music-bottom-sheet': () => ({ config: { content: SHEET_CODE.music }, markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, false) }),
-  'photos-bottom-sheet': () => ({ config: { content: SHEET_CODE.photos }, markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent()) }),
+  'photo-actions-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.photoActions }, markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), options) }),
+  'music-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.music }, markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, options) }),
+  'photos-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.photos }, markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent(), options) }),
 };
 
 /** A sheet's content as its code writes it: markup in one root, the figure's text and buttons, no icons. */
@@ -489,6 +495,29 @@ const withDays = (html: string): string => html.replace(/\{day\+(\d+)\}/g, (_, d
   day.setDate(day.getDate() + Number(days));
   return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
 });
+/** A value's figure and what its code is written from: the same options, save those its `preview` sets apart (schema.ts). */
+function makeValue(slug: string, value: PlaygroundValueSpec): Made {
+  if (!value.content) return { markup: '' };
+  const template = TEMPLATES[value.content.template];
+  if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
+  const made = template(slug, value.content, value.config ?? {});
+  if (!value.preview) return made;
+  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set });
+  return { ...made, markup: shown.markup };
+}
+/** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
+export function figuresOf(slug: string): { at: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
+  const file = resolve(OVERVIEW, `${slug}.json`);
+  if (!existsSync(file)) return [];
+  const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
+  const values = [...(['hero', 'glance'] as const).flatMap(key => spec[key] ? [[key, spec[key]!] as const] : []), ...spec.groups.flatMap(group => group.values.map(value => [`${group.key}/${value.label}`, value] as const))];
+  return values.map(([at, value]) => {
+    const made = makeValue(slug, value);
+    const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
+    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items });
+    return { at, markup: made.markup, html: codes.html ?? '', preview: value.preview };
+  });
+}
 /** A component's playground groups from its JSON, validated; a template it names must exist. */
 function playgroundSections(slug: string): PropertySection[] | undefined {
   const file = resolve(OVERVIEW, `${slug}.json`);
@@ -499,9 +528,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   return spec.groups.map(group => ({
     key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, tools: group.tools,
     values: group.values.map(value => {
-      const template = value.content ? TEMPLATES[value.content.template] : undefined;
-      if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
-      const made: Made = template ? template(slug, value.content!) : { markup: '' };
+      const made = makeValue(slug, value);
       return {
         label: value.label, name: value.name, tools: value.tools,
         markup: serverRender(renderFrame(resolveLayout(value.layout ?? group.layout), made.markup)),
@@ -516,9 +543,7 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
   if (!existsSync(file)) return undefined;
   const value = (JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec)[key];
   if (!value) return undefined;
-  const template = value.content ? TEMPLATES[value.content.template] : undefined;
-  if (value.content && !template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
-  const made: Made = template ? template(slug, value.content!) : { markup: '' };
+  const made = makeValue(slug, value);
   // The page's options first in the code and over the template's, which adds what it shows (a sheet's content).
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   return withDays(renderPlaygrounds({
