@@ -1,0 +1,43 @@
+{
+  "component": "divider",
+  "figure": {
+    "label": "keyboard",
+    "name": "divider's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        { "id": "across" },
+        { "id": "up", "orientation": "vertical" }
+      ]
+    }
+  },
+  "parts": {
+    "across": { "role": "separator", "name": "" }
+  },
+  "keyboard": {
+    "text": "A divider has no keys. Tab skips it.",
+    "rows": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A divider is a separator with no name. A vertical one sets `aria-orientation=\"vertical\"`.",
+    "rows": [
+      { "part": "Divider", "role": "separator", "name": "None", "state": "" }
+    ],
+    "trees": [
+      { "name": "tree", "root": "across", "tree": "- separator" }
+    ]
+  },
+  "display": {
+    "points": [
+      "The line is 1px thick."
+    ]
+  },
+  "app": {
+    "text": "Keep the spacing or the headings that show the groups, so the line is not the only cue.",
+    "example": "divider:",
+    "points": [
+      "A divider has no name and no keys.",
+      "A vertical divider sets `aria-orientation=\"vertical\"`."
+    ]
+  }
+}
