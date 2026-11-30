@@ -13,7 +13,7 @@ describe('site search', () => {
   });
   test('an attribute finds its component first', () => {
     const [first] = searchSite('peek-height');
-    expect(first).toMatchObject({ section: 'Components', title: 'Bottom sheet', url: '/components/bottom-sheet/' });
+    expect(first).toMatchObject({ section: 'Components', title: 'Bottom sheets', url: '/components/bottom-sheet/' });
     expect(first!.snippet).toContain('peek-height');
     expect(searchSite('peek')[0]!.url).toBe('/components/bottom-sheet/');
   });

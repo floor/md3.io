@@ -4,7 +4,7 @@ import type { ProgressConfig } from 'material/components/progress';
 import { type ComponentState, bool, choose, disabled, pick, range, section, string, text, toggle } from './types';
 
 export const progressComponent = {
-  group: 'Communication', name: 'Progress', factory: 'createProgress', variable: 'progress',
+  group: 'Communication', name: 'Progress indicators', factory: 'createProgress', variable: 'progress',
   description: 'Show how a task is progressing. Compare linear and circular indicators, with flat or wavy shapes.',
   summary: 'Linear and circular progress, flat or wavy.', styles: ['progress'],
   scenarios: [],

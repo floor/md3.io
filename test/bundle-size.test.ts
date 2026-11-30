@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { materialSizes } from '../src/server/material-sizes';
-import { componentSlugs } from '../src/shared/components';
+import { componentSlugs, components } from '../src/shared/components';
 
 const version = JSON.parse(readFileSync(resolve(import.meta.dir, '../node_modules/material/package.json'), 'utf8')).version as string;
 const page = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
@@ -29,7 +29,7 @@ describe('bundle size', () => {
   test('the home figures are the table\'s, and link to the guide', async () => {
     const html = await page('/');
     const button = materialSizes(version).rows.find(row => row.name === 'button')!;
-    expect(html).toContain(`Button +${Number.parseFloat(button.vsCore.replace("+", "")).toFixed(1)} KB`);
+    expect(html).toContain(`${components.button.name} +${Number.parseFloat(button.vsCore.replace("+", "")).toFixed(1)} KB`);
     expect(html).toContain('href="/docs/bundle-size/"');
   });
 });

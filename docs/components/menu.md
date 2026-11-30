@@ -4,7 +4,7 @@ updated: 2026-11-19
 status: published
 ---
 
-# Menu
+# Menus
 
 A menu shows a list of choices on a temporary surface, opened from a button or another
 control: an overflow menu, a context menu, the choices behind an icon button. M3 has the M3

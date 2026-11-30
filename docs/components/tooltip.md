@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# Tooltip
+# Tooltips
 
 A tooltip is a short label for another element, shown on hover and on focus: it names an icon
 button, or says what a control does, in a few words. It holds nothing to act on. See the

@@ -542,7 +542,7 @@ export async function handleRequest(request: Request): Promise<Response> {
     const tab = componentTabMatch[2] as 'develop' | 'accessibility';
     const document = componentDocument(slug)!;
     const component = components[slug];
-    response = page(path, `${component.name}: ${componentTabLabels[tab]} — material`, tab === 'develop' ? `${component.name} API: options, methods, events and examples, for vanilla JS, Web Components, React, Vue, Svelte and Solid. Material Design 3 for the web.` : `How the Material Design 3 ${component.name.toLowerCase()} works with a keyboard and a screen reader: its roles, names and focus, in the material library.`, 'component-tab', {
+    response = page(path, `${component.name}: ${componentTabLabels[tab]} — material`, tab === 'develop' ? `${component.name} API: options, methods, events and examples, for vanilla JS, Web Components, React, Vue, Svelte and Solid. Material Design 3 for the web.` : `How the ${component.name} page in Material Design 3 works with a keyboard and a screen reader: its roles, names and focus, in the material library.`, 'component-tab', {
       slug, componentHeader: componentHeader(slug, tab),
       // The framework switcher heads every tab, icons only, at the right.
       frameworksRow: frameworkChipsRow(() => true, 'docs-frameworks component-frameworks'),

@@ -275,6 +275,8 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
 export function initialComponentState(slug: ComponentSlug): ComponentState {
   return normalizeComponentState(slug, Object.fromEntries(components[slug].controls.map(control => [control.key, control.initial])));
 }
+/** The catalog name is plural (Dialogs). The button opens one, so the label stays singular. */
+const openOne = { dialog: 'dialog', 'bottom-sheet': 'bottom sheet', 'side-sheet': 'side sheet' } as const;
 /** The configuration the framework code is generated from: the config, and what the preview adds beside it. */
 export function elementConfig(slug: ComponentSlug, state: ComponentState): Record<string, unknown> {
   const config = components[slug].config(state) as Record<string, unknown>;
@@ -290,7 +292,7 @@ export function elementConfig(slug: ComponentSlug, state: ComponentState): Recor
         : config.items;
       return { ...config, items, ...trigger(String(state.text), String(state.text).trim() ? undefined : 'Open menu') };
     }
-    case 'dialog': case 'bottom-sheet': case 'side-sheet': return { ...config, ...trigger(`Open ${components[slug].name.toLowerCase()}`) };
+    case 'dialog': case 'bottom-sheet': case 'side-sheet': return { ...config, ...trigger(`Open ${openOne[slug]}`) };
     case 'navigation-drawer': return state.variant === 'modal' || !state.open ? { ...config, ...trigger('Open navigation drawer') } : config;
     // The rail's while nothing else expands it, as the preview shows it.
     case 'navigation-rail': {
@@ -590,7 +592,7 @@ function containmentCode(slug: ComponentSlug, state: ComponentState): string {
   const before = art ? `// The demo art is inline SVG, so this snippet needs no image files.\nconst media = document.createElement('div');\nmedia.setHTML(${JSON.stringify(art)});\n` : '';
   let setup = '';
   if (slug === 'list' && state.trailing === 'control') setup += `const onListAction = (event) => {\n  const action = event.target.closest('[data-list-action]');\n  if (action) console.log('Saved:', action.dataset.listAction);\n};\nlist.element.addEventListener('click', onListAction);\n`;
-  if (hasTrigger) setup = `const trigger = createButton({ text: 'Open ${component.name.toLowerCase()}', variant: 'tonal' });\ntrigger.on('click', () => ${component.variable}.${slug === 'bottom-sheet' ? 'expand' : 'open'}());\ndocument.body.append(trigger.element);\n`;
+  if (hasTrigger) setup = `const trigger = createButton({ text: 'Open ${openOne[slug as keyof typeof openOne]}', variant: 'tonal' });\ntrigger.on('click', () => ${component.variable}.${slug === 'bottom-sheet' ? 'expand' : 'open'}());\ndocument.body.append(trigger.element);\n`;
   else {
     if (slug === 'divider') setup += `const container = document.createElement('div');\ncontainer.style.cssText = 'display:flex;align-items:center;width:100%;max-width:400px;flex-direction:${state.orientation === 'vertical' ? 'column' : 'row'};${state.orientation === 'vertical' ? 'height:200px;' : ''}';\ndivider.element.style.flex = '1';\ncontainer.append(divider.element);\ndocument.body.append(container);\n`;
     if (slug === 'carousel') setup += "// A carousel needs a container with a defined height.\ncarousel.element.style.height = '320px';\n" + (state.slidesDefault ? '' : "// Capped as the playground's preview caps it, so the same photos stay in view.\ncarousel.element.style.maxWidth = '560px';\n");

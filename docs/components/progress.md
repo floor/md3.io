@@ -4,7 +4,7 @@ updated: 2026-09-30
 status: published
 ---
 
-# Progress
+# Progress indicators
 
 A progress indicator shows how far a process has come, such as an upload, or that one is
 running when its length is unknown. It is **linear** or **circular**, **determinate** or

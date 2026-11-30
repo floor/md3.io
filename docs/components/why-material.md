@@ -27,12 +27,12 @@ Each link opens the reference for that component's options and limitations.
 
 | Component | What ships |
 |-----------|------------|
-| [Button](button.md) | Filled, tonal, elevated, outlined and text; Expressive sizes and round or square shapes. |
-| [Icon button](icon-button.md) | Standard, filled, tonal and outlined; toggles, Expressive sizes, shapes and widths. |
-| [Button group](button-group.md) | Standard and connected groups, with selection and shape changes. |
-| [Split button](split-button.md) | A main action paired with a menu action. |
-| [FAB](fab.md) | Floating primary actions, size and colour variants. |
-| [Extended FAB](extended-fab.md) | A labelled floating action, with size variants and extension or collapse. |
+| [Buttons](button.md) | Filled, tonal, elevated, outlined and text; Expressive sizes and round or square shapes. |
+| [Icon buttons](icon-button.md) | Standard, filled, tonal and outlined; toggles, Expressive sizes, shapes and widths. |
+| [Button groups](button-group.md) | Standard and connected groups, with selection and shape changes. |
+| [Split buttons](split-button.md) | A main action paired with a menu action. |
+| [FABs](fab.md) | Floating primary actions, size and colour variants. |
+| [Extended FABs](extended-fab.md) | A labelled floating action, with size variants and extension or collapse. |
 | [FAB menu](fab-menu.md) | Related actions opened from a FAB; rendered in the browser, not by the SSR renderer. |
 
 ### Selection & input
@@ -41,14 +41,14 @@ Each link opens the reference for that component's options and limitations.
 |-----------|------------|
 | [Checkbox](checkbox.md) | Selected, unselected, indeterminate and error states. |
 | [Switch](switch.md) | On/off state, optional icons and form participation. |
-| [Radio buttons](radios.md) | Mutually exclusive choices with keyboard navigation. |
+| [Radio button](radios.md) | Mutually exclusive choices with keyboard navigation. |
 | [Chips](chips.md) | Assist, filter, input and suggestion chips. |
-| [Slider](slider.md) | Standard, centred and range sliders, discrete steps and Expressive sizes. |
-| [Text field](text-field.md) | Filled and outlined fields, multiline input, labels, affixes and validation. |
+| [Sliders](slider.md) | Standard, centred and range sliders, discrete steps and Expressive sizes. |
+| [Text fields](text-field.md) | Filled and outlined fields, multiline input, labels, affixes and validation. |
 | [Select](select.md) | A field with a menu of options. |
 | [Search](search.md) | A search bar and a docked or full-screen search view. |
-| [Date picker](datepicker.md) | Docked and modal pickers, typed input, full-screen and range selection. |
-| [Time picker](timepicker.md) | Clock dial or keyboard input in a modal. |
+| [Date pickers](datepicker.md) | Docked and modal pickers, typed input, full-screen and range selection. |
+| [Time pickers](timepicker.md) | Clock dial or keyboard input in a modal. |
 
 ### Navigation
 
@@ -58,9 +58,9 @@ Each link opens the reference for that component's options and limitations.
 | [Navigation bar](navigation-bar.md) | Destinations with labels below or beside icons, badges and hiding on scroll. |
 | [Navigation drawer](navigation-drawer.md) | Baseline standard and modal navigation drawers. |
 | [Tabs](tabs.md) | Primary and secondary tabs with keyboard navigation. |
-| [Menu](menu.md) | Baseline and Expressive vertical menus. |
-| [App bar](app-bar.md) | Small, centre-aligned, medium and large bars; medium and large compress on scroll. |
-| [Toolbar](toolbar.md) | Expressive docked and floating toolbars, horizontal or vertical layouts, colour variants and scroll behavior. |
+| [Menus](menu.md) | Baseline and Expressive vertical menus. |
+| [App bars](app-bar.md) | Small, centre-aligned, medium and large bars; medium and large compress on scroll. |
+| [Toolbars](toolbar.md) | Expressive docked and floating toolbars, horizontal or vertical layouts, colour variants and scroll behavior. |
 
 Google's [toolbar overview](https://m3.material.io/components/toolbars/overview) recommends the
 docked toolbar in place of the bottom app bar. Docked toolbars now support scroll collapse with
@@ -72,23 +72,23 @@ not turn a floating toolbar into a smaller control or FAB.
 
 | Component | What ships |
 |-----------|------------|
-| [Card](card.md) | Elevated, filled and outlined cards. |
-| [List](list.md) | Rows with leading and trailing content, supporting text and selection. |
+| [Cards](card.md) | Elevated, filled and outlined cards. |
+| [Lists](list.md) | Rows with leading and trailing content, supporting text and selection. |
 | [Carousel](carousel.md) | Multi-browse, uncontained, hero, centre-aligned hero and full-screen layouts. |
 | [Divider](divider.md) | Horizontal and vertical separators, including inset variants. |
-| [Dialog](dialog.md) | Modal decisions and short tasks, with focus management. |
-| [Bottom sheet](bottom-sheet.md) | Standard and modal sheets anchored to the bottom. |
-| [Side sheet](side-sheet.md) | Standard and modal sheets at the side. |
+| [Dialogs](dialog.md) | Modal decisions and short tasks, with focus management. |
+| [Bottom sheets](bottom-sheet.md) | Standard and modal sheets anchored to the bottom. |
+| [Side sheets](side-sheet.md) | Standard and modal sheets at the side. |
 
 ### Communication
 
 | Component | What ships |
 |-----------|------------|
-| [Badge](badge.md) | A dot or a short count/status label. |
-| [Progress](progress.md) | Linear and circular, determinate and indeterminate, flat and Expressive wavy indicators. |
+| [Badges](badge.md) | A dot or a short count/status label. |
+| [Progress indicators](progress.md) | Linear and circular, determinate and indeterminate, flat and Expressive wavy indicators. |
 | [Loading indicator](loading-indicator.md) | The Expressive morphing-shape indicator for short waits. |
 | [Snackbar](snackbar.md) | A brief message with an optional action. |
-| [Tooltip](tooltip.md) | Hover and focus descriptions, placement and timing; plain and rich colour variants. |
+| [Tooltips](tooltip.md) | Hover and focus descriptions, placement and timing; plain and rich colour variants. |
 
 The colour roles, shape tokens and motion are shared across these components. See
 [Theming](theming.md) for customisation and [Architecture](architecture.md) for how the same

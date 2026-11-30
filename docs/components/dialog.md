@@ -4,7 +4,7 @@ updated: 2026-11-30
 status: published
 ---
 
-# Dialog
+# Dialogs
 
 A dialog asks for a decision, or holds a short task, before anything else continues: discard
 a draft, confirm a deletion, pick a ringtone. It is modal: the page behind it is out of reach

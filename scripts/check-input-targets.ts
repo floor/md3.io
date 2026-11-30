@@ -213,7 +213,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
         await edge(page, buttonsFamily, 'touch', 'left');
         assert.equal(await buttonsFamily.getAttribute('aria-expanded'), expanded, `${width}px a tap at the edge toggles the section`);
       }
-      const buttonLink = componentList.getByRole('link', { name: 'Button', exact: true });
+      const buttonLink = componentList.getByRole('link', { name: 'Buttons', exact: true });
       await checkTargets(componentList.getByRole('link'), `${width}px component list rows`);
       await edge(page, buttonLink, 'touch', 'left');
       await page.waitForURL(new URL('components/button/', base).href);

@@ -1,6 +1,7 @@
 import type { ComponentSlug } from '../shared/components';
 
-// Family labels follow https://m3.material.io/components. Their members use md3.io slugs.
+// Family labels follow https://m3.material.io/components (read 2026-11-30). Their members use md3.io slugs.
+// Segmented buttons is on that page; material has no such component, so it is not listed.
 const families = [
   { id: 'buttons', name: 'Buttons', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'split-button'] },
   { id: 'date-time-pickers', name: 'Date & time pickers', slugs: ['datepicker', 'timepicker'] },

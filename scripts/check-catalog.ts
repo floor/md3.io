@@ -121,7 +121,7 @@ async function checkDetailFocusOrder(page: Page, width: number) {
   await main.focus();
   await page.keyboard.press('Tab');
   assert(await inDetail(), `${width}px: Tab did not reach the component detail`);
-  assert(await main.getByRole('heading', { level: 1 }).first().textContent() === 'Tooltip', `${width}px: the detail H1 is not the first heading`);
+  assert(await main.getByRole('heading', { level: 1 }).first().textContent() === 'Tooltips', `${width}px: the detail H1 is not the first heading`);
 
   await page.getByRole('link', { name: 'Skip to content', exact: true }).press('Enter');
   assert(await page.locator(detail).evaluate(node => document.activeElement === node), `${width}px: Skip to content did not focus the detail`);
@@ -432,7 +432,7 @@ try {
   await compactDialog.getByRole('button', { name: 'Cancel', exact: true }).tap();
   await phoneDialog.waitFor({ state: 'hidden' });
   assert(narrow.url() === `${base}/components/`, 'The compact preview navigated away when used');
-  const lastLink = compactGallery.getByRole('link', { name: 'Tooltip', exact: true });
+  const lastLink = compactGallery.getByRole('link', { name: 'Tooltips', exact: true });
   await lastLink.scrollIntoViewIfNeeded();
   const listPosition = await narrow.evaluate(() => scrollY);
   assert(listPosition > 0, 'The history check did not scroll the compact overview');
@@ -472,7 +472,7 @@ try {
     }
     await page.screenshot({ animations: 'disabled', path: `${captures}/overview-${width}.png` });
     await page.goto(`${base}/components/tooltip/`);
-    assert(await page.getByRole('heading', { name: 'Tooltip', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
+    assert(await page.getByRole('heading', { name: 'Tooltips', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
     // A component page's tabs: its Overview is the page itself.
     const overviewTab = page.locator('.navigation-tabs a[aria-current="page"]');
     assert(await overviewTab.getAttribute('href') === '/components/tooltip/', `${width}px: missing the Overview tab`);
@@ -482,7 +482,7 @@ try {
     const inPage = page.locator('main .component-list');
     assert(!await inPage.isVisible() && await inPage.getByRole('link').count() === 0, `${width}px: the page's own list is exposed`);
     const pane = await checkComponentList(page);
-    const current = pane.getByRole('link', { name: 'Tooltip', exact: true });
+    const current = pane.getByRole('link', { name: 'Tooltips', exact: true });
     assert(await current.isVisible() && await page.evaluate(() => scrollY === 0), `${width}px: the current link is not in view, or the page scrolled to show it`);
     if (width >= 1600) {
       const paneBox = await page.locator('.site-rail-drawer').boundingBox();
@@ -515,7 +515,7 @@ try {
     await page.screenshot({ animations: 'disabled', path: `${azCaptures}/overview-${width}.png`, fullPage: true });
     const pane = await checkComponentList(page);
     const toggle = pane.getByRole('button', { name: 'Buttons', exact: true });
-    const button = pane.getByRole('link', { name: 'Button', exact: true });
+    const button = pane.getByRole('link', { name: 'Buttons', exact: true });
     await toggle.press('Enter');
     assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Enter closes the Buttons family');
     await toggle.press('Space');

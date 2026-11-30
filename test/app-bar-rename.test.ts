@@ -22,12 +22,12 @@ describe('App bar naming and compatibility', () => {
     }
   });
 
-  test('canonical pages, sitemap and search use App bar', async () => {
+  test('canonical pages, sitemap and search use App bars', async () => {
     for (const path of ['/components/app-bar/', '/components/app-bar/develop/']) {
       const response = await get(path);
       expect(response.status).toBe(200);
       const html = await response.text();
-      expect(/<h1\b[^>]*>App bar<\/h1>/.test(html)).toBe(true);
+      expect(/<h1\b[^>]*>App bars<\/h1>/.test(html)).toBe(true);
       expect(html).toContain(`href="https://md3.io${path}"`);
       expect(html).not.toContain('href="/components/top-app-bar/"');
       expect(html).not.toContain('href="/docs/components/top-app-bar/"');
@@ -35,7 +35,7 @@ describe('App bar naming and compatibility', () => {
     const paths = sitemapPages().map(page => page.path);
     expect(paths).toContain('/components/app-bar/');
     expect(paths).not.toContain('/components/top-app-bar/');
-    expect(searchSite('createAppBar').find(result => result.section === 'Components')).toMatchObject({ title: 'App bar', url: '/components/app-bar/' });
+    expect(searchSite('createAppBar').find(result => result.section === 'Components')).toMatchObject({ title: 'App bars', url: '/components/app-bar/' });
   });
 
   test('frame styles retain the installed Material CSS name', async () => {

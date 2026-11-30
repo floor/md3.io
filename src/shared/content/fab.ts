@@ -42,7 +42,8 @@ const fabScenarios: readonly Scenario[] = [
   },
 ];
 export const fabComponent = {
-  group: 'Actions', name: 'FAB', factory: 'createFab', variable: 'fab',
+  // https://m3.material.io/components names this "Floating action buttons (FABs)" (read 2026-11-30). FABs is the short form.
+  group: 'Actions', name: 'FABs', factory: 'createFab', variable: 'fab',
   description: 'Give your primary action a place to stand out. Explore color, size, and floating positions.',
   summary: 'A floating action with a clear purpose.',
   styles: ['fab'],

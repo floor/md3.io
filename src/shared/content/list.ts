@@ -150,7 +150,7 @@ const listScenarios: readonly Scenario[] = [
 ];
 
 export const listComponent = {
-  group: 'Containment', name: 'List', factory: 'createList', variable: 'list',
+  group: 'Containment', name: 'Lists', factory: 'createList', variable: 'list',
   description: 'Explore Material list anatomy. Configure text lines, media, supporting actions, and selection.',
   summary: 'One, two, or three lines with flexible content slots.', styles: ['list'],
   scenarios: listScenarios,
