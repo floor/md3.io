@@ -1,0 +1,55 @@
+{
+  "component": "loading-indicator",
+  "figure": {
+    "label": "keyboard",
+    "name": "loading indicator's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        { "id": "named", "ariaLabel": "Fetching mail" },
+        { "id": "plain" },
+        { "id": "fraction", "value": 0.4, "ariaLabel": "Saving draft" },
+        { "id": "contained", "contained": true, "ariaLabel": "Loading map" }
+      ]
+    }
+  },
+  "parts": {
+    "named": { "role": "progressbar", "name": "Fetching mail" },
+    "plain": { "role": "progressbar", "name": "Loading" },
+    "fraction": { "role": "progressbar", "name": "Saving draft" },
+    "contained": { "role": "progressbar", "name": "Loading map" }
+  },
+  "keyboard": {
+    "text": "A loading indicator has no keys. Tab skips it.",
+    "rows": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The canvas it is drawn on is not in the tree. It is a progressbar named by `ariaLabel`, or Loading. With a value from 0 to 1 it sets `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Looping, it sets none of them.",
+    "rows": [
+      { "part": "Loading indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" },
+      { "part": "Determinate indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" }
+    ],
+    "trees": [
+      { "name": "tree", "root": "named", "tree": "- progressbar \"Fetching mail\"" },
+      { "name": "default name", "root": "plain", "tree": "- progressbar \"Loading\"" },
+      { "name": "determinate tree", "root": "fraction", "tree": "- progressbar \"Saving draft\"" },
+      { "name": "contained tree", "root": "contained", "tree": "- progressbar \"Loading map\"" }
+    ]
+  },
+  "display": {
+    "points": [
+      "With reduced motion the picture holds, then changes.",
+      "The canvas is 48px."
+    ]
+  },
+  "app": {
+    "text": "Name what is loading.",
+    "example": "loading-indicator:\n  ariaLabel: Loading articles",
+    "points": [
+      "Say what is loading. Without `ariaLabel` the name is Loading.",
+      "A value from 0 to 1 sets `aria-valuenow` from 0 to 100. With no value, those attributes are absent.",
+      "The canvas is not in the tree.",
+      "Tab skips it."
+    ]
+  }
+}
