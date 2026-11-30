@@ -6,15 +6,14 @@
     "content": {
       "template": "element-row",
       "elements": [
-        { "id": "labelled", "value": 40, "showLabel": true, "ariaLabel": "Installing update" },
-        { "id": "waiting", "indeterminate": true, "ariaLabel": "Loading messages" },
-        { "id": "plain", "value": 40 }
+        { "id": "line", "value": 60, "showLabel": true, "ariaLabel": "Installing update" },
+        { "id": "circle", "variant": "circular", "value": 60, "showLabel": true, "ariaLabel": "Uploading photo" }
       ]
     }
   },
   "parts": {
-    "labelled": { "role": "progressbar", "name": "Installing update" },
-    "waiting": { "role": "progressbar", "name": "Loading messages" },
+    "line": { "role": "progressbar", "name": "Installing update" },
+    "circle": { "role": "progressbar", "name": "Uploading photo" },
     "plain": { "role": "progressbar", "name": "Loading" }
   },
   "keyboard": {
@@ -29,15 +28,16 @@
       { "part": "Labelled indicator", "role": "progressbar", "name": "Its `ariaLabel`, or Loading", "state": "" }
     ],
     "trees": [
-      { "name": "indeterminate tree", "root": "waiting", "tree": "- progressbar \"Loading messages\"" },
-      { "name": "labelled tree", "root": "labelled", "tree": "- progressbar \"Installing update\": 40%" },
-      { "name": "default name", "root": "plain", "tree": "- progressbar \"Loading\"" }
+      { "name": "linear tree", "root": "line", "tree": "- progressbar \"Installing update\": 60%" },
+      { "name": "circular tree", "root": "circle", "tree": "- progressbar \"Uploading photo\": 60%" },
+      { "name": "indeterminate tree", "root": "line", "attributes": { "indeterminate": "", "show-label": null }, "tree": "- progressbar \"Installing update\"" },
+      { "name": "default name", "root": "plain", "attributes": { "aria-label": null, "show-label": null }, "tree": "- progressbar \"Loading\"" }
     ]
   },
   "display": {
     "contrast": {
       "least": 8.4,
-      "part": "labelled",
+      "part": "line",
       "on": ".mtrl-progress__label",
       "variants": ["linear", "circular"]
     },

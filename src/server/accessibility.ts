@@ -39,8 +39,8 @@ export interface AccessibilitySpec {
   keyboard: { text: string; rows: { on: string; keys: string[]; does: string; checks: AccessibilityCheck[] }[] };
   /** The order of the focus, and its ring: a part's outline, or that of `on` (a selector in the part's root), or of its `pseudo`; `border` for one drawn as a border (its offset is 0px). */
   focus?: { text: string; ring?: { part: string; on?: string; pseudo?: '::before' | '::after'; border?: true; width: string; offset: string }; figures: AccessibilityFigure[] };
-  /** `trees`: the browser's own, from a part, as the page loads or after reaching another part. */
-  readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; trees: { name: string; root: string; after?: string; tree: string }[] };
+  /** `trees`: the browser's own, from a part, as the page loads, after reaching another part, or with attributes set on the first element. */
+  readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; trees: { name: string; root: string; after?: string; attributes?: Record<string, string | null>; tree: string }[] };
   /** What can be pressed: in the figures, and `parts` the check reaches and measures in the live example. */
   targets?: { text: string; least: number; figures: AccessibilityFigure[]; parts?: string[] };
   /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant: a `variant`, or the element's attributes (`null` takes one away). */

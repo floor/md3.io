@@ -98,8 +98,15 @@ try {
       let stops = 0;
       while (await inFigure() && stops < 80) { await press(['Tab']); stops += 1; }
       expect(stops < 80, at(`Tab does not leave it: ${await focused(page)}`));
-      for (const { name, root, after, tree: said } of spec.readers.trees) {
+      for (const { name, root, after, attributes, tree: said } of spec.readers.trees) {
         await open();
+        if (attributes) {
+          await page.evaluate(({ figure, element, attributes }) => {
+            const host = document.querySelector(`${figure} ${element}`)!;
+            for (const [attribute, value] of Object.entries(attributes)) { if (value === null) host.removeAttribute(attribute); else host.setAttribute(attribute, value); }
+          }, { figure: FIGURE, element, attributes });
+          await page.waitForTimeout(300);
+        }
         if (after) await start(after);
         // From a part of the component: a snapshot of its host also lists the host's light text, which the browser's tree has not.
         const tree = (await part(root).first().ariaSnapshot()).trim();
