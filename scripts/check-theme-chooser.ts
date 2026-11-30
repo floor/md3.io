@@ -121,7 +121,7 @@ try {
   }
   for (const mode of ['light', 'dark']) for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`${base}/components/?theme=baseline&mode=${mode}`);
+    await page.goto(`${base}/components/?theme=baseline&mode=${mode}&contrast=standard`);
     const positions = await page.locator('#color-picker, #theme-picker').evaluateAll(nodes => nodes.map(n => {const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
     if (width >= 600) assert(positions[0]!.y+positions[0]!.h <= positions[1]!.y, 'Color stands above Style on the rail');
     else { assert.equal(positions[0]!.y,positions[1]!.y,'pickers are beside each other on phones'); assert(positions[0]!.x+positions[0]!.w<=positions[1]!.x); }
@@ -142,7 +142,7 @@ try {
     }
   }
   for (const name of ['blue-baseline', 'green-vibrant', 'orange-content']) {
-    await page.goto(`${base}/components/?theme=${name}&mode=light`);
+    await page.goto(`${base}/components/?theme=${name}&mode=light&contrast=standard`);
     const choice = themeChoices.find(c => c.theme === name)!;
     await page.waitForFunction(theme => document.documentElement.dataset.theme === theme, name);
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim()), choicePalette(choice, 'light', 'standard').primary);
