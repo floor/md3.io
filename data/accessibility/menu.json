@@ -14,7 +14,14 @@
         {
           "id": "rename",
           "text": "Rename",
-          "disabled": true
+          "disabled": true,
+          "hasSubmenu": true,
+          "submenu": [
+            {
+              "id": "rename-all",
+              "text": "Rename all"
+            }
+          ]
         },
         {
           "type": "divider"
@@ -118,10 +125,10 @@
     }
   },
   "keyboard": {
-    "text": "Tab to File, then open the menu with the keyboard. Try moving through the list or opening Export.",
+    "text": "Tab to the button, then open the menu with the keyboard. Try moving through the list or opening a submenu.",
     "rows": [
       {
-        "on": "File",
+        "on": "Button",
         "keys": [
           "Enter",
           "Space",
@@ -239,10 +246,9 @@
       {
         "on": "Menu item",
         "keys": [
-          "C",
-          "R"
+          "Letter"
         ],
-        "does": "Typing a letter moves focus to an item that starts with it. Here C moves to Close and R to Rename.",
+        "does": "Moves focus to an item whose label starts with that letter.",
         "checks": [
           {
             "from": "first",
@@ -266,7 +272,7 @@
           "Enter",
           "Space"
         ],
-        "does": "Chooses an enabled action and closes the menu. Pressing Enter on Rename leaves the menu open.",
+        "does": "Chooses an enabled action and closes the menu. Enter on a disabled item leaves the menu open.",
         "checks": [
           {
             "from": "first",
@@ -303,7 +309,7 @@
         ]
       },
       {
-        "on": "Export",
+        "on": "Submenu opener",
         "keys": [
           "Right"
         ],
@@ -321,6 +327,24 @@
                 "is": "true"
               }
             ]
+          },
+          {
+            "from": "disabled",
+            "press": [
+              "ArrowRight"
+            ],
+            "states": [
+              {
+                "part": "disabled",
+                "of": "aria-disabled",
+                "is": "true"
+              },
+              {
+                "part": "disabled",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
           }
         ]
       },
@@ -331,7 +355,7 @@
           "Escape",
           "Enter"
         ],
-        "does": "Left and Escape close the submenu and return focus to Export. Enter chooses the item and closes both menus.",
+        "does": "Left and Escape close the submenu and return focus to its opener. Enter chooses the item and closes both menus.",
         "checks": [
           {
             "from": "pdf",
@@ -367,7 +391,7 @@
           "Tab",
           "Shift+Tab"
         ],
-        "does": "Closes the menu and returns focus to File.",
+        "does": "Closes the menu and returns focus to its button.",
         "checks": [
           {
             "from": "first",
@@ -405,7 +429,7 @@
     ]
   },
   "focus": {
-    "text": "The button is the Tab stop when the menu is closed. Opening it with the keyboard moves focus to an item and draws a 3px secondary-color ring inset by 3px. An empty factory menu draws the same ring on its surface. Opening the menu with a pointer leaves the item ring off.",
+    "text": "Tab reaches the button when the menu is closed. Opening the menu with the keyboard moves focus to an item. The ring is 3px, drawn inside the item. An empty factory menu draws the ring on its surface. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -414,55 +438,49 @@
     "figures": []
   },
   "readers": {
-    "text": "This is what the browser exposes for the File menu. A gap groups items within the same list. A factory menu links its opener with `aria-controls`. Its `setSelected` method updates which item is checked.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A gap groups items within the same list.",
     "rows": [
       {
-        "part": "File",
+        "part": "Button",
         "role": "button",
-        "name": "File",
-        "state": "Has a menu popup and exposes whether it is open"
+        "name": "Its label",
+        "state": "Expanded while the menu is open"
       },
       {
         "part": "Main menu and its list",
         "role": "menu",
         "name": "None",
-        "state": "Exposed while open"
+        "state": "In the tree while open"
       },
       {
         "part": "Action",
         "role": "menuitem",
         "name": "Its text",
-        "state": "Rename is disabled"
+        "state": ""
+      },
+      {
+        "part": "Unavailable item",
+        "role": "menuitem",
+        "name": "Its text",
+        "state": "Disabled, with `aria-disabled`"
       },
       {
         "part": "Divider",
         "role": "separator",
         "name": "None",
-        "state": "Separates items"
+        "state": ""
       },
       {
         "part": "Submenu opener",
         "role": "menuitem",
-        "name": "Export",
-        "state": "Exposes whether the submenu is open"
+        "name": "Its text",
+        "state": "Expanded while the submenu is open"
       },
       {
         "part": "Submenu",
         "role": "menu",
-        "name": "Export",
-        "state": "Exposed while open"
-      },
-      {
-        "part": "Action in a factory menu with a selection",
-        "role": "menuitemradio",
-        "name": "Its text",
-        "state": "The selected action is checked"
-      },
-      {
-        "part": "Factory listbox item",
-        "role": "option",
-        "name": "Its text",
-        "state": "The current option is selected"
+        "name": "Its opener's text",
+        "state": "In the tree while open"
       }
     ],
     "trees": [
@@ -498,7 +516,7 @@
     ]
   },
   "targets": {
-    "text": "A one-line item can be pressed over 44px in a vertical menu and 48px in a baseline menu. With the dense option, the target is 32px tall.",
+    "text": "A one-line item in the baseline menu can be pressed over at least 48 by 48px. Vertical items are 44px tall, and dense items are 32px tall.",
     "least": 32,
     "figures": [
       {
@@ -553,8 +571,7 @@
       ]
     },
     "points": [
-      "**Contrast:** with keyboard focus in the baseline theme, the enabled label measures 15.4:1 in light mode and 13.1:1 in dark mode for vertical menus. It measures 14.8:1 and 12.5:1 for baseline menus, and 8.5:1 and 4.9:1 for vibrant menus. Dense menus have the same ratios.",
-      "**Vibrant at rest:** the enabled label measures 13.1:1 in light mode and 7.1:1 in dark mode."
+      "**Contrast** in the baseline theme, light and dark, is at least 4.0:1 for the item label with the focus on it in every variant."
     ]
   },
   "app": {
@@ -567,8 +584,9 @@
   },
   "issues": [
     "The main menu exposes two unnamed menu roles, one inside the other. A fix is planned.",
-    "The web component's opener exposes its popup and expanded state without an `aria-controls` link.",
-    "Tab and Shift+Tab stop at the opener when closing the web component's menu.",
-    "Vertical items have a 44px target height. Dense items have a 32px target height. Both are below 48px."
+    "Forward Tab closes the web component's menu and leaves focus on its opener. A fix is planned.",
+    "Right opens a submenu whose opener is disabled. A fix is planned.",
+    "Vertical items have a 44px target height. Dense items have a 32px target height. Both are below 48px. A fix is planned.",
+    "The focused vibrant item label measures 4.07:1 in dark mode, below 4.5:1."
   ]
 }
