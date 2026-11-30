@@ -197,7 +197,8 @@ const html = renderScaffold(
 ```
 
 With a framework's server rendering, import that entry in the server process as well as the framework's bridge
-([Server rendering](../server-rendering/)). The second argument goes in the page as it is: escape what users wrote.
+([Server rendering](../server-rendering/)). The second argument goes through your
+[markup policy](markup.md); without one it is written as it is, so escape what users wrote.
 
 ## Configuration
 

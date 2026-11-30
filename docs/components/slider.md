@@ -99,6 +99,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `insetIcon` | `string` | `undefined` | SVG markup for an icon inside the track: standard sliders at M, L and XL |
 | `insetIconAtMin` | `string` | `undefined` | The inset icon shown at the minimum value, such as mute for volume |
 | `label` | `string` | `undefined` | Label text for the slider |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the handle alone, not on the wrapper too |
 | `labelPosition` | `'start' \| 'end'` | `'start'` | Position of the label |
 | `icon` | `string` | `undefined` | Icon to display with the slider |
 | `iconPosition` | `'start' \| 'end'` | `'start'` | Position of the icon |

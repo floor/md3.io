@@ -20,7 +20,7 @@ const groups: Record<string, string[]> = {
   'Communication': ['badge', 'progress', 'loading-indicator', 'snackbar', 'tooltip'],
 };
 /** The guides, before the components: how to start, how mtrl is built, and how to use it in each framework (one Frameworks page). */
-export const GUIDES = ['why-material', 'getting-started', 'upgrading', 'architecture', 'frameworks', 'theming', 'scaffold', 'server-rendering', 'events-and-overlays', 'bundle-size'];
+export const GUIDES = ['why-material', 'getting-started', 'upgrading', 'architecture', 'frameworks', 'stylesheets', 'theming', 'scaffold', 'server-rendering', 'markup', 'events-and-overlays', 'bundle-size'];
 /**
  * The six framework guides, now one Frameworks page (/docs/frameworks/) that shows the
  * reader's framework: each guide's source stays in docs/components/<slug>.md (docs:check
@@ -30,7 +30,7 @@ export const GUIDES = ['why-material', 'getting-started', 'upgrading', 'architec
 export const FRAMEWORK_GUIDES: Record<string, string> = { vanilla: 'vanilla', 'web-components': 'html', react: 'react', vue: 'vue', svelte: 'svelte', solid: 'solid' };
 /** The Frameworks page with one framework chosen, and an anchor in its guide. */
 export const frameworkHref = (id: string, anchor = '') => `/docs/frameworks/?framework=${id}${anchor ? `#${id}-${anchor}` : ''}`;
-const names: Record<string, string> = { frameworks: 'Frameworks', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', 'events-and-overlays': 'Events and overlays', fab: 'FAB', 'extended-fab': 'Extended FAB', 'text-field': 'Text field', datepicker: 'Date picker', timepicker: 'Time picker', radios: 'Radio buttons', 'app-bar': 'App bar', 'bottom-app-bar': 'Bottom app bar', 'fab-menu': 'FAB menu' };
+const names: Record<string, string> = { frameworks: 'Frameworks', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', fab: 'FAB', 'extended-fab': 'Extended FAB', 'text-field': 'Text field', datepicker: 'Date picker', timepicker: 'Time picker', radios: 'Radio buttons', 'app-bar': 'App bar', 'bottom-app-bar': 'Bottom app bar', 'fab-menu': 'FAB menu' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -118,7 +118,7 @@ export const guideGroup = { label: 'Guides', items: GUIDES.filter(slug => slugs.
 /** The guides as Docs shows them (the owner, 2026-11-25): starting, building, how it works. */
 const GUIDE_GROUPS: [string, string[]][] = [
   ['Get started', ['why-material', 'getting-started', 'upgrading']],
-  ['Build', ['frameworks', 'theming', 'scaffold', 'server-rendering']],
+  ['Build', ['frameworks', 'stylesheets', 'theming', 'scaffold', 'server-rendering', 'markup']],
   ['How it works', ['architecture', 'events-and-overlays', 'bundle-size']],
 ];
 export const guideGroups = GUIDE_GROUPS.map(([label, guides]) => ({ label, items: guides.filter(slug => slugs.has(slug)).map(entry) }));

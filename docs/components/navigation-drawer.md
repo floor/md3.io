@@ -232,6 +232,16 @@ keeps its width and slides its sheet in over the page.
 .mtrl-drawer__divider, .mtrl-drawer__section-label { }
 ```
 
+Custom properties on the drawer:
+
+| Property | Default | Changes |
+|----------|---------|---------|
+| `--mtrl-drawer-child-indent` | `12px` | The indent of a section's rows under a header with an icon |
+| `--mtrl-drawer-section-child-indent` | `0px` | The same under a header without one |
+| `--mtrl-drawer-selected-label-weight` | `500` | The selected destination's weight |
+| `--mtrl-drawer-section-motion-duration`, `--mtrl-drawer-section-motion-easing` | the menu's | A section's opening and closing |
+| `--mtrl-drawer-section-reveal-scale` | the menu's | Its scale as it opens; `1` keeps the rows at full size |
+
 ## Measurements
 
 | Attribute | Value |

@@ -110,10 +110,12 @@
 /docs/events-and-overlays/
 /docs/frameworks/
 /docs/getting-started/
+/docs/markup/
 /docs/react/
 /docs/scaffold/
 /docs/server-rendering/
 /docs/solid/
+/docs/stylesheets/
 /docs/svelte/
 /docs/theming/
 /docs/upgrading/

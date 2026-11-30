@@ -89,6 +89,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `variant` | `'filled' \| 'outlined'` | `'filled'` | Container style |
 | `density` | `'default' \| 'compact'` | `'default'` | Field height: 56dp, or 40dp when compact (step `-4` on the `--mtrl-density` scale; type and 24dp icons stay unchanged) |
 | `label` | `string` | `undefined` | The floating label |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
 | `name` | `string` | `undefined` | The input's `name`, for forms |
 | `value` | `string` | `''` | Initial value |
 | `placeholder` | `string` | `' '` | Placeholder text; a single space when omitted, so the CSS can tell an empty field |

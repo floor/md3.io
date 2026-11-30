@@ -70,6 +70,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `value` | `string` | `'on'` | The value submitted when selected |
 | `required` | `boolean` | `false` | Whether the form requires it selected |
 | `ariaLabel` | `string` | `undefined` | Accessible name when there is no visible label |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 
