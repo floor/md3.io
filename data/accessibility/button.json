@@ -6,20 +6,45 @@
     "content": {
       "template": "element-row",
       "elements": [
-        { "id": "save", "text": "Save" },
-        { "id": "delete", "text": "Delete", "disabled": true },
-        { "id": "follow", "text": "Follow", "toggle": true }
+        {
+          "id": "save",
+          "text": "Save"
+        },
+        {
+          "id": "delete",
+          "text": "Delete",
+          "disabled": true
+        },
+        {
+          "id": "follow",
+          "text": "Follow",
+          "toggle": true
+        }
       ]
     }
   },
   "parts": {
-    "save": { "role": "button", "name": "Save" },
-    "delete": { "role": "button", "name": "Delete" },
-    "follow": { "role": "button", "name": "Follow" },
+    "save": {
+      "role": "button",
+      "name": "Save"
+    },
+    "delete": {
+      "role": "button",
+      "name": "Delete"
+    },
+    "follow": {
+      "role": "button",
+      "name": "Follow"
+    },
     "pressed": {
       "role": "button",
       "name": "Follow",
-      "reach": { "from": "follow", "press": ["Enter"] }
+      "reach": {
+        "from": "follow",
+        "press": [
+          "Enter"
+        ]
+      }
     }
   },
   "keyboard": {
@@ -27,55 +52,126 @@
     "rows": [
       {
         "on": "Buttons",
-        "keys": ["Tab", "Shift+Tab"],
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
         "does": "Goes to the next or the previous enabled button.",
         "checks": [
           {
             "from": "save",
-            "press": ["Tab"],
+            "press": [
+              "Tab"
+            ],
             "focus": "follow",
-            "states": [{ "part": "delete", "of": "disabled", "is": "true" }]
+            "states": [
+              {
+                "part": "delete",
+                "of": "disabled",
+                "is": "true"
+              }
+            ]
           },
-          { "from": "follow", "press": ["Shift+Tab"], "focus": "save" }
+          {
+            "from": "follow",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "save"
+          }
         ]
       },
       {
         "on": "Save",
-        "keys": ["Enter", "Space"],
+        "keys": [
+          "Enter",
+          "Space"
+        ],
         "does": "Presses the button.",
         "checks": [
-          { "from": "save", "press": ["Enter"], "event": "click", "focus": "save" },
-          { "from": "save", "press": ["Space"], "event": "click", "focus": "save" }
+          {
+            "from": "save",
+            "press": [
+              "Enter"
+            ],
+            "event": "click",
+            "focus": "save"
+          },
+          {
+            "from": "save",
+            "press": [
+              "Space"
+            ],
+            "event": "click",
+            "focus": "save"
+          }
         ]
       },
       {
         "on": "Follow",
-        "keys": ["Enter", "Space"],
+        "keys": [
+          "Enter",
+          "Space"
+        ],
         "does": "Selects or clears the toggle button, keeping the focus on it.",
         "checks": [
           {
             "from": "follow",
-            "press": ["Enter"],
+            "press": [
+              "Enter"
+            ],
             "event": "change",
             "focus": "follow",
-            "states": [{ "part": "follow", "of": "aria-pressed", "is": "true" }]
+            "states": [
+              {
+                "part": "follow",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
           },
           {
             "from": "follow",
-            "press": ["Space"],
+            "press": [
+              "Space"
+            ],
             "event": "change",
             "focus": "follow",
-            "states": [{ "part": "follow", "of": "aria-pressed", "is": "true" }]
+            "states": [
+              {
+                "part": "follow",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
           },
           {
             "from": "follow",
-            "press": ["Enter", "Enter"],
-            "states": [{ "part": "follow", "of": "aria-pressed", "is": "false" }]
+            "press": [
+              "Enter",
+              "Enter"
+            ],
+            "states": [
+              {
+                "part": "follow",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
           },
           {
             "from": "follow",
-            "press": ["Space", "Space"],
-            "states": [{ "part": "follow", "of": "aria-pressed", "is": "false" }]
+            "press": [
+              "Space",
+              "Space"
+            ],
+            "states": [
+              {
+                "part": "follow",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
           }
         ]
       }
@@ -83,15 +179,26 @@
   },
   "focus": {
     "text": "Save comes first in either reading direction. The ring is 3px, 2px away from the button.",
-    "ring": { "part": "save", "width": "3px", "offset": "2px" },
+    "ring": {
+      "part": "save",
+      "width": "3px",
+      "offset": "2px"
+    },
     "figures": [
       {
         "name": "Left to right",
         "dir": "ltr",
         "set": {
           "elements": [
-            { "id": "save", "text": "Save" },
-            { "id": "follow", "text": "Follow", "toggle": true }
+            {
+              "id": "save",
+              "text": "Save"
+            },
+            {
+              "id": "follow",
+              "text": "Follow",
+              "toggle": true
+            }
           ]
         },
         "stops": 2
@@ -101,8 +208,15 @@
         "dir": "rtl",
         "set": {
           "elements": [
-            { "id": "save", "text": "Save" },
-            { "id": "follow", "text": "Follow", "toggle": true }
+            {
+              "id": "save",
+              "text": "Save"
+            },
+            {
+              "id": "follow",
+              "text": "Follow",
+              "toggle": true
+            }
           ]
         },
         "stops": 2
@@ -112,15 +226,47 @@
   "readers": {
     "text": "Each control is a native button. Its text names it, or `ariaLabel` when it has only an icon. These are the browser's trees, not a screen reader's words.",
     "rows": [
-      { "part": "Save", "role": "button", "name": "Save", "state": "" },
-      { "part": "Delete", "role": "button", "name": "Delete", "state": "Disabled" },
-      { "part": "Follow", "role": "button", "name": "Follow", "state": "Pressed or not pressed, with `toggle`" }
+      {
+        "part": "Save",
+        "role": "button",
+        "name": "Save",
+        "state": ""
+      },
+      {
+        "part": "Delete",
+        "role": "button",
+        "name": "Delete",
+        "state": "Disabled"
+      },
+      {
+        "part": "Follow",
+        "role": "button",
+        "name": "Follow",
+        "state": "Pressed or not pressed, with `toggle`"
+      }
     ],
     "trees": [
-      { "name": "action tree", "root": "save", "tree": "- button \"Save\"" },
-      { "name": "disabled tree", "root": "delete", "tree": "- button \"Delete\" [disabled]" },
-      { "name": "toggle tree", "root": "follow", "tree": "- button \"Follow\"" },
-      { "name": "pressed tree", "root": "follow", "after": "pressed", "tree": "- button \"Follow\" [pressed]" }
+      {
+        "name": "action tree",
+        "root": "save",
+        "tree": "- button \"Save\""
+      },
+      {
+        "name": "disabled tree",
+        "root": "delete",
+        "tree": "- button \"Delete\" [disabled]"
+      },
+      {
+        "name": "toggle tree",
+        "root": "follow",
+        "tree": "- button \"Follow\""
+      },
+      {
+        "name": "pressed tree",
+        "root": "follow",
+        "after": "pressed",
+        "tree": "- button \"Follow\" [pressed]"
+      }
     ]
   },
   "targets": {
@@ -129,22 +275,58 @@
     "figures": [
       {
         "name": "Extra small, round",
-        "set": { "elements": [{ "id": "go", "text": "Go", "size": "xs", "shape": "round" }] },
+        "set": {
+          "elements": [
+            {
+              "id": "go",
+              "text": "Go",
+              "size": "xs",
+              "shape": "round"
+            }
+          ]
+        },
         "stops": 1
       },
       {
         "name": "Extra small, square",
-        "set": { "elements": [{ "id": "go", "text": "Go", "size": "xs", "shape": "square" }] },
+        "set": {
+          "elements": [
+            {
+              "id": "go",
+              "text": "Go",
+              "size": "xs",
+              "shape": "square"
+            }
+          ]
+        },
         "stops": 1
       },
       {
         "name": "Small, round",
-        "set": { "elements": [{ "id": "go", "text": "Go", "size": "s", "shape": "round" }] },
+        "set": {
+          "elements": [
+            {
+              "id": "go",
+              "text": "Go",
+              "size": "s",
+              "shape": "round"
+            }
+          ]
+        },
         "stops": 1
       },
       {
         "name": "Small, square",
-        "set": { "elements": [{ "id": "go", "text": "Go", "size": "s", "shape": "square" }] },
+        "set": {
+          "elements": [
+            {
+              "id": "go",
+              "text": "Go",
+              "size": "s",
+              "shape": "square"
+            }
+          ]
+        },
         "stops": 1
       }
     ]
@@ -153,7 +335,13 @@
     "contrast": {
       "least": 5.8,
       "part": "save",
-      "variants": ["filled", "tonal", "outlined", "elevated", "text"]
+      "variants": [
+        "filled",
+        "tonal",
+        "outlined",
+        "elevated",
+        "text"
+      ]
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, enabled button text has at least 5.8:1 in all five variants."
@@ -167,5 +355,8 @@
       "For a form action, set `type: 'submit'`. A native button submits its form; the web component submits its host's form.",
       "Use `toggle` for an action that stays selected, with a label that makes sense in either state."
     ]
-  }
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, filled, tonal, elevated and text buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned."
+  ]
 }
