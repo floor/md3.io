@@ -429,7 +429,7 @@
     ]
   },
   "focus": {
-    "text": "The button first, then Open. Opening the menu with the keyboard moves focus to an item. The ring is 3px, drawn inside the item. A pointer shows no ring.",
+    "text": "The button is the one stop while the menu is closed. Opening it with the keyboard moves focus to an item. The ring is 3px, drawn inside the item. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -439,7 +439,7 @@
       {
         "name": "Closed",
         "set": {},
-        "stops": 2
+        "stops": 1
       }
     ]
   },
@@ -531,7 +531,7 @@
           "template": "menu",
           "figure": "density-dense"
         },
-        "stops": 2,
+        "stops": 5,
         "least": 32
       }
     ],
