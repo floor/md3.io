@@ -154,6 +154,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
   'side-sheet': {
     variant: { attribute: 'modal', values: { modal: true }, ignore: ['standard'] },
     title: { attribute: 'headline' },
+    ariaLabel: { attribute: 'aria-label' },
     closeButton: { attribute: 'no-close-button', values: { false: true }, ignore: [true] },
     closeOnScrimClick: { attribute: 'no-close-on-scrim-click', values: { false: true }, ignore: [true] },
     closeOnEscape: { attribute: 'no-close-on-escape', values: { false: true }, ignore: [true] },
