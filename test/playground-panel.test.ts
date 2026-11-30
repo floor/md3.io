@@ -29,7 +29,7 @@ describe('the material playground panel', () => {
     const colorButton = html.match(/<m-icon-button [^>]*id="color-picker"[^>]*>/)?.[0] ?? '';
     const styleButton = html.match(/<m-icon-button [^>]*id="theme-picker"[^>]*>/)?.[0] ?? '';
     expect(colorButton).toContain('aria-label="Color"');
-    expect(styleButton).toContain('aria-label="Style"');
+    expect(styleButton).toContain('aria-label="Style and contrast"');
     expect(html.indexOf('id="color-picker"')).toBeLessThan(html.indexOf('id="theme-picker"'));
     expect(html).toMatch(/<m-menu-item value="color:blue" icon="[^"]+">Blue<\/m-menu-item>/);
     expect(html).toContain('value="group-contrast"');

@@ -80,7 +80,7 @@ try {
   await page.locator('#theme-picker').click();
   await menu.locator('[role="menuitem"]').first().waitFor();
   assert.equal(await colorMenu.getAttribute('aria-label'), 'Color');
-  assert.equal(await menu.getAttribute('aria-label'), 'Style');
+  assert.equal(await menu.getAttribute('aria-label'), 'Style and contrast');
   assert.deepEqual(await menu.locator(':scope > m-menu-item').evaluateAll(items => items.map(i => i.getAttribute('value'))), [...THEME_STYLES.map(s => `style:${s.id}`), null, 'group-contrast'], 'nine styles, divider, then Contrast');
   assert.equal(await menu.getByRole('separator').count(), 1);
   assert.equal(await menu.locator('m-menu-item[value^="group-"]').count(), 1, 'Contrast is the only submenu');
