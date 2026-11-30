@@ -119,7 +119,7 @@
     "text": "Open the calendar, then move among its dates. The example uses October 2, 2026.",
     "rows": [
       {
-        "on": "Opener",
+        "on": "Opener button",
         "keys": [
           "Enter",
           "Space"
@@ -309,7 +309,7 @@
           "Tab",
           "Shift+Tab"
         ],
-        "does": "Moves between controls. The days share one Tab stop.",
+        "does": "Moves between controls. Tab reaches only one day in the calendar.",
         "checks": [
           {
             "from": "day",
@@ -348,7 +348,7 @@
     ]
   },
   "focus": {
-    "text": "Opening the modal focuses the chosen day. Tab goes to Cancel, OK, the input toggle, the month and year buttons, the previous and next month buttons, then back to the days. Closing returns focus to the control that opened it. A day has a 3px ring, 2px outside its 40px circle. Left and Right reverse in right-to-left text; the Tab order stays the same.",
+    "text": "Opening the modal focuses the chosen day. Tab reaches the cancel and confirm buttons, the input toggle, the month and year buttons, the previous and next month buttons, then the days again. Closing returns focus to the control that opened it. The ring is 3px, 2px away from the day’s 40px circle. Left and Right reverse in right-to-left text; the Tab order stays the same.",
     "ring": {
       "part": "day",
       "pseudo": "::after",
@@ -358,19 +358,25 @@
     "figures": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology. A screen reader chooses how to say it.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
+      {
+        "part": "Date field",
+        "role": "textbox",
+        "name": "Its label",
+        "state": "The committed date is its value"
+      },
       {
         "part": "Calendar",
         "role": "dialog",
         "name": "Its label",
-        "state": "Modal in modal, date-input and full-screen views; non-modal when docked"
+        "state": "Open modal dialog"
       },
       {
         "part": "Month",
         "role": "grid",
         "name": "The month and year",
-        "state": "Other swiping months are inert"
+        "state": ""
       },
       {
         "part": "Weekday",
@@ -382,13 +388,7 @@
         "part": "Day",
         "role": "gridcell",
         "name": "Its full date",
-        "state": "Selected dates have aria-selected; today has aria-current=\"date\""
-      },
-      {
-        "part": "Month announcement",
-        "role": "generic",
-        "name": "—",
-        "state": "The month and year are its text; aria-live=\"polite\""
+        "state": "The chosen day is selected, with aria-selected"
       }
     ],
     "trees": [
@@ -398,15 +398,15 @@
         "tree": "- textbox \"Departure\":\n  - /placeholder: MM/DD/YYYY\n  - text: 10/02/2026"
       },
       {
-        "name": "open month tree",
-        "root": "grid",
+        "name": "open calendar tree",
+        "root": "dialog",
         "after": "day",
-        "tree": "- grid \"October 2026\":\n  - row \"Sunday Monday Tuesday Wednesday Thursday Friday Saturday\":\n    - columnheader \"Sunday\": S\n    - columnheader \"Monday\": M\n    - columnheader \"Tuesday\": T\n    - columnheader \"Wednesday\": W\n    - columnheader \"Thursday\": T\n    - columnheader \"Friday\": F\n    - columnheader \"Saturday\": S\n  - row \"Sunday, September 27, 2026 Monday, September 28, 2026 Tuesday, September 29, 2026 Wednesday, September 30, 2026 Thursday, October 1, 2026 Friday, October 2, 2026 Saturday, October 3, 2026\":\n    - gridcell \"Sunday, September 27, 2026\": \"27\"\n    - gridcell \"Monday, September 28, 2026\": \"28\"\n    - gridcell \"Tuesday, September 29, 2026\": \"29\"\n    - gridcell \"Wednesday, September 30, 2026\": \"30\"\n    - gridcell \"Thursday, October 1, 2026\": \"1\"\n    - gridcell \"Friday, October 2, 2026\" [selected]: \"2\"\n    - gridcell \"Saturday, October 3, 2026\": \"3\"\n  - row \"Sunday, October 4, 2026 Monday, October 5, 2026 Tuesday, October 6, 2026 Wednesday, October 7, 2026 Thursday, October 8, 2026 Friday, October 9, 2026 Saturday, October 10, 2026\":\n    - gridcell \"Sunday, October 4, 2026\": \"4\"\n    - gridcell \"Monday, October 5, 2026\": \"5\"\n    - gridcell \"Tuesday, October 6, 2026\": \"6\"\n    - gridcell \"Wednesday, October 7, 2026\": \"7\"\n    - gridcell \"Thursday, October 8, 2026\": \"8\"\n    - gridcell \"Friday, October 9, 2026\": \"9\"\n    - gridcell \"Saturday, October 10, 2026\": \"10\"\n  - row \"Sunday, October 11, 2026 Monday, October 12, 2026 Tuesday, October 13, 2026 Wednesday, October 14, 2026 Thursday, October 15, 2026 Friday, October 16, 2026 Saturday, October 17, 2026\":\n    - gridcell \"Sunday, October 11, 2026\": \"11\"\n    - gridcell \"Monday, October 12, 2026\": \"12\"\n    - gridcell \"Tuesday, October 13, 2026\": \"13\"\n    - gridcell \"Wednesday, October 14, 2026\": \"14\"\n    - gridcell \"Thursday, October 15, 2026\": \"15\"\n    - gridcell \"Friday, October 16, 2026\": \"16\"\n    - gridcell \"Saturday, October 17, 2026\": \"17\"\n  - row \"Sunday, October 18, 2026 Monday, October 19, 2026 Tuesday, October 20, 2026 Wednesday, October 21, 2026 Thursday, October 22, 2026 Friday, October 23, 2026 Saturday, October 24, 2026\":\n    - gridcell \"Sunday, October 18, 2026\": \"18\"\n    - gridcell \"Monday, October 19, 2026\": \"19\"\n    - gridcell \"Tuesday, October 20, 2026\": \"20\"\n    - gridcell \"Wednesday, October 21, 2026\": \"21\"\n    - gridcell \"Thursday, October 22, 2026\": \"22\"\n    - gridcell \"Friday, October 23, 2026\": \"23\"\n    - gridcell \"Saturday, October 24, 2026\": \"24\"\n  - row \"Sunday, October 25, 2026 Monday, October 26, 2026 Tuesday, October 27, 2026 Wednesday, October 28, 2026 Thursday, October 29, 2026 Friday, October 30, 2026 Saturday, October 31, 2026\":\n    - gridcell \"Sunday, October 25, 2026\": \"25\"\n    - gridcell \"Monday, October 26, 2026\": \"26\"\n    - gridcell \"Tuesday, October 27, 2026\": \"27\"\n    - gridcell \"Wednesday, October 28, 2026\": \"28\"\n    - gridcell \"Thursday, October 29, 2026\": \"29\"\n    - gridcell \"Friday, October 30, 2026\": \"30\"\n    - gridcell \"Saturday, October 31, 2026\": \"31\"\n  - row \"Sunday, November 1, 2026 Monday, November 2, 2026 Tuesday, November 3, 2026 Wednesday, November 4, 2026 Thursday, November 5, 2026 Friday, November 6, 2026 Saturday, November 7, 2026\":\n    - gridcell \"Sunday, November 1, 2026\": \"1\"\n    - gridcell \"Monday, November 2, 2026\": \"2\"\n    - gridcell \"Tuesday, November 3, 2026\": \"3\"\n    - gridcell \"Wednesday, November 4, 2026\": \"4\"\n    - gridcell \"Thursday, November 5, 2026\": \"5\"\n    - gridcell \"Friday, November 6, 2026\": \"6\"\n    - gridcell \"Saturday, November 7, 2026\": \"7\""
+        "tree": "- dialog \"Departure\":\n  - text: Departure Oct 2, 2026\n  - button \"Switch to date input\"\n  - button \"Select month\": October\n  - button \"Select year\": \"2026\"\n  - button \"Previous month\"\n  - button \"Next month\"\n  - grid \"October 2026\":\n    - row \"Sunday Monday Tuesday Wednesday Thursday Friday Saturday\":\n      - columnheader \"Sunday\": S\n      - columnheader \"Monday\": M\n      - columnheader \"Tuesday\": T\n      - columnheader \"Wednesday\": W\n      - columnheader \"Thursday\": T\n      - columnheader \"Friday\": F\n      - columnheader \"Saturday\": S\n    - row \"Sunday, September 27, 2026 Monday, September 28, 2026 Tuesday, September 29, 2026 Wednesday, September 30, 2026 Thursday, October 1, 2026 Friday, October 2, 2026 Saturday, October 3, 2026\":\n      - gridcell \"Sunday, September 27, 2026\": \"27\"\n      - gridcell \"Monday, September 28, 2026\": \"28\"\n      - gridcell \"Tuesday, September 29, 2026\": \"29\"\n      - gridcell \"Wednesday, September 30, 2026\": \"30\"\n      - gridcell \"Thursday, October 1, 2026\": \"1\"\n      - gridcell \"Friday, October 2, 2026\" [selected]: \"2\"\n      - gridcell \"Saturday, October 3, 2026\": \"3\"\n    - row \"Sunday, October 4, 2026 Monday, October 5, 2026 Tuesday, October 6, 2026 Wednesday, October 7, 2026 Thursday, October 8, 2026 Friday, October 9, 2026 Saturday, October 10, 2026\":\n      - gridcell \"Sunday, October 4, 2026\": \"4\"\n      - gridcell \"Monday, October 5, 2026\": \"5\"\n      - gridcell \"Tuesday, October 6, 2026\": \"6\"\n      - gridcell \"Wednesday, October 7, 2026\": \"7\"\n      - gridcell \"Thursday, October 8, 2026\": \"8\"\n      - gridcell \"Friday, October 9, 2026\": \"9\"\n      - gridcell \"Saturday, October 10, 2026\": \"10\"\n    - row \"Sunday, October 11, 2026 Monday, October 12, 2026 Tuesday, October 13, 2026 Wednesday, October 14, 2026 Thursday, October 15, 2026 Friday, October 16, 2026 Saturday, October 17, 2026\":\n      - gridcell \"Sunday, October 11, 2026\": \"11\"\n      - gridcell \"Monday, October 12, 2026\": \"12\"\n      - gridcell \"Tuesday, October 13, 2026\": \"13\"\n      - gridcell \"Wednesday, October 14, 2026\": \"14\"\n      - gridcell \"Thursday, October 15, 2026\": \"15\"\n      - gridcell \"Friday, October 16, 2026\": \"16\"\n      - gridcell \"Saturday, October 17, 2026\": \"17\"\n    - row \"Sunday, October 18, 2026 Monday, October 19, 2026 Tuesday, October 20, 2026 Wednesday, October 21, 2026 Thursday, October 22, 2026 Friday, October 23, 2026 Saturday, October 24, 2026\":\n      - gridcell \"Sunday, October 18, 2026\": \"18\"\n      - gridcell \"Monday, October 19, 2026\": \"19\"\n      - gridcell \"Tuesday, October 20, 2026\": \"20\"\n      - gridcell \"Wednesday, October 21, 2026\": \"21\"\n      - gridcell \"Thursday, October 22, 2026\": \"22\"\n      - gridcell \"Friday, October 23, 2026\": \"23\"\n      - gridcell \"Saturday, October 24, 2026\": \"24\"\n    - row \"Sunday, October 25, 2026 Monday, October 26, 2026 Tuesday, October 27, 2026 Wednesday, October 28, 2026 Thursday, October 29, 2026 Friday, October 30, 2026 Saturday, October 31, 2026\":\n      - gridcell \"Sunday, October 25, 2026\": \"25\"\n      - gridcell \"Monday, October 26, 2026\": \"26\"\n      - gridcell \"Tuesday, October 27, 2026\": \"27\"\n      - gridcell \"Wednesday, October 28, 2026\": \"28\"\n      - gridcell \"Thursday, October 29, 2026\": \"29\"\n      - gridcell \"Friday, October 30, 2026\": \"30\"\n      - gridcell \"Saturday, October 31, 2026\": \"31\"\n    - row \"Sunday, November 1, 2026 Monday, November 2, 2026 Tuesday, November 3, 2026 Wednesday, November 4, 2026 Thursday, November 5, 2026 Friday, November 6, 2026 Saturday, November 7, 2026\":\n      - gridcell \"Sunday, November 1, 2026\": \"1\"\n      - gridcell \"Monday, November 2, 2026\": \"2\"\n      - gridcell \"Tuesday, November 3, 2026\": \"3\"\n      - gridcell \"Wednesday, November 4, 2026\": \"4\"\n      - gridcell \"Thursday, November 5, 2026\": \"5\"\n      - gridcell \"Friday, November 6, 2026\": \"6\"\n      - gridcell \"Saturday, November 7, 2026\": \"7\"\n  - text: Use arrow keys for days, Home and End for the week, Page Up and Page Down for months, with Shift for years.\n  - button \"Cancel\"\n  - button \"OK\"\n  - text: October 2026"
       }
     ]
   },
   "targets": {
-    "text": "A day draws a 40px circle in a 48 by 48px control. The calendar navigation and action buttons are at least 48px tall.",
+    "text": "A day draws a 40px circle. Its button and the calendar action buttons can be pressed over at least 48 by 48px.",
     "least": 48,
     "figures": [],
     "parts": [
@@ -427,7 +427,7 @@
       ]
     },
     "points": [
-      "**Contrast:** Unselected dates in the current month and date-entry text have at least 11.0:1 in the baseline theme, light and dark, in all four views. Headers and actions use other colors."
+      "**Contrast:** in the baseline theme, light and dark, the default calendar and date-entry text has at least 11.0:1 in every variant."
     ]
   },
   "app": {

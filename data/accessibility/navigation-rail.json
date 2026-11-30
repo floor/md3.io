@@ -62,14 +62,14 @@
     }
   },
   "keyboard": {
-    "text": "Tab visits the menu button, then each enabled destination; the up and down arrows move along the column. Try it here.",
+    "text": "Tab reaches the menu button, then each destination in turn; the up and down arrows move along the column. Try it here.",
     "rows": [
       {
         "on": "Page",
         "keys": [
           "Tab"
         ],
-        "does": "Goes to the menu button, then to each enabled destination in turn.",
+        "does": "Goes to the menu button, then to each destination in turn.",
         "checks": [
           {
             "from": "toggle",
@@ -156,7 +156,7 @@
           "Down",
           "Up"
         ],
-        "does": "Goes to the next or the previous enabled destination, and around at the ends.",
+        "does": "Goes to the next or the previous destination, and around at the ends.",
         "checks": [
           {
             "from": "first",
@@ -187,7 +187,7 @@
           "Home",
           "End"
         ],
-        "does": "Goes to the first or the last enabled destination.",
+        "does": "Goes to the first or the last destination.",
         "checks": [
           {
             "from": "first",
@@ -248,7 +248,7 @@
     ]
   },
   "focus": {
-    "text": "The menu button comes first, then any header control, then the enabled destinations from top to bottom. On a destination the ring is 3px, 2px outside the pill indicator; on the menu button it is 3px inside the circle. A modal rail traps Tab inside while it is open.",
+    "text": "Tab reaches the menu button first, then any header control, then each destination from top to bottom. The ring is 3px, 2px away from the pill on a destination and drawn inside the menu button. A pointer shows no ring. A modal rail keeps Tab inside while it is open.",
     "ring": {
       "part": "first",
       "on": ".mtrl-navigation-rail__indicator",
@@ -272,13 +272,13 @@
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. In the modal layout (`layout: 'modal'`), the rail is a modal `dialog` instead of a `navigation` landmark. A badge appends its `badgeLabel` (or its count, or `\"New notification\"` for an unlabelled dot) to the destination's `aria-label` after a comma.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. In the modal layout (`layout: 'modal'`), the rail is a modal `dialog` instead of a `navigation` landmark. A badge appends its `badgeLabel` (or its count, or `\"New notification\"` for an unlabeled dot) to the destination's `aria-label` after a comma.",
     "rows": [
       {
         "part": "Rail",
         "role": "navigation",
         "name": "`ariaLabel` (`\"Primary navigation\"` by default)",
-        "state": "In `layout: 'modal'`, `dialog`"
+        "state": ""
       },
       {
         "part": "Menu button",
@@ -290,7 +290,7 @@
         "part": "Destination",
         "role": "button",
         "name": "Its `label`, plus `, <badge>` when badged (`link` with `href`)",
-        "state": "Current page (`aria-current=\"page\"`) when active; disabled"
+        "state": "Current page (`aria-current=\"page\"`) when active"
       }
     ],
     "trees": [
@@ -308,7 +308,7 @@
     ]
   },
   "targets": {
-    "text": "The menu button is 48 by 48px. Each destination spans the full width of the rail and is 64px tall when collapsed and 56px tall when expanded. The outlines are measured in both states.",
+    "text": "The menu button and each destination can be pressed over at least 48 by 48px: the menu button is 48 by 48px, and each destination spans the rail's width at 64px tall when collapsed and 56px tall when expanded.",
     "least": 48,
     "figures": [
       {
@@ -347,9 +347,9 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the destination labels have at least 8.8:1 against the rail when collapsed and expanded.",
-      "**Reduced motion:** with the system's setting, expanding, collapsing and switching the active pill happen at once.",
-      "**Text size:** the label grows with the page's zoom. It is set in pixels (12px collapsed, 14px expanded) on a single line with ellipsis truncation, so the browser's own text size does not change it.",
+      "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.8:1 in every variant.",
+      "**Reduced motion:** with the system's setting, expanding and collapsing the rail happen at once.",
+      "**Text size:** the destination label is 12px when collapsed and 14px when expanded. Doubling the page's root font size leaves it at 12px and 14px.",
       "**Right to left:** in an expanded rail, the icon and label mirror from right to left while the vertical focus order stays top to bottom."
     ]
   },
@@ -360,9 +360,5 @@
       "Give `badgeLabel` when a count needs context, such as `\"24 unread\"` instead of `\"24\"`.",
       "Pass `activeIcon` (`selected-icon` on `<m-navigation-rail-item>`) so the selected destination shows a filled icon alongside the pill indicator."
     ]
-  },
-  "issues": [
-    "**No separate accessible label per destination:** each destination takes its `aria-label` from the visible `label` (plus any badge), with no `ariaLabel` option to expand an abbreviated visible label.",
-    "**Labels truncate on one line instead of wrapping:** `.mtrl-navigation-rail__label` sets `white-space: nowrap` and `text-overflow: ellipsis` inside a fixed 64px collapsed (or 56px expanded) item height, so long or zoomed labels clip with an ellipsis rather than wrapping to two lines."
-  ]
+  }
 }
