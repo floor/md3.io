@@ -389,7 +389,7 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the lower handle and then the upper handle in either text direction. It skips disabled handles. The ring is 3px, 2px away from the handle.",
+    "text": "Tab reaches the lower handle first in either reading direction. The ring is 3px, 2px away from the handle.",
     "ring": {
       "part": "lower",
       "pseudo": "::before",
@@ -456,13 +456,63 @@
     ]
   },
   "targets": {
-    "text": "A handle in the example can be pressed over 14 by 44px. The track also takes pointer presses across its height of at least 48px.",
+    "text": "The horizontal handles are 14px wide. The figures show their height at each size and the vertical range. The track also accepts presses.",
     "least": 14,
-    "parts": [
-      "lower",
-      "upper"
-    ],
-    "figures": []
+    "figures": [
+      {
+        "name": "Extra small",
+        "set": {
+          "range": false,
+          "label": null,
+          "size": "XS"
+        },
+        "stops": 1
+      },
+      {
+        "name": "Small",
+        "set": {
+          "range": false,
+          "label": null,
+          "size": "S"
+        },
+        "stops": 1
+      },
+      {
+        "name": "Medium",
+        "set": {
+          "range": false,
+          "label": null,
+          "size": "M"
+        },
+        "stops": 1
+      },
+      {
+        "name": "Large",
+        "set": {
+          "range": false,
+          "label": null,
+          "size": "L"
+        },
+        "stops": 1
+      },
+      {
+        "name": "Extra large",
+        "set": {
+          "range": false,
+          "label": null,
+          "size": "XL"
+        },
+        "stops": 1
+      },
+      {
+        "name": "Vertical range",
+        "set": {
+          "orientation": "vertical",
+          "label": null
+        },
+        "stops": 2
+      }
+    ]
   },
   "display": {
     "contrast": {
@@ -497,7 +547,10 @@
       ]
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 10.1:1 for the visible value label in every color variant."
+      "**Contrast** in the baseline theme, light and dark, is at least 10.1:1 for the visible value label in every color variant.",
+      "**Reduced motion:** the value popup still has a 250ms animation with the system’s setting.",
+      "**Text size:** the label stays at 16px and the value at 14px when the base text size doubles. Page zoom enlarges both.",
+      "**Right to left:** the lower handle moves to the right, but Tab still reaches it first."
     ]
   }
 }
