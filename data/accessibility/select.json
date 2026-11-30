@@ -427,13 +427,19 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the field once. The ring is 3px, drawn inside the highlighted option. A pointer shows no ring.",
+    "text": "The field is the one stop. The ring is 3px, drawn inside the highlighted option. A pointer shows no ring.",
     "ring": {
       "part": "second",
       "width": "3px",
       "offset": "-3px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Field",
+        "set": {},
+        "stops": 1
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Opening the field links it to the listbox and sets the active option through `aria-activedescendant`.",
