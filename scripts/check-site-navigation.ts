@@ -1,3 +1,4 @@
+import { checkContentsNavigation } from './check-contents-navigation';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -509,6 +510,7 @@ try {
     assert.equal(nested, 0, `${path}: no scroller inside the drawer competes with the pane`);
   }
   await hosted.unrouteAll({ behavior: 'ignoreErrors' });
+  await checkContentsNavigation(browser, server.url.href, output);
   await hosted.close();
   console.log(`Site navigation checks passed at ${widths.join(', ')}px, with 599/600 and 839/840 transitions. Captures: ${output}`);
 } finally {
