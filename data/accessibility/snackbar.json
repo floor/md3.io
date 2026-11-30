@@ -55,7 +55,7 @@
     "text": "Show a message, then try its shortcut and buttons. Depending on the keyboard, F8 may need Fn.",
     "rows": [
       {
-        "on": "Opener",
+        "on": "Opener button",
         "keys": [
           "Enter",
           "Space"
@@ -122,7 +122,7 @@
         ]
       },
       {
-        "on": "Undo",
+        "on": "Action button",
         "keys": [
           "Enter",
           "Space"
@@ -150,7 +150,7 @@
         ]
       },
       {
-        "on": "Dismiss",
+        "on": "Close button",
         "keys": [
           "Enter",
           "Space"
@@ -213,7 +213,7 @@
     ]
   },
   "focus": {
-    "text": "Showing the snackbar leaves focus alone. F8 moves it to Undo. Tab reaches Dismiss; Shift+Tab goes back to Undo. Closing while focus is inside returns it where it came from. Undo has a 3px ring, 2px away.",
+    "text": "Showing the snackbar leaves focus alone. F8 moves it to the action button. Tab reaches the close button; Shift+Tab returns to the action button. Closing while focus is inside returns it where it came from. The ring is 3px, 2px away from the action button.",
     "ring": {
       "part": "action",
       "width": "3px",
@@ -222,7 +222,7 @@
     "figures": []
   },
   "readers": {
-    "text": "What the browser tells assistive technology. A screen reader chooses how to say it.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
     "rows": [
       {
         "part": "Message",
@@ -231,13 +231,13 @@
         "state": "Polite live region; the message is its text; showing it leaves focus alone"
       },
       {
-        "part": "Action",
+        "part": "Action button",
         "role": "button",
         "name": "Its action label",
         "state": "aria-keyshortcuts gives F8 by default"
       },
       {
-        "part": "Close",
+        "part": "Close button",
         "role": "button",
         "name": "Its closeLabel, Dismiss by default",
         "state": ""
@@ -258,7 +258,7 @@
     ]
   },
   "targets": {
-    "text": "Undo and the compact close button draw 40px tall, with pressable areas at least 48px tall. The regular close button draws 48 by 48px.",
+    "text": "The action and compact close buttons draw 40px tall. They can be pressed over at least 48 by 48px. The regular close button draws 48 by 48px.",
     "least": 48,
     "figures": [],
     "parts": [
@@ -268,8 +268,8 @@
   },
   "display": {
     "contrast": {
-      "least": 10.1,
-      "part": "status",
+      "least": 4.3,
+      "part": "action",
       "variants": [
         {
           "name": "regular close",
@@ -283,11 +283,10 @@
             "compact-close": ""
           }
         }
-      ],
-      "on": ".mtrl-snackbar__text"
+      ]
     },
     "points": [
-      "**Contrast:** The message text has at least 10.1:1 in the baseline theme, light and dark, with either close-button size. The action text at rest has at least 4.8:1."
+      "**Contrast:** in the baseline theme, light and dark, the action text has at least 4.3:1 in every variant, with the focus on it."
     ]
   },
   "app": {
