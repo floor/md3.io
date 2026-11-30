@@ -15,16 +15,29 @@ follows it, checked on 3.17.0-next.6 against 3.16.17.
 One switch restores most of the earlier appearance: import the two compatibility files and set the attribute on
 the page, or on one section. An option given to a component wins over the switch.
 
+For the factories:
+
 ```typescript
 import 'material/compat/3.16.css';
 import 'material/compat/3.16';
 ```
 
+For the web components and the React, Vue, Svelte and Solid components, the second import is another file, and it
+comes before the elements are defined, or rendered on the server:
+
+```typescript
+import 'material/compat/3.16.css';
+import 'material/compat/3.16-elements';
+```
+
+Then the attribute:
+
 ```html
 <html data-material-compat="3.16">
 ```
 
-It does not restore the drawer's section header ([Navigation drawer](#navigation-drawer)). Remove it once each
+It does not restore the drawer's section header as the section's one control ([Navigation drawer](#navigation-drawer)).
+On an element, `caret="false"` and `compact-close="false"` choose the 3.17 look inside it, and `ripple` does on a card. Remove it once each
 component below looks right to you.
 
 ## Changed defaults
@@ -84,7 +97,7 @@ destination opens and closes its section on a click or a tap; the keyboard uses 
 Rows under a header without an icon line up with the top-level rows: `--mtrl-drawer-section-child-indent: 12px`
 indents them.
 
-An app that needs the header of 3.16 to be the control itself stays on 3.16: no option restores it.
+An app that needs the whole row to be the keyboard's control, as in 3.16, stays on 3.16: no option restores it.
 
 ## Deprecated
 
