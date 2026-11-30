@@ -138,15 +138,7 @@ setting it opens it; `show()`, `hide()` and `toggle()` do the same. `select`'s d
 
 ## Accessibility
 
-- The FAB is a menu button (`aria-haspopup`, `aria-expanded`, `aria-controls`), named by
-  `ariaLabel`; the items are `menuitem`s of a `menu`.
-- Opening the list leaves focus on the FAB, now the close button. ArrowDown or Tab goes to the
-  top item, ArrowUp to the one nearest the FAB. In the list the arrows wrap and Home and End go
-  to the ends.
-- Escape, Tab out of the list, or choosing an item closes it and returns focus to the FAB. A
-  press outside closes it.
-- The menu presentation is a [menu](menu.md), with its own keyboard: a key that opens it lands
-  on its first item.
+<!-- accessibility -->
 
 ## Styling
 

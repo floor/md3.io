@@ -1,0 +1,728 @@
+{
+  "component": "fab-menu",
+  "figure": {
+    "label": "keyboard",
+    "name": "FAB menu's keyboard",
+    "layout": {
+      "name": "stage",
+      "height": 400
+    },
+    "content": {
+      "template": "element-row",
+      "elements": [
+        {
+          "id": "list",
+          "icon": "add",
+          "ariaLabel": "Create",
+          "presentation": "list",
+          "items": [
+            {
+              "id": "note",
+              "text": "Note",
+              "icon": "edit"
+            },
+            {
+              "id": "list",
+              "text": "List",
+              "icon": "check"
+            },
+            {
+              "id": "photo",
+              "text": "Photo",
+              "icon": "image"
+            }
+          ]
+        },
+        {
+          "id": "menu",
+          "icon": "add",
+          "ariaLabel": "More actions",
+          "presentation": "menu",
+          "items": [
+            {
+              "id": "doc",
+              "text": "Document"
+            },
+            {
+              "id": "sheet",
+              "text": "Spreadsheet"
+            },
+            {
+              "id": "slides",
+              "text": "Slides"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "listTrigger": {
+      "role": "button",
+      "name": "Create"
+    },
+    "menuTrigger": {
+      "role": "button",
+      "name": "More actions"
+    },
+    "openedList": {
+      "role": "button",
+      "name": "Create",
+      "reach": {
+        "from": "listTrigger",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "listMenu": {
+      "role": "menu",
+      "name": "Create",
+      "reach": {
+        "from": "listTrigger",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "note": {
+      "role": "menuitem",
+      "name": "Note",
+      "reach": {
+        "from": "listTrigger",
+        "press": [
+          "Enter",
+          "ArrowDown"
+        ]
+      }
+    },
+    "list": {
+      "role": "menuitem",
+      "name": "List",
+      "reach": {
+        "from": "listTrigger",
+        "press": [
+          "Enter",
+          "ArrowDown",
+          "ArrowDown"
+        ]
+      }
+    },
+    "photo": {
+      "role": "menuitem",
+      "name": "Photo",
+      "reach": {
+        "from": "listTrigger",
+        "press": [
+          "Enter",
+          "ArrowUp"
+        ]
+      }
+    },
+    "document": {
+      "role": "menuitem",
+      "name": "Document",
+      "in": "page",
+      "reach": {
+        "from": "menuTrigger",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "slides": {
+      "role": "menuitem",
+      "name": "Slides",
+      "in": "page",
+      "reach": {
+        "from": "menuTrigger",
+        "press": [
+          "Enter",
+          "End"
+        ]
+      }
+    },
+    "portalMenu": {
+      "role": "menu",
+      "name": "",
+      "in": "page"
+    },
+    "spreadsheet": {
+      "role": "menuitem",
+      "name": "Spreadsheet",
+      "in": "page",
+      "reach": {
+        "from": "menuTrigger",
+        "press": [
+          "Enter",
+          "ArrowDown"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Try the list and the menu presentation. Opening the list keeps focus on the FAB; opening the menu moves it to an item.",
+    "rows": [
+      {
+        "on": "Closed FABs",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to the next or the previous FAB.",
+        "checks": [
+          {
+            "press": [
+              "Tab"
+            ],
+            "from": "listTrigger",
+            "focus": "menuTrigger"
+          },
+          {
+            "press": [
+              "Shift+Tab"
+            ],
+            "from": "menuTrigger",
+            "focus": "listTrigger"
+          }
+        ]
+      },
+      {
+        "on": "List FAB",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens the list and keeps the focus on the FAB.",
+        "checks": [
+          {
+            "press": [
+              "Enter"
+            ],
+            "from": "listTrigger",
+            "focus": "listTrigger",
+            "event": "open",
+            "states": [
+              {
+                "part": "listTrigger",
+                "of": "aria-expanded",
+                "is": "true"
+              },
+              {
+                "part": "listTrigger",
+                "of": "aria-haspopup",
+                "is": "menu"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Space"
+            ],
+            "from": "listTrigger",
+            "focus": "listTrigger",
+            "event": "open",
+            "states": [
+              {
+                "part": "listTrigger",
+                "of": "aria-expanded",
+                "is": "true"
+              },
+              {
+                "part": "listTrigger",
+                "of": "aria-haspopup",
+                "is": "menu"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Open list FAB",
+        "keys": [
+          "Down",
+          "Tab",
+          "Up"
+        ],
+        "does": "Down or Tab goes to the first item; Up goes to the last.",
+        "checks": [
+          {
+            "press": [
+              "ArrowDown"
+            ],
+            "from": "openedList",
+            "focus": "note"
+          },
+          {
+            "press": [
+              "Tab"
+            ],
+            "from": "openedList",
+            "focus": "note"
+          },
+          {
+            "press": [
+              "ArrowUp"
+            ],
+            "from": "openedList",
+            "focus": "photo"
+          }
+        ]
+      },
+      {
+        "on": "List items",
+        "keys": [
+          "Down",
+          "Up"
+        ],
+        "does": "Goes to the next or the previous item, and around at the ends.",
+        "checks": [
+          {
+            "press": [
+              "ArrowDown"
+            ],
+            "from": "note",
+            "focus": "list"
+          },
+          {
+            "press": [
+              "ArrowUp"
+            ],
+            "from": "note",
+            "focus": "photo"
+          },
+          {
+            "press": [
+              "End",
+              "ArrowDown"
+            ],
+            "from": "note",
+            "focus": "note"
+          }
+        ]
+      },
+      {
+        "on": "List items",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last item.",
+        "checks": [
+          {
+            "press": [
+              "End",
+              "Home"
+            ],
+            "from": "note",
+            "focus": "note"
+          },
+          {
+            "press": [
+              "End"
+            ],
+            "from": "note",
+            "focus": "photo"
+          }
+        ]
+      },
+      {
+        "on": "List items",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Chooses the item, closes the list and returns focus to the FAB.",
+        "checks": [
+          {
+            "press": [
+              "Enter"
+            ],
+            "from": "note",
+            "focus": "listTrigger",
+            "event": "select",
+            "states": [
+              {
+                "part": "listTrigger",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Space"
+            ],
+            "from": "note",
+            "focus": "listTrigger",
+            "event": "select",
+            "states": [
+              {
+                "part": "listTrigger",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "List items",
+        "keys": [
+          "Escape",
+          "Tab"
+        ],
+        "does": "Closes the list and returns focus to the FAB.",
+        "checks": [
+          {
+            "press": [
+              "Escape"
+            ],
+            "from": "note",
+            "focus": "listTrigger",
+            "event": "close"
+          },
+          {
+            "press": [
+              "Tab"
+            ],
+            "from": "note",
+            "focus": "listTrigger",
+            "event": "close"
+          }
+        ]
+      },
+      {
+        "on": "Menu FAB",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens the menu on its first item.",
+        "checks": [
+          {
+            "press": [
+              "Enter"
+            ],
+            "from": "menuTrigger",
+            "focus": "document",
+            "event": "open",
+            "states": [
+              {
+                "part": "menuTrigger",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Space"
+            ],
+            "from": "menuTrigger",
+            "focus": "document",
+            "event": "open",
+            "states": [
+              {
+                "part": "menuTrigger",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Menu items",
+        "keys": [
+          "Down",
+          "Up"
+        ],
+        "does": "Goes to the next or the previous item, and around at the ends.",
+        "checks": [
+          {
+            "press": [
+              "ArrowDown"
+            ],
+            "from": "document",
+            "focus": "spreadsheet"
+          },
+          {
+            "press": [
+              "ArrowUp"
+            ],
+            "from": "document",
+            "focus": "slides"
+          },
+          {
+            "from": "document",
+            "press": [
+              "End",
+              "ArrowDown"
+            ],
+            "focus": "document"
+          }
+        ]
+      },
+      {
+        "on": "Menu items",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last item.",
+        "checks": [
+          {
+            "from": "document",
+            "press": [
+              "End",
+              "Home"
+            ],
+            "focus": "document"
+          },
+          {
+            "from": "document",
+            "press": [
+              "End"
+            ],
+            "focus": "slides"
+          }
+        ]
+      },
+      {
+        "on": "Menu items",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Chooses the item, closes the menu and returns focus to the FAB.",
+        "checks": [
+          {
+            "press": [
+              "Enter"
+            ],
+            "from": "document",
+            "focus": "menuTrigger",
+            "event": "select",
+            "states": [
+              {
+                "part": "menuTrigger",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "press": [
+              "Space"
+            ],
+            "from": "document",
+            "focus": "menuTrigger",
+            "event": "select",
+            "states": [
+              {
+                "part": "menuTrigger",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Menu items",
+        "keys": [
+          "Escape",
+          "Tab"
+        ],
+        "does": "Closes the menu and returns focus to the FAB.",
+        "checks": [
+          {
+            "press": [
+              "Escape"
+            ],
+            "from": "document",
+            "focus": "menuTrigger",
+            "event": "close"
+          },
+          {
+            "press": [
+              "Tab"
+            ],
+            "from": "document",
+            "focus": "menuTrigger",
+            "event": "close"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches each closed FAB once, in both reading directions. The ring is 3px, 2px away from the FAB. On an item, the ring is 3px, drawn inside the item.",
+    "ring": {
+      "part": "note",
+      "width": "3px",
+      "offset": "-3px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "FAB",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": "Expanded or collapsed"
+      },
+      {
+        "part": "List menu",
+        "role": "menu",
+        "name": "The FAB’s name",
+        "state": ""
+      },
+      {
+        "part": "Menu presentation",
+        "role": "menu",
+        "name": "None",
+        "state": ""
+      },
+      {
+        "part": "Item",
+        "role": "menuitem",
+        "name": "Its text",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed FAB tree",
+        "root": "listTrigger",
+        "tree": "- button \"Create\""
+      },
+      {
+        "name": "open FAB tree",
+        "root": "listTrigger",
+        "after": "openedList",
+        "tree": "- button \"Create\" [expanded]"
+      },
+      {
+        "name": "list tree",
+        "root": "listMenu",
+        "after": "note",
+        "tree": "- menu \"Create\":\n  - menuitem \"Note\"\n  - menuitem \"List\"\n  - menuitem \"Photo\""
+      },
+      {
+        "name": "menu FAB tree",
+        "root": "menuTrigger",
+        "after": "document",
+        "tree": "- button \"More actions\" [expanded]"
+      },
+      {
+        "name": "menu tree",
+        "root": "portalMenu",
+        "after": "document",
+        "tree": "- menu:\n  - menu:\n    - menuitem \"Document\"\n    - menuitem \"Spreadsheet\"\n    - menuitem \"Slides\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "The FAB and list items can be pressed over at least 48 by 48px. Menu items are 44px high. The dashed area shows the closed FAB; opening either presentation lets you try its items.",
+    "least": 44,
+    "figures": [
+      {
+        "name": "Closed FAB",
+        "set": {
+          "elements": [
+            {
+              "id": "list",
+              "icon": "add",
+              "ariaLabel": "Create",
+              "presentation": "list",
+              "items": [
+                {
+                  "id": "note",
+                  "text": "Note",
+                  "icon": "edit"
+                },
+                {
+                  "id": "list",
+                  "text": "List",
+                  "icon": "check"
+                },
+                {
+                  "id": "photo",
+                  "text": "Photo",
+                  "icon": "image"
+                }
+              ]
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ],
+    "parts": [
+      "note",
+      "photo",
+      "document"
+    ]
+  },
+  "display": {
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the list-item text, with the focus on it has at least 5.5:1 in every variant."
+    ],
+    "contrast": {
+      "least": 5.5,
+      "part": "note",
+      "on": ".mtrl-fab-menu__item-text",
+      "variants": [
+        {
+          "name": "primary",
+          "attributes": {
+            "color": "primary"
+          }
+        },
+        {
+          "name": "secondary",
+          "attributes": {
+            "color": "secondary"
+          }
+        },
+        {
+          "name": "tertiary",
+          "attributes": {
+            "color": "tertiary"
+          }
+        }
+      ]
+    }
+  },
+  "app": {
+    "text": "Name the menu with `ariaLabel`, and give each item a short label.",
+    "example": "fab-menu:\n  icon: editIcon\n  ariaLabel: Reply options\n  presentation: list\n  items:\n    - { id: reply, text: Reply, icon: backIcon }\n    - { id: forward, text: Forward, icon: forwardIcon }\n    - { id: share, text: Share, icon: shareIcon }",
+    "points": [
+      "`aria-haspopup`, `aria-expanded` and `aria-controls` connect the FAB to its menu.",
+      "A press outside closes the menu.",
+      "Choose a list or a menu with `presentation`, for the space available."
+    ]
+  },
+  "issues": [
+    "**Menu targets:** in Chromium, items in the menu presentation are 44px high. List items are 56px high. A fix is planned.",
+    "**Forced colors:** in Chromium, the closed FAB has no edge in all three colors: its background matches the page, its border is 0px, and its shadow disappears. List items keep a 1px outline. A fix is planned.",
+    "**The menu presentation has no name** and puts a menu inside another menu in Chromium’s tree. The list presentation keeps its name. A fix is planned."
+  ]
+}
