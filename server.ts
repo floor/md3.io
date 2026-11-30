@@ -3,7 +3,7 @@ import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
 import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
-import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, loadAssetManifest } from './src/server/assets';
+import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { root, componentName, docGroups, docHref, docSlugs, guideGroup, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, FRAMEWORK_GUIDES, frameworkHref } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
@@ -424,9 +424,9 @@ export async function handleRequest(request: Request): Promise<Response> {
     const short = path.startsWith('/dist/') || staticMatch[1] === 'styles' || path === '/assets/brand/mark.svg';
     const cache = immutable ? IMMUTABLE_CACHE : short ? SHORT_CACHE : 'no-cache';
     const type = mime[extname(filePath)]!;
-    // Hashed CSS is already the minified bytes its name was hashed from. Minifying
-    // again would not match that name. The stable path is minified on the way out.
-    const body = request.method === 'HEAD' ? null : type === 'text/css' && !immutable ? minifyCss(await file.text()) : file;
+    // Hashed CSS already contains the bytes its name was hashed from. Stock purple
+    // sheets also keep their published bytes at the stable URL.
+    const body = request.method === 'HEAD' ? null : type === 'text/css' && !immutable && !isStockThemeSheet(assetPath) ? minifyCss(await file.text()) : file;
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': type, 'Cache-Control': cache } });
   }
   if (rootFiles.has(path)) {

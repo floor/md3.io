@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import { resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeChoices } from '../src/shared/theme-choice';
 import { contrastRatio } from '../src/shared/color';
 import { choicePalette } from './theme-chooser-sheets';
+import { loadAssetManifest } from '../src/server/assets';
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = server.url.href.replace(/\/$/, '');
 const output = 'analysis/theme-chooser';
@@ -14,7 +15,9 @@ const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(h => parseInt
 try {
   for (const style of THEME_STYLES) for (const suffix of ['', '-contrast']) {
     const path = `/dist/material/themes/${style.id}${suffix}.css`;
-    assert.equal(await (await fetch(base + path)).text(), await Bun.file(`node_modules/material/dist/themes/${style.id}${suffix}.css`).text(), `served purple sheet ${style.id}${suffix}`);
+    const hashed = loadAssetManifest()[path];
+    assert.ok(hashed, `hashed purple sheet ${style.id}${suffix}`);
+    for (const url of [path, hashed]) assert.equal(await (await fetch(base + url)).text(), await Bun.file(`node_modules/material/dist/themes/${style.id}${suffix}.css`).text(), `served purple sheet ${url}`);
   }
   console.log('Served purple: 18/18 main and contrast sheets byte-for-byte identical to material.');
   let paints = 0;
