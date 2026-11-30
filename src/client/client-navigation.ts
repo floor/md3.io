@@ -296,10 +296,17 @@ function keepTabs(scrolled: number) {
   status.textContent = document.title;
 }
 function restore(url: URL, position?: [number, number]) {
-  // Tab goes on from where the page lands: its anchor, or its title.
+  // Tab goes on from where the page lands: its anchor, or its title (a component hands the focus on inside).
   const anchor = !position && url.hash ? hashTarget(url) : null;
-  const target = anchor ?? content?.querySelector<HTMLElement>('h1') ?? content;
-  if (target) { if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.focus({ preventScroll: true }); }
+  const target = (anchor?.localName.includes('-') ? null : anchor) ?? content?.querySelector<HTMLElement>('h1') ?? content;
+  if (target) {
+    // A control has its own place in the Tab order.
+    if (!target.hasAttribute('tabindex') && target.tabIndex < 0) {
+      target.tabIndex = -1;
+      if (target === anchor) target.dataset.landed = '';
+    }
+    target.focus({ preventScroll: true });
+  }
   // A new page starts where it lands, at once: the site's smooth scrolling (shell.css) is for
   // moving within a page, not for arriving on another.
   if (position) scrollTo({ left: position[0], top: position[1], behavior: 'instant' });
