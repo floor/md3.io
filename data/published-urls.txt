@@ -111,10 +111,12 @@
 /docs/frameworks/
 /docs/getting-started/
 /docs/react/
+/docs/scaffold/
 /docs/server-rendering/
 /docs/solid/
 /docs/svelte/
 /docs/theming/
+/docs/upgrading/
 /docs/vanilla/
 /docs/vue/
 /docs/web-components/
