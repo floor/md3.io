@@ -15,6 +15,8 @@ const failures: string[] = [];
 let checked = 0;
 const expect = (ok: boolean, message: string) => { checked += 1; if (!ok) failures.push(message); };
 const FIGURE = '[data-accessibility-figure]';
+const DESKTOP = { width: 1280, height: 900 };
+const NARROW = { width: 390, height: 667 };
 const ROLES: Record<string, string> = { button: 'button', a: 'link', select: 'combobox', textarea: 'textbox', input: 'textbox' };
 
 /** The focused control, through shadow roots, as a failure's message names it. */
@@ -46,7 +48,7 @@ try {
       const spec = accessibilitySpec(slug)!;
       const element = spec.element ?? `m-${slug}`;
       const at = (what: string) => `${engine.name()} ${slug}: ${what}`;
-      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+      const context = await browser.newContext({ viewport: DESKTOP, reducedMotion: 'reduce' });
       const page = await context.newPage();
       page.on('pageerror', error => failures.push(at(error.message)));
       const open = async () => {
@@ -173,6 +175,33 @@ try {
             if (passive) expect(await figure.locator('.marks__value').nth(index).locator('.marks__surface[inert]').count() === 1, at(`${name}: the diagram is in the Tab order`));
             sizes.push(...measured);
           }
+          await page.setViewportSize(NARROW);
+          const height = await figure.evaluate(element => element.getBoundingClientRect().height);
+          if (height > NARROW.height) {
+            const labels = figure.locator('.marks__size');
+            const total = spec.targets.figures.reduce((sum, { stops }) => sum + stops, 0);
+            // Keep each stretch of the figure clear of the sticky header and phone navigation.
+            const end = Math.ceil(height - NARROW.height + 208);
+            const stops = Array.from({ length: Math.ceil(end / 160) }, (_, index) => index * 160).concat(end);
+            const readAt = (offset: number) => figure.evaluate(async (element, distance) => {
+              window.scrollBy({ top: element.getBoundingClientRect().top + distance - 128, behavior: 'instant' });
+              await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+            }, offset);
+            for (const positions of [stops, [...stops].reverse()]) {
+              await open();
+              let previous = 0;
+              for (const [index, position] of positions.entries()) {
+                await readAt(position);
+                if (!index) await labels.first().waitFor({ state: 'attached' });
+                const measured = await labels.allTextContents();
+                expect(measured.length >= previous && measured.every(size => !size.split(' × ').some(value => Number(value) === 0)),
+                  at(`narrow targets at ${position}px: ${measured.join(', ')} (previously ${previous} targets)`));
+                previous = measured.length;
+              }
+              expect(previous === total, at(`narrow targets scrolling ${positions === stops ? 'down' : 'up'}: ${previous} drawn, expected ${total}`));
+            }
+          }
+          await page.setViewportSize(DESKTOP);
         }
         for (const name of spec.targets.parts ?? []) {
           await open();
