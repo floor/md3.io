@@ -235,14 +235,16 @@ try {
     assert(await page.getByRole('region', { name: 'Component previews' }).getByRole('link', { name: components[slug].name, exact: true }).count() === 1, `${slug}: the card's link is not named by its name`);
   }
   const titleLink = (slug: string) => page.locator(`.component-card:has(.catalog-visual--${slug})`).getByRole('link', { name: components[slug as keyof typeof components].name, exact: true });
-  // From a title, Tab goes through that card's actions (Playground, Develop, Accessibility),
-  // then into the next card's preview.
-  await titleLink('button-group').focus();
-  const actions = await page.locator('.component-card:has(.catalog-visual--button-group) .component-card__actions a').count();
-  for (let index = 0; index < actions; index++) {
-    await page.keyboard.press('Tab');
-    assert(await page.evaluate(() => !!document.activeElement?.closest('.component-card__actions')), 'Tab from a title reaches its card\'s actions first');
+  // The whole part under the stage is the link, and nothing else in the card is one.
+  const body = page.locator('.component-card:has(.catalog-visual--button-group) .component-card__body');
+  assert(await body.locator('a').count() === 1, 'A card has one link');
+  const area = (await body.boundingBox())!;
+  for (const [x, y] of [[4, 4], [area.width - 4, 4], [area.width / 2, area.height - 4]] as const) {
+    assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);
   }
+  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage is not the link');
+  // From a title, Tab goes into the next card's preview.
+  await titleLink('button-group').focus();
   await page.keyboard.press('Tab');
   const firstControl = page.locator('.catalog-visual--button m-button').first();
   assert(await firstControl.evaluate(host => document.activeElement === host && !!host.shadowRoot?.activeElement),
@@ -357,7 +359,7 @@ try {
   const surface = () => page.locator('.catalog-visual--button').evaluate(element => getComputedStyle(element).backgroundColor);
 
   // The stage is the surface tinted with 14% of the primary (styles/catalog.css --catalog-stage).
-  const stage = (mode: 'light' | 'dark') => page.evaluate(([primary, base]) => {
+  const stage = (mode: 'dark') => page.evaluate(([primary, base]) => {
     const probe = document.body.appendChild(document.createElement('div'));
     probe.style.background = `color-mix(in srgb, ${primary} 14%, ${base})`;
     const value = getComputedStyle(probe).backgroundColor;
@@ -375,7 +377,8 @@ try {
   };
   await setMode('light');
 
-  assert(await surface() === await stage('light') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
+  // The default theme's cards have m3.material.io's own colors (styles/catalog.css).
+  assert(await surface() === rgb('#e2e0f9') && await filled() === rgb('#675496'), `Light site: the cards are not M3's: ${await surface()} ${await filled()}`);
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-light.png`, fullPage: true });
   await setMode('dark');
   assert(await surface() === await stage('dark') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');

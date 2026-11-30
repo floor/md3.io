@@ -30,6 +30,25 @@
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
 }
 .catalog-visual--loading-indicator, .catalog-visual--progress { --catalog-stage: var(--mtrl-sys-color-surface-container-low); }
+/* The default theme's cards have the colors of https://m3.material.io/components, read in the owner's capture of
+   2026-11-30. M3 draws no other theme there: the others, and dark, keep the mixes above. */
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card {
+  --m3-strong: #c8b3fd;
+  --m3-soft: #e2e0f9;
+  --m3-pink: #fbaffe;
+}
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card::part(card) { background: #f8f1f6; }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.playground, .property-stage) {
+  --mtrl-sys-color-primary: #675496;
+  --mtrl-sys-color-primary-container: var(--m3-strong);
+  --mtrl-sys-color-tertiary-container: var(--m3-pink);
+  --mtrl-sys-color-secondary-container: var(--m3-soft);
+}
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.catalog-visual--loading-indicator, .catalog-visual--progress) { --catalog-stage: var(--m3-soft); }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-frame--picker { --mtrl-sys-color-primary-container: var(--m3-strong); --mtrl-sys-color-tertiary-container: var(--m3-pink); }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual--button-group { --mtrl-sys-color-secondary: #675496; }
+/* A tonal control on the stage itself, not in a screen, is M3's stronger one; the small FAB is the soft one. */
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.playground, .property-stage, .catalog-visual--fab, :has(> .catalog-frame)) { --mtrl-sys-color-secondary-container: var(--m3-strong); }
 
 /* A device around the components that live in a screen; each kind shows one part of it. */
 .catalog-frame {
@@ -113,19 +132,17 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-card::part(content) { flex: 1; padding: 0; }
 .component-card__body { position: relative; height: 100%; box-sizing: border-box; padding: 20px 24px 16px; }
 .component-card__body h3 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 0 0 8px; }
-.component-card__body h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-/* The card is not a link: its title and its actions are, and its stage stays live to try. */
-.component-card__body h3 a:hover { text-decoration: underline; }
+/* The hidden Specs list keeps a row of actions. */
 .component-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 16px; }
-.component-card__actions .mtrl-button { margin-right: 4px; }
+.component-card__actions .mtrl-button { margin-right: 4px; padding: 0 16px; font-family: var(--font-sans); text-decoration: none; }
 .component-card__actions .mtrl-icon-button { color: var(--mtrl-sys-color-on-surface-variant); }
 .component-card__actions .mtrl-icon-button svg { width: 24px; height: 24px; }
-.component-card__actions .mtrl-button { font-family: var(--font-sans); text-decoration: none; }
-/* material's sheet is layered: the site's unlayered reset wins over its S button's sides. */
-.component-card__actions .mtrl-button--s { padding: 0 16px; }
+/* The part under the stage is the link: the title's link covers it, and the stage above stays live to try. */
+.component-card__body h3 a { color: inherit; text-decoration: none; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 0 0 28px 28px; transition: background-color 150ms ease; }
+.component-card__body h3 a:hover::after { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
+.component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }
+.component-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .component-card__body p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
 
 @media (min-width: 840px) {
