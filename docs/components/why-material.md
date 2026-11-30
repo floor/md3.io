@@ -120,7 +120,7 @@ production build too.
 ## Browser support
 
 The supported target is **current Chrome, Edge, Firefox and Safari**. The
-[library's browser support statement](https://github.com/floor/material/blob/v3.7.2/README.md#browser-support)
+[library's browser support statement](https://github.com/floor/material/blob/v3.16.17/README.md#browser-support)
 also names the ES2022 JavaScript floor and the platform features used by its elements.
 
 | Browser | Components, forms and overlays | CSS `linear()` spring motion |
@@ -143,7 +143,7 @@ than the current releases.
 
 There are **zero runtime dependencies**. React, Vue, Svelte and Solid are optional peer
 dependencies: the library uses the framework your app already has. The
-[published README](https://github.com/floor/material/blob/v3.7.2/README.md#react-vue-svelte-and-solid)
+[published README](https://github.com/floor/material/blob/v3.16.17/README.md#react-vue-svelte-and-solid)
 describes the shared implementation and binding contracts.
 
 | Way to use it | Entry | Guide |
@@ -161,7 +161,7 @@ framework bridges are `material/ssr/react`, `material/ssr/vue`, `material/ssr/sv
 browser. **SSR targets Node and Bun; worker and edge runtimes are unsupported.** Plain factories
 need a browser DOM; use the server entry for server output.
 
-The [SSR contract](https://github.com/floor/material/blob/v3.7.2/README.md#server-rendering)
+The [SSR contract](https://github.com/floor/material/blob/v3.16.17/README.md#server-rendering)
 describes inline styles for a styled first paint and link mode for smaller HTML. Link mode can
 paint unstyled roots in WebKit until its stylesheets arrive. The FAB menu opts out of server
 rendering, and the React and Svelte bridges have limits around context and `Suspense`; check
@@ -169,11 +169,7 @@ the [server-rendering guide](server-rendering.md) before designing around those 
 
 ## Release history and reporting issues
 
-As of November 5, 2026, the latest published release is
-[3.7.2](https://github.com/floor/material/releases/tag/v3.7.2). Recent releases have been frequent:
-[3.7.0](https://github.com/floor/material/releases/tag/v3.7.0) was published on November 4, and
-[3.7.1](https://github.com/floor/material/releases/tag/v3.7.1) and 3.7.2 on November 5. That is an
-observed recent pace, not a promised release schedule or support response time.
+Releases are frequent; that is what has been seen, not a promised schedule or support response time.
 
 Read the [changelog](https://github.com/floor/material/blob/main/CHANGELOG.md) for changes and
 migration notes, and the [release history](https://github.com/floor/material/releases) to check
@@ -183,20 +179,3 @@ Report bugs or request features in the [issue tracker](https://github.com/floor/
 Include the package version, browser and framework, a small reproduction, and what you expected
 to happen. An independent project still needs evidence you can inspect: working examples,
 release notes and reproducible issue reports are more useful than a blanket completeness claim.
-
-## Other libraries, as of November 2026
-
-These projects make different tradeoffs. The links below lead to each project's own description;
-check its current component docs and maintenance status when deciding.
-
-| Library | Approach and scope |
-|---------|--------------------|
-| [material](https://github.com/floor/material) | Independent M3 and Expressive implementation with factories, web components and React, Vue, Svelte and Solid bindings; scope and limits are listed above. |
-| [@material/web](https://github.com/material-components/material-web) | Google's baseline M3 web components. It does not implement the M3 Expressive update; its [roadmap](https://github.com/material-components/material-web/blob/main/docs/roadmap.md) states that it is in maintenance mode with no new features or components planned. |
-| [material-esm/material](https://github.com/material-esm/material) | A community fork of Material Web; its README links an Expressive demo and component-specific documentation. It is a separate project from the `material` npm package documented here. |
-| [MDUI](https://www.mdui.org/) | A Material Design 3 library built with web components, with dynamic colour, dark mode and on-demand imports. |
-| [M3E](https://github.com/matraic/m3e) | An independent Material 3 Expressive web-component project, with web components and React bindings in its package list. |
-
-There is no bundle-size ranking here: different imports, styling strategies and measurement
-fixtures would make the figures incomparable. Try the components your app needs and compare
-accessibility, integration and production output in the same app.
