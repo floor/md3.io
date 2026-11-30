@@ -18,7 +18,9 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   const box = content.getBoundingClientRect();
   // A set's value can stand out of its row: the set is as wide as what it holds.
   const held = content.classList.contains('playground__set') ? [...content.querySelectorAll('.property-value > *, .property-value > * > *')].map(node => node.getBoundingClientRect()).filter(rect => rect.width > 0) : [];
-  const natural = { width: Math.max(box.right, ...held.map(rect => rect.right)) - Math.min(box.left, ...held.map(rect => rect.left)), height: box.height };
+  // Nor does a value's box tell of a component wider than it: the set scrolls that far, past a button's target (4px).
+  const over = content.scrollWidth - content.clientWidth > 8 ? content.scrollWidth : 0;
+  const natural = { width: Math.max(over, Math.max(box.right, ...held.map(rect => rect.right)) - Math.min(box.left, ...held.map(rect => rect.left))), height: box.height };
   // What the figure adds beside its content: the number's column and the gap (its grid's first track), where it stands beside it.
   const grid = value ? getComputedStyle(value) : null;
   const tracks = grid ? grid.gridTemplateColumns.split(' ') : [];
@@ -28,10 +30,13 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   // One that fits as it is keeps its size: the side room is for a figure that has to be zoomed.
   const scale = Math.min(natural.width > room + SIDE_ROOM * 2 + 0.5 && room > 0 ? room / natural.width : 1, natural.height > roomTall + 1 && roomTall > 0 ? roomTall / natural.height : 1);
   // Times the zoom its page gives it (a dialog's surface), which this one replaces.
-  if (scale < 1) content.style.zoom = String(Math.max(0.5, scale) * (parseFloat(getComputedStyle(content).zoom) || 1));
-  // What no zoom fits (a row of extra large groups on a phone) scrolls sideways in its block; the buttons' targets, 4px
-  // past its edge, are no reason to.
-  block.toggleAttribute('data-playground-wide', block.scrollWidth - block.clientWidth > 8);
+  const own = parseFloat(getComputedStyle(content).zoom) || 1;
+  if (scale < 1) content.style.zoom = String(Math.max(0.5, scale) * own);
+  // Half its size at the least, unless it would be cut (a stack of extra large groups on a phone).
+  const cut = () => block.scrollWidth - block.clientWidth > 8;
+  if (scale < 0.5 && cut()) content.style.zoom = String(Math.max(0.4, scale) * own);
+  // What no zoom fits scrolls sideways in its block; the buttons' targets, 4px past its edge, are no reason to.
+  block.toggleAttribute('data-playground-wide', cut());
   return content;
 }
 
