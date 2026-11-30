@@ -297,7 +297,7 @@ function pagerHtml(items: PagerItem[], path: string, cycle = false): string {
   // Crossing into another section names it: "Styles: Overview".
   const title = (item: PagerItem) => item.section && item.section !== current.section ? `${item.section}: ${item.name}` : item.name;
   const link = (item: PagerItem, rel: 'prev' | 'next') =>
-    `<a href="${escapeHtml(item.href)}" rel="${rel}" class="page-nav__link page-nav__link--${rel}"><span class="page-nav__label">${rel === 'prev' ? `${icon('arrow_back')} Previous` : `Next ${icon('arrow_forward')}`}</span><span class="page-nav__title">${escapeHtml(title(item))}</span></a>`;
+    `<a href="${escapeHtml(item.href)}" rel="${rel}" class="navigation-tabs__tab page-nav__link page-nav__link--${rel}"><span class="navigation-tabs__indicator" aria-hidden="true"></span><span class="page-nav__label">${rel === 'prev' ? `${icon('arrow_back')} Previous` : `Next ${icon('arrow_forward')}`}</span><span class="page-nav__title">${escapeHtml(title(item))}</span></a>`;
   return `<nav class="page-nav" aria-label="Previous and next">${prev ? link(prev, 'prev') : '<span></span>'}${next ? link(next, 'next') : ''}</nav>`;
 }
 // A document's framework chips row sits directly under its title and
