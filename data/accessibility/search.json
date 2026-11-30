@@ -1,0 +1,610 @@
+{
+  "component": "search",
+  "figure": {
+    "label": "keyboard",
+    "content": {
+      "template": "search-bar",
+      "placeholder": "Find recipes",
+      "ariaLabel": "Find recipes",
+      "leadingIcon": "search",
+      "suggestions": [
+        "Apple pie",
+        "Bean stew",
+        "Corn bread"
+      ]
+    }
+  },
+  "parts": {
+    "search": {
+      "role": "search"
+    },
+    "opener": {
+      "role": "button",
+      "name": "Search"
+    },
+    "field": {
+      "role": "combobox",
+      "name": "Find recipes"
+    },
+    "opened": {
+      "role": "combobox",
+      "name": "Find recipes",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "typed": {
+      "role": "combobox",
+      "name": "Find recipes",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "a"
+        ]
+      }
+    },
+    "query": {
+      "role": "combobox",
+      "name": "Find recipes",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "z"
+        ]
+      }
+    },
+    "list": {
+      "role": "listbox",
+      "name": "Search suggestions"
+    },
+    "first": {
+      "role": "option",
+      "name": "Apple pie",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "ArrowDown"
+        ]
+      }
+    },
+    "second": {
+      "role": "option",
+      "name": "Bean stew",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "ArrowDown",
+          "ArrowDown"
+        ]
+      }
+    },
+    "last": {
+      "role": "option",
+      "name": "Corn bread",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "ArrowUp"
+        ]
+      }
+    },
+    "back": {
+      "role": "button",
+      "name": "Go back",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Shift+Tab"
+        ]
+      }
+    },
+    "clear": {
+      "role": "button",
+      "name": "Clear search",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "a",
+          "Tab"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "When the view is open, the field keeps focus as you highlight suggestions. Typing updates the query and the list. A click outside closes the docked view. The full-screen view is a modal dialog.",
+    "rows": [
+      {
+        "on": "Search button",
+        "keys": [
+          "Enter",
+          "Space",
+          "Tab"
+        ],
+        "does": "Opens the view and focuses the field.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Tab"
+            ],
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Field",
+        "keys": [
+          "Down",
+          "Up"
+        ],
+        "does": "Moves the suggestion highlight. From no highlight, Down starts at the top and Up at the bottom.",
+        "checks": [
+          {
+            "from": "opened",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "opened",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "second"
+          }
+        ]
+      },
+      {
+        "on": "Field with a highlighted suggestion",
+        "keys": [
+          "Enter",
+          "Tab"
+        ],
+        "does": "Chooses the suggestion and closes the view. Enter leaves focus on the field. Tab advances focus to the clear button.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Enter"
+            ],
+            "event": "select",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Apple pie"
+              }
+            ],
+            "focus": "field"
+          },
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "event": "select",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Apple pie"
+              }
+            ],
+            "focus": "clear"
+          }
+        ]
+      },
+      {
+        "on": "Field with a query and no highlighted suggestion",
+        "keys": [
+          "Enter"
+        ],
+        "does": "Submits the query and keeps the docked view open.",
+        "checks": [
+          {
+            "from": "query",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Field",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Clears the query if there is text. With an empty field, closes the view and returns focus to the field.",
+        "checks": [
+          {
+            "from": "typed",
+            "press": [
+              "Escape"
+            ],
+            "event": "input",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          },
+          {
+            "from": "opened",
+            "press": [
+              "Escape"
+            ],
+            "focus": "field",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Field with no highlighted suggestion",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Tab moves on and the docked view closes. Shift+Tab moves focus to the back button.",
+        "checks": [
+          {
+            "from": "opened",
+            "press": [
+              "Tab"
+            ],
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          },
+          {
+            "from": "opened",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "back"
+          }
+        ]
+      },
+      {
+        "on": "Clear button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Clears the query and returns focus to the field.",
+        "checks": [
+          {
+            "from": "clear",
+            "press": [
+              "Enter"
+            ],
+            "event": "input",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          },
+          {
+            "from": "clear",
+            "press": [
+              "Space"
+            ],
+            "event": "input",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Back button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Closes the view and returns focus to the search button.",
+        "checks": [
+          {
+            "from": "back",
+            "press": [
+              "Enter"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          },
+          {
+            "from": "back",
+            "press": [
+              "Space"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the search button and then the field. In the open view, Shift+Tab reaches the back button. A query adds a clear button after the field. The ring is 3px, drawn inside the highlighted suggestion. A pointer shows no ring. Hovering over a suggestion keeps the keyboard highlight in place.",
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "-3px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The field controls the listbox and uses `aria-activedescendant` for the highlight. A polite status gives the number of suggestions.",
+    "rows": [
+      {
+        "part": "Search",
+        "role": "search",
+        "name": "None",
+        "state": ""
+      },
+      {
+        "part": "Search button",
+        "role": "button",
+        "name": "Its action",
+        "state": "In the tree while closed"
+      },
+      {
+        "part": "Field",
+        "role": "combobox",
+        "name": "Its label or placeholder",
+        "state": "Expanded while the view is open"
+      },
+      {
+        "part": "Back button",
+        "role": "button",
+        "name": "Its action",
+        "state": "In the tree while open"
+      },
+      {
+        "part": "Clear button",
+        "role": "button",
+        "name": "Its action",
+        "state": "In the tree when the field contains text"
+      },
+      {
+        "part": "Suggestion list",
+        "role": "listbox",
+        "name": "Search suggestions",
+        "state": "In the tree while open"
+      },
+      {
+        "part": "Suggestion",
+        "role": "option",
+        "name": "Its text",
+        "state": "Selected when highlighted"
+      },
+      {
+        "part": "Count",
+        "role": "status",
+        "name": "None",
+        "state": "Contains the number of suggestions"
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed search tree",
+        "root": "search",
+        "tree": "- search:\n  - button \"Search\"\n  - combobox \"Find recipes\"\n  - status"
+      },
+      {
+        "name": "open search tree",
+        "root": "search",
+        "after": "opened",
+        "tree": "- search:\n  - button \"Go back\":\n    - img\n  - combobox \"Find recipes\" [expanded]\n  - listbox \"Search suggestions\":\n    - option \"Apple pie\":\n      - img\n      - text: Apple pie\n    - option \"Bean stew\":\n      - img\n      - text: Bean stew\n    - option \"Corn bread\":\n      - img\n      - text: Corn bread\n  - status: 3 suggestions"
+      },
+      {
+        "name": "search tree with a query",
+        "root": "search",
+        "after": "clear",
+        "tree": "- search:\n  - button \"Go back\":\n    - img\n  - combobox \"Find recipes\" [expanded]: a\n  - button \"Clear search\":\n    - img\n  - listbox \"Search suggestions\":\n    - option \"Apple pie\":\n      - img\n      - text: Apple pie\n    - option \"Bean stew\":\n      - img\n      - text: Bean stew\n    - option \"Corn bread\":\n      - img\n      - text: Corn bread\n  - status: 3 suggestions"
+      },
+      {
+        "name": "highlighted suggestion tree",
+        "root": "first",
+        "after": "first",
+        "tree": "- option \"Apple pie\" [selected]:\n  - img\n  - text: Apple pie"
+      }
+    ]
+  },
+  "targets": {
+    "text": "The search, back, and clear buttons can be pressed over at least 48 by 48px.",
+    "least": 48,
+    "parts": [
+      "opener",
+      "back",
+      "clear"
+    ],
+    "figures": []
+  },
+  "display": {
+    "contrast": {
+      "part": "field",
+      "least": 11,
+      "variants": [
+        {
+          "name": "contained",
+          "attributes": {
+            "variant": "contained",
+            "value": "Apple"
+          }
+        },
+        {
+          "name": "divided",
+          "attributes": {
+            "variant": "divided",
+            "value": "Apple"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast** in the baseline theme, light and dark, is at least 11.0:1 for the field value in every variant."
+    ]
+  },
+  "app": {
+    "text": "Give the field a name that says what it searches.",
+    "example": "search:\n  placeholder: Find recipes\n  ariaLabel: Find recipes\n  suggestions: [Apple pie, Bean stew, Corn bread]",
+    "points": [
+      "Name custom trailing actions with `ariaLabel`, including an avatar that can be pressed.",
+      "Handle `change` for submissions and `select` for a chosen suggestion."
+    ]
+  }
+}
