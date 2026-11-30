@@ -135,7 +135,7 @@
         ]
       },
       {
-        "on": "Handle, partially expanded",
+        "on": "Handle, half open",
         "keys": [
           "Enter",
           "Space"
@@ -251,7 +251,7 @@
       {
         "part": "Drag handle",
         "role": "button",
-        "name": "“Expand sheet” when partially expanded; “Close sheet” when expanded",
+        "name": "“Expand sheet” when half open; “Close sheet” when open fully",
         "state": ""
       }
     ],
@@ -318,6 +318,6 @@
     ]
   },
   "issues": [
-    "**Closed modal sheet:** The web component can trap Tab on its hidden handle while closed, including the example on this page. The factory also leaves a hidden Tab stop. The handle is outside the viewport and absent from the exposed tree. [Tracked in material](https://github.com/floor/material/issues/690)."
+    "**Closed sheets:** The web component can trap Tab on the hidden handle of a closed modal sheet, including the example on this page. A closed standard sheet and the factory also leave a hidden Tab stop. The handle is outside the window and missing from what the browser tells assistive technology. A fix is planned."
   ]
 }
