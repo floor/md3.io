@@ -11,6 +11,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root } from './content';
 import { themes } from '../shared/button';
+import { sheetPalette } from './theme-palette';
 import { pairOf } from '../shared/color';
 import type { ThemeBase } from '../shared/theme-state';
 
@@ -19,57 +20,8 @@ const read = (path: string) => readFileSync(resolve(mtrlDir, path), 'utf8');
 
 export const mtrlVersion: string = JSON.parse(read('package.json')).version;
 
-export interface CssBlock {
-  /** Enclosing at-rules and the selector, outermost first: ['@layer mtrl.base', ':root']. */
-  path: string[];
-  declarations: Map<string, string>;
-}
-
-/** Every rule block of a stylesheet with its custom-property and other declarations. */
-export function parseCss(css: string): CssBlock[] {
-  const blocks: CssBlock[] = [];
-  const stack: string[] = [];
-  let buffer = '';
-  let quote = '';
-  const source = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const ch of source) {
-    if (quote) { buffer += ch; if (ch === quote) quote = ''; continue; }
-    if (ch === '"' || ch === "'") { quote = ch; buffer += ch; continue; }
-    if (ch === '{') { stack.push(buffer.trim()); buffer = ''; }
-    else if (ch === '}') {
-      const selector = stack.pop() ?? '';
-      if (buffer.trim()) blocks.push({ path: [...stack, selector], declarations: parseDeclarations(buffer) });
-      buffer = '';
-    }
-    // A statement at-rule (`@layer a, b;`, `@import …;`) outside any block.
-    else if (ch === ';' && stack.length === 0) buffer = '';
-    else buffer += ch;
-  }
-  return blocks;
-}
-
-/** `a: 1; b: var(--x, 2)` → Map; splits on `;` outside parentheses and strings. */
-export function parseDeclarations(text: string): Map<string, string> {
-  const declarations = new Map<string, string>();
-  let depth = 0;
-  let quote = '';
-  let current = '';
-  const flush = () => {
-    const colon = current.indexOf(':');
-    if (colon > 0) declarations.set(current.slice(0, colon).trim(), current.slice(colon + 1).trim());
-    current = '';
-  };
-  for (const ch of text) {
-    if (quote) { if (ch === quote) quote = ''; }
-    else if (ch === '"' || ch === "'") quote = ch;
-    else if (ch === '(') depth++;
-    else if (ch === ')') depth = Math.max(0, depth - 1);
-    else if (ch === ';' && depth === 0) { flush(); continue; }
-    current += ch;
-  }
-  flush();
-  return declarations;
-}
+import { parseCss, type CssBlock } from './css-tokens';
+export { parseCss, parseDeclarations, type CssBlock } from './css-tokens';
 
 const COLOR_PREFIX = '--mtrl-sys-color-';
 /** The colour roles a block declares: role → value, the `-rgb` twins left out. */
@@ -115,11 +67,14 @@ export function baselineFrom(css: string): Record<Mode, Map<string, string>> {
 /** Baseline light (`:root`) and dark (`.dark-theme`) from base.css. */
 export const baseline: Record<Mode, Map<string, string>> = baselineFrom(baseCss);
 
-function themeColors(theme: string): ThemeColors {
+export function themeColors(theme: string, contrast = 'standard'): ThemeColors {
   const file = `dist/themes/${theme}.css`;
-  const blocks = existsSync(resolve(mtrlDir, file)) ? parseCss(read(file)) : [];
-  const light = colorRoles(findBlock(blocks, `[data-theme=${theme}]`));
-  const dark = colorRoles(findBlock(blocks, `[data-theme=${theme}][data-theme-mode=dark]`));
+  const generated = resolve(root, 'dist/material/themes', `${theme}.css`);
+  const main = existsSync(generated) ? readFileSync(generated, 'utf8') : existsSync(resolve(mtrlDir, file)) ? read(file) : '';
+  const contrastFile = resolve(root, 'dist/material/themes', `${theme}-contrast.css`);
+  const extra = existsSync(contrastFile) ? readFileSync(contrastFile, 'utf8') : '';
+  const light = new Map(Object.entries(sheetPalette(main, extra, theme, 'light', contrast)));
+  const dark = new Map(Object.entries(sheetPalette(main, extra, theme, 'dark', contrast, true)));
   const scheme = (own: Map<string, string>, fallbacks: [string, Map<string, string>][]): ColorScheme => {
     const result: ColorScheme = {};
     const names = new Set([...fallbacks.flatMap(([, roles]) => [...roles.keys()]), ...own.keys()]);
@@ -139,6 +94,8 @@ function themeColors(theme: string): ThemeColors {
 }
 
 export const themeTokens: Record<string, ThemeColors> = Object.fromEntries(themes.map(theme => [theme, themeColors(theme)]));
+
+export const contrastThemeTokens = Object.fromEntries(['medium', 'high'].map(level => [level, Object.fromEntries(themes.map(theme => [theme, themeColors(theme, level)]))]));
 
 /** M3's colour groups. A role shows only when some theme declares it. */
 const M3_GROUPS: { label: string; roles: string[] }[] = [

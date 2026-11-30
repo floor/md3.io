@@ -231,15 +231,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* Leave room inside the scrolling mask for the chips' own 8px hit outset. */
 .framework-chips::part(container) { padding-block-start: 8px; margin-block-start: -8px; }
 .header__themes #theme-toggle { margin-inline-start: 8px; }
-/* The vertical menu draws 44px items. Let their 48px hit areas meet between rows. */
-.header__themes m-menu::part(item) { margin-block: 2px; overflow: visible; }
-.header__themes m-menu::part(item)::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto;
-  height: var(--site-target-size);
-  transform: translateY(-50%);
-}
+
 
 
 /* A component's pages share the overviews' hero and a tab bar under it: Overview (the

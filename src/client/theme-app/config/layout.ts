@@ -18,7 +18,7 @@ import high from '../../../../icons/brightness_5.svg' with { type: 'text' };
 import { CONTRASTS, VARIANTS } from '../features/withVariant';
 
 /** The variant select's options: "Original" is a hand-made theme's own colours, hidden for the others. */
-const VARIANT_OPTIONS = [{ id: 'original', text: 'Original' }, ...VARIANTS.map(([id, text]) => ({ id, text }))];
+export const VARIANT_OPTIONS = [{ id: 'original', text: 'Original' }, ...VARIANTS.map(([id, text]) => ({ id, text }))];
 const CONTRAST_ICONS = [standard, medium, high];
 
 /** The bar's tooltips, by part (set up by withSetup). */

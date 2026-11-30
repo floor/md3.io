@@ -153,7 +153,7 @@ function styleDocuments(): IndexDocument[] {
       body: `Shape, corner radius, border radius, rounded corners, roundness. ${Object.keys(shapeScale).map(roleWords).join(', ')}.`,
     },
     '/styles/themes/': {
-      api: 'material/themes data-theme data-theme-mode',
+      api: 'material/theme/variants createSchemeByName applyScheme data-theme data-theme-mode data-theme-contrast',
       body: `Themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
     },
     '/styles/color/': {

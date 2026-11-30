@@ -120,9 +120,10 @@ const gallery = new URLSearchParams(location.search).get('view') === 'gallery';
 if (gallery) buildGallery(); else buildScreen();
 
 let applied: string[] = [];
-function apply(data: { base?: unknown; mode?: unknown; tokens?: unknown }) {
+function apply(data: { base?: unknown; mode?: unknown; contrast?: unknown; tokens?: unknown }) {
   const base = typeof data.base === 'string' ? data.base : null;
   const themed = base ? applyTheme(document, base) : Promise.resolve();
+  root.dataset.themeContrast = data.contrast === 'medium' || data.contrast === 'high' ? data.contrast : 'standard';
   root.dataset.themeMode = root.style.colorScheme = data.mode === 'dark' ? 'dark' : 'light';
   const tokens = data.tokens && typeof data.tokens === 'object' ? data.tokens as Record<string, unknown> : {};
   for (const name of applied) if (!(name in tokens)) root.style.removeProperty(name);

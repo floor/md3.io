@@ -4,11 +4,10 @@
 // which the app follows. Both land in `app.state`.
 import { themeStore } from '../../theme-store';
 import type { App } from '../core/foundation';
-import { VARIANTS } from './withVariant';
+import { THEME_COLORS, resolveTheme, choiceFromScheme } from '../../../shared/theme-choice';
 
 /** mtrl's variant themes (baseline's seed through another variant): a variant here, not a theme. */
-const VARIANT_THEMES = new Set<string>(VARIANTS.map(([name]) => name).filter(name => name !== 'tonal-spot'));
-export const isVariantTheme = (name: string) => VARIANT_THEMES.has(name);
+export const isVariantTheme = (name: string) => resolveTheme(name).style !== 'baseline';
 
 export interface ThemeData {
   name: string;
@@ -35,15 +34,27 @@ export const withThemeSource = (config: { themes: ThemeData[] }) => (app: App) =
     source: {
       themes: config.themes,
       /** The themes the select lists: not the variant themes. */
-      listed: config.themes.filter(theme => !VARIANT_THEMES.has(theme.name)),
+      listed: config.themes.filter(theme => !isVariantTheme(theme.name)).map(theme => ({ ...theme, label: THEME_COLORS.find(c => c.id === resolveTheme(theme.name).color)?.label ?? theme.label })),
       get: (name: string): ThemeData => byName.get(name) ?? fallback,
       has: (name: string) => byName.has(name),
+      persistScheme: (variant: string, contrast: number) => {
+        const name = app.state.get('theme') as string;
+        if (byName.get(name)?.seed) return;
+        const choice = choiceFromScheme(name, variant, contrast);
+        themeStore.set({ base: choice.theme, contrast: choice.contrast });
+      },
       current: (): ThemeData => byName.get(app.state.get('theme') as string) ?? fallback,
       /** A built-in theme goes through the store; one made here only into the state. */
       select: (name: string) => {
         if (!byName.has(name)) return;
+        const old = byName.get(app.state.get('theme') as string) ?? fallback;
+        const variant = (app.state.get('variant') as string | null) ?? old.spec?.variant ?? 'tonal-spot';
+        const contrast = (app.state.get('contrast') as number | null) ?? old.spec?.contrast ?? 0;
         app.state.set('theme', name);
-        if (!byName.get(name)!.seed) themeStore.set({ base: name });
+        if (!byName.get(name)!.seed) {
+          const choice = choiceFromScheme(name, variant, contrast);
+          themeStore.set({ base: choice.theme, contrast: choice.contrast });
+        }
       },
       /** Adds (or replaces) a theme made here, and shows it. */
       add: (theme: ThemeData) => {
@@ -55,13 +66,16 @@ export const withThemeSource = (config: { themes: ThemeData[] }) => (app: App) =
       connect: () => {
         // Only a change of the store's base theme (here, or in another tab) is followed:
         // a theme made from an image stays until another one is chosen.
-        let base: string | undefined;
+        let previous: string | undefined;
         const unsubscribe = themeStore.subscribe(state => {
-          if (state.base === base) return;
-          base = state.base;
-          // mtrl's vibrant theme is baseline, Vibrant.
-          if (VARIANT_THEMES.has(base)) { app.state.set('variant', base); app.state.set('contrast', null); app.state.set('theme', 'baseline'); return; }
-          app.state.set('theme', byName.has(base) ? base : fallback.name);
+          const key = `${state.base}:${state.contrast ?? 'standard'}`;
+          if (key === previous) return;
+          previous = key;
+          const choice = resolveTheme({ theme: state.base, contrast: state.contrast });
+          const source = resolveTheme({ color: choice.color, style: 'baseline' }).theme;
+          app.state.set('variant', choice.style === 'baseline' ? null : choice.style);
+          app.state.set('contrast', choice.contrast === 'high' ? 1 : choice.contrast === 'medium' ? 0.5 : null);
+          app.state.set('theme', byName.has(source) ? source : fallback.name);
         });
         // The site's mode: html[data-theme-mode], set by its header toggle, or by the
         // system preference while the site has no choice of its own (md3-site-mode).

@@ -14,12 +14,12 @@ function loadTheme(doc: Document, theme: string): Promise<boolean> {
   let loading = started.get(theme);
   if (!loading) {
     const contrast = doc.getElementById('contrast-sheet');
-    let hashes: [string, string] | undefined;
+    let hashes: [string, string | null] | undefined;
     try { hashes = JSON.parse(doc.getElementById('theme-sheets')?.textContent || '{}')[theme]; } catch { hashes = undefined; }
     // Only the parts not already in the head (a page or frame writes the active
     // theme's main sheet before its first paint).
     const sheets = (hashes ? (['theme', 'contrast'] as const) : [])
-      .filter(part => !doc.querySelector(`head > link[data-theme-sheet="${theme}"][data-part="${part}"]`))
+      .filter(part => (part !== 'contrast' || hashes![1] !== null) && !doc.querySelector(`head > link[data-theme-sheet="${theme}"][data-part="${part}"]`))
       .map(part => {
         const hash = hashes![part === 'theme' ? 0 : 1];
         const link = doc.createElement('link');

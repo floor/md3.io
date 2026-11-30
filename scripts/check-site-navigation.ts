@@ -2,6 +2,7 @@ import { checkContentsNavigation } from './check-contents-navigation';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { resolveTheme } from '../src/shared/theme-choice';
 import { chromium, type Locator } from 'playwright';
 import { handleRequest } from '../server';
 import { guideGroups } from '../src/server/content';
@@ -288,7 +289,7 @@ try {
       const themedPage = await themed.newPage();
       // A component page: the overview has no row of its own in the list.
       await themedPage.goto(url('/components/badge/'));
-      await themedPage.locator(`html[data-theme="${theme}"][data-theme-mode="${mode}"]`).waitFor();
+      await themedPage.locator(`html[data-theme="${resolveTheme(theme).theme}"][data-theme-mode="${mode}"]`).waitFor();
       const selected = themedPage.locator('.site-rail-drawer .site-drawer:defined a[aria-current="page"]');
       await selected.waitFor({ state: 'visible' });
       const selectedStyle = await itemStyle(selected);
@@ -302,7 +303,7 @@ try {
 
       // The reference drawer is the catalog's live Drawer card on the overview.
       await themedPage.goto(url('/components/'));
-      await themedPage.locator(`html[data-theme="${theme}"][data-theme-mode="${mode}"]`).waitFor();
+      await themedPage.locator(`html[data-theme="${resolveTheme(theme).theme}"][data-theme-mode="${mode}"]`).waitFor();
       const materialDrawer = themedPage.locator('.catalog-visual md3-catalog-drawer');
       await materialDrawer.scrollIntoViewIfNeeded();
       await themedPage.locator('.catalog-visual md3-catalog-drawer:defined').waitFor();

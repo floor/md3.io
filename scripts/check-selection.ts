@@ -65,7 +65,7 @@ try {
       await frame.getByRole('textbox').fill('Ada Lovelace');
       await valueIs('value', 'Ada Lovelace');
       const input = await frame.getByRole('textbox').elementHandle();
-      await panel.chooseTheme(page, 'Ocean');
+      await panel.chooseTheme(page, 'Blue');
       assert(await input!.evaluate(element => element.isConnected), 'Changing the theme recreated the text input');
       await toggle('readonly');
       await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector<HTMLInputElement>('input')?.readOnly);
