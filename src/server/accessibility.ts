@@ -32,7 +32,7 @@ export interface AccessibilitySpec {
   /** What can be pressed: in figures, and `parts` the check reaches and measures (an overlay's, which no figure holds open). */
   targets?: { text: string; least: number; figures: AccessibilityFigure[]; parts?: string[] };
   /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant: a `variant`, or the element's attributes (`null` takes one away). */
-  display: { contrast?: { least: number; part: string; on?: string; variants?: (string | { name: string; attributes: Record<string, string | null> })[] }; points: string[] };
+  display: { contrast?: { least: number; part: string; on?: string; variants?: (string | { name: string; attributes: Record<string, string | null>; part?: string; on?: string })[] }; points: string[] };
   app: { text: string; example?: string; points: string[] };
   issues?: string[];
 }
@@ -56,6 +56,7 @@ export function accessibilityProblems(spec: AccessibilitySpec): string[] {
   for (const part of spec.targets?.parts ?? []) known(part, 'targets.parts');
   known(spec.focus?.ring?.part, 'focus.ring');
   known(spec.display.contrast?.part, 'display.contrast');
+  for (const variant of spec.display.contrast?.variants ?? []) if (typeof variant !== 'string') known(variant.part, 'display.contrast.variants');
   return problems;
 }
 

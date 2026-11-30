@@ -148,7 +148,9 @@ try {
         for (const name of spec.targets.parts ?? []) {
           await open();
           await start(name);
-          sizes.push(await part(name).evaluate(control => {
+          sizes.push(await part(name).evaluate(element => {
+            // A native input that takes no room is pressed through its label (a radio).
+            const control = !element.getBoundingClientRect().width && (element as HTMLInputElement).labels?.[0] || element;
             const box = control.getBoundingClientRect();
             const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
             const answers = (px: number, py: number) => {
@@ -174,10 +176,11 @@ try {
       }
       if (spec.display.contrast) {
         await open();
-        const { least, part: name, on, variants } = spec.display.contrast;
+        const { least, variants } = spec.display.contrast;
         for (const mode of ['light', 'dark']) {
           for (const asked of variants ?? ['']) {
-            const { name: variant, attributes } = typeof asked === 'string' ? { name: asked, attributes: asked ? { variant: asked } : {} } : asked;
+            const { name: variant, attributes, part: name = spec.display.contrast.part, on = spec.display.contrast.on }: { name: string; attributes: Record<string, string | null>; part?: string; on?: string }
+              = typeof asked === 'string' ? { name: asked, attributes: asked ? { variant: asked } : {} } : asked;
             // Each from the page as it loads, so an overlay opens in its own variant.
             await open();
             await page.evaluate(({ figure, element, mode, attributes }) => {
@@ -185,7 +188,7 @@ try {
               document.documentElement.dataset.themeMode = mode;
               const host = document.querySelector(`${figure} ${element}`)!;
               for (const [attribute, value] of Object.entries(attributes)) { if (value === null) host.removeAttribute(attribute); else host.setAttribute(attribute, value); }
-            }, { figure: FIGURE, element, mode, attributes: attributes as Record<string, string | null> });
+            }, { figure: FIGURE, element, mode, attributes });
             if (spec.parts[name]!.reach) await start(name);
             await page.waitForTimeout(500);
             const ratio = await part(name).first().evaluate((control, selector) => {
