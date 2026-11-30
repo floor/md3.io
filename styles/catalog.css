@@ -22,9 +22,13 @@
   color: var(--mtrl-sys-color-on-surface);
   font-family: "Roboto", sans-serif;
 }
-/* A card has the theme's own colors, as a playground (the owner, 2026-11-30): a tinted container under the theme's
-   text was unreadable in some themes. On the lowest surface each container stands out in every theme. */
-.catalog-visual:where(:not(.playground, .property-stage)) { --catalog-stage: var(--mtrl-sys-color-surface-container-lowest); }
+/* Tonal controls standing on a catalog card's stage need a step more colour than it. A playground has the theme's own
+   colors: its preview is what its code gives (the owner, 2026-11-30). */
+.catalog-visual:not(.playground, .property-stage, :has(> .catalog-frame)) {
+  --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-secondary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+}
 .catalog-visual--loading-indicator, .catalog-visual--progress { --catalog-stage: var(--mtrl-sys-color-surface-container-low); }
 
 /* A device around the components that live in a screen; each kind shows one part of it. */
@@ -166,6 +170,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--navigation-drawer md3-catalog-drawer { zoom: 0.78; }
 /* The pickers: a dimmed screen, the real dialog open on it and cropped by the stage. */
 .catalog-frame--picker {
+  --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 38%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
   top: calc(var(--frame) * -1); bottom: calc(var(--frame) * -1); background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 22%, var(--mtrl-sys-color-surface)); }
 .catalog-frame--picker .catalog-frame__screen { align-items: flex-start; padding: 16px 0 0; overflow: hidden; }
 .catalog-visual--datepicker md3-catalog-datepicker, .catalog-visual--timepicker md3-catalog-timepicker { width: auto; zoom: 0.62; }
