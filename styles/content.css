@@ -164,6 +164,11 @@
     color: var(--text);
 }
 
+/* On the callout's own colour, bold text takes the callout's ink: some themes' primary container is dark in light mode. */
+.md blockquote :is(strong, em) {
+    color: inherit;
+}
+
 .md a {
     color: var(--accent-text);
     text-decoration: none;
