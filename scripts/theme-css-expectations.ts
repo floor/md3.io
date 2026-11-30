@@ -15,7 +15,7 @@ export function checkedThemeRoles(css: string, mode: string, inherited: readonly
   const at = standard.indexOf('[data-theme-mode=dark]');
   assert.ok(at >= 0, 'theme declares an explicit dark mode');
   const part = mode === 'light' ? standard.slice(0, at) : standard.slice(at);
-  const roles = new Map(THEME_ROLES.map(role => [role,
+  const roles = new Map<string, string | undefined>(THEME_ROLES.map(role => [role,
     [...part.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase(),
   ]));
   const missing = THEME_ROLES.filter(role => roles.get(role) === undefined);
