@@ -602,7 +602,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant.",
+      "**Reduced motion:** selection colors still fade with the system’s setting.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the buttons run from right to left; their order for Tab stays the same."
     ]
   },
   "app": {
