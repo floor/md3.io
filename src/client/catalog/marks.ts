@@ -7,7 +7,7 @@ const skipped = (node: Element): boolean => {
   return root instanceof ShadowRoot && (root.host.getAttribute('tabindex') === '-1' || skipped(root.host));
 };
 // A host that delegates its focus is no stop: the control inside it is.
-const controls = (figure: Element) => inside(figure).filter(node => node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0 && !node.matches(':disabled')
+const controls = (figure: HTMLElement) => inside(figure).filter(node => figure.dataset.marksMeasure ? node.matches(figure.dataset.marksMeasure) : node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0 && !node.matches(':disabled')
   && !node.shadowRoot?.delegatesFocus && !skipped(node))
   // A native input that takes no room is its label (a radio).
   .map(node => !node.getBoundingClientRect().width && (node as HTMLInputElement).labels?.[0] || node)
@@ -49,22 +49,31 @@ export function marks(visual: HTMLElement): () => void {
   const place = () => {
     const base = visual.getBoundingClientRect();
     const drawn: string[] = [];
-    for (const figure of visual.querySelectorAll('.marks__value')) {
-      const all = controls(figure);
-      const tops = all.map(control => control.getBoundingClientRect().top);
-      const stacked = all.length > 1 && Math.max(...tops) - Math.min(...tops) > 24;
-      all.forEach((control, index) => {
-        if (visual.dataset.marks === 'focus') {
-          const box = control.getBoundingClientRect();
-          // Stacked, beside each, where its line starts; in a row, above each.
-          const [left, top] = stacked ? [getComputedStyle(figure).direction === 'rtl' ? box.right - base.left + 24 : box.left - base.left - 24, box.top - base.top + box.height / 2 + 12] : [box.left - base.left + box.width / 2, box.top - base.top - 12];
-          drawn.push(`<span class="property-number marks__number" style="left:${left}px;top:${top}px">${index + 1}</span>`);
-        } else {
-          const box = pressable(control);
-          drawn.push(`<span class="marks__target" style="left:${box.left - base.left}px;top:${box.top - base.top}px;width:${box.width}px;height:${box.height}px"></span>`
-            + `<span class="marks__size" style="left:${box.left - base.left + box.width / 2}px;top:${box.top - base.top - 4}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
-        }
-      });
+    for (const [at, figure] of [...visual.querySelectorAll<HTMLElement>('.marks__value')].entries()) {
+      const surface = figure.querySelector<HTMLElement>(':scope > .marks__surface');
+      // The diagram is inert between measurements, so Tab can never enter its open overlay.
+      if (surface) surface.inert = false;
+      try {
+        const all = controls(figure);
+        const start = figure.dataset.marksStart;
+        const first = start ? all.findIndex(control => control.matches(start)) : -1;
+        figure.toggleAttribute('data-marks-start-found', first >= 0);
+        if (first > 0) all.push(...all.splice(0, first));
+        const tops = all.map(control => control.getBoundingClientRect().top);
+        const stacked = all.length > 1 && Math.max(...tops) - Math.min(...tops) > 24;
+        all.forEach((control, index) => {
+          if (visual.dataset.marks === 'focus') {
+            const box = control.getBoundingClientRect();
+            // Stacked, beside each, where its line starts; in a row, above each.
+            const [left, top] = stacked ? [getComputedStyle(figure).direction === 'rtl' ? box.right - base.left + 24 : box.left - base.left - 24, box.top - base.top + box.height / 2 + 12] : [box.left - base.left + box.width / 2, box.top - base.top - 12];
+            drawn.push(`<span class="property-number marks__number" data-marks-value="${at}" style="left:${left}px;top:${top}px">${index + 1}</span>`);
+          } else {
+            const box = pressable(control);
+            drawn.push(`<span class="marks__target" style="left:${box.left - base.left}px;top:${box.top - base.top}px;width:${box.width}px;height:${box.height}px"></span>`
+              + `<span class="marks__size" data-marks-value="${at}" style="left:${box.left - base.left + box.width / 2}px;top:${box.top - base.top - 4}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
+          }
+        });
+      } finally { if (surface) surface.inert = true; }
     }
     layer.innerHTML = drawn.join('');
   };
