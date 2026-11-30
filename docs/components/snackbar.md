@@ -129,7 +129,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 `reason` is `timeout`, `action`, `close-button`, `escape`, `api` or `queue` (replaced or
 cleared). The web component takes `focus-shortcut` (`focus-shortcut="F6"`,
 `focus-shortcut="false"`) and dispatches `open`, `action`, `focus` and `close`; its `close`
-carries `{ reason }`, and its `open` property is true from `show()` on, while it waits too.
+carries `{ reason }`. Its `open` property is true while it is on screen, not while it waits its
+turn.
 
 ## Accessibility
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-10
+updated: 2026-11-30
 status: published
 ---
 
@@ -105,6 +105,10 @@ A composite reads its items from children that render nothing: `<m-tab>` in `<m-
 and so on. Their text is the label, unless they have a `label` attribute. The parent watches
 them, so adding, removing or editing one updates it.
 
+They are data: the parent draws the tabs, the options and the destinations in its own shadow
+root, and the children have no box. So a click, a style or a test locator goes to the parent, or
+to the control inside it by its role and name.
+
 ```html
 <m-tabs value="songs">
   <m-tab value="songs">Songs</m-tab>
@@ -138,7 +142,8 @@ form-associated, as native controls are.
   a checkbox submits its `value` (or `on`) when checked, and nothing otherwise.
 - **Reset:** `form.reset()` returns each control to its attributes.
 - **Validity:** `required`, and a text field's `pattern`, set the element's validity: an invalid
-  control blocks the submit and matches `:invalid`.
+  control blocks the submit and matches `:invalid`. It does not take the error look by itself:
+  set `error` and `supporting-text` when your app wants to show why.
 - **Restore:** when the browser restores a form (a back navigation, an autofill), each control
   gets its value back.
 - **Labels:** a `<label for>` pointing at the element activates it: it toggles a switch, focuses

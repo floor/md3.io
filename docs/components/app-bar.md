@@ -56,12 +56,14 @@ app-bar:
 ```
 
 The bar is `position: absolute` at the top of its container, so that container needs
-`position: relative`. `setType()` switches the type and keeps what is in the leading and
+`position: relative`, and it takes no room in the flow: what follows starts under it. Give the
+content the bar's height as top padding (64px; 112px medium, 152px large), or put the bar in a
+[scaffold](scaffold.md)'s `top`. `setType()` switches the type and keeps what is in the leading and
 trailing containers.
 
 ## API
 
-<!-- API: generated from mtrl's types and <m-top-app-bar>'s spec in a later step. Until then these
+<!-- API: generated from mtrl's types and <m-app-bar>'s spec in a later step. Until then these
 tables are hand-written: keep them in line with the code, and add no prose restating them. -->
 
 ### Options

@@ -158,7 +158,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `open` / `close` | Emitted inside `open()` and `close()`, once the dialog is open or closed. The animation finishing is `afteropen` / `afterclose` | `{ dialog }` |
 | `afteropen` / `afterclose` | Its animation is over | `{ dialog }` |
 
-The web component dispatches `open` and `close`, without a detail, and `cancel` when `Escape`
+The web component's `open` attribute and property open and close it, and follow it. It
+dispatches `open` and `close`, without a detail, and `cancel` when `Escape`
 asks it to close, which `preventDefault()` refuses.
 
 ## Accessibility
