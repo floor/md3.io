@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-11-30
 status: published
 ---
 
@@ -97,6 +97,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `placement` | `string` | `'bottom-start'` | The menu's placement against the field |
 | `menu` | `{ container?, maxHeight?, autoFlip?, variant?, color? }` | `undefined` | Where the menu is mounted, its maximum height, whether it flips above the field, and its variant (`'vertical'` by default, or `'baseline'`) and colors |
 | `layer` | `'top'` | `undefined` | Renders the menu beside the field and shows it in the top layer; `menu.container` is then not used |
+| `popupSurface` | `'baseline' \| 'expressive'` | `'baseline'` | The list's surface: `surface-container` with 4dp corners, or `surface-container-low` with 16dp corners as in 3.16. `popup-surface` on the web component. From 3.17 |
 | `on` | `{ change?, open?, close? }` | `undefined` | Event handlers registered at creation |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |

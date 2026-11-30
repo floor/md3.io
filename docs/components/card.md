@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-10
+updated: 2026-11-30
 status: published
 ---
 
@@ -170,6 +170,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 |--------|------|---------|-------------|
 | `variant` | `'elevated' \| 'filled' \| 'outlined'` | `'elevated'` | Card variant |
 | `clickable` | `boolean` | `false` | A button: ripple, `Enter` and `Space`, and the `click` event |
+| `ripple` | `boolean` | `true` | Whether a press on a clickable card ripples; `false`, or `no-ripple` on the web component, keeps a still pressed state. From 3.17 |
 | `promoteChildActions` | `boolean` | `false` | Opt in so a clickable card with child actions becomes an article container (`promote-child-actions` on `<m-card>`) |
 | `interactive` | `boolean` | `false` | Hover and press states only: no role, no tab stop, no key handling |
 | `fullWidth` | `boolean` | `false` | `width: 100%` |

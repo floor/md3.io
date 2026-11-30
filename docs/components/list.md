@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-19
+updated: 2026-11-30
 status: published
 ---
 
@@ -127,6 +127,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `initialSelection` | `(string \| number)[]` | `undefined` | The ids selected at creation |
 | `ariaLabel` | `string` | `undefined` | The list's accessible name |
 | `animate` | `boolean` | `false` | Whether `scrollToItem()` and `scrollToIndex()` scroll smoothly by default |
+| `rowSpacing` | `'uniform' \| 'lines'` | `'uniform'` | Segmented lists: 10dp above and below every row, or `lines`, by the row's lines as in 3.16. From 3.17 |
+| `tone` | `'surface' \| 'surface-container'` | `'surface'` | Segmented lists: the unselected rows' color. From 3.17 |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 | `componentName` | `string` | `'list'` | Component name used in class generation |

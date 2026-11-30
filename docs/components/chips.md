@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-30
 status: published
 ---
 
@@ -104,6 +104,7 @@ Passed to the four factories, and in a set's `chips` or `addChip()`, with `type`
 | `avatar` | `string` | `undefined` | Input chips: a 24dp round avatar (markup), in place of the leading icon |
 | `elevated` | `boolean` | `false` | Assist, filter and suggestion chips: the elevated style |
 | `selected` | `boolean` | `false` | Filter and input chips: whether the chip starts selected |
+| `selectable` | `boolean` | `true` | Input chips: `false` keeps the chip's action and its removal, without a selection. From 3.17 |
 | `disabled` | `boolean` | `false` | Whether the chip starts disabled |
 | `removeLabel` | `string` | `'Remove {label}'` | Input chips: the remove button's accessible name |
 | `onRemove` | `(chip) => void` | `undefined` | Input chips: called when the chip is removed |

@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-10-01
+updated: 2026-11-30
 status: published
 ---
 
@@ -95,7 +95,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `subtitle` | `string` | `undefined` | A line below the headline |
 | `content` | `string` | `undefined` | The body, as HTML |
 | `buttons` | `DialogButton[]` | `[]` | The actions, in order |
-| `size` | `'small' \| 'medium' \| 'large' \| 'fullwidth' \| 'fullscreen'` | `'medium'` | The width; `fullscreen` fills the viewport |
+| `size` | `'small' \| 'medium' \| 'large' \| 'fullwidth' \| 'fullscreen'` | `'medium'` | The width; `fullscreen` fills the viewport. `large` is deprecated from 3.17 and leaves in 4.0: `medium` has the same 560dp cap |
 | `animation` | `'scale' \| 'slide-up' \| 'slide-down' \| 'fade'` | `'scale'` | How it enters and leaves |
 | `footerAlignment` | `'right' \| 'left' \| 'center' \| 'space-between'` | `'right'` | Where the actions sit |
 | `divider` | `boolean` | `false` | Lines above and below the content |

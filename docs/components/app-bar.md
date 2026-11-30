@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-22
+updated: 2026-11-30
 status: published
 ---
 
@@ -44,9 +44,9 @@ app-bar:
 
 ### Following another scroller
 
-`scrollable: false` stops the bar following the window. A bar over its own scrolling
-container is driven with `setScrollState(scrolled)`; the web component follows the element
-whose id `scroll-target` names.
+`scrollTarget` follows an element's scrolling in place of the window's: the element, or a
+selector. The web component follows the element whose id `scroll-target` names.
+`scrollable: false` follows nothing: such a bar is driven with `setScrollState(scrolled)`.
 
 ```example
 app-bar:
@@ -73,6 +73,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `scrollable` | `boolean` | `true` | Follow `window` scrolling and toggle the scrolled state |
 | `compressible` | `boolean` | `true` | Let a medium or large bar compress to small once scrolled |
 | `scrollThreshold` | `number` | `4` | Pixels of scroll before the scrolled state turns on |
+| `scrollTarget` | `HTMLElement \| string` | the window | The element whose scrolling the bar follows, or a selector for it; `scroll-target` on the web component. Ignored with `scrollable: false`. From 3.17 |
+| `insetLayout` | `'standard' \| 'wide'` | `'standard'` | `wide` keeps the insets and 40dp buttons of 3.16; `inset-layout` on the web component. From 3.17 |
 | `onScroll` | `(scrolled: boolean) => void` | — | Called each time the scrolled state flips |
 | `tag` | `string` | `'header'` | The element to build the bar from |
 | `class` | `string` | — | Extra classes on the element |
@@ -124,7 +126,7 @@ The small type has no modifier class. The colors are the theme's: `surface` behi
 |-----------|-------|
 | Height | 64dp small and center; 112dp medium; 152dp large; 64dp compressed |
 | Headline | Title Large (small, center, compressed); Headline Small (medium); Headline Medium (large) |
-| Horizontal padding | 16dp, 12dp below the `sm` breakpoint |
+| Edge | 4dp before a 48dp edge button |
 | Space after the leading button | 24dp |
 | Space between actions | 8dp |
 | Scrolled | Elevation level 2 |

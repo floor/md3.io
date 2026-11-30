@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-19
+updated: 2026-11-30
 status: published
 ---
 
@@ -220,6 +220,7 @@ From the M3 tabs specs, then Compose's `PrimaryNavigationTabTokens` and
 | Tab padding | 16dp on each side |
 | Primary indicator | 3dp, `primary`, top corners 3dp, the label's width inset 2dp on each side, 24dp at least |
 | Secondary indicator | 2dp, `primary`, the tab's full width |
+| Container | `surface`; `--mtrl-tabs-container-color` changes it |
 | Divider | 1dp `outline-variant`, inside the row's height |
 | Scrollable edge | 52dp before the first tab and after the last |
 | States | An inactive tab turns `on-surface` on hover, focus and press, over an `on-surface` layer; a press on a primary tab is `primary`, drawn by the ripple |

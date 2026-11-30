@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-11-30
 status: published
 ---
 
@@ -85,6 +85,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `action` | `string` | `undefined` | The action's label |
 | `dismissible` | `boolean` | `false` | A close button |
 | `closeLabel` | `string` | `'Dismiss'` | The close button's accessible name |
+| `compactClose` | `boolean` | `false` | A 40dp close button in place of the 48dp one; `compact-close` on the web component. From 3.17 |
 | `focusShortcut` | `string \| false` | `'F8'` | One non-character `KeyboardEvent.key` name (such as `'F6'`, `'F8'` or `'F9'`, with no modifiers held) that moves focus to the action button while on screen; `false`, `'off'`, `''` or a single-character string disables it (`<m-snackbar focus-shortcut>`) |
 | `duration` | `'short' \| 'long' \| 'indefinite' \| number` | `'indefinite'` with an action, else `'short'` | How long it stays: 4s, 10s, until closed, or milliseconds (`0` is indefinite) |
 | `position` | `'center' \| 'start' \| 'end'` | `'center'` | Where along the bottom edge |

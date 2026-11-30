@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-10
+updated: 2026-11-30
 status: published
 ---
 
@@ -69,6 +69,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `target` | `HTMLElement` | `undefined` | The element it describes |
 | `position` | `TooltipPosition` | `'bottom'` | Where it sits against the target |
 | `variant` | `'default' \| 'plain' \| 'rich'` | `'default'` | `default` and `plain` are M3's plain tooltip, on `inverse-surface`; `rich` is M3's rich tooltip, on `surface-container` |
+| `caret` | `boolean` | `false` | A caret toward the target, and the tooltip 8dp from it. From 3.17; 3.16 always had it |
 | `visible` | `boolean` | `false` | Whether it shows at once |
 | `showDelay` / `hideDelay` | `number` | `300` / `100` | How long before it shows or hides, in ms |
 | `showOnHover` / `showOnFocus` | `boolean` | `true` | Whether the pointer, and focus, show it |
@@ -114,7 +115,7 @@ A tooltip has no events.
 .mtrl-tooltip, .mtrl-tooltip--visible { }
 .mtrl-tooltip--default, .mtrl-tooltip--plain, .mtrl-tooltip--rich { }
 .mtrl-tooltip--top, .mtrl-tooltip--bottom { }
-.mtrl-tooltip__arrow { }
+.mtrl-tooltip__arrow { }   /* with caret */
 ```
 
 ## Measurements
@@ -125,4 +126,4 @@ A tooltip has no events.
 | Text | Body Small, `inverse-on-surface` |
 | Padding | 4dp above and below, 8dp at the sides |
 | Rich | `surface-container`, 12dp corners, elevation 2, 320dp wide at most; Body Medium, `on-surface-variant`; 12dp above and below, 16dp at the sides |
-| Distance from the target | 8dp |
+| Distance from the target | 4dp; 8dp with a caret |

@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-11-30
 status: published
 ---
 
@@ -79,6 +79,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `showSeconds` | `boolean` | `false` | Adds seconds to the time and the value |
 | `minTime` / `maxTime` | `string` | — | The earliest and latest selectable times, 24-hour `HH:MM` or `HH:MM:SS` |
 | `minuteStep` / `secondStep` | `number` | `1` | The minute and second steps |
+| `dialSpring` | `'fast-spatial' \| 'default-spatial'` | `'fast-spatial'` | The spring the dial moves with; `default-spatial` as in 3.16. `dial-spring` on the web component. From 3.17 |
 | `name` | `string` | — | Submits the value with a form the picker's element is in |
 | `open` | `boolean` | `false` | Whether the dialog opens as soon as it is created |
 | `disabled` | `boolean` | `false` | A disabled picker does not open |

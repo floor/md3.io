@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-11-30
 status: published
 ---
 
@@ -67,6 +67,7 @@ these tables are hand-written: keep them in line with the code, and add no prose
 | `icon` | `string` | `undefined` | Icon of the leading button, as an HTML string |
 | `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated'` | `'filled'` | Visual style, shared by both halves |
 | `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `'s'` | Size of both halves |
+| `chevronAlignment` | `'optical' \| 'center'` | `'optical'` | Where the closed chevron sits in its half; `center` as in 3.16. `chevron-alignment` on the web component. From 3.17 |
 | `disabled` | `boolean` | `false` | Whether both halves are disabled |
 | `trailingLabel` | `string` | `'More options'` | Accessible name of the trailing button |
 | `ariaLabel` | `string` | `undefined` | Accessible name of the leading button, when its label is not enough |
