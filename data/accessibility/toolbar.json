@@ -269,7 +269,7 @@
   },
   "display": {
     "contrast": {
-      "least": 6.2,
+      "least": 7.2,
       "part": "first",
       "variants": [
         {
@@ -287,7 +287,7 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the action icon has at least 6.2:1 in every variant.",
+      "**Contrast:** in the baseline theme, light and dark, the action icon has at least 7.2:1 in every variant.",
       "**Reduced motion:** with the system's setting, hiding and collapsing transitions on scroll collapse to 0.01ms.",
       "**Right to left:** the item order and the paired FAB's start or end side mirror, and `Left` and `Right` trade directions."
     ]
