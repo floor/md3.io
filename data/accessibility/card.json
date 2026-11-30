@@ -48,9 +48,59 @@
     ]
   },
   "focus": {
-    "text": "The ring is 3px, 2px away from the button. A pointer shows no ring.",
+    "text": "A clickable card is one stop. Its two actions follow the reading direction. The ring is 3px, 2px away from the button. A pointer shows no ring.",
     "ring": { "part": "button", "width": "3px", "offset": "2px" },
-    "figures": []
+    "figures": [
+      {
+        "name": "Clickable",
+        "set": {
+          "elements": [
+            {
+              "id": "button",
+              "variant": "outlined",
+              "clickable": true,
+              "header": { "title": "Unsaved changes" },
+              "content": { "text": "Your edits have not been published yet." }
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Actions, left to right",
+        "dir": "ltr",
+        "set": {
+          "elements": [
+            {
+              "id": "actions",
+              "header": { "title": "A little time outside" },
+              "buttons": [
+                { "text": "Explore", "variant": "text" },
+                { "text": "Save", "variant": "tonal" }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Actions, right to left",
+        "dir": "rtl",
+        "set": {
+          "elements": [
+            {
+              "id": "actions",
+              "header": { "title": "A little time outside" },
+              "buttons": [
+                { "text": "Explore", "variant": "text" },
+                { "text": "Save", "variant": "tonal" }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A title makes the card an article of that name. With no name, it has no role. The title is a heading, and a subtitle is a paragraph. The header and the body have no role of their own. Actions are a group of buttons.",
@@ -108,7 +158,9 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the title has at least 9.4:1 in every variant.",
-      "**Text size:** the title is 22px. Doubling the page's root font size leaves it at 22px."
+      "**Reduced motion:** with the system's setting, the shadow and the color still change over 0.1s.",
+      "**Text size:** the title is 22px. Doubling the page's root font size leaves it at 22px.",
+      "**Right to left:** the actions trade places, and each keeps its number."
     ]
   },
   "app": {
