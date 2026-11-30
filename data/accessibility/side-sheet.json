@@ -1,0 +1,279 @@
+{
+  "component": "side-sheet",
+  "figure": {
+    "label": "keyboard",
+    "name": "side sheet's keyboard",
+    "content": {
+      "template": "opener",
+      "opener": "Open filters",
+      "variant": "modal",
+      "title": "Filters",
+      "content": "Choose which places to show."
+    }
+  },
+  "parts": {
+    "opener": {
+      "role": "button",
+      "name": "Open filters"
+    },
+    "sheet": {
+      "role": "dialog",
+      "name": "Filters",
+      "in": "page",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "close": {
+      "role": "button",
+      "name": "Close",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab"
+        ]
+      }
+    },
+    "headline": {
+      "role": "heading",
+      "name": "Filters",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Open the sheet, then try its Close button.",
+    "rows": [
+      {
+        "on": "Opener",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens the sheet. A modal sheet moves the focus inside.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "event": "open",
+            "states": [
+              {
+                "part": "sheet",
+                "of": "open",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "event": "open",
+            "states": [
+              {
+                "part": "sheet",
+                "of": "open",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Modal sheet",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to its controls and stays inside. This example has only Close.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter",
+              "Tab"
+            ],
+            "focus": "close"
+          },
+          {
+            "from": "close",
+            "press": [
+              "Tab"
+            ],
+            "focus": "close"
+          },
+          {
+            "from": "close",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "close"
+          }
+        ]
+      },
+      {
+        "on": "Close button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Closes the sheet and returns the focus to the opener.",
+        "checks": [
+          {
+            "from": "close",
+            "press": [
+              "Enter"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          },
+          {
+            "from": "close",
+            "press": [
+              "Space"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          }
+        ]
+      },
+      {
+        "on": "Sheet",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Closes a modal sheet. A standard sheet closes only when the focus is inside.",
+        "checks": [
+          {
+            "from": "close",
+            "press": [
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Enter",
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "sheet"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "A modal sheet focuses its container when opened. Tab reaches Close; closing returns the focus to the opener. The order is the same in both reading directions. A standard sheet leaves the focus where it was. Close has a 3px ring, 2px away.",
+    "ring": {
+      "part": "close",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology. A screen reader chooses how to say it.",
+    "rows": [
+      {
+        "part": "Modal sheet",
+        "role": "dialog",
+        "name": "Its title, or `ariaLabel` without one",
+        "state": "Modal; the page behind it is inert"
+      },
+      {
+        "part": "Standard sheet",
+        "role": "complementary",
+        "name": "Its title, or `ariaLabel` without one",
+        "state": "The page stays usable"
+      },
+      {
+        "part": "Headline",
+        "role": "heading",
+        "name": "Its title",
+        "state": "Level 2"
+      },
+      {
+        "part": "Close button",
+        "role": "button",
+        "name": "Close",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed tree",
+        "root": "opener",
+        "tree": "- button \"Open filters\""
+      },
+      {
+        "name": "open tree",
+        "root": "sheet",
+        "after": "close",
+        "tree": "- dialog \"Filters\":\n  - heading \"Filters\" [level=2]\n  - button \"Close\"\n  - paragraph: Choose which places to show."
+      }
+    ]
+  },
+  "targets": {
+    "text": "Close is 40 by 40px to the eye, with a pressable area of 48 by 48px.",
+    "least": 48,
+    "figures": [],
+    "parts": [
+      "close"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.4,
+      "part": "headline",
+      "on": ".mtrl-side-sheet__content",
+      "variants": [
+        {
+          "name": "modal",
+          "attributes": {
+            "modal": ""
+          }
+        },
+        {
+          "name": "standard",
+          "attributes": {
+            "modal": null
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** In the baseline theme, the headline and body have at least 8.4:1 in modal and standard sheets, in light and dark."
+    ]
+  },
+  "app": {
+    "text": "Give the sheet a title that describes its content.",
+    "example": "side-sheet:\n  variant: modal\n  title: Filters\n  content: Narrow the results by price and distance.\n  on close: refreshResults()\n  action showFilters:\n    open",
+    "points": [
+      "Without a title, give it `ariaLabel`.",
+      "Provide the content and its controls. A modal sheet keeps Tab inside; a standard sheet leaves the page usable.",
+      "A click on the scrim closes a modal sheet. `closeOnScrimClick` and `closeOnEscape` can turn dismissal off.",
+      "If you hide Close or turn off dismissal, provide another way to close the sheet."
+    ]
+  },
+  "issues": [
+    "**Closed sheets:** The web component can trap Tab on the hidden Close button of a closed modal sheet, including the example on this page. A closed standard sheet and the factory also leave a hidden Tab stop. A fix is planned."
+  ]
+}

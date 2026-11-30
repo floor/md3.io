@@ -3,6 +3,7 @@
 const kinds: Record<string, () => Promise<{ define: () => void }>> = {
   dialog: () => import('./openers/dialog'),
   'bottom-sheet': () => import('./openers/bottom-sheet'),
+  'side-sheet': () => import('./openers/side-sheet'),
 };
 
 export async function opener(visual: Element): Promise<void> {
