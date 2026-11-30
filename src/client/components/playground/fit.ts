@@ -20,7 +20,8 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   const around = grid ? (parseFloat(grid.gridTemplateColumns.split(' ')[0] || '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
   const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
   const roomTall = block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-  const scale = Math.min(natural.width > room && room > 0 ? room / natural.width : 1, natural.height > roomTall + 1 && roomTall > 0 ? roomTall / natural.height : 1);
+  // One that fits as it is keeps its size: the side room is for a figure that has to be zoomed.
+  const scale = Math.min(natural.width > room + SIDE_ROOM * 2 + 0.5 && room > 0 ? room / natural.width : 1, natural.height > roomTall + 1 && roomTall > 0 ? roomTall / natural.height : 1);
   // Times the zoom its page gives it (a dialog's surface), which this one replaces.
   if (scale < 1) content.style.zoom = String(Math.max(0.5, scale) * (parseFloat(getComputedStyle(content).zoom) || 1));
   return content;
