@@ -6,9 +6,10 @@ status: published
 
 # Scaffold
 
-The scaffold is a frame for a screen, or for any part of one: bars at the top and bottom, rails at the sides, and one
-or two panes between them, arranged by the space it is given. A whole app's page can be one; so can a card, a dialog's
-content or a phone-sized preview, since it follows its own box and not the window.
+The scaffold is a frame for a screen, or for any part of one. It always has a pane, the content; everything else is
+optional: a second pane beside the first, bars at the top and bottom, rails at the sides. It arranges them by the space
+it is given, following its own box and not the window, so a whole app's page can be one, and so can a card, a dialog's
+content or a phone-sized preview.
 
 The scaffold is a preview in 3.17.0: it is in `material@next` from 3.17.0-next.4, and its names and options may
 still change before 3.17.0. It is opt-in: nothing in `material`, `material/styles` or `material/elements`
