@@ -12,7 +12,7 @@
       "selectionMode": "range",
       "value": [
         "{day+7}",
-        "{day+11}"
+        "{day+13}"
       ]
     }
   },
