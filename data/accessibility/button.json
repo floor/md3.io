@@ -167,5 +167,8 @@
       "For a form action, set `type: 'submit'`. A native button submits its form; the web component submits its host's form.",
       "Use `toggle` for an action that stays selected, with a label that makes sense in either state."
     ]
-  }
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, filled, tonal, elevated and text buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned."
+  ]
 }
