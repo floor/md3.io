@@ -1,0 +1,296 @@
+{
+  "component": "list",
+  "figure": {
+    "label": "keyboard",
+    "name": "list's keyboard",
+    "content": {
+      "template": "field",
+      "ariaLabel": "Ideas for today",
+      "items": [
+        {
+          "id": "walk",
+          "headline": "Morning walk"
+        },
+        {
+          "id": "read",
+          "headline": "Read a chapter"
+        },
+        {
+          "id": "cook",
+          "headline": "Try a new recipe"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "list": {
+      "role": "list",
+      "name": "Ideas for today"
+    },
+    "first": {
+      "role": "button",
+      "name": "Morning walk"
+    },
+    "second": {
+      "role": "button",
+      "name": "Read a chapter"
+    },
+    "last": {
+      "role": "button",
+      "name": "Try a new recipe"
+    },
+    "selected": {
+      "role": "button",
+      "name": "Morning walk",
+      "reach": {
+        "from": "first",
+        "press": [
+          "Enter"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "One stop per enabled row for Tab, and the arrow keys to move between rows. Try it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Goes to the first enabled row, then to each enabled row in turn.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "second",
+            "press": [
+              "Tab"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Row",
+        "keys": [
+          "Down",
+          "Up"
+        ],
+        "does": "Goes to the next or the previous enabled row, and stops at the ends.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "second",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Row",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last enabled row.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Row",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects the row, or deselects it when it is already selected.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "first",
+            "states": [
+              {
+                "part": "first",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "focus": "first",
+            "states": [
+              {
+                "part": "first",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "Enter",
+              "Enter"
+            ],
+            "states": [
+              {
+                "part": "first",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Every enabled row is a stop for Tab, from top to bottom; a disabled row is skipped. The ring is 3px, drawn inside the row.",
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "-3px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 3
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 3
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. With `trackSelection`, each row holds a button with `aria-pressed`; for a single-select listbox of options (`role=\"listbox\"` and `role=\"option\"` with `aria-selected`), wrap the list in JavaScript with `withSingleSelectListbox`. Leading icons are hidden from assistive technology. A trailing control without a name of its own takes the row's headline as its name and the supporting text as its description; a name the app gives wins.",
+    "rows": [
+      {
+        "part": "List",
+        "role": "list",
+        "name": "`ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Row",
+        "role": "listitem",
+        "name": "None",
+        "state": "Disabled, with `disabled`"
+      },
+      {
+        "part": "Row button",
+        "role": "button",
+        "name": "The row's `headline`",
+        "state": "Pressed or not pressed; described by `supportingText`; disabled"
+      },
+      {
+        "part": "Divider",
+        "role": "separator",
+        "name": "None",
+        "state": ""
+      },
+      {
+        "part": "Subheader",
+        "role": "presentation",
+        "name": "None",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "tree",
+        "root": "list",
+        "tree": "- list \"Ideas for today\":\n  - listitem:\n    - button \"Morning walk\"\n    - text: Morning walk\n  - listitem:\n    - button \"Read a chapter\"\n    - text: Read a chapter\n  - listitem:\n    - button \"Try a new recipe\"\n    - text: Try a new recipe"
+      },
+      {
+        "name": "selected tree",
+        "root": "list",
+        "after": "selected",
+        "tree": "- list \"Ideas for today\":\n  - listitem:\n    - button \"Morning walk\" [pressed]\n    - text: Morning walk\n  - listitem:\n    - button \"Read a chapter\"\n    - text: Read a chapter\n  - listitem:\n    - button \"Try a new recipe\"\n    - text: Try a new recipe"
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 14.3,
+      "part": "first",
+      "on": ".mtrl-list__headline",
+      "variants": [
+        "standard",
+        "segmented"
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 against the row in every variant.",
+      "**Text size:** the text grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Right to left:** the leading and trailing slots trade places, and the order of the rows stays the same."
+    ]
+  },
+  "app": {
+    "text": "Name the list with `ariaLabel`, and give each row a clear `headline`.",
+    "example": "list:\n  ariaLabel: Ideas for today\n  items:\n    - { id: walk, headline: Morning walk }\n    - { id: read, headline: Read a chapter }\n    - { id: cook, headline: Try a new recipe }",
+    "points": [
+      "Pass `trackSelection: false` (`selection=\"none\"` on `<m-list>`) when rows are for reading only, so no buttons are added.",
+      "Give a non-checkable trailing control its own `ariaLabel` when its action differs from the row's."
+    ]
+  },
+  "issues": [
+    "**Row text is repeated in the accessibility tree:** the row's button is named by the headline and described by the supporting text, and those text elements also stay exposed beside the button in the `listitem`.",
+    "**Overline and trailing text are not linked to the row's button:** the button references only the headline (`aria-labelledby`) and supporting text (`aria-describedby`), so `overline` and `trailing` text are omitted when focus lands on the button.",
+    "**Every row is a Tab stop by default:** unless wrapped with `withSingleSelectListbox` in JavaScript (which `<m-list>` does not expose), `Tab` steps through every enabled row instead of entering and leaving the list as one stop, and `Down` and `Up` stop at the ends instead of wrapping."
+  ]
+}

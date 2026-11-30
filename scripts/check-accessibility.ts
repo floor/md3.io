@@ -73,6 +73,14 @@ try {
         const now = await stateOf(part(name), of);
         expect(now === is, at(`${what}: ${name}'s ${of} is ${now}, not ${is}`));
       };
+      // Closed, or at rest, Tab goes through the component and on: no reader is kept in it.
+      await open();
+      const inFigure = () => page.evaluate(figure => !!document.activeElement?.closest(figure), FIGURE);
+      await page.locator(FIGURE).evaluate(figure => { const before = Object.assign(document.createElement('button'), { textContent: 'Before' }); figure.before(before); before.focus(); });
+      await press(['Tab']);
+      let stops = 0;
+      while (await inFigure() && stops < 80) { await press(['Tab']); stops += 1; }
+      expect(stops < 80, at(`Tab does not leave it: ${await focused(page)}`));
       for (const { name, root, after, tree: said } of spec.readers.trees) {
         await open();
         if (after) await start(after);
@@ -141,7 +149,10 @@ try {
             const answers = (px: number, py: number) => {
               let hit = document.elementFromPoint(px, py);
               while (hit?.shadowRoot) { const deeper = hit.shadowRoot.elementFromPoint(px, py); if (!deeper || deeper === hit) break; hit = deeper; }
-              return !!hit && (hit === control || control.contains(hit));
+              // In the flattened tree, as the page's own figures measure (src/client/catalog/marks.ts).
+              for (let node: Element | null = hit; node; node = node.assignedSlot ?? node.parentElement) if (node === control) return true;
+              const root = control.getRootNode();
+              return root instanceof ShadowRoot && hit === root.host && root.elementsFromPoint(px, py).includes(control);
             };
             const reach = (dx: number, dy: number) => { let far = 0; while (far < 200 && answers(x + dx * (far + 0.5), y + dy * (far + 0.5))) far += 0.5; return far; };
             return `${Math.round(reach(-1, 0) + reach(1, 0))} × ${Math.round(reach(0, -1) + reach(0, 1))}`;
@@ -150,7 +161,8 @@ try {
         if (process.argv.includes('--ratios')) console.log(`${slug} targets ${sizes.join(', ')}`);
         for (const size of sizes) {
           const [width, height] = size.split(' × ').map(Number);
-          expect(Math.min(width!, height!) >= spec.targets.least, at(`a target is ${size}`));
+          // A browser answers in whole pixels: a target that starts on part of one reads up to a pixel less.
+          expect(Math.min(width!, height!) >= spec.targets.least - 1, at(`a target is ${size}`));
         }
         const said = spec.targets.figures.reduce((sum, { stops }) => sum + stops, spec.targets.parts?.length ?? 0);
         expect(sizes.length === said, at(`${sizes.length} targets are measured, not ${said}`));
