@@ -48,9 +48,11 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab)$/.test(node.localName));
   if (block.dataset.playgroundRenderer || !components.length || components.some(node => !node.shadowRoot)) return;
   const sheets = components.flatMap(node => [...node.shadowRoot!.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]);
+  // A sheet that never loads must not hide the figure for ever.
+  const until = performance.now() + 6000;
   const look = () => {
     if (block.dataset.playgroundFitted !== undefined || !block.isConnected) return;
-    if (document.readyState === 'loading' || !sheets.every(link => link.sheet || !link.isConnected)) { requestAnimationFrame(look); return; }
+    if (performance.now() < until && (document.readyState === 'loading' || !sheets.every(link => link.sheet || !link.isConnected))) { requestAnimationFrame(look); return; }
     fit(block);
     block.dataset.playgroundFitted = '';
   };
