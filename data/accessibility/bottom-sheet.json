@@ -225,7 +225,16 @@
       "width": "3px",
       "offset": "-3px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Open standard sheet",
+        "set": {
+          "template": "open-sheet"
+        },
+        "stops": 1,
+        "passive": true
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -270,9 +279,18 @@
     ]
   },
   "targets": {
-    "text": "The handle draws a 32 by 4px bar. Its button can be pressed over at least 48 by 48px.",
+    "text": "The handle draws a 32 by 4px bar. Its button can be pressed over at least 48 by 48px. The dashed area is measured in the standard sheet.",
     "least": 48,
-    "figures": [],
+    "figures": [
+      {
+        "name": "Standard sheet handle",
+        "set": {
+          "template": "open-sheet"
+        },
+        "stops": 1,
+        "passive": true
+      }
+    ],
     "parts": [
       "handle"
     ]
@@ -298,7 +316,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant.",
+      "**Reduced motion:** the sheet appears in place. Its usual opening slide lasts 450ms.",
+      "**Text size:** raising the page’s base font to 24px leaves the heading at 24px.",
+      "**Right to left:** the sheet stays centered at the bottom."
     ]
   },
   "app": {

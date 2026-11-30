@@ -14,7 +14,19 @@ export interface AccessibilityCheck { from: string; press: string[]; focus?: str
 /** `hidden`: on screen, but not in the tree (a tooltip, whose words its trigger has as a description). */
 export interface AccessibilityPart { role: string; name?: string; in?: 'page'; hidden?: true; reach?: { from: string; press: string[] } }
 /** A value of a figure: its options over the component's, how many controls it has, and a target's least here, where it is not the page's. */
-export interface AccessibilityFigure { name: string; dir?: 'ltr' | 'rtl'; set: Record<string, unknown>; stops: number; least?: number }
+export interface AccessibilityFigure {
+  name: string;
+  dir?: 'ltr' | 'rtl';
+  set: Record<string, unknown>;
+  stops: number;
+  least?: number;
+  /** The control an opened overlay focuses first, if it is later in the Tab order. */
+  start?: string;
+  /** The parts to measure in place of the default set of Tab stops. */
+  measure?: string;
+  /** A diagram of an open overlay whose controls stay out of the page's keyboard order. */
+  passive?: boolean;
+}
 export interface AccessibilitySpec {
   component: string;
   /** The element's name, where it is not `m-<component>`. */
@@ -29,10 +41,10 @@ export interface AccessibilitySpec {
   focus?: { text: string; ring?: { part: string; on?: string; pseudo?: '::before' | '::after'; border?: true; width: string; offset: string }; figures: AccessibilityFigure[] };
   /** `trees`: the browser's own, from a part, as the page loads or after reaching another part. */
   readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; trees: { name: string; root: string; after?: string; tree: string }[] };
-  /** What can be pressed: in figures, and `parts` the check reaches and measures (an overlay's, which no figure holds open). */
+  /** What can be pressed: in the figures, and `parts` the check reaches and measures in the live example. */
   targets?: { text: string; least: number; figures: AccessibilityFigure[]; parts?: string[] };
   /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant: a `variant`, or the element's attributes (`null` takes one away). */
-  display: { contrast?: { least: number; part: string; on?: string; variants?: (string | { name: string; attributes: Record<string, string | null>; part?: string; on?: string })[] }; points: string[] };
+  display: { contrast?: { least: number; part: string; on?: string; focused?: boolean; variants?: (string | { name: string; attributes: Record<string, string | null>; part?: string; on?: string })[] }; points: string[] };
   app: { text: string; example?: string; points: string[] };
   issues?: string[];
 }
