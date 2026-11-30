@@ -86,7 +86,7 @@ export function accessibilityMarkdown(slug: string): string {
     table(['Part', 'Role', 'Name', 'State'], readers.rows.map(({ part, role, name, state }) => [part, `\`${role}\``, name, state])),
     ...targets ? ['### Touch targets', targets.text, ...targets.figures.length ? ['<!-- figure: targets -->'] : []] : [],
     '### Display', bullets(display.points),
-    '### Your part', app.text, ...app.example ? [`\`\`\`example\n${app.example}\n\`\`\``] : [], bullets(app.points),
+    '### In your app', app.text, ...app.example ? [`\`\`\`example\n${app.example}\n\`\`\``] : [], bullets(app.points),
     ...issues?.length ? ['### Known gaps', bullets(issues)] : [],
   ].join('\n\n');
 }
