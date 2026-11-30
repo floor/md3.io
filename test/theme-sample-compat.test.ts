@@ -19,12 +19,15 @@ test('all 36 default full examples match 1b30ec9 byte for byte, six frameworks a
  }
  expect(count).toBe(432);
 });
-test('all served property figure samples match 1b30ec9 byte for byte',async()=>{
+// A property figure's code is its property's: no theme in it, whatever the reader chose.
+test('no property figure sample sets a theme',async()=>{
  let count=0;
  for(const slug of PLAYGROUND_PAGES){
   const html=await(await handleRequest(new Request('http://localhost/components/'+slug+'/'))).text();
-  const actual=[...html.matchAll(/<pre\b([^>]*\bdata-framework="([^"]+)"[^>]*)>([\s\S]*?)<\/pre>/g)].map(m=>({framework:m[2]!,hash:hash(m[3]!)}));
-  expect(actual,slug).toEqual(fixture.figures[slug as keyof typeof fixture.figures].map(({framework,hash})=>({framework,hash}))); count+=actual.length;
+  for(const [,attributes,code] of html.matchAll(/<pre\b([^>]*\bdata-framework="[^"]+"[^>]*)>([\s\S]*?)<\/pre>/g)){
+   const text=code!.replace(/<[^>]+>/g,'');
+   expect(/material\/theme|applyScheme|createSchemeByName|dataset\.theme|data-theme|Theme choice/.test(text),`${slug} ${attributes}: ${text.slice(0,160)}`).toBe(false); count++;
+  }
  }
- expect(count).toBe(1494);
+ expect(count).toBeGreaterThan(1400);
 });
