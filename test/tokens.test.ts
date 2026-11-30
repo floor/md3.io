@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { themes } from '../src/shared/button';
 import { contrastRatio, pairOf } from '../src/shared/color';
-import { allRoles, baseline, baselineFrom, colorGroups, parseCss, parseDeclarations, scopedTokens, themeTokens, TYPE_ROLES, typescale } from '../src/server/tokens';
+import { allRoles, baseline, baselineFrom, colorGroups, parseCss, parseDeclarations, scopedTokens, themeTokens, themeColors, TYPE_ROLES, typescale } from '../src/server/tokens';
 
 const baseCss = readFileSync(resolve(import.meta.dir, '../node_modules/material/dist/styles/base.css'), 'utf8');
 const CORE_ROLES = ['primary', 'on-primary', 'primary-container', 'on-primary-container', 'secondary', 'on-secondary', 'tertiary', 'on-tertiary', 'error', 'on-error', 'surface', 'on-surface', 'on-surface-variant', 'outline', 'outline-variant', 'inverse-surface', 'inverse-on-surface', 'inverse-primary'];
@@ -17,6 +17,7 @@ describe('mtrl tokens', () => {
     const rootBlock = /:root\)?\{([^}]*--mtrl-sys-color-primary:[^}]*)\}/.exec(baseCss)![1]!;
     const primary = /--mtrl-sys-color-primary:\s*([^;]+);/.exec(rootBlock)![1]!.trim().toLowerCase();
     expect(baseline.light.get('primary')).toBe(primary);
+    expect(themeTokens.baseline!.light.primary!.inherited).toBe(false);
     expect(themeTokens.baseline!.light.primary!.value).toBe(primary);
   });
   test('-rgb twins are not roles', () => {
@@ -37,15 +38,17 @@ describe('mtrl tokens', () => {
     }
   });
   test('a role a theme leaves out is inherited and marked so', () => {
-    // material 3.16.2 fills shadow and scrim in every theme; ocean's dark block still
-    // leaves out the fixed roles, which come from its light block.
-    const ocean = themeTokens.ocean!;
+    // The public applyScheme API leaves fixed roles alone: these inherit base.css
+    // in the generated sheets and in copied code.
+    const ocean = themeColors('ocean');
     expect(ocean.dark['primary-fixed']).toEqual({ value: ocean.light['primary-fixed']!.value, inherited: true, from: 'ocean light' });
+    const blue = themeTokens['blue-baseline']!;
+    expect(blue.dark['primary-fixed']).toEqual({ value: blue.light['primary-fixed']!.value, inherited: true, from: 'baseline' });
   });
   test('every role the color page lists exists in the CSS', () => {
     const listed = colorGroups.flatMap(group => group.roles);
     expect(listed.length).toBeGreaterThan(30);
-    for (const role of listed) expect(baseCss.includes(`--mtrl-sys-color-${role}:`) || themes.some(theme => readFileSync(resolve(import.meta.dir, `../node_modules/material/dist/themes/${theme}.css`), 'utf8').includes(`--mtrl-sys-color-${role}:`)), role).toBe(true);
+    for (const role of listed) expect(baseCss.includes(`--mtrl-sys-color-${role}:`) || themes.some(theme => readFileSync(resolve(import.meta.dir, `../dist/material/themes/${theme}.css`), 'utf8').includes(`--mtrl-sys-color-${role}:`)), role).toBe(true);
   });
   test('the type scale has 15 roles with numeric sizes', () => {
     expect(typescale.map(style => style.role)).toEqual(TYPE_ROLES);

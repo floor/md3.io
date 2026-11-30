@@ -27,13 +27,13 @@ registerPage('styles', (content, life) => {
   type Mode = 'light' | 'dark';
   const tokensScript = content.querySelector<HTMLScriptElement>('#color-tokens');
   if (tokensScript) {
-    const { themes } = JSON.parse(tokensScript.textContent || '{}') as { themes: Record<string, Record<Mode, Scheme>> };
+    const { themes, contrasts } = JSON.parse(tokensScript.textContent || '{}') as { themes: Record<string, Record<Mode, Scheme>>; contrasts: Record<string, Record<string, Record<Mode, Scheme>>> };
     const themeSelect = content.querySelector<HTMLSelectElement>('#color-theme')!;
     const modeInputs = [...content.querySelectorAll<HTMLInputElement>('input[name="color-mode"]')];
     const swatches = [...content.querySelectorAll<HTMLElement>('.swatch')];
 
-    const render = (theme: string, mode: Mode) => {
-      const scheme = themes[theme]![mode];
+    const render = (theme: string, mode: Mode, contrast: string) => {
+      const scheme = (contrasts[contrast] ?? themes)[theme]![mode];
       const value = (role: string) => { const v = scheme[role]; return v === undefined ? undefined : typeof v === 'string' ? v : v[0]; };
       for (const swatch of swatches) {
         const role = swatch.dataset.role!;
@@ -69,11 +69,11 @@ registerPage('styles', (content, life) => {
     };
 
     // The store holds theme and mode: shared with the preview, the playground and other tabs.
-    life.add(themeStore.subscribe(({ base, mode }) => {
+    life.add(themeStore.subscribe(({ base, mode, contrast }) => {
       const theme = base in themes ? base : 'baseline';
       themeSelect.value = theme;
       for (const input of modeInputs) input.checked = input.value === mode;
-      render(theme, mode);
+      render(theme, mode, contrast ?? 'standard');
     }));
     life.events(themeSelect).addEventListener('change', () => themeStore.set({ base: themeSelect.value }));
     for (const input of modeInputs) life.events(input).addEventListener('change', () => themeStore.set({ mode: input.value === 'dark' ? 'dark' : 'light' }));
@@ -195,7 +195,7 @@ registerPage('styles', (content, life) => {
   const library = content.querySelector<HTMLElement>('#shape-library');
   if (library) {
     const colors = JSON.parse(content.querySelector('#shape-colors')?.textContent || '{}') as Record<string, Record<'light' | 'dark', [string, string]>>;
-    life.add(themeStore.subscribe(({ base, mode }) => {
+    life.add(themeStore.subscribe(({ base, mode, contrast }) => {
       const [fill, ink] = colors[base]?.[mode] ?? colors.baseline?.light ?? [];
       if (fill) library.style.setProperty('--shape-fill', fill);
       if (ink) library.style.setProperty('--shape-ink', ink);

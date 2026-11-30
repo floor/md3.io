@@ -241,6 +241,7 @@ export function materialPanel(component: ComponentDefinition, slug: string, them
   // site.ts): the heading keeps only the form's copy of them, for the state and the
   // generated code. playground.ts sets them from the site and on md3:appearance.
   const appearance = '<input type="hidden" name="theme" value="baseline" form="configuration" data-appearance="theme">'
+    + '<input type="hidden" name="contrast" value="standard" form="configuration" data-appearance="contrast">'
     + '<input type="hidden" name="mode" value="light" form="configuration" data-appearance="mode">';
   // Every page has the Scenario row, Default and Custom at least: with no Reset, its
   // Default is the way back to the starting options, also on the pages that have no

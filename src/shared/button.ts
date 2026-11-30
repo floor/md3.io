@@ -1,7 +1,7 @@
 export const variants = ['filled', 'tonal', 'outlined', 'elevated', 'text'] as const;
 export const sizes = ['xs', 's', 'm', 'l', 'xl'] as const;
-// Baseline, then the M3 scheme variants generated from its seed, then material's own themes.
-export const themes = ['baseline', 'neutral', 'vibrant', 'expressive', 'fidelity', 'content', 'monochrome', 'rainbow', 'fruit-salad', 'ocean', 'forest', 'spring', 'sunset', 'autumn', 'desert', 'summer', 'brownbeige', 'sageivory', 'tealcaramel', 'highcontrast'] as const;
+import { themeNames, resolveTheme, type ThemeContrast } from './theme-choice';
+export const themes = themeNames;
 import { symbols } from './icons';
 export const icons = {
   none: '',
@@ -21,6 +21,7 @@ export interface ButtonState {
   selected: boolean;
   theme: typeof themes[number];
   mode: 'light' | 'dark';
+  contrast?: ThemeContrast;
 }
 export const defaults: ButtonState = { variant: 'filled', size: 's', shape: 'round', text: 'Button', icon: 'none', disabled: false, toggle: false, selected: false, theme: 'baseline', mode: 'light' };
 export function normalizeState(value: unknown): ButtonState {
@@ -36,7 +37,8 @@ export function normalizeState(value: unknown): ButtonState {
     toggle,
     // Selected is the toggle's state. A button that is not a toggle is not selected.
     selected: toggle && raw.selected === true,
-    theme: themes.find(v => v === raw.theme) ?? defaults.theme,
+    theme: resolveTheme(raw.theme).theme,
+    ...(resolveTheme({ theme: raw.theme, contrast: raw.contrast }).contrast !== 'standard' ? { contrast: resolveTheme({ theme: raw.theme, contrast: raw.contrast }).contrast } : {}),
     mode: raw.mode === 'dark' ? 'dark' : 'light',
   };
 }

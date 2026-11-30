@@ -86,7 +86,7 @@ themePicker?.addEventListener('click', async () => {
   // first click, which makes it, opens it from here.
   if (menuMade) return;
   const module = await loadMenu();
-  const menu = module.themeMenu(theme => setAppearance({ theme }), expanded);
+  const menu = module.themeMenu(choice => setAppearance(choice), expanded);
   if (!menu) return;
   menuMade = true;
   module.markTheme(currentAppearance().theme);
@@ -94,7 +94,7 @@ themePicker?.addEventListener('click', async () => {
 });
 // The header follows the appearance, whoever changed it (its own buttons, a Styles
 // page): the root's theme, the mode button's label, the menu's check, and its scope.
-onAppearance(({ theme, mode }) => {
+onAppearance(({ theme, mode, contrast }) => {
   root.dataset.siteTheme = theme;
   root.dataset.themeMode = mode;
   // The page itself follows: applyTheme switches <html data-theme> only once
@@ -104,7 +104,7 @@ onAppearance(({ theme, mode }) => {
   updateThemeLabel();
   if (menuMade) void loadMenu().then(module => module.markTheme(theme));
   const scopes = [...document.querySelectorAll<HTMLElement>('.site-material')];
-  for (const scope of scopes) scope.dataset.themeMode = mode;
+  for (const scope of scopes) { scope.dataset.themeMode = mode; scope.dataset.themeContrast = contrast; }
   if (scopes.length) void applyTheme(document, theme, scopes);
 });
 

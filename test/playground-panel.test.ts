@@ -26,7 +26,9 @@ describe('the material playground panel', () => {
     // The header's Themes control is material's own: the icon button rendered on the
     // server, the menu's items inert until the first click loads the menu.
     expect(html).toMatch(/<m-icon-button [^>]*id="theme-picker"/);
-    expect(html).toContain('<m-menu-item value="ocean">Ocean</m-menu-item>');
+    expect(html).toMatch(/<m-menu-item value="color:blue" icon="[^"]+">Blue<\/m-menu-item>/);
+    expect(html).toContain('value="group-contrast"');
+    expect(html).not.toContain('value="ocean"');
     expect(html).toMatch(/<template id="theme-menu-template"/);
     // Every row is the site's own: label on the left, control on the right,
     // the element named for the input inside it (an outside label alone does

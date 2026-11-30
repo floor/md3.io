@@ -25,7 +25,7 @@ try {
   await page.goto(`${server.url}components/button/playground/`);
   // The panel is material's elements: the theme select opens a listbox, and the
   // mode group's buttons live in its shadow root (scripts/panel-driver.ts).
-  await panel.chooseTheme(page, 'Forest');
+  await panel.chooseTheme(page, 'Green');
   await panel.chooseMode(page, 'dark');
   // At 1440px the component list is the rail's drawer: it opens on resting on Components.
   await page.locator('m-navigation-rail a[href="/components/"]').hover();
@@ -119,7 +119,7 @@ try {
   assert(controls === childIds.join(' '), 'The parent does not name its children in aria-controls');
   assert(!await parentBox.evaluate((element: HTMLInputElement) => element.required), 'Checkbox starts required');
   await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.themeMode === 'dark');
-  assert(await frame.locator('html').getAttribute('data-theme') === 'forest', 'Checkbox lost saved preview appearance');
+  assert(await frame.locator('html').getAttribute('data-theme') === 'green-baseline', 'Checkbox lost saved preview appearance');
   // The tabbed page's hero names the component (its family is in the drawer).
   assert((await page.locator('.component-hero h1').textContent())?.trim() === 'Checkbox', 'Checkbox hero has the wrong title');
   await page.screenshot({ path: `${output}/checkbox-desktop.png`, fullPage: true, animations: 'disabled' });
@@ -129,8 +129,8 @@ try {
   await panel.showCode(page, true);
   assert(await page.locator('#generated-code .hljs-keyword').count() > 0, 'Checkbox code is not highlighted');
   await panel.showCode(page, false);
-  await panel.chooseTheme(page, 'Ocean');
-  await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'ocean');
+  await panel.chooseTheme(page, 'Blue');
+  await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'blue-baseline');
   assert(await originalParent!.evaluate(element => element.isConnected), 'Theme or tab change recreated the checkboxes');
   await assertFamily('indeterminate', ['Tomato'], 'After a theme change');
 
@@ -203,7 +203,7 @@ try {
   source = await code();
   assert(source.includes("labelPosition: 'start'") && source.includes('disabled: true'), 'Generated family code does not follow label position and disabled');
   const familyCopy = await copyCode();
-  assert(familyCopy.includes('parent.on(') && familyCopy.includes("'material/styles/checkbox'") && familyCopy.includes("import 'material/themes/ocean'"), 'Copied family code is incomplete');
+  assert(familyCopy.includes('parent.on(') && familyCopy.includes("'material/styles/checkbox'") && familyCopy.includes("createSchemeByName('#0061a4'"), 'Copied family code is incomplete');
   await toggle('disabled');
   await choose('labelPosition', 'end');
   await panel.fill(page, 'label', 'Additions');
@@ -276,7 +276,7 @@ try {
   await assertFamilyCode('indeterminate');
   assert(await panel.isOn(page, 'family'), 'Reset did not turn the family back on');
   assert(await parentBox.isEnabled() && await frame.locator('.mtrl-checkbox--label-start').count() === 0, 'Reset did not restore the defaults');
-  assert(await page.evaluate(() => document.documentElement.dataset.siteTheme) === 'ocean', 'Reset cleared preview preference');
+  assert(await page.evaluate(() => document.documentElement.dataset.siteTheme) === 'blue-baseline', 'Reset cleared preview preference');
   assert(await frame.locator('html').getAttribute('data-theme-mode') === 'dark', 'Reset cleared preview mode');
 
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 1366, height: 768 }, { width: 1280, height: 640 }]) {

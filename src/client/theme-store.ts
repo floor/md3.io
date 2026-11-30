@@ -11,7 +11,8 @@ import { replacePageURL } from './page-lifecycle';
 // and a change made anywhere else (the header) arrives as `md3:appearance` and is
 // applied without saving. Its own key (`md3-styles-theme`) keeps the rest.
 import { defaultState, normalize, parse, serialize, type SectionKey, type ThemeBase, type ThemeState } from '../shared/theme-state';
-import { APPEARANCE_KEY, onAppearance, setAppearance } from './appearance';
+import { LEGACY_THEME_COLORS, resolveTheme } from '../shared/theme-choice';
+import { APPEARANCE_KEY, currentAppearance, onAppearance, setAppearance } from './appearance';
 
 const STORAGE_KEY = 'md3-styles-theme';
 const SAVE_DELAY = 300;
@@ -21,16 +22,15 @@ export let themeBase: ThemeBase = { themes: ['baseline'], shape: {} };
 type Listener = (state: ThemeState) => void;
 const listeners = new Set<Listener>();
 const read = (key: string): string | null => { try { return localStorage.getItem(key); } catch { return null; } };
-const readJson = (key: string): Record<string, unknown> => {
-  try { const value = JSON.parse(read(key) || '{}'); return value && typeof value === 'object' ? value : {}; } catch { return {}; }
-};
+
 
 function load(): { state: ThemeState; fromLink: boolean } {
   const url = new URL(location.href);
   const linked = url.searchParams.get('theme');
-  if (linked !== null && themeBase.themes.includes(linked)) {
+  if (linked !== null && (themeBase.themes.includes(linked) || Object.hasOwn(LEGACY_THEME_COLORS, linked))) {
     const saved = parse(read(STORAGE_KEY) ?? '', themeBase) ?? defaultState();
-    return { state: normalize({ ...saved, base: linked }, themeBase), fromLink: true };
+    const choice = resolveTheme({ theme: linked, variant: url.pathname === '/styles/themes/' ? url.searchParams.get('variant') : null, contrast: url.searchParams.get('contrast') ?? saved.contrast });
+    return { state: normalize({ ...saved, base: choice.theme, contrast: choice.contrast }, themeBase), fromLink: true };
   }
   if (linked !== null) {
     url.searchParams.delete('theme');
@@ -40,8 +40,8 @@ function load(): { state: ThemeState; fromLink: boolean } {
   }
   const saved = parse(read(STORAGE_KEY) ?? '', themeBase) ?? defaultState();
   // The playground may have changed the appearance since: its key has the last word.
-  const appearance = readJson(APPEARANCE_KEY);
-  return { state: normalize({ ...saved, ...(appearance.theme !== undefined ? { base: appearance.theme } : {}), ...(appearance.mode !== undefined ? { mode: appearance.mode } : {}) }, themeBase), fromLink: false };
+  const appearance = currentAppearance();
+  return { state: normalize({ ...saved, ...(appearance.theme !== undefined ? { base: appearance.theme } : {}), ...(appearance.contrast !== undefined ? { contrast: appearance.contrast } : {}), ...(appearance.mode !== undefined ? { mode: appearance.mode } : {}) }, themeBase), fromLink: false };
 }
 
 let initialized = false;
@@ -61,13 +61,13 @@ const scheduleSave = () => { saveTimer ??= setTimeout(save, SAVE_DELAY); };
 addEventListener('pagehide', () => { if (saveTimer !== undefined) save(); });
 
 function commit(next: ThemeState, persist = true) {
-  const appearanceChanged = next.base !== state.base || next.mode !== state.mode;
+  const appearanceChanged = next.base !== state.base || next.mode !== state.mode || next.contrast !== state.contrast;
   state = next;
   if (persist) scheduleSave();
   for (const listener of listeners) listener(state);
   // A base or mode chosen here is the site's appearance: written now, through the one
   // writer, which tells the header and the rest (the event comes back here as a no-op).
-  if (persist && appearanceChanged) setAppearance({ theme: state.base, mode: state.mode === 'dark' ? 'dark' : 'light' });
+  if (persist && appearanceChanged) setAppearance({ theme: state.base, mode: state.mode === 'dark' ? 'dark' : 'light', contrast: state.contrast ?? 'standard' });
 }
 
 export const themeStore = {
@@ -91,10 +91,10 @@ export const themeStore = {
 };
 
 // The header (or any other place) changed the appearance: applied here, not saved again.
-onAppearance(({ theme, mode }) => {
+onAppearance(({ theme, mode, contrast }) => {
   if (!initialized) return;
-  if (theme === state.base && mode === state.mode) return;
-  commit(normalize({ ...state, base: theme, mode }, themeBase), false);
+  if (theme === state.base && mode === state.mode && contrast === (state.contrast ?? 'standard')) return;
+  commit(normalize({ ...state, base: theme, mode, contrast }, themeBase), false);
 });
 // Another tab changed the theme, or the playground the appearance.
 addEventListener('storage', (event: StorageEvent) => {
@@ -114,7 +114,7 @@ export function enterThemePage() {
   commit(next.state, false);
   if (openedFromLink) {
     save();
-    const share = () => setAppearance({ theme: state.base, mode: state.mode === 'dark' ? 'dark' : 'light' });
+    const share = () => setAppearance({ theme: state.base, mode: state.mode === 'dark' ? 'dark' : 'light', contrast: state.contrast ?? 'standard' });
     share();
     // The initial head's site module may still be loading; repeat after all deferred
     // modules so the persistent header scope also follows a direct share link.

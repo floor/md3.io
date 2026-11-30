@@ -1,11 +1,12 @@
 // The live preview and the export panel every Styles page shares
 // (src/server/shells/styles-preview.eta). Both only read the store; the base theme and
 // mode controls write to it like any page control.
+import { themeLabel } from '../shared/theme-choice';
 import { sections, sectionKeys, serialize, toCss, toTokens, type ThemeState } from '../shared/theme-state';
 import { themeBase, themeStore, enterThemePage } from './theme-store';
 import { registerPage } from './page-lifecycle';
 export const announce = (message: string) => { const status = document.querySelector('#styles-status'); if (status) status.textContent = message; };
-export const themeName = (name: string) => (name.charAt(0).toUpperCase() + name.slice(1)).replaceAll('-', ' ');
+export const themeName = themeLabel;
 
 export async function copy(text: string, what: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); announce(`Copied ${what}`); return true; }
@@ -30,7 +31,7 @@ registerPage('styles-panel', (content, life) => {
   const sendTheme = (frame: HTMLIFrameElement, state = themeStore.get()) => {
     if (!frame.getAttribute('src')) return;
     const tokens = frame.dataset.themeFrame === 'theme' ? toTokens(state, themeBase) : {};
-    frame.contentWindow?.postMessage({ type: 'md3:theme', base: state.base, mode: state.mode, tokens }, location.origin);
+    frame.contentWindow?.postMessage({ type: 'md3:theme', base: state.base, mode: state.mode, contrast: state.contrast ?? 'standard', tokens }, location.origin);
   };
   life.events(window).addEventListener('message', event => {
     if (event.origin !== location.origin) return;
@@ -115,7 +116,7 @@ registerPage('styles-panel', (content, life) => {
       if (baseSelect) baseSelect.value = state.base;
       for (const input of modeInputs) input.checked = input.value === state.mode;
       document.documentElement.dataset.previewMode = state.mode;
-      baseFigure.querySelector('figcaption')!.textContent = `${themeName(state.base)}, as the material library ships it`;
+      baseFigure.querySelector('figcaption')!.textContent = `${themeName(state.base)}, without your overrides`;
     }));
   }
 

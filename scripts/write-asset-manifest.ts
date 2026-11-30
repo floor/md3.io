@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { minifyCss } from '../src/server/css';
+import { isStockThemeSheet } from '../src/server/assets';
 
 const root = resolve(import.meta.dir, '..');
 const dist = resolve(root, 'dist');
@@ -70,8 +71,9 @@ for (const library of ['material', 'material-addons']) {
   for (const file of walk(resolve(dist, library), name => name.endsWith('.css'))) {
     const rel = relative(resolve(dist, library), file).split('\\').join('/');
     const logical = `/dist/${library}/${rel}`;
-    const minified = Buffer.from(minifyCss(readFileSync(file, 'utf8')));
-    await publish(logical, minified, dirname(file), basename(file), logical.slice(0, logical.lastIndexOf('/') + 1));
+    const source = readFileSync(file);
+    const bytes = isStockThemeSheet(logical) ? source : Buffer.from(minifyCss(source.toString('utf8')));
+    await publish(logical, bytes, dirname(file), basename(file), logical.slice(0, logical.lastIndexOf('/') + 1));
   }
 }
 
