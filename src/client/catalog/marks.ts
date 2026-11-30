@@ -11,6 +11,8 @@ const controls = (figure: Element) => inside(figure).filter(node => node.matches
   && !node.shadowRoot?.delegatesFocus && !skipped(node))
   // A native input that takes no room is its label (a radio).
   .map(node => !node.getBoundingClientRect().width && (node as HTMLInputElement).labels?.[0] || node)
+  // An input that takes no press is pressed through what is around it (a select's field).
+  .map(node => { let pressed: HTMLElement | null = node; while (pressed && getComputedStyle(pressed).pointerEvents === 'none') pressed = pressed.parentElement; return pressed ?? node; })
   .filter(node => node.getBoundingClientRect().width > 0);
 
 /** How far from its centre a control answers the pointer, in each direction. */

@@ -13,8 +13,8 @@ export interface AccessibilityCheck { from: string; press: string[]; focus?: str
 /** A part as assistive technology knows it; `in: "page"` for one in the top layer, `reach` for one that keys open. */
 /** `hidden`: on screen, but not in the tree (a tooltip, whose words its trigger has as a description). */
 export interface AccessibilityPart { role: string; name?: string; in?: 'page'; hidden?: true; reach?: { from: string; press: string[] } }
-/** A value of a figure: its options over the component's, and how many controls it has. */
-export interface AccessibilityFigure { name: string; dir?: 'ltr' | 'rtl'; set: Record<string, unknown>; stops: number }
+/** A value of a figure: its options over the component's, how many controls it has, and a target's least here, where it is not the page's. */
+export interface AccessibilityFigure { name: string; dir?: 'ltr' | 'rtl'; set: Record<string, unknown>; stops: number; least?: number }
 export interface AccessibilitySpec {
   component: string;
   /** The element's name, where it is not `m-<component>`. */
