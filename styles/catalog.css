@@ -107,7 +107,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-catalog { padding: 8px 8px 64px; container-type: inline-size; }
 .component-catalog__section + .component-catalog__section { margin-block-start: 36px; }
 .component-catalog__section h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
-.component-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.component-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .component-card { height: 100%; min-height: 336px; }
 .component-card::part(card) { height: 100%; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); transition: background-color 150ms ease; }
 .component-card::part(content) { flex: 1; padding: 0; }
@@ -137,8 +137,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 @container (min-width: 900px) {
   .component-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-/* Three 394.66px cards and their two 12px gaps. */
-@container (min-width: 1208px) {
+/* Three 394.66px cards and their two 8px gaps. */
+@container (min-width: 1200px) {
   .component-grid { grid-template-columns: repeat(3, 394.66px); }
 }
 
