@@ -115,15 +115,15 @@ try {
       if (spec.focus) {
         await open();
         if (spec.focus.ring) {
-          const { part: name, on, pseudo, width, offset } = spec.focus.ring;
+          const { part: name, on, pseudo, border, width, offset } = spec.focus.ring;
           await start(name);
           // A key, so the browser shows the ring.
           await page.keyboard.press('Shift');
           await page.waitForTimeout(300);
-          const ring = await part(name).evaluate((control, [selector, pseudo]) => {
+          const ring = await part(name).evaluate((control, [selector, pseudo, border]) => {
             const style = getComputedStyle(selector ? (control.getRootNode() as ParentNode).querySelector(selector)! : control, pseudo);
-            return `${style.outlineStyle} ${style.outlineWidth} ${style.outlineOffset}`;
-          }, [on ?? '', pseudo]);
+            return border ? `${style.borderTopStyle} ${style.borderTopWidth} 0px` : `${style.outlineStyle} ${style.outlineWidth} ${style.outlineOffset}`;
+          }, [on ?? '', pseudo, border ? 'border' : ''] as const);
           expect(ring === `solid ${width} ${offset}`, at(`the ring is ${ring}, not solid ${width} ${offset}`));
         }
         if (spec.focus.figures.length) {
