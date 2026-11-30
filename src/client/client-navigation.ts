@@ -489,7 +489,7 @@ if (shell && content && layout) {
       const url = new URL(event.destination.url);
       if (event.canIntercept && url.hash && url.pathname === location.pathname && url.search === location.search && event.sourceElement instanceof HTMLAnchorElement && event.sourceElement.closest('.doc-toc')) {
         remember();
-        event.intercept({ focusReset: 'manual', scroll: 'manual', handler: () => { request?.abort(); renderedURL = url.href; restore(url); remember(); } });
+        event.intercept({ focusReset: 'manual', scroll: 'manual', handler: async () => { request?.abort(); renderedURL = url.href; restore(url); remember(); } });
         return;
       }
       if (!event.canIntercept || event.hashChange || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;
