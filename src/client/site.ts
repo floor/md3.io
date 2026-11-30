@@ -28,7 +28,8 @@ themeToggle?.addEventListener('click', () => {
 // styled before any script; its definition and material's menu load on the first
 // hover, focus or click (theme-menu.ts), so most pages never fetch them. The header's
 // scope takes the site theme like the panel's (theme-sheets.ts).
-const themePicker = document.querySelector<HTMLElement>('#theme-picker');
+const pickers = (['color', 'theme'] as const).map(kind => ({ kind, host: document.querySelector<HTMLElement>(`#${kind}-picker`) }));
+const pickerHosts = pickers.map(picker => picker.host);
 const headerScope = document.querySelector<HTMLElement>('.header__themes');
 // Theme and mode sit at the foot of the rail; a phone has no rail, so they stay in the header.
 const compactWindow = matchMedia('(width < 600px)');
@@ -42,8 +43,8 @@ compactWindow.addEventListener('change', ({ matches }) => {
     if (searchFocused) search.focus();
   }
   if (!headerScope) return;
-  headerScope.querySelector<HTMLElement & { hide?(): void }>('m-menu')?.hide?.();
-  const focused = [themePicker, themeToggle].find(host => host?.matches(':focus-within'));
+  for (const menu of headerScope.querySelectorAll<HTMLElement & { hide?(): void }>('m-menu')) menu.hide?.();
+  const focused = [...pickerHosts, themeToggle].find(host => host?.matches(':focus-within'));
   document.querySelector(matches ? '.header__actions' : '#site-primary-rail')?.append(headerScope);
   focused?.focus();
 });
@@ -51,11 +52,12 @@ compactWindow.addEventListener('change', ({ matches }) => {
 // server-rendered one now, and again after the element's definition loads, whose
 // upgrade rebuilds the shadow root with a button that only gets aria-label from the
 // host (review of #92) — and on every open and close.
-const innerButton = () => themePicker?.shadowRoot?.querySelector('button') ?? null;
 const markPopup = () => {
-  const button = innerButton();
-  button?.setAttribute('aria-haspopup', 'menu');
-  button?.setAttribute('aria-expanded', themePicker?.getAttribute('aria-expanded') === 'true' ? 'true' : 'false');
+  for (const host of pickerHosts) {
+    const button = host?.shadowRoot?.querySelector('button');
+    button?.setAttribute('aria-haspopup', 'menu');
+    button?.setAttribute('aria-expanded', host?.getAttribute('aria-expanded') === 'true' ? 'true' : 'false');
+  }
 };
 markPopup();
 // The upgrade also replaces the focused inner button, so focus fell to <body>: a
@@ -65,7 +67,7 @@ markPopup();
 // forgotten when focus actually lands somewhere else on the page.
 let focusedIconHost: HTMLElement | null = null;
 document.addEventListener('focusin', event => {
-  const host = [themePicker, themeToggle].find(candidate => candidate && candidate.contains(event.target as Node)) ?? null;
+  const host = [...pickerHosts, themeToggle].find(candidate => candidate && candidate.contains(event.target as Node)) ?? null;
   focusedIconHost = host;
 });
 let loadingMenu: Promise<typeof import('./theme-menu')> | null = null;
@@ -75,23 +77,25 @@ const loadMenu = () => (loadingMenu ??= import('./theme-menu').then(module => {
   if (focusedIconHost && (!active || active === document.body)) focusedIconHost.focus();
   return module;
 }));
-for (const intent of ['pointerenter', 'focusin'] as const) themePicker?.addEventListener(intent, () => void loadMenu(), { once: true });
-const expanded = (open: boolean) => {
-  themePicker?.setAttribute('aria-expanded', String(open));
-  markPopup();
-};
 let menuMade = false;
-themePicker?.addEventListener('click', async () => {
-  // Once made, material's menu toggles itself from its anchor (this button); only the
-  // first click, which makes it, opens it from here.
-  if (menuMade) return;
-  const module = await loadMenu();
-  const menu = module.themeMenu(choice => setAppearance(choice), expanded);
-  if (!menu) return;
-  menuMade = true;
-  module.markTheme(currentAppearance().theme);
-  menu.show();
-});
+for (const { kind, host } of pickers) {
+  if (!host) continue;
+  for (const intent of ['pointerenter', 'focusin'] as const) host?.addEventListener(intent, () => void loadMenu(), { once: true });
+  let made = false;
+  host?.addEventListener('click', async () => {
+    // Once made, the native menu handles subsequent clicks on its own anchor.
+    if (made) return;
+    const module = await loadMenu();
+    const menu = module.themeMenu(kind, choice => setAppearance(choice), open => {
+      host.setAttribute('aria-expanded', String(open));
+      markPopup();
+    });
+    if (!menu) return;
+    made = true; menuMade = true;
+    module.markTheme(currentAppearance().theme);
+    menu.show();
+  });
+}
 // The header follows the appearance, whoever changed it (its own buttons, a Styles
 // page): the root's theme, the mode button's label, the menu's check, and its scope.
 onAppearance(({ theme, mode, contrast }) => {

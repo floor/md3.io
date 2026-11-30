@@ -2,13 +2,13 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeChoices } from '../src/shared/theme-choice';
+import { resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_COLORS, THEME_CONTRASTS, themeChoices } from '../src/shared/theme-choice';
 import { contrastRatio } from '../src/shared/color';
 import { choicePalette } from './theme-chooser-sheets';
 import { loadAssetManifest } from '../src/server/assets';
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = server.url.href.replace(/\/$/, '');
-const output = 'analysis/theme-chooser';
+const output = 'analysis/theme-two-menus';
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(h => parseInt(h, 16)).join(', ')})`;
@@ -32,7 +32,7 @@ try {
       const state = window as unknown as { __themeFrames: unknown[] };
       state.__themeFrames = [];
       const sample = () => {
-        if (document.querySelector('#content h1')?.getClientRects().length) state.__themeFrames.push({ theme: document.documentElement.dataset.theme, contrast: document.documentElement.dataset.themeContrast, primary: getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim(), background: getComputedStyle(document.body).backgroundColor });
+        if (document.querySelector('#content h1')?.getClientRects().length) state.__themeFrames.push({ theme: document.documentElement.dataset.theme, contrast: document.documentElement.dataset.themeContrast, primary: getComputedStyle(document.documentElement).getPropertyValue('--mtrl-sys-color-primary').trim(), background: getComputedStyle(document.body).backgroundColor, buttons: ['color-picker', 'theme-picker'].map(id => { const r = document.getElementById(id)!.getBoundingClientRect(); return { x:r.x,y:r.y,width:r.width,height:r.height }; }) });
         if (state.__themeFrames.length < 5) requestAnimationFrame(sample);
       }; requestAnimationFrame(sample);
     }, { name, linked, mode });
@@ -40,11 +40,18 @@ try {
     await page.route(/\/dist\/.*\.js(?:\?|$)/, async route => { await new Promise(resolve => setTimeout(resolve, 1800)); await route.continue().catch(() => {}); });
     await page.goto(`${base}/components/${linked ? `?theme=${name}` : ''}`, { waitUntil: 'commit' });
     await page.waitForFunction(() => (window as unknown as { __themeFrames: unknown[] }).__themeFrames.length >= 5);
-    const frames = await page.evaluate(() => (window as unknown as { __themeFrames: { theme: string; contrast: string; primary: string }[] }).__themeFrames);
+    const frames = await page.evaluate(() => (window as unknown as { __themeFrames: { theme: string; contrast: string; primary: string; buttons: { x:number;y:number;width:number;height:number }[] }[] }).__themeFrames);
     for (const frame of frames) {
       assert.equal(frame.theme, expected.theme, `${name}/${linked}: first frame theme`);
       assert.equal(frame.contrast, expected.contrast, `${name}/${linked}: first frame contrast`);
       assert.equal(frame.primary.toLowerCase(), palette.primary!.toLowerCase(), `${name}/${linked}: first frame primary`);
+    }
+    await page.waitForLoadState('load');
+    const buttons = await page.locator('#color-picker, #theme-picker').evaluateAll(nodes => nodes.map(n => { const r=n.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; }));
+    assert.equal(buttons.length, 2, 'both picker buttons are server rendered');
+    for (const frame of frames) {
+      assert.deepEqual(frame.buttons, buttons, `${name}/${linked}: picker buttons never move during loading`);
+      assert(frame.buttons.every(r => r.width > 0 && r.height > 0), 'both pickers visible before deferred scripts');
     }
     paints++;
     await context.close();
@@ -56,30 +63,55 @@ try {
   await page.goto(`${base}/components/button/`);
   await page.locator('.playground').first().waitFor();
   const figureSamples = await page.locator('pre[data-framework]').allTextContents();
-  await page.locator('#theme-picker').click();
-  const menu = page.locator('m-menu[anchor="theme-picker"]');
-  await menu.locator('[role="menuitem"]').first().waitFor();
-  const arrows = await menu.locator('[data-id^="group-"]').evaluateAll(items => items.map(item => { const after = getComputedStyle(item, '::after'); return { right: after.right, height: after.height, row: item.getBoundingClientRect().height, width: item.getBoundingClientRect().width, left: parseFloat(after.left) }; }));
-  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert(arrow.row >= 48); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
-  assert.equal(await menu.locator(':scope > m-menu-item').count(), 3, 'three named groups');
-  assert.deepEqual(await menu.locator('m-menu-item[value^="group-"]').evaluateAll(items => items.map(i => [...i.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join('').trim())), ['Color', 'Style', 'Contrast']);
-  // Native menu keyboard: first Color item opens with Right, then Blue is selected with Down/Enter.
-  await page.waitForTimeout(900);
-  await menu.locator('[role="menuitem"]').first().focus();
-  await page.keyboard.press('ArrowRight');
-  await page.getByRole('menu', { name: 'Color', exact: true }).waitFor({ state: 'visible' });
-  await page.waitForTimeout(900);
-  await page.keyboard.press('ArrowDown');
-  console.log('Keyboard focus:', await page.evaluate(() => { let el = document.activeElement; while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement; return el?.textContent; }));
+  await page.locator('#color-picker').focus();
   await page.keyboard.press('Enter');
-  console.log('Chosen theme:', await page.locator('html').getAttribute('data-site-theme'));
+  const colorMenu = page.locator('m-menu[anchor="color-picker"]');
+  const menu = page.locator('m-menu[anchor="theme-picker"]');
+  await colorMenu.locator('[role="menuitem"]').first().waitFor();
+  assert.deepEqual(await colorMenu.locator(':scope > m-menu-item').evaluateAll(items => items.map(i => i.getAttribute('value'))), THEME_COLORS.map(c => `color:${c.id}`));
+  for (const color of THEME_COLORS) assert.match(await colorMenu.locator(`m-menu-item[value="color:${color.id}"]`).getAttribute('icon') ?? '', new RegExp(color.seed));
+  // Native keyboard: Purple is first; Down then Enter chooses Blue directly.
+  await page.waitForTimeout(900);
+  await colorMenu.locator('[data-id="color:purple"]').focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-baseline');
+  assert.match(await colorMenu.locator('m-menu-item[value="color:blue"]').getAttribute('icon') ?? '', /<path/);
   await page.locator('#theme-picker').click();
+  await menu.locator('[role="menuitem"]').first().waitFor();
+  assert.equal(await colorMenu.getAttribute('aria-label'), 'Color');
+  assert.equal(await menu.getAttribute('aria-label'), 'Style');
+  assert.deepEqual(await menu.locator(':scope > m-menu-item').evaluateAll(items => items.map(i => i.getAttribute('value'))), [...THEME_STYLES.map(s => `style:${s.id}`), null, 'group-contrast'], 'nine styles, divider, then Contrast');
+  assert.equal(await menu.getByRole('separator').count(), 1);
+  assert.equal(await menu.locator('m-menu-item[value^="group-"]').count(), 1, 'Contrast is the only submenu');
+  const arrows = await menu.locator('[data-id="group-contrast"]').evaluateAll(items => items.map(item => { const after = getComputedStyle(item, '::after'); return { right: after.right, height: after.height, row: item.getBoundingClientRect().height, width: item.getBoundingClientRect().width, left: parseFloat(after.left) }; }));
+  assert.equal(arrows.length, 1);
+  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert(arrow.row >= 48); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
   assert.equal(await menu.locator('m-menu-item[value="style:rainbow"]').getAttribute('disabled'), '');
   assert.equal(await menu.locator('m-menu-item[value="style:fruit-salad"]').getAttribute('disabled'), '');
-  assert.equal(await menu.locator('m-menu-item[value="group-color"]').getAttribute('supporting-text'), 'Blue');
   assert.equal(await menu.locator('m-menu-item[value="group-contrast"]').getAttribute('supporting-text'), 'Standard');
-  await page.keyboard.press('Escape');
+  await menu.locator('[data-id="style:vibrant"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-vibrant');
+  await page.locator('#theme-picker').click();
+  await menu.locator('[data-id="group-contrast"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.getByRole('menu', { name: 'Contrast', exact: true }).waitFor({ state: 'visible' });
+  await page.waitForTimeout(900);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.documentElement.dataset.themeContrast === 'medium');
+  await page.locator('#color-picker').click();
+  await colorMenu.locator('[data-id="color:purple"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'vibrant');
+  await page.locator('#theme-picker').click();
+  assert.equal(await menu.locator('m-menu-item[value="style:rainbow"]').getAttribute('disabled'), null);
+  assert.equal(await menu.locator('m-menu-item[value="style:fruit-salad"]').getAttribute('disabled'), null);
+  await menu.locator('[data-id="style:rainbow"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'rainbow');
+  await page.locator('#color-picker').click();
+  await colorMenu.locator('[data-id="color:blue"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-baseline');
+  assert.equal(await page.locator('html').getAttribute('data-theme-contrast'), 'medium', 'color changes keep contrast while normalizing purple-only styles');
   assert.deepEqual(await page.locator('pre[data-framework]').allTextContents(), figureSamples, 'property figures keep their small app-level snippets when the palette changes');
   await page.goto(`${base}/components/button/playground/?theme=blue-baseline&mode=light`);
   await page.waitForFunction(() => !!document.getElementById('generated-code')?.textContent);
@@ -90,19 +122,24 @@ try {
   for (const mode of ['light', 'dark']) for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/components/?theme=baseline&mode=${mode}`);
-    await page.locator('#theme-picker').click();
-    await page.locator('m-menu[anchor="theme-picker"] [role="menuitem"]').first().waitFor({ state: 'visible' });
-    await page.waitForTimeout(900);
-    await page.screenshot({ path: `${output}/menu-${mode}-${width}.png` });
-    for (const group of ['Color', 'Style', 'Contrast']) {
-      await page.locator(`m-menu[anchor="theme-picker"] [data-id="group-${group.toLowerCase()}"]`).click();
-      await page.getByRole('menu', { name: group, exact: true }).waitFor({ state: 'visible' });
+    const positions = await page.locator('#color-picker, #theme-picker').evaluateAll(nodes => nodes.map(n => {const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+    if (width >= 600) assert(positions[0]!.y+positions[0]!.h <= positions[1]!.y, 'Color stands above Style on the rail');
+    else { assert.equal(positions[0]!.y,positions[1]!.y,'pickers are beside each other on phones'); assert(positions[0]!.x+positions[0]!.w<=positions[1]!.x); }
+    for (const kind of ['color', 'theme']) {
+      await page.locator(`#${kind}-picker`).click();
+      await page.locator(`m-menu[anchor="${kind}-picker"] [role="menuitem"]`).first().waitFor({ state: 'visible' });
       await page.waitForTimeout(900);
-      await page.screenshot({ path: `${output}/menu-${group.toLowerCase()}-${mode}-${width}.png` });
-      await page.keyboard.press('ArrowLeft');
-      await page.getByRole('menu', { name: group, exact: true }).waitFor({ state: 'hidden' });
+      await page.screenshot({ path: `${output}/${kind}-${mode}-${width}.png` });
+      if (kind === 'theme') {
+        await page.locator('m-menu[anchor="theme-picker"] [data-id="group-contrast"]').click();
+        await page.getByRole('menu', { name: 'Contrast', exact: true }).waitFor({ state: 'visible' });
+        await page.waitForTimeout(900);
+        await page.screenshot({ path: `${output}/contrast-${mode}-${width}.png` });
+        await page.keyboard.press('ArrowLeft');
+        await page.getByRole('menu', { name: 'Contrast', exact: true }).waitFor({ state: 'hidden' });
+      }
+      await page.keyboard.press('Escape');
     }
-    await page.keyboard.press('Escape');
   }
   for (const name of ['blue-baseline', 'green-vibrant', 'orange-content']) {
     await page.goto(`${base}/components/?theme=${name}&mode=light`);
@@ -151,5 +188,5 @@ try {
   }
   await probeContext.close();
   console.log(`Rendered container contrast: ${measured} pairs (root and nested scope); worst ${worst.ratio.toFixed(6)}:1 (${worst.at}).`);
-  console.log('Theme chooser: keyboard, names, current choices, disabled styles, six framework code tabs and nineteen captures pass.');
+  console.log('Theme chooser: separate Color/Style menus, direct styles, Contrast submenu, keyboard, disabled styles, six framework code tabs and fifteen captures pass.');
 } finally { await browser.close(); server.stop(true); }

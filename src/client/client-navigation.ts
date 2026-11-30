@@ -40,7 +40,7 @@ function excluded(link: Element | null | undefined) {
 function closeShell() {
   closeSiteNavigation();
   for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) dialog.close();
-  document.querySelector<HTMLElement & { hide?(): void }>('.header__themes m-menu')?.hide?.();
+  for (const menu of document.querySelectorAll<HTMLElement & { hide?(): void }>('.header__themes m-menu')) menu.hide?.();
 }
 function move(node: Element, parent: Element, before: Node | null = null) {
   if (typeof parent.moveBefore === 'function') parent.moveBefore(node, before);
