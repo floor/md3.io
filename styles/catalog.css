@@ -686,9 +686,11 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-welcome__screen { padding: 16px 16px 12px; text-align: center; background: var(--mtrl-sys-color-surface-container); }
 .property-welcome .property-scene__hello, .md .property-welcome p.property-scene__hello { margin: 0 0 16px; font-family: var(--font-sans); font-size: 72px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--mtrl-sys-color-primary); }
 .property-welcome .property-scene__row { gap: 0; }
+/* The group at its own widths (a press moves them); the phone is as wide as they need. */
+.property-welcome:has(m-button-group) { width: 480px; }
 .property-welcome m-button-group { --mtrl-button-group-gap: 8px; }
-.property-welcome m-button-group::part(button) { width: 220px; background: var(--mtrl-sys-color-tertiary); color: var(--mtrl-sys-color-on-tertiary); font-size: 24px; }
-.property-welcome m-button-group::part(icon-button) { width: 64px; min-width: 64px; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
+.property-welcome m-button-group::part(button) { background: var(--mtrl-sys-color-tertiary); color: var(--mtrl-sys-color-on-tertiary); font-size: 24px; }
+.property-welcome m-button-group::part(icon-button) { background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
 .property-welcome m-button-group::part(button) { --mtrl-button-label-size: 22px; }
 
 .property-welcome .property-phone__home { display: flex; justify-content: center; padding-top: 24px; }
