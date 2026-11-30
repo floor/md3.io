@@ -91,10 +91,10 @@ export function accessibilityMarkdown(slug: string): string {
   if (!spec) throw new Error(`docs/components/${slug}.md: no data/accessibility/${slug}.json`);
   const { keyboard, focus, readers, targets, display, app, issues } = spec;
   return [
-    '### Keyboard', keyboard.text, '<!-- figure: keyboard -->',
-    ...keyboard.rows.length ? [table(['On', 'Keys', 'What it does'], keyboard.rows.map(({ on, keys, does }) => [on, keys.map(key => `\`${key}\``).join(' '), does]))] : [],
+    // Nothing to press: the example stands where it is described, under Screen readers.
+    '### Keyboard', keyboard.text, ...keyboard.rows.length ? ['<!-- figure: keyboard -->', table(['On', 'Keys', 'What it does'], keyboard.rows.map(({ on, keys, does }) => [on, keys.map(key => `\`${key}\``).join(' '), does]))] : [],
     ...focus ? ['### Focus', focus.text, ...focus.figures.length ? ['<!-- figure: focus -->'] : []] : [],
-    '### Screen readers', readers.text,
+    '### Screen readers', ...keyboard.rows.length ? [] : ['<!-- figure: keyboard -->'], readers.text,
     table(['Part', 'Role', 'Name', 'State'], readers.rows.map(({ part, role, name, state }) => [part, `\`${role}\``, name, state])),
     ...targets ? ['### Touch targets', targets.text, ...targets.figures.length ? ['<!-- figure: targets -->'] : []] : [],
     '### Display', bullets(display.points),
