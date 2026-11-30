@@ -110,6 +110,8 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     ripple: { attribute: 'no-ripple', values: { false: true }, ignore: [true] },
     // A clickable card is interactive.
     interactive: { same: 'clickable' },
+    // The element disables with the attribute (material dist/elements/card.js). The spec gives it no config key.
+    disabled: { attribute: 'disabled', values: { true: true }, ignore: [false] },
     // The element builds its actions row with `createCardActions({})`
     // (material/src/elements/card.ts:98) and has no attribute for the side. The
     // stylesheet's flex row is the start, so `start` is not repeated. Any other
