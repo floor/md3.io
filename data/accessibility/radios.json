@@ -183,14 +183,38 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the selected radio and then leaves the group. When none is selected, Tab reaches the first radio and Shift+Tab reaches the last. The ring is 3px, 2px away from the radio mark. Keyboard focus adds a 10% state layer. A pointer shows no ring.",
+    "text": "The enabled radios are numbered in order. A row follows the reading direction. The ring is 3px, 2px away from the radio mark. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "on": ".mtrl-radios__ripple",
       "width": "3px",
       "offset": "2px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Column",
+        "set": {
+          "direction": "vertical"
+        },
+        "stops": 3
+      },
+      {
+        "name": "Row, left to right",
+        "dir": "ltr",
+        "set": {
+          "direction": "horizontal"
+        },
+        "stops": 3
+      },
+      {
+        "name": "Row, right to left",
+        "dir": "rtl",
+        "set": {
+          "direction": "horizontal"
+        },
+        "stops": 3
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -229,14 +253,15 @@
     ]
   },
   "targets": {
-    "text": "A labeled radio button can be pressed over at least 48 by 48px.",
+    "text": "An enabled radio and its label can be pressed over at least 48px of height. The dashed areas are measured on these radios.",
     "least": 48,
-    "parts": [
-      "first",
-      "next",
-      "last"
-    ],
-    "figures": []
+    "figures": [
+      {
+        "name": "Labeled",
+        "set": {},
+        "stops": 3
+      }
+    ]
   },
   "display": {
     "contrast": {
@@ -259,7 +284,10 @@
       ]
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 13.1:1 for the radio label in every layout."
+      "**Contrast** in the baseline theme, light and dark, is at least 13.1:1 for the radio label in every layout.",
+      "**Reduced motion:** with the system's setting, the state layer still changes over 0.175s.",
+      "**Text size:** the label is 16px. Doubling the page's root font size leaves it at 16px.",
+      "**Right to left:** in a row, the radios trade places and each keeps its number."
     ]
   },
   "app": {

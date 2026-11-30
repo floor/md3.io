@@ -62,13 +62,28 @@
     ]
   },
   "focus": {
-    "text": "The ring is 3px, 2px away from the button.",
+    "text": "The button is the one stop. The ring is 3px, 2px away from the button.",
     "ring": {
       "part": "compose",
       "width": "3px",
       "offset": "2px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "FAB",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "default"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -100,7 +115,7 @@
     ]
   },
   "targets": {
-    "text": "The FAB can be pressed over at least 48 by 48px. The default size shown here is 56 by 56px.",
+    "text": "The default button can be pressed over 56 by 56px, the medium over 80 by 80px, and the large over 96 by 96px.",
     "least": 56,
     "figures": [
       {
@@ -112,6 +127,34 @@
               "icon": "edit",
               "ariaLabel": "Compose",
               "size": "default"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Medium",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "medium"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Large",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "large"
             }
           ]
         },
@@ -164,7 +207,9 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 6.4:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 6.4:1 in every variant.",
+      "**Reduced motion:** with the system's setting, the color and the shadow still change over 0.1s. The transform does not.",
+      "**Text size:** the icon is drawn in pixels. Doubling the page's root font size leaves the medium icon at 28px."
     ]
   },
   "app": {
