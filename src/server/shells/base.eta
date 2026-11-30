@@ -43,7 +43,7 @@
        No contrast.css on a site page. */%>
   <%~ include('theme-sheets-template', { themeSheets: it.themeSheets }) %>
   <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = (JSON.parse(document.getElementById('theme-sheets').textContent) || {})[t]; if (h) { const url = ['/dist/material/themes/', t, '', h[0] ? '.' + h[0] : '', '.css'].join(''); document.write('<link rel="stylesheet" data-theme-sheet="' + t + '" data-part="theme" href="' + url + '">'); } })();</script>
-  <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = JSON.parse(document.getElementById('theme-sheets').textContent)[t]; if (h && h[1] !== null) document.write('<link rel="stylesheet" data-theme-sheet="'+t+'" data-part="contrast" href="/dist/material/themes/'+t+'-contrast.'+h[1]+'.css">'); })();</script>
+  <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = JSON.parse(document.getElementById('theme-sheets').textContent)[t]; if (h && h[1] !== null) { const url = ['/dist/material/themes/', t, '-contrast', h[1] ? '.' + h[1] : '', '.css'].join(''); document.write('<link rel="stylesheet" data-theme-sheet="' + t + '" data-part="contrast" href="' + url + '">'); } })();</script>
   <script>
     (() => {
       const ids = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
