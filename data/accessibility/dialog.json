@@ -149,14 +149,28 @@
   },
   "display": {
     "points": [
+      "**Contrast:** in the baseline theme, light and dark, the text of its buttons has at least 5.2:1.",
       "**Reduced motion:** with the system's setting, it fades in and out."
-    ]
+    ],
+    "contrast": {
+      "least": 5.2,
+      "part": "first"
+    }
   },
   "app": {
     "text": "Give the dialog a title that says what is asked, and buttons that say what they do.",
     "example": "dialog:\n  title: Delete the album?\n  content: Its 24 photos stay in your library.\n  buttons:\n    - { text: Keep, variant: text }\n    - { text: Delete, variant: text }",
     "points": [
       "Give `ariaLabel` when there is no title."
+    ]
+  },
+  "targets": {
+    "text": "Its buttons are 40px tall and can be pressed over at least 48px.",
+    "least": 48,
+    "figures": [],
+    "parts": [
+      "first",
+      "last"
     ]
   }
 }

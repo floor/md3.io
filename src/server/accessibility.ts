@@ -28,7 +28,8 @@ export interface AccessibilitySpec {
   focus?: { text: string; ring?: { part: string; on?: string; pseudo?: '::before' | '::after'; width: string; offset: string }; figures: AccessibilityFigure[] };
   /** `trees`: the browser's own, from a part, as the page loads or after reaching another part. */
   readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; trees: { name: string; root: string; after?: string; tree: string }[] };
-  targets?: { text: string; least: number; figures: AccessibilityFigure[] };
+  /** What can be pressed: in figures, and `parts` the check reaches and measures (an overlay's, which no figure holds open). */
+  targets?: { text: string; least: number; figures: AccessibilityFigure[]; parts?: string[] };
   /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant. */
   display: { contrast?: { least: number; part: string; on?: string; variants?: string[] }; points: string[] };
   app: { text: string; example?: string; points: string[] };
@@ -51,6 +52,7 @@ export function accessibilityProblems(spec: AccessibilitySpec): string[] {
   for (const [name, part] of Object.entries(spec.parts)) known(part.reach?.from, `parts.${name}`);
   if (!spec.readers.trees.length) problems.push('readers.trees: none');
   for (const tree of spec.readers.trees) { known(tree.root, 'readers.trees'); known(tree.after, 'readers.trees'); }
+  for (const part of spec.targets?.parts ?? []) known(part, 'targets.parts');
   known(spec.focus?.ring?.part, 'focus.ring');
   known(spec.display.contrast?.part, 'display.contrast');
   return problems;
@@ -80,7 +82,7 @@ export function accessibilityMarkdown(slug: string): string {
     ...focus ? ['### Focus', focus.text, ...focus.figures.length ? ['<!-- figure: focus -->'] : []] : [],
     '### Screen readers', readers.text,
     table(['Part', 'Role', 'Name', 'State'], readers.rows.map(({ part, role, name, state }) => [part, `\`${role}\``, name, state])),
-    ...targets ? ['### Touch targets', targets.text, '<!-- figure: targets -->'] : [],
+    ...targets ? ['### Touch targets', targets.text, ...targets.figures.length ? ['<!-- figure: targets -->'] : []] : [],
     '### Display', bullets(display.points),
     '### Your part', app.text, ...app.example ? [`\`\`\`example\n${app.example}\n\`\`\``] : [], bullets(app.points),
     ...issues?.length ? ['### Known gaps', bullets(issues)] : [],

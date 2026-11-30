@@ -123,18 +123,37 @@ try {
         }
       }
       if (spec.targets) {
-        await open();
-        const figure = page.locator('[data-marks="targets"]');
-        await figure.scrollIntoViewIfNeeded();
-        await figure.locator('.marks__size').first().waitFor();
-        await page.waitForTimeout(300);
-        const sizes = await figure.locator('.marks__size').allTextContents();
+        const sizes: string[] = [];
+        if (spec.targets.figures.length) {
+          await open();
+          const figure = page.locator('[data-marks="targets"]');
+          await figure.scrollIntoViewIfNeeded();
+          await figure.locator('.marks__size').first().waitFor();
+          await page.waitForTimeout(300);
+          sizes.push(...await figure.locator('.marks__size').allTextContents());
+        }
+        for (const name of spec.targets.parts ?? []) {
+          await open();
+          await start(name);
+          sizes.push(await part(name).evaluate(control => {
+            const box = control.getBoundingClientRect();
+            const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+            const answers = (px: number, py: number) => {
+              let hit = document.elementFromPoint(px, py);
+              while (hit?.shadowRoot) { const deeper = hit.shadowRoot.elementFromPoint(px, py); if (!deeper || deeper === hit) break; hit = deeper; }
+              return !!hit && (hit === control || control.contains(hit));
+            };
+            const reach = (dx: number, dy: number) => { let far = 0; while (far < 200 && answers(x + dx * (far + 0.5), y + dy * (far + 0.5))) far += 0.5; return far; };
+            return `${Math.round(reach(-1, 0) + reach(1, 0))} × ${Math.round(reach(0, -1) + reach(0, 1))}`;
+          }));
+        }
+        if (process.argv.includes('--ratios')) console.log(`${slug} targets ${sizes.join(', ')}`);
         for (const size of sizes) {
           const [width, height] = size.split(' × ').map(Number);
           expect(Math.min(width!, height!) >= spec.targets.least, at(`a target is ${size}`));
         }
-        const said = spec.targets.figures.reduce((sum, { stops }) => sum + stops, 0);
-        expect(sizes.length === said, at(`${sizes.length} targets are drawn, not ${said}`));
+        const said = spec.targets.figures.reduce((sum, { stops }) => sum + stops, spec.targets.parts?.length ?? 0);
+        expect(sizes.length === said, at(`${sizes.length} targets are measured, not ${said}`));
       }
       if (spec.display.contrast) {
         await open();
@@ -146,6 +165,8 @@ try {
               document.documentElement.dataset.themeMode = mode;
               if (variant) document.querySelector(`${figure} ${element}`)!.setAttribute('variant', variant);
             }, { figure: FIGURE, element, mode, variant });
+            // In an overlay, once it is open: it stays so through the modes and the variants.
+            if (spec.parts[name]!.reach && !(await part(name).first().isVisible().catch(() => false))) await start(name);
             await page.waitForTimeout(500);
             const ratio = await part(name).first().evaluate((control, selector) => {
               const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
