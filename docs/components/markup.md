@@ -6,13 +6,40 @@ status: published
 
 # Markup and sanitizing
 
-Icons and `content` options are markup: the library writes them as HTML. Decide how once, with a policy, when those
-strings can come from users or a content system, or when your page enforces Trusted Types. Text options, such as a
-button's `text`, are never HTML.
+Icons and `content` options are markup: the library writes them as HTML. Text options, such as a button's `text`, are
+never HTML. Most apps have nothing to do:
+
+| Where the markup comes from | What to do |
+|-----------------------------|------------|
+| Your own code: icons you import, templates you wrote | Nothing |
+| A choice a user or a content system makes | [Name your icons](#name-your-icons) |
+| Markup a user or a content system writes | [Set a policy](#set-a-policy) |
+| Any, on a page that enforces Trusted Types | [Set a policy](#set-a-policy) |
+
+## Name your icons
+
+Store a name, not the markup, and look it up among your own icons. No one else's markup reaches the page, so there is
+nothing to sanitize:
+
+```typescript
+import { createButton } from 'material';
+
+const icons = new Map([
+  ['save', '<svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg>'],
+  ['send', '<svg viewBox="0 0 24 24"><path d="M4 4l16 8-16 8z"/></svg>'],
+]);
+
+// From a user or a content system: text only.
+const choice = { icon: 'send', label: 'Send' };
+
+const button = createButton({ text: choice.label, icon: icons.get(choice.icon) ?? '' });
+document.body.append(button.element);
+```
 
 ## Set a policy
 
-`configureHTML` takes any function from markup to markup, such as DOMPurify's:
+When the markup itself comes from someone else, clean it before it is written. `configureHTML` takes a function from
+markup to markup. material does not include a sanitizer: use one that is kept up to date, such as DOMPurify.
 
 ```typescript fragment
 import DOMPurify from 'dompurify';
@@ -20,6 +47,9 @@ import { configureHTML } from 'material';
 
 configureHTML({ sanitize: (html) => DOMPurify.sanitize(html) });
 ```
+
+The browser's own [`setHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML) does not fit here: it
+is safe where it writes, but a policy returns a string that is parsed again, and it is not in every browser.
 
 Under `require-trusted-types-for 'script'` a plain string throws, so return a `TrustedHTML` from a policy your content
 security policy allows:
