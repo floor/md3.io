@@ -1,11 +1,13 @@
 // A figure with a real button that opens the real overlay, over the page (component-properties.ts, `opener`): an
-// Accessibility page's dialog or sheet, which its Overview keeps open in place. Each kind is its own module.
-const kinds: Record<string, () => Promise<{ define: () => void }>> = {
+// Accessibility page's overlay, which its Overview keeps open in place. Each kind is its own module.
+const kinds: Record<string, () => Promise<{ define: (host: HTMLElement) => void }>> = {
   dialog: () => import('./openers/dialog'),
   'bottom-sheet': () => import('./openers/bottom-sheet'),
+  menu: () => import('./openers/menu'),
 };
 
 export async function opener(visual: Element): Promise<void> {
-  const host = visual.querySelector<HTMLElement>('[data-opener]');
-  if (host) (await kinds[host.dataset.opener!]!()).define();
+  for (const host of visual.querySelectorAll<HTMLElement>('[data-opener]')) {
+    (await kinds[host.dataset.opener!]!()).define(host);
+  }
 }

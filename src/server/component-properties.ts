@@ -321,6 +321,11 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   // A real overlay, closed, and the button that opens it (src/client/catalog/opener.ts).
   opener: (slug, { opener, ...settings }) => {
     const { markup, config } = elementOf(slug, settings);
+    if (slug === 'menu') {
+      const trigger = { text: String(opener), variant: 'tonal' };
+      const button = m('button', { variant: trigger.variant }, escape(trigger.text));
+      return { config: { ...config, trigger }, markup: `<div data-opener="${slug}">${button}${markup}</div>` };
+    }
     return { config, markup: `<div data-opener="${slug}">${m('button', { variant: 'tonal', 'data-catalog-open': slug }, String(opener))}${markup}</div>` };
   },
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
