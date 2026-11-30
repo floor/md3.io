@@ -35,7 +35,7 @@ describe('the material playground panel', () => {
     expect(html).toContain('value="group-contrast"');
     expect(html).not.toContain('value="ocean"');
     expect(html).toMatch(/<template id="theme-menu-template"/);
-    const colorMenu = html.match(/<template id="color-menu-template">([\s\S]*?)<\/template>/)![1]!;
+    const colorMenu = html.match(/<template id="color-menu-template"[^>]*>([\s\S]*?)<\/template>/)![1]!;
     const styleMenu = html.match(/<template id="theme-menu-template"[^>]*>([\s\S]*?)<\/template>/)![1]!;
     expect([...colorMenu.matchAll(/value="color:/g)]).toHaveLength(6);
     expect([...styleMenu.matchAll(/value="style:/g)]).toHaveLength(9);

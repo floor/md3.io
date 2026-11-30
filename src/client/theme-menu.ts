@@ -15,15 +15,20 @@ export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>
   const made = template?.content.firstElementChild?.cloneNode(true) as MenuHost | undefined;
   if (!template || !made) return null;
   template.after(made); menus.set(picker, made);
+  // The button is filled while its menu is open, as M3's selected icons.
+  const button = document.querySelector<HTMLElement>(`#${picker}-picker`);
+  const outlined = button?.getAttribute('icon');
+  const fill = (open: boolean) => { const icon = open ? template.dataset.filled : outlined; if (icon) button?.setAttribute('icon', icon); };
   made.addEventListener('open', event => {
     if (event.target !== made) return;
     for (const other of menus.values()) if (other !== made) other.hide();
-    markTheme(document.documentElement.dataset.siteTheme ?? 'baseline'); onOpen(true);
+    markTheme(document.documentElement.dataset.siteTheme ?? 'baseline'); fill(true); onOpen(true);
   });
-  made.addEventListener('close', event => { if (event.target === made) onOpen(false); });
+  made.addEventListener('close', event => { if (event.target === made) { fill(false); onOpen(false); } });
   made.addEventListener('select', event => {
     const [kind, value] = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').split(':');
-    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect({ color: value });
+    // Monochrome has no color: choosing one leaves it.
+    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect({ color: value, ...document.documentElement.dataset.themeStyle === 'monochrome' ? { style: 'baseline' } : {} });
     if (kind === 'style' && THEME_STYLES.some(s => s.id === value)) onSelect({ style: value });
     if (kind === 'contrast' && THEME_CONTRASTS.includes(value as never)) onSelect({ contrast: value as Appearance['contrast'] });
   });
