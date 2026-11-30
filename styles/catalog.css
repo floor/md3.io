@@ -873,6 +873,9 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* An Accessibility page's figures (catalog/marks.ts): what Tab stops at, numbered, and what can be pressed, outlined. */
 .catalog-visual.property-stage.marks { gap: 48px 72px; padding-block: 56px 32px; align-items: flex-end; justify-content: center; }
 [data-accessibility-figure], .marks { margin-bottom: 24px; }
+/* A toolbar in an accessibility figure takes the figure's width: shrunk to fit, its
+   icon buttons' 48px targets overlap and the bar clips them to 44 (measured). */
+[data-accessibility-figure] m-toolbar { width: 100%; }
 /* At their own size: a catalog card's zoom is the card's. */
 .catalog-visual.marks .marks__value * { zoom: 1; }
 .marks__value { grid-template-columns: auto; justify-items: center; gap: 20px; }
