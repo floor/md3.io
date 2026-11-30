@@ -13,6 +13,7 @@ import { resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { THEME_ROLES, argbFromRgba, seedsFromPixels, themeColors, type VariantName } from '../src/shared/theme-engine';
 import { contrastRatio } from '../src/shared/color';
+import { checkedThemeRoles, INHERITED_FIXED_ROLES } from './theme-css-expectations';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -183,14 +184,14 @@ try {
   console.log('Checking /styles/themes/');
   await page.goto(`${base}/styles/themes/`);
   const themeCss = await (await fetch(`${base}/dist/material/themes/orange-baseline.css`)).text();
-  const declared = (css: string, role: string) => [...css.slice(0, css.indexOf('[data-theme-mode=dark]')).matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? baseline.light.get(role);
+  const orangeLightRoles = checkedThemeRoles(themeCss, 'light', INHERITED_FIXED_ROLES);
+  const orangeDarkRoles = checkedThemeRoles(themeCss, 'dark', INHERITED_FIXED_ROLES);
+  const declared = (_css: string, role: string) => orangeLightRoles.get(role) ?? baseline.light.get(role);
   const orangePrimary = declared(themeCss, 'primary')!;
   // mtrl's theme CSS is the light block, the dark block, then the contrast levels' blocks
   // (mtrl 0.10.6), which declare the same roles again: the scheme the card shows by default
   // is what comes before the first of those.
-  const standard = (css: string) => { const contrast = css.indexOf('[data-theme-contrast'); return contrast < 0 ? css : css.slice(0, contrast); };
-  const darkCss = standard(themeCss).slice(themeCss.indexOf('[data-theme-mode=dark]'));
-  const declaredDark = (role: string) => [...darkCss.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? baseline.light.get(role);
+  const declaredDark = (role: string) => orangeDarkRoles.get(role) ?? baseline.light.get(role);
   const orangeDarkPrimary = declaredDark('primary')!;
   assert(orangeDarkPrimary && orangeDarkPrimary !== orangePrimary, 'orange has its own dark primary');
   // The card is in the site's mode: orange's primary for that mode.
@@ -381,11 +382,8 @@ try {
 
   // The axes: the theme select lists themes (seeds), not mtrl's variant themes; the
   // variant and contrast regenerate the scheme from the theme's seed.
-  const roleHex = (css: string, role: string, mode: string) => {
-    const at = css.indexOf('[data-theme-mode=dark]');
-    const part = mode === 'light' ? css.slice(0, at) : standard(css).slice(at);
-    return [...part.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase() ?? baseline.light.get(role);
-  };
+  const roleHex = (css: string, role: string, mode: string, inherited: readonly string[] = []) =>
+    checkedThemeRoles(css, mode, inherited).get(role) ?? baseline.light.get(role);
   const tiles = () => page.locator('.md3-scheme-card [data-role]').evaluateAll(elements => Object.fromEntries(elements.map(element => [(element as HTMLElement).dataset.role!, (element as HTMLElement).dataset.hex!])));
   const pickVariant = async (label: string) => {
     const item = page.locator('.mtrl-menu').getByText(label, { exact: true });
@@ -450,13 +448,14 @@ try {
   await until(() => page.locator('html').getAttribute('data-theme-contrast'), 'standard', 'Standard contrast updates the shared appearance before changing source');
   // Blue's baseline sheet and a variant generated from its documented source seed.
   const blueCss = await (await fetch(`${base}/dist/material/themes/blue-baseline.css`)).text();
+  for (const mode of ['light', 'dark']) checkedThemeRoles(blueCss, mode, INHERITED_FIXED_ROLES);
   await pickTheme('Blue');
   await until(() => variantSelect.locator('input').inputValue(), 'Tonal Spot', 'Blue opens on its baseline style');
   const original = await tiles();
   // Every role blue.css declares; the rest it inherits from mtrl's baseline, as the page does.
-  const declaredRoles = THEME_ROLES.filter(role => original[role] !== undefined && roleHex(blueCss, role, mode) !== undefined);
+  const declaredRoles = THEME_ROLES.filter(role => original[role] !== undefined && roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES) !== undefined);
   assert(declaredRoles.length >= 25, `blue.css declares its own roles: ${declaredRoles.length}`);
-  for (const role of declaredRoles) assert(original[role] === roleHex(blueCss, role, mode), `Blue Baseline ${role}: ${original[role]}, blue.css has ${roleHex(blueCss, role, mode)}`);
+  for (const role of declaredRoles) assert(original[role] === roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES), `Blue Baseline ${role}: ${original[role]}, blue.css has ${roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES)}`);
   const blueSeed = '#0061a4';
   assert((await variantSelect.textContent())?.includes(`Seed ${blueSeed}`), 'The variant select says where the variants come from');
   await pickVariant('Vibrant');
