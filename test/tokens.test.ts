@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { themes } from '../src/shared/button';
 import { contrastRatio, pairOf } from '../src/shared/color';
-import { allRoles, baseline, baselineFrom, colorGroups, parseCss, parseDeclarations, scopedTokens, themeTokens, TYPE_ROLES, typescale } from '../src/server/tokens';
+import { allRoles, baseline, baselineFrom, colorGroups, parseCss, parseDeclarations, scopedTokens, themeTokens, themeColors, TYPE_ROLES, typescale } from '../src/server/tokens';
 
 const baseCss = readFileSync(resolve(import.meta.dir, '../node_modules/material/dist/styles/base.css'), 'utf8');
 const CORE_ROLES = ['primary', 'on-primary', 'primary-container', 'on-primary-container', 'secondary', 'on-secondary', 'tertiary', 'on-tertiary', 'error', 'on-error', 'surface', 'on-surface', 'on-surface-variant', 'outline', 'outline-variant', 'inverse-surface', 'inverse-on-surface', 'inverse-primary'];
@@ -40,6 +40,8 @@ describe('mtrl tokens', () => {
   test('a role a theme leaves out is inherited and marked so', () => {
     // The public applyScheme API leaves fixed roles alone: these inherit base.css
     // in the generated sheets and in copied code.
+    const ocean = themeColors('ocean');
+    expect(ocean.dark['primary-fixed']).toEqual({ value: ocean.light['primary-fixed']!.value, inherited: true, from: 'ocean light' });
     const blue = themeTokens['blue-baseline']!;
     expect(blue.dark['primary-fixed']).toEqual({ value: blue.light['primary-fixed']!.value, inherited: true, from: 'baseline' });
   });

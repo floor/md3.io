@@ -67,14 +67,14 @@ export function baselineFrom(css: string): Record<Mode, Map<string, string>> {
 /** Baseline light (`:root`) and dark (`.dark-theme`) from base.css. */
 export const baseline: Record<Mode, Map<string, string>> = baselineFrom(baseCss);
 
-function themeColors(theme: string, contrast = 'standard'): ThemeColors {
+export function themeColors(theme: string, contrast = 'standard'): ThemeColors {
   const file = `dist/themes/${theme}.css`;
   const generated = resolve(root, 'dist/material/themes', `${theme}.css`);
   const main = existsSync(generated) ? readFileSync(generated, 'utf8') : existsSync(resolve(mtrlDir, file)) ? read(file) : '';
   const contrastFile = resolve(root, 'dist/material/themes', `${theme}-contrast.css`);
   const extra = existsSync(contrastFile) ? readFileSync(contrastFile, 'utf8') : '';
   const light = new Map(Object.entries(sheetPalette(main, extra, theme, 'light', contrast)));
-  const dark = new Map(Object.entries(sheetPalette(main, extra, theme, 'dark', contrast)));
+  const dark = new Map(Object.entries(sheetPalette(main, extra, theme, 'dark', contrast, true)));
   const scheme = (own: Map<string, string>, fallbacks: [string, Map<string, string>][]): ColorScheme => {
     const result: ColorScheme = {};
     const names = new Set([...fallbacks.flatMap(([, roles]) => [...roles.keys()]), ...own.keys()]);
