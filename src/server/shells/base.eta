@@ -43,6 +43,7 @@
        No contrast.css on a site page. */%>
   <%~ include('theme-sheets-template', { themeSheets: it.themeSheets }) %>
   <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = (JSON.parse(document.getElementById('theme-sheets').textContent) || {})[t]; if (h) { const url = ['/dist/material/themes/', t, '', h[0] ? '.' + h[0] : '', '.css'].join(''); document.write('<link rel="stylesheet" data-theme-sheet="' + t + '" data-part="theme" href="' + url + '">'); } })();</script>
+  <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = JSON.parse(document.getElementById('theme-sheets').textContent)[t]; if (h && h[1] !== null) document.write('<link rel="stylesheet" data-theme-sheet="'+t+'" data-part="contrast" href="/dist/material/themes/'+t+'-contrast.'+h[1]+'.css">'); })();</script>
   <script>
     (() => {
       const ids = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
@@ -68,7 +69,7 @@
     <div class="site-primary-rail" id="site-primary-rail">
       <%~ it.primaryRail %>
       <script type="application/json" id="site-rail-sections"><%~ it.railSections %></script>
-      <div class="header__themes <%= it.headerScope %>"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script><%~ it.themeButton %><%~ it.themeMenu %><%~ it.modeButton %></div>
+      <div class="header__themes <%= it.headerScope %>"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; s.dataset.themeContrast = r.dataset.themeContrast; })(document.currentScript.parentElement);</script><%~ it.themeButton %><%~ it.themeMenu %><%~ it.modeButton %></div>
       <script>if (matchMedia('(width < 600px)').matches) document.querySelector('.header__actions').append(document.querySelector('.header__themes'));</script>
     </div>
     <div class="layout-main">

@@ -69,7 +69,7 @@ const icon = (name: string): string => {
 // at <html data-theme>, the default palette needs its sheet like any other.
 const sheetHash = (path: string) => assetManifest[path]?.match(/\.([a-f0-9]{10})\.css$/)?.[1] ?? '';
 const themeSheets = JSON.stringify(Object.fromEntries(themes
-  .map(theme => [theme, [sheetHash(`/dist/material/themes/${theme}.css`), null]])))
+  .map(theme => [theme, [sheetHash(`/dist/material/themes/${theme}.css`), resolveTheme(theme).color === 'purple' ? sheetHash(`/dist/material/themes/${theme}-contrast.css`) : null]])))
   .replaceAll('<', '\\u003c');
 // The header's Themes control, material's own: an icon button server-rendered on every
 // page (styled before any script, from the shared element sheets it links), and the
@@ -96,7 +96,7 @@ const searchButton = renderElement('m-button', { id: 'search-trigger', class: 'h
 // The site header, material's app bar. The logo is a link in the leading slot, so the bar's empty
 // headline is not a heading: each page keeps its own single h1 (site.ts repeats this after an upgrade).
 const headerLogo = '<a slot="leading" class="header__logo" href="/" aria-label="material, home"><img class="header__mark" src="/assets/brand/mark.svg" width="20" height="20" alt="" aria-hidden="true">material</a>';
-const headerScopeScript = '<script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || \'baseline\'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>';
+const headerScopeScript = '<script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || \'baseline\'; s.dataset.themeMode = r.dataset.themeMode;s.dataset.themeContrast = r.dataset.themeContrast; })(document.currentScript.parentElement);</script>';
 // A phone has no rail: this opens the section's list in the modal drawer (site-navigation.ts).
 const sectionMenuButton = renderElement('m-icon-button', { id: 'site-section-open', 'aria-label': 'Open section navigation', icon: readFileSync(resolve(import.meta.dir, 'icons/menu.svg'), 'utf8').trim() }, '', renderStyles)
   .replace('<button ', '<button aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" ');

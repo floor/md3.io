@@ -73,7 +73,7 @@ function readOptional(file: string): string | undefined {
 
 export function originFor(name: string, directory = themeDirectory): ColorSpec | undefined {
   const choice = themeChoices.find(c => c.theme === name);
-  if (choice?.variant) return { source: choice.seed, variant: choice.variant, contrast: 0 };
+  if (choice?.color !== 'purple' && choice?.variant) return { source: choice.seed, variant: choice.variant, contrast: 0 };
   // These themes' colours are set by hand, even if incidental metadata is present.
   if (HAND_KEPT.has(name)) return undefined;
   try {

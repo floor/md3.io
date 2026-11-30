@@ -48,7 +48,7 @@ describe('theme state', () => {
     expect(css).toContain("createSchemeByName('#0061a4', { variant: 'tonal-spot', mode: 'dark', contrast: 0 })");
     expect(css).toContain('<html data-theme="blue-baseline" data-theme-mode="dark" data-theme-contrast="standard">');
     expect(css).toContain('  /* Shape */\n  --mtrl-sys-shape-corner-small: 4px;');
-    expect(toCss(defaultState(), base)).not.toContain('material/themes/');
+    expect(toCss(defaultState(), base)).toContain("import 'material/themes/baseline';");
   });
   test('the colour theme files are CSS and JSON only: SCSS is gone', () => {
     expect(Object.keys(themeState).filter(key => key.startsWith('colorTheme'))).toEqual(['colorThemeCss', 'colorThemeJson']);

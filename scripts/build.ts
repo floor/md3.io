@@ -30,7 +30,7 @@ for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'styl
 const mtrlDist = resolve(dirname(realpathSync(resolve(root, 'node_modules/material/package.json'))), 'dist');
 await cp(resolve(mtrlDist, 'styles'), resolve(outdir, 'material/styles'), { recursive: true });
 await cp(resolve(mtrlDist, 'themes'), resolve(outdir, 'material/themes'), { recursive: true });
-for (const choice of themeChoices) await writeFile(resolve(outdir, 'material/themes', `${choice.theme}.css`), choiceSheet(choice));
+for (const choice of themeChoices.filter(c => c.color !== 'purple')) await writeFile(resolve(outdir, 'material/themes', `${choice.theme}.css`), choiceSheet(choice));
 // material-addons' light-DOM styles are that package's one stylesheet; an example frame
 // using an addons component links it (server.ts's addonsStylesheet).
 await mkdir(resolve(outdir, 'material-addons'), { recursive: true });

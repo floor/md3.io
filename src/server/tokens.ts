@@ -11,6 +11,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root } from './content';
 import { themes } from '../shared/button';
+import { sheetPalette } from './theme-palette';
 import { pairOf } from '../shared/color';
 import type { ThemeBase } from '../shared/theme-state';
 
@@ -69,10 +70,11 @@ export const baseline: Record<Mode, Map<string, string>> = baselineFrom(baseCss)
 function themeColors(theme: string, contrast = 'standard'): ThemeColors {
   const file = `dist/themes/${theme}.css`;
   const generated = resolve(root, 'dist/material/themes', `${theme}.css`);
-  const blocks = existsSync(generated) ? parseCss(readFileSync(generated, 'utf8')) : existsSync(resolve(mtrlDir, file)) ? parseCss(read(file)) : [];
-  const block = (dark: boolean) => contrast === 'standard' ? findBlock(blocks, `[data-theme=${theme}]${dark ? '[data-theme-mode=dark]' : ''}`) : blocks.find(b => b.path.at(-1)?.startsWith(`[data-theme=${theme}]${dark ? '[data-theme-mode=dark]' : ''}[data-theme-contrast=${contrast}]`));
-  const light = colorRoles(block(false));
-  const dark = colorRoles(block(true));
+  const main = existsSync(generated) ? readFileSync(generated, 'utf8') : existsSync(resolve(mtrlDir, file)) ? read(file) : '';
+  const contrastFile = resolve(root, 'dist/material/themes', `${theme}-contrast.css`);
+  const extra = existsSync(contrastFile) ? readFileSync(contrastFile, 'utf8') : '';
+  const light = new Map(Object.entries(sheetPalette(main, extra, theme, 'light', contrast)));
+  const dark = new Map(Object.entries(sheetPalette(main, extra, theme, 'dark', contrast)));
   const scheme = (own: Map<string, string>, fallbacks: [string, Map<string, string>][]): ColorScheme => {
     const result: ColorScheme = {};
     const names = new Set([...fallbacks.flatMap(([, roles]) => [...roles.keys()]), ...own.keys()]);

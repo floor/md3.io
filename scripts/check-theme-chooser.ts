@@ -12,6 +12,11 @@ await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(h => parseInt(h, 16)).join(', ')})`;
 try {
+  for (const style of THEME_STYLES) for (const suffix of ['', '-contrast']) {
+    const path = `/dist/material/themes/${style.id}${suffix}.css`;
+    assert.equal(await (await fetch(base + path)).text(), await Bun.file(`node_modules/material/dist/themes/${style.id}${suffix}.css`).text(), `served purple sheet ${style.id}${suffix}`);
+  }
+  console.log('Served purple: 18/18 main and contrast sheets byte-for-byte identical to material.');
   let paints = 0;
   if (!process.env.SKIP_FIRST_PAINT) for (const [index, name] of [...THEME_STYLES.map(s => s.id), ...Object.keys(LEGACY_THEME_COLORS)].entries()) for (const linked of [false, true]) {
     const mode = index % 2 ? 'dark' : 'light';
@@ -80,6 +85,14 @@ try {
     await page.locator('m-menu[anchor="theme-picker"] [role="menuitem"]').first().waitFor({ state: 'visible' });
     await page.waitForTimeout(900);
     await page.screenshot({ path: `${output}/menu-${mode}-${width}.png` });
+    for (const group of ['Color', 'Style', 'Contrast']) {
+      await page.locator(`m-menu[anchor="theme-picker"] [data-id="group-${group.toLowerCase()}"]`).click();
+      await page.getByRole('menu', { name: group, exact: true }).waitFor({ state: 'visible' });
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: `${output}/menu-${group.toLowerCase()}-${mode}-${width}.png` });
+      await page.keyboard.press('ArrowLeft');
+      await page.getByRole('menu', { name: group, exact: true }).waitFor({ state: 'hidden' });
+    }
     await page.keyboard.press('Escape');
   }
   for (const name of ['blue-baseline', 'green-vibrant', 'orange-content']) {
@@ -100,8 +113,11 @@ try {
     await Promise.all(Object.entries(map).map(([name, hash]) => new Promise<void>((resolve, reject) => {
       const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = `/dist/material/themes/${name}.${(hash as string[])[0]}.css`;
       link.onload = () => resolve(); link.onerror = () => reject(new Error(link.href)); document.head.append(link);
+      const contrastHash = (hash as (string | null)[])[1];
+      if (contrastHash) { const extra = document.createElement('link'); extra.rel = 'stylesheet'; extra.href = `/dist/material/themes/${name}-contrast.${contrastHash}.css`; document.head.append(extra); }
     })));
   });
+  await probe.waitForFunction(() => [...document.querySelectorAll<HTMLLinkElement>('link[rel=stylesheet]')].every(link => !!link.sheet));
   let measured = 0, worst = { ratio: 21, at: '' };
   for (const choice of themeChoices) for (const mode of ['light', 'dark'] as const) for (const contrast of THEME_CONTRASTS) {
     const palette = choicePalette(choice, mode, contrast);
@@ -109,9 +125,9 @@ try {
       const root = document.documentElement;
       root.dataset.theme = theme; root.dataset.themeMode = mode; root.dataset.themeContrast = contrast;
       const scope = document.body.appendChild(document.createElement('div'));
-      scope.dataset.theme = theme; scope.dataset.themeMode = mode;
+      scope.dataset.theme = theme; scope.dataset.themeMode = mode; scope.dataset.themeContrast = contrast;
       const roles = ['primary', 'secondary', 'tertiary'].flatMap(n => [n+'-container', 'on-'+n+'-container']);
-      const read = (el: Element) => Object.fromEntries(roles.map(role => [role, getComputedStyle(el).getPropertyValue('--mtrl-sys-color-'+role).trim()]));
+      const read = (el: Element) => Object.fromEntries(roles.map(role => [role, getComputedStyle(el).getPropertyValue('--mtrl-sys-color-'+role).trim().toLowerCase()]));
       const result = [read(root), read(scope)]; scope.remove(); return result;
     }, { theme: choice.theme, mode, contrast });
     for (const roles of measuredRoles) for (const name of ['primary', 'secondary', 'tertiary']) {
@@ -126,5 +142,5 @@ try {
   }
   await probeContext.close();
   console.log(`Rendered container contrast: ${measured} pairs (root and nested scope); worst ${worst.ratio.toFixed(6)}:1 (${worst.at}).`);
-  console.log('Theme chooser: keyboard, names, current choices, disabled styles, six framework code tabs and seven captures pass.');
+  console.log('Theme chooser: keyboard, names, current choices, disabled styles, six framework code tabs and nineteen captures pass.');
 } finally { await browser.close(); server.stop(true); }

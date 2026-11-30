@@ -3,7 +3,7 @@ export interface ThemeCodeContext { theme?: string; mode?: string; contrast?: st
 /** Standalone example code: every generated style uses material's public seed API. */
 export function themeImports(context: ThemeCodeContext): string {
   const choice = resolveTheme(context.theme);
-  return choice.style === 'rainbow' || choice.style === 'fruit-salad'
+  return choice.color === 'purple'
     ? `import 'material/themes/${choice.style}';\n${context.contrast && context.contrast !== 'standard' ? `import 'material/themes/${choice.style}-contrast';\n` : ''}`
     : "import { createSchemeByName } from 'material/theme/variants';\nimport { applyScheme } from 'material/theme';\n";
 }
@@ -13,7 +13,7 @@ export function themeSetup(context: ThemeCodeContext): string {
   const contrast = normalizeContrast(choice.contrast);
   const attrs = `document.documentElement.dataset.theme = '${choice.theme}';\ndocument.documentElement.dataset.themeMode = '${mode}';\ndocument.documentElement.dataset.themeContrast = '${contrast}';\n`;
   const variant = THEME_STYLES.find(s => s.id === choice.style)!.variant;
-  if (!variant) return attrs;
+  if (choice.color === 'purple' || !variant) return attrs;
   const seed = THEME_COLORS.find(c => c.id === choice.color)!.seed;
   return attrs + `applyScheme(createSchemeByName('${seed}', { variant: '${variant}', mode: '${mode}', contrast: ${contrast === 'high' ? 1 : contrast === 'medium' ? 0.5 : 0} }));\n`;
 }

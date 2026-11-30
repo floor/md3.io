@@ -118,7 +118,7 @@ registerPage('playground', (content, life) => {
     themeInput.value = theme;
     modeInput.value = mode;
     document.documentElement.dataset.previewMode = mode;
-    for (const scope of panelScopes) scope.dataset.themeMode = mode;
+    for (const scope of panelScopes) { scope.dataset.themeMode = mode; scope.dataset.themeContrast = contrast; }
     applyTheme(document, theme, panelScopes);
   }
   applyAppearance(document.documentElement.dataset.siteTheme ?? 'baseline', document.documentElement.dataset.themeMode === 'dark' ? 'dark' : 'light');

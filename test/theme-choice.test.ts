@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
 import { themeChoices, themeNames, resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeBootScript } from '../src/shared/theme-choice';
 import { choicePalette, choiceSheet } from '../scripts/theme-chooser-sheets';
@@ -9,6 +10,12 @@ import { elementMeta } from '../src/server/elements-meta';
 import { frameworkCode } from '../src/shared/frameworks';
 
 describe('color, style and contrast', () => {
+  test('purple uses shipped sheets byte for byte, including each contrast sheet', () => {
+    for (const style of THEME_STYLES) for (const suffix of ['', '-contrast']) {
+      const file = `${style.id}${suffix}.css`;
+      expect(readFileSync(`dist/material/themes/${file}`, 'utf8'), file).toBe(readFileSync(`node_modules/material/dist/themes/${file}`, 'utf8'));
+    }
+  });
   test('44 supported choices, purple-only special styles, no retired menu names', () => {
     expect(themeNames).toHaveLength(44);
     expect(new Set(themeNames).size).toBe(44);
@@ -50,9 +57,9 @@ describe('color, style and contrast', () => {
     let count = 0, worst = { ratio: 21, at: '' };
     for (const choice of themeChoices) for (const mode of ['light', 'dark'] as const) for (const contrast of THEME_CONTRASTS) {
       const palette = choicePalette(choice, mode, contrast);
-      const sheet = choiceSheet(choice);
+      const sheet = choice.color === 'purple' ? readFileSync(`node_modules/material/dist/themes/${choice.theme}.css`, 'utf8') + readFileSync(`node_modules/material/dist/themes/${choice.theme}-contrast.css`, 'utf8') : choiceSheet(choice);
       expect(Object.keys(palette).length).toBeGreaterThanOrEqual(40);
-      for (const [role, value] of Object.entries(palette)) expect(sheet).toContain(`--mtrl-sys-color-${role}:${value}`);
+      for (const [role, value] of Object.entries(palette)) expect(sheet.replaceAll(': ', ':').toLowerCase()).toContain(`--mtrl-sys-color-${role}:${value}`);
       for (const name of ['primary', 'secondary', 'tertiary']) {
         const ratio = contrastRatio(palette[name+'-container']!, palette['on-'+name+'-container']!)!;
         expect(ratio, `${choice.theme}/${mode}/${contrast}/${name}`).toBeGreaterThanOrEqual(4.5);

@@ -216,15 +216,15 @@ export const withMode = (config: ResolvedPlaygroundConfig) => <T extends Parts>(
   const button = component.tools.mode;
   const getMode = (): BlockMode => (block.dataset.themeMode as BlockMode | undefined) ?? pageMode();
   const show = () => {
-    if (block.dataset.themeMode) block.dataset.theme = pageTheme();
+    if (block.dataset.themeMode) { block.dataset.theme = pageTheme(); block.dataset.themeContrast = appearance.contrast?.() ?? 'standard'; }
     if (!button) return;
     const dark = getMode() === 'dark';
     button.icon.setIcon(dark ? config.icons.light : config.icons.dark);
     button.element.setAttribute('aria-label', `Show this block in ${dark ? 'light' : 'dark'} mode`);
   };
   const setMode = (mode: BlockMode | null) => {
-    if (!mode || mode === pageMode()) { delete block.dataset.themeMode; delete block.dataset.theme; }
-    else { block.dataset.themeMode = mode; block.dataset.theme = pageTheme(); }
+    if (!mode || mode === pageMode()) { delete block.dataset.themeMode; delete block.dataset.theme; delete block.dataset.themeContrast; }
+    else { block.dataset.themeMode = mode; block.dataset.theme = pageTheme(); block.dataset.themeContrast = appearance.contrast?.() ?? 'standard'; }
     show();
     component.emit?.('mode', { mode: block.dataset.themeMode ? mode : null });
   };
@@ -321,7 +321,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     if (Math.abs(from - to) > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) motion = block.animate({ height: [`${from}px`, `${to}px`] }, HEIGHT_MOTION);
     if (shown && block.dataset.themeMode) {
       block.dataset.ownMode = block.dataset.themeMode;
-      delete block.dataset.themeMode; delete block.dataset.theme;
+      delete block.dataset.themeMode; delete block.dataset.theme; delete block.dataset.themeContrast;
     } else if (!shown && block.dataset.ownMode) {
       block.dataset.themeMode = block.dataset.ownMode; block.dataset.theme = appearance.theme();
       delete block.dataset.ownMode;
