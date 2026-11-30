@@ -1,34 +1,49 @@
 // What an Accessibility page says (data/accessibility/*.json), checked on the page itself: its keys pressed, the tree
 // the browser gives assistive technology, the focus ring, what can be pressed, and the contrast. `--all` runs it in
-// Firefox and WebKit too.
+// Firefox and WebKit too; component names run those pages alone.
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { chromium, firefox, webkit, type Page } from 'playwright';
+import { chromium, firefox, webkit, type Locator, type Page } from 'playwright';
 import { handleRequest } from '../server';
-import { accessibilitySpec } from '../src/server/accessibility';
+import { accessibilityProblems, accessibilitySpec, type AccessibilityState } from '../src/server/accessibility';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const engines = process.argv.includes('--all') ? [chromium, firefox, webkit] : [chromium];
-const slugs = readdirSync(resolve(import.meta.dir, '../data/accessibility')).map(name => name.replace(/\.json$/, ''));
+const asked = process.argv.slice(2).filter(argument => !argument.startsWith('--'));
+const slugs = readdirSync(resolve(import.meta.dir, '../data/accessibility')).map(name => name.replace(/\.json$/, '')).filter(slug => !asked.length || asked.includes(slug));
 const failures: string[] = [];
 let checked = 0;
 const expect = (ok: boolean, message: string) => { checked += 1; if (!ok) failures.push(message); };
 const FIGURE = '[data-accessibility-figure]';
+const ROLES: Record<string, string> = { button: 'button', a: 'link', select: 'combobox', textarea: 'textbox', input: 'textbox' };
 
-/** The focused control, through shadow roots: its role and its name. */
-const focused = (page: Page) => page.evaluate(() => {
+/** The focused control, through shadow roots, as a failure's message names it. */
+const focused = (page: Page) => page.evaluate(roles => {
   let node = document.activeElement;
   while (node?.shadowRoot?.activeElement) node = node.shadowRoot.activeElement;
-  return node ? { role: node.getAttribute('role') ?? node.localName, name: node.getAttribute('aria-label') ?? node.textContent!.trim() } : null;
+  return node ? `${node.getAttribute('role') ?? roles[node.localName] ?? node.localName} "${node.getAttribute('aria-label') ?? node.textContent!.trim().slice(0, 40)}"` : 'nothing';
+}, ROLES);
+/** Whether a part has the focus, itself or as the option its control points at. */
+const hasFocus = async (part: Locator) => await part.count() === 1 && part.evaluate(element => {
+  let node = document.activeElement;
+  while (node?.shadowRoot?.activeElement) node = node.shadowRoot.activeElement;
+  return node === element || (!!element.id && node?.getAttribute('aria-activedescendant') === element.id);
 });
+/** An attribute, or a property as text (`value`, `checked`). */
+const stateOf = (part: Locator, name: string) => part.evaluate((element, key) => key in element && !key.startsWith('aria-') ? String((element as unknown as Record<string, unknown>)[key]) : element.getAttribute(key), name);
 
 try {
-  for (const engine of engines) {
+  for (const slug of slugs) {
+    const spec = accessibilitySpec(slug);
+    for (const problem of spec ? accessibilityProblems(spec) : ['no such file']) failures.push(`data/accessibility/${slug}.json: ${problem}`);
+  }
+  for (const engine of failures.length ? [] : engines) {
     const browser = await engine.launch();
     // WebKit's Tab stops at every control with the system's setting only; Alt+Tab always does.
-    const key = (name: string) => engine === webkit && name === 'Tab' ? 'Alt+Tab' : name;
+    const key = (name: string) => engine === webkit ? name.replace(/(^|\+)Tab$/, '$1Alt+Tab') : name;
     for (const slug of slugs) {
       const spec = accessibilitySpec(slug)!;
+      const element = spec.element ?? `m-${slug}`;
       const at = (what: string) => `${engine.name()} ${slug}: ${what}`;
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
       const page = await context.newPage();
@@ -39,100 +54,116 @@ try {
         await page.locator(FIGURE).scrollIntoViewIfNeeded();
         await page.waitForTimeout(300);
       };
-      const part = (name: string) => page.locator(FIGURE).getByRole(spec.parts[name]!.role as 'button', { name: spec.parts[name]!.name, exact: true });
-      const is = async (name: string) => { const now = await focused(page); return now?.role === spec.parts[name]!.role && now.name === spec.parts[name]!.name; };
-      /** Puts the focus on a part as a reader would: a closed menu's item through the button that opens it. */
+      // An open dialog or menu may be in the top layer, outside the figure: such a part says `"in": "page"`.
+      const part = (name: string) => {
+        const { role, name: label, in: place } = spec.parts[name]!;
+        return (place === 'page' ? page.locator('body') : page.locator(FIGURE)).getByRole(role as 'button', { name: label, exact: true });
+      };
+      const press = async (keys: readonly string[]) => { for (const name of keys) { await page.keyboard.press(key(name)); await page.waitForTimeout(150); } };
+      /** Puts the focus on a part as a reader would: from where its `reach` starts, with its keys. */
       const start = async (name: string) => {
-        await page.keyboard.press('Escape');
-        if (spec.parts[name]!.role !== 'menuitem') { await part(name).focus(); return; }
-        await part('trailing').focus();
-        await page.keyboard.press('Enter');
+        const { reach } = spec.parts[name]!;
+        if (!reach) { await part(name).focus(); return; }
+        await part(reach.from).focus();
+        await press(reach.press);
         await part(name).waitFor();
         await page.waitForTimeout(150);
       };
-
-      await open();
-      // From the component's own root: a snapshot of the host also lists its light children's text, which the browser's tree has not.
-      const tree = async () => (await page.locator(`${FIGURE} m-${slug}`).getByRole(spec.readers.root as 'group').first().ariaSnapshot()).trim();
-      expect((await tree()) === spec.readers.closed, at(`its tree is\n${await tree()}\nand not\n${spec.readers.closed}`));
+      const stateIs = async ({ part: name, of, is }: AccessibilityState, what: string) => {
+        const now = await stateOf(part(name), of);
+        expect(now === is, at(`${what}: ${name}'s ${of} is ${now}, not ${is}`));
+      };
+      for (const { name, root, after, tree: said } of spec.readers.trees) {
+        await open();
+        if (after) await start(after);
+        // From a part of the component: a snapshot of its host also lists the host's light text, which the browser's tree has not.
+        const tree = (await part(root).first().ariaSnapshot()).trim();
+        expect(tree === said, at(`its ${name} is\n${tree}\nand not\n${said}`));
+      }
       for (const row of spec.keyboard.rows) {
         for (const check of row.checks) {
           const what = `${row.on}: ${check.press.join(', ')}`;
+          // Each from the page as it loads: a check leaves no state to the next.
+          await open();
           await start(check.from);
-          expect(await is(check.from), at(`${what}: the focus does not start on ${check.from}: ${JSON.stringify(await focused(page))}`));
-          await page.evaluate(({ figure, slug, event }) => {
+          expect(await hasFocus(part(check.from)), at(`${what}: the focus starts on ${await focused(page)}, not ${check.from}`));
+          if (check.event) await page.evaluate(({ figure, element, event }) => {
             const seen = window as unknown as { seen: number };
             seen.seen = 0;
-            if (event) document.querySelector(`${figure} m-${slug}`)!.addEventListener(event, () => { seen.seen += 1; }, { once: true });
-          }, { figure: FIGURE, slug, event: check.event });
-          for (const press of check.press) { await page.keyboard.press(key(press)); await page.waitForTimeout(150); }
-          if (check.event) expect(await page.evaluate(() => (window as unknown as { seen: number }).seen) === 1, at(`${what}: no ${check.event}`));
-          if (check.focus) expect(await is(check.focus), at(`${what}: the focus is on ${JSON.stringify(await focused(page))}, not ${check.focus}`));
+            for (const host of document.querySelectorAll(`${figure} ${element}`)) host.addEventListener(event, () => { seen.seen += 1; }, { once: true });
+          }, { figure: FIGURE, element, event: check.event });
+          await press(check.press);
+          if (check.event) expect(await page.evaluate(() => (window as unknown as { seen: number }).seen) >= 1, at(`${what}: no ${check.event}`));
+          if (check.focus) expect(await hasFocus(part(check.focus)), at(`${what}: the focus is on ${await focused(page)}, not ${check.focus}`));
+          if (check.gone) expect(!(await part(check.gone).isVisible().catch(() => false)), at(`${what}: ${check.gone} is still there`));
+          for (const state of check.states ?? []) await stateIs(state, what);
         }
       }
-      if (spec.readers.open) {
-        await start('first');
-        expect((await tree()) === spec.readers.open, at(`its open tree is\n${await tree()}\nand not\n${spec.readers.open}`));
-        await page.keyboard.press('Escape');
-      }
       if (spec.focus) {
-        await start('leading');
-        // A key, so the browser shows the ring.
-        await page.keyboard.press('Shift');
-        const ring = await page.evaluate(() => {
-          let node = document.activeElement!;
-          while (node.shadowRoot?.activeElement) node = node.shadowRoot.activeElement;
-          const style = getComputedStyle(node);
-          return { width: style.outlineWidth, offset: style.outlineOffset };
-        });
-        expect(JSON.stringify(ring) === JSON.stringify(spec.focus.ring), at(`the ring is ${JSON.stringify(ring)}`));
-        const numbers = page.locator('[data-marks="focus"] .marks__number');
-        await page.locator('[data-marks="focus"]').scrollIntoViewIfNeeded();
-        await numbers.first().waitFor();
-        expect((await numbers.allTextContents()).join() === spec.focus.figures.map(() => '1,2').join(), at(`the focus figure's numbers: ${await numbers.allTextContents()}`));
+        await open();
+        if (spec.focus.ring) {
+          const { part: name, on, pseudo, width, offset } = spec.focus.ring;
+          await start(name);
+          // A key, so the browser shows the ring.
+          await page.keyboard.press('Shift');
+          await page.waitForTimeout(300);
+          const ring = await part(name).evaluate((control, [selector, pseudo]) => {
+            const style = getComputedStyle(selector ? (control.getRootNode() as ParentNode).querySelector(selector)! : control, pseudo);
+            return `${style.outlineStyle} ${style.outlineWidth} ${style.outlineOffset}`;
+          }, [on ?? '', pseudo]);
+          expect(ring === `solid ${width} ${offset}`, at(`the ring is ${ring}, not solid ${width} ${offset}`));
+        }
+        if (spec.focus.figures.length) {
+          const figure = page.locator('[data-marks="focus"]');
+          await figure.scrollIntoViewIfNeeded();
+          await figure.locator('.marks__number').first().waitFor();
+          const numbers = (await figure.locator('.marks__number').allTextContents()).join();
+          const said = spec.focus.figures.flatMap(({ stops }) => Array.from({ length: stops }, (_, index) => index + 1)).join();
+          expect(numbers === said, at(`the focus figure's numbers are ${numbers}, not ${said}`));
+        }
       }
       if (spec.targets) {
+        await open();
         const figure = page.locator('[data-marks="targets"]');
         await figure.scrollIntoViewIfNeeded();
-        const sizes = figure.locator('.marks__size');
-        await sizes.first().waitFor();
-        for (const size of await sizes.allTextContents()) {
+        await figure.locator('.marks__size').first().waitFor();
+        await page.waitForTimeout(300);
+        const sizes = await figure.locator('.marks__size').allTextContents();
+        for (const size of sizes) {
           const [width, height] = size.split(' × ').map(Number);
           expect(Math.min(width!, height!) >= spec.targets.least, at(`a target is ${size}`));
         }
-        expect((await sizes.count()) === spec.targets.figures.length * 2, at(`${await sizes.count()} targets are drawn`));
+        const said = spec.targets.figures.reduce((sum, { stops }) => sum + stops, 0);
+        expect(sizes.length === said, at(`${sizes.length} targets are drawn, not ${said}`));
       }
       if (spec.display.contrast) {
+        await open();
+        const { least, part: name, on, variants } = spec.display.contrast;
         for (const mode of ['light', 'dark']) {
-          for (const variant of spec.display.contrast.variants) {
-            const ratio = await page.evaluate(async ({ figure, slug, mode, variant }) => {
+          for (const variant of variants ?? ['']) {
+            await page.evaluate(({ figure, element, mode, variant }) => {
               document.documentElement.dataset.theme = 'baseline';
               document.documentElement.dataset.themeMode = mode;
-              const host = document.querySelector<HTMLElement>(`${figure} m-${slug}`)!;
-              host.setAttribute('variant', variant);
-              await new Promise(done => setTimeout(done, 400));
-              // Any color the browser computes (color(srgb …), oklab(…)) as what it paints.
-              const numbers = (text: string) => {
-                const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
-                paint.fillStyle = text;
-                paint.fillRect(0, 0, 1, 1);
-                return [...paint.getImageData(0, 0, 1, 1).data];
-              };
-              const light = (color: number[]) => {
-                const [r, g, b] = color.slice(0, 3).map(value => { const part = value / 255; return part <= 0.03928 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4; });
+              if (variant) document.querySelector(`${figure} ${element}`)!.setAttribute('variant', variant);
+            }, { figure: FIGURE, element, mode, variant });
+            await page.waitForTimeout(500);
+            const ratio = await part(name).first().evaluate((control, selector) => {
+              const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!;
+              // What is painted: the text's color over every background behind it, from the page up.
+              const behind: string[] = [];
+              const text = selector ? control.querySelector(selector) ?? (control.getRootNode() as ParentNode).querySelector(selector)! : control;
+              for (let node: Element | null = text; node; node = node.assignedSlot ?? node.parentElement ?? ((node.getRootNode() as ShadowRoot).host ?? null)) behind.unshift(getComputedStyle(node).backgroundColor);
+              const light = (...colors: string[]) => {
+                paint.clearRect(0, 0, 1, 1);
+                for (const color of ['#fff', ...colors]) { paint.fillStyle = color; paint.fillRect(0, 0, 1, 1); }
+                const [r, g, b] = [...paint.getImageData(0, 0, 1, 1).data].slice(0, 3).map(value => { const share = value / 255; return share <= 0.03928 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4; });
                 return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
               };
-              const style = getComputedStyle(host.shadowRoot!.querySelector('button')!);
-              const probe = document.createElement('i');
-              probe.style.color = 'var(--mtrl-sys-color-surface-container-low)';
-              host.parentElement!.append(probe);
-              const behind = numbers(getComputedStyle(probe).color);
-              probe.remove();
-              const own = numbers(style.backgroundColor);
-              const [a, b] = [light(numbers(style.color)), light(own[3] === 0 ? behind : own)].sort((x, y) => y - x);
+              const [a, b] = [light(...behind, getComputedStyle(text).color), light(...behind)].sort((x, y) => y - x);
               return (a! + 0.05) / (b! + 0.05);
-            }, { figure: FIGURE, slug, mode, variant });
-            expect(ratio >= spec.display.contrast.least, at(`${variant}, ${mode}: the text has ${ratio.toFixed(2)}:1`));
+            }, on ?? '');
+            expect(ratio >= least, at(`${variant || name}, ${mode}: the text has ${ratio.toFixed(2)}:1`));
+            if (process.argv.includes('--ratios')) console.log(`${slug} ${variant} ${mode} ${ratio.toFixed(2)}`);
           }
         }
       }

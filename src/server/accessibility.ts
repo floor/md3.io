@@ -6,21 +6,54 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { PlaygroundValueSpec } from '../client/components/playground/schema';
 
-export interface AccessibilityCheck { from: string; press: string[]; focus?: string; event?: string }
-export interface AccessibilityFigure { name: string; dir?: 'ltr' | 'rtl'; set: Record<string, unknown> }
+/** A part's state after the keys: an attribute (`aria-checked`) or a property (`value`), as text. */
+export interface AccessibilityState { part: string; of: string; is: string }
+/** Keys pressed from a part, and what is then true: the focus, an event of the component, states, a part gone. */
+export interface AccessibilityCheck { from: string; press: string[]; focus?: string; event?: string; states?: AccessibilityState[]; gone?: string }
+/** A part as assistive technology knows it; `in: "page"` for one in the top layer, `reach` for one that keys open. */
+export interface AccessibilityPart { role: string; name?: string; in?: 'page'; reach?: { from: string; press: string[] } }
+/** A value of a figure: its options over the component's, and how many controls it has. */
+export interface AccessibilityFigure { name: string; dir?: 'ltr' | 'rtl'; set: Record<string, unknown>; stops: number }
 export interface AccessibilitySpec {
   component: string;
-  /** The component the page's checks and figures use: its options, as a playground's value. */
+  /** The element's name, where it is not `m-<component>`. */
+  element?: string;
+  /** The component the page shows and the checks use: its options, as a playground's value. */
   figure: PlaygroundValueSpec;
-  /** The parts the checks name, by role and accessible name. */
-  parts: Record<string, { role: string; name: string }>;
+  /** The parts the checks name. */
+  parts: Record<string, AccessibilityPart>;
+  /** No rows for a component without keys: the text says so. */
   keyboard: { text: string; rows: { on: string; keys: string[]; does: string; checks: AccessibilityCheck[] }[] };
-  focus?: { text: string; ring: { width: string; offset: string }; figures: AccessibilityFigure[] };
-  readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; root: string; closed: string; open?: string };
+  /** The order of the focus, and its ring: a part's outline, or that of `on` (a selector in the part's root), or of its `pseudo`. */
+  focus?: { text: string; ring?: { part: string; on?: string; pseudo?: '::before' | '::after'; width: string; offset: string }; figures: AccessibilityFigure[] };
+  /** `trees`: the browser's own, from a part, as the page loads or after reaching another part. */
+  readers: { text: string; rows: { part: string; role: string; name: string; state: string }[]; trees: { name: string; root: string; after?: string; tree: string }[] };
   targets?: { text: string; least: number; figures: AccessibilityFigure[] };
-  display: { contrast?: { least: number; variants: string[] }; points: string[] };
-  app: { text: string; example: string; points: string[] };
+  /** `contrast`: the least a part's text has (or a `selector`'s in it), light and dark, in each variant. */
+  display: { contrast?: { least: number; part: string; on?: string; variants?: string[] }; points: string[] };
+  app: { text: string; example?: string; points: string[] };
   issues?: string[];
+}
+
+/** What is wrong with a file before any browser: a name no part has, a row with nothing that checks it. */
+export function accessibilityProblems(spec: AccessibilitySpec): string[] {
+  const problems: string[] = [];
+  const known = (name: string | undefined, at: string) => { if (name !== undefined && !spec.parts[name]) problems.push(`${at}: no part "${name}"`); };
+  spec.keyboard.rows.forEach((row, index) => {
+    const at = `keyboard.rows[${index}]`;
+    if (row.checks.length < row.keys.length) problems.push(`${at}: ${row.keys.length} keys, ${row.checks.length} checks`);
+    for (const check of row.checks) {
+      known(check.from, at); known(check.focus, at); known(check.gone, at);
+      for (const state of check.states ?? []) known(state.part, at);
+      if (!check.focus && !check.event && !check.gone && !check.states?.length) problems.push(`${at}: a check of nothing`);
+    }
+  });
+  for (const [name, part] of Object.entries(spec.parts)) known(part.reach?.from, `parts.${name}`);
+  if (!spec.readers.trees.length) problems.push('readers.trees: none');
+  for (const tree of spec.readers.trees) { known(tree.root, 'readers.trees'); known(tree.after, 'readers.trees'); }
+  known(spec.focus?.ring?.part, 'focus.ring');
+  known(spec.display.contrast?.part, 'display.contrast');
+  return problems;
 }
 
 const directory = resolve(import.meta.dir, '../../data/accessibility');
@@ -43,13 +76,13 @@ export function accessibilityMarkdown(slug: string): string {
   const { keyboard, focus, readers, targets, display, app, issues } = spec;
   return [
     '### Keyboard', keyboard.text, '<!-- figure: keyboard -->',
-    table(['On', 'Keys', 'What it does'], keyboard.rows.map(({ on, keys, does }) => [on, keys.map(key => `\`${key}\``).join(' '), does])),
-    ...focus ? ['### Focus', focus.text, '<!-- figure: focus -->'] : [],
+    ...keyboard.rows.length ? [table(['On', 'Keys', 'What it does'], keyboard.rows.map(({ on, keys, does }) => [on, keys.map(key => `\`${key}\``).join(' '), does]))] : [],
+    ...focus ? ['### Focus', focus.text, ...focus.figures.length ? ['<!-- figure: focus -->'] : []] : [],
     '### Screen readers', readers.text,
     table(['Part', 'Role', 'Name', 'State'], readers.rows.map(({ part, role, name, state }) => [part, `\`${role}\``, name, state])),
     ...targets ? ['### Touch targets', targets.text, '<!-- figure: targets -->'] : [],
     '### Display', bullets(display.points),
-    '### Your part', app.text, `\`\`\`example\n${app.example}\n\`\`\``, bullets(app.points),
+    '### Your part', app.text, ...app.example ? [`\`\`\`example\n${app.example}\n\`\`\``] : [], bullets(app.points),
     ...issues?.length ? ['### Known gaps', bullets(issues)] : [],
   ].join('\n\n');
 }

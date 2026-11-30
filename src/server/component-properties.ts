@@ -318,6 +318,11 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
+  // A real overlay, closed, and the button that opens it (src/client/catalog/opener.ts).
+  opener: (slug, { opener, ...settings }) => {
+    const { markup, config } = elementOf(slug, settings);
+    return { config, markup: `<div data-opener="${slug}">${m('button', { variant: 'tonal', 'data-catalog-open': slug }, String(opener))}${markup}</div>` };
+  },
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
   carousel: (slug, settings) => {
     const { layout, photos, ...options } = settings as { layout: CarouselVariant; photos?: number[] };
