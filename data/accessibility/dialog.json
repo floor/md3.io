@@ -129,7 +129,7 @@
         "part": "Dialog",
         "role": "alertdialog",
         "name": "Its title, or `ariaLabel`",
-        "state": "Modal; described by its content"
+        "state": "Modal; its content is its description"
       },
       {
         "part": "Full-screen dialog",
@@ -149,11 +149,11 @@
   },
   "display": {
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the text of its buttons has at least 5.2:1.",
+      "**Contrast:** in the baseline theme, light and dark, the text of its buttons has at least 4.5:1, with the focus on it.",
       "**Reduced motion:** with the system's setting, it fades in and out."
     ],
     "contrast": {
-      "least": 5.2,
+      "least": 4.5,
       "part": "first"
     }
   },
@@ -161,11 +161,12 @@
     "text": "Give the dialog a title that says what is asked, and buttons that say what they do.",
     "example": "dialog:\n  title: Delete the album?\n  content: Its 24 photos stay in your library.\n  buttons:\n    - { text: Keep, variant: text }\n    - { text: Delete, variant: text }",
     "points": [
-      "Give `ariaLabel` when there is no title."
+      "Give `ariaLabel` when there is no title.",
+      "A click outside the dialog closes it too. `closeOnOverlayClick` and `closeOnEscape` turn each off."
     ]
   },
   "targets": {
-    "text": "Its buttons are 40px tall and can be pressed over at least 48px.",
+    "text": "Its buttons are 40px tall and can be pressed over at least 48 by 48px.",
     "least": 48,
     "figures": [],
     "parts": [

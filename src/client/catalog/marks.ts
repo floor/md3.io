@@ -1,7 +1,14 @@
 // An Accessibility page's figures (src/server/accessibility-figures.ts): numbers on what Tab stops at, in its order,
 // or an outline around what can be pressed, both measured on the component as it stands.
 const inside = (root: ParentNode): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('*')].flatMap(node => [node, ...(node.shadowRoot ? inside(node.shadowRoot) : [])]);
-const controls = (figure: Element) => inside(figure).filter(node => node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0 && node.getBoundingClientRect().width > 0);
+/** Out of Tab's way: inside a host whose tabindex is -1 (a roving toolbar's other buttons). */
+const skipped = (node: Element): boolean => {
+  const root = node.getRootNode();
+  return root instanceof ShadowRoot && (root.host.getAttribute('tabindex') === '-1' || skipped(root.host));
+};
+// A host that delegates its focus is no stop: the control inside it is.
+const controls = (figure: Element) => inside(figure).filter(node => node.matches('button, input, select, textarea, a[href], [tabindex]') && node.tabIndex >= 0
+  && !node.shadowRoot?.delegatesFocus && !skipped(node) && node.getBoundingClientRect().width > 0);
 
 /** How far from its centre a control answers the pointer, in each direction. */
 function pressable(control: HTMLElement): DOMRect {

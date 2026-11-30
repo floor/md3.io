@@ -361,7 +361,7 @@
     ]
   },
   "targets": {
-    "text": "Each half can be pressed over at least 48 by 48px, whatever its size. The outlines are measured on these buttons.",
+    "text": "Each half can be pressed over at least 48 by 48px, whatever its size. The dashed areas are measured on these buttons.",
     "least": 48,
     "figures": [
       {

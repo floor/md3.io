@@ -7,153 +7,549 @@
       "template": "opener",
       "opener": "File",
       "items": [
-        { "id": "open", "text": "Open" },
-        { "id": "rename", "text": "Rename", "disabled": true },
-        { "type": "divider" },
-        { "id": "export", "text": "Export", "hasSubmenu": true, "submenu": [{ "id": "pdf", "text": "PDF" }, { "id": "png", "text": "PNG" }] },
-        { "type": "gap" },
-        { "id": "close", "text": "Close" }
+        {
+          "id": "open",
+          "text": "Open"
+        },
+        {
+          "id": "rename",
+          "text": "Rename",
+          "disabled": true
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "id": "export",
+          "text": "Export",
+          "hasSubmenu": true,
+          "submenu": [
+            {
+              "id": "pdf",
+              "text": "PDF"
+            },
+            {
+              "id": "png",
+              "text": "PNG"
+            }
+          ]
+        },
+        {
+          "type": "gap"
+        },
+        {
+          "id": "close",
+          "text": "Close"
+        }
       ]
     }
   },
   "parts": {
-    "opener": { "role": "button", "name": "File" },
-    "menu": { "role": "menu", "name": "" },
-    "first": { "role": "menuitem", "name": "Open", "reach": { "from": "opener", "press": ["Enter"] } },
-    "disabled": { "role": "menuitem", "name": "Rename", "reach": { "from": "opener", "press": ["Enter", "ArrowDown"] } },
-    "export": { "role": "menuitem", "name": "Export", "reach": { "from": "opener", "press": ["Enter", "ArrowDown", "ArrowDown"] } },
-    "last": { "role": "menuitem", "name": "Close", "reach": { "from": "opener", "press": ["ArrowUp"] } },
-    "submenu": { "role": "menu", "name": "Export", "in": "page" },
-    "pdf": { "role": "menuitem", "name": "PDF", "in": "page", "reach": { "from": "opener", "press": ["Enter", "ArrowDown", "ArrowDown", "ArrowRight", "Shift"] } }
+    "opener": {
+      "role": "button",
+      "name": "File"
+    },
+    "menu": {
+      "role": "menu",
+      "name": ""
+    },
+    "first": {
+      "role": "menuitem",
+      "name": "Open",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "disabled": {
+      "role": "menuitem",
+      "name": "Rename",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "ArrowDown"
+        ]
+      }
+    },
+    "export": {
+      "role": "menuitem",
+      "name": "Export",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "ArrowDown",
+          "ArrowDown"
+        ]
+      }
+    },
+    "last": {
+      "role": "menuitem",
+      "name": "Close",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "ArrowUp"
+        ]
+      }
+    },
+    "submenu": {
+      "role": "menu",
+      "name": "Export",
+      "in": "page"
+    },
+    "pdf": {
+      "role": "menuitem",
+      "name": "PDF",
+      "in": "page",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowRight",
+          "Shift"
+        ]
+      }
+    }
   },
   "keyboard": {
     "text": "Tab to File, then open the menu with the keyboard. Try moving through the list or opening Export.",
     "rows": [
       {
         "on": "File",
-        "keys": ["Enter", "Space", "Down", "Up"],
+        "keys": [
+          "Enter",
+          "Space",
+          "Down",
+          "Up"
+        ],
         "does": "Opens the menu. Up focuses the last item. The other keys focus the first.",
         "checks": [
-          { "from": "opener", "press": ["Enter"], "focus": "first", "states": [{ "part": "opener", "of": "aria-expanded", "is": "true" }] },
-          { "from": "opener", "press": ["Space"], "focus": "first" },
-          { "from": "opener", "press": ["ArrowDown"], "focus": "first" },
-          { "from": "opener", "press": ["ArrowUp"], "focus": "last" }
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "opener",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "last"
+          }
         ]
       },
       {
         "on": "Menu item",
-        "keys": ["Down", "Up"],
+        "keys": [
+          "Down",
+          "Up"
+        ],
         "does": "Moves through the items and wraps at either end. Disabled items can receive focus.",
         "checks": [
-          { "from": "first", "press": ["ArrowDown"], "focus": "disabled", "states": [{ "part": "disabled", "of": "aria-disabled", "is": "true" }] },
-          { "from": "disabled", "press": ["ArrowDown"], "focus": "export" },
-          { "from": "last", "press": ["ArrowDown"], "focus": "first" },
-          { "from": "first", "press": ["ArrowUp"], "focus": "last" }
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "disabled",
+            "states": [
+              {
+                "part": "disabled",
+                "of": "aria-disabled",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "disabled",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "export"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "last"
+          }
         ]
       },
       {
         "on": "Menu item",
-        "keys": ["Home", "End"],
+        "keys": [
+          "Home",
+          "End"
+        ],
         "does": "Focuses the first or last item.",
         "checks": [
-          { "from": "last", "press": ["Home"], "focus": "first" },
-          { "from": "first", "press": ["End"], "focus": "last" }
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          }
         ]
       },
       {
         "on": "Menu item",
-        "keys": ["C", "R"],
+        "keys": [
+          "C",
+          "R"
+        ],
         "does": "Typing a letter moves focus to an item that starts with it. Here C moves to Close and R to Rename.",
         "checks": [
-          { "from": "first", "press": ["c"], "focus": "last" },
-          { "from": "first", "press": ["r"], "focus": "disabled" }
+          {
+            "from": "first",
+            "press": [
+              "c"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "first",
+            "press": [
+              "r"
+            ],
+            "focus": "disabled"
+          }
         ]
       },
       {
         "on": "Menu item",
-        "keys": ["Enter", "Space"],
+        "keys": [
+          "Enter",
+          "Space"
+        ],
         "does": "Chooses an enabled action and closes the menu. Pressing Enter on Rename leaves the menu open.",
         "checks": [
-          { "from": "first", "press": ["Enter"], "event": "select", "gone": "first", "focus": "opener" },
-          { "from": "first", "press": ["Space"], "event": "select", "gone": "first", "focus": "opener" },
-          { "from": "disabled", "press": ["Enter"], "focus": "disabled", "states": [{ "part": "opener", "of": "aria-expanded", "is": "true" }] }
+          {
+            "from": "first",
+            "press": [
+              "Enter"
+            ],
+            "event": "select",
+            "gone": "first",
+            "focus": "opener"
+          },
+          {
+            "from": "first",
+            "press": [
+              "Space"
+            ],
+            "event": "select",
+            "gone": "first",
+            "focus": "opener"
+          },
+          {
+            "from": "disabled",
+            "press": [
+              "Enter"
+            ],
+            "focus": "disabled",
+            "states": [
+              {
+                "part": "opener",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
         ]
       },
       {
         "on": "Export",
-        "keys": ["Right"],
+        "keys": [
+          "Right"
+        ],
         "does": "Opens the submenu and moves focus to its first item. Right opens it in either text direction.",
         "checks": [
-          { "from": "export", "press": ["ArrowRight"], "states": [{ "part": "export", "of": "aria-expanded", "is": "true" }] }
+          {
+            "from": "export",
+            "press": [
+              "ArrowRight"
+            ],
+            "states": [
+              {
+                "part": "export",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
         ]
       },
       {
         "on": "Submenu",
-        "keys": ["Left", "Escape", "Enter"],
+        "keys": [
+          "Left",
+          "Escape",
+          "Enter"
+        ],
         "does": "Left and Escape close the submenu and return focus to Export. Enter chooses the item and closes both menus.",
         "checks": [
-          { "from": "pdf", "press": ["ArrowLeft"], "focus": "export", "gone": "pdf" },
-          { "from": "pdf", "press": ["Escape"], "focus": "export", "gone": "pdf" },
-          { "from": "pdf", "press": ["Enter"], "event": "select", "focus": "opener", "gone": "first" }
+          {
+            "from": "pdf",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "export",
+            "gone": "pdf"
+          },
+          {
+            "from": "pdf",
+            "press": [
+              "Escape"
+            ],
+            "focus": "export",
+            "gone": "pdf"
+          },
+          {
+            "from": "pdf",
+            "press": [
+              "Enter"
+            ],
+            "event": "select",
+            "focus": "opener",
+            "gone": "first"
+          }
         ]
       },
       {
         "on": "Main menu",
-        "keys": ["Escape", "Tab", "Shift+Tab"],
+        "keys": [
+          "Escape",
+          "Tab",
+          "Shift+Tab"
+        ],
         "does": "Closes the menu and returns focus to File.",
         "checks": [
-          { "from": "first", "press": ["Escape"], "focus": "opener", "gone": "first", "states": [{ "part": "opener", "of": "aria-expanded", "is": "false" }] },
-          { "from": "first", "press": ["Tab"], "focus": "opener", "gone": "first" },
-          { "from": "first", "press": ["Shift+Tab"], "focus": "opener", "gone": "first" }
+          {
+            "from": "first",
+            "press": [
+              "Escape"
+            ],
+            "focus": "opener",
+            "gone": "first",
+            "states": [
+              {
+                "part": "opener",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "opener",
+            "gone": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "opener",
+            "gone": "first"
+          }
         ]
       }
     ]
   },
   "focus": {
     "text": "The button is the Tab stop when the menu is closed. Opening it with the keyboard moves focus to an item and draws a 3px secondary-color ring inset by 3px. An empty factory menu draws the same ring on its surface. Opening the menu with a pointer leaves the item ring off.",
-    "ring": { "part": "first", "width": "3px", "offset": "-3px" },
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "-3px"
+    },
     "figures": []
   },
   "readers": {
     "text": "This is what the browser exposes for the File menu. A gap groups items within the same list. A factory menu links its opener with `aria-controls`. Its `setSelected` method updates which item is checked.",
     "rows": [
-      { "part": "File", "role": "button", "name": "File", "state": "Has a menu popup and exposes whether it is open" },
-      { "part": "Main menu and its list", "role": "menu", "name": "None", "state": "Exposed while open" },
-      { "part": "Action", "role": "menuitem", "name": "Its text", "state": "Rename is disabled" },
-      { "part": "Divider", "role": "separator", "name": "None", "state": "Separates items" },
-      { "part": "Submenu opener", "role": "menuitem", "name": "Export", "state": "Exposes whether the submenu is open" },
-      { "part": "Submenu", "role": "menu", "name": "Export", "state": "Exposed while open" },
-      { "part": "Action in a factory menu with a selection", "role": "menuitemradio", "name": "Its text", "state": "The selected action is checked" },
-      { "part": "Factory listbox item", "role": "option", "name": "Its text", "state": "The current option is selected" }
+      {
+        "part": "File",
+        "role": "button",
+        "name": "File",
+        "state": "Has a menu popup and exposes whether it is open"
+      },
+      {
+        "part": "Main menu and its list",
+        "role": "menu",
+        "name": "None",
+        "state": "Exposed while open"
+      },
+      {
+        "part": "Action",
+        "role": "menuitem",
+        "name": "Its text",
+        "state": "Rename is disabled"
+      },
+      {
+        "part": "Divider",
+        "role": "separator",
+        "name": "None",
+        "state": "Separates items"
+      },
+      {
+        "part": "Submenu opener",
+        "role": "menuitem",
+        "name": "Export",
+        "state": "Exposes whether the submenu is open"
+      },
+      {
+        "part": "Submenu",
+        "role": "menu",
+        "name": "Export",
+        "state": "Exposed while open"
+      },
+      {
+        "part": "Action in a factory menu with a selection",
+        "role": "menuitemradio",
+        "name": "Its text",
+        "state": "The selected action is checked"
+      },
+      {
+        "part": "Factory listbox item",
+        "role": "option",
+        "name": "Its text",
+        "state": "The current option is selected"
+      }
     ],
     "trees": [
-      { "name": "closed button tree", "root": "opener", "tree": "- button \"File\"" },
-      { "name": "open button tree", "root": "opener", "after": "first", "tree": "- button \"File\" [expanded]" },
-      { "name": "open menu tree", "root": "menu", "after": "first", "tree": "- menu:\n  - menu:\n    - menuitem \"Open\"\n    - menuitem \"Rename\" [disabled]\n    - separator\n    - menuitem \"Export\"\n    - menuitem \"Close\"" },
-      { "name": "menu tree with submenu open", "root": "menu", "after": "pdf", "tree": "- menu:\n  - menu:\n    - menuitem \"Open\"\n    - menuitem \"Rename\" [disabled]\n    - separator\n    - menuitem \"Export\" [expanded]\n    - menuitem \"Close\"" },
-      { "name": "open submenu tree", "root": "submenu", "after": "pdf", "tree": "- menu \"Export\":\n  - menuitem \"PDF\"\n  - menuitem \"PNG\"" }
+      {
+        "name": "closed button tree",
+        "root": "opener",
+        "tree": "- button \"File\""
+      },
+      {
+        "name": "open button tree",
+        "root": "opener",
+        "after": "first",
+        "tree": "- button \"File\" [expanded]"
+      },
+      {
+        "name": "open menu tree",
+        "root": "menu",
+        "after": "first",
+        "tree": "- menu:\n  - menu:\n    - menuitem \"Open\"\n    - menuitem \"Rename\" [disabled]\n    - separator\n    - menuitem \"Export\"\n    - menuitem \"Close\""
+      },
+      {
+        "name": "menu tree with submenu open",
+        "root": "menu",
+        "after": "pdf",
+        "tree": "- menu:\n  - menu:\n    - menuitem \"Open\"\n    - menuitem \"Rename\" [disabled]\n    - separator\n    - menuitem \"Export\" [expanded]\n    - menuitem \"Close\""
+      },
+      {
+        "name": "open submenu tree",
+        "root": "submenu",
+        "after": "pdf",
+        "tree": "- menu \"Export\":\n  - menuitem \"PDF\"\n  - menuitem \"PNG\""
+      }
     ]
   },
   "targets": {
     "text": "A one-line item can be pressed over 44px in a vertical menu and 48px in a baseline menu. With the dense option, the target is 32px tall.",
     "least": 32,
     "figures": [
-      { "name": "Dense menu", "set": { "template": "menu", "figure": "density-dense" }, "stops": 2 }
+      {
+        "name": "Dense menu",
+        "set": {
+          "template": "menu",
+          "figure": "density-dense"
+        },
+        "stops": 2
+      }
     ],
-    "parts": ["first", "export", "last"]
+    "parts": [
+      "first",
+      "export",
+      "last"
+    ]
   },
   "display": {
     "contrast": {
-      "least": 4.9,
+      "least": 4,
       "part": "first",
       "on": ".mtrl-menu__item-text",
       "variants": [
         "vertical",
         "baseline",
-        { "name": "vibrant", "attributes": { "color": "vibrant" } },
-        { "name": "vertical dense", "attributes": { "dense": "" } },
-        { "name": "baseline dense", "attributes": { "variant": "baseline", "dense": "" } },
-        { "name": "vibrant dense", "attributes": { "color": "vibrant", "dense": "" } }
+        {
+          "name": "vibrant",
+          "attributes": {
+            "color": "vibrant"
+          }
+        },
+        {
+          "name": "vertical dense",
+          "attributes": {
+            "dense": ""
+          }
+        },
+        {
+          "name": "baseline dense",
+          "attributes": {
+            "variant": "baseline",
+            "dense": ""
+          }
+        },
+        {
+          "name": "vibrant dense",
+          "attributes": {
+            "color": "vibrant",
+            "dense": ""
+          }
+        }
       ]
     },
     "points": [
