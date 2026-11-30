@@ -2,6 +2,7 @@
 // Accessibility page's dialog or sheet, which its Overview keeps open in place. Each kind is its own module.
 const kinds: Record<string, () => Promise<{ define: () => void }>> = {
   dialog: () => import('./openers/dialog'),
+  'bottom-sheet': () => import('./openers/bottom-sheet'),
 };
 
 export async function opener(visual: Element): Promise<void> {
