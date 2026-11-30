@@ -1,32 +1,172 @@
 {
   "component": "app-bar",
   "hero": {
-    "label": "hero", "name": "library's app bar", "background": "none", "layout": "stage",
-    "content": { "template": "app-bar-phone", "type": "small", "follow": true },
-    "config": { "type": "small", "title": "My library", "scrollTarget": "library" }
+    "label": "hero",
+    "name": "library's app bar",
+    "background": "none",
+    "layout": "stage",
+    "content": {
+      "template": "app-bar-phone",
+      "type": "small",
+      "follow": true
+    },
+    "config": {
+      "type": "small",
+      "title": "My library",
+      "scrollTarget": "library"
+    }
   },
   "glance": {
-    "label": "glance", "name": "library's large app bar", "background": "none", "layout": "stage",
-    "content": { "template": "app-bar-phone", "type": "large", "follow": true },
-    "config": { "type": "large", "title": "My library", "scrollTarget": "library" }
+    "label": "glance",
+    "name": "library's large app bar",
+    "background": "none",
+    "layout": "stage",
+    "content": {
+      "template": "app-bar-phone",
+      "type": "large",
+      "follow": true
+    },
+    "config": {
+      "type": "large",
+      "title": "My library",
+      "scrollTarget": "library"
+    }
   },
   "groups": [
     {
-      "key": "variants", "title": "Variants", "text": "Small and centre-aligned bars are one 64dp row; medium and large put the headline on a second row, and compress to the small bar as the page scrolls.",
+      "key": "variants",
+      "title": "Variants",
+      "text": "Small and centre-aligned bars are one 64dp row; medium and large put the headline on a second row, and compress to the small bar as the page scrolls.",
       "layout": "stage",
       "values": [
-        { "label": "small", "name": "Small", "content": { "template": "app-bar-variant", "type": "small" }, "config": { "type": "small", "title": "Headline", "scrollable": false } },
-        { "label": "center", "name": "Centre-aligned", "content": { "template": "app-bar-variant", "type": "center" }, "config": { "type": "center", "title": "Headline", "scrollable": false } },
-        { "label": "medium", "name": "Medium", "content": { "template": "app-bar-variant", "type": "medium" }, "config": { "type": "medium", "title": "Headline", "scrollable": false } },
-        { "label": "large", "name": "Large", "content": { "template": "app-bar-variant", "type": "large" }, "config": { "type": "large", "title": "Headline", "scrollable": false } }
+        {
+          "label": "small",
+          "name": "Small",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "small"
+          },
+          "config": {
+            "type": "small",
+            "title": "Headline",
+            "scrollable": false
+          }
+        },
+        {
+          "label": "center",
+          "name": "Centre-aligned",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "center"
+          },
+          "config": {
+            "type": "center",
+            "title": "Headline",
+            "scrollable": false
+          }
+        },
+        {
+          "label": "medium",
+          "name": "Medium",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "medium"
+          },
+          "config": {
+            "type": "medium",
+            "title": "Headline",
+            "scrollable": false
+          }
+        },
+        {
+          "label": "large",
+          "name": "Large",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "large"
+          },
+          "config": {
+            "type": "large",
+            "title": "Headline",
+            "scrollable": false
+          }
+        }
       ]
     },
     {
-      "key": "scroll", "title": "Scroll states", "text": "Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.",
-      "layout": "stage", "row": true,
+      "key": "scroll",
+      "title": "Scroll states",
+      "text": "Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.",
+      "layout": "stage",
+      "row": true,
       "values": [
-        { "label": "flat", "name": "Flat", "content": { "template": "app-bar-phone", "type": "small", "follow": true }, "config": { "type": "small", "title": "My library", "scrollTarget": "library" } },
-        { "label": "scrolled", "name": "On scroll", "content": { "template": "app-bar-phone", "type": "small", "follow": true, "scrolled": true }, "config": { "type": "small", "title": "My library", "scrollTarget": "library" } }
+        {
+          "label": "flat",
+          "name": "Flat",
+          "content": {
+            "template": "app-bar-phone",
+            "type": "small",
+            "follow": true
+          },
+          "config": {
+            "type": "small",
+            "title": "My library",
+            "scrollTarget": "library"
+          }
+        },
+        {
+          "label": "scrolled",
+          "name": "On scroll",
+          "content": {
+            "template": "app-bar-phone",
+            "type": "small",
+            "follow": true,
+            "scrolled": true
+          },
+          "config": {
+            "type": "small",
+            "title": "My library",
+            "scrollTarget": "library"
+          }
+        }
+      ]
+    },
+    {
+      "key": "inset",
+      "title": "Inset layout",
+      "text": "Edge buttons of 48dp, 4dp from the edge; or wide, the insets and 40dp buttons of 3.16.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "standard",
+          "name": "Standard",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "small",
+            "insetLayout": "standard"
+          },
+          "config": {
+            "type": "small",
+            "title": "Headline",
+            "scrollable": false,
+            "insetLayout": "standard"
+          }
+        },
+        {
+          "label": "wide",
+          "name": "Wide",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "small",
+            "insetLayout": "wide"
+          },
+          "config": {
+            "type": "small",
+            "title": "Headline",
+            "scrollable": false,
+            "insetLayout": "wide"
+          }
+        }
       ]
     }
   ]

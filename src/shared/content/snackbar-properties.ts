@@ -11,5 +11,7 @@ export const SNACKBAR_PROPERTIES: Record<string, SnackbarConfig> = {
   'content-message': { message: 'Photo saved' },
   'content-action': { message: 'Email archived', action: 'Undo' },
   'content-close': { message: 'Connected to Wi-Fi', dismissible: true, closeLabel: 'Dismiss' },
+  'close-default': { message: 'Connected to Wi-Fi', dismissible: true, closeLabel: 'Dismiss' },
+  'close-compact': { message: 'Connected to Wi-Fi', dismissible: true, closeLabel: 'Dismiss', compactClose: true },
   'content-long': { message: 'Couldn’t send the photo. It will be sent when you’re back online.', action: 'Retry', dismissible: true, closeLabel: 'Dismiss' },
 };

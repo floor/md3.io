@@ -580,6 +580,208 @@
           }
         }
       ]
+    },
+    {
+      "key": "spacing",
+      "title": "Row spacing",
+      "text": "Segmented lists: 10dp above and below every row, or by the row's lines as in 3.16.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "uniform",
+          "name": "Uniform",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "selected": true
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ],
+            "rowSpacing": "uniform"
+          }
+        },
+        {
+          "label": "lines",
+          "name": "By lines",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "selected": true
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ],
+            "rowSpacing": "lines"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tone",
+      "title": "Tone",
+      "text": "Segmented lists: the color of the unselected rows.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "surface",
+          "name": "Surface",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "selected": true
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ],
+            "tone": "surface"
+          }
+        },
+        {
+          "label": "surface-container",
+          "name": "Surface container",
+          "content": {
+            "template": "field",
+            "variant": "segmented",
+            "selection": "single",
+            "ariaLabel": "Files",
+            "items": [
+              {
+                "id": "recent",
+                "headline": "Recent",
+                "leading": {
+                  "type": "icon",
+                  "content": "schedule"
+                }
+              },
+              {
+                "id": "starred",
+                "headline": "Starred",
+                "leading": {
+                  "type": "icon",
+                  "content": "star"
+                }
+              },
+              {
+                "id": "shared",
+                "headline": "Shared",
+                "leading": {
+                  "type": "icon",
+                  "content": "folderShared"
+                },
+                "selected": true
+              },
+              {
+                "id": "trash",
+                "headline": "Trash",
+                "leading": {
+                  "type": "icon",
+                  "content": "delete"
+                }
+              }
+            ],
+            "tone": "surface-container"
+          }
+        }
+      ]
     }
   ]
 }

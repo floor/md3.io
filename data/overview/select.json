@@ -419,6 +419,71 @@
           }
         }
       ]
+    },
+    {
+      "key": "popup",
+      "title": "List surface",
+      "text": "Open each one: surface container with 4dp corners, or the rounder surface of 3.16.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "baseline",
+          "name": "Baseline",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "popupSurface": "baseline"
+          }
+        },
+        {
+          "label": "expressive",
+          "name": "Expressive",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "popupSurface": "expressive"
+          }
+        }
+      ]
     }
   ]
 }

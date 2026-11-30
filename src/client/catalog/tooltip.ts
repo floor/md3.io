@@ -20,6 +20,7 @@ registerStyles({
     + '.catalog-tooltips--scene{justify-content:flex-end;align-items:flex-start}.catalog-tooltips__row{display:flex;align-items:flex-start;gap:8px}'
     + '.catalog-tooltips--scene .mtrl-tooltip{opacity:0!important;visibility:visible!important;position:absolute!important;top:52px!important;left:50%!important;translate:-50% 0!important;white-space:nowrap;transition:opacity 150ms}'
     + '.catalog-tooltips--scene .mtrl-tooltip.mtrl-tooltip--visible{opacity:1!important}'
+    + '.catalog-tooltips--caret .mtrl-tooltip__arrow{display:block}.catalog-tooltips--nocaret .catalog-tooltips__item{gap:4px}'
     + '.catalog-tooltips__cell{position:relative;display:flex;flex-direction:column;align-items:center}'
     + '.catalog-tooltips__account{width:48px;height:48px;padding:4px;border:0;border-radius:50%;background:none;cursor:pointer}'
     + '.catalog-tooltips__avatar{display:block;border-radius:50%;object-fit:cover}',
@@ -31,19 +32,21 @@ const items = [
 ] as const;
 
 // The Overview's figures (component-properties.ts): each real tooltip shown in place under or over its target.
-type Figure = { variant: 'plain' | 'rich'; text: string; icon: string; label: string; scene?: boolean };
+type Figure = { variant: 'plain' | 'rich'; text: string; icon: string; label: string; scene?: boolean; caret?: boolean };
 const FIGURES: Record<string, Figure> = {
   'variant-plain': { variant: 'plain', text: 'Add to playlist', icon: symbols.playlistAdd, label: 'Add to playlist' },
   'variant-rich': { variant: 'rich', text: 'Photos upload in full quality. Change it any time in Settings.', icon: symbols.settings, label: 'Upload settings' },
+  'caret-off': { variant: 'plain', text: 'Add to playlist', icon: symbols.playlistAdd, label: 'Add to playlist', caret: false },
+  'caret-on': { variant: 'plain', text: 'Add to playlist', icon: symbols.playlistAdd, label: 'Add to playlist', caret: true },
   glance: { variant: 'plain', text: 'Notifications', icon: symbols.notifications, label: 'Notifications', scene: true },
 };
-const figure = ({ variant, text, icon, label, scene }: Figure) => () => {
+const figure = ({ variant, text, icon, label, scene, caret }: Figure) => () => {
   const host = document.createElement('div');
-  host.className = scene ? 'catalog-tooltips catalog-tooltips--scene' : 'catalog-tooltips';
+  host.className = scene ? 'catalog-tooltips catalog-tooltips--scene' : `catalog-tooltips${caret === undefined ? '' : caret ? ' catalog-tooltips--caret' : ' catalog-tooltips--nocaret'}`;
   const item = document.createElement('div');
   item.className = 'catalog-tooltips__item';
   const target = createIconButton({ icon, ariaLabel: label, variant: scene ? 'standard' : 'tonal' } as never);
-  const tooltip = createTooltip({ text, variant, target: target.element, position: scene ? 'bottom' : 'top', showOnHover: !!scene, showOnFocus: !!scene });
+  const tooltip = createTooltip({ text, variant, target: target.element, position: scene ? 'bottom' : 'top', showOnHover: !!scene, showOnFocus: !!scene, ...(caret === undefined ? {} : { caret }) });
   if (scene) {
     // As M3's figure: the screen's top corner, Settings, Notifications and the account, each named by its
     // own plain tooltip, shown on hover and keyboard focus; Notifications' shows at rest, as in the figure.

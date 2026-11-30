@@ -107,6 +107,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     'header.title': { attribute: 'headline' },
     'header.subtitle': { attribute: 'subhead' },
     'content.text': { text: true },
+    ripple: { attribute: 'no-ripple', values: { false: true }, ignore: [true] },
     // A clickable card is interactive.
     interactive: { same: 'clickable' },
     // The element builds its actions row with `createCardActions({})`
@@ -294,8 +295,8 @@ function slottedMeta<T extends Slotted | Trigger>(entry: T): Omit<T, 'attributes
 
 export function elementMeta(slug: string): ElementMeta | null {
   // Registry keys are camelCase (`iconButton`); playground slugs are kebab-case.
-  // Site names can change before their library aliases ship.
-  const key = camel(slug === 'app-bar' ? 'top-app-bar' : slug === 'navigation-drawer' ? 'drawer' : slug);
+  // The app bar is written with its current name (m-app-bar; the m-top-app-bar it replaces is deprecated).
+  const key = camel(slug === 'navigation-drawer' ? 'drawer' : slug);
   const element = registry[key];
   if (!element) return null;
   const spec = element.spec;

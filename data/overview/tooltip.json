@@ -77,6 +77,47 @@
           }
         }
       ]
+    },
+    {
+      "key": "caret",
+      "title": "Caret",
+      "text": "Without one, 4dp from its target; with one, 8dp, as 3.16 always had it.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Without a caret",
+          "content": {
+            "template": "tooltip",
+            "surface": "caret-off",
+            "target": {
+              "icon": "playlistAdd",
+              "ariaLabel": "Add to playlist",
+              "variant": "tonal"
+            },
+            "text": "Add to playlist",
+            "position": "top",
+            "caret": false
+          }
+        },
+        {
+          "label": "on",
+          "name": "With a caret",
+          "content": {
+            "template": "tooltip",
+            "surface": "caret-on",
+            "target": {
+              "icon": "playlistAdd",
+              "ariaLabel": "Add to playlist",
+              "variant": "tonal"
+            },
+            "text": "Add to playlist",
+            "position": "top",
+            "caret": true
+          }
+        }
+      ]
     }
   ]
 }

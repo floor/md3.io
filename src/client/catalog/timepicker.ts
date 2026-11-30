@@ -11,6 +11,7 @@ export const TIMEPICKER_PROPERTIES = {
   'type-dial': { type: 'dial' }, 'type-input': { type: 'input' },
   'format-12h': { format: '12h' }, 'format-24h': { format: '24h' },
   'orientation-vertical': { orientation: 'vertical' }, 'orientation-horizontal': { orientation: 'horizontal' },
+  'spring-fast': { dialSpring: 'fast-spatial' }, 'spring-default': { dialSpring: 'default-spatial' },
   'seconds-off': { showSeconds: false }, 'seconds-on': { showSeconds: true },
 } as const;
 

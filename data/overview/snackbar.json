@@ -78,6 +78,30 @@
           }
         }
       ]
+    },
+    {
+      "key": "close",
+      "title": "Close button",
+      "text": "A 48dp target, or the 40dp one of 3.16.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "snackbar",
+            "surface": "close-default"
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "snackbar",
+            "surface": "close-compact"
+          }
+        }
+      ]
     }
   ]
 }

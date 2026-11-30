@@ -138,6 +138,35 @@
           }
         }
       ]
+    },
+    {
+      "key": "spring",
+      "title": "Dial motion",
+      "text": "Choose an hour: the hand moves with the fast spatial spring, or the default one of 3.16.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "fast-spatial",
+          "name": "Fast",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "spring-fast",
+            "dialSpring": "fast-spatial"
+          }
+        },
+        {
+          "label": "default-spatial",
+          "name": "Default",
+          "content": {
+            "template": "picker",
+            "value": "11:00",
+            "surface": "spring-default",
+            "dialSpring": "default-spatial"
+          }
+        }
+      ]
     }
   ]
 }
