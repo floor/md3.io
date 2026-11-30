@@ -224,9 +224,8 @@ try {
     const waiting = [...slugs];
     const worker = async () => {
       for (let slug = waiting.shift(); slug; slug = waiting.shift()) {
-        const before = failures.length;
         try { await check(slug); } catch (error) { failures.push(`${engine.name()} ${slug}: stopped: ${String(error).split('\n').slice(0, 3).join(' ').slice(0, 220)}`); }
-        if (process.argv.includes('--all')) console.log(`${engine.name()} ${slug}: ${failures.length === before ? 'pass' : failures.slice(before).map(failure => failure.split('\n')[0]).join(' | ')}`);
+        if (process.argv.includes('--all')) console.log(`${engine.name()} ${slug}: ${failures.filter(failure => failure.startsWith(`${engine.name()} ${slug}: `)).map(failure => failure.split("\n")[0]).join(" | ") || "pass"}`);
       }
     };
     await Promise.all(Array.from({ length: process.argv.includes('--all') ? 3 : 1 }, worker));
