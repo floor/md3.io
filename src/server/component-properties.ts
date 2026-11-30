@@ -945,7 +945,12 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     'Without its drag handle the sheet keeps no space at its top: the headline, or the content, touches the top edge.',
   ] },
   dialog: { bugs: ['The medium and large dialogs share one maximum width, 560px, so large is no wider than medium.'] },
-  timepicker: { bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
+  // https://m3.material.io/components/time-pickers/specs and /overview (read 2026-11-30): the expressive update is of
+  // Oct 2026; "Baseline time pickers are no longer recommended".
+  timepicker: { missing: [
+    'The expressive input and dial time pickers. material draws the baseline ones, which M3 no longer recommends since its October 2026 update.',
+    'The scroll time picker, and time pickers placed inline with the page; in progress.',
+  ], bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
   progress: { missing: ['The web component <code>&lt;m-progress&gt;</code> cannot hide the stop indicator; the JavaScript factory can, with <code>showStopIndicator: false</code>.'] },
   'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'], bugs: ['The headline shrinks and its text is cut when the destinations are taller than the drawer.'] },
 };
