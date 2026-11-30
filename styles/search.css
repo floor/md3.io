@@ -252,7 +252,7 @@
     white-space: nowrap;
 }
 
-.search-dialog__result--active .search-dialog__result-title {
+.search-dialog__result--active :is(.search-dialog__result-title, .search-dialog__result-snippet) {
     color: var(--mtrl-sys-color-on-primary-container, var(--accent-text));
 }
 
