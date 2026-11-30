@@ -22,8 +22,9 @@
   color: var(--mtrl-sys-color-on-surface);
   font-family: "Roboto", sans-serif;
 }
-/* Tonal controls standing on the stage need a step more colour than the stage. */
-.catalog-visual:not(:has(> .catalog-frame)) {
+/* Tonal controls standing on a catalog card's stage need a step more colour than it. A playground has the theme's own
+   colors: its preview is what its code gives (the owner, 2026-11-30). */
+.catalog-visual:not(.playground, .property-stage, :has(> .catalog-frame)) {
   --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-secondary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
