@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 /** Every contents destination, including adjacent headings and bottom-clamped landings. */
 export async function checkContentsNavigation(browser: Browser, base: string, output: string) {
   const results: unknown[] = [], failures: string[] = [];
+  const edgeCases: Record<string, unknown> = {};
   const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/docs/upgrading/', '/docs/architecture/'];
   const viewports = [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 1280, height: 480 }];
   const context = await browser.newContext({ reducedMotion: 'no-preference' });
@@ -82,10 +83,12 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
       }
     }
     // The bottom rule must not choose the final entry on a page that fits at scrollY zero.
-    await page.setViewportSize({ width: 1920, height: 2200 });
-    await page.goto(new URL('/components/divider/specs/', base).href);
+    // Component bodies have a viewport-sized minimum plus their hero, so use a short document.
+    await page.setViewportSize({ width: 1920, height: 8000 });
+    await page.goto(new URL('/docs/architecture/', base).href);
     await page.waitForTimeout(1000);
     const short = await page.evaluate(() => ({ y: scrollY, height: document.documentElement.scrollHeight, viewport: innerHeight, first: document.querySelector('.doc-toc a')?.hasAttribute('aria-current') }));
+    edgeCases.short = short;
     assert.equal(short.height, short.viewport, 'the short-page case really fits in the viewport');
     if (short.y !== 0 || !short.first) failures.push(`short page at zero: ${JSON.stringify(short)}`);
     // When the list hides, focus goes to the heading, never to the article.
@@ -96,10 +99,11 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
     await page.setViewportSize({ width: 1000, height: 900 });
     await page.waitForTimeout(1000);
     const hidden = await page.evaluate(() => { const h1 = document.querySelector('#content h1')!; return { focused: document.activeElement === h1, outline: getComputedStyle(h1).outlineStyle }; });
+    edgeCases.hidden = hidden;
     if (!hidden.focused || hidden.outline !== 'none') failures.push(`hidden contents focus: ${JSON.stringify(hidden)}`);
   } finally { await context.close(); }
   await mkdir(output, { recursive: true });
-  await writeFile(`${output}/contents-navigation.json`, JSON.stringify({ results, failures }, null, 2));
+  await writeFile(`${output}/contents-navigation.json`, JSON.stringify({ results, failures, edgeCases }, null, 2));
   console.log(`Contents navigation: ${results.length} entry cases, ${viewports.length} viewports, ${failures.length} failures.`);
   for (const error of failures.slice(0, 20)) console.error(error);
   assert.equal(failures.length, 0, 'every contents entry is current and lands at its own margin (page title at scrollY 0)');
