@@ -9,6 +9,7 @@ import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon } from '../shared/addons';
 import { components } from '../shared/components';
 import { isHiddenPath } from '../shared/visibility';
+import { withAccessibility } from './accessibility';
 
 export const root = resolve(import.meta.dir, '../..');
 export const docsDir = resolve(root, 'docs/components');
@@ -165,7 +166,7 @@ const withLibraryFacts = (source: string): string => source.includes('{{material
   : source;
 /** A document's markdown, without its front matter, with the library's facts filled in. */
 export const documentSource = (slug: string): string =>
-  withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''));
+  withAccessibility(slug, withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')));
 /** One document's heading ids, in order: a slug of the title, numbered when it repeats. */
 export function headingIds(): (text: string) => { title: string; id: string } {
   const ids = new Map<string, number>();

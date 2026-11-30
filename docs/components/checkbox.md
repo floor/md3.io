@@ -101,12 +101,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- A native checkbox, named by its label, or by `ariaLabel` without one.
-- Indeterminate reaches assistive tech as "mixed"; error as `aria-invalid`.
-- `Tab` focuses it and `Space` toggles it. `Enter` is left to the form, which it submits, as
-  with a native checkbox.
-- Keyboard focus draws a 0.10 state layer and a 3dp focus ring; a pointer shows no ring.
-- The whole 48dp target and the label toggle it.
+<!-- accessibility -->
 
 ## Styling
 

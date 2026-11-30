@@ -123,13 +123,7 @@ live state, and its attributes the first one.
 
 ## Accessibility
 
-- A `progressbar` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`; indeterminate, it
-  has no `aria-valuenow`. The canvas it draws on is hidden.
-- `ariaLabel` names it, `'Loading'` without one: say what is loading, such as "Loading news
-  article".
-- The stop indicator is needed unless the track has a 3:1 contrast with what is around it.
-- A linear indicator is mirrored in a right-to-left layout. Under `prefers-reduced-motion`
-  nothing moves: it draws a still frame.
+<!-- accessibility -->
 
 ## Styling
 

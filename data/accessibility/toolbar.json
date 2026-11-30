@@ -1,0 +1,303 @@
+{
+  "component": "toolbar",
+  "figure": {
+    "label": "keyboard",
+    "name": "toolbar's keyboard",
+    "content": {
+      "template": "element",
+      "variant": "floating",
+      "ariaLabel": "Message actions",
+      "items": [
+        {
+          "icon": "archive",
+          "ariaLabel": "Archive",
+          "toggle": true
+        },
+        {
+          "icon": "delete",
+          "ariaLabel": "Delete"
+        },
+        {
+          "icon": "snooze",
+          "ariaLabel": "Snooze"
+        }
+      ],
+      "fab": {
+        "icon": "reply",
+        "ariaLabel": "Reply"
+      }
+    }
+  },
+  "parts": {
+    "bar": {
+      "role": "toolbar",
+      "name": "Message actions"
+    },
+    "first": {
+      "role": "button",
+      "name": "Archive"
+    },
+    "toggled": {
+      "role": "button",
+      "name": "Archive",
+      "reach": {
+        "from": "first",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "second": {
+      "role": "button",
+      "name": "Delete"
+    },
+    "last": {
+      "role": "button",
+      "name": "Snooze"
+    },
+    "fab": {
+      "role": "button",
+      "name": "Reply"
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches the toolbar's active item and then the paired FAB; the arrow keys, Home, and End move between the toolbar's items (inside a text field in the toolbar, those keys leave focus in the field). Try it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Enters the toolbar at its active item, then moves to the paired FAB or the next control on the page.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "fab"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowRight",
+              "Tab",
+              "Shift+Tab"
+            ],
+            "focus": "second"
+          }
+        ]
+      },
+      {
+        "on": "Toolbar",
+        "keys": [
+          "Right",
+          "Left"
+        ],
+        "does": "Moves to the next or the previous item along a horizontal toolbar and stops at the ends (reversed in right-to-left; Down and Up when vertical).",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "second",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Toolbar",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Moves to the first or the last item.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Item or FAB",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Activates the focused action or FAB, or flips a toggle item.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Enter"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "first",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "Space"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "first",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "fab",
+            "press": [
+              "Enter"
+            ],
+            "event": "click",
+            "focus": "fab"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the toolbar's current item and the paired FAB; leaving and returning with Tab lands on the item focused last. The ring is 3px, 2px away from the button or FAB. A pointer shows no ring.",
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The inner bar has `role=\"toolbar\"` and is named by `ariaLabel` (or `\"Toolbar\"`); a vertical toolbar sets `aria-orientation=\"vertical\"`. The paired FAB sits beside the `toolbar` container. When hidden (`hide()` or `scrollBehavior: 'exit'`), the toolbar and its FAB become `inert`; when collapsed (`scrollBehavior: 'collapse'` on a docked toolbar), items stay in the tree and keep their names.",
+    "rows": [
+      {
+        "part": "Bar",
+        "role": "toolbar",
+        "name": "`ariaLabel`, or `\"Toolbar\"`",
+        "state": ""
+      },
+      {
+        "part": "Action",
+        "role": "button",
+        "name": "Its `aria-label` (or button `text`)",
+        "state": "Pressed (`aria-pressed=\"true\"`) or not pressed, with `toggle`"
+      },
+      {
+        "part": "Paired FAB",
+        "role": "button",
+        "name": "Its `aria-label`",
+        "state": "Outside the `toolbar` container"
+      }
+    ],
+    "trees": [
+      {
+        "name": "toolbar tree",
+        "root": "bar",
+        "tree": "- toolbar \"Message actions\":\n  - button \"Archive\"\n  - button \"Delete\"\n  - button \"Snooze\""
+      },
+      {
+        "name": "toggled item tree",
+        "root": "bar",
+        "after": "toggled",
+        "tree": "- toolbar \"Message actions\":\n  - button \"Archive\" [pressed]\n  - button \"Delete\"\n  - button \"Snooze\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "Each icon button and the paired FAB can be pressed over at least 48 by 48px: icon buttons draw at 40 by 40px with a 48 by 48px target, and the paired FAB is 56 by 56px.",
+    "least": 48,
+    "figures": [],
+    "parts": [
+      "first",
+      "second",
+      "last",
+      "fab"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 7.2,
+      "part": "first",
+      "variants": [
+        {
+          "name": "standard",
+          "attributes": {
+            "color": "standard"
+          }
+        },
+        {
+          "name": "vibrant",
+          "attributes": {
+            "color": "vibrant"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the action icon has at least 7.2:1 in every variant.",
+      "**Reduced motion:** with the system's setting, hiding and collapsing transitions on scroll collapse to 0.01ms.",
+      "**Right to left:** the item order and the paired FAB's start or end side mirror, and `Left` and `Right` trade directions."
+    ]
+  },
+  "app": {
+    "text": "Give the toolbar an `ariaLabel` (`aria-label` on `<m-toolbar>`) when a page has more than one toolbar, and give every icon-only action and paired FAB its own `ariaLabel`.",
+    "example": "toolbar:\n  variant: floating\n  ariaLabel: Message actions\n  items:\n    - { icon: archiveIcon, ariaLabel: Archive }\n    - { icon: deleteIcon, ariaLabel: Delete }\n    - { icon: snoozeIcon, ariaLabel: Snooze }\n  fab:\n    icon: replyIcon\n    ariaLabel: Reply",
+    "points": [
+      "Set `toggle: true` on actions that switch a state on and off so they carry `aria-pressed` in the tree.",
+      "Do not place a docked toolbar and a navigation bar on the same screen."
+    ]
+  }
+}

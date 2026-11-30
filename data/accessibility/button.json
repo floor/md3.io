@@ -1,0 +1,174 @@
+{
+  "component": "button",
+  "figure": {
+    "label": "keyboard",
+    "name": "button's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        { "id": "save", "text": "Save" },
+        { "id": "delete", "text": "Delete", "disabled": true },
+        { "id": "follow", "text": "Follow", "toggle": true }
+      ]
+    }
+  },
+  "parts": {
+    "save": { "role": "button", "name": "Save" },
+    "delete": { "role": "button", "name": "Delete" },
+    "follow": { "role": "button", "name": "Follow" },
+    "pressed": {
+      "role": "button",
+      "name": "Follow",
+      "reach": { "from": "follow", "press": ["Enter"] }
+    }
+  },
+  "keyboard": {
+    "text": "Tab skips disabled buttons. Try an action and a toggle here.",
+    "rows": [
+      {
+        "on": "Buttons",
+        "keys": ["Tab", "Shift+Tab"],
+        "does": "Goes to the next or the previous enabled button.",
+        "checks": [
+          {
+            "from": "save",
+            "press": ["Tab"],
+            "focus": "follow",
+            "states": [{ "part": "delete", "of": "disabled", "is": "true" }]
+          },
+          { "from": "follow", "press": ["Shift+Tab"], "focus": "save" }
+        ]
+      },
+      {
+        "on": "Button",
+        "keys": ["Enter", "Space"],
+        "does": "Presses the button.",
+        "checks": [
+          { "from": "save", "press": ["Enter"], "event": "click", "focus": "save" },
+          { "from": "save", "press": ["Space"], "event": "click", "focus": "save" }
+        ]
+      },
+      {
+        "on": "Toggle button",
+        "keys": ["Enter", "Space"],
+        "does": "Selects or clears the toggle button, keeping the focus on it.",
+        "checks": [
+          {
+            "from": "follow",
+            "press": ["Enter"],
+            "event": "change",
+            "focus": "follow",
+            "states": [{ "part": "follow", "of": "aria-pressed", "is": "true" }]
+          },
+          {
+            "from": "follow",
+            "press": ["Space"],
+            "event": "change",
+            "focus": "follow",
+            "states": [{ "part": "follow", "of": "aria-pressed", "is": "true" }]
+          },
+          {
+            "from": "follow",
+            "press": ["Enter", "Enter"],
+            "states": [{ "part": "follow", "of": "aria-pressed", "is": "false" }]
+          },
+          {
+            "from": "follow",
+            "press": ["Space", "Space"],
+            "states": [{ "part": "follow", "of": "aria-pressed", "is": "false" }]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Focus follows the buttons' order in both reading directions. The ring is 3px, 2px away from the button.",
+    "ring": { "part": "save", "width": "3px", "offset": "2px" },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {
+          "elements": [
+            { "id": "save", "text": "Save" },
+            { "id": "follow", "text": "Follow", "toggle": true }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {
+          "elements": [
+            { "id": "save", "text": "Save" },
+            { "id": "follow", "text": "Follow", "toggle": true }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      { "part": "Button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "" },
+      { "part": "Disabled button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Disabled, with `disabled`" },
+      { "part": "Toggle button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Pressed or not pressed, with `toggle`" }
+    ],
+    "trees": [
+      { "name": "action tree", "root": "save", "tree": "- button \"Save\"" },
+      { "name": "disabled tree", "root": "delete", "tree": "- button \"Delete\" [disabled]" },
+      { "name": "toggle tree", "root": "follow", "tree": "- button \"Follow\"" },
+      { "name": "pressed tree", "root": "follow", "after": "pressed", "tree": "- button \"Follow\" [pressed]" }
+    ]
+  },
+  "targets": {
+    "text": "The extra-small and small buttons can be pressed over at least 48 by 48px. Their visible heights are 32px and 40px. Round and square have the same target here.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Extra small, round",
+        "set": { "elements": [{ "id": "go", "text": "Go", "size": "xs", "shape": "round" }] },
+        "stops": 1
+      },
+      {
+        "name": "Extra small, square",
+        "set": { "elements": [{ "id": "go", "text": "Go", "size": "xs", "shape": "square" }] },
+        "stops": 1
+      },
+      {
+        "name": "Small, round",
+        "set": { "elements": [{ "id": "go", "text": "Go", "size": "s", "shape": "round" }] },
+        "stops": 1
+      },
+      {
+        "name": "Small, square",
+        "set": { "elements": [{ "id": "go", "text": "Go", "size": "s", "shape": "square" }] },
+        "stops": 1
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 5.8,
+      "part": "save",
+      "variants": ["filled", "tonal", "outlined", "elevated", "text"]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the enabled text has at least 5.8:1 in every variant."
+    ]
+  },
+  "app": {
+    "text": "Name the action. Give `ariaLabel` when there is an icon and no visible label.",
+    "example": "button:\n  icon: addIcon\n  ariaLabel: Add to cart\n  on click: addToCart()",
+    "points": [
+      "Set `disabled` while an action is unavailable. The button leaves the tab order and its handlers are not called.",
+      "For a form action, set `type: 'submit'`. A native button submits its form; the web component submits its host's form.",
+      "Use `toggle` for an action that stays selected, with a label that makes sense in either state."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, filled, tonal and elevated buttons have no visible edge against the page. Outlined keeps a 1px border. A fix is planned."
+  ]
+}

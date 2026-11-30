@@ -273,6 +273,8 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
   let markup = element!.trim();
   const add = (selector: string | undefined, attribute: string) => {
+    // One named by its id (a tooltip's trigger): its tag, from the code.
+    if (selector?.startsWith('#')) selector = `${new RegExp(`<([a-z-]+)(?=[^>]* id="${selector.slice(1)}")`).exec(markup)?.[1] ?? selector}[id="${selector.slice(1)}"]`;
     const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])*)(?::nth-of-type\((\d+)\))?$/.exec(selector) : null;
     if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
     const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<m-${slug}(?=[\\s>])`);
@@ -318,6 +320,16 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
+  // A real overlay, closed, and the button that opens it (src/client/catalog/opener.ts).
+  opener: (slug, { opener, ...settings }) => {
+    const { markup, config } = elementOf(slug, settings);
+    if (slug === 'menu') {
+      const trigger = { text: String(opener), variant: 'tonal' };
+      const button = m('button', { variant: trigger.variant }, escape(trigger.text));
+      return { config: { ...config, trigger }, markup: `<div data-opener="${slug}">${button}${markup}</div>` };
+    }
+    return { config, markup: `<div data-opener="${slug}">${m('button', { variant: 'tonal', 'data-catalog-open': slug }, String(opener))}${markup}</div>` };
+  },
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
   carousel: (slug, settings) => {
     const { layout, photos, ...options } = settings as { layout: CarouselVariant; photos?: number[] };
@@ -545,18 +557,23 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return undefined;
   const value = (JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec)[key];
-  if (!value) return undefined;
+  return value && playgroundOf(slug, value, `playground-${key}`, key);
+}
+/** One value as a playground of its own: its figure and its code. */
+export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: string, key = value.label): string {
   const made = makeValue(slug, value);
   // The page's options first in the code and over the template's, which adds what it shows (a sheet's content).
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   return withDays(renderPlaygrounds({
-    id: `playground-${key}`, slug, frameworks: FRAMEWORK_LOGOS(),
+    id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
       codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   }));
 }
+/** One value's figure alone, drawn by the server. */
+export const valueFigure = (slug: string, value: PlaygroundValueSpec): string => serverRender(makeValue(slug, value).markup);
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */

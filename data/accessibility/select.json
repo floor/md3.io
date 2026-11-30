@@ -1,0 +1,519 @@
+{
+  "component": "select",
+  "figure": {
+    "label": "keyboard",
+    "content": {
+      "template": "field",
+      "label": "Fruit",
+      "name": "fruit",
+      "value": "apple",
+      "supportingText": "Pick one fruit",
+      "options": [
+        {
+          "id": "apple",
+          "text": "Apple"
+        },
+        {
+          "id": "banana",
+          "text": "Banana"
+        },
+        {
+          "id": "cherry",
+          "text": "Cherry",
+          "disabled": true
+        },
+        {
+          "id": "date",
+          "text": "Date"
+        },
+        {
+          "id": "fig",
+          "text": "Fig"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "field": {
+      "role": "combobox",
+      "name": "Fruit"
+    },
+    "list": {
+      "role": "listbox"
+    },
+    "first": {
+      "role": "option",
+      "name": "Apple",
+      "reach": {
+        "from": "field",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "second": {
+      "role": "option",
+      "name": "Banana",
+      "reach": {
+        "from": "field",
+        "press": [
+          "Enter",
+          "ArrowDown"
+        ]
+      }
+    },
+    "fourth": {
+      "role": "option",
+      "name": "Date",
+      "reach": {
+        "from": "field",
+        "press": [
+          "Enter",
+          "ArrowDown",
+          "ArrowDown"
+        ]
+      }
+    },
+    "last": {
+      "role": "option",
+      "name": "Fig",
+      "reach": {
+        "from": "field",
+        "press": [
+          "End"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Focus stays on the field. The highlight moves through the options while the current value stays in the field until you choose.",
+    "rows": [
+      {
+        "on": "Closed field",
+        "keys": [
+          "Enter",
+          "Space",
+          "Down",
+          "Up",
+          "Alt+Down"
+        ],
+        "does": "Opens the list and highlights the selected option.",
+        "checks": [
+          {
+            "from": "field",
+            "press": [
+              "Enter"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "field",
+            "press": [
+              "Space"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "field",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "field",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "field",
+            "press": [
+              "Alt+ArrowDown"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Field",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Highlights the first or last available option. Opens the list if it was closed.",
+        "checks": [
+          {
+            "from": "field",
+            "press": [
+              "Home"
+            ],
+            "focus": "first",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "field",
+            "press": [
+              "End"
+            ],
+            "focus": "last",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Open list",
+        "keys": [
+          "Down",
+          "Up",
+          "Page Down",
+          "Page Up"
+        ],
+        "does": "Moves the highlight by one option or a page and skips disabled options.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "second",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "fourth"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "fourth"
+          },
+          {
+            "from": "first",
+            "press": [
+              "PageDown"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "PageUp"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Field",
+        "keys": [
+          "Letter"
+        ],
+        "does": "Highlights an option whose label starts with the typed letter. It opens the list if needed.",
+        "checks": [
+          {
+            "from": "field",
+            "press": [
+              "b"
+            ],
+            "focus": "second",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "b"
+            ],
+            "focus": "second"
+          }
+        ]
+      },
+      {
+        "on": "Open list",
+        "keys": [
+          "Enter",
+          "Space",
+          "Alt+Up",
+          "Tab"
+        ],
+        "does": "Chooses the highlighted option and closes the list. Tab also advances to the next control.",
+        "checks": [
+          {
+            "from": "second",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "gone": "list",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Banana"
+              }
+            ]
+          },
+          {
+            "from": "second",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "gone": "list",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Banana"
+              }
+            ]
+          },
+          {
+            "from": "second",
+            "press": [
+              "Alt+ArrowUp"
+            ],
+            "event": "change",
+            "gone": "list",
+            "focus": "field",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Banana"
+              }
+            ]
+          },
+          {
+            "from": "second",
+            "press": [
+              "Tab"
+            ],
+            "event": "change",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Banana"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Open list",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Closes the list and keeps the previous value.",
+        "checks": [
+          {
+            "from": "second",
+            "press": [
+              "Escape"
+            ],
+            "focus": "field",
+            "gone": "list",
+            "states": [
+              {
+                "part": "field",
+                "of": "aria-expanded",
+                "is": "false"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Apple"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the field once. The ring is 3px, drawn inside the highlighted option. A pointer shows no ring.",
+    "ring": {
+      "part": "second",
+      "width": "3px",
+      "offset": "-3px"
+    },
+    "figures": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. Opening the field links it to the listbox and sets the active option through `aria-activedescendant`.",
+    "rows": [
+      {
+        "part": "Field",
+        "role": "combobox",
+        "name": "Its label",
+        "state": "Expanded while the list is open"
+      },
+      {
+        "part": "List",
+        "role": "listbox",
+        "name": "None",
+        "state": "In the tree while open"
+      },
+      {
+        "part": "Choice",
+        "role": "option",
+        "name": "Its text",
+        "state": "Selected if it holds the current value"
+      },
+      {
+        "part": "Unavailable choice",
+        "role": "option",
+        "name": "Its text",
+        "state": "Disabled, with `aria-disabled`"
+      }
+    ],
+    "trees": [
+      {
+        "name": "closed field tree",
+        "root": "field",
+        "tree": "- combobox \"Fruit\": Apple"
+      },
+      {
+        "name": "open field tree",
+        "root": "field",
+        "after": "first",
+        "tree": "- combobox \"Fruit\" [expanded]: Apple"
+      },
+      {
+        "name": "list tree",
+        "root": "list",
+        "after": "first",
+        "tree": "- listbox:\n  - option \"Apple\" [selected]\n  - option \"Banana\"\n  - option \"Cherry\" [disabled]\n  - option \"Date\"\n  - option \"Fig\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "An option in the popup can be pressed over at least 48 by 48px.",
+    "least": 48,
+    "parts": [
+      "first",
+      "second",
+      "fourth"
+    ],
+    "figures": []
+  },
+  "display": {
+    "contrast": {
+      "part": "field",
+      "least": 9.4,
+      "variants": [
+        "filled",
+        "outlined"
+      ]
+    },
+    "points": [
+      "**Contrast** in the baseline theme, light and dark, is at least 9.4:1 for the field value in every variant."
+    ]
+  },
+  "issues": [
+    "The compact field has a 40px target height, below 48px."
+  ],
+  "app": {
+    "text": "Give the field a visible label and make each option clear on its own.",
+    "example": "select:\n  label: Fruit\n  name: fruit\n  options:\n    - { id: apple, text: Apple }\n    - { id: banana, text: Banana }\n    - { id: cherry, text: Cherry }",
+    "points": [
+      "Mark unavailable options disabled. Use supporting text for a hint or a message that explains an error."
+    ]
+  }
+}
