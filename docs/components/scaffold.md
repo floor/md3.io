@@ -11,8 +11,8 @@ optional: a second pane beside the first, bars at the top and bottom, rails at t
 it is given, following its own box and not the window, so a whole app's page can be one, and so can a card, a dialog's
 content or a phone-sized preview.
 
-The scaffold is a preview in 3.17.0: it is in `material@next` from 3.17.0-next.4, and its names and options may
-still change before 3.17.0. It is opt-in: nothing in `material`, `material/styles` or `material/elements`
+The scaffold is a preview in 3.17.0: it is in `material@next` from 3.17.0-next.4 (its single pane and its widths
+from 3.17.0-next.7), and its names and options may still change before 3.17.0. It is opt-in: nothing in `material`, `material/styles` or `material/elements`
 includes it, so each use imports its own entry and its own stylesheet.
 
 ## Use it
@@ -44,9 +44,9 @@ A scaffold in a box of 360 by 420px: the bars keep their places and the list bet
 
 ```html
 <div class="preview">
-  <m-scaffold layout="feed" feed-label="Inbox">
+  <m-scaffold layout="single-pane" main-label="Inbox">
     <m-app-bar slot="top" headline="Inbox" no-scroll></m-app-bar>
-    <m-list slot="feed" aria-label="Mail" selection="none">
+    <m-list slot="main" aria-label="Mail" selection="none">
       <m-list-item headline="Ada Vale" supporting-text="Lunch on Friday?"></m-list-item>
       <m-list-item headline="Sam Holt" supporting-text="The train tickets"></m-list-item>
     </m-list>
@@ -66,7 +66,8 @@ A scaffold in a box of 360 by 420px: the bars keep their places and the list bet
 }
 ```
 
-For one pane use `feed`, and name it with `feed-label`. Two panes need a box of at least 840px, whatever the window.
+A single pane has no role and no name unless `main-label` gives one. For content that goes edge to edge, set
+`--mtrl-scaffold-margin-leading` and `--mtrl-scaffold-margin-trailing` to `0px` on the element.
 
 ## Layouts
 
@@ -74,7 +75,10 @@ For one pane use `feed`, and name it with `feed-label`. Two panes need a box of 
 |--------|-------|-----------------|
 | `list-detail` (default) | `list`, `detail` | The list is the fixed pane, at the leading side |
 | `supporting-pane` | `main`, `supporting` | The supporting pane is the fixed pane, at the trailing side |
-| `feed` | `feed` | One pane at every width |
+| `feed` | `feed` | One pane at every width, named "Feed" |
+| `single-pane` | `main` | One pane at every width, with no name of its own |
+
+The default is `list-detail`, which keeps a place for both its panes: for one pane, say `single-pane`.
 
 `supportingPosition: 'leading'` (`supporting-position="leading"` on the element) puts the supporting pane first,
 on screen and in the document. `setSupportingPosition(side)` moves it later, in `supporting-pane` only.
@@ -89,6 +93,17 @@ The scaffold measures its own width, not the window's, so one inside a dialog or
 | from 600px | `medium` | 24px | The selected one |
 | from 840px | `expanded` | 24px | Two: the fixed one is 360px |
 | from 1200px | `large` (`extra-large` from 1600px) | 24px | Two: the fixed one is 412px |
+
+Two options change when and how two panes show, in whole pixels: `twoPaneMinWidth` (`two-pane-min-width`) is the width
+from which they may, in place of 840px, and `fixedPaneWidth` (`fixed-pane-width`) is the fixed pane's. This one has both
+panes in a box of 600px:
+
+```html
+<m-scaffold two-pane-min-width="600" fixed-pane-width="200" list-label="Messages" detail-label="Message">
+  <div slot="list">Messages</div>
+  <article slot="detail">The message</article>
+</m-scaffold>
+```
 
 The panes are 24px apart. A second pane shows only when the other keeps at least 320px: a rail that takes too much
 leaves the selected pane alone. `getSize()` and `getVisible()` answer for now; `sizechange` tells of a new size
@@ -236,7 +251,9 @@ With a framework's server rendering, import that entry in the server process as 
 
 | Option | Attribute | Type | Default |
 |--------|-----------|------|---------|
-| `layout` | `layout` | `list-detail`, `supporting-pane`, `feed` | `list-detail` |
+| `layout` | `layout` | `list-detail`, `supporting-pane`, `feed`, `single-pane` | `list-detail` |
+| `twoPaneMinWidth` | `two-pane-min-width` | Whole pixels, from 1 to 10000 | 840 |
+| `fixedPaneWidth` | `fixed-pane-width` | Whole pixels, from 1 to 10000 | 360, or 412 from 1200px |
 | `pane` | `pane` | A pane of the layout | The layout's first pane |
 | `supportingPosition` | `supporting-position` | `leading`, `trailing` | `trailing` |
 | `labels` | `list-label`, `detail-label`, `main-label`, `supporting-label`, `feed-label` | string | The pane's name |
@@ -246,5 +263,6 @@ With a framework's server rendering, import that entry in the server process as 
 
 ## Accessibility
 
-Each pane is a `group` with a name for assistive technology: its own ("List", "Detail") unless `labels` gives one.
+Each pane is a `group` with a name for assistive technology: its own ("List", "Detail") unless `labels` gives one. A
+single pane is neither, unless `labels` names it.
 Give the names your users know. The document's order is the order on screen.
