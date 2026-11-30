@@ -187,7 +187,26 @@
       "width": "3px",
       "offset": "2px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Standard, left to right",
+        "set": {
+          "template": "open-sheet"
+        },
+        "stops": 1,
+        "dir": "ltr",
+        "passive": true
+      },
+      {
+        "name": "Standard, right to left",
+        "set": {
+          "template": "open-sheet"
+        },
+        "stops": 1,
+        "dir": "rtl",
+        "passive": true
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -228,7 +247,16 @@
   "targets": {
     "text": "The close button is 40 by 40px to the eye. It can be pressed over at least 48 by 48px.",
     "least": 48,
-    "figures": [],
+    "figures": [
+      {
+        "name": "Standard sheet close button",
+        "set": {
+          "template": "open-sheet"
+        },
+        "stops": 1,
+        "passive": true
+      }
+    ],
     "parts": [
       "close"
     ]
@@ -254,7 +282,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the body text has at least 8.4:1 in every variant.",
+      "**Reduced motion:** the sheet appears in place. Its usual opening slide lasts 450ms.",
+      "**Text size:** raising the page’s base font to 24px leaves the heading at 22px.",
+      "**Right to left:** the sheet moves from the right edge to the left edge."
     ]
   },
   "app": {

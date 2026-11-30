@@ -355,7 +355,28 @@
       "width": "3px",
       "offset": "2px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Left to right",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 8,
+        "dir": "ltr",
+        "start": ".mtrl-datepicker__day[tabindex=\"0\"]",
+        "passive": true
+      },
+      {
+        "name": "Right to left",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 8,
+        "dir": "rtl",
+        "start": ".mtrl-datepicker__day[tabindex=\"0\"]",
+        "passive": true
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
@@ -406,9 +427,19 @@
     ]
   },
   "targets": {
-    "text": "A day draws a 40px circle. Its button and the calendar action buttons can be pressed over at least 48 by 48px.",
+    "text": "A day draws a 40px circle. A day and the calendar controls shown here can be pressed over at least 48 by 48px. The dashed areas are measured in the figure.",
     "least": 48,
-    "figures": [],
+    "figures": [
+      {
+        "name": "Calendar controls",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 8,
+        "passive": true,
+        "measure": "button[data-date][tabindex=\"0\"], button:not([data-date]):not([tabindex=\"-1\"])"
+      }
+    ],
     "parts": [
       "day",
       "cancel",
@@ -427,7 +458,10 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the default calendar and date-entry text has at least 11.0:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, the default calendar and date-entry text has at least 11.0:1 in every variant.",
+      "**Reduced motion:** the calendar appears at once.",
+      "**Text size:** raising the page’s base font to 24px leaves the title at 14px.",
+      "**Right to left:** the calendar columns mirror, and Left and Right swap. The Tab order stays the same."
     ]
   },
   "app": {
