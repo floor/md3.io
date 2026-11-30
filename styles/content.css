@@ -330,6 +330,11 @@
 .md table:not(:has([align="right"])) :is(thead th, tbody td):first-child {
     width: 11em;
 }
+/* Of two columns, where there is room, the first takes its share from there, and a name in code stays on one line. */
+@media (min-width: 600px) {
+    .md table:not(:has([align="right"], th:nth-child(3))) :is(thead th, tbody td):first-child { width: auto; min-width: 11em; }
+    .md tbody td:first-child:nth-last-child(2) code { white-space: nowrap; }
+}
 
 /* A right-aligned column (|---:|) holds figures: its header aligns with them, and it
    takes only its widest figure, leaving the free width to the text. */
