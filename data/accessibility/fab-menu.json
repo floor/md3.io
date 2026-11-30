@@ -683,10 +683,13 @@
   },
   "display": {
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the list-item text, with the focus on it has at least 5.5:1 in every variant."
+      "**Contrast:** in the baseline theme, light and dark, list-item text at rest has at least 7.1:1 in all three colors.",
+      "**Reduced motion:** the list opens without movement, but its items still fade in.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** list-item icons move to the right of their text."
     ],
     "contrast": {
-      "least": 5.5,
+      "least": 7.1,
       "part": "note",
       "on": ".mtrl-fab-menu__item-text",
       "variants": [

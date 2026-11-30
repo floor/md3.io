@@ -658,7 +658,10 @@
     },
     "points": [
       "**Contrast:** in the baseline theme, light and dark, the text of flat filter, input, assist and suggestion chips has at least 7.1:1 in every variant.",
-      "**Forced colors:** in Chromium, flat and elevated chips keep a 1px edge, including selected filter and input chips."
+      "**Forced colors:** in Chromium, flat and elevated chips keep a 1px edge, including selected filter and input chips.",
+      "**Reduced motion:** selection colors and the check icon still fade with the system’s setting.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** leading icons and remove buttons trade sides."
     ]
   },
   "app": {
