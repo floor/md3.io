@@ -1,11 +1,12 @@
 // The dialog card: the real dialog, open in the card. A list of choices between dividers,
-// Cancel and OK. The Overview's figures are built from their code's options (component-properties.ts). A fresh one opens a moment after it closes, except in the Overview's
+// Cancel, and OK once a choice is made. The Overview's figures are built from their code's options (component-properties.ts). A fresh one opens a moment after it closes, except in the Overview's
 // glance, an alarm's settings: there it closes for real (the owner, 2026-11-28). OK writes the chosen sound into
 // the Alarm sound row, Cancel leaves it, and the row opens the dialog again on that sound.
 import 'material/elements/css/dialog';
 import 'material/elements/css/button';
 import { registerStyles } from 'material/elements';
 import createDialog from 'material/components/dialog';
+import createRadios from 'material/components/radios';
 import { keepFocusInCard } from './card-focus';
 import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
@@ -26,7 +27,7 @@ registerStyles({
     + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
     + '.catalog-dialog--scene .mtrl-dialog__overlay{position:absolute;padding:16px}'
     + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;zoom:0.85}'
-    + '.catalog-dialog m-radios{display:block;padding-block:8px}'
+    + '.catalog-dialog .mtrl-radios,.catalog-dialog m-radios{display:block;padding-block:8px}'
     // A property section's dialog keeps its own width (its size).
     // A property section's dialog takes material's own width for its size, out of a 600px container.
     + '.catalog-dialog.catalog-dialog--sized{width:600px}'
@@ -75,9 +76,10 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
     if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
     closed = false;
     if (config.section) kit.announce(true);
-    // The figure's options are its code's (the radios in its content too); the card has its own.
-    const own = config.options ?? { title: 'Alarm sound', size: 'small', divider: true, content: `<m-radios name="alarm-sound">${choices.map(choice => `<m-radio value="${choice.value}">${choice.label}</m-radio>`).join('')}</m-radios>`,
-      buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true }] };
+    // The figure's options are its code's (the radios in its content too); the card, which has no code, has its own:
+    // its OK waits for a choice.
+    const own = config.options ?? { title: 'Alarm sound', size: 'small', divider: true, buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true, attributes: { disabled: true } }] };
+    const cardRadios = config.options ? undefined : createRadios({ name: 'alarm-sound', options: choices, direction: 'vertical' });
     const buttons = own.buttons as Record<string, unknown>[];
     const dialog = createDialog({
       ...own, open: false,
@@ -91,6 +93,10 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
     } as never);
     const radios = () => dialog.getContentElement()?.querySelector<HTMLElement & { value: string | null }>('m-radios');
     if (config.scene && chosen) radios()?.setAttribute('value', chosen);
+    if (cardRadios) {
+      dialog.getContentElement()?.append(cardRadios.element);
+      cardRadios.element.addEventListener('change', () => dialog.getFooterElement()?.querySelector('button[disabled]')?.removeAttribute('disabled'));
+    }
     dialog.on('close', () => {
       if (config.section) { closed = true; kit.announce(false); return; }
       if (!config.scene) { timer = window.setTimeout(open, 1500); return; }
@@ -101,7 +107,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
       if (hadFocus) shell?.querySelector<HTMLElement>('.property-dialog-screen__open')?.focus({ preventScroll: true });
     });
     dialog.open();
-    current = dialog;
+    current = { destroy: () => { cardRadios?.destroy(); dialog.destroy(); } };
   };
   keepFocusInCard(host);
   // The page loads with it open: the transitions are for what people do.
@@ -109,7 +115,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); current?.destroy(); } };
 };
 
-const styles = ['progress', 'button', 'divider', 'dialog', 'catalog-dialog', SETTLE_STYLES];
+const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'catalog-dialog', SETTLE_STYLES];
 export const define = (): void => {
   // The glance's alarm screen has a switch (Snooze); the dialog's content, radios.
   defineSwitch();
