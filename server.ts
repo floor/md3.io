@@ -18,6 +18,8 @@ import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt } from './
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals } from './src/server/catalog';
+import { withFigures } from './src/server/accessibility-figures';
+import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
 import { RELEASES, releaseVersion, watchReleases } from './src/server/releases';
@@ -546,9 +548,10 @@ export async function handleRequest(request: Request): Promise<Response> {
       slug, componentHeader: componentHeader(slug, tab),
       // The framework switcher heads every tab, icons only, at the right.
       frameworksRow: frameworkChipsRow(() => true, 'docs-frameworks component-frameworks'),
-      html: tab === 'develop' ? document.develop : document.accessibility,
-      toc: [...(tab === 'develop' ? document.developToc : [{ id: 'accessibility', title: 'Accessibility' }])],
-      frameworks: tab === 'develop' && document.frameworks,
+      html: tab === 'develop' ? document.develop : withFigures(slug, document.accessibility),
+      // Its sections, or the section itself where it has none.
+      toc: tab === 'develop' ? [...document.developToc] : accessibilitySpec(slug) ? headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })) : [{ id: 'accessibility', title: 'Accessibility' }],
+      frameworks: document.frameworks && (tab === 'develop' || !!accessibilitySpec(slug)),
     });
   }
   else if (/^\/docs\/(?:components\/)?[a-z-]+\/$/.test(path) && path.split('/').at(-2)! in FRAMEWORK_GUIDES) {

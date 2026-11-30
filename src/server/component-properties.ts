@@ -545,18 +545,23 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return undefined;
   const value = (JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec)[key];
-  if (!value) return undefined;
+  return value && playgroundOf(slug, value, `playground-${key}`, key);
+}
+/** One value as a playground of its own: its figure and its code. */
+export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: string, key = value.label): string {
   const made = makeValue(slug, value);
   // The page's options first in the code and over the template's, which adds what it shows (a sheet's content).
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   return withDays(renderPlaygrounds({
-    id: `playground-${key}`, slug, frameworks: FRAMEWORK_LOGOS(),
+    id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
       codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   }));
 }
+/** One value's figure alone, drawn by the server. */
+export const valueFigure = (slug: string, value: PlaygroundValueSpec): string => serverRender(makeValue(slug, value).markup);
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */

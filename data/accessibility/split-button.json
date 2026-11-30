@@ -1,0 +1,99 @@
+{
+  "component": "split-button",
+  "figure": {
+    "label": "keyboard",
+    "name": "split button's keyboard",
+    "content": {
+      "template": "element",
+      "text": "Save",
+      "groupLabel": "Save",
+      "trailingLabel": "More save options",
+      "items": [
+        { "id": "copy", "text": "Save a copy" },
+        { "id": "draft", "text": "Save as draft" },
+        { "id": "email", "text": "Email it" }
+      ]
+    }
+  },
+  "keyboard": {
+    "text": "Two stops for Tab, and a menu that keeps the focus while it is open. Try it here.",
+    "rows": [
+      { "on": "Page", "keys": ["Tab"], "does": "Goes to the leading button, then to the trailing one.",
+        "checks": [{ "from": "leading", "press": ["Tab"], "focus": "trailing" }] },
+      { "on": "Leading button", "keys": ["Enter", "Space"], "does": "Presses it.",
+        "checks": [{ "from": "leading", "press": ["Enter"], "event": "click", "focus": "leading" }, { "from": "leading", "press": ["Space"], "event": "click", "focus": "leading" }] },
+      { "on": "Trailing button", "keys": ["Enter", "Space", "Down"], "does": "Opens the menu on its first item.",
+        "checks": [{ "from": "trailing", "press": ["Enter"], "focus": "first" }, { "from": "trailing", "press": ["Space"], "focus": "first" }, { "from": "trailing", "press": ["ArrowDown"], "focus": "first" }] },
+      { "on": "Trailing button", "keys": ["Up"], "does": "Opens the menu on its last item.",
+        "checks": [{ "from": "trailing", "press": ["ArrowUp"], "focus": "last" }] },
+      { "on": "Menu", "keys": ["Down", "Up"], "does": "Goes to the next or the previous item, and around at the ends.",
+        "checks": [{ "from": "first", "press": ["ArrowDown"], "focus": "second" }, { "from": "first", "press": ["ArrowUp"], "focus": "last" }, { "from": "first", "press": ["End", "ArrowDown"], "focus": "first" }] },
+      { "on": "Menu", "keys": ["Home", "End"], "does": "Goes to the first or the last item.",
+        "checks": [{ "from": "first", "press": ["End"], "focus": "last" }, { "from": "first", "press": ["End", "Home"], "focus": "first" }] },
+      { "on": "Menu", "keys": ["A letter"], "does": "Goes to the next item that starts with it.",
+        "checks": [{ "from": "first", "press": ["e"], "focus": "last" }] },
+      { "on": "Menu", "keys": ["Enter", "Space"], "does": "Chooses the item and closes the menu; the trailing button has the focus again.",
+        "checks": [{ "from": "first", "press": ["Enter"], "event": "select", "focus": "trailing" }, { "from": "first", "press": ["Space"], "event": "select", "focus": "trailing" }] },
+      { "on": "Menu", "keys": ["Escape", "Tab"], "does": "Closes the menu; the trailing button has the focus again.",
+        "checks": [{ "from": "first", "press": ["Escape"], "focus": "trailing" }, { "from": "first", "press": ["Tab"], "focus": "trailing" }] }
+    ]
+  },
+  "focus": {
+    "text": "The leading button first, in both reading directions. The ring is 3px, 2px away from the button.",
+    "ring": { "width": "3px", "offset": "2px" },
+    "figures": [
+      { "name": "Left to right", "dir": "ltr", "set": { "size": "m" } },
+      { "name": "Right to left", "dir": "rtl", "set": { "size": "m" } }
+    ]
+  },
+  "parts": {
+    "leading": { "role": "button", "name": "Save" },
+    "trailing": { "role": "button", "name": "More save options" },
+    "first": { "role": "menuitem", "name": "Save a copy" },
+    "second": { "role": "menuitem", "name": "Save as draft" },
+    "last": { "role": "menuitem", "name": "Email it" }
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      { "part": "Both halves", "role": "group", "name": "`groupLabel`", "state": "" },
+      { "part": "Leading button", "role": "button", "name": "Its text, or `ariaLabel`", "state": "Disabled, with `disabled`" },
+      { "part": "Trailing button", "role": "button", "name": "`trailingLabel`", "state": "Has a menu; expanded or collapsed; disabled" },
+      { "part": "Menu", "role": "menu", "name": "None", "state": "" },
+      { "part": "Menu item", "role": "menuitem", "name": "Its text", "state": "" }
+    ],
+    "root": "group",
+    "closed": "- group \"Save\":\n  - button \"Save\"\n  - button \"More save options\"",
+    "open": "- group \"Save\":\n  - button \"Save\"\n  - button \"More save options\" [expanded]\n  - menu:\n    - menu:\n      - menuitem \"Save a copy\"\n      - menuitem \"Save as draft\"\n      - menuitem \"Email it\""
+  },
+  "targets": {
+    "text": "Each half can be pressed over at least 48 by 48px, whatever its size. The outlines are measured on these buttons.",
+    "least": 48,
+    "figures": [
+      { "name": "Extra small", "set": { "size": "xs" } },
+      { "name": "Small", "set": { "size": "s" } },
+      { "name": "Medium", "set": { "size": "m" } }
+    ]
+  },
+  "display": {
+    "contrast": { "least": 5.8, "variants": ["filled", "tonal", "outlined", "elevated"] },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the text has at least 5.8:1 against its button in every variant.",
+      "**Reduced motion:** with the system's setting, the shape and the color change at once.",
+      "**Text size:** the text grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Right to left:** the halves trade places, and the order of the focus stays the same."
+    ]
+  },
+  "app": {
+    "text": "Name the trailing button for what it adds to the action, and the two halves together.",
+    "example": "split-button:\n  text: Watch later\n  icon: watchIcon\n  groupLabel: Watch later\n  trailingLabel: More watch options\n  items:\n    - { id: queue, text: Add to queue }\n    - { id: playlist, text: Save to playlist }\n  on click: watchLater()",
+    "points": [
+      "Give `ariaLabel` when the leading button has an icon and no text.",
+      "Keep the leading action out of the menu, unless it has a variation there."
+    ]
+  },
+  "issues": [
+    "**The open menu has no name**, and is announced as a menu within a menu. A fix is planned.",
+    "**Forced colors:** in Chromium the buttons have no edge, only their text and the chevron. A fix is planned."
+  ]
+}
