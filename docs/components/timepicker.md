@@ -129,14 +129,7 @@ the same `{ value }`; its value is `''` until a time is set or confirmed, and th
 
 ## Accessibility
 
-- A native modal `<dialog>`, named by its `title`: the page behind is inert, focus moves in
-  when it opens and returns to the opener when it closes, and `Escape` or the scrim cancels.
-- The dial is a listbox named Hour, Minute or Second, its numbers options named as times
-  ("9 o'clock", "15 minutes"). The arrows move and wrap, `Home` and `End` go to the ends,
-  `Enter` or `Space` selects; numbers outside the limits or off the step are `aria-disabled`.
-- On the dial, the hour and minute boxes are a radiogroup with one Tab stop, and so are AM and
-  PM. In keyboard entry, the fields are number inputs named Hour, Minute and Second.
-- The mode toggle is a button named "Toggle input picker" or "Toggle dial picker".
+<!-- accessibility -->
 
 ## Styling
 

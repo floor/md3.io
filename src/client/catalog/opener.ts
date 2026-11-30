@@ -2,7 +2,11 @@
 // Accessibility page's overlay, which its Overview keeps open in place. Each kind is its own module.
 const kinds: Record<string, () => Promise<{ define: (host: HTMLElement) => void }>> = {
   dialog: () => import('./openers/dialog'),
+  datepicker: () => import('./openers/datepicker'),
+  timepicker: () => import('./openers/timepicker'),
+  snackbar: () => import('./openers/snackbar'),
   'bottom-sheet': () => import('./openers/bottom-sheet'),
+  'side-sheet': () => import('./openers/side-sheet'),
   menu: () => import('./openers/menu'),
 };
 
