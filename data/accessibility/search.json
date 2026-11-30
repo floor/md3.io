@@ -478,13 +478,26 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the search button and then the field. In the open view, Shift+Tab reaches the back button. A query adds a clear button after the field. The ring is 3px, drawn inside the highlighted suggestion. A pointer shows no ring. Hovering over a suggestion keeps the keyboard highlight in place.",
+    "text": "The search button, then the field, in both reading directions. In the open view, Shift+Tab reaches the back button. A query adds a clear button after the field. The ring is 3px, drawn inside the highlighted suggestion. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
       "offset": "-3px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 2
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The field controls the listbox and uses `aria-activedescendant` for the highlight. A polite status gives the number of suggestions.",
@@ -565,14 +578,20 @@
     ]
   },
   "targets": {
-    "text": "The search, back, and clear buttons can be pressed over at least 48 by 48px.",
+    "text": "The search, back, and clear buttons can be pressed over at least 48 by 48px. The dashed areas are measured on the bar. The back and clear buttons are measured in the open view.",
     "least": 48,
+    "figures": [
+      {
+        "name": "Search bar",
+        "set": {},
+        "stops": 2
+      }
+    ],
     "parts": [
       "opener",
       "back",
       "clear"
-    ],
-    "figures": []
+    ]
   },
   "display": {
     "contrast": {
@@ -596,7 +615,10 @@
       ]
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 11.0:1 for the field value in every variant."
+      "**Contrast** in the baseline theme, light and dark, is at least 11.0:1 for the field value in every variant.",
+      "**Reduced motion:** with the system's setting, the bar's height and corner change at once. Its color still takes 0.2s.",
+      "**Text size:** the field is 16px. Doubling the page's root font size leaves it at 16px.",
+      "**Right to left:** the button and the field trade places, and the button stays the first stop."
     ]
   },
   "app": {

@@ -429,13 +429,19 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches the button when the menu is closed. Opening the menu with the keyboard moves focus to an item. The ring is 3px, drawn inside the item. An empty factory menu draws the ring on its surface. A pointer shows no ring.",
+    "text": "The button first, then Open. Opening the menu with the keyboard moves focus to an item. The ring is 3px, drawn inside the item. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
       "offset": "-3px"
     },
-    "figures": []
+    "figures": [
+      {
+        "name": "Closed",
+        "set": {},
+        "stops": 2
+      }
+    ]
   },
   "readers": {
     "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A gap groups items within the same list.",
@@ -525,7 +531,8 @@
           "template": "menu",
           "figure": "density-dense"
         },
-        "stops": 2
+        "stops": 2,
+        "least": 32
       }
     ],
     "parts": [
@@ -572,7 +579,9 @@
       "focused": true
     },
     "points": [
-      "**Contrast** in the baseline theme, light and dark, is at least 5.6:1 for the item label with the focus on it in every variant."
+      "**Contrast** in the baseline theme, light and dark, is at least 5.6:1 for the item label with the focus on it in every variant.",
+      "**Reduced motion:** with the system's setting, the menu fades over 0.1s and does not scale.",
+      "**Text size:** an item's label is 16px. Doubling the page's root font size leaves it at 16px."
     ]
   },
   "app": {
