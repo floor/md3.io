@@ -9,11 +9,20 @@
       "items": [
         {
           "id": "walk",
-          "headline": "Morning walk"
+          "headline": "Morning walk",
+          "supportingText": "Thirty minutes outside"
+        },
+        {
+          "id": "stretch",
+          "headline": "Stretch",
+          "disabled": true
         },
         {
           "id": "read",
           "headline": "Read a chapter"
+        },
+        {
+          "kind": "divider"
         },
         {
           "id": "cook",
@@ -30,6 +39,10 @@
     "first": {
       "role": "button",
       "name": "Morning walk"
+    },
+    "disabled": {
+      "role": "button",
+      "name": "Stretch"
     },
     "second": {
       "role": "button",
@@ -51,7 +64,7 @@
     }
   },
   "keyboard": {
-    "text": "One stop per enabled row for Tab, and the arrow keys to move between rows. Try it here.",
+    "text": "Tab reaches each enabled row in turn, and the arrow keys move between rows. Try it here.",
     "rows": [
       {
         "on": "Page",
@@ -65,7 +78,19 @@
             "press": [
               "Tab"
             ],
-            "focus": "second"
+            "focus": "second",
+            "states": [
+              {
+                "part": "first",
+                "of": "description",
+                "is": "Thirty minutes outside"
+              },
+              {
+                "part": "disabled",
+                "of": "disabled",
+                "is": "true"
+              }
+            ]
           },
           {
             "from": "second",
@@ -195,7 +220,7 @@
     ]
   },
   "focus": {
-    "text": "Every enabled row is a stop for Tab, from top to bottom; a disabled row is skipped. The ring is 3px, drawn inside the row.",
+    "text": "Tab reaches each enabled row from top to bottom; a disabled row is skipped. The ring is 3px, drawn inside the row. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
@@ -205,19 +230,49 @@
       {
         "name": "Left to right",
         "dir": "ltr",
-        "set": {},
+        "set": {
+          "items": [
+            {
+              "id": "walk",
+              "headline": "Morning walk"
+            },
+            {
+              "id": "read",
+              "headline": "Read a chapter"
+            },
+            {
+              "id": "cook",
+              "headline": "Try a new recipe"
+            }
+          ]
+        },
         "stops": 3
       },
       {
         "name": "Right to left",
         "dir": "rtl",
-        "set": {},
+        "set": {
+          "items": [
+            {
+              "id": "walk",
+              "headline": "Morning walk"
+            },
+            {
+              "id": "read",
+              "headline": "Read a chapter"
+            },
+            {
+              "id": "cook",
+              "headline": "Try a new recipe"
+            }
+          ]
+        },
         "stops": 3
       }
     ]
   },
   "readers": {
-    "text": "What the browser tells assistive technology of the example above. With `trackSelection`, each row holds a button with `aria-pressed`; for a single-select listbox of options (`role=\"listbox\"` and `role=\"option\"` with `aria-selected`), wrap the list in JavaScript with `withSingleSelectListbox`. Leading icons are hidden from assistive technology. A trailing control without a name of its own takes the row's headline as its name and the supporting text as its description; a name the app gives wins.",
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. With `trackSelection`, each row holds a button with `aria-pressed`; for a single-select listbox of options (`role=\"listbox\"` and `role=\"option\"` with `aria-selected`), wrap the list in JavaScript with `withSingleSelectListbox`. Leading icons are hidden from assistive technology. A trailing control without a name of its own takes the row's headline as its name and the supporting text as its description; a name the app gives wins.",
     "rows": [
       {
         "part": "List",
@@ -229,23 +284,17 @@
         "part": "Row",
         "role": "listitem",
         "name": "None",
-        "state": "Disabled, with `disabled`"
+        "state": "Disabled (`aria-disabled=\"true\"`), with `disabled`"
       },
       {
         "part": "Row button",
         "role": "button",
         "name": "The row's `headline`",
-        "state": "Pressed or not pressed; described by `supportingText`; disabled"
+        "state": "Pressed or not pressed; `supportingText` is its description; disabled, with `disabled`"
       },
       {
         "part": "Divider",
         "role": "separator",
-        "name": "None",
-        "state": ""
-      },
-      {
-        "part": "Subheader",
-        "role": "presentation",
         "name": "None",
         "state": ""
       }
@@ -254,13 +303,13 @@
       {
         "name": "tree",
         "root": "list",
-        "tree": "- list \"Ideas for today\":\n  - listitem:\n    - button \"Morning walk\"\n    - text: Morning walk\n  - listitem:\n    - button \"Read a chapter\"\n    - text: Read a chapter\n  - listitem:\n    - button \"Try a new recipe\"\n    - text: Try a new recipe"
+        "tree": "- list \"Ideas for today\":\n  - listitem:\n    - button \"Morning walk\"\n    - text: Morning walk Thirty minutes outside\n  - listitem:\n    - button \"Stretch\" [disabled]\n    - text: Stretch\n  - listitem:\n    - button \"Read a chapter\"\n    - text: Read a chapter\n  - separator\n  - listitem:\n    - button \"Try a new recipe\"\n    - text: Try a new recipe"
       },
       {
         "name": "selected tree",
         "root": "list",
         "after": "selected",
-        "tree": "- list \"Ideas for today\":\n  - listitem:\n    - button \"Morning walk\" [pressed]\n    - text: Morning walk\n  - listitem:\n    - button \"Read a chapter\"\n    - text: Read a chapter\n  - listitem:\n    - button \"Try a new recipe\"\n    - text: Try a new recipe"
+        "tree": "- list \"Ideas for today\":\n  - listitem:\n    - button \"Morning walk\" [pressed]\n    - text: Morning walk Thirty minutes outside\n  - listitem:\n    - button \"Stretch\" [disabled]\n    - text: Stretch\n  - listitem:\n    - button \"Read a chapter\"\n    - text: Read a chapter\n  - separator\n  - listitem:\n    - button \"Try a new recipe\"\n    - text: Try a new recipe"
       }
     ]
   },
@@ -275,8 +324,8 @@
       ]
     },
     "points": [
-      "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 against the row in every variant.",
-      "**Text size:** the text grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Contrast:** in the baseline theme, light and dark, the headline has at least 14.3:1 in every variant.",
+      "**Text size:** the headline is 16px and the supporting text is 14px. Doubling the page's root font size leaves them at 16px and 14px.",
       "**Right to left:** the leading and trailing slots trade places, and the order of the rows stays the same."
     ]
   },
@@ -289,7 +338,6 @@
     ]
   },
   "issues": [
-    "**Row text is repeated in the accessibility tree:** the row's button is named by the headline and described by the supporting text, and those text elements also stay exposed beside the button in the `listitem`.",
-    "**Overline and trailing text are not linked to the row's button:** the button references only the headline (`aria-labelledby`) and supporting text (`aria-describedby`), so `overline` and `trailing` text are omitted when focus lands on the button."
+    "**Row text is repeated in the tree:** the row's button takes the headline as its name and the supporting text as its description, and those text elements also stay in the tree beside the button in the `listitem`."
   ]
 }
