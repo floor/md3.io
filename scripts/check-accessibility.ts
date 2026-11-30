@@ -68,11 +68,22 @@ try {
       /** Puts the focus on a part as a reader would: from where its `reach` starts, with its keys. */
       const start = async (name: string) => {
         const { reach } = spec.parts[name]!;
-        if (!reach) { await part(name).focus(); return; }
-        await part(reach.from).focus();
-        await press(reach.press);
-        await part(name).waitFor();
-        await page.waitForTimeout(150);
+        if (!reach) {
+          await part(name).focus();
+          if (!(await hasFocus(part(name)))) await walkTo(name);
+        } else {
+          await part(reach.from).focus();
+          if (!(await hasFocus(part(reach.from)))) await walkTo(reach.from);
+          await press(reach.press);
+          await part(name).waitFor();
+          await page.waitForTimeout(150);
+        }
+        if (!(await hasFocus(part(name)))) throw new Error(`the probe's focus could not start on ${name}: ${await focused(page)}`);
+      };
+      /** WebKit keeps the focus off a component's inside until the reader tabs to it: walk from before the figure, as a reader does. */
+      const walkTo = async (name: string) => {
+        await page.locator(FIGURE).evaluate(figure => { const before = Object.assign(document.createElement('button'), { textContent: 'Before' }); figure.before(before); before.focus(); });
+        for (let stops = 0; stops < 60 && !(await hasFocus(part(name))); stops += 1) await press(['Tab']);
       };
       const stateIs = async ({ part: name, of, is }: AccessibilityState, what: string) => {
         const now = await stateOf(part(name), of);
@@ -147,7 +158,12 @@ try {
         }
         for (const name of spec.targets.parts ?? []) {
           await open();
-          await start(name);
+          const { reach } = spec.parts[name]!;
+          // A part an overlay carries is reached by its keys first; then the honest
+          // target is met as a pointer meets it: nothing in the figure focused, settled.
+          if (reach) { await part(reach.from).focus(); await press(reach.press); await part(name).waitFor(); }
+          await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+          await page.waitForTimeout(600);
           sizes.push(await part(name).evaluate(element => {
             // A native input that takes no room is pressed through its label (a radio).
             const control = !element.getBoundingClientRect().width && (element as HTMLInputElement).labels?.[0] || element;
