@@ -355,27 +355,23 @@ try {
 
   // Light and dark follow the site, from mtrl's baseline.
   const surface = () => page.locator('.catalog-visual--button').evaluate(element => getComputedStyle(element).backgroundColor);
-  // The stage is the surface tinted with 14% of the primary (styles/catalog.css --catalog-stage).
-  const stage = (mode: 'light' | 'dark') => page.evaluate(([primary, base]) => {
-    const probe = document.body.appendChild(document.createElement('div'));
-    probe.style.background = `color-mix(in srgb, ${primary} 14%, ${base})`;
-    const value = getComputedStyle(probe).backgroundColor;
-    probe.remove();
-    return value;
-  }, [baseline[mode].get('primary')!, baseline[mode].get('surface')!] as const);
   // The filled button (no variant): the card's first button is tonal.
   const filled = () => page.locator('.catalog-visual--button m-button:not([variant])').first().evaluate(element => getComputedStyle(element.shadowRoot!.querySelector('button')!).backgroundColor);
   const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(part => parseInt(part, 16)).join(', ')})`;
+  // The stage is the lowest surface, and a container the theme's own (styles/catalog.css).
+  const stage = (mode: 'light' | 'dark') => rgb(baseline[mode].get('surface-container-lowest')!);
+  // The FAB card: no frame around it.
+  const container = () => page.locator('.catalog-visual--fab').evaluate(element => getComputedStyle(element).getPropertyValue('--mtrl-sys-color-primary-container').trim());
   const setMode = async (mode: 'light' | 'dark') => {
     if (await page.locator('html').getAttribute('data-theme-mode') !== mode) await page.locator('#theme-toggle').click();
     // The button's colour transitions to the new mode.
     await page.locator('.catalog-visual--button m-button').first().evaluate(element => Promise.all(element.shadowRoot!.getAnimations().map(animation => animation.finished.catch(() => undefined))));
   };
   await setMode('light');
-  assert(await surface() === await stage('light') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
+  assert(await surface() === stage('light') && await container() === baseline.light.get('primary-container') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-light.png`, fullPage: true });
   await setMode('dark');
-  assert(await surface() === await stage('dark') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');
+  assert(await surface() === stage('dark') && await container() === baseline.dark.get('primary-container') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-dark.png`, fullPage: true });
   // The page around them takes the same roles at the root (layout step 8): the
   // site's own colours follow the chosen theme from <html data-theme>.
