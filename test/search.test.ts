@@ -65,6 +65,14 @@ describe('site search', () => {
       }
     }
   });
+  test('these names open their own page, written out', () => {
+    expect(searchSite('button')[0]?.url).toBe('/components/button/');
+    expect(searchSite('fab')[0]?.url).toBe('/components/fab/');
+    expect(searchSite('dialog')[0]?.url).toBe('/components/dialog/');
+    expect(searchSite('text field')[0]?.url).toBe('/components/text-field/');
+    expect(searchSite('date picker')[0]?.url).toBe('/components/datepicker/');
+    expect(searchSite('progress indicator')[0]?.url).toBe('/components/progress/');
+  });
   test('an empty or blank query has no results', () => {
     expect(searchSite('')).toEqual([]);
     expect(searchSite('   \n\t')).toEqual([]);
