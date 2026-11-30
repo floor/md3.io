@@ -77,7 +77,7 @@ const themeSheets = JSON.stringify(Object.fromEntries(themes
 const themeButton = renderElement('m-icon-button', { id: 'theme-picker', 'aria-label': 'Theme', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: readFileSync(resolve(import.meta.dir, 'icons/palette.svg'), 'utf8') }, '', renderStyles);
 const checkIcon = readFileSync(resolve(import.meta.dir, 'icons/check.svg'), 'utf8').trim().replaceAll('"', '&quot;');
 const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`.replaceAll('"', '&quot;');
-const themeMenu = `<template id="theme-menu-template" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" aria-label="Theme" max-height="min(80dvh, 640px)">
+const themeMenu = `<template id="theme-menu-template" data-check="${checkIcon}"><m-menu variant="baseline" anchor="theme-picker" position="bottom-end" aria-label="Theme" max-height="min(80dvh, 640px)">
 <m-menu-item value="group-color" supporting-text="Purple">Color${THEME_COLORS.map(c => `<m-menu-item value="color:${c.id}" icon="${swatch(c.seed)}">${c.label}</m-menu-item>`).join('')}</m-menu-item>
 <m-menu-item value="group-style" supporting-text="Baseline">Style${THEME_STYLES.map(style => `<m-menu-item value="style:${style.id}">${style.label}</m-menu-item>`).join('')}</m-menu-item>
 <m-menu-item value="group-contrast" supporting-text="Standard">Contrast${THEME_CONTRASTS.map(c => `<m-menu-item value="contrast:${c}">${c[0]!.toUpperCase()+c.slice(1)}</m-menu-item>`).join('')}</m-menu-item>

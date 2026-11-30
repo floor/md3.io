@@ -54,6 +54,8 @@ try {
   await page.locator('#theme-picker').click();
   const menu = page.locator('m-menu[anchor="theme-picker"]');
   await menu.locator('[role="menuitem"]').first().waitFor();
+  const arrows = await menu.locator('[data-id^="group-"]').evaluateAll(items => items.map(item => { const after = getComputedStyle(item, '::after'); return { right: after.right, height: after.height, row: item.getBoundingClientRect().height, width: item.getBoundingClientRect().width, left: parseFloat(after.left) }; }));
+  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert(arrow.row >= 48); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
   assert.equal(await menu.locator(':scope > m-menu-item').count(), 3, 'three named groups');
   assert.deepEqual(await menu.locator('m-menu-item[value^="group-"]').evaluateAll(items => items.map(i => [...i.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join('').trim())), ['Color', 'Style', 'Contrast']);
   // Native menu keyboard: first Color item opens with Right, then Blue is selected with Down/Enter.
