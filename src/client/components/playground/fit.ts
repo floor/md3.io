@@ -14,10 +14,14 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   if (!content) return null;
   content.style.zoom = '';
   const style = getComputedStyle(block);
-  const natural = content.getBoundingClientRect();
-  // What the figure adds beside its content: the number's column and the gap (its grid's first track).
+  const box = content.getBoundingClientRect();
+  // A set's value can stand out of its row: the set is as wide as what it holds.
+  const held = content.classList.contains('playground__set') ? [...content.querySelectorAll('.property-value > *, .property-value > * > *')].map(node => node.getBoundingClientRect()).filter(rect => rect.width > 0) : [];
+  const natural = { width: Math.max(box.right, ...held.map(rect => rect.right)) - Math.min(box.left, ...held.map(rect => rect.left)), height: box.height };
+  // What the figure adds beside its content: the number's column and the gap (its grid's first track), where it stands beside it.
   const grid = value ? getComputedStyle(value) : null;
-  const around = grid ? (parseFloat(grid.gridTemplateColumns.split(' ')[0] || '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
+  const tracks = grid ? grid.gridTemplateColumns.split(' ') : [];
+  const around = grid && tracks.length > 1 ? (parseFloat(tracks[0] || '0') || 0) + (parseFloat(grid.columnGap) || 0) : 0;
   const room = block.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - around - SIDE_ROOM * 2;
   const roomTall = block.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   // One that fits as it is keeps its size: the side room is for a figure that has to be zoomed.

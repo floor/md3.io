@@ -30,6 +30,11 @@
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
 .playground .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
+/* On a phone the number goes under its value, as in a set: its column would take a third of the block. */
+@media (max-width: 599px) {
+  .playground > .property-value { grid-template-columns: minmax(0, auto); justify-items: center; gap: 12px; margin-inline: auto; }
+  .playground > .property-value figcaption { grid-row: auto; justify-self: center; }
+}
 /* A set: a property's values on one stage, their numbers under them. */
 .playground__set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; width: 100%; }
 .playground__set > .property-value { grid-template-columns: auto; justify-items: center; gap: 12px; }
