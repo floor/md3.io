@@ -487,9 +487,14 @@ if (shell && content && layout) {
   if (api) {
     api.addEventListener('navigate', event => {
       const url = new URL(event.destination.url);
-      if (event.canIntercept && url.hash && url.pathname === location.pathname && url.search === location.search && event.sourceElement instanceof HTMLAnchorElement && event.sourceElement.closest('.doc-toc')) {
+      const samePage = url.pathname === location.pathname && url.search === location.search;
+      const contentsLink = event.sourceElement instanceof HTMLAnchorElement && event.sourceElement.closest('.doc-toc');
+      if (event.canIntercept && samePage && (event.navigationType === 'traverse' || url.hash && contentsLink)) {
+        // Contents landings use manual scrolling. Their history entries need the saved position too,
+        // including the hashless page-top entry; native fragment restoration would return to the section.
+        const position = event.navigationType === 'traverse' ? positions.get(event.destination.key) : undefined;
         remember();
-        event.intercept({ focusReset: 'manual', scroll: 'manual', handler: async () => { request?.abort(); renderedURL = url.href; restore(url); remember(); } });
+        event.intercept({ focusReset: 'manual', scroll: 'manual', handler: async () => { request?.abort(); landing?.abort(); renderedURL = url.href; restore(url, position); remember(); } });
         return;
       }
       if (!event.canIntercept || event.hashChange || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;

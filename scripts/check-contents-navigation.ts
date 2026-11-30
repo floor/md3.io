@@ -102,6 +102,36 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
     edgeCases.hidden = hidden;
     if (!hidden.focused || hidden.outline !== 'none') failures.push(`hidden contents focus: ${JSON.stringify(hidden)}`);
   } finally { await context.close(); }
+  // The page-top URL is a real history destination in both navigation implementations.
+  const historyCases: unknown[] = [];
+  for (const fallback of [false, true]) {
+    const historyContext = await browser.newContext({ viewport: viewports[0] });
+    try {
+      if (fallback) await historyContext.addInitScript(() => Object.defineProperty(window, 'navigation', { value: undefined }));
+      const page = await historyContext.newPage();
+      await page.goto(new URL('/docs/architecture/', base).href);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(1000);
+      const links = page.locator('.doc-toc a');
+      const chosen = links.nth(await links.count() - 2);
+      await chosen.click();
+      await page.waitForTimeout(1000);
+      const prior = await page.evaluate(() => ({ hash: location.hash, y: scrollY }));
+      await links.first().focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(1000);
+      await page.goBack();
+      await page.waitForTimeout(1000);
+      const back = await page.evaluate(() => ({ hash: location.hash, y: scrollY }));
+      await page.goForward();
+      await page.waitForTimeout(1000);
+      const forward = await page.evaluate(() => ({ hash: location.hash, y: scrollY, titleFocused: document.activeElement === document.querySelector('#content h1') }));
+      historyCases.push({ fallback, prior, back, forward });
+      if (back.hash !== prior.hash || Math.abs(back.y - prior.y) > 2) failures.push(`history fallback=${fallback}: Back ${JSON.stringify({ prior, back })}`);
+      if (forward.hash || forward.y !== 0 || !forward.titleFocused) failures.push(`history fallback=${fallback}: Forward ${JSON.stringify(forward)}`);
+    } finally { await historyContext.close(); }
+  }
+  edgeCases.history = historyCases;
   await mkdir(output, { recursive: true });
   await writeFile(`${output}/contents-navigation.json`, JSON.stringify({ results, failures, edgeCases }, null, 2));
   console.log(`Contents navigation: ${results.length} entry cases, ${viewports.length} viewports, ${failures.length} failures.`);
