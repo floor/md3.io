@@ -12,19 +12,6 @@ const loadSheet = (root: ShadowRoot, href: string) => new Promise<void>((resolve
   root.append(link);
 });
 
-/**
- * material 3.17.0-next.7's open panel is a block that clips its list, so the list never scrolls; under 600px the
- * panel has no height of its own either. To remove once the library bounds it.
- */
-const scrolling = new CSSStyleSheet();
-scrolling.replaceSync(`
-  .mtrl-search--view .mtrl-search__content { display: flex; }
-  @media (width < 600px) {
-    .mtrl-search--view .mtrl-search__surface { display: flex; flex-direction: column; }
-    .mtrl-search--view .mtrl-search__content { min-height: 0; }
-  }
-`);
-
 /** The rail's destinations: what an empty search offers, and each section's icon. */
 const destinations = (): Page[] => [...document.querySelectorAll('m-navigation-rail-item')]
   .map(item => ({ text: item.textContent!.trim(), url: item.getAttribute('href') ?? '', icon: item.getAttribute('icon') ?? '' }))
@@ -86,7 +73,6 @@ export async function createSiteSearch(dialog: HTMLDialogElement, place: HTMLEle
   }
 
   root.append(search.element);
-  root.adoptedStyleSheets = [scrolling];
   dialog.addEventListener('close', () => {
     clearTimeout(timer);
     request?.abort();
