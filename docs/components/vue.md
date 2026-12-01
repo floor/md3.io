@@ -8,7 +8,7 @@ status: published
 
 `material/vue` has a Vue 3 component for every `material` web component, for Vue 3.3 or later and Nuxt.
 Each one renders its `<m-*>` element, so it looks and behaves exactly as the element does. This
-page covers only what is particular to Vue; [Getting started](getting-started.md) has the
+page covers only what is particular to Vue; [Installation](installation.md) has the
 install and the base stylesheet, and each component page has its options and events.
 
 ## Components

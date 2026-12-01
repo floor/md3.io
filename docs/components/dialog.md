@@ -8,7 +8,7 @@ status: published
 
 A dialog asks for a decision, or holds a short task, before anything else continues: discard
 a draft, confirm a deletion, pick a ringtone. It is modal: the page behind it is out of reach
-until it closes. For a message that needs no answer, use a [snackbar](/docs/components/snackbar/).
+until it closes. For a message that needs no answer, use a [snackbar](snackbar.md).
 See the [M3 dialogs guidelines](https://m3.material.io/components/dialogs/overview).
 
 ## Usage
@@ -123,7 +123,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `onClick` | `(event, dialog) => void \| boolean` | `undefined` | Its action; `false` keeps the dialog open |
 | `closeDialog` | `boolean` | `true` | Whether it closes the dialog |
 | `autofocus` | `boolean` | `false` | Focuses it when the dialog opens |
-| `attributes` | `Record<string, unknown>` | `undefined` | More of the [button's options](/docs/components/button/) |
+| `attributes` | `Record<string, unknown>` | `undefined` | More of the [button's options](button.md) |
 | `size` | `string` | `undefined` | The button's size |
 
 ### Methods

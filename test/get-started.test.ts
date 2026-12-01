@@ -27,10 +27,10 @@ describe('Get started without a drawer', () => {
     expect(page).toContain('href="/get-started/"');
     const sections = JSON.parse(/id="site-rail-sections">([^<]+)/.exec(page)![1]!);
     expect(sections['/get-started/']).toBeUndefined();
-    expect(sections['/docs/']).toBeDefined();
+    expect(sections['/develop/']).toBeDefined();
   });
   test('guide URLs, full headers and return links remain; their pager cycles through the four pages', async () => {
-    const order = ['/get-started/', ...START_GUIDES.map(slug => `/docs/${slug}/`)];
+    const order = ['/get-started/', ...START_GUIDES.map(slug => `/get-started/${slug}/`)];
     for (const [index, path] of order.entries()) {
       const page = await html(path);
       expect(page).not.toContain('id="section-index"');
@@ -45,7 +45,7 @@ describe('Get started without a drawer', () => {
   test('search, sitemap, breadcrumb, markdown and llms expose the new page', async () => {
     expect(sitemapPages().some(page => page.path === '/get-started/')).toBe(true);
     expect(searchSite('Get started').some(result => result.url === '/get-started/' && result.section === 'Get started')).toBe(true);
-    expect(JSON.stringify(structuredData('/docs/why-material/', 'Why material', '', 'Get started'))).toContain('https://md3.io/get-started/');
+    expect(JSON.stringify(structuredData('/get-started/why-material/', 'Why material', '', 'Get started'))).toContain('https://md3.io/get-started/');
     const twin = await handleRequest(new Request('http://md3.test/get-started.md'));
     expect(twin.headers.get('Content-Type')).toContain('text/markdown');
     const markdown = await twin.text();

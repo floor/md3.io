@@ -10,7 +10,7 @@ status: published
 shadow root when it upgrades, and a factory needs `document`. So the server sends each component
 as its element, the host tag with its attributes and light DOM, and the browser upgrades it once
 its script defines it. This page covers the first paint and what each framework needs; it holds
-for the plain [web components](../web-components/) in a server template too.
+for the plain [web components](web-components.md) in a server template too.
 
 ## What the server sends
 
@@ -79,7 +79,7 @@ Applications that compile Sass can also build layered pre-upgrade rules (includi
 `[data-mtrl-ssr]` rollback) with `material/src/styles/preupgrade` configured through
 `material/src/styles/config` — for example to set a custom `$tag-prefix` or enable
 `$typescale-tokens: true` (see
-[Web Components](../web-components/#application-compiled-element-styles)).
+[Web Components](web-components.md#application-compiled-element-styles)).
 
 ### What it does
 
@@ -126,15 +126,15 @@ first paint and the upgrade.
 
 Each framework guide has a section on server rendering; in short:
 
-- **[Next.js](../react/#nextjs-and-server-rendering).** `material/react` starts with
+- **[Next.js](react.md#nextjs-and-server-rendering).** `material/react` starts with
   `"use client"`, so Server Components can render its components; handlers and refs need a
   client component of your own. Import both stylesheets in the root layout.
-- **[Nuxt](../vue/#nuxt-and-server-rendering).** The components register in `onMounted`, so
+- **[Nuxt](vue.md#nuxt-and-server-rendering).** The components register in `onMounted`, so
   no `<ClientOnly>` is needed. Load the pre-upgrade stylesheet in `app.vue` or in
   `nuxt.config`'s `css`.
-- **[SvelteKit](../svelte/#sveltekit-and-server-rendering).** Nothing to turn off for the
+- **[SvelteKit](svelte.md#sveltekit-and-server-rendering).** Nothing to turn off for the
   server: import the pre-upgrade stylesheet once in the root `+layout.svelte`.
-- **[SolidStart](../solid/#solidstart-and-server-rendering).** SolidStart adds Solid's
+- **[SolidStart](solid.md#solidstart-and-server-rendering).** SolidStart adds Solid's
   hydration script; a hand-made server render puts `generateHydrationScript()` in the head. No
   `clientOnly` is needed. Import the stylesheet in `src/app.tsx`.
 

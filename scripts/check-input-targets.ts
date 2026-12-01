@@ -289,7 +289,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       assert(Number(await handle.getAttribute('aria-valuenow')) < after, 'ArrowLeft decreases the slider value');
       await checkPickers(page, base, width, captures);
 
-      await goto('/docs/frameworks/');
+      await goto('/develop/frameworks/');
       await page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true }).click();
       const docsList = page.getByRole('navigation', { name: 'Develop links', exact: true });
       await docsList.waitFor();

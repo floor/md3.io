@@ -9,8 +9,8 @@ status: published
 A split button pairs one action with a button that opens more choices: Save, with "Save a
 copy" behind the chevron; Send, with "Schedule send". Use it when one action is the obvious
 default and the rest are variations of it; for unrelated choices use a
-[menu](/docs/components/menu/), for alternatives of equal weight a
-[button group](/docs/components/button-group/). See the
+[menu](menu.md), for alternatives of equal weight a
+[button group](button-group.md). See the
 [M3 split button guidelines](https://m3.material.io/components/split-button/overview).
 
 ## Usage

@@ -36,19 +36,18 @@ export type FrameworkGuide = typeof frameworkGuides[number];
 export const frameworkGuideHref = (guide: FrameworkGuide) => `${frameworksPath}${guide.route}/`;
 const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
 
-const START = ['why-material', 'getting-started'];
-/** The guides under Styles, at their own addresses. */
-const STYLES = ['theming', 'stylesheets'];
+const START = ['why-material', 'installation'];
+const STYLES = ['theming'];
 
 /** Reading order for every Develop drawer and the pager. */
 const DEVELOP = [
-  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup', 'bundle-size'] },
+  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup', 'stylesheets', 'bundle-size'] },
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
   { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
   'upgrading',
 ] as const;
 const GUIDES = [...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
-const names: Record<string, string> = { frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -56,13 +55,32 @@ const markdownSlugs = (dir: string) => readdirSync(dir)
 export const addonDocSlugs = markdownSlugs(addonDocsDir);
 const addonDocuments = new Set(addonDocSlugs);
 /** A document's canonical URL and the markdown that backs it. */
-// A component's documentation is its Develop tab (and its Accessibility tab): Docs holds the
-// guides, and add-ons until their section has tabs of its own. /docs/components/<slug>/
-// redirects to the tab (server.ts).
+// A component's documentation is its Develop tab (and its Accessibility tab). A guide is under
+// Get started, Styles or Develop. The addresses under /docs/ are the old ones (movedDoc).
 export function docHref(slug: string): string {
   const guide = frameworkGuide(slug);
   if (guide) return frameworkGuideHref(guide);
-  return isGuide(slug) ? `/docs/${slug}/` : addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
+  if (isGuide(slug)) return `/${START.includes(slug) ? 'get-started' : STYLES.includes(slug) ? 'styles' : 'develop'}/${slug}/`;
+  return addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
+}
+/** The guide at an address. */
+export const guideAt = (path: string): string | undefined => GUIDES.find(slug => docHref(slug) === path);
+const renamedDocs = new Map([
+  ['getting-started', 'installation'], ['components', 'architecture'], ['segmented-button', 'button-group'], ['textfield', 'text-field'],
+  ['top-app-bar', 'app-bar'], ['drawer', 'navigation-drawer'], ['bottom-app-bar', 'toolbar'],
+]);
+/** Where an address under /docs/ moved to, in one step; null when it never was a page. */
+export function movedDoc(path: string, framework: string | null = null): string | null {
+  if (/^\/docs\/?$/.test(path)) return '/develop/';
+  const match = /^\/docs\/(?:(components|addons|frameworks)\/)?([a-z0-9-]+)(\/|\.md)?$/.exec(path);
+  if (!match) return null;
+  const [, section, name, ending] = match;
+  const guide = section === 'frameworks' ? frameworkGuides.find(item => item.route === name)
+    : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
+  const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);
+  const known = section === 'addons' ? isAddon(slug) : isGuide(slug) || section === 'components' && (slug === 'form' || slug === 'colorpicker' || Object.hasOwn(components, slug));
+  if (!known) return null;
+  return ending === '.md' && !addonDocuments.has(slug) ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
 }
 /** Where a link into a document's section goes: a component's Accessibility section is its own tab. */
 export const docAnchorHref = (slug: string, anchor = '') => !isGuide(slug) && anchor === 'accessibility'
@@ -137,7 +155,7 @@ function docSummary(slug: string): string {
 }
 const entry = (slug: string) => ({ slug, name: componentName(slug), href: docHref(slug), summary: docSummary(slug) });
 export const frameworkCards = frameworkGuides.map(({ slug }) => entry(slug));
-const developOverview = { name: 'Develop overview', href: '/docs/' };
+const developOverview = { name: 'Develop overview', href: '/develop/' };
 const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) : {
   name: item.name, id: item.id, items: item.slugs.map(entry),
   ...'overview' in item ? { overview: entry(item.overview), href: docHref(item.overview) } : {},
@@ -284,11 +302,11 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
     },
     link(this: { parser: { parseInline: (tokens: Tokens.Generic[]) => string } }, token: Tokens.Link) {
       let href = token.href;
-      const local = /^(?:\.\/)?([a-z0-9-]+)\.md(?:#([\w-]+))?$/.exec(href) ?? /^\.\.\/([a-z0-9-]+)\/(?:#([\w-]+))?$/.exec(href);
+      const local = /^(?:\.\/)?([a-z0-9-]+)\.md(?:#([\w-]+))?$/.exec(href);
       if (local) {
         // The old sheet API was replaced by bottom-sheet and side-sheet.
         const target = local[1] === 'sheet' ? 'bottom-sheet' : local[1]!;
-        if (frameworkGuide(target) || href.endsWith('.md') || href.includes('.md#')) href = docAnchorHref(target, local[2] ?? '');
+        href = docAnchorHref(target, local[2] ?? '');
       }
       if (/^\s*(javascript|data|vbscript):/i.test(href)) return this.parser.parseInline(token.tokens);
       return `<a href="${escapeHTML(href)}"${token.title ? ` title="${escapeHTML(token.title)}"` : ''}>${this.parser.parseInline(token.tokens)}</a>`;
@@ -301,13 +319,13 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
   return { html, toc, examples };
 }
 
-/** Framework-specific blocks in a guide's markdown (getting-started.md): `<div data-for-framework="react">`. */
+/** Framework-specific blocks in a guide's markdown (installation.md): `<div data-for-framework="react">`. */
 const hasFrameworkBlocks = (source: string) => /data-for-framework=/.test(source);
 
 /** Links into a hidden section (src/shared/visibility.ts) render as their text, so the
  * documents keep their wording and the links return when the section is published. */
 export function unlinkHidden(html: string): string {
-  return html.replace(/<a href="(\/(?:addons|docs\/addons|styles|specs|components\/[a-z-]+\/(?:specs|playground))\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (link, href: string, text: string) => isHiddenPath(href) ? text : link);
+  return html.replace(/<a href="(\/(?:addons|styles|specs|components\/[a-z-]+\/(?:specs|playground))\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (link, href: string, text: string) => isHiddenPath(href) ? text : link);
 }
 export function renderDocument(slug: string) {
   if (!slugs.has(slug)) return null;

@@ -9,7 +9,7 @@ status: published
 The factories are `material` itself: one function per component, which builds its DOM and returns an
 object to drive it. There is no framework, no custom element and no shadow root, so the
 component's markup is in your page, styled by one stylesheet you import. The web components
-and the framework components are built on these factories. [Getting started](getting-started.md)
+and the framework components are built on these factories. [Installation](installation.md)
 covers the install and the base stylesheet; this page covers what is specific to the factories.
 
 ## Create a component
@@ -107,8 +107,7 @@ import 'material/styles/select';
 A component's stylesheet brings those it depends on: `material/styles/select` also loads the text
 field's and the menu's. The alternative is `material/styles`, one file with every component and the
 bundled themes. It is simpler, and several times larger than a page with a few components needs.
-Other themes are their own imports (`material/themes/<name>`), as [Getting
-started](getting-started.md#themes-and-dark-mode) shows.
+Other themes are their own imports (`material/themes/<name>`), as [Installation](installation.md#themes-and-dark-mode) shows.
 
 The classes are BEM, with the `mtrl-` prefix (`mtrl-switch__track`), and the colours, type and
 shapes come from `--mtrl-sys-*` custom properties. Each component page's Styling section lists

@@ -8,7 +8,7 @@ status: published
 
 An extended FAB is a floating action button with a label: for a screen's primary action where
 an icon alone would be a guess, such as "Compose" or "Add to cart". Where the icon is
-unambiguous, use a [FAB](/docs/components/fab/). See the
+unambiguous, use a [FAB](fab.md). See the
 [M3 extended FAB guidelines](https://m3.material.io/components/extended-fab/overview).
 
 ## Usage
@@ -26,7 +26,7 @@ extended-fab:
 
 ### Color, size and width
 
-`variant` takes the [FAB](/docs/components/fab/)'s color styles. `size` is `small` (56dp, the
+`variant` takes the [FAB](fab.md)'s color styles. `size` is `small` (56dp, the
 default), `medium` or `large`, each with its own icon, spacing and label type. `width: 'fluid'`
 stretches it to its container, as in a bottom sheet; `fixed` sizes it to its content.
 

@@ -6,7 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 export async function checkContentsNavigation(browser: Browser, base: string, output: string) {
   const results: unknown[] = [], failures: string[] = [];
   const edgeCases: Record<string, unknown> = {};
-  const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/docs/upgrading/', '/docs/architecture/', '/docs/frameworks/react/'];
+  const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/develop/upgrading/', '/develop/architecture/', '/develop/frameworks/react/'];
   const viewports = [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 1280, height: 480 }];
   const context = await browser.newContext({ reducedMotion: 'no-preference' });
   try {
@@ -85,7 +85,7 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
     // The bottom rule must not choose the final entry on a page that fits at scrollY zero.
     // Component bodies have a viewport-sized minimum plus their hero, so use a short document.
     await page.setViewportSize({ width: 1920, height: 8000 });
-    await page.goto(new URL('/docs/architecture/', base).href);
+    await page.goto(new URL('/develop/architecture/', base).href);
     await page.waitForTimeout(1000);
     const short = await page.evaluate(() => ({ y: scrollY, height: document.documentElement.scrollHeight, viewport: innerHeight, first: document.querySelector('.doc-toc a')?.hasAttribute('aria-current') }));
     edgeCases.short = short;
@@ -109,7 +109,7 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
     try {
       if (fallback) await historyContext.addInitScript(() => Object.defineProperty(window, 'navigation', { value: undefined }));
       const page = await historyContext.newPage();
-      await page.goto(new URL('/docs/architecture/', base).href);
+      await page.goto(new URL('/develop/architecture/', base).href);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(1000);
       const links = page.locator('.doc-toc a');

@@ -8,8 +8,7 @@ status: published
 
 `material/react` has a React component for every element: `Switch` renders `<m-switch>`, `Tabs`
 renders `<m-tabs>`. The element does the work, so everything in the [Web Components
-guide](web-components.md) holds here: the forms, the styling, the top layer. [Getting
-started](getting-started.md) covers the install and the base stylesheet; this page covers what
+guide](web-components.md) holds here: the forms, the styling, the top layer. [Installation](installation.md) covers the install and the base stylesheet; this page covers what
 the React components add.
 
 ## Components and props

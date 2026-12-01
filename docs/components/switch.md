@@ -7,7 +7,7 @@ status: published
 # Switch
 
 A switch turns one setting on or off, with an immediate effect: Wi-Fi, notifications, dark
-theme. When the choice is saved later with a form, use a [checkbox](/docs/components/checkbox/).
+theme. When the choice is saved later with a form, use a [checkbox](checkbox.md).
 Pair every switch with a short label that says what it controls when on. See the
 [M3 switch guidelines](https://m3.material.io/components/switch/overview).
 

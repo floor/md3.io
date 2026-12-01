@@ -105,11 +105,11 @@ The dialog's `large` size is deprecated and leaves in 4.0. `medium` has the same
 
 ## New in 3.17
 
-- [Scaffold](../scaffold/): `<m-scaffold>` and `createScaffold`, a page's frame.
-- [App bars](../app-bar/): `scrollTarget` on `createAppBar()`, as `scroll-target` on the element.
-- [Tabs](../tabs/): `scrollable="false"` on `<m-tabs>`, for fixed tabs.
-- [Carousel](../carousel/): `addSlides(slides, index?)`, several slides with one layout.
-- [Chips](../chips/): `selectable: false` on an input chip keeps its action and removal, without a selection.
+- [Scaffold](scaffold.md): `<m-scaffold>` and `createScaffold`, a page's frame.
+- [App bars](app-bar.md): `scrollTarget` on `createAppBar()`, as `scroll-target` on the element.
+- [Tabs](tabs.md): `scrollable="false"` on `<m-tabs>`, for fixed tabs.
+- [Carousel](carousel.md): `addSlides(slides, index?)`, several slides with one layout.
+- [Chips](chips.md): `selectable: false` on an input chip keeps its action and removal, without a selection.
 
 ## Check your app
 

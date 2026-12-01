@@ -1,4 +1,4 @@
-import { GET_STARTED_HREF, START_GUIDES, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
+import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
 import { withDocsFigures } from './src/server/docs-figures';
 import { themeBootScript, THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
 import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
@@ -6,7 +6,7 @@ import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
-import { root, componentName, docHref, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
@@ -155,9 +155,9 @@ const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, hr
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const isStylesDoc = isStylesGuide(path);
-  const isDocs = path.startsWith('/docs') && !isStylesDoc;
-  const isStart = path === GET_STARTED_HREF || START_GUIDES.some(slug => path === `/docs/${slug}/`);
-  const isStyles = path.startsWith('/styles/') || isStylesDoc;
+  const isDocs = path.startsWith('/develop/');
+  const isStart = path.startsWith(GET_STARTED_HREF);
+  const isStyles = path.startsWith('/styles/');
   const isHome = path === '/';
   const isCatalog = template === 'catalog';
   const isComponentDetail = template === 'component' || template === 'component-tab';
@@ -166,7 +166,7 @@ function page(path: string, title: string, description: string, template: string
   const directory = isAddons ? addonDirectory : playgroundDirectory;
   const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
   const guide = frameworkGuides.find(item => frameworkGuideHref(item) === path);
-  const guideSlug = guide?.slug ?? /^\/docs\/([a-z-]+)\/$/.exec(path)?.[1];
+  const guideSlug = guideAt(path);
   const pager = status !== 200 ? ''
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
     : isStart ? pagerHtml(startReadingOrder, path, true)
@@ -178,7 +178,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), back: isStart ? { href: '/get-started/', name: 'Get started' } : isStyles ? { href: '/styles/', name: 'Styles' } : { href: '/docs/', name: 'Develop' }, groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), back: isStart ? { href: '/get-started/', name: 'Get started' } : isStyles ? { href: '/styles/', name: 'Styles' } : { href: '/develop/', name: 'Develop' }, groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
@@ -192,7 +192,7 @@ function page(path: string, title: string, description: string, template: string
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
-    markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug && isGuide(guideSlug) ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
+    markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
     path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
@@ -214,7 +214,7 @@ const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
   'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
-  'getting-started': 'Install the package, import the styles, render a component.',
+  installation: 'Install the package, import the styles, render a component.',
   upgrading: 'What changes from 3.16 to 3.17, and how to keep the 3.16 look.',
 };
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -335,7 +335,7 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
 // M3's names and order (the owner, 2026-12-01: "the same naming and structures").
 const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
   { label: 'Get started', href: startHref, icon: 'apps' },
-  { label: 'Develop', href: '/docs/', icon: 'code' },
+  { label: 'Develop', href: '/develop/', icon: 'code' },
   { label: 'Styles', href: '/styles/', icon: 'palette' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
@@ -364,7 +364,7 @@ function railSections(): string {
   const sections: Record<string, { label: string; rows: string }> = {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
     '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) },
-    '/docs/': { label: 'Develop links', rows: drawerItems(developDrawer) },
+    '/develop/': { label: 'Develop links', rows: drawerItems(developDrawer) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
   // Safe inside a script element: no "</script" can survive the escape.
@@ -430,8 +430,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   // in dist that asset-manifest.json no longer lists (scripts/write-asset-manifest.ts).
   const assetPath = path.replace(/^\/dist\/mtrl\//, '/dist/material/');
   const staticMatch = /^\/(styles|fonts|dist|assets)\/(.+)$/.exec(assetPath);
-  // /styles/ is also the Styles section: only a path with an extension is a file.
-  if (staticMatch && extname(path)) {
+  // /styles/ is also the Styles section: only a path with an extension is a file, but a guide's Markdown twin.
+  if (staticMatch && extname(path) && extname(path) !== '.md') {
     const base = resolve(root, staticMatch[1]!);
     const filePath = resolve(base, staticMatch[2]!);
     if (!filePath.startsWith(base + sep) || !mime[extname(filePath)]) return new Response('Not found', { status: 404 });
@@ -460,9 +460,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   // The documentation as Markdown, for AI tools and crawlers (markdown-docs.ts).
   if (path === '/llms.txt') return text(request.method === 'HEAD' ? null : llmsTxt(), 'text/plain');
   if (path === '/llms-full.txt') return text(request.method === 'HEAD' ? null : llmsFullTxt(), 'text/plain');
-  const frameworkMarkdown = frameworkGuides.find(guide => markdownHref(guide.slug) === path)?.slug;
-  const guideMarkdown = frameworkMarkdown ?? /^\/docs\/([a-z-]+)\.md$/.exec(path)?.[1];
-  if (guideMarkdown && isGuide(guideMarkdown) && markdownHref(guideMarkdown) === path) return text(request.method === 'HEAD' ? null : documentMarkdown(guideMarkdown), 'text/markdown');
+  const guideMarkdown = path.endsWith('.md') ? guideAt(`${path.slice(0, -3)}/`) : undefined;
+  if (guideMarkdown) return text(request.method === 'HEAD' ? null : documentMarkdown(guideMarkdown), 'text/markdown');
   const tabMarkdown = /^\/components\/([a-z-]+)\/(develop|accessibility)\.md$/.exec(path);
   if (tabMarkdown && isComponent(tabMarkdown[1]!) && !isAddon(tabMarkdown[1]!)) {
     const body = componentTabMarkdown(tabMarkdown[1]!, tabMarkdown[2] as 'develop' | 'accessibility');
@@ -475,18 +474,22 @@ export async function handleRequest(request: Request): Promise<Response> {
     const body = request.method === 'HEAD' ? null : JSON.stringify({ query: q, results: searchSite(q, limit) });
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
   }
+  // Docs became Get started, Develop and Styles (the owner, 2026-12-01). The browser carries the
+  // fragment, and a framework asked of the old Frameworks page is in the new address.
+  const moved = movedDoc(path, url.searchParams.get('framework'));
+  if (moved) {
+    const query = new URLSearchParams(url.search);
+    if (moved.startsWith(frameworksPath)) query.delete('framework');
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: moved + (query.size ? '?' + query : '') } });
+  }
   if (!path.endsWith('/') && !extname(path)) return new Response(null, { status: 308, headers: { Location: `${url.pathname}/${url.search}` } });
   const frameworkPage = frameworkGuides.find(guide => frameworkGuideHref(guide) === path);
-  const oldGuideSlug = /^\/docs\/(?:components\/)?([a-z-]+)\/$/.exec(path)?.[1];
-  const oldGuide = path === frameworksPath
-    ? frameworkGuides.find(guide => guide.id === url.searchParams.get('framework'))
-    : frameworkGuides.find(guide => guide.slug === oldGuideSlug);
-  if (oldGuide) {
-    // Cached redirects still arrive at the old index with a framework query.
-    // The browser carries the fragment because the Location has none.
+  // The combined Frameworks page's address for one framework.
+  const asked = path === frameworksPath ? frameworkGuides.find(guide => guide.id === url.searchParams.get('framework')) : undefined;
+  if (asked) {
     const query = new URLSearchParams(url.search);
     query.delete('framework');
-    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: frameworkGuideHref(oldGuide) + (query.size ? '?' + query.toString() : '') } });
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: frameworkGuideHref(asked) + (query.size ? '?' + query : '') } });
   }
   let response: Response;
   const componentMatch = /^\/(components|addons|preview)\/([a-z-]+)\/$/.exec(path);
@@ -495,15 +498,13 @@ export async function handleRequest(request: Request): Promise<Response> {
   // The section in the address must be the slug's own: /addons/button/ is not a page.
   const inSection = (slug: string) => path.startsWith(`/${componentSection(slug)}/`);
   const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
-  // A renamed component's old documentation address goes straight to its Develop tab, in one redirect.
-  const movedDoc = (to: string) => to.startsWith('/docs/components/') ? `/components/${to.slice(17, -1)}/develop/` : to;
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
-  else if (path === '/components/top-app-bar/' || path === '/docs/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: movedDoc(path.replace('top-app-bar', 'app-bar')) + url.search } });
-  else if (path === '/components/drawer/' || path === '/docs/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: movedDoc(path.replace('/drawer/', '/navigation-drawer/')) + url.search } });
+  else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
+  else if (path === '/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('/drawer/', '/navigation-drawer/') + url.search } });
   // Bottom app bar left the site for Toolbar; its published URLs keep working.
-  else if (path === '/components/bottom-app-bar/' || path === '/docs/components/bottom-app-bar/' || path === '/preview/bottom-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: movedDoc(path.replace('bottom-app-bar', 'toolbar')) + url.search } });
+  else if (path === '/components/bottom-app-bar/' || path === '/preview/bottom-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('bottom-app-bar', 'toolbar') + url.search } });
   else if (path === '/components/') response = page(path, 'Components — material', 'Material 3 Expressive components for the web, Material Design 3\'s latest: try each one live, then copy its code for React, Vue, Svelte, Solid or vanilla JS.', 'catalog', { catalogCard, catalogVisuals });
   // The add-ons overview is the components overview (the owner, 2026-11-27): cards with their tabs' actions.
   else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals });
@@ -575,12 +576,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/docs/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
-  else if (path === '/docs/components/components/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/docs/architecture/' } });
-  else if (path === '/docs/components/segmented-button/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `/components/button-group/develop/${url.search}` } });
-  else if (path === '/components/textfield/' || path === '/preview/textfield/' || path === '/docs/components/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${movedDoc(path.replace('textfield', 'text-field'))}${url.search}` } });
-  // The six framework guides are one Frameworks page: their URLs, and the guides' older
-  // /docs/components/<slug>/ ones, answer 301 to it with that framework chosen.
+  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
+  else if (path === '/components/textfield/' || path === '/preview/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${path.replace('textfield', 'text-field')}${url.search}` } });
   else if (componentTabMatch && isComponent(componentTabMatch[1]!) && inSection(componentTabMatch[1]!) && componentTabs(componentTabMatch[1]!).includes(componentTabMatch[2] as ComponentTab)) {
     const slug = componentTabMatch[1]!;
     const tab = componentTabMatch[2] as 'develop' | 'accessibility';
@@ -600,8 +597,8 @@ export async function handleRequest(request: Request): Promise<Response> {
     const index = renderDocument('frameworks')!;
     response = page(path, 'Frameworks — material', index.description, 'docs', { docCard, frameworkIndex: true, intro: index.summary });
   }
-  else if (frameworkPage || /^\/docs\/[a-z-]+\/$/.test(path) && isGuide(path.slice(6, -1)) && renderDocument(path.slice(6, -1))) {
-    const slug = frameworkPage?.slug ?? path.slice(6, -1);
+  else if (guideAt(path)) {
+    const slug = guideAt(path)!;
     const document = withFrameworkChips(renderDocument(slug))!;
     // A Get started page's title is its header's, as the overviews' (shells/document.eta).
     const heading = startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/.exec(document.html)?.[0] : undefined;
@@ -609,18 +606,7 @@ export async function handleRequest(request: Request): Promise<Response> {
     response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
-    const match = /^\/docs\/(components|addons)\/([a-z0-9-]+)\/$/.exec(path);
-    const slug = match?.[2];
-    // A component's documentation moved to its Develop tab (the browser keeps the #anchor;
-    // site-content.ts sends #accessibility on to the Accessibility tab).
-    // An add-on's documentation moved to its Develop tab too (the owner, 2026-11-27).
-    if (slug && (match?.[1] === 'components' && (isGuide(slug) || slug === 'form' || slug === 'colorpicker' || isComponent(slug)) || match?.[1] === 'addons' && isAddon(slug))) {
-      return new Response(null, { status: 301, headers: { ...commonHeaders, Location: docHref(slug) + url.search } });
-    }
-    const document = slug && path === docHref(slug) ? renderDocument(slug) : null;
-    response = document
-      ? page(path, `${document.title} documentation — material`, `Configuration, methods, and examples for ${document.title}.`, 'document', { ...withFrameworkChips(document)!, playground: slug && isComponent(slug) ? playgroundHref(slug) : null })
-      : page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
+    response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
   }
   return request.method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
 }

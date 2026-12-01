@@ -10,7 +10,7 @@ description: Material 3 and Expressive coverage, measured bundle sizes, browser 
 `material` is an independent Material Design 3 component library for the web, with Expressive
 components, plain JavaScript factories, web components, and framework bindings. This guide
 sets out what it ships, what a page downloads, and the limits to check before choosing it.
-See [Getting started](getting-started.md) for installation.
+See [Installation](installation.md) for installation.
 
 - **Material 3 Expressive, today.** Google's latest Material Design, built for the web: the new
   shapes, motion and components, in {{material.count}} components.

@@ -20,7 +20,7 @@ const isComponentDoc = (slug: string) => !isGuide(slug) && !addonDocSlugs.includ
 export const markdownHref = (slug: string, anchor = ''): string =>
   isGuide(slug) ? `${docHref(slug).slice(0, -1)}.md` : isComponentDoc(slug)
     ? `/components/${slug}/${anchor === 'accessibility' ? 'accessibility' : 'develop'}.md`
-    : `/docs/addons/${slug}.md`;
+    : `/addons/${slug}/develop.md`;
 
 /** Each ```example block as the code the page shows: one fenced block per framework. */
 function expandExamples(source: string, framework?: Framework): string {

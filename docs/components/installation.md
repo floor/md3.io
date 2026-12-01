@@ -4,7 +4,7 @@ updated: 2026-11-18
 status: published
 ---
 
-# Getting started
+# Installation
 
 `material` is a Material Design 3 component library for the web, with no dependencies. The same
 components work as plain JavaScript factories, as web components, and as React, Vue, Svelte and
@@ -26,12 +26,12 @@ has, and installs none of them itself.
 
 | Way | Import from | Good for |
 |-----|-------------|----------|
-| [Vanilla](../vanilla/) | `material` | The smallest bundles, full control, any stack |
-| [Web Components](../web-components/) | `material/elements` | Plain HTML, server templates, any framework |
-| [React](../react/) | `material/react` | React 18 and 19, Next.js |
-| [Vue](../vue/) | `material/vue` | Vue 3, Nuxt |
-| [Svelte](../svelte/) | `material/svelte` | Svelte 5, SvelteKit |
-| [Solid](../solid/) | `material/solid` | Solid, SolidStart |
+| [Vanilla](vanilla.md) | `material` | The smallest bundles, full control, any stack |
+| [Web Components](web-components.md) | `material/elements` | Plain HTML, server templates, any framework |
+| [React](react.md) | `material/react` | React 18 and 19, Next.js |
+| [Vue](vue.md) | `material/vue` | Vue 3, Nuxt |
+| [Svelte](svelte.md) | `material/svelte` | Svelte 5, SvelteKit |
+| [Solid](solid.md) | `material/solid` | Solid, SolidStart |
 
 The web components are built on the factories, and the framework components render the web
 components, so they all look and behave alike. Pick yours with the chips at the top: the steps
@@ -41,7 +41,7 @@ Each web component styles its own shadow root, which costs more on a first rende
 component as a factory: 1,000 text fields mount in about 290 ms as elements against about
 150 ms as factories, and with the CPU slowed four times in about 1.4 s against about 0.63 s
 (`material` 3.0.0-next.0, Chromium 153, medians of 15 runs). A form or a page has far fewer. For hundreds of instances at once, such as a long editable table, use the Vanilla
-factories. See [Web Components](../web-components/#many-instances).
+factories. See [Web Components](web-components.md#many-instances).
 
 ## Add the styles
 
@@ -63,7 +63,7 @@ For element and framework applications, choose the base that fits the page:
 
 Elements carry ripple CSS in their shadow roots, so bundled `base-elements` CSS saves 293 B gzip (970 B raw)
 against `base`. Explicit `data-theme-contrast` still needs `material/styles/contrast`.
-The typography JavaScript entry brings in the full base; [Theming](../theming/#the-baseline)
+The typography JavaScript entry brings in the full base; [Theming](theming.md#the-baseline)
 explains loading typography CSS separately when keeping the smaller base.
 
 <div data-for-framework="vanilla">
@@ -143,7 +143,7 @@ document.documentElement.dataset.themeMode = 'dark';
 ```
 
 Browse the themes and every colour role in [Styles › Color](/styles/color/), and see
-[Theming](../theming/) to make your own.
+[Theming](theming.md) to make your own.
 
 ## Next steps
 
@@ -151,4 +151,4 @@ Browse the themes and every colour role in [Styles › Color](/styles/color/), a
   framework.
 - [Frameworks](frameworks.md): the guide for your framework, for its events, forms and
   server rendering.
-- [Architecture](../architecture/): how `material` is built.
+- [Architecture](architecture.md): how `material` is built.
