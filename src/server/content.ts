@@ -45,10 +45,11 @@ const STYLES = ['theming'];
 
 /** Reading order for every Develop drawer and the pager. */
 const DEVELOP = [
-  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup', 'stylesheets', 'bundle-size'] },
+  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
-  'tailwind',
+  { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
   { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
+  'bundle-size',
   'upgrading',
 ] as const;
 const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
