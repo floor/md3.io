@@ -312,6 +312,13 @@ try {
         await visit(path);
         await page.waitForURL(new URL(landing, cacheSite.url).href);
       }
+      await visit('/docs/');
+      await page.locator('.navigation-announcement').waitFor({ state: 'attached' });
+      await page.locator('.docs-grid').getByRole('link', { name: 'Frameworks', exact: true }).click();
+      await page.locator('h1#frameworks').waitFor();
+      await page.evaluate(() => { location.hash = 'react-events'; });
+      await page.waitForURL(new URL(reactGuide + '#events', cacheSite.url).href);
+      await page.locator('#content h2#events').waitFor();
       assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'solid');
     } finally { await cached.close(); cacheSite.stop(true); }
   }

@@ -6,6 +6,7 @@ import { closeSiteNavigation } from './site-navigation';
 import { preparePage, enterPage, leavePage, pageInitializations, updatingPageURL } from './page-lifecycle';
 import { currentAppearance } from './appearance';
 import { applyTheme } from './theme-sheets';
+import { frameworkBookmarkHref, frameworksPath, type FrameworkBookmarkGuide } from '../shared/framework-bookmarks';
 
 const shell = document.documentElement.dataset.navigationShell;
 const content = document.getElementById('content');
@@ -33,7 +34,7 @@ function eligible(url: URL) {
   // Keep their native history entry rather than first committing an API intercept.
   const frame = /^\/preview\//.test(url.pathname) || url.pathname === '/styles/frame/';
   // The head resolves old bookmarks on the Frameworks index during a full load.
-  const frameworkBookmark = url.pathname === '/docs/frameworks/' && url.hash && url.hash !== '#frameworks';
+  const frameworkBookmark = url.pathname === frameworksPath && url.hash && url.hash !== '#frameworks';
   return !frame && !frameworkBookmark && url.origin === location.origin && /^https?:$/.test(url.protocol);
 }
 function excluded(link: Element | null | undefined) {
@@ -182,7 +183,7 @@ function swapHead(next: Document, url: URL) {
   let saved: string | null = null;
   try { saved = localStorage.getItem('md3-example-framework'); } catch { /* Optional storage. */ }
   // Documentation pages, Docs' and a component's Develop and Accessibility tabs, honour ?framework=.
-  const asked = /^\/(docs\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(url.pathname) && !url.pathname.startsWith('/docs/frameworks/') ? url.searchParams.get('framework') : null;
+  const asked = /^\/(docs\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(url.pathname) && !url.pathname.startsWith(frameworksPath) ? url.searchParams.get('framework') : null;
   const frameworks = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
   const framework = asked && frameworks.includes(asked) ? asked : saved;
   if (framework && frameworks.includes(framework)) {
@@ -231,6 +232,16 @@ function hashTarget(url: URL) {
   const target = document.getElementById(id) ?? document.getElementById(`${document.documentElement.dataset.framework}-${id}`);
   return target?.classList.contains('doc-anchor-alias') ? target.parentElement : target;
 }
+// A same-document bookmark can also arrive after the index was swapped in.
+addEventListener('hashchange', () => {
+  if (location.pathname !== frameworksPath) return;
+  const data = document.getElementById('framework-bookmarks')?.textContent;
+  if (!data) return;
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('md3-example-framework'); } catch { /* Optional storage. */ }
+  const landing = frameworkBookmarkHref(new URL(location.href), JSON.parse(data) as FrameworkBookmarkGuide[], saved);
+  if (landing) location.replace(landing);
+});
 let landing: AbortController | undefined;
 /**
  * Arrives on an anchor at once, and stays on it while the page draws: the figures above it take their size after it
