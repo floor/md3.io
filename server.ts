@@ -6,7 +6,7 @@ import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
-import { root, componentName, docGroups, docHref, docSlugs, guideGroup, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, FRAMEWORK_GUIDES, frameworkHref } from './src/server/content';
+import { root, componentName, docHref, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
@@ -18,7 +18,7 @@ import { componentOverview } from './src/server/component-overview';
 import { FIRST_FIT } from './src/client/components/playground/render';
 import { hasPropertyOverview, playgroundHero, propertyOverview } from './src/server/component-properties';
 import { homeCode } from './src/server/home-code';
-import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt } from './src/server/markdown-docs';
+import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals } from './src/server/catalog';
@@ -159,12 +159,13 @@ function page(path: string, title: string, description: string, template: string
   const isComponents = isCatalog || isComponentDetail;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
-  const sidebarGroups = isStart ? [] : isDocs ? documentationGroups : isStyles ? stylesGroups : [];
+  const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? stylesDrawer : [];
+  const guide = frameworkGuides.find(item => frameworkGuideHref(item) === path);
+  const guideSlug = guide?.slug ?? /^\/docs\/([a-z-]+)\/$/.exec(path)?.[1];
   const pager = status !== 200 ? ''
-    // Components read in their drawer's order, the overview first (add-ons stay apart).
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
     : isStart ? pagerHtml(startReadingOrder, path, true)
-    : sidebarGroups.length && template !== 'styles-themes' && template !== 'styles-color-lab' ? pagerHtml(readingOrder, path, true) : '';
+    : sidebar.length && template !== 'styles-themes' && template !== 'styles-color-lab' ? pagerHtml(readingOrder, path, true) : '';
   const componentDrawer = isComponents
     ? isAddons
       ? renderSectionDrawer(path.replace(/(?:develop|accessibility|playground)\/$/, ''), 'Add-ons list', [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries])
@@ -172,9 +173,9 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), docGroups, guideGroup, guideGroups: docsGuideGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
-  const sectionDrawer = sidebarGroups.length ? renderSectionDrawer(path, `${section} links`, sidebarEntries(sidebarGroups, isDocs)) : '';
+  const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
@@ -185,7 +186,8 @@ function page(path: string, title: string, description: string, template: string
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
-    markdown: path === GET_STARTED_HREF ? '/get-started.md' : /^\/docs\/([a-z-]+)\/$/.exec(path) && isGuide(path.slice(6, -1)) ? `/docs/${path.slice(6, -1)}.md` : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
+    frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
+    markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug && isGuide(guideSlug) ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
     path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, themeSheets, appearanceBoot: themeBootScript(), isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
@@ -195,17 +197,16 @@ function page(path: string, title: string, description: string, template: string
   }), status);
 }
 const styleDescription = (href: string) => stylePages.find(entry => entry.href === href)!.description;
-const stylesGroups = [{ label: 'Styles', items: stylePages.map(({ name, href }) => ({ name, href })) }];
-// Get started is a destination of its own, at the guides' addresses (the owner, 2026-12-01).
+const stylesItems = stylePages.map(({ name, href }) => ({ name, href }));
+const stylesDrawer = [{ name: 'Styles' }, ...stylesItems];
+// Get started has an overview; its three introductory guides retain their addresses.
 const startHref = GET_STARTED_HREF;
-const startGroups = guideGroups.filter(group => group.label === 'Get started');
+const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
   'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
   'getting-started': 'Install the package, import the styles, render a component.',
   upgrading: 'What changes from 3.16 to 3.17, and how to keep the 3.16 look.',
 };
-const docsGuideGroups = guideGroups.filter(group => group.label !== 'Get started');
-const documentationGroups = [{ label: 'Develop', items: [{ name: 'Develop overview', href: '/docs/' }] }, ...docsGuideGroups];
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /**
  * A component's pages, as tabs under one header: the overview (the playground), its
@@ -346,29 +347,19 @@ const primaryRail = (current: string): string => {
   }
   return markup;
 };
-/** A section page's own drawer: its groups, and on Docs every component's reference. */
-function sidebarEntries(groups: readonly { label: string; items: readonly { name: string; href: string }[] }[], isDocs: boolean) {
-  return [
-    // The first group is under no header: Docs' is its overview alone, Get started has no other.
-    ...groups.flatMap((group, index) => [...(isDocs && index === 0 ? [] : [{ name: group.label }]), ...group.items]),
-    // Docs is the guides: a component's documentation is its Develop tab, an add-on's too (the owner, 2026-11-29).
-  ];
-}
 /** Each rail destination's drawer rows, in the page, so resting on the rail fills the drawer at once. */
 let railSectionsJson = '';
 function railSections(): string {
   if (railSectionsJson) return railSectionsJson;
   const sections: Record<string, { label: string; rows: string }> = {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
-    ...(stylesPublic ? { '/styles/': { label: 'Styles links', rows: drawerItems(sidebarEntries(stylesGroups, false)) } } : {}),
-    '/docs/': { label: 'Develop links', rows: drawerItems(sidebarEntries(documentationGroups, true)) },
+    ...(stylesPublic ? { '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) } } : {}),
+    '/docs/': { label: 'Develop links', rows: drawerItems(developDrawer) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
   // Safe inside a script element: no "</script" can survive the escape.
   return railSectionsJson = JSON.stringify(sections).replaceAll('<', '\\u003c');
 }
-/** The reading order across sections, a cycle: Get started, the documentation, Styles, and back. */
-const documentationOrder = [...documentationGroups];
 /** The components overview, then every component in the drawer's order: a loop. */
 const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
   // Each component's tabs in turn: "Button: Develop".
@@ -378,8 +369,11 @@ const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/com
 const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
-const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startGroups.flatMap(group => group.items.map(item => ({ ...item, section: 'Get started' })))];
-const readingOrder = [documentationOrder, ...(stylesPublic ? [stylesGroups] : [])].flatMap(groups => groups.flatMap(group => group.items.map(item => ({ ...item, section: groups[0]!.label }))));
+const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
+const readingOrder: PagerItem[] = [
+  ...developOrder.map(item => ({ ...item, section: 'Develop' })),
+  ...(stylesPublic ? stylesItems.map(item => ({ ...item, section: 'Styles' })) : []),
+];
 
 // material's light-DOM stylesheets for a set of components, dependencies first: each
 // dist/material/styles/<name>.js imports the stylesheets its component needs.
@@ -456,8 +450,9 @@ export async function handleRequest(request: Request): Promise<Response> {
   // The documentation as Markdown, for AI tools and crawlers (markdown-docs.ts).
   if (path === '/llms.txt') return text(request.method === 'HEAD' ? null : llmsTxt(), 'text/plain');
   if (path === '/llms-full.txt') return text(request.method === 'HEAD' ? null : llmsFullTxt(), 'text/plain');
-  const guideMarkdown = /^\/docs\/([a-z-]+)\.md$/.exec(path);
-  if (guideMarkdown && isGuide(guideMarkdown[1]!)) return text(request.method === 'HEAD' ? null : documentMarkdown(guideMarkdown[1]!), 'text/markdown');
+  const frameworkMarkdown = frameworkGuides.find(guide => markdownHref(guide.slug) === path)?.slug;
+  const guideMarkdown = frameworkMarkdown ?? /^\/docs\/([a-z-]+)\.md$/.exec(path)?.[1];
+  if (guideMarkdown && isGuide(guideMarkdown) && markdownHref(guideMarkdown) === path) return text(request.method === 'HEAD' ? null : documentMarkdown(guideMarkdown), 'text/markdown');
   const tabMarkdown = /^\/components\/([a-z-]+)\/(develop|accessibility)\.md$/.exec(path);
   if (tabMarkdown && isComponent(tabMarkdown[1]!) && !isAddon(tabMarkdown[1]!)) {
     const body = componentTabMarkdown(tabMarkdown[1]!, tabMarkdown[2] as 'develop' | 'accessibility');
@@ -471,6 +466,18 @@ export async function handleRequest(request: Request): Promise<Response> {
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
   }
   if (!path.endsWith('/') && !extname(path)) return new Response(null, { status: 308, headers: { Location: `${url.pathname}/${url.search}` } });
+  const frameworkPage = frameworkGuides.find(guide => frameworkGuideHref(guide) === path);
+  const oldGuideSlug = /^\/docs\/(?:components\/)?([a-z-]+)\/$/.exec(path)?.[1];
+  const oldGuide = path === frameworksPath
+    ? frameworkGuides.find(guide => guide.id === url.searchParams.get('framework'))
+    : frameworkGuides.find(guide => guide.slug === oldGuideSlug);
+  if (oldGuide) {
+    // Cached redirects still arrive at the old index with a framework query.
+    // The browser carries the fragment because the Location has none.
+    const query = new URLSearchParams(url.search);
+    query.delete('framework');
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: frameworkGuideHref(oldGuide) + (query.size ? '?' + query.toString() : '') } });
+  }
   let response: Response;
   const componentMatch = /^\/(components|addons|preview)\/([a-z-]+)\/$/.exec(path);
   // A component's Playground tab: the playground, on its own page.
@@ -578,21 +585,17 @@ export async function handleRequest(request: Request): Promise<Response> {
       frameworks: document.frameworks && (tab === 'develop' || !!accessibilitySpec(slug)),
     });
   }
-  else if (/^\/docs\/(?:components\/)?[a-z-]+\/$/.test(path) && path.split('/').at(-2)! in FRAMEWORK_GUIDES) {
-    // The request's other query parameters carry over; the fragment stays with the browser
-    // (a Location without one keeps the request's), and the Frameworks page maps an old
-    // guide anchor to its prefixed heading (docs-frameworks.ts).
-    const location = new URL(frameworkHref(FRAMEWORK_GUIDES[path.split('/').at(-2)!]!), url);
-    for (const [key, value] of url.searchParams) if (key !== 'framework') location.searchParams.append(key, value);
-    response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: location.pathname + location.search } });
+  else if (path === frameworksPath) {
+    const index = renderDocument('frameworks')!;
+    response = page(path, 'Frameworks — material', index.description, 'docs', { docCard, frameworkIndex: true, intro: index.summary });
   }
-  else if (/^\/docs\/[a-z-]+\/$/.test(path) && isGuide(path.slice(6, -1)) && renderDocument(path.slice(6, -1))) {
-    const slug = path.slice(6, -1);
+  else if (frameworkPage || /^\/docs\/[a-z-]+\/$/.test(path) && isGuide(path.slice(6, -1)) && renderDocument(path.slice(6, -1))) {
+    const slug = frameworkPage?.slug ?? path.slice(6, -1);
     const document = withFrameworkChips(renderDocument(slug))!;
     // A Get started page's title is its header's, as the overviews' (shells/document.eta).
     const heading = startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/.exec(document.html)?.[0] : undefined;
     const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug] });
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
     const match = /^\/docs\/(components|addons)\/([a-z0-9-]+)\/$/.exec(path);

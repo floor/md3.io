@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { root, docSlugs, docHref, documentFile, isGuide } from './content';
+import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddonPath, playgroundHref } from '../shared/addons';
 import { playgroundPublic, stylesPublic } from '../shared/visibility';
@@ -103,7 +103,9 @@ export function structuredData(path: string, name: string, description: string, 
   const sectionPath = SECTIONS[section];
   // A page outside the sections (Privacy) is one step from home: Home, then the page.
   const trail = sectionPath
-    ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath }, ...path === sectionPath ? [] : [{ name, path }]]
+    ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath },
+      ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: 'Frameworks', path: frameworksPath }] : [],
+      ...path === sectionPath ? [] : [{ name, path }]]
     : [{ name: 'Home', path: '/' }, { name, path }];
   return [{
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -130,6 +132,6 @@ export function documentTitle(path: string, name: string): string {
   if (tab === 'develop') return `${component} API and examples – Material Design 3 | md3.io`;
   if (tab === 'accessibility') return `${component} accessibility – Material Design 3 | md3.io`;
   if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component | md3.io`;
-  if (/^\/docs\/[a-z-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
+  if (/^\/docs\/(?:frameworks\/)?[a-z-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
   return `${name} | md3.io`;
 }

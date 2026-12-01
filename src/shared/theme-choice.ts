@@ -78,7 +78,9 @@ export function initializeTheme(): void {
       if (state.v === 1) { input = { theme: state.base, contrast: state.contrast }; if (state.mode === 'light' || state.mode === 'dark') chosenMode = state.mode; }
     } catch { /* Unknown links do not replace a saved choice. */ }
   }
-  const choice = resolveTheme(input);
+  // A reader who chose nothing has Monochrome (the owner, 2026-12-01); it is not saved until they choose.
+  const asked = input as Record<string, unknown>;
+  const choice = resolveTheme(asked.theme || asked.color || asked.style ? input : { ...asked, style: 'monochrome' });
   const askedMode = params.get('mode');
   const mode = askedMode === 'light' || askedMode === 'dark' ? askedMode : chosenMode === 'light' || chosenMode === 'dark' ? chosenMode : saved.mode === 'light' || saved.mode === 'dark' ? saved.mode : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   root.dataset.siteTheme = root.dataset.theme = choice.theme;

@@ -27,8 +27,8 @@ describe('named Docs figures',()=>{
    else{expect(html).not.toContain('docs-figures');expect(html).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);}
   }
  });
- test('existing Docs framework controls survive the figure pass',async()=>{
-  const html=await(await handleRequest(new Request('http://localhost/docs/frameworks/'))).text();
+ test('the component Develop framework controls survive the figure pass',async()=>{
+  const html=await(await handleRequest(new Request('http://localhost/components/slider/develop/'))).text();
   expect(html).toContain('framework-chips-row playground--material docs-frameworks');
   expect(html).not.toContain('docs-figures');
  });

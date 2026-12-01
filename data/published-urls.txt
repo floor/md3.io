@@ -109,6 +109,12 @@
 /docs/components/web-components/
 /docs/events-and-overlays/
 /docs/frameworks/
+/docs/frameworks/factory/
+/docs/frameworks/react/
+/docs/frameworks/solid/
+/docs/frameworks/svelte/
+/docs/frameworks/vue/
+/docs/frameworks/web-components/
 /docs/getting-started/
 /docs/markup/
 /docs/react/

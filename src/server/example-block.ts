@@ -227,7 +227,7 @@ export function exampleCode(block: ExampleBlock): ExampleCode {
  * The example as six highlighted panels, the Vanilla one shown until the reader's
  * framework is known: `:root[data-framework]` picks the panel, in CSS, before paint.
  */
-export function renderExample(source: string): string {
+export function renderExample(source: string, framework?: Framework): string {
   let rendered: ExampleCode;
   let slug: string;
   try {
@@ -242,10 +242,10 @@ export function renderExample(source: string): string {
   const note = addon(slug)
     ? `<p class="framework-note">The ${addon(slug)!.name} uses the material-addons factory. The same Vanilla code works in any framework.</p>`
     : `<p class="framework-note">Web Components, React, Vue, Svelte and Solid come with the ${escapeHTML(componentName(slug).toLowerCase())} web component; the vanilla factory works in any of them today.</p>`;
-  const panels = FRAMEWORKS.map(({ id, label, language }) => {
+  const panels = FRAMEWORKS.filter(({ id }) => !framework || id === framework).map(({ id, label, language }) => {
     const code = rendered.code[id];
     const body = code !== undefined ? (id === 'vanilla' ? vanilla : highlight(code, language)) : `${vanilla}${note}`;
-    return `<div class="doc-example__panel" data-framework="${id}"><span class="doc-example__label">${label}</span>${body}</div>`;
+    return `<div class="doc-example__panel${framework ? ' doc-example__panel--fixed' : ''}"${framework ? '' : ` data-framework="${id}"`}><span class="doc-example__label">${framework === 'vanilla' ? 'Factory' : label}</span>${body}</div>`;
   });
   return `<div class="doc-example">${panels.join('')}</div>\n`;
 }

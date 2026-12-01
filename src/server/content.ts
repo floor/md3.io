@@ -1,4 +1,6 @@
 import { RELEASES } from './releases';
+import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookmarks';
+export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
 import { resolve } from 'node:path';
@@ -21,18 +23,32 @@ const groups: Record<string, string[]> = {
   'Containment': ['card', 'list', 'carousel', 'divider', 'dialog', 'bottom-sheet', 'side-sheet'],
   'Communication': ['badge', 'progress', 'loading-indicator', 'snackbar', 'tooltip'],
 };
-/** The guides, before the components: how to start, how mtrl is built, and how to use it in each framework (one Frameworks page). */
-export const GUIDES = ['why-material', 'getting-started', 'upgrading', 'architecture', 'frameworks', 'stylesheets', 'theming', 'scaffold', 'server-rendering', 'markup', 'events-and-overlays', 'bundle-size'];
-/**
- * The six framework guides, now one Frameworks page (/docs/frameworks/) that shows the
- * reader's framework: each guide's source stays in docs/components/<slug>.md (docs:check
- * still checks its code), and its old URLs answer 301 to the page with that framework.
- * Guide slug → framework id (the chips' value, :root[data-framework]).
- */
-export const FRAMEWORK_GUIDES: Record<string, string> = { vanilla: 'vanilla', 'web-components': 'html', react: 'react', vue: 'vue', svelte: 'svelte', solid: 'solid' };
-/** The Frameworks page with one framework chosen, and an anchor in its guide. */
-export const frameworkHref = (id: string, anchor = '') => `/docs/frameworks/?framework=${id}${anchor ? `#${id}-${anchor}` : ''}`;
-const names: Record<string, string> = { frameworks: 'Frameworks', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+/** The guide source, saved framework id, and public path segment. */
+export const frameworkGuides = [
+  { slug: 'vanilla', id: 'vanilla', route: 'factory' },
+  { slug: 'web-components', id: 'html', route: 'web-components' },
+  { slug: 'react', id: 'react', route: 'react' },
+  { slug: 'vue', id: 'vue', route: 'vue' },
+  { slug: 'svelte', id: 'svelte', route: 'svelte' },
+  { slug: 'solid', id: 'solid', route: 'solid' },
+] as const;
+export type FrameworkGuide = typeof frameworkGuides[number];
+export const frameworkGuideHref = (guide: FrameworkGuide) => `${frameworksPath}${guide.route}/`;
+const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
+
+const START = ['why-material', 'getting-started', 'upgrading'];
+
+/** Reading order for every Develop drawer and the pager. */
+const DEVELOP = [
+  { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: frameworkGuides.map(guide => guide.slug) },
+  { name: 'Styling', id: 'styling', slugs: ['theming', 'stylesheets'] },
+  'scaffold',
+  'server-rendering',
+  'markup',
+  { name: 'How it works', id: 'how-it-works', slugs: ['architecture', 'events-and-overlays', 'bundle-size'] },
+] as const;
+const GUIDES = [...START, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
+const names: Record<string, string> = { frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -43,7 +59,11 @@ const addonDocuments = new Set(addonDocSlugs);
 // A component's documentation is its Develop tab (and its Accessibility tab): Docs holds the
 // guides, and add-ons until their section has tabs of its own. /docs/components/<slug>/
 // redirects to the tab (server.ts).
-export const docHref = (slug: string) => isGuide(slug) ? `/docs/${slug}/` : addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
+export function docHref(slug: string): string {
+  const guide = frameworkGuide(slug);
+  if (guide) return frameworkGuideHref(guide);
+  return isGuide(slug) ? `/docs/${slug}/` : addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
+}
 /** Where a link into a document's section goes: a component's Accessibility section is its own tab. */
 export const docAnchorHref = (slug: string, anchor = '') => !isGuide(slug) && anchor === 'accessibility'
   ? `/${addonDocuments.has(slug) ? 'addons' : 'components'}/${slug}/accessibility/`
@@ -51,7 +71,7 @@ export const docAnchorHref = (slug: string, anchor = '') => !isGuide(slug) && an
 export const documentFile = (slug: string) => `docs/${addonDocuments.has(slug) ? 'addons' : 'components'}/${slug}.md`;
 /** A component's name is the registry's (one source). A guide's is `names`, or its slug in title case. */
 export const componentName = (slug: string) => isAddon(slug) ? addons[slug].name : slug in components ? components[slug as keyof typeof components].name : names[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll('-', ' ');
-const slugs = new Set([...markdownSlugs(docsDir), ...addonDocSlugs].filter(slug => !(slug in FRAMEWORK_GUIDES)));
+const slugs = new Set([...markdownSlugs(docsDir), ...addonDocSlugs]);
 export const docSlugs = [...slugs];
 /** The package managers of an `install` block, in switch order, with their add commands. */
 export const PACKAGE_MANAGERS = [
@@ -116,15 +136,26 @@ function docSummary(slug: string): string {
   return (/^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text).trim();
 }
 const entry = (slug: string) => ({ slug, name: componentName(slug), href: docHref(slug), summary: docSummary(slug) });
-/** The guides that exist yet, in their order. */
-export const guideGroup = { label: 'Guides', items: GUIDES.filter(slug => slugs.has(slug)).map(entry) };
-/** The guides as Docs shows them (the owner, 2026-11-25): starting, building, how it works. */
-const GUIDE_GROUPS: [string, string[]][] = [
-  ['Get started', ['why-material', 'getting-started', 'upgrading']],
-  ['Build', ['frameworks', 'stylesheets', 'theming', 'scaffold', 'server-rendering', 'markup']],
-  ['How it works', ['architecture', 'events-and-overlays', 'bundle-size']],
+export const frameworkCards = frameworkGuides.map(({ slug }) => entry(slug));
+const developOverview = { name: 'Develop overview', href: '/docs/' };
+const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) : {
+  name: item.name, id: item.id, items: item.slugs.map(entry),
+  ...'overview' in item ? { overview: entry(item.overview), href: docHref(item.overview) } : {},
+});
+export const developDrawer = [developOverview, ...developMenu];
+export const developOrder = [developOverview, ...developMenu.flatMap(item =>
+  'items' in item ? [...item.overview ? [item.overview] : [], ...item.items] : [item])];
+/** Develop's overview links to the Frameworks index; that page holds the framework cards. */
+export const developOverviewGroups = developMenu.reduce<{ label: string; items: ReturnType<typeof entry>[] }[]>((groups, item) => {
+  if ('id' in item && item.id === 'how-it-works') groups.push({ label: item.name, items: [] });
+  groups.at(-1)!.items.push(...'items' in item ? item.overview ? [item.overview] : item.items : [item]);
+  return groups;
+}, [{ label: 'Build', items: [] }]);
+export const guideGroups = [
+  { label: 'Get started', items: START.map(entry) },
+  ...developOverviewGroups.map(group => ({ ...group, items: group.items.flatMap(item =>
+    item.href === frameworksPath ? [item, ...frameworkCards] : [item]) })),
 ];
-export const guideGroups = GUIDE_GROUPS.map(([label, guides]) => ({ label, items: guides.filter(slug => slugs.has(slug)).map(entry) }));
 export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
 export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug)).map(entry) }));
@@ -180,6 +211,36 @@ export function headingIds(): (text: string) => { title: string; id: string } {
     return { title, id: count ? `${base}-${count}` : base };
   };
 }
+let guideHeadings: Record<string, string[]> | undefined;
+/** A fragment never reaches the server. Resolve old bookmarks before the guide paints. */
+export function frameworkNavigationBoot(guide?: FrameworkGuide): string {
+  guideHeadings ??= Object.fromEntries(frameworkGuides.map(({ slug, id }) => {
+    const headingId = headingIds();
+    return [id, new Marked().lexer(documentSource(slug)).flatMap(token => token.type === 'heading' ? [headingId(token.text).id] : [])];
+  }));
+  const json = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
+  if (guide) {
+    const prefix = `${guide.id}-`;
+    return `<script>(() => {
+      let hash;
+      try { hash = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const prefix = ${json(prefix)};
+      const heading = hash.slice(prefix.length);
+      if (hash.startsWith(prefix) && ${json(guideHeadings[guide.id])}.includes(heading)) {
+        history.replaceState(history.state, '', '#' + encodeURIComponent(heading));
+      }
+    })();</script>`;
+  }
+  const options = frameworkGuides.map(item => ({ id: item.id, path: frameworkGuideHref(item), headings: guideHeadings![item.id] }));
+  return `<script id="framework-bookmarks" type="application/json" data-page-head>${json(options)}</script>
+  <script>(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('md3-example-framework'); } catch {}
+    const guides = JSON.parse(document.getElementById('framework-bookmarks').textContent);
+    const landing = (${frameworkBookmarkHref.toString()})(new URL(location.href), guides, saved);
+    if (landing) location.replace(landing);
+  })();</script>`;
+}
 /** A page's front matter (created, updated, status, and an optional description), as vlist.io's docs carry it. */
 export function documentMeta(slug: string): Record<string, string> {
   const head = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(readFileSync(resolve(root, documentFile(slug)), 'utf8'))?.[1] ?? '';
@@ -195,14 +256,8 @@ function metaHtml(meta: Record<string, string>): string {
   if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) parts.push(`<span class="meta__item">${meta.updated ? 'Updated' : 'Created'} <time datetime="${date}">${formatDate(date)}</time></span>`);
   return parts.length ? `<div class="meta">${parts.join('')}</div>` : '';
 }
-/**
- * Markdown to the page's HTML: the `example` and `install` fences, highlighted code, heading
- * ids and the h2 table of contents, and the documentation's own links. `idPrefix` namespaces
- * every heading id and in-page anchor (the Frameworks page holds six guides in one
- * document). A link to one of the six framework guides lands on the Frameworks page with
- * that framework chosen.
- */
-function renderMarkdown(source: string, idPrefix = '') {
+/** Markdown to HTML, with examples, heading ids and links to the documents' pages. */
+function renderMarkdown(source: string, guide?: FrameworkGuide) {
   const toc: { title: string; id: string }[] = [];
   const headingId = headingIds();
   const parser = new Marked();
@@ -213,7 +268,7 @@ function renderMarkdown(source: string, idPrefix = '') {
     code(token: Tokens.Code) {
       if (token.lang === 'example') {
         examples = true;
-        return renderExample(token.text);
+        return renderExample(token.text, guide?.id);
       }
       if (token.lang === 'install') return renderInstall(token.text);
       // Every other block highlighted like the examples: the fence's first word is the
@@ -223,10 +278,10 @@ function renderMarkdown(source: string, idPrefix = '') {
       return `<pre tabindex="0" role="group" aria-label="${escapeHTML(codeLabel(language))}"><code class="hljs${language ? ` language-${language}` : ''}">${body}</code></pre>\n`;
     },
     heading(this: { parser: { parseInline: (tokens: Tokens.Generic[]) => string } }, token: Tokens.Heading) {
-      const { title, id: bare } = headingId(token.text);
-      const id = `${idPrefix}${bare}`;
+      const { title, id } = headingId(token.text);
       if (token.depth === 2) toc.push({ title, id });
-      return `<h${token.depth} id="${id}">${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`;
+      const legacy = guide ? `<span id="${guide.id}-${id}" class="doc-anchor-alias" aria-hidden="true"></span>` : '';
+      return `<h${token.depth} id="${id}">${legacy}${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`;
     },
     link(this: { parser: { parseInline: (tokens: Tokens.Generic[]) => string } }, token: Tokens.Link) {
       let href = token.href;
@@ -234,12 +289,8 @@ function renderMarkdown(source: string, idPrefix = '') {
       if (local) {
         // The old sheet API was replaced by bottom-sheet and side-sheet.
         const target = local[1] === 'sheet' ? 'bottom-sheet' : local[1]!;
-        const framework = FRAMEWORK_GUIDES[target];
-        if (framework) href = frameworkHref(framework, local[2] ?? '');
-        else if (href.endsWith('.md') || href.includes('.md#')) href = docAnchorHref(target, local[2] ?? '');
+        if (frameworkGuide(target) || href.endsWith('.md') || href.includes('.md#')) href = docAnchorHref(target, local[2] ?? '');
       }
-      // An anchor in this document follows its ids.
-      else if (idPrefix && href.startsWith('#')) href = `#${idPrefix}${href.slice(1)}`;
       if (/^\s*(javascript|data|vbscript):/i.test(href)) return this.parser.parseInline(token.tokens);
       return `<a href="${escapeHTML(href)}"${token.title ? ` title="${escapeHTML(token.title)}"` : ''}>${this.parser.parseInline(token.tokens)}</a>`;
     },
@@ -262,34 +313,25 @@ export function unlinkHidden(html: string): string {
 export function renderDocument(slug: string) {
   if (!slugs.has(slug)) return null;
   const source = documentSource(slug);
-  const rendered = renderMarkdown(source);
+  const guide = frameworkGuide(slug);
+  const rendered = renderMarkdown(source, guide);
   const { toc, examples } = rendered;
-  const html = unlinkHidden(rendered.html);
+  const ownFramework = guide
+    ? new HTMLRewriter().on('[data-for-framework]', { element(element) {
+      if (element.getAttribute('data-for-framework') === guide.id) element.removeAttribute('data-for-framework');
+      else element.remove();
+    } }).transform(rendered.html)
+    : rendered.html;
+  const html = unlinkHidden(ownFramework);
   // The metadata sits under the title
   const meta = documentMeta(slug);
-  let withMeta = html.replace(/(<\/h1>\n?)/, `$1${metaHtml(meta)}`);
-  // The Frameworks page: its own introduction, then the six guides, each shown only for its
-  // framework (CSS from :root[data-framework], before any script), with its own table of
-  // contents. Each guide keeps its text; its h1 gives way to the page's, and its ids are
-  // prefixed with the framework so the six never collide.
-  let tocs: { framework: string; items: { title: string; id: string }[] }[] | null = null;
-  if (slug === 'frameworks') {
-    tocs = [];
-    const guides = Object.entries(FRAMEWORK_GUIDES).map(([guide, framework]) => {
-      const rendered = renderMarkdown(readFileSync(resolve(docsDir, `${guide}.md`), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''), `${framework}-`);
-      tocs!.push({ framework, items: rendered.toc });
-      const body = rendered.html.replace(/<h1 id="[^"]*">[\s\S]*?<\/h1>\n?/, '');
-      return `<section class="framework-guide" data-for-framework="${framework}" aria-label="${escapeHTML(componentName(guide))}">${metaHtml(documentMeta(guide))}${body}</section>\n`;
-    }).join('');
-    withMeta = withMeta.replace('<!-- framework-guides -->', guides);
-  }
+  const withMeta = html.replace(/(<\/h1>\n?)/, `$1${metaHtml(meta)}`);
   const summary = docSummary(slug);
   // The meta description: the summary, unless the front matter gives a shorter one for
   // search results, which show about 160 characters.
   return {
-    html: withMeta, toc, tocs, title: componentName(slug), summary, description: meta.description ?? summary,
-    // The framework chips (server.ts renders them) on a page whose content follows the
-    // framework: its examples, its framework blocks, or the Frameworks page.
-    frameworks: examples || hasFrameworkBlocks(source) || slug === 'frameworks',
+    html: withMeta, toc, title: componentName(slug), summary, description: meta.description ?? summary,
+    // A dedicated guide renders its own framework before paint.
+    frameworks: !guide && (examples || hasFrameworkBlocks(source)),
   };
 }

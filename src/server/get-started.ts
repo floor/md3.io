@@ -1,7 +1,7 @@
 import { renderElement } from 'material/ssr';
 import { treeShaking } from './sizes';
 import { components, componentSlugs } from '../shared/components';
-import { frameworkHref, escapeHTML, PACKAGE_MANAGERS, installSpecifier } from './content';
+import { frameworkCards, escapeHTML, PACKAGE_MANAGERS, installSpecifier } from './content';
 import { mtrlVersion } from './tokens';
 import { renderStyles } from './playground-panel';
 import { shapePath } from '../shared/shape-library';
@@ -25,7 +25,7 @@ export const getStartedSections = [
     cards: [card('Getting started', '/docs/getting-started/', 'The first import, stylesheet and component.'), card('Upgrading', '/docs/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
   { id: 'your-framework', title: 'Your framework', shape: 'rings', mark: 'clover4Leaf',
     text: 'Choose factories, elements, React, Vue, Svelte or Solid.',
-    cards: [['vanilla', 'Factory'], ['html', 'Web Components'], ['react', 'React'], ['vue', 'Vue'], ['svelte', 'Svelte'], ['solid', 'Solid']].map(([id, name]) => card(name!, frameworkHref(id!), `Imports, rendering and events${id === 'vanilla' ? ' with JavaScript factories' : ` in ${name}`}.`)) },
+    cards: frameworkCards.map(({ name, href }) => card(name, href, `Imports, rendering and events${name === 'Factory' ? ' with JavaScript factories' : ` in ${name}`}.`)) },
   { id: 'make-it-yours', title: 'Make it yours', shape: 'pebbles', mark: 'cookie6Sided',
     text: 'Choose your colour roles and per-component styles.',
     cards: [card('Theming', '/docs/theming/', 'Built-in themes, generated schemes and contrast.'), card('Stylesheets', '/docs/stylesheets/', 'Per-component CSS, theme sheets and load order.')] },
