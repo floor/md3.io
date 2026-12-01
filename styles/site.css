@@ -161,6 +161,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .landing { width: 100%; max-width: 1120px; margin: auto; padding: 0 22px; }
 /* The home's header: two sentences, each on its line. */
 .home-header .page-hero__text h1 { font-size: clamp(36px, 11cqi, 76px); line-height: 1.08; }
+.home-header .hero__tagline .text-link { font-size: inherit; text-decoration: underline; }
 .home-header .hero__start .mtrl-button { padding: 0 24px; font-family: var(--font-sans); text-decoration: none; }
 .landing .hero { padding: 50px 0 36px; }
 .hero__accent { color: var(--accent-text); }
