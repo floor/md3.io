@@ -489,7 +489,7 @@
 :root[data-framework]:not([data-framework="vanilla"]) [data-for-framework="vanilla"] { display: none; }
 
 /* An `install` block: one code block, the package managers in its header and the reader's
-   command below, on :root[data-package-manager] before paint (base.eta); bun without it. */
+   command below, on :root[data-package-manager] before paint (base.eta); npm without it. */
 .doc-install { margin: 16px 0 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-code); overflow: hidden; }
 .doc-install__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
 .doc-install__switch { display: flex; flex-wrap: wrap; gap: 2px; }
@@ -505,16 +505,16 @@
 :root[data-release="latest"] .doc-install__release[data-release="latest"],
 :root[data-release="next"] .doc-install__release[data-release="next"] { display: block; }
 pre.doc-install__command { display: none; margin: 0; padding: 14px 18px; border: 0; border-radius: 0; background: transparent; }
-.doc-install__option[data-package-manager="bun"],
-:root[data-package-manager="npm"] .doc-install__option[data-package-manager="npm"],
+.doc-install__option[data-package-manager="npm"],
+:root[data-package-manager="bun"] .doc-install__option[data-package-manager="bun"],
 :root[data-package-manager="pnpm"] .doc-install__option[data-package-manager="pnpm"],
 :root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 14%, transparent); color: var(--text); }
-:root[data-package-manager]:not([data-package-manager="bun"]) .doc-install__option[data-package-manager="bun"] { background: transparent; color: var(--text-dim); }
-pre.doc-install__command[data-package-manager="bun"],
-:root[data-package-manager="npm"] pre.doc-install__command[data-package-manager="npm"],
+:root[data-package-manager]:not([data-package-manager="npm"]) .doc-install__option[data-package-manager="npm"] { background: transparent; color: var(--text-dim); }
+pre.doc-install__command[data-package-manager="npm"],
+:root[data-package-manager="bun"] pre.doc-install__command[data-package-manager="bun"],
 :root[data-package-manager="pnpm"] pre.doc-install__command[data-package-manager="pnpm"],
 :root[data-package-manager="yarn"] pre.doc-install__command[data-package-manager="yarn"] { display: block; }
-:root[data-package-manager]:not([data-package-manager="bun"]) pre.doc-install__command[data-package-manager="bun"] { display: none; }
+:root[data-package-manager]:not([data-package-manager="npm"]) pre.doc-install__command[data-package-manager="npm"] { display: none; }
 
 /* Previous and next at the end of a page, in sidebar order (as on vlist.io). */
 .page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 92px; }

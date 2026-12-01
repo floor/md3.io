@@ -57,13 +57,13 @@ describe('site routes and documentation', () => {
     expect(installSpecifier('3.0.0')).toBe('material');
     expect(installSpecifier('3.1.0-next.2')).toBe('material@next');
   });
-  test('an install block gives the command of each package manager, npm first', () => {
+  test('an install block gives the command of each package manager, npm chosen', () => {
     const html = renderDocument('getting-started')!.html;
     const text = html.replace(/<[^>]+>/g, '');
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     for (const { command } of PACKAGE_MANAGERS) expect(text).toContain(`${command} ${specifier}`);
     expect([...html.matchAll(/class="doc-install__option" data-package-manager="(\w+)" aria-pressed="(\w+)"/g)].map(m => [m[1], m[2]]))
-      .toEqual([['bun', 'true'], ['npm', 'false'], ['pnpm', 'false'], ['yarn', 'false']]);
+      .toEqual([['bun', 'false'], ['npm', 'true'], ['pnpm', 'false'], ['yarn', 'false']]);
     expect(html).not.toContain('language-install');
   });
   test('the homepage and getting started install the specifier for the installed version', async () => {
