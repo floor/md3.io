@@ -479,7 +479,7 @@ export async function handleRequest(request: Request): Promise<Response> {
   const moved = movedDoc(path, url.searchParams.get('framework'));
   if (moved) {
     const query = new URLSearchParams(url.search);
-    if (moved.startsWith(frameworksPath)) query.delete('framework');
+    if (moved === frameworksPath || frameworkGuides.some(guide => frameworkGuideHref(guide) === moved)) query.delete('framework');
     return new Response(null, { status: 301, headers: { ...commonHeaders, Location: moved + (query.size ? '?' + query : '') } });
   }
   if (!path.endsWith('/') && !extname(path)) return new Response(null, { status: 308, headers: { Location: `${url.pathname}/${url.search}` } });

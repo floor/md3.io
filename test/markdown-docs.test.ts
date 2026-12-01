@@ -47,19 +47,19 @@ describe('Markdown for AI tools', () => {
   });
   test('framework links and Markdown twins belong to the separate guides', async () => {
     const index = await get('/develop/frameworks.md');
-    expect(index.body).toContain('[Factory](https://md3.io/develop/frameworks/factory.md)');
+    expect(index.body).toContain('[factories](https://md3.io/develop/factory.md)');
     expect(index.body).not.toContain('## Events');
     const react = await get('/develop/frameworks/react.md');
     expect([react.status, react.type]).toEqual([200, 'text/markdown; charset=utf-8']);
     expect(react.body).toStartWith('# React');
     expect(react.body).toContain('## Events');
-    expect(react.body).toContain('https://md3.io/develop/frameworks/web-components.md');
-    const factory = await get('/develop/frameworks/factory.md');
+    expect(react.body).toContain('https://md3.io/develop/web-components.md');
+    const factory = await get('/develop/factory.md');
     expect(factory.body).toStartWith('# Factory');
     const html = await get('/develop/frameworks/react/');
     expect(html.body).toContain('<link rel="alternate" type="text/markdown" href="/develop/frameworks/react.md" />');
     expect(html.body).toContain('href="/get-started/installation/"');
-    expect(html.body).toContain('href="/develop/frameworks/web-components/"');
+    expect(html.body).toContain('href="/develop/web-components/"');
     expect(html.body).toContain('href="#events">Events</a>');
     expect(html.body).toContain('"name":"Frameworks","item":"https://md3.io/develop/frameworks/"');
   });

@@ -33,7 +33,9 @@ export const frameworkGuides = [
   { slug: 'solid', id: 'solid', route: 'solid' },
 ] as const;
 export type FrameworkGuide = typeof frameworkGuides[number];
-export const frameworkGuideHref = (guide: FrameworkGuide) => `${frameworksPath}${guide.route}/`;
+/** Factories and web components are the library's own APIs: Develop pages, not frameworks (the owner, 2026-12-01). */
+export const isOwnApi = (slug: string) => slug === 'vanilla' || slug === 'web-components';
+export const frameworkGuideHref = (guide: FrameworkGuide) => `${isOwnApi(guide.slug) ? '/develop/' : frameworksPath}${guide.route}/`;
 const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
 
 const START = ['installation'];
@@ -158,7 +160,8 @@ function docSummary(slug: string): string {
   return (/^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text).trim();
 }
 const entry = (slug: string) => ({ slug, name: componentName(slug), href: docHref(slug), summary: docSummary(slug) });
-export const frameworkCards = frameworkGuides.map(({ slug }) => entry(slug));
+export const frameworkCards = frameworkGuides.filter(({ slug }) => !isOwnApi(slug)).map(({ slug }) => entry(slug));
+export const ownApiCards = frameworkGuides.filter(({ slug }) => isOwnApi(slug)).map(({ slug }) => entry(slug));
 const developOverview = { name: 'Develop overview', href: '/develop/' };
 const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) : {
   name: item.name, id: item.id, items: item.slugs.map(entry),
@@ -167,7 +170,7 @@ const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) :
 export const developDrawer = [developOverview, ...developMenu];
 export const developOrder = [developOverview, ...developMenu.flatMap(item =>
   'items' in item ? [...item.overview ? [item.overview] : [], ...item.items] : [item])];
-/** Develop's overview: a group per parent; Frameworks' own page holds the six ways. */
+/** Develop's overview: a group per parent; Frameworks' own page holds the four. */
 export const developOverviewGroups = developMenu.map(item => 'items' in item
   ? { label: item.name, items: [...item.overview ? [item.overview] : [], ...item.items] } : { label: item.name, items: [item] });
 export const stylesGuides = STYLES.map(entry);

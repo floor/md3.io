@@ -1,7 +1,7 @@
 import { renderElement } from 'material/ssr';
 import { treeShaking } from './sizes';
 import { components, componentSlugs } from '../shared/components';
-import { frameworkCards, escapeHTML, PACKAGE_MANAGERS, installSpecifier } from './content';
+import { frameworkCards, ownApiCards, escapeHTML, PACKAGE_MANAGERS, installSpecifier } from './content';
 import { mtrlVersion } from './tokens';
 import { renderStyles } from './playground-panel';
 import { shapePath } from '../shared/shape-library';
@@ -11,19 +11,17 @@ export const GET_STARTED_HREF = '/get-started/';
 export const START_GUIDES = ['installation'];
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);
 const card = (name: string, href: string, summary: string) => ({ name, href, summary });
-/** Factories and web components are the library's own APIs, not frameworks (the owner, 2026-12-01). */
-const guideCards = (slugs: string[]) => frameworkCards.filter(({ slug }) => slugs.includes(slug)).map(({ name, href }) =>
-  card(name, href, name === 'Factory' ? 'Imports, rendering and events with JavaScript factories.' : name === 'Web Components' ? 'Imports, rendering and events with custom elements.' : `Imports, rendering and events in ${name}.`));
+const guideCard = ({ name, href }: { name: string; href: string }) => card(name, href, name === 'Factory' ? 'Imports, rendering and events with JavaScript factories.' : name === 'Web Components' ? 'Imports, rendering and events with custom elements.' : `Imports, rendering and events in ${name}.`);
 export const getStartedSections = [
   { id: 'architecture', title: 'Architecture', shape: 'petals', mark: 'flower', icon: 'layers', href: '#architecture',
     summary: 'Composition, lifecycle and the component APIs.', text: 'One implementation behind the factories, the elements and the framework components.',
-    cards: [card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.'), ...guideCards(['vanilla', 'web-components'])] },
+    cards: [card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.'), ...ownApiCards.map(guideCard)] },
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle', icon: 'download', href: '#install',
     summary: 'Package managers and the first component.', text: 'Install material, import its styles, render a component.',
     cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', '/develop/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
   { id: 'frameworks', title: 'Frameworks', shape: 'rings', mark: 'clover4Leaf', icon: 'code', href: '#frameworks',
     summary: 'React, Vue, Svelte and Solid.', text: 'The components in React, Vue, Svelte and Solid.',
-    cards: guideCards(['react', 'vue', 'svelte', 'solid']) },
+    cards: frameworkCards.map(guideCard) },
   { id: 'server-rendering', title: 'Server rendering', shape: 'ribbons', mark: 'burst', icon: 'cloud', href: '#server-rendering',
     summary: 'What the server sends, layout shift and each framework.', text: 'Render on the server, then hydrate in the browser.',
     cards: [card('Server rendering', '/develop/server-rendering/', 'What the server sends, layout shift and each framework.')] },
