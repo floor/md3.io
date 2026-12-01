@@ -23,7 +23,8 @@ try {
     const ready = Promise.withResolvers<void>();
     await page.route('**/*.js', async route => { await ready.promise; await route.continue(); });
     try {
-      await page.goto(`${server.url}get-started/`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${server.url}get-started/`, { waitUntil: 'commit' });
+      await page.locator('.start-page h1').waitFor();
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('.start-page svg.page-hero__waves').count(), 6, 'all art exists before scripts');
       assert.equal(await page.locator('#section-index').count(), 0);
