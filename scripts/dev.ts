@@ -57,6 +57,7 @@ const order: Step[] = ['mtrl', 'link', 'site', 'server'];
 const pending = new Set<Step>();
 let running = false;
 let server: Subprocess | null = null;
+let incoming: Subprocess | null = null;
 const port = Number(process.env.PORT || 4300);
 const liveReloadPort = Number(process.env.MD3_LIVE_RELOAD_PORT || 4301);
 const encoder = new TextEncoder();
@@ -130,12 +131,14 @@ const freePort = () => { const probe = Bun.serve({ port: 0, hostname: '127.0.0.1
 const restart = async () => {
   const next = freePort();
   const starting = Bun.spawn(['bun', 'server.ts'], { cwd: root, env: { ...process.env, PORT: String(next), HOST: '127.0.0.1', MD3_LIVE_RELOAD_PORT: String(liveReloadPort) }, stdout: 'inherit', stderr: 'inherit' });
+  incoming = starting;
   let stopped = false;
   void starting.exited.then(() => { stopped = true; });
   for (let waited = 0; !stopped && waited < 1200; waited++) {
     if (await fetch(`http://127.0.0.1:${next}/`).then(response => response.ok, () => false)) {
       const old = server;
       server = starting;
+      incoming = null;
       target = next;
       old?.kill();
       return true;
@@ -143,6 +146,7 @@ const restart = async () => {
     await Bun.sleep(100);
   }
   starting.kill();
+  incoming = null;
   console.log('The new server did not start; the last good one stays.');
   return false;
 };
@@ -197,4 +201,8 @@ console.log(`Watching ${localMaterial ? `${localMaterial}/dist` : mtrlSources ? 
 
 schedule('site');
 
-for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => { server?.kill(); process.exit(0); });
+for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => {
+  incoming?.kill();
+  server?.kill();
+  process.exit(0);
+});
