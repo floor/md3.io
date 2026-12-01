@@ -124,15 +124,30 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
         const wanted = Math.min(max, Math.max(0, heading.getBoundingClientRect().top + scrollY - margin));
         return Math.abs(scrollY - wanted) <= 2;
       }, anchor);
+      // The landings are smooth scrolls of about two seconds, so a fixed sleep reads
+      // them mid-glide and the two readings differ by the animation's phase. Wait
+      // instead until the glide has started and the position has held for ten frames.
+      const scrollSettled = () => page.waitForFunction(() => new Promise<boolean>(resolve => {
+        let last = scrollY, still = 0, moved = false;
+        const frame = () => {
+          const now = scrollY;
+          if (now !== last) { moved = true; still = 0; } else if (moved) still += 1;
+          last = now;
+          if (moved && still >= 10) return resolve(true);
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }), undefined, { timeout: 15000 });
+      await scrollSettled();
       const prior = await page.evaluate(() => ({ hash: location.hash, y: scrollY }));
       await links.first().evaluate(link => link.focus({ preventScroll: true }));
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(1000);
+      await scrollSettled();
       await page.goBack();
-      await page.waitForTimeout(1000);
+      await scrollSettled();
       const back = await page.evaluate(() => ({ hash: location.hash, y: scrollY }));
       await page.goForward();
-      await page.waitForTimeout(1000);
+      await scrollSettled();
       const forward = await page.evaluate(() => ({ hash: location.hash, y: scrollY, titleFocused: document.activeElement === document.querySelector('#content h1') }));
       historyCases.push({ fallback, prior, back, forward });
       if (back.hash !== prior.hash || Math.abs(back.y - prior.y) > 2) failures.push(`history fallback=${fallback}: Back ${JSON.stringify({ prior, back })}`);
