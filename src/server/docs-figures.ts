@@ -13,13 +13,13 @@ const root = resolve(import.meta.dir, '../..');
 const arrow = readFileSync(resolve(root, 'icons/arrow_downward.svg'), 'utf8').replace('<svg ', '<svg focusable="false" ');
 const diagramCss = `
 .docs-layer-diagram { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; width: 100%; min-width: 0; }
-.docs-layer-flow { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; min-width: 0; }
-.docs-layer-step { display: grid; gap: 12px; min-width: 0; }
+.docs-layer-diagram .docs-layer-flow { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; min-width: 0; }
+.docs-layer-flow .docs-layer-step { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; }
 .docs-layer-card { display: grid; min-width: 0; }
 .docs-layer-copy { display: grid; gap: 8px; min-width: 0; }
-.docs-layer-copy p { margin: 0; }
+.docs-layer-copy p { margin: 0; font: inherit; color: inherit; }
 .docs-layer-paths { display: grid; gap: 4px; }
-.docs-layer-paths code { padding: 0; background: transparent; white-space: normal; overflow-wrap: anywhere; }
+.docs-layer-copy .docs-layer-paths code { font-size: inherit; color: inherit; padding: 0; background: transparent; white-space: normal; overflow-wrap: anywhere; }
 .docs-layer-arrow { display: grid; place-items: center; color: var(--mtrl-sys-color-on-surface-variant); }
 .docs-layer-arrow svg { width: 24px; height: 24px; fill: currentColor; }
 @media (max-width: 599px) { .docs-layer-diagram { grid-template-columns: minmax(0, 1fr); } }
