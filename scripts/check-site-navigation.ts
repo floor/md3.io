@@ -329,6 +329,9 @@ try {
         // The card draws its scene smaller: measure the drawer at its own size.
         const parentZoom = (node.parentElement as (HTMLElement & { currentCSSZoom: number }) | null)?.currentCSSZoom ?? 1;
         (node as HTMLElement).style.zoom = String(1 / parentZoom);
+        // The catalog card tints its scene. Compare both drawers on the page's theme.
+        const role = '--mtrl-sys-color-secondary-container';
+        (node as HTMLElement).style.setProperty(role, getComputedStyle(document.documentElement).getPropertyValue(role));
       });
       const reference = materialDrawer.locator('.mtrl-drawer__item--active');
       await themedPage.waitForFunction(() => document.querySelector('.catalog-visual md3-catalog-drawer')?.shadowRoot
