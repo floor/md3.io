@@ -85,7 +85,7 @@ describes the shared implementation and binding contracts.
 
 | Way to use it | Entry | Guide |
 |---------------|-------|-------|
-| Vanilla JavaScript factories | `material` | [Vanilla](vanilla.md) |
+| Vanilla JavaScript factories | `material` | [Factory](vanilla.md) |
 | Web Components | `material/elements` | [Web Components](web-components.md) |
 | React 18 and 19 | `material/react` | [React](react.md) |
 | Vue 3 | `material/vue` | [Vue](vue.md) |

@@ -263,6 +263,7 @@
     margin-bottom: 16px;
 }
 
+.doc-example__panel--fixed,
 .doc-example__panel[data-framework="vanilla"],
 :root[data-framework="html"] .doc-example__panel[data-framework="html"],
 :root[data-framework="react"] .doc-example__panel[data-framework="react"],
@@ -475,8 +476,8 @@
 
 }
 
-/* A documentation block for one framework (the Frameworks page's guides and their tables
-   of contents, Getting started's per-framework steps): only the reader's framework shows.
+/* A documentation block for one framework (Getting started's per-framework steps):
+   only the reader's framework shows.
    The framework is on :root[data-framework] before paint (base.eta), Vanilla (Factory)
    without it, so the right block is there from the first frame, before any script. */
 [data-for-framework] { display: none; }

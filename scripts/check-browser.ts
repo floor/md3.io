@@ -420,8 +420,8 @@ try {
   await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/docs/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}docs/frameworks/`);
-  const tocLink = page.locator('.doc-toc a:visible').first();
+  await page.goto(`${base}docs/frameworks/react/`);
+  const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();
   await page.screenshot({ path: `${capture}/toc-focus-1200.png`, animations: 'disabled' });
