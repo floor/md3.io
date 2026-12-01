@@ -74,6 +74,7 @@ export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) =
       const gutter = 4 * (sideRoutes.filter(Boolean).length + 1);
       const inset = sideRoutes.includes(true) ? `${gutter}px` : '';
       if (figure.style.getPropertyValue('--focus-leader-gutter') !== inset) {
+        figure.toggleAttribute('data-marks-side-leaders', Boolean(inset));
         figure.style.setProperty('--focus-leader-gutter', inset);
         geometry = measure();
       }

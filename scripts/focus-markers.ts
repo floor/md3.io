@@ -52,6 +52,14 @@ export async function focusGeometry(stage: Locator): Promise<string[]> {
     const left = stage.left - element.scrollLeft * scrollScale;
     const right = left + element.scrollWidth * scrollScale;
     const scrolls = ['auto', 'scroll'].includes(getComputedStyle(element).overflowX);
+    for (const figure of figures.filter(node => node.hasAttribute('data-marks-side-leaders'))) {
+      const frame = boxOf(figure);
+      const path = figure.querySelector('.marks__leaders path');
+      if (path) {
+        const bounds = boxOf(path);
+        if (bounds.left < frame.left - 1 || bounds.right > frame.right + 1) messages.push('a side leader is cut off by its figure');
+      }
+    }
     const rows = new Map<number, number>();
     for (const [index, { marker, box }] of geometry.entries()) {
       const figure = figures[Number(marker.dataset.marksValue)];
