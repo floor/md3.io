@@ -14,7 +14,7 @@ export async function focusFigure(page: Page, figures: readonly AccessibilityFig
   return stage;
 }
 
-export async function focusGeometry(stage: Locator): Promise<string[]> {
+async function readFocus(stage: Locator) {
   return stage.evaluate(element => {
     const figures = [...element.querySelectorAll<HTMLElement>('.marks__value')];
     const markers = [...element.querySelectorAll<HTMLElement>('.marks__number')];
@@ -46,43 +46,52 @@ export async function focusGeometry(stage: Locator): Promise<string[]> {
     for (const figure of figures) visit(figure);
 
     const messages: string[] = [];
+    const unsafe = new Set<number>();
     const geometry = markers.map(marker => ({ marker, box: boxOf(marker) }));
     const stage = boxOf(element);
     const scrollScale = stage.width / element.clientWidth;
     const left = stage.left - element.scrollLeft * scrollScale;
     const right = left + element.scrollWidth * scrollScale;
     const scrolls = ['auto', 'scroll'].includes(getComputedStyle(element).overflowX);
-    for (const figure of figures.filter(node => node.hasAttribute('data-marks-side-leaders'))) {
-      const frame = boxOf(figure);
-      const path = figure.querySelector('.marks__leaders path');
-      if (path) {
-        const bounds = boxOf(path);
-        if (bounds.left < frame.left - 1 || bounds.right > frame.right + 1) messages.push('a side leader is cut off by its figure');
-      }
+    if (element.querySelector('.marks__leaders path')) messages.push('leaders must be single straight lines');
+    for (const line of element.querySelectorAll('.marks__leaders line')) {
+      const box = boxOf(line);
+      const stroke = new DOMRect(box.left - (box.width ? 0 : 0.5), box.top - (box.height ? 0 : 0.5), box.width || 1, box.height || 1);
+      const hit = obstacles.find(item => overlap(stroke, item.box));
+      if (hit) messages.push(`a leader crosses ${JSON.stringify(hit.name)}`);
     }
-    const rows = new Map<number, number>();
+    const poses: number[][][] = figures.map(() => []);
+    const zoom = element.currentCSSZoom || 1;
     for (const [index, { marker, box }] of geometry.entries()) {
-      const figure = figures[Number(marker.dataset.marksValue)];
+      const at = Number(marker.dataset.marksValue);
+      const figure = figures[at];
       if (!figure) { messages.push('marker has no figure'); continue; }
+      const issue = (what: string) => { unsafe.add(at); messages.push(`${name} ${what}`); };
       const variant = figure.querySelector('figcaption')?.textContent?.trim() ?? '';
       const name = `${variant} #${marker.textContent}`;
       const covered = [...new Set(obstacles.filter(item => overlap(box, item.box)).map(item => item.name))];
-      if (covered.length) messages.push(`${name} overlaps content: ${covered.map(text => JSON.stringify(text.slice(0, 60))).join(', ')}`);
-      if (geometry.slice(index + 1).some(other => overlap(box, other.box))) messages.push(`${name} overlaps another marker`);
-
-      const children = [...figure.children].filter(child => !child.matches('figcaption, .marks__layer'));
-      const top = Math.min(...children.map(boxOf).filter(visibleBox).map(rect => rect.top));
-      if (box.bottom > top - 1) messages.push(`${name} is below the space above its component`);
-      const frame = boxOf(figure);
-      const row = Math.round(frame.top);
-      const established = rows.get(row);
-      if (established !== undefined && Math.abs(established - box.top) > 1) messages.push(`${name} does not share the row's marker line`);
-      rows.set(row, box.top);
-      if (box.top < stage.top || box.left < frame.left - 0.5 || box.right > frame.right + 0.5) messages.push(`${name} falls outside its figure's marker space`);
-      if (scrolls && (box.left < left - 1 || box.right > right + 1)) messages.push(`${name} cannot be reached by scrolling its stage`);
+      if (covered.length) issue(`overlaps content: ${covered.map(text => JSON.stringify(text.slice(0, 60))).join(', ')}`);
+      const next = geometry.slice(index + 1);
+      for (const other of next.filter(other => overlap(box, other.box))) {
+        unsafe.add(Number(other.marker.dataset.marksValue));
+        issue('overlaps another marker');
+      }
+      const direction = getComputedStyle(figure).direction === 'rtl' ? -1 : 1;
+      const reversed = next.some(other => other.marker.dataset.marksValue === marker.dataset.marksValue
+        && Number(other.marker.textContent) > Number(marker.textContent)
+        && Math.abs(box.top - other.box.top) < 12 * zoom && (other.box.left - box.left) * direction < 0);
+      if (reversed) issue('is out of reading order');
+      if (box.top < stage.top - 1 || box.bottom > stage.bottom + 1) issue('falls outside its stage vertically');
+      if (scrolls && (box.left < left - 1 || box.right > right + 1)) issue('cannot be reached by scrolling its stage');
+      const scene = boxOf([...figure.children].find(child => !child.matches('figcaption, .marks__layer')) ?? figure);
+      poses[at]!.push([Number(marker.textContent), (box.left - scene.left) / zoom, (box.top - scene.top) / zoom]);
     }
-    return messages;
+    return { messages, unsafe: [...unsafe], poses };
   });
+}
+
+export async function focusGeometry(stage: Locator): Promise<string[]> {
+  return (await readFocus(stage)).messages;
 }
 
 export async function auditFocus(
@@ -92,18 +101,34 @@ export async function auditFocus(
   const output = resolve(import.meta.dir, '../analysis/browser/focus-markers');
   if (capture) await mkdir(output, { recursive: true });
   const url = new URL(`components/${slug}/accessibility/`, base);
+  const baseline = process.env.CHECK_FOCUS_BASELINE_URL;
   const views = [1440, 390].flatMap(width => (['light', 'dark'] as const).map(mode => ({ width, mode, zoom: 1 })));
   if (!capture) views.push({ width: 390, mode: 'light', zoom: 2 });
   for (const { width, mode, zoom } of views) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: mode });
-    await page.goto(url.href);
-    await page.evaluate(() => document.fonts.ready);
-    if (zoom !== 1) await page.evaluate(scale => { document.documentElement.style.zoom = String(scale); }, zoom);
-    const stage = await focusFigure(page, figures);
-    // Let lazy controls draw and the focus layer follow their final boxes.
-    await page.waitForTimeout(300);
-    report(width, zoom === 1 ? mode : `${mode}, 200% zoom`, await focusGeometry(stage));
+    const load = async (location: URL) => {
+      await page.goto(location.href);
+      await page.evaluate(() => document.fonts.ready);
+      if (zoom !== 1) await page.evaluate(scale => { document.documentElement.style.zoom = String(scale); }, zoom);
+      const stage = await focusFigure(page, figures);
+      // Let lazy controls draw and the focus layer follow their final boxes.
+      await page.waitForTimeout(300);
+      return stage;
+    };
+    const before = baseline ? await readFocus(await load(new URL(url.pathname, baseline))) : undefined;
+    const stage = await load(url);
+    const { messages, poses } = await readFocus(stage);
+    // At 200% the legacy ruler used CSS pixels as viewport pixels. Compare the original layouts at their authored scale.
+    if (before && zoom === 1) for (const [at, original] of before.poses.entries()) {
+      if (before.unsafe.includes(at)) continue;
+      const current = poses[at]!;
+      for (const [number, x, y] of original) {
+        const point = current.find(mark => mark[0] === number);
+        if (!point || Math.abs(point[1]! - x!) > 0.75 || Math.abs(point[2]! - y!) > 0.75) messages.push(`figure ${at + 1}, #${number} moved from a clear original position`);
+      }
+    }
+    report(width, zoom === 1 ? mode : `${mode}, 200% zoom`, messages);
     if (capture) {
       const screenshot = (suffix = '') => stage.screenshot({
         path: `${output}/${slug}-${width}-${mode}${suffix}.png`,
