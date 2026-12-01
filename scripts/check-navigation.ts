@@ -242,7 +242,9 @@ try {
   }
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const plain = await nojs.newPage();
-  for (const path of paths) {
+  // The original five no-script routes, plus the overview and its three guides.
+  const noScriptPaths = ['/components/button/', '/docs/frameworks/', '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/'];
+  for (const path of noScriptPaths) {
     await plain.goto(href(path));
     assert.ok(await plain.locator('#content h1').textContent(), `${path}: complete server page with JS off`);
     await plain.locator('#site-primary-rail a[href="/docs/"]').click();
