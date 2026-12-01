@@ -409,6 +409,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .compat__code { grid-template-columns: minmax(0, 1fr); }
 .compat__snippet { min-width: 0; }
 /* The home's sections stay one column until there is room for two (the table and the code need it). */
+/* The home's parts are kept apart by space alone, half above and half below each. */
+.landing > :is(.landing-features, .shaking) { padding-block: clamp(48px, 7vw, 96px); }
 @media (min-width: 600px) and (max-width: 899px) { .shaking, .shaking.compat { grid-template-columns: minmax(0, 1fr); } }
 /* Each framework's radio covers its whole card, unseen: the card's area is the input's target (48dp at least). */
 .compat__tile { position: relative; }
