@@ -7,15 +7,15 @@ import { llmsFullTxt, llmsTxt } from '../src/server/markdown-docs';
 
 const html = async (path: string) => (await handleRequest(new Request(`http://md3.test${path}`))).text();
 describe('Get started without a drawer', () => {
-  test('the long page has all four sections, still server-rendered art and one link per card', async () => {
+  test('the long page has all five sections, still server-rendered art and one link per card', async () => {
     const page = await html('/get-started/');
     expect(page).toContain('<h1>Get started</h1>');
     expect(page).not.toContain('id="section-index"');
     expect(page).not.toContain('Get started links');
-    expect(page.match(/class="start-section"/g)?.length).toBe(4);
+    expect(page.match(/class="start-section"/g)?.length).toBe(5);
     expect(page.match(/class="start-card__badge"/g)?.length).toBe(page.match(/class="doc-card start-card"/g)?.length);
-    expect(page.match(/class="page-hero__waves"/g)?.length).toBe(5);
-    expect(page.match(/class="doc-card start-card"/g)?.length).toBe(4 + getStartedSections.reduce((n, section) => n + section.cards.length, 0));
+    expect(page.match(/class="page-hero__waves"/g)?.length).toBe(6);
+    expect(page.match(/class="doc-card start-card"/g)?.length).toBe(5 + getStartedSections.reduce((n, section) => n + section.cards.length, 0));
     for (const section of getStartedSections) for (const card of section.cards) {
       expect(page).toContain(`href="${card.href}"`);
       expect((await handleRequest(new Request(`http://md3.test${card.href}`))).status).toBe(200);
