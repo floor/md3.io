@@ -13,11 +13,11 @@ export interface DocsFigure { kind: 'card-flow'; label: string; flow: LayerCard[
 const root = resolve(import.meta.dir, '../..');
 const diagramCss = `.docs-flow { display: grid; gap: 8px; }
 .docs-flow > span { text-align: center; color: var(--mtrl-sys-color-on-surface-variant); }
-m-card code, .mtrl-card code { display: block; }`;
+.docs-flow code { display: block; }`;
 export const docsFigureCss = `.docs-figure { margin: 24px 0; min-width: 0; }
-.docs-figure .playground { display: block; padding: 48px 24px; background: var(--mtrl-sys-color-surface-container-low); }
-.docs-figure .playground p { margin: 0 0 8px; font: inherit; color: inherit; }
-.docs-figure .playground code { display: block; font-size: inherit; color: inherit; padding: 0; background: transparent; white-space: normal; overflow-wrap: anywhere; }
+.docs-figure .playground { display: block; padding: 48px 24px; background: var(--mtrl-sys-color-surface-container-low); font-size: 14px; line-height: 20px; }
+.docs-figure .playground p { margin: 0; font: inherit; color: inherit; }
+.docs-figure .playground code { font-size: inherit; color: inherit; padding: 0; background: transparent; white-space: normal; overflow-wrap: anywhere; }
 ${diagramCss}
 @media (max-width: 599px) { .docs-figure .playground { padding: 44px 12px; } }`;
 export function docsFigures(slug: string): Record<string, DocsFigure> {
@@ -54,12 +54,15 @@ export function docsFigureCode(spec: DocsFigure): Record<Framework, string> {
   if (spec.kind !== 'card-flow') throw new Error(`Unknown Docs figure kind: ${spec.kind}`);
   const q = (text: string) => `'${text.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
   const call = (value: LayerCard) => `card(${[value.name, value.text, ...value.paths].map(q).join(', ')})`;
+  const styles = `\`\n${diagramCss}\n\``;
   const vanilla = [
     "import 'material/styles/base';",
     "import 'material/styles/card';",
     "import 'material/styles/scaffold';",
     "import { createCard } from 'material';",
     "import createScaffold from 'material/components/scaffold';",
+    '',
+    `document.head.append(Object.assign(document.createElement('style'), { textContent: ${styles} }));`,
     '',
     'const card = (title, text, ...paths) => createCard({',
     "  variant: 'filled',",
@@ -86,10 +89,10 @@ export function docsFigureCode(spec: DocsFigure): Record<Framework, string> {
     '',
   ].join('\n');
   const html = `<style>\n${diagramCss}\n</style>\n${markup(spec, 'html')}\n<script type="module">\nimport 'material/styles/base-elements';\nimport 'material/elements/css/card';\nimport 'material/elements/css/scaffold';\nimport { defineCard } from 'material/elements';\nimport { defineScaffold } from 'material/components/scaffold/element';\ndefineCard();\ndefineScaffold();\n</script>\n`;
-  const react = `import 'material/styles/base-elements';\nimport { Card } from 'material/react';\nimport { Scaffold } from 'material/react/scaffold';\n\nexport function Example() {\n  return (\n${markup(spec, 'react')}\n  );\n}\n`;
-  const solid = `import 'material/styles/base-elements';\nimport { Card } from 'material/solid';\nimport { Scaffold } from 'material/solid/scaffold';\n\nexport function Example() {\n  return (\n${markup(spec, 'solid')}\n  );\n}\n`;
-  const vue = `<script setup>\nimport 'material/styles/base-elements';\nimport { MCard } from 'material/vue';\nimport { MScaffold } from 'material/vue/scaffold';\n</script>\n<template>\n${markup(spec, 'vue')}\n</template>\n`;
-  const svelte = `<script>\nimport 'material/styles/base-elements';\nimport { Card } from 'material/svelte';\nimport Scaffold from 'material/svelte/scaffold';\n</script>\n${markup(spec, 'svelte')}\n`;
+  const react = `import 'material/styles/base-elements';\nimport { Card } from 'material/react';\nimport { Scaffold } from 'material/react/scaffold';\n\nconst styles = ${styles};\n\nexport function Example() {\n  return (\n    <>\n      <style>{styles}</style>\n${markup(spec, 'react').replaceAll('\n', '\n  ').replace(/^/, '  ')}\n    </>\n  );\n}\n`;
+  const solid = `import 'material/styles/base-elements';\nimport { Card } from 'material/solid';\nimport { Scaffold } from 'material/solid/scaffold';\n\nconst styles = ${styles};\n\nexport function Example() {\n  return (\n    <>\n      <style>{styles}</style>\n${markup(spec, 'solid').replaceAll('\n', '\n  ').replace(/^/, '  ')}\n    </>\n  );\n}\n`;
+  const vue = `<script setup>\nimport 'material/styles/base-elements';\nimport { MCard } from 'material/vue';\nimport { MScaffold } from 'material/vue/scaffold';\n</script>\n<template>\n${markup(spec, 'vue')}\n</template>\n<style>\n${diagramCss}\n</style>\n`;
+  const svelte = `<script>\nimport 'material/styles/base-elements';\nimport { Card } from 'material/svelte';\nimport Scaffold from 'material/svelte/scaffold';\n</script>\n${markup(spec, 'svelte')}\n<style>\n${diagramCss}\n</style>\n`;
   return { vanilla, html, react, solid, vue, svelte };
 }
 export function withDocsFigures(slug: string, html: string): { html: string; hasFigures: boolean } {
