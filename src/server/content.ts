@@ -43,11 +43,12 @@ const STYLES = ['theming'];
 const DEVELOP = [
   { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup', 'stylesheets', 'bundle-size'] },
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
+  'tailwind',
   { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
   'upgrading',
 ] as const;
 const GUIDES = [...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
-const names: Record<string, string> = { frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))

@@ -506,6 +506,8 @@ Override only the role properties the application wants to customize:
 
 ## Sass configuration
 
+For the tokens as Tailwind utilities, see [Tailwind CSS](tailwind.md).
+
 `material/src/styles/config` is a shared configuration gateway that emits zero CSS. Configure it
 once before any Material Sass import in a compilation (`themes/*`, `main`, `elements`,
 `preupgrade`, `element-styles`, or selective sheets); subsequent entries inherit the choices via

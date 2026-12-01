@@ -69,8 +69,9 @@ already bring that one; the small sheet is then only extra.
 
 ## Your CSS wins
 
-The library's rules are in ordered `mtrl.*` cascade layers, so your own unlayered CSS overrides them whatever its
-specificity. To change a component's look, set its custom properties; for the theme, see [Theming](theming.md).
+The base and the per-component stylesheets are in ordered `mtrl.*` cascade layers, so your own unlayered CSS overrides
+them whatever its specificity. `material/styles` is in no layer: there, specificity and order decide. With Tailwind,
+see [Tailwind CSS](tailwind.md). To change a component's look, set its custom properties; for the theme, see [Theming](theming.md).
 
 ## Compile them yourself
 

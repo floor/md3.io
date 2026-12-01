@@ -19,7 +19,7 @@ const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addo
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
 const developLinks = ['/develop/', '/develop/architecture/', '/develop/frameworks/factory/', '/develop/frameworks/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/', '/develop/stylesheets/', '/develop/bundle-size/',
-  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/scaffold/', '/develop/upgrading/'];
+  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/tailwind/', '/develop/scaffold/', '/develop/upgrading/'];
 const developParents = ['Architecture', 'Frameworks', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
