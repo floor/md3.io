@@ -135,7 +135,7 @@ export function marks(visual: HTMLElement): () => void {
           const sides = sizePlaces(boxes, new DOMRect(0, 0, base.width, base.height));
           boxes.forEach((box, index) => {
             const { side, left, top } = sides[index]!;
-            drawn.push(`<span class="marks__target" style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></span>`
+            drawn.push(`<span class="marks__target" data-marks-value="${at}" style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></span>`
               + `<span class="marks__size marks__size--${side}" data-marks-value="${at}" style="left:${left}px;top:${top}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
           });
         }
