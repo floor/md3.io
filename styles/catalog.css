@@ -904,14 +904,11 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual:is([data-accessibility-figure] *, .marks) { --mtrl-sys-color-primary-container: inherit; --mtrl-sys-color-secondary-container: inherit; --mtrl-sys-color-tertiary-container: inherit; }
 /* An Accessibility page's figures (catalog/marks.ts): what Tab stops at, numbered, and what can be pressed, outlined. */
 .catalog-visual.property-stage.marks { gap: 48px 72px; padding-block: 56px 32px; align-items: flex-end; justify-content: center; }
-.catalog-visual.property-stage[data-marks="focus"] { padding-block-start: 28px; align-items: flex-start; justify-content: safe center; }
-[data-marks="focus"] .marks__value {
-  position: relative; min-inline-size: max(0px, calc(var(--focus-stops) * 32px - 8px));
-  padding-block-start: calc(36px + var(--focus-overhang, 0px));
-  padding-inline-end: var(--focus-leader-gutter, 0px);
+[data-marks="focus"] .marks__value { row-gap: calc(20px + var(--focus-below, 0px)); }
+.marks__value[data-marks-focus-side] {
+  flex-shrink: 0; min-inline-size: var(--focus-side-width); padding-inline-start: 36px;
 }
-.marks__value[data-marks-side-leaders] { flex-shrink: 0; }
-.marks__scene { display: grid; justify-items: center; min-inline-size: 0; }
+.catalog-visual.property-stage[data-marks="focus"]:has([data-marks-focus-side]) { justify-content: safe center; }
 .catalog-visual.property-stage.marks:has(.property-picker, .property-snackbar) { column-gap: 32px; }
 [data-accessibility-figure], .marks { margin-bottom: 24px; }
 /* A toolbar in an accessibility figure takes the figure's width: shrunk to fit, its
@@ -933,9 +930,9 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 }
 .marks__value figcaption { grid-row: auto; justify-self: center; font-size: 14px; color: var(--text-muted); }
 .marks__layer { position: absolute; inset: 0; pointer-events: none; }
-.marks__number { position: absolute; top: 24px; translate: -50% -100%; }
+.marks__number { position: absolute; translate: -50% -100%; }
 .marks__leaders { position: absolute; inset: 0; width: 100%; height: 100%; }
-.marks__leaders path { fill: none; stroke: var(--mtrl-sys-color-outline); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.marks__leaders line { fill: none; stroke: var(--mtrl-sys-color-outline); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .marks__target { position: absolute; box-sizing: border-box; border: 1px dashed var(--mtrl-sys-color-tertiary); border-radius: 4px; }
 .marks__size { position: absolute; translate: -50% -100%; font-size: 11px; line-height: 16px; white-space: nowrap; color: var(--text-muted); }
 /* Beside its target, where the place above is another's. */
