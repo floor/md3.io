@@ -291,7 +291,7 @@ try {
       old = false;
       await page.evaluate(() => localStorage.setItem('md3-example-framework', 'solid'));
       for (const [path, { id, route, heading }] of aliases) {
-        const canonical = `/develop/frameworks/${route}/`;
+        const canonical = `/develop/${['factory', 'web-components'].includes(route) ? '' : 'frameworks/'}${route}/`;
         const anchor = modernFirst ? heading : `${id}-${heading}`;
         if (modernFirst) await visit(canonical);
         await visit(path + '#' + anchor);
@@ -314,7 +314,7 @@ try {
         ['/develop/frameworks/?framework=react#events', reactGuide + '#events'],
         ['/develop/frameworks/#react-events', reactGuide + '#events'],
         ['/develop/frameworks/#events', '/develop/frameworks/solid/#events'],
-        ['/develop/frameworks/?framework=vanilla', '/develop/frameworks/factory/'],
+        ['/develop/frameworks/?framework=vanilla', '/develop/factory/'],
       ] as const) {
         await visit(path);
         await page.waitForURL(new URL(landing, cacheSite.url).href);

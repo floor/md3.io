@@ -106,6 +106,7 @@ export function structuredData(path: string, name: string, description: string, 
   const trail = sectionPath
     ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath },
       ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: 'Frameworks', path: frameworksPath }] : [],
+      ...['/develop/factory/', '/develop/web-components/'].includes(path) ? [{ name: 'Architecture', path: '/develop/architecture/' }] : [],
       ...path === sectionPath ? [] : [{ name, path }]]
     : [{ name: 'Home', path: '/' }, { name, path }];
   return [{

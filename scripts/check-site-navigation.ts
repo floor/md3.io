@@ -17,8 +17,8 @@ const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
 const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
-const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
-const developLinks = ['/develop/', '/develop/architecture/', '/develop/frameworks/factory/', '/develop/frameworks/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/', '/develop/stylesheets/', '/develop/bundle-size/',
+const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
+const developLinks = ['/develop/', '/develop/architecture/', '/develop/factory/', '/develop/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/', '/develop/stylesheets/', '/develop/bundle-size/',
   '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/tailwind/', '/develop/scaffold/', '/develop/upgrading/'];
 const developParents = ['Architecture', 'Frameworks', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();

@@ -229,12 +229,12 @@
 /develop/bundle-size/
 /develop/events-and-overlays/
 /develop/frameworks/
-/develop/frameworks/factory/
+/develop/factory/
 /develop/frameworks/react/
 /develop/frameworks/solid/
 /develop/frameworks/svelte/
 /develop/frameworks/vue/
-/develop/frameworks/web-components/
+/develop/web-components/
 /develop/markup/
 /develop/scaffold/
 /develop/server-rendering/
