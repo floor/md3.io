@@ -19,7 +19,7 @@ import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop', 'Get started'] as const;
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop', 'Get started', 'Why material'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -130,7 +130,7 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : isStylesGuide(docHref(slug)) ? 'Styles' : 'Develop', title: index ? '' : title, heading, group,
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : 'Develop', title: index ? '' : title, heading, group,
       description: index ? '' : intro.slice(0, 200), tags: '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));

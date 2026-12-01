@@ -13,7 +13,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/client-navigation')
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
 const reactGuide = '/develop/frameworks/react/';
-const paths = ['/components/button/', '/get-started/', '/get-started/why-material/', '/get-started/installation/', '/develop/upgrading/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/develop/upgrading/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
@@ -80,7 +80,7 @@ try {
       assert.equal(await drawer!.evaluate((node, selector) => node === document.querySelector(selector), RAIL_DRAWER), true, `${path}: drawer stays mounted`);
       assert.equal(await drawerInstance.evaluate((instance, selector) => instance === (document.querySelector(selector) as any)?.component, RAIL_DRAWER), true, `${path}: drawer component remains mounted`);
       // Docked (from 1600px), a page with a section shows that section's rows, the page current.
-      const isStart = ['/get-started/', '/get-started/why-material/', '/get-started/installation/'].includes(path);
+      const isStart = ['/get-started/', '/get-started/installation/'].includes(path);
       if (isStart) assert.equal(await page.locator('.site-rail-drawer[data-open]').count(), 0, `${path}: no section drawer`);
       if (!isStart && drawerSections.includes(section(path)!) && page.viewportSize()!.width >= 1600) {
         await page.waitForFunction(([selector, current]) => {
@@ -332,7 +332,7 @@ try {
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const plain = await nojs.newPage();
   // The original five no-script routes, plus the overview and its three guides.
-  const noScriptPaths = ['/components/button/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/get-started/why-material/', '/get-started/installation/', '/develop/upgrading/'];
+  const noScriptPaths = ['/components/button/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/why/', '/get-started/installation/', '/develop/upgrading/'];
   for (const path of noScriptPaths) {
     await plain.goto(href(path));
     assert.ok(await plain.locator('#content h1').textContent(), `${path}: complete server page with JS off`);

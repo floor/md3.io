@@ -240,7 +240,7 @@ try {
     await page.getByRole('heading', { level: 1, name: 'Get started', exact: true }).waitFor();
     assert.equal(await page.locator('#section-index').count(), 0, `Get started has no index at ${width}px`);
     assert.equal(await page.getByRole('navigation', { name: 'Get started links', exact: true }).count(), 0);
-    for (const path of ['/get-started/why-material/', '/get-started/installation/']) {
+    for (const path of ['/get-started/installation/']) {
       await goto(path);
       assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
       await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();

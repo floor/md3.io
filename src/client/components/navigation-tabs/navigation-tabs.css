@@ -47,5 +47,10 @@
 /* material's ripple (core/compose/features/ripple.ts), drawn above the indicator, under the icon and label. */
 .navigation-tabs__tab > .mtrl-ripple { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .navigation-tabs__tab .inline-icon { width: 20px; height: 20px; flex: none; }
-@media (width < 600px) { .navigation-tabs__tab .inline-icon { display: none; } }
+@media (width < 600px) {
+  .navigation-tabs__tab .inline-icon { display: none; }
+  /* Four tabs take the width their labels need. */
+  .navigation-tabs:has(> :nth-child(4 of .navigation-tabs__tab)) { grid-auto-columns: minmax(max-content, 1fr); gap: 2px; }
+  .navigation-tabs:has(> :nth-child(4 of .navigation-tabs__tab)) > .navigation-tabs__tab { padding-inline: 6px; font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) { .navigation-tabs, .navigation-tabs::after, .navigation-tabs__tab, .navigation-tabs__indicator::before, .navigation-tabs__indicator::after { transition: none; } }

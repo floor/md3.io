@@ -8,13 +8,10 @@ import { shapePath } from '../shared/shape-library';
 import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/hero-waves';
 
 export const GET_STARTED_HREF = '/get-started/';
-export const START_GUIDES = ['why-material', 'installation'];
+export const START_GUIDES = ['installation'];
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);
 const card = (name: string, href: string, summary: string) => ({ name, href, summary });
 export const getStartedSections = [
-  { id: 'why-material', title: 'Why material', shape: 'petals', mark: 'flower',
-    text: `${shaking.count} components. ${shaking.core} KB core; from ${shaking.min} KB gzip/component.`,
-    cards: [card('Why material', '/get-started/why-material/', 'Coverage, browser support and implementation limits.'), card('Bundle size', '/develop/bundle-size/', 'Measured JavaScript and stylesheet costs, component by component.')] },
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle',
     text: 'Install material, import its styles, render a component.',
     cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', '/develop/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
