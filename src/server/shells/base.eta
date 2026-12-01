@@ -2,6 +2,7 @@
 <html lang="en" data-navigation-shell="site-v1">
 <head>
   <meta charset="UTF-8" />
+  <%~ it.frameworkBoot %>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title><%= it.title %></title>
   <meta name="description" content="<%= it.description %>" />
@@ -48,9 +49,9 @@
     (() => {
       const ids = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
       let framework; try { framework = localStorage.getItem('md3-example-framework'); } catch {}
-      // A documentation page's ?framework= chooses the framework before paint, and keeps it
-      // (the old guide URLs redirect to /docs/frameworks/?framework=<id>).
-      const asked = /^\/(docs\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(location.pathname) ? new URLSearchParams(location.search).get('framework') : null;
+      // Dedicated framework guides render their own framework and leave the saved choice alone.
+      const path = location.pathname;
+      const asked = /^\/(docs\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(path) && !path.startsWith('/docs/frameworks/') ? new URLSearchParams(location.search).get('framework') : null;
       if (ids.includes(asked)) { framework = asked; try { localStorage.setItem('md3-example-framework', asked); } catch {} }
       if (ids.includes(framework)) document.documentElement.dataset.framework = framework;
     })();

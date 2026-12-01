@@ -122,6 +122,10 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }
+.frameworks-overview .page-hero { grid-template-columns: minmax(0, 1fr); }
+.frameworks-overview .page-hero__text { min-height: auto; padding: clamp(24px, 4vw, 48px); gap: 12px; }
+.frameworks-overview .page-hero__text h1 { font-size: clamp(36px, 8cqi, 64px); }
+.frameworks-overview .page-hero-body { padding-block-start: 24px; }
 .docs-group h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
 .docs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @container (min-width: 580px) { .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -141,6 +145,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .document-layout { display: flex; min-width: 0; }
 .document-layout .md { min-width: 0; flex: 1; width: 100%; padding: var(--document-padding); }
 .doc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.doc-toolbar[aria-label="Breadcrumb"] { justify-content: flex-start; }
 .doc-toc { display: none; width: 190px; flex-shrink: 0; position: sticky; top: 190px; max-height: calc(100vh - 210px); overflow: auto; margin: 108px 20px 0 0; align-self: flex-start; }
 .doc-toc a {
   display: flex; align-items: center; min-height: var(--site-target-size); padding: 3px 0 3px 16px;
