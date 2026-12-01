@@ -68,7 +68,7 @@ function spread(marks: Mark[], left: number, right: number, direction: Figure['d
   return marks;
 }
 
-function layout(figures: Figure[], ink: DOMRect[], width: number, height: number, allowSpace: boolean): Layout[] {
+function layout(figures: Figure[], ink: DOMRect[], width: number, visibleWidth: number, height: number, allowSpace: boolean): Layout[] {
   const legacy = figures.map(original);
   const occupied: Mark[] = [];
   const captions = figures.map(figure => figure.caption);
@@ -98,9 +98,10 @@ function layout(figures: Figure[], ink: DOMRect[], width: number, height: number
         options.marks.push(...existing);
         continue;
       }
+      const top = Math.min(...row.map(index => targets[index]!.top));
       const bottom = Math.max(...row.map(index => targets[index]!.bottom));
       // A low action row can sit directly below the surface. The caption gets its own gap.
-      if (bottom >= box.bottom - 28 && bottom >= box.top + 52) {
+      if (bottom >= box.bottom - 28 && top >= box.top + 44) {
         const below = spread(row.map(index => ({ number: index + 1, x: targets[index]!.left + targets[index]!.width / 2, y: box.bottom + RADIUS + GAP, edge: 'below' })), Math.max(0, box.left), Math.min(width, box.right), direction);
         const avoid = [...ink, ...captions.filter(other => !allowSpace || other !== caption), ...options.marks.map(markBox)];
         if (fits(below, direction, avoid) && readingOrder([...options.marks, ...below], direction)) {
@@ -111,19 +112,21 @@ function layout(figures: Figure[], ink: DOMRect[], width: number, height: number
       }
       const edge = direction === 1 ? box.left : box.right;
       const y = row.reduce((sum, index) => sum + middle(targets[index]!), 0) / row.length;
-      const side = row.map((index, i): Mark => ({ number: index + 1, x: edge - direction * (RADIUS + GAP + PITCH * (row.length - i - 1)), y, edge: 'side' }));
+      const side = row.map((index, i): Mark => ({ number: index + 1, x: edge - direction * (RADIUS + GAP + (PITCH - 2) * (row.length - i - 1)), y, edge: 'side' }));
       if (fits(side, direction, [...ink, ...captions, ...options.marks.map(markBox)]) && readingOrder([...options.marks, ...side], direction)) {
         options.marks.push(...side);
         continue;
       }
       // Keep single-column stops beside wide figures when a one-marker gutter can restore them.
-      if (allowSpace && rows.every(item => item.length === 1) && side.some(mark => mark.x - RADIUS < 0 || mark.x + RADIUS > width)) {
+      if (allowSpace && rows.length > 1 && rows.every(item => item.length === 1) && side.some(mark => mark.x - RADIUS < 0 || mark.x + RADIUS > width)) {
         return { marks: [], gutter: true };
       }
-      const first = Math.max(0, Math.min(box.left, width - targets.length * PITCH));
-      const last = Math.min(width, Math.max(box.right, first + targets.length * PITCH));
+      const strip = (targets.length - 1) * PITCH;
+      const right = visibleWidth - Math.max(0, box.left) >= strip + 2 * RADIUS ? visibleWidth : width;
+      const preferred = targets.length === 1 ? targets[0]!.left + targets[0]!.width / 2 : box.left + box.width / 2;
+      const centre = Math.max(RADIUS + strip / 2, Math.min(right - RADIUS - strip / 2, preferred));
       const yAbove = box.top - RADIUS - GAP;
-      const above = spread(targets.map((target, index) => ({ number: index + 1, x: target.left + target.width / 2, y: yAbove, edge: 'above' })), first, last, direction);
+      const above = targets.map((_, index): Mark => ({ number: index + 1, x: centre + direction * (index * PITCH - strip / 2), y: yAbove, edge: 'above' }));
       occupied.push(...above);
       return { marks: above };
     }
@@ -173,9 +176,9 @@ export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) =
       const b = Math.max(...visible.map(box => box.bottom));
       const caption = local(figure.querySelector('figcaption')!.getBoundingClientRect());
       ink.push(...protectedRects(figure, controls, local), ...targets);
-      return { box: new DOMRect(l, t, r - l, b - t), caption, targets, direction: getComputedStyle(figure).direction === 'rtl' ? -1 : 1 };
+      return { box: visible.length ? new DOMRect(l, t, r - l, b - t) : local(figure.getBoundingClientRect()), caption, targets, direction: getComputedStyle(figure).direction === 'rtl' ? -1 : 1 };
     });
-    return { measured, ink, width: visual.scrollWidth, height: stage.height / zoom };
+    return { measured, ink, width: visual.scrollWidth, visibleWidth: stage.width / zoom, height: stage.height / zoom };
   };
 
   const place = () => {
@@ -186,8 +189,8 @@ export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) =
       figure.style.removeProperty('--focus-below');
     }
     layer.replaceChildren();
-    let { measured, ink, width, height } = measure();
-    const first = layout(measured, ink, width, height, true);
+    let { measured, ink, width, visibleWidth, height } = measure();
+    const first = layout(measured, ink, width, visibleWidth, height, true);
     for (const [at, { below, gutter }] of first.entries()) {
       const figure = figures[at]!;
       if (below) figure.style.setProperty('--focus-below', '18px');
@@ -196,8 +199,9 @@ export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) =
         figure.style.setProperty('--focus-side-width', `${Math.ceil(measured[at]!.box.width) + 36}px`);
       }
     }
-    if (first.some(item => item.below || item.gutter)) ({ measured, ink, width, height } = measure());
-    const planned = layout(measured, ink, width, height, false);
+    const usesExtraSpace = first.some(item => item.below || item.gutter);
+    if (usesExtraSpace) ({ measured, ink, width, visibleWidth, height } = measure());
+    const planned = usesExtraSpace ? layout(measured, ink, width, visibleWidth, height, false) : first;
     const marks = planned.flatMap(({ marks }, at) => marks.map(mark => ({ mark, at, target: measured[at]!.targets[mark.number - 1]! })));
     const boxes = [...ink, ...measured.map(figure => figure.caption), ...marks.map(({ mark }) => markBox(mark))];
     const lines = marks.map(({ mark, target }) => leader(mark, target, boxes)).join('');
