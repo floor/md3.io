@@ -1,5 +1,7 @@
 // An Accessibility page's figures (src/server/accessibility-figures.ts): numbers on what Tab stops at, in its order,
 // or an outline around what can be pressed, both measured on the component as it stands.
+import { focusMarks } from './focus-marks';
+
 const inside = (root: ParentNode): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('*')].flatMap(node => [node, ...(node.shadowRoot ? inside(node.shadowRoot) : [])]);
 /** Out of Tab's way: inside a host whose tabindex is -1 (a roving toolbar's other buttons). */
 const skipped = (node: Element): boolean => {
@@ -23,6 +25,15 @@ const controls = (figure: HTMLElement, focus: boolean) => {
     .map(node => { let pressed: HTMLElement | null = node; while (pressed && getComputedStyle(pressed).pointerEvents === 'none') pressed = pressed.parentElement; return pressed ?? node; })
     .filter(node => node.getBoundingClientRect().width > 0 && getComputedStyle(node).visibility === 'visible');
   return focus ? found : [...new Set(found)];
+};
+
+const orderedControls = (figure: HTMLElement, focus: boolean) => {
+  const all = controls(figure, focus);
+  const start = figure.dataset.marksStart;
+  const first = start ? all.findIndex(control => control.matches(start)) : -1;
+  figure.toggleAttribute('data-marks-start-found', first >= 0);
+  if (first > 0) all.push(...all.splice(0, first));
+  return all;
 };
 
 /** How far from its centre a control answers the pointer, in each direction. */
@@ -91,7 +102,7 @@ function sizePlaces(boxes: DOMRect[], frame: DOMRect): { side: 'above' | 'right'
 }
 
 export function marks(visual: HTMLElement): () => void {
-  const focus = visual.dataset.marks === 'focus';
+  if (visual.dataset.marks === 'focus') return focusMarks(visual, figure => orderedControls(figure, true), `${NATIVE_CONTROL}, ${POINTER_ROLE}`);
   const layer = document.createElement('div');
   layer.className = 'marks__layer';
   layer.setAttribute('aria-hidden', 'true');
@@ -108,37 +119,22 @@ export function marks(visual: HTMLElement): () => void {
       // The diagram is inert between measurements, so Tab can never enter its open overlay.
       if (surface) surface.inert = false;
       try {
-        const all = controls(figure, focus);
-        const start = figure.dataset.marksStart;
-        const first = start ? all.findIndex(control => control.matches(start)) : -1;
-        figure.toggleAttribute('data-marks-start-found', first >= 0);
-        if (first > 0) all.push(...all.splice(0, first));
-        const tops = all.map(control => control.getBoundingClientRect().top);
-        const stacked = all.length > 1 && Math.max(...tops) - Math.min(...tops) > 24;
-        if (focus) {
-          all.forEach((control, index) => {
-            const box = control.getBoundingClientRect();
-            // Stacked, beside each, where its line starts; in a row, above each.
-            const [left, top] = stacked ? [getComputedStyle(figure).direction === 'rtl' ? box.right - base.left + 24 : box.left - base.left - 24, box.top - base.top + box.height / 2 + 12] : [box.left - base.left + box.width / 2, box.top - base.top - 12];
-            drawn.push(`<span class="property-number marks__number" data-marks-value="${at}" style="left:${left}px;top:${top}px">${index + 1}</span>`);
-          });
-        } else {
-          const boxes = all.flatMap(control => {
-            const cached = measured.get(control);
-            if (cached) return [cached];
-            const box = pressable(control, control.getBoundingClientRect(), visual, base);
-            if (!box) { remaining = true; return []; }
-            const relative = new DOMRect(box.left - base.left, box.top - base.top, box.width, box.height);
-            measured.set(control, relative);
-            return [relative];
-          });
-          const sides = sizePlaces(boxes, new DOMRect(0, 0, base.width, base.height));
-          boxes.forEach((box, index) => {
-            const { side, left, top } = sides[index]!;
-            drawn.push(`<span class="marks__target" data-marks-value="${at}" style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></span>`
-              + `<span class="marks__size marks__size--${side}" data-marks-value="${at}" style="left:${left}px;top:${top}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
-          });
-        }
+        const all = orderedControls(figure, false);
+        const boxes = all.flatMap(control => {
+          const cached = measured.get(control);
+          if (cached) return [cached];
+          const box = pressable(control, control.getBoundingClientRect(), visual, base);
+          if (!box) { remaining = true; return []; }
+          const relative = new DOMRect(box.left - base.left, box.top - base.top, box.width, box.height);
+          measured.set(control, relative);
+          return [relative];
+        });
+        const sides = sizePlaces(boxes, new DOMRect(0, 0, base.width, base.height));
+        boxes.forEach((box, index) => {
+          const { side, left, top } = sides[index]!;
+          drawn.push(`<span class="marks__target" data-marks-value="${at}" style="left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px"></span>`
+            + `<span class="marks__size marks__size--${side}" data-marks-value="${at}" style="left:${left}px;top:${top}px">${Math.round(box.width)} × ${Math.round(box.height)}</span>`);
+        });
       } finally { if (surface) surface.inert = true; }
     }
     layer.innerHTML = drawn.join('');
@@ -164,16 +160,16 @@ export function marks(visual: HTMLElement): () => void {
   onView.observe(visual);
   const invalidate = () => {
     measured.clear();
-    if (!focus) layer.replaceChildren();
+    layer.replaceChildren();
     schedule();
   };
   const resize = new ResizeObserver(invalidate);
   resize.observe(visual);
-  if (!focus) window.addEventListener('resize', invalidate);
+  window.addEventListener('resize', invalidate);
   return () => {
     onView.disconnect();
     resize.disconnect();
-    if (!focus) window.removeEventListener('resize', invalidate);
+    window.removeEventListener('resize', invalidate);
     stopScroll();
     cancelAnimationFrame(frame);
     layer.remove();
