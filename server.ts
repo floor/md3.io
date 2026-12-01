@@ -571,9 +571,9 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (/^\/docs\/[a-z-]+\/$/.test(path) && isGuide(path.slice(6, -1)) && renderDocument(path.slice(6, -1))) {
     const slug = path.slice(6, -1);
-    const document = renderDocument(slug)!;
+    const document = withFrameworkChips(renderDocument(slug))!;
     const figures = withDocsFigures(slug, document.html);
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...withFrameworkChips(document)!, html: figures.html, docFigures: figures.hasFigures, playground: null });
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null });
   }
   else {
     const match = /^\/docs\/(components|addons)\/([a-z0-9-]+)\/$/.exec(path);
