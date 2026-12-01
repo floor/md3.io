@@ -893,7 +893,7 @@ test('hidden sections are served for review but never linked or indexed', async 
   const get = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
   const components = await get('/components/button/');
   const rail = [...components.matchAll(/class="site-nav-link__label"[^>]*>([^<]*)</g)].map(match => match[1]);
-  expect(rail).toContain('Docs');
+  expect(rail).toContain('Develop');
   expect(rail).not.toContain('Documentation');
   expect(rail.includes('Add-ons')).toBe(addonsPublic);
   expect(rail).not.toContain('Showcase');

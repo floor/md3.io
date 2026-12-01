@@ -408,7 +408,7 @@ try {
 
   await page.goto(`${base}components/button/playground/`);
   await page.setViewportSize({ width: 599, height: 900 });
-  await bar.getByRole('link', { name: 'Docs', exact: true }).focus();
+  await bar.getByRole('link', { name: 'Develop', exact: true }).focus();
   await page.setViewportSize({ width: 600, height: 900 });
   // The rail's links live in m-navigation-rail's shadow root: follow focus into it.
   await page.waitForFunction(() => {
@@ -584,8 +584,8 @@ try {
   await switchView(true);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile code view overflows the page');
   await page.screenshot({ animations: 'disabled', path: `${output}/button-code-mobile.png`, fullPage: true });
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Docs', exact: true }).click();
-  await page.getByRole('heading', { name: 'Docs', exact: true }).waitFor();
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Develop', exact: true }).click();
+  await page.getByRole('heading', { name: 'Develop', exact: true }).waitFor();
   await page.goto(base);
   await page.screenshot({ animations: 'disabled', path: `${output}/home-mobile.png`, fullPage: true });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile landing overflows');

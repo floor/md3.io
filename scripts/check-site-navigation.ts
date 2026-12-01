@@ -15,7 +15,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/site-navigation');
 await mkdir(output, { recursive: true });
 const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-const destinations = ['Get started', 'Components', ...(addonsPublic ? ['Add-ons'] : []), ...(stylesPublic ? ['Styles'] : []), 'Docs'];
+const destinations = ['Get started', 'Develop', ...(stylesPublic ? ['Styles'] : []), 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -175,7 +175,7 @@ try {
 
   await size(700);
   await goto('/docs/');
-  assert.ok(['page', 'location'].includes(String(await nav.getByRole('link', { name: 'Docs', exact: true }).getAttribute('aria-current'))), 'Docs is the current section');
+  assert.ok(['page', 'location'].includes(String(await nav.getByRole('link', { name: 'Develop', exact: true }).getAttribute('aria-current'))), 'Develop is the current section');
   // Below 600px the same dialog is the section navigation, so a resize keeps it open.
   // Follow-up: the focused rail link is hidden there, and focus is lost.
   await showRail();
@@ -183,14 +183,14 @@ try {
   await assertClosedRail();
   const [newPage] = await Promise.all([
     context.waitForEvent('page'),
-    nav.getByRole('link', { name: 'Docs', exact: true }).click({ modifiers: ['ControlOrMeta'] }),
+    nav.getByRole('link', { name: 'Develop', exact: true }).click({ modifiers: ['ControlOrMeta'] }),
   ]);
   await newPage.waitForURL(url('/docs/'));
   await newPage.close();
 
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
-    { label: 'Docs', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.filter(group => group.label !== 'Get started').flatMap(group => group.items).map(item => item.href)] },
+    { label: 'Develop', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.filter(group => group.label !== 'Get started').flatMap(group => group.items).map(item => item.href)] },
     { label: 'Get started', path: '/docs/why-material/', hrefs: guideGroups.find(group => group.label === 'Get started')!.items.map(item => item.href) },
     ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
   ];
@@ -400,7 +400,7 @@ try {
     const primary = staticPage.getByRole('navigation', { name: 'Primary navigation', exact: true });
     assert.equal(await primary.count(), 1);
     assert.deepEqual((await linkNames(primary)).map(name => name.trim()), width < 600 ? destinations : ['Home', ...destinations]);
-    await primary.getByRole('link', { name: 'Docs', exact: true }).click();
+    await primary.getByRole('link', { name: 'Develop', exact: true }).click();
     await staticPage.waitForURL(url('/docs/'));
   }
   await staticPage.setViewportSize({ width: 1440, height: 900 });
@@ -443,7 +443,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === 'Get started' ? '/docs/getting-started/' : name === 'Docs' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Get started' ? '/docs/getting-started/' : name === 'Develop' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];
@@ -480,7 +480,7 @@ try {
   }
   // Crossing sections repeatedly must leave each section's drawer drawn.
   await hostedPage.goto(url('/components/button/'));
-  const crossings: [string, string][] = [['Docs', '/docs/'], ['Components', '/components/'], ['Docs', '/docs/'], ['Components', '/components/'], ['Docs', '/docs/']];
+  const crossings: [string, string][] = [['Develop', '/docs/'], ['Components', '/components/'], ['Develop', '/docs/'], ['Components', '/components/'], ['Develop', '/docs/']];
   if (addonsPublic) crossings.push(['Add-ons', '/addons/']);
   for (const [name, path] of crossings) {
     await hostedNav.getByRole('link', { name, exact: true }).click();

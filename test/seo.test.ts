@@ -75,7 +75,7 @@ describe('structured data', () => {
   test('every other page has its trail: Home, its section, the page', async () => {
     const trail = async (path: string) => jsonLd(await (await get(path)).text()).map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
     expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
-    expect(await trail('/docs/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Docs https://md3.io/docs/', 'Theming https://md3.io/docs/theming/']]]);
+    expect(await trail('/docs/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Develop https://md3.io/docs/', 'Theming https://md3.io/docs/theming/']]]);
     expect(await trail('/components/switch/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Switch https://md3.io/components/switch/']]]);
     expect(await trail('/styles/color/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Color https://md3.io/styles/color/']]]);
   });
