@@ -11,13 +11,21 @@ describe('named Docs figures',()=>{
   expect(layers.flow[3]!.paths).toEqual(['material/react','material/vue','material/svelte','material/solid']);
   expect(layers.aside).toEqual({name:'styles',text:'tokens, themes, one stylesheet per component',paths:['material/styles','material/themes']});
  });
- test('five real cards, three hidden Material arrows, six code renderings',()=>{
+ test('five real cards in a scaffold, three hidden arrows, six framework code renderings',()=>{
   const {html,hasFigures}=withDocsFigures('architecture','<!-- figure: layers -->');
-  expect(hasFigures).toBe(true);expect([...html.matchAll(/<m-card /g)]).toHaveLength(5);
-  expect([...html.matchAll(/class="docs-layer-arrow" aria-hidden="true"/g)]).toHaveLength(3);
+  expect(hasFigures).toBe(true);
+  expect([...html.matchAll(/<m-scaffold /g)]).toHaveLength(1);
+  expect([...html.matchAll(/<m-card /g)]).toHaveLength(5);
+  expect([...html.matchAll(/<span aria-hidden="true">↓<\/span>/g)]).toHaveLength(3);
   expect(html).toContain('shadowrootmode="open"');
   for(const framework of FRAMEWORKS)expect(html).toContain(`data-framework="${framework.id}"`);
   const codes=docsFigureCode(layers);
+  expect(codes.vanilla).toContain('createScaffold');expect(codes.vanilla).toContain('createCard');expect(codes.vanilla).not.toContain('innerHTML');
+  expect(codes.html).toContain('<m-scaffold');expect(codes.html).toContain('<m-card');
+  expect(codes.react).toContain('<Scaffold');expect(codes.react).toContain('<Card');
+  expect(codes.solid).toContain('<Scaffold');expect(codes.solid).toContain('<Card');
+  expect(codes.vue).toContain('<MScaffold');expect(codes.vue).toContain('<MCard');
+  expect(codes.svelte).toContain('<Scaffold');expect(codes.svelte).toContain('<Card');
   for(const framework of FRAMEWORKS){for(const card of [...layers.flow,layers.aside]){expect(codes[framework.id]).toContain(card.name);for(const path of card.paths)expect(codes[framework.id]).toContain(path);}expect(codes[framework.id]).not.toContain('shadowrootmode');}
  });
  test('only a Docs page that holds a named figure loads its added assets',async()=>{
