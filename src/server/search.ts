@@ -21,7 +21,7 @@ import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Docs'] as const;
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -136,7 +136,7 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: 'Docs', title: index ? '' : title, heading, group,
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: 'Develop', title: index ? '' : title, heading, group,
       description: index ? '' : intro.slice(0, 200), tags: '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));
@@ -249,7 +249,7 @@ for (const slug of componentSlugs) {
   }
 }
 
-/** Ranked results, the best entry of each page, grouped Components · Styles · Docs. */
+/** Ranked results, the best entry of each page, grouped Components · Styles · Develop. */
 export function searchSite(query: string, limit = DEFAULT_LIMIT): SearchResult[] {
   const q = query.trim();
   if (!q) return [];

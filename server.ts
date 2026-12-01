@@ -170,7 +170,7 @@ function page(path: string, title: string, description: string, template: string
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
   const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), docGroups, guideGroup, guideGroups: docsGuideGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isStart ? 'Get started' : isDocs ? 'Docs' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
+  const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebarGroups.length ? renderSectionDrawer(path, `${section} links`, sidebarEntries(sidebarGroups, isDocs)) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
@@ -197,7 +197,7 @@ const stylesGroups = [{ label: 'Styles', items: stylePages.map(({ name, href }) 
 const startHref = '/docs/getting-started/';
 const startGroups = guideGroups.filter(group => group.label === 'Get started');
 const docsGuideGroups = guideGroups.filter(group => group.label !== 'Get started');
-const documentationGroups = [{ label: 'Docs', items: [{ name: 'Docs overview', href: '/docs/' }] }, ...docsGuideGroups];
+const documentationGroups = [{ label: 'Develop', items: [{ name: 'Develop overview', href: '/docs/' }] }, ...docsGuideGroups];
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /**
  * A component's pages, as tabs under one header: the overview (the playground), its
@@ -313,12 +313,13 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
   const at = document.html.indexOf('</p>');
   return { ...document, html: at < 0 ? row + document.html : document.html.slice(0, at + 4) + '\n' + row + document.html.slice(at + 4) };
 };
+// M3's names and order (the owner, 2026-12-01: "the same naming and structures").
 const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
   { label: 'Get started', href: startHref, icon: 'apps' },
+  { label: 'Develop', href: '/docs/', icon: 'code' },
+  ...(stylesPublic ? [{ label: 'Styles', href: '/styles/', icon: 'palette' }] : []),
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
-  ...(stylesPublic ? [{ label: 'Styles', href: '/styles/', icon: 'palette' }] : []),
-  { label: 'Docs', href: '/docs/', icon: 'article' },
 ];
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
@@ -353,7 +354,7 @@ function railSections(): string {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
     ...(stylesPublic ? { '/styles/': { label: 'Styles links', rows: drawerItems(sidebarEntries(stylesGroups, false)) } } : {}),
     [startHref]: { label: 'Get started links', rows: drawerItems(sidebarEntries(startGroups, true)) },
-    '/docs/': { label: 'Docs links', rows: drawerItems(sidebarEntries(documentationGroups, true)) },
+    '/docs/': { label: 'Develop links', rows: drawerItems(sidebarEntries(documentationGroups, true)) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
   // Safe inside a script element: no "</script" can survive the escape.
@@ -546,7 +547,7 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/docs/') response = page(path, 'Docs — material', 'Guides to Material Design 3 on the web: frameworks, theming, server rendering and how the material library works.', 'docs', { docCard });
+  else if (path === '/docs/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: frameworks, theming, server rendering and how the material library works.', 'docs', { docCard });
   else if (path === '/docs/components/components/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/docs/architecture/' } });
   else if (path === '/docs/components/segmented-button/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `/components/button-group/develop/${url.search}` } });
   else if (path === '/components/textfield/' || path === '/preview/textfield/' || path === '/docs/components/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${movedDoc(path.replace('textfield', 'text-field'))}${url.search}` } });

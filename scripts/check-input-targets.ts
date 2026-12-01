@@ -291,7 +291,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
 
       await goto('/docs/frameworks/');
       await page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true }).click();
-      const docsList = page.getByRole('navigation', { name: 'Docs links', exact: true });
+      const docsList = page.getByRole('navigation', { name: 'Develop links', exact: true });
       await docsList.waitFor();
       await checkTargets(docsList.locator('a[part~="item"]'), `${width}px documentation list links`);
       await page.keyboard.press('Escape');

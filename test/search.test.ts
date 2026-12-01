@@ -29,15 +29,15 @@ describe('site search', () => {
     expect(searchSite('createDialog')[0]!.url).toBe('/components/dialog/');
   });
   test('a docs heading links to its section, and the anchor exists', () => {
-    const result = searchSite('swatches only').find(hit => hit.section === 'Docs');
+    const result = searchSite('swatches only').find(hit => hit.section === 'Develop');
     if (!addonsPublic) { expect(result?.url.startsWith('/docs/addons/') ?? false).toBe(false); return; }
-    expect(result).toMatchObject({ section: 'Docs', url: '/docs/addons/colorpicker/#swatches-only' });
+    expect(result).toMatchObject({ section: 'Develop', url: '/docs/addons/colorpicker/#swatches-only' });
     expect(renderDocument('colorpicker')!.html).toContain('id="swatches-only"');
   });
   test('component search labels name a family or Component', () => {
     expect(searchSite('peek-height').find(result => result.section === 'Components')?.group).toBe('Sheets');
     expect(searchSite('Dialog').find(result => result.url === '/components/dialog/')?.group).toBe('Component');
-    if (addonsPublic) expect(searchSite('swatches only').find(result => result.section === 'Docs')?.group).toBe('Add-on');
+    if (addonsPublic) expect(searchSite('swatches only').find(result => result.section === 'Develop')?.group).toBe('Add-on');
     expect(searchSite('side sheet', 50).find(result => result.url.startsWith('/components/side-sheet/develop/'))?.group).toBe('Sheets');
   });
   test('an add-on uses its own path and result label', () => {
@@ -46,7 +46,7 @@ describe('site search', () => {
       section: 'Add-ons', group: 'Add-on', title: 'Avatar',
     });
   });
-  test('results come one per page, grouped Components, Add-ons, Styles, Docs', () => {
+  test('results come one per page, grouped Components, Add-ons, Styles, Develop', () => {
     const results = searchSite('dialog', 50);
     expect(new Set(results.map(result => result.url.split('#')[0])).size).toBe(results.length);
     const order = results.map(result => SECTIONS.indexOf(result.section));
