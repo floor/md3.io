@@ -33,7 +33,7 @@ describe('named Docs figures',()=>{
   }
  });
  test('only a Docs page that holds a named figure loads its added assets',async()=>{
-  for(const path of ['/docs/architecture/','/docs/theming/']){
+  for(const path of ['/develop/architecture/','/styles/theming/']){
    const response=await handleRequest(new Request('http://localhost'+path));expect(response.status).toBe(200);const html=await response.text();
    if(path.includes('architecture')){expect(html).toMatch(/\/dist\/css\/docs-figures(?:\.[a-f0-9]+)?\.css/);expect(html).toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);expect(html).toContain('data-doc-figure="layers"');expect(html).not.toContain('<code class="language-text">core');}
    else{expect(html).not.toContain('docs-figures');expect(html).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);}

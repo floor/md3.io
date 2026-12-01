@@ -18,9 +18,9 @@ export const specsPublic = false;
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;
 
-export const isAddonPath = (path: string): boolean => path.startsWith('/addons/') || path.startsWith('/docs/addons/');
-/** A Styles page; /styles/*.css are the site's own stylesheets, not pages. */
-export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && path !== '/styles/' && !path.endsWith('.css');
+export const isAddonPath = (path: string): boolean => path.startsWith('/addons/');
+/** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
+export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !['/styles/', '/styles/theming/'].includes(path) && !path.endsWith('.css');
 export const isSpecsPath = (path: string): boolean => path.startsWith('/specs/') || /^\/components\/[a-z-]+\/specs\/$/.test(path);
 export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-]+\/playground\/$/.test(path);
 /** A page of a hidden section: served, never linked, not indexed. */

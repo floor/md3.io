@@ -90,14 +90,14 @@ token, a CSS custom property: colour roles (`--mtrl-sys-color-primary`), the typ
 
 The rules sit in CSS cascade layers (`mtrl.base`, `mtrl.button` …), so an app's own styles win
 without fighting specificity. [Styles](/styles/) shows every token as `material` ships it.
-The typography JavaScript entry imports the full base; see [Theming](../theming/#the-baseline)
+The typography JavaScript entry imports the full base; see [Theming](theming.md#the-baseline)
 for keeping the smaller base while loading typography CSS separately.
 
 For token provenance and Sass builds, `material/core/theme` exports frozen `THEME_ORIGINS` records
 and `BASELINE_SEED` for all 20 built-in themes, `material/src/styles/config` provides a
 configure-once Sass gateway (including opt-in `$typescale-tokens: true` role fallbacks), and
 `material/tokens/catalogue.json` (`material/tokens/catalogue.schema.json`) ships a build-tool
-token catalogue with verification states and reason codes; see [Theming](../theming/).
+token catalogue with verification states and reason codes; see [Theming](theming.md).
 
 ## Application icons
 
@@ -153,7 +153,7 @@ while a modal dialog is open appears inside that dialog, so it stays visible and
 
 ## Where to go next
 
-- [Getting started](../getting-started/) to add `material` to an app.
-- The guide for your way of using it: [Factory](vanilla.md), [Web Components](../web-components/),
-  [React](../react/), [Vue](../vue/), [Svelte](../svelte/) or [Solid](../solid/).
-- [Theming](../theming/) for tokens and themes, [Server rendering](../server-rendering/) for SSR.
+- [Installation](installation.md) to add `material` to an app.
+- The guide for your way of using it: [Factory](vanilla.md), [Web Components](web-components.md),
+  [React](react.md), [Vue](vue.md), [Svelte](svelte.md) or [Solid](solid.md).
+- [Theming](theming.md) for tokens and themes, [Server rendering](server-rendering.md) for SSR.

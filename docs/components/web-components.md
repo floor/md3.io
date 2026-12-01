@@ -8,7 +8,7 @@ status: published
 
 `material/elements` has every component as a custom element: `<m-switch>`, `<m-tabs>`, `<m-dialog>`.
 Each element builds its factory inside its own shadow root, so it works in plain HTML, server
-templates and any framework. [Getting started](getting-started.md) covers the install and the
+templates and any framework. [Installation](installation.md) covers the install and the
 styles; this page covers what is specific to the elements.
 
 ## Register the elements

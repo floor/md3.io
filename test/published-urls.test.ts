@@ -29,6 +29,25 @@ describe('published URLs', () => {
     // Every published address rendered in turn (about 140 since the component tabs).
   }, 30_000);
 
+  test('an old Docs address moves once, to a page', async () => {
+    const at = async (path: string) => handleRequest(new Request(`http://localhost${path}`));
+    const bare = urls.filter(path => path.startsWith('/docs/'));
+    for (const path of [...bare, ...bare.map(path => path.slice(0, -1)), '/docs/theming.md', '/docs/frameworks/react.md', '/docs/frameworks.md']) {
+      const moved = await at(path);
+      expect(moved.status, path).toBe(301);
+      const to = moved.headers.get('Location')!;
+      expect(to, path).not.toContain('/docs');
+      expect((await at(to)).status, `${path} -> ${to}`).toBe(200);
+    }
+    for (const [from, to] of [
+      ['/docs/', '/develop/'], ['/docs/theming/?x=1', '/styles/theming/?x=1'], ['/docs/stylesheets/', '/develop/stylesheets/'],
+      ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/get-started/why-material/'],
+      ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/develop/frameworks/web-components/?x=1'],
+      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/styles/theming.md'],
+    ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);
+    for (const path of ['/docs/missing/', '/docs/constructor/', '/docs/components/constructor/', '/docs/frameworks/missing/']) expect((await at(path)).status, path).toBe(404);
+  }, 30_000);
+
   test('every sitemap path is in the list', () => {
     const listed = new Set(urls);
     const missing = sitemapPages().map(page => page.path).filter(path => !listed.has(path));

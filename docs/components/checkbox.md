@@ -9,7 +9,7 @@ status: published
 A checkbox lets people select one or more items from a list, or turn one item on or off in a
 form that is saved later. It is selected, unselected or indeterminate (a parent whose children
 are partly selected), and any of them in error. For a setting that takes effect at once, use a
-[switch](/docs/components/switch/). See the
+[switch](switch.md). See the
 [M3 checkbox guidelines](https://m3.material.io/components/checkbox/overview).
 
 ## Usage

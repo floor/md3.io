@@ -8,7 +8,7 @@ status: published
 
 `material/svelte` has a Svelte 5 component for every `material` web component, for Svelte apps and
 SvelteKit. Each one renders its `<m-*>` element, so it looks and behaves exactly as the element
-does. This page covers only what is particular to Svelte; [Getting started](getting-started.md)
+does. This page covers only what is particular to Svelte; [Installation](installation.md)
 has the install and the base stylesheet, and each component page has its options and events.
 
 ## Components

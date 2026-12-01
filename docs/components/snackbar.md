@@ -8,7 +8,7 @@ status: published
 
 A snackbar tells people about something the app has done, at the bottom of the screen: a
 message archived, a photo saved. It doesn't take focus or ask for anything, and has one action
-at most, such as Undo. For a decision, use a [dialog](/docs/components/dialog/). See the
+at most, such as Undo. For a decision, use a [dialog](dialog.md). See the
 [M3 snackbar guidelines](https://m3.material.io/components/snackbar/overview).
 
 ## Usage

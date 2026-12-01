@@ -413,10 +413,10 @@ try {
   await page.waitForFunction(() => {
     let active = document.activeElement;
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
-    return !!active?.closest('a[href="/docs/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
+    return !!active?.closest('a[href="/develop/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
   });
   await page.setViewportSize({ width: 599, height: 900 });
-  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/docs/"]'));
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/develop/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto(`${base}docs/frameworks/react/`);
@@ -542,7 +542,7 @@ try {
   for (const width of [360, 390, 412, 700, 1024, 1440]) {
     // Guide prose and API prose: Getting started reads like a guide, Button carries
     // the API tables.
-    await measureAt(width, 'docs/getting-started/');
+    await measureAt(width, 'get-started/installation/');
     const api = await measureAt(width, 'components/button/develop/');
     if (width === 1024) assert(api.toc === false, 'The table of contents shows below its breakpoint');
     if (width === 1440) {

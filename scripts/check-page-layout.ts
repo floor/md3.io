@@ -24,11 +24,11 @@ const fixedRoutes = [
   ['component-detail', '/components/button/'],
   ['component-playground', '/components/button/playground/', '#preview'],
   ['get-started', '/get-started/'],
-  ['why-material', '/docs/why-material/'],
-  ['getting-started', '/docs/getting-started/'],
-  ['upgrading', '/docs/upgrading/'],
-  ['documentation', '/docs/'],
-  ['guide', '/docs/frameworks/'],
+  ['why-material', '/get-started/why-material/'],
+  ['installation', '/get-started/installation/'],
+  ['upgrading', '/develop/upgrading/'],
+  ['documentation', '/develop/'],
+  ['guide', '/develop/frameworks/'],
   ['api-reference', '/components/button/develop/'],
   ['privacy', '/privacy/'],
   ['credits', '/credits/'],
@@ -187,7 +187,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
     ...stylePages.map(({ href }) => ({ name: href.replace(/^\/|\/$/g, '').replaceAll('/', '-'), path: href })),
   ];
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-  const destinations = ['/get-started/', '/docs/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : [])];
+  const destinations = ['/get-started/', '/develop/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : [])];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {
@@ -275,7 +275,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           }
           const destination = nav.getByRole('link', { name: 'Develop', exact: true });
           await destination.click();
-          await page.waitForURL(url('/docs/'));
+          await page.waitForURL(url('/develop/'));
           assert.deepEqual(errors, [], label);
         } finally {
           pending.resolve();

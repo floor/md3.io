@@ -8,8 +8,8 @@ status: published
 
 A color picker lets people choose a color: in an area of saturation and brightness, on a hue
 slider, by hex value, from swatches or with an eyedropper. M3 has no color picker component;
-this one is built from M3 parts (a [text field](/docs/components/text-field/), an
-[icon button](/docs/components/icon-button/)) and the
+this one is built from M3 parts (a [text field](text-field.md), an
+[icon button](icon-button.md)) and the
 [M3 color system](https://m3.material.io/styles/color/system/overview).
 
 From **material-addons**, checked against 3.2.0. Color picker is factory-only; the package's

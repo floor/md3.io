@@ -502,7 +502,7 @@ Override only the role properties the application wants to customize:
   as their upgraded buttons.
 - **Custom elements:** compile matching pre-upgrade CSS (`material/src/styles/preupgrade`) and
   shadow style keys (experimental `material/src/styles/element-styles`); see
-  [Web Components](../web-components/#application-compiled-element-styles).
+  [Web Components](web-components.md#application-compiled-element-styles).
 
 ## Sass configuration
 

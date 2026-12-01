@@ -19,7 +19,7 @@ describe('bundle size', () => {
     for (const row of rows) expect(row.gzip, row.name).toMatch(/^\d+(\.\d+)? KB$/);
   });
   test('the guide shows the whole table, tree-shaking and how it is measured', async () => {
-    const html = await page('/docs/bundle-size/');
+    const html = await page('/develop/bundle-size/');
     for (const heading of ['Size table', 'Tree-shaking', 'Measuring']) expect(html).toContain(`>${heading}</h2>`);
     const { rows } = materialSizes(version);
     expect((html.match(/<tr>/g) ?? []).length).toBe(rows.length + 1);
@@ -30,6 +30,6 @@ describe('bundle size', () => {
     const html = await page('/');
     const button = materialSizes(version).rows.find(row => row.name === 'button')!;
     expect(html).toContain(`Buttons +${Number.parseFloat(button.vsCore.replace("+", "")).toFixed(1)} KB`);
-    expect(html).toContain('href="/docs/bundle-size/"');
+    expect(html).toContain('href="/develop/bundle-size/"');
   });
 });

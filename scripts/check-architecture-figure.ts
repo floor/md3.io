@@ -24,7 +24,7 @@ try {
    },{theme,mode});
    const page=await context.newPage();page.on('pageerror',error=>allErrors.push(error.message));
    await page.route(/\/dist\/.*\.js(?:\?|$)/,async route=>{await new Promise(resolve=>setTimeout(resolve,1800));await route.continue().catch(()=>{});});
-   await page.goto(base+'/docs/architecture/',{waitUntil:'commit'});
+   await page.goto(base+'/develop/architecture/',{waitUntil:'commit'});
    await page.waitForFunction(()=>(window as any).__architectureFrames.length>=5);
    const early=await page.evaluate(()=>(window as any).__architectureFrames as {width:number;height:number;cards:{x:number;y:number;width:number;height:number}[];defined:boolean}[]);
    assert(early.some(frame=>!frame.defined),'server-rendered figure is painted before deferred definitions');
@@ -54,16 +54,16 @@ try {
   }finally{await context.close();}
  }
  const noScripts=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:1000}});
- try{const p=await noScripts.newPage();await p.goto(base+'/docs/architecture/');const f=p.locator('[data-doc-figure]');assert.equal(await f.locator('m-card').count(),5);for(const card of [...spec.flow,spec.aside]){await f.getByText(card.text,{exact:true}).waitFor({state:'visible'});for(const path of card.paths)await f.getByText(path,{exact:true}).waitFor({state:'visible'});}assert(await f.locator('m-card').first().isVisible(),'no-script cards remain visible');console.log('PASS scripts disabled: all five cards and all layer words/imports visible.');}finally{await noScripts.close();}
+ try{const p=await noScripts.newPage();await p.goto(base+'/develop/architecture/');const f=p.locator('[data-doc-figure]');assert.equal(await f.locator('m-card').count(),5);for(const card of [...spec.flow,spec.aside]){await f.getByText(card.text,{exact:true}).waitFor({state:'visible'});for(const path of card.paths)await f.getByText(path,{exact:true}).waitFor({state:'visible'});}assert(await f.locator('m-card').first().isVisible(),'no-script cards remain visible');console.log('PASS scripts disabled: all five cards and all layer words/imports visible.');}finally{await noScripts.close();}
  const requests:Record<string,{url:string;raw:number;gzip:number}[]>={};
  for(const slug of ['architecture','theming']){
   const c=await browser.newContext();const p=await c.newPage();const bodies:{url:string;raw:number;gzip:number}[]=[];const pending:Promise<void>[]=[];
   p.on('response',response=>{if(/\.(?:js|css|woff2)$/.test(new URL(response.url()).pathname))pending.push((async()=>{try{const data=await response.body();bodies.push({url:new URL(response.url()).pathname,raw:data.length,gzip:gzipSync(data).length});}catch{}})());});
-  await p.goto(`${base}/docs/${slug}/`);if(slug==='architecture')await p.waitForFunction(()=>!!customElements.get('m-card')&&!!customElements.get('m-scaffold'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1000);await Promise.all(pending);requests[slug]=bodies;await c.close();
+  await p.goto(`${base}/${slug==='theming'?'styles':'develop'}/${slug}/`);if(slug==='architecture')await p.waitForFunction(()=>!!customElements.get('m-card')&&!!customElements.get('m-scaffold'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1000);await Promise.all(pending);requests[slug]=bodies;await c.close();
  }
  const additional=requests.architecture!.filter(asset=>!requests.theming!.some(other=>other.url===asset.url));
  assert(!requests.theming!.some(asset=>/docs-figures|catalog\./.test(asset.url)),'Theming requests no figure assets');
- const markup=await (await fetch(base+'/docs/architecture/')).text();const fragment=/<figure class="docs-figure"[\s\S]*?<\/figure>/.exec(markup)![0];
+ const markup=await (await fetch(base+'/develop/architecture/')).text();const fragment=/<figure class="docs-figure"[\s\S]*?<\/figure>/.exec(markup)![0];
  console.log('Architecture added asset bodies:',JSON.stringify(additional));console.log(`Architecture-only requested assets: ${additional.length}, ${additional.reduce((n,a)=>n+a.raw,0)}B raw / ${additional.reduce((n,a)=>n+a.gzip,0)}B gzip. Figure HTML: ${Buffer.byteLength(fragment)}B raw / ${gzipSync(fragment).length}B gzip. Theming: zero figure assets.`);
  await Bun.write(`${out}/costs.json`,JSON.stringify({additional,requests,figureHtml:{raw:Buffer.byteLength(fragment),gzip:gzipSync(fragment).length}},null,2));
  assert.deepEqual(allErrors,[],'no page errors');

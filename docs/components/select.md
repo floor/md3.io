@@ -8,7 +8,7 @@ status: published
 
 A select lets people choose one option from a list, in a text field that opens a menu: a
 country, a role, a sort order. Use it when the options don't need to be visible at once; for a
-few that do, use [radio buttons](/docs/components/radios/). See the
+few that do, use [radio buttons](radios.md). See the
 [M3 menus guidelines](https://m3.material.io/components/menus/overview), where M3 describes the
 exposed dropdown menu.
 
@@ -28,7 +28,7 @@ select:
 ```
 
 `variant` is `filled` (the default) or `outlined`, and `density: 'compact'` lowers the field,
-as on a [text field](/docs/components/text-field/). A select fills its container's width.
+as on a [text field](text-field.md). A select fills its container's width.
 
 ## Examples
 

@@ -8,7 +8,7 @@ status: published
 
 A floating action button (FAB) carries the one action a screen is for: compose, add, start. It
 floats above the content, holds an icon and no label, and there is at most one in view. When
-the action needs a word, use the [extended FAB](/docs/components/extended-fab/). See the
+the action needs a word, use the [extended FAB](extended-fab.md). See the
 [M3 FAB guidelines](https://m3.material.io/components/floating-action-button/overview).
 
 ## Usage
@@ -44,7 +44,7 @@ fab:
 
 `position` fixes the FAB to a corner of the viewport, 16dp from both edges. Leave it unset to
 place the FAB yourself, as in a card, a sheet or a
-[docked toolbar](/docs/components/toolbar/).
+[docked toolbar](toolbar.md).
 
 ```example
 fab:

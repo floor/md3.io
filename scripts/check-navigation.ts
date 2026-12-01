@@ -1,3 +1,4 @@
+import { isHiddenPath } from '../src/shared/visibility';
 import assert from 'node:assert/strict';
 import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -11,8 +12,8 @@ const browser = await chromium.launch();
 const output = resolve(import.meta.dir, '../analysis/browser/client-navigation');
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
-const reactGuide = '/docs/frameworks/react/';
-const paths = ['/components/button/', '/get-started/', '/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/', '/docs/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const reactGuide = '/develop/frameworks/react/';
+const paths = ['/components/button/', '/get-started/', '/get-started/why-material/', '/get-started/installation/', '/develop/upgrading/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
@@ -79,14 +80,15 @@ try {
       assert.equal(await drawer!.evaluate((node, selector) => node === document.querySelector(selector), RAIL_DRAWER), true, `${path}: drawer stays mounted`);
       assert.equal(await drawerInstance.evaluate((instance, selector) => instance === (document.querySelector(selector) as any)?.component, RAIL_DRAWER), true, `${path}: drawer component remains mounted`);
       // Docked (from 1600px), a page with a section shows that section's rows, the page current.
-      const isStart = ['/get-started/', '/docs/why-material/', '/docs/getting-started/'].includes(path);
+      const isStart = ['/get-started/', '/get-started/why-material/', '/get-started/installation/'].includes(path);
       if (isStart) assert.equal(await page.locator('.site-rail-drawer[data-open]').count(), 0, `${path}: no section drawer`);
       if (!isStart && drawerSections.includes(section(path)!) && page.viewportSize()!.width >= 1600) {
         await page.waitForFunction(([selector, current]) => {
           const next = document.querySelector(selector);
           return !!next?.checkVisibility() && next.shadowRoot?.querySelector('a[aria-current="page"]')?.getAttribute('href') === current;
+        // A hidden Styles page is not a row: the overview is current, as its rail item.
         // A component's tabs (Playground, Develop, Accessibility) are one page in the drawer: the component's.
-        }, [RAIL_DRAWER, new URL(path, server.url).pathname.replace(/(?:playground|develop|accessibility)\/$/, '')] as const).catch(async error => {
+        }, [RAIL_DRAWER, isHiddenPath(path) && path.startsWith('/styles/') ? '/styles/' : new URL(path, server.url).pathname.replace(/(?:playground|develop|accessibility)\/$/, '')] as const).catch(async error => {
           const state = await page.evaluate(selector => { const next = document.querySelector(selector) as any; const panel = next?.parentElement as HTMLElement | null; return { visible: next?.checkVisibility(), open: panel?.hasAttribute('data-open'), section: panel?.dataset.section, value: next?.value, current: next?.shadowRoot?.querySelector('a[aria-current="page"]')?.getAttribute('href') ?? null }; }, RAIL_DRAWER);
           throw new Error(`${path}: the docked drawer does not show the page: ${JSON.stringify(state)}`, { cause: error });
         });
@@ -155,7 +157,7 @@ try {
     const scroll = await page.evaluate(() => scrollY);
     await go('/styles/color/');
     await page.goBack();
-    await page.waitForFunction(() => location.pathname === '/docs/frameworks/react/' && document.querySelector('#events'));
+    await page.waitForFunction(() => location.pathname === '/develop/frameworks/react/' && document.querySelector('#events'));
     await page.waitForFunction(y => Math.abs(scrollY - y) < 2, scroll);
     await page.goForward();
     await page.waitForFunction(() => location.pathname === '/styles/color/' && document.querySelector('#color-tokens'));
@@ -165,7 +167,7 @@ try {
     await go('/components/button/');
     assert.equal(await page.locator('html').getAttribute('data-framework'), 'vue');
     const listenersBefore = await listenerCount(page);
-    for (let i = 0; i < 10; i++) await go(i % 2 ? '/components/button/' : '/docs/frameworks/');
+    for (let i = 0; i < 10; i++) await go(i % 2 ? '/components/button/' : '/develop/frameworks/');
     assert.deepEqual(await listenerCount(page), listenersBefore, 'window/document listeners do not accumulate across ten visits');
     const counters = await page.evaluate(() => (window as any).visits.at(-1).initializations);
     assert.equal(counters['site-content'], await page.evaluate(() => (window as any).visits.length + 1), 'one site init per navigation');
@@ -193,12 +195,12 @@ try {
     assert.equal(await page.locator('#search-dialog').getAttribute('open'), null);
     await page.locator('#theme-picker').click();
     await page.waitForFunction(() => document.getElementById('theme-picker')?.getAttribute('aria-expanded') === 'true');
-    await go('/docs/frameworks/');
+    await go('/develop/frameworks/');
     assert.equal(await page.locator('#theme-picker').getAttribute('aria-expanded'), 'false');
     // Modifier clicks remain browser-owned and never produce a swap in this document.
     const beforeModifier = await page.evaluate(() => (window as any).visits.length);
     const popup = context.waitForEvent('page');
-    await page.locator('#site-primary-rail a[href="/docs/"]').click({ modifiers: ['ControlOrMeta'] });
+    await page.locator('#site-primary-rail a[href="/develop/"]').click({ modifiers: ['ControlOrMeta'] });
     const opened = await popup; await opened.waitForLoadState(); await opened.close();
     assert.equal(await page.evaluate(() => (window as any).visits.length), beforeModifier);
     assert.deepEqual(errors, [], `${fallback ? 'fallback' : 'Navigation API'} console errors`);
@@ -216,7 +218,7 @@ try {
       await exit.goto(href('/components/button/'));
       await settled(exit);
       await exit.evaluate(() => { (window as any).documentToken = 'same document'; });
-      const path = kind === 'shell' ? '/preview/button/' : `/docs/?navigation-fixture=${kind}`;
+      const path = kind === 'shell' ? '/preview/button/' : `/develop/?navigation-fixture=${kind}`;
       let fetches = 0;
       await exit.route(href(path), async route => {
         if (route.request().resourceType() !== 'fetch') { await route.continue(); return; }
@@ -289,7 +291,7 @@ try {
       old = false;
       await page.evaluate(() => localStorage.setItem('md3-example-framework', 'solid'));
       for (const [path, { id, route, heading }] of aliases) {
-        const canonical = `/docs/frameworks/${route}/`;
+        const canonical = `/develop/frameworks/${route}/`;
         const anchor = modernFirst ? heading : `${id}-${heading}`;
         if (modernFirst) await visit(canonical);
         await visit(path + '#' + anchor);
@@ -306,15 +308,18 @@ try {
       }
       for (const [path, landing] of [
         ['/docs/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
-        ['/docs/frameworks/?framework=react#events', reactGuide + '#events'],
         ['/docs/frameworks/#react-events', reactGuide + '#events'],
-        ['/docs/frameworks/#events', '/docs/frameworks/solid/#events'],
-        ['/docs/frameworks/?framework=vanilla', '/docs/frameworks/factory/'],
+        ['/docs/theming/#dark-mode', '/styles/theming/#dark-mode'],
+        ['/develop/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
+        ['/develop/frameworks/?framework=react#events', reactGuide + '#events'],
+        ['/develop/frameworks/#react-events', reactGuide + '#events'],
+        ['/develop/frameworks/#events', '/develop/frameworks/solid/#events'],
+        ['/develop/frameworks/?framework=vanilla', '/develop/frameworks/factory/'],
       ] as const) {
         await visit(path);
         await page.waitForURL(new URL(landing, cacheSite.url).href);
       }
-      await visit('/docs/');
+      await visit('/develop/');
       await page.locator('.navigation-announcement').waitFor({ state: 'attached' });
       await page.locator('.docs-grid').getByRole('link', { name: 'Frameworks', exact: true }).click();
       await page.locator('h1#frameworks').waitFor();
@@ -327,12 +332,12 @@ try {
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const plain = await nojs.newPage();
   // The original five no-script routes, plus the overview and its three guides.
-  const noScriptPaths = ['/components/button/', '/docs/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/'];
+  const noScriptPaths = ['/components/button/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/get-started/why-material/', '/get-started/installation/', '/develop/upgrading/'];
   for (const path of noScriptPaths) {
     await plain.goto(href(path));
     assert.ok(await plain.locator('#content h1').textContent(), `${path}: complete server page with JS off`);
-    await plain.locator('#site-primary-rail a[href="/docs/"]').click();
-    assert.equal(new URL(plain.url()).pathname, '/docs/');
+    await plain.locator('#site-primary-rail a[href="/develop/"]').click();
+    assert.equal(new URL(plain.url()).pathname, '/develop/');
   }
   await nojs.close();
   // Capture with motion enabled: before, immediately after click, and settled.

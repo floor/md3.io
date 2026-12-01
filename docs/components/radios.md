@@ -8,7 +8,7 @@ status: published
 
 Radio buttons let people select one option from a set, when every option should be visible at
 once. Keep to five options or fewer, stacked vertically, with one selected by default; for
-more, use a [select](/docs/components/select/). See the
+more, use a [select](select.md). See the
 [M3 radio button guidelines](https://m3.material.io/components/radio-button/overview).
 
 ## Usage

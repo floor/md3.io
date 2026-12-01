@@ -123,7 +123,7 @@ For elements, `material/elements/menu` exports `defineMenu` and registers nothin
 Applications can defer it together with `material/elements/css/menu`, keeping
 `material/elements/preupgrade/menu.css` loaded before upgrade. Call `defineMenu()` after both
 deferred imports resolve, and await registration before calling element methods. Initially open
-menus use eager registration and ready styles. See [Web Components](../../web-components/).
+menus use eager registration and ready styles. See [Web Components](web-components.md).
 
 ## API
 

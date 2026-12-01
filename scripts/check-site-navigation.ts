@@ -17,9 +17,9 @@ const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
 const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
-const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/docs/frameworks/${name}/`);
-const developLinks = ['/docs/', '/docs/architecture/', '/docs/frameworks/factory/', '/docs/frameworks/web-components/', '/docs/server-rendering/', '/docs/events-and-overlays/', '/docs/markup/', '/docs/bundle-size/',
-  '/docs/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/docs/frameworks/${name}/`), '/docs/scaffold/', '/docs/upgrading/'];
+const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
+const developLinks = ['/develop/', '/develop/architecture/', '/develop/frameworks/factory/', '/develop/frameworks/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/', '/develop/stylesheets/', '/develop/bundle-size/',
+  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/scaffold/', '/develop/upgrading/'];
 const developParents = ['Architecture', 'Frameworks', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -178,7 +178,7 @@ try {
   await deskContext.close();
 
   await size(700);
-  await goto('/docs/');
+  await goto('/develop/');
   assert.ok(['page', 'location'].includes(String(await nav.getByRole('link', { name: 'Develop', exact: true }).getAttribute('aria-current'))), 'Develop is the current section');
   // Below 600px the same dialog is the section navigation, so a resize keeps it open.
   // Follow-up: the focused rail link is hidden there, and focus is lost.
@@ -189,13 +189,13 @@ try {
     context.waitForEvent('page'),
     nav.getByRole('link', { name: 'Develop', exact: true }).click({ modifiers: ['ControlOrMeta'] }),
   ]);
-  await newPage.waitForURL(url('/docs/'));
+  await newPage.waitForURL(url('/develop/'));
   await newPage.close();
 
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
-    { label: 'Develop', path: '/docs/frameworks/', hrefs: developLinks },
-    { label: 'Styles', path: '/docs/theming/', hrefs: ['/styles/', '/docs/theming/', '/docs/stylesheets/'] },
+    { label: 'Develop', path: '/develop/frameworks/', hrefs: developLinks },
+    { label: 'Styles', path: '/styles/theming/', hrefs: ['/styles/', '/styles/theming/'] },
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -221,9 +221,9 @@ try {
       const framework = indexLinks.getByRole('button', { name: 'Frameworks', exact: true });
       await framework.click();
       assert.equal(await framework.getAttribute('aria-expanded'), 'false');
-      await indexLinks.getByRole('link', { name: 'Factory', exact: true }).waitFor({ state: 'hidden' });
+      await indexLinks.getByRole('link', { name: 'React', exact: true }).waitFor({ state: 'hidden' });
       await framework.click();
-      await indexLinks.getByRole('link', { name: 'Factory', exact: true }).waitFor();
+      await indexLinks.getByRole('link', { name: 'React', exact: true }).waitFor();
     }
     if (width === 839 || width === 840) await capture(`index-${label.toLowerCase()}-${width}`);
     await page.keyboard.press('Escape');
@@ -240,7 +240,7 @@ try {
     await page.getByRole('heading', { level: 1, name: 'Get started', exact: true }).waitFor();
     assert.equal(await page.locator('#section-index').count(), 0, `Get started has no index at ${width}px`);
     assert.equal(await page.getByRole('navigation', { name: 'Get started links', exact: true }).count(), 0);
-    for (const path of ['/docs/why-material/', '/docs/getting-started/']) {
+    for (const path of ['/get-started/why-material/', '/get-started/installation/']) {
       await goto(path);
       assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
       await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();
@@ -369,7 +369,7 @@ try {
       assert.deepEqual(drawerStyle, listStyle, `${theme} ${mode} matches the real drawer geometry, typescale and colours`);
 
       if (theme === 'spring') continue;
-      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/docs/theming/']]) {
+      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/styles/theming/']]) {
         await themedPage.setViewportSize({ width, height: 900 });
         await themedPage.goto(url(path!));
         await themedPage.evaluate(() => document.fonts.ready);
@@ -399,7 +399,7 @@ try {
   assert.equal(activeFills.size, 3, 'selection follows Baseline, Spring, and Ocean dark');
 
   await size(390);
-  await goto('/docs/theming/');
+  await goto('/styles/theming/');
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await skip.press('Enter');
   assert.equal(await focused(page.locator('#content')), true);
@@ -414,7 +414,7 @@ try {
   const search = page.getByRole('dialog', { name: 'Search the site' });
   const searchField = search.getByRole('combobox', { name: 'Search components and docs', exact: true });
   await searchField.fill('Switch');
-  await search.locator('a[href="/components/switch/"]').first().click();
+  await search.getByRole('option', { name: /^Switch/ }).first().click();
   await page.waitForURL(url('/components/switch/'));
 
   if (stylesPublic) {
@@ -446,7 +446,7 @@ try {
     assert.equal(await primary.count(), 1);
     assert.deepEqual((await linkNames(primary)).map(name => name.trim()), width < 600 ? destinations : ['Home', ...destinations]);
     await primary.getByRole('link', { name: 'Develop', exact: true }).click();
-    await staticPage.waitForURL(url('/docs/'));
+    await staticPage.waitForURL(url('/develop/'));
   }
   await staticPage.setViewportSize({ width: 1440, height: 900 });
   await staticPage.goto(url('/components/button/'));
@@ -460,13 +460,13 @@ try {
   await staticPage.waitForURL(url('/components/navigation-rail/'));
   for (const width of [390, 700, 1440]) {
     await staticPage.setViewportSize({ width, height: 900 });
-    await staticPage.goto(url('/docs/frameworks/react/'));
+    await staticPage.goto(url('/develop/frameworks/react/'));
     await staticPage.locator('#section-index > summary').click();
     const docs = staticPage.getByRole('navigation', { name: 'Develop links', exact: true });
     assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), developLinks);
-    assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/docs/frameworks/react/');
+    assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/develop/frameworks/react/');
     await docs.getByRole('link', { name: 'Svelte', exact: true }).click();
-    await staticPage.waitForURL(url('/docs/frameworks/svelte/'));
+    await staticPage.waitForURL(url('/develop/frameworks/svelte/'));
   }
   await noScript.close();
 
@@ -498,7 +498,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === 'Get started' ? '/get-started/' : name === 'Develop' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Get started' ? '/get-started/' : name === 'Develop' ? '/develop/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];
@@ -535,7 +535,7 @@ try {
   }
   // Crossing sections repeatedly must leave each section's drawer drawn.
   await hostedPage.goto(url('/components/button/'));
-  const crossings: [string, string][] = [['Develop', '/docs/'], ['Components', '/components/'], ['Develop', '/docs/'], ['Components', '/components/'], ['Develop', '/docs/']];
+  const crossings: [string, string][] = [['Develop', '/develop/'], ['Components', '/components/'], ['Develop', '/develop/'], ['Components', '/components/'], ['Develop', '/develop/']];
   if (addonsPublic) crossings.push(['Add-ons', '/addons/']);
   for (const [name, path] of crossings) {
     await hostedNav.getByRole('link', { name, exact: true }).click();
@@ -580,7 +580,7 @@ try {
       const captureName = `develop-menu-${width}-${mode}`;
       const h1 = sample.getByRole('heading', { name: 'React', level: 1, exact: true });
       try {
-        await sample.goto(url('/docs/frameworks/react/?framework=solid'), { waitUntil: 'commit' });
+        await sample.goto(url('/develop/frameworks/react/?framework=solid'), { waitUntil: 'commit' });
         await h1.waitFor();
         await sample.evaluate(() => document.fonts.ready);
         const early = await h1.boundingBox();
@@ -588,7 +588,7 @@ try {
         assert.equal(await sample.locator('html').getAttribute('data-framework'), 'vue');
         assert.equal(await sample.locator('html').getAttribute('data-theme-mode'), mode);
         assert.equal(await sample.locator('main .docs-frameworks').count(), 0);
-        assert.equal(await sample.locator('#sidebar m-drawer a[href="/docs/frameworks/react/"]').getAttribute('aria-current'), 'page');
+        assert.equal(await sample.locator('#sidebar m-drawer a[href="/develop/frameworks/react/"]').getAttribute('aria-current'), 'page');
         await sample.screenshot({ path: `${output}/${captureName}-early.png` });
         releaseScripts();
         await sample.waitForLoadState('load');
@@ -599,10 +599,10 @@ try {
         else await sample.locator('#site-primary-rail').getByRole('link', { name: 'Develop', exact: true }).hover();
         const docs = sample.getByRole('navigation', { name: 'Develop links', exact: true });
         await docs.waitFor();
-        assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/docs/frameworks/react/');
+        assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/develop/frameworks/react/');
         assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), developLinks);
         await sample.screenshot({ path: `${output}/${captureName}.png` });
-        await sample.goto(url('/docs/frameworks/'));
+        await sample.goto(url('/develop/frameworks/'));
         const cards = sample.locator('.docs-grid m-card');
         assert.deepEqual(await cards.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), frameworkPaths);
         await sample.screenshot({ path: `${output}/${captureName}-cards.png` });

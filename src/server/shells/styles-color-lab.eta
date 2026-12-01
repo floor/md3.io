@@ -1,7 +1,7 @@
 <div class="colour-lab" id="colour-lab">
   <header class="lab-heading">
     <div><span class="eyebrow">STYLES / RUNTIME COLOUR</span><h1>Colour Lab</h1><p>Start with a colour. Watch every component respond.</p></div>
-    <a class="lab-api-link" href="/docs/theming/">Theming guide <%~ it.icon('arrow_outward') %></a>
+    <a class="lab-api-link" href="/styles/theming/">Theming guide <%~ it.icon('arrow_outward') %></a>
   </header>
   <div class="lab-controls" aria-label="Colour Lab settings">
     <section class="lab-source" aria-labelledby="lab-source-title">

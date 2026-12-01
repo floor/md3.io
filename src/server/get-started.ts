@@ -8,30 +8,30 @@ import { shapePath } from '../shared/shape-library';
 import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/hero-waves';
 
 export const GET_STARTED_HREF = '/get-started/';
-export const START_GUIDES = ['why-material', 'getting-started'];
+export const START_GUIDES = ['why-material', 'installation'];
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);
 const card = (name: string, href: string, summary: string) => ({ name, href, summary });
 export const getStartedSections = [
   { id: 'why-material', title: 'Why material', shape: 'petals', mark: 'flower',
     text: `${shaking.count} components. ${shaking.core} KB core; from ${shaking.min} KB gzip/component.`,
-    cards: [card('Why material', '/docs/why-material/', 'Coverage, browser support and implementation limits.'), card('Bundle size', '/docs/bundle-size/', 'Measured JavaScript and stylesheet costs, component by component.')] },
+    cards: [card('Why material', '/get-started/why-material/', 'Coverage, browser support and implementation limits.'), card('Bundle size', '/develop/bundle-size/', 'Measured JavaScript and stylesheet costs, component by component.')] },
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle',
     text: 'Install material, import its styles, render a component.',
-    cards: [card('Getting started', '/docs/getting-started/', 'The first import, stylesheet and component.'), card('Upgrading', '/docs/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
+    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', '/develop/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
   { id: 'your-framework', title: 'Your framework', shape: 'rings', mark: 'clover4Leaf',
     text: 'Choose factories, elements, React, Vue, Svelte or Solid.',
     cards: frameworkCards.map(({ name, href }) => card(name, href, `Imports, rendering and events${name === 'Factory' ? ' with JavaScript factories' : ` in ${name}`}.`)) },
   { id: 'server-rendering', title: 'Server rendering', shape: 'ribbons', mark: 'burst',
     text: 'Render on the server, then hydrate in the browser.',
-    cards: [card('Server rendering', '/docs/server-rendering/', 'What the server sends, layout shift and each framework.'), card('Architecture', '/docs/architecture/', 'Composition, lifecycle and the component APIs.')] },
+    cards: [card('Server rendering', '/develop/server-rendering/', 'What the server sends, layout shift and each framework.'), card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.')] },
   { id: 'make-it-yours', title: 'Make it yours', shape: 'pebbles', mark: 'cookie6Sided',
     text: 'Choose your colour roles and per-component styles.',
-    cards: [card('Theming', '/docs/theming/', 'Built-in themes, generated schemes and contrast.'), card('Stylesheets', '/docs/stylesheets/', 'Per-component CSS, theme sheets and load order.')] },
+    cards: [card('Theming', '/styles/theming/', 'Built-in themes, generated schemes and contrast.'), card('Stylesheets', '/develop/stylesheets/', 'Per-component CSS, theme sheets and load order.')] },
 ] as const;
 
 const mark = (name: Parameters<typeof shapePath>[0]) => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${shapePath(name)}"/></svg>`;
 const art = (shape: WavesShape, seed: string) => wavesMarkup({ ...WAVES_DEFAULTS, shape, seed: `get-started-${seed}`, waves: 5 });
-const destinationIcon = (href: string) => href.startsWith('/components/') ? 'add_circle' : START_GUIDES.some(slug => href === `/docs/${slug}/`) ? 'apps' : 'code';
+const destinationIcon = (href: string) => href.startsWith('/components/') ? 'add_circle' : href.startsWith(GET_STARTED_HREF) ? 'apps' : 'code';
 const linkCard = (name: string, href: string, summary: string, icon: string) => renderElement('m-card', { variant: 'filled', class: 'doc-card start-card' }, `<div class="doc-card__body"><span class="start-card__badge" aria-hidden="true">${mark('cookie4Sided').replace('<svg ', '<svg class="start-card__shape" ')}<span class="start-card__icon">${icon}</span></span><h3><a href="${escapeHTML(href)}">${escapeHTML(name)}</a></h3><p>${escapeHTML(summary)}</p></div>`, renderStyles);
 const separator = '<svg class="start-wave" viewBox="0 0 120 12" aria-hidden="true" focusable="false"><path d="M0 6 Q5 0 10 6 T30 6 T50 6 T70 6 T90 6 T110 6 T130 6"/></svg>';
 

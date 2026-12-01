@@ -18,7 +18,7 @@ pulls in before anything loads on demand. **vs core** is the gzipped cost over m
 the {{material.sizeCore}} kernel every component starts from. **Deferred** is the gzipped code
 that loads later through `import()`, only when a feature needs it (a button's progress
 indicator, for example). The figures are JavaScript; stylesheets are measured separately, in
-[Why material](/docs/why-material/#measured-bundle-sizes).
+[Why material](why-material.md#measured-bundle-sizes).
 
 {{material.sizeTable}}
 

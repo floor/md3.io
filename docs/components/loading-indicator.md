@@ -9,7 +9,7 @@ status: published
 A loading indicator shows a short wait, between 200ms and 5 seconds, for content that is
 loading or refreshing. Its shape morphs through seven Material shapes as it turns. For longer
 waits, or work whose progress is worth watching, use a
-[progress indicator](/docs/components/progress/). See the
+[progress indicator](progress.md). See the
 [M3 loading indicator guidelines](https://m3.material.io/components/loading-indicator/overview).
 
 ## Usage

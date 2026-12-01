@@ -8,7 +8,7 @@ status: published
 
 A form builds a set of fields from a layout, and keeps their data: it reads and sets it,
 knows when it has changed, validates it and submits it. M3 has no form component; its fields
-are `material`'s, such as [text fields](/docs/components/text-field/), and M3's guidance for them
+are `material`'s, such as [text fields](text-field.md), and M3's guidance for them
 applies.
 
 From **material-addons**, checked against 3.2.0. Form is factory-only; the package's

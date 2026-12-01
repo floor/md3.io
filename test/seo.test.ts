@@ -22,7 +22,7 @@ describe('sitemap and robots', () => {
     const xml = await response.text();
     const paths = [...xml.matchAll(/<loc>https:\/\/md3\.io([^<]*)<\/loc>/g)].map(match => match[1]!);
     // Hidden sections (src/shared/visibility.ts) are left out of the sitemap.
-    const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/docs/', '/styles/', '/privacy/', '/credits/',
+    const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/develop/', '/styles/', '/privacy/', '/credits/',
       ...[...componentSlugs, ...(addonsPublic ? addonSlugs : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
       ...(stylesPublic ? stylePages.map(page => page.href) : [])];
     expect([...paths].sort()).toEqual([...new Set(expected)].sort());
@@ -61,7 +61,7 @@ describe('page head', () => {
     ]) expect(html).toContain(tag);
   });
   test('a front matter description replaces the summary as the meta description', async () => {
-    const html = await (await get('/docs/architecture/')).text();
+    const html = await (await get('/develop/architecture/')).text();
     expect(html).toContain('<meta name="description" content="How the material library is built in layers');
   });
 });
@@ -75,7 +75,7 @@ describe('structured data', () => {
   test('every other page has its trail: Home, its section, the page', async () => {
     const trail = async (path: string) => jsonLd(await (await get(path)).text()).map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
     expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
-    expect(await trail('/docs/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Theming https://md3.io/docs/theming/']]]);
+    expect(await trail('/styles/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Theming https://md3.io/styles/theming/']]]);
     expect(await trail('/components/switch/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Switch https://md3.io/components/switch/']]]);
     expect(await trail('/styles/color/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Color https://md3.io/styles/color/']]]);
   });

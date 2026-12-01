@@ -14,7 +14,7 @@ import { elementMeta } from '../src/server/elements-meta';
 const get = (path: string, method = 'GET') => handleRequest(new Request(`http://localhost${path}`, { method }));
 describe('site routes and documentation', () => {
   test('landing, catalog, playground, and docs render', async () => {
-    for (const path of ['/', '/components/', '/docs/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
+    for (const path of ['/', '/components/', '/develop/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('<!doctype html>');
@@ -23,7 +23,7 @@ describe('site routes and documentation', () => {
   test('the header is the logo and the navigation: no section crumb, no brand dot', async () => {
     // The "/ <section>" after the logo and the dot after "material" are gone; the page's
     // eyebrow and the sidebar's label still name the section. The logo link keeps a name.
-    for (const path of ['/docs/', '/docs/getting-started/', '/components/button/']) {
+    for (const path of ['/develop/', '/get-started/installation/', '/components/button/']) {
       const html = await (await get(path)).text();
       expect(html.match(/<m-top-app-bar [^>]*class="([^"]*)"/)?.[1], path).toBe('header');
       expect(html, path).not.toContain('header__sep');
@@ -58,7 +58,7 @@ describe('site routes and documentation', () => {
     expect(installSpecifier('3.1.0-next.2')).toBe('material@next');
   });
   test('an install block gives the command of each package manager, npm chosen', () => {
-    const html = renderDocument('getting-started')!.html;
+    const html = renderDocument('installation')!.html;
     const text = html.replace(/<[^>]+>/g, '');
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     for (const { command } of PACKAGE_MANAGERS) expect(text).toContain(`${command} ${specifier}`);
@@ -70,7 +70,7 @@ describe('site routes and documentation', () => {
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     const visible = (html: string) => html.replace(/<[^>]+>/g, '');
     const home = visible(await (await get('/')).text());
-    const started = visible(renderDocument('getting-started')!.html);
+    const started = visible(renderDocument('installation')!.html);
     for (const { command } of PACKAGE_MANAGERS) {
       expect(home).toContain(`${command} ${specifier}`);
       expect(started).toContain(`${command} ${specifier}`);
@@ -912,7 +912,7 @@ test('the autocomplete preview loads the listbox sheet its popup is drawn with',
 });
 
 test('documents do not link into hidden sections', async () => {
-  for (const path of ['/docs/components/button/', '/docs/getting-started/']) {
+  for (const path of ['/docs/components/button/', '/get-started/installation/']) {
     const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
     expect(/href="\/showcase\//.test(html)).toBe(false);
   }
