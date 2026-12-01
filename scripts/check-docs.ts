@@ -392,7 +392,7 @@ function browserModule(source: string, lang: string) {
   });
 }
 
-const harness = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/material/styles.css"><link rel="stylesheet" href="/addons/styles.css"></head><body><script type="module">
+const harness = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/material/styles.css"><link rel="stylesheet" href="/material/styles/scaffold.css"><link rel="stylesheet" href="/addons/styles.css"></head><body><script type="module">
 import '/prelude.js';
 const listeners = [];
 // What an example's own handler logs is the example talking, not a failure
@@ -558,6 +558,7 @@ EventTarget.prototype.addEventListener = function (type, listener, options) {
     try { return listener.call(this, event); } finally { inHandler--; }
   }, options);
 };
+const cardBoxes = selector => [...document.querySelectorAll(selector)].map(card => { const r = card.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) }; });
 window.__runElement = async (id, handlers) => {
   expected.push(...handlers.map(handler => ({ ...handler, calls: [], registered: false })));
   await import('/element/' + id + '.js');
@@ -569,7 +570,7 @@ window.__runElement = async (id, handlers) => {
   }
   await runActions();
   await wait(50);
-  return expected.map(({ event, fields, registered, calls }) => ({ event, fields, registered, calls: calls.map(detail => detail == null ? null : Object.fromEntries(fields.map(field => [field, field in Object(detail)]))) }));
+  return { listens: expected.map(({ event, fields, registered, calls }) => ({ event, fields, registered, calls: calls.map(detail => detail == null ? null : Object.fromEntries(fields.map(field => [field, field in Object(detail)]))) })), boxes: cardBoxes('m-card') };
 };
 window.__run = async (id, source) => {
   scaffold(source);
@@ -588,7 +589,7 @@ window.__run = async (id, source) => {
   const listens = listeners.map(({ event, fields, line, calls, config }) => ({ event, fields, line, config, calls: calls.map(payload => payload == null ? null : Object.fromEntries(fields.map(field => [field, field in Object(payload)]))) }));
   // and what the elements carry at the end, markup parsed from strings included
   note([document.documentElement, ...created].flatMap(element => [element, ...element.querySelectorAll('[class]')]).flatMap(element => [...element.classList]));
-  return { listens, classes: [...seen] };
+  return { listens, classes: [...seen], boxes: cardBoxes('.mtrl-card') };
 };
 window.__ready = true;
 </script></body></html>`;
@@ -659,6 +660,8 @@ async function checkBehaviour() {
   });
   const browser = await chromium.launch();
   const stats = { units: 0, listeners: 0, exercised: 0, configUncalled: 0, untriggered: [] as string[], classes: new Set<string>(), elements: 0, elementListeners: 0 };
+  type Box = { x: number; y: number; width: number; height: number };
+  const vanillaBoxes = new Map<string, Box[]>();
   try {
     const queue = [...modules.values()];
     const worker = async () => {
@@ -672,8 +675,9 @@ async function checkBehaviour() {
         try {
           await page.goto(`${server.url}`);
           await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
-          type Result = { listens: { event: string; fields: string[]; line: number; config?: boolean; calls: (Record<string, boolean> | null)[] }[]; classes: string[] };
-          const { listens: results, classes } = await page.evaluate(([id, source]) => (window as unknown as { __run: (id: string, source: string) => Promise<Result> }).__run(id!, source!), [unit.id, unit.source]);
+          type Result = { listens: { event: string; fields: string[]; line: number; config?: boolean; calls: (Record<string, boolean> | null)[] }[]; classes: string[]; boxes: Box[] };
+          const { listens: results, classes, boxes } = await page.evaluate(([id, source]) => (window as unknown as { __run: (id: string, source: string) => Promise<Result> }).__run(id!, source!), [unit.id, unit.source]);
+          vanillaBoxes.set(unit.id, boxes);
           classes.forEach(name => stats.classes.add(name));
           for (const result of results) {
             stats.listeners++;
@@ -731,8 +735,13 @@ async function checkBehaviour() {
         try {
           await page.goto(`${server.url}`);
           await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
-          type Result = { event: string; fields: string[]; registered: boolean; calls: (Record<string, boolean> | null)[] }[];
-          const results = await page.evaluate(([id, handlers]) => (window as unknown as { __runElement: (id: string, handlers: unknown) => Promise<Result> }).__runElement(id as string, handlers), [id, handlers] as const);
+          type Result = { listens: { event: string; fields: string[]; registered: boolean; calls: (Record<string, boolean> | null)[] }[]; boxes: Box[] };
+          const { listens: results, boxes } = await page.evaluate(([id, handlers]) => (window as unknown as { __runElement: (id: string, handlers: unknown) => Promise<Result> }).__runElement(id as string, handlers), [id, handlers] as const);
+          if (figureExamples.has(rendered.block)) {
+            const factory = vanillaBoxes.get(id) ?? [];
+            const match = boxes.length > 0 && boxes.length === factory.length && boxes.every((box, i) => (['x', 'y', 'width', 'height'] as const).every(k => Math.abs(box[k] - factory[i]![k]) <= 1));
+            if (!match) fail(slug, line, 'behaviour', `Factory card boxes (${JSON.stringify(factory)}) do not match preview card boxes (${JSON.stringify(boxes)})`);
+          }
           for (const result of results) {
             stats.elementListeners++;
             const reason = rendered.block.untriggered.get(result.event);
