@@ -264,10 +264,10 @@ try {
     await loadingFrame.locator('#stage').waitFor({ state: 'attached' });
     assert(await loadingFrame.locator('html').getAttribute('data-theme-mode') === 'dark', 'Preview waits for a bundle to apply dark mode');
     assert(await loadingFrame.locator('html').getAttribute('data-theme') === 'blue-baseline', 'Preview waits for a bundle to apply the saved color theme');
-    await loadingPage.waitForFunction(() => {
+    await loadingPage.waitForFunction(surface => {
       const doc = document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument;
-      return doc?.body && getComputedStyle(doc.body).backgroundColor === 'rgb(25, 28, 30)';
-    });
+      return doc?.body && getComputedStyle(doc.body).backgroundColor === surface;
+    }, surface);
     await loadingFrame.locator('html').evaluate(root => {
       const modes: string[] = [];
       (window as any).__previewModes = modes;

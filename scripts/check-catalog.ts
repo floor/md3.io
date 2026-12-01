@@ -237,6 +237,7 @@ try {
   // The whole part under the stage is the link, and nothing else in the card is one.
   const body = page.locator('.component-card:has(.catalog-visual--button-group) .component-card__body');
   assert(await body.locator('a').count() === 1, 'A card has one link');
+  await body.scrollIntoViewIfNeeded();
   const area = (await body.boundingBox())!;
   for (const [x, y] of [[4, 4], [area.width - 4, 4], [area.width / 2, area.height - 4]] as const) {
     assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);
