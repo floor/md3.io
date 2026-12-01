@@ -179,8 +179,8 @@ try {
       if (route.endsWith('/develop/')) {
         // The search dialog's active result is an accent-dim surface too.
         await themedPage.locator('#search-trigger').click();
-        await themedPage.locator('#search-input').fill('button');
-        await themedPage.locator('.search-dialog__result').first().waitFor();
+        await themedPage.locator('#search-dialog').getByRole('combobox').fill('button');
+        await themedPage.locator('#search-dialog').getByRole('option').first().waitFor();
         await themedPage.keyboard.press('ArrowDown');
         await themedPage.waitForTimeout(200);
       }
@@ -388,11 +388,10 @@ try {
       if ((name === 'home' || name === 'docs') && [390, 599, 600].includes(width)) {
         await page.locator('#search-trigger').click();
         const search = page.getByRole('dialog', { name: 'Search the site' });
-        const searchPanel = search.locator('.search-dialog');
+        const searchPanel = search.locator('.mtrl-search__surface');
         const bounds = await searchPanel.boundingBox();
         assert(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width,
           `${tier}: search exceeds the viewport`);
-        // The opening animation scales the bounds. The computed width tests the layout.
         const panelWidth = await searchPanel.evaluate(node => parseFloat(getComputedStyle(node).width));
         assert(width < 600 ? panelWidth === width : panelWidth < width, `${tier}: wrong search presentation`);
         await page.keyboard.press('Escape');

@@ -17,8 +17,8 @@ describe('stylesheets', () => {
     expect(ui).toContain('viewBox="0 0 24 24"');
     expect(minifyCss(readFileSync(resolve(import.meta.dir, '../styles/site.css'), 'utf8'))).toContain("content:''");
     const search = minifyCss(readFileSync(resolve(import.meta.dir, '../styles/search.css'), 'utf8'));
-    // `[open] .search-dialog` is a descendant. Dropping the space would restyle the dialog itself.
-    expect(search).toContain('.search-overlay[open] .search-dialog{transform:scale(0.98)}');
+    // `.search-overlay .search-overlay__place` is a descendant. Dropping the space would match nothing.
+    expect(search).toContain('.search-overlay .search-overlay__place{');
     const shell = minifyCss(readFileSync(resolve(import.meta.dir, '../styles/shell.css'), 'utf8'));
     expect(shell).toContain('calc(100vh - var(--header-height))');
     const syntax = minifyCss(readFileSync(resolve(import.meta.dir, '../styles/syntax.css'), 'utf8'));

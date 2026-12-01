@@ -1,7 +1,6 @@
-// Open and close immediately, even while the search results module is loading.
+// The page's search: the trigger, the shortcut and the modal; material's Search loads into it.
 const dialog = document.querySelector<HTMLDialogElement>('#search-dialog');
-const input = document.querySelector<HTMLInputElement>('#search-input');
-const results = document.querySelector<HTMLElement>('#search-results');
+const place = document.querySelector<HTMLElement>('#search-place');
 const trigger = document.querySelector<HTMLElement>('#search-trigger');
 // A page that defines material's button rebuilds the trigger's inner button.
 const markTrigger = () => {
@@ -13,17 +12,23 @@ const markTrigger = () => {
 };
 void customElements.whenDefined('m-button').then(markTrigger);
 
-if (dialog && input && results) {
+if (dialog && place) {
   let returnFocus: HTMLElement | null = null;
-  let loading: Promise<void> | undefined;
-  const loadResults = () => loading ??= import('./search').then(module => {
-    module.enableSearchResults(dialog, input, results, close);
-  }).catch(error => {
+  // Keys typed before the search is in: it opens on them.
+  let typed = '';
+  let ready = false;
+  const load = async () => {
+    const { createSiteSearch } = await import('./search');
+    return createSiteSearch(dialog, place, close);
+  };
+  let loading: ReturnType<typeof load> | undefined;
+  const loadSearch = () => loading ??= load().then(search => { ready = true; return search; }).catch(error => {
     loading = undefined;
     console.error('Could not load site search:', error);
+    throw error;
   });
   for (const intent of ['pointerenter', 'focusin'] as const) {
-    trigger?.addEventListener(intent, () => void loadResults(), { once: true });
+    trigger?.addEventListener(intent, () => void loadSearch().catch(() => {}), { once: true });
   }
 
   // The shortcut hint reads Ctrl K off Apple platforms. The keys are aria-hidden,
@@ -36,29 +41,29 @@ if (dialog && input && results) {
     markTrigger();
   }
 
+  // A phone's keyboard leaves the results the rest of the window.
   const viewport = window.visualViewport;
-  const resizeDialog = () => {
-    if (!dialog.open || !viewport) return;
-    dialog.style.setProperty('--search-viewport-height', `${viewport.height}px`);
-    dialog.style.setProperty('--search-viewport-top', `${viewport.offsetTop}px`);
-  };
-  viewport?.addEventListener('resize', resizeDialog);
-  viewport?.addEventListener('scroll', resizeDialog);
+  const resize = () => { if (dialog.open && viewport) dialog.style.setProperty('--search-viewport-height', `${viewport.height}px`); };
+  viewport?.addEventListener('resize', resize);
 
-  const open = (): void => {
+  const open = (query = ''): void => {
     if (dialog.open || document.querySelector('dialog:modal')) return;
     returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    typed = query;
     dialog.showModal();
-    resizeDialog();
-    input.focus();
-    void loadResults();
+    resize();
+    void loadSearch().then(search => { if (dialog.open) search.open(typed); typed = ''; }, close);
   };
+  dialog.addEventListener('keydown', event => {
+    if (ready || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key.length === 1) typed += event.key;
+    else if (event.key === 'Backspace') typed = typed.slice(0, -1);
+  });
   const close = (): void => {
     if (dialog.open) dialog.close();
   };
-  // Escape (the dialog's cancel), the Esc button, a click outside, a result: all end here.
+  // Escape, the search's back button, a click outside, a result: all end here.
   dialog.addEventListener('close', () => {
-    input.value = '';
     // The dialog normally restores focus synchronously. The queued close event
     // must leave focus alone if the user has already tabbed to the next control.
     const focused = document.activeElement;
@@ -81,8 +86,7 @@ if (dialog && input && results) {
   trigger?.addEventListener('focusout', () => {
     if (!dialog.open) trigger.removeAttribute('data-quiet-focus');
   });
-  document.querySelector('#search-esc')?.addEventListener('click', close);
-  // The dialog fills the viewport; a click on it, not on the panel, is outside.
+  // The dialog fills the viewport; a click on it, before the search is in, is outside.
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
 
   // /?q=term opens the search on that term: the home page's SearchAction (src/server/seo.ts).
@@ -90,8 +94,7 @@ if (dialog && input && results) {
   const params = new URLSearchParams(location.search);
   const query = params.get('q')?.trim();
   if (query) {
-    open();
-    input.value = query;
+    open(query);
     params.delete('q');
     history.replaceState(history.state, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
   }

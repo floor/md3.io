@@ -88,7 +88,7 @@ async function checkTargets(page: Page, label: string) {
     'button', 'summary', 'select', 'textarea', 'input:not([type="hidden"])',
     '.header__logo', '.site-nav-link', '.mtrl-drawer__item', '.doc-toc a', '.site-footer__links a',
     '.component-card h3 a', 'a.styles-card', 'a.doc-card', '.hero__actions a.mtrl-button', '.hero__start a.mtrl-button', '.page-nav__link', '.not-found > a',
-    '.page-heading__top a', '.doc-toolbar a', '.catalog-note a', '.lab-api-link', '.lab-upload', '.search-dialog__result',
+    '.page-heading__top a', '.doc-toolbar a', '.catalog-note a', '.lab-api-link', '.lab-upload', '#search-dialog [role=option]',
     '[part~="container"].mtrl-slider__container',
   ].join(', ');
   await checkTargetAreas(page.locator(selector), label, true);
@@ -150,9 +150,10 @@ async function checkOverlays(page: Page, captures: string, width: number) {
   const height = page.viewportSize()!.height;
   await page.setViewportSize({ width, height: 280 });
   await page.waitForFunction(() => {
-    const panel = document.querySelector('.search-dialog')!.getBoundingClientRect();
+    const root = document.getElementById('search-place')!.shadowRoot!;
+    const panel = root.querySelector('.mtrl-search__surface')!.getBoundingClientRect();
     const viewport = window.visualViewport;
-    const results = document.getElementById('search-results')!;
+    const results = root.querySelector('.mtrl-search__suggestions')!;
     return panel.bottom <= (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight) + 1 &&
       results.scrollHeight > results.clientHeight && results.clientHeight >= 48;
   });

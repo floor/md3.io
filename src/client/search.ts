@@ -1,115 +1,103 @@
-// Query the site index and let the existing dialog browse its results.
-interface Result { title: string; url: string; section: string; group: string; snippet: string; terms: string[] }
+// The site's search: material's Search in the page's modal, over the site index.
+import createSearch, { type SearchSuggestion } from 'material/components/search';
 
-export function enableSearchResults(dialog: HTMLDialogElement, input: HTMLInputElement, results: HTMLElement, close: () => void): void {
-  let current: Result[] = [];
-  let active = -1;
+interface Result { title: string; url: string; section: string; snippet: string }
+interface Page extends SearchSuggestion { url: string }
+
+/** material's sheet for Search, in the search's own shadow root: the site's reset would undo its layers. */
+const loadSheet = (root: ShadowRoot, href: string) => new Promise<void>((resolve, reject) => {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+  link.addEventListener('load', () => resolve(), { once: true });
+  link.addEventListener('error', () => { link.remove(); reject(new Error('Search styles did not load')); }, { once: true });
+  root.append(link);
+});
+
+/**
+ * material 3.17.0-next.7's open panel is a block that clips its list, so the list never scrolls; under 600px the
+ * panel has no height of its own either. To remove once the library bounds it.
+ */
+const scrolling = new CSSStyleSheet();
+scrolling.replaceSync(`
+  .mtrl-search--view .mtrl-search__content { display: flex; }
+  @media (width < 600px) {
+    .mtrl-search--view .mtrl-search__surface { display: flex; flex-direction: column; }
+    .mtrl-search--view .mtrl-search__content { min-height: 0; }
+  }
+`);
+
+/** The rail's destinations: what an empty search offers, and each section's icon. */
+const destinations = (): Page[] => [...document.querySelectorAll('m-navigation-rail-item')]
+  .map(item => ({ text: item.textContent!.trim(), url: item.getAttribute('href') ?? '', icon: item.getAttribute('icon') ?? '' }))
+  .filter(item => item.url && item.url !== '/');
+
+export async function createSiteSearch(dialog: HTMLDialogElement, place: HTMLElement, close: () => void) {
+  const root = place.shadowRoot ?? place.attachShadow({ mode: 'open' });
+  await loadSheet(root, dialog.dataset.styles!);
+  const start = destinations();
+  const icons = new Map(start.map(page => [page.text, page.icon]));
+  let pages: Page[] = start;
+  // The query the list answers: Enter waits for the current one.
+  let answered = '';
   let timer: ReturnType<typeof setTimeout> | undefined;
   let request: AbortController | null = null;
 
-  dialog.addEventListener('close', () => {
-    clearTimeout(timer);
+  const go = (page: Page | undefined) => { if (page) { close(); location.href = page.url; } };
+  // material's Search counts its results aloud, and says nothing when there are none.
+  const status = dialog.querySelector('[role=status]')!;
+  const show = (query: string, next: Page[]) => {
+    answered = query;
+    pages = next;
+    search.setSuggestions(pages);
+    status.textContent = query && !next.length ? `No results for “${query}”` : '';
+  };
+
+  const search = createSearch({
+    placeholder: 'Search components and docs', fullWidth: true, collapseOnBlur: false, suggestions: start,
+    onInput: ({ value }) => {
+      clearTimeout(timer);
+      const query = value.trim();
+      if (query) timer = setTimeout(() => void find(query), 150);
+      else { request?.abort(); show('', start); }
+    },
+    onSuggestionSelect: ({ suggestion }) => go(suggestion as Page | undefined),
+    // Enter with no result chosen opens the first one.
+    onSubmit: ({ value }) => {
+      const query = value.trim();
+      clearTimeout(timer);
+      if (query) void (answered === query ? Promise.resolve(true) : find(query)).then(done => { if (done) go(pages[0]); });
+    },
+    onCollapse: close,
+  });
+
+  async function find(query: string): Promise<boolean> {
     request?.abort();
-    show([]);
-    results.replaceChildren();
-  });
-
-  input.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      if (!current.length) return;
-      active = event.key === 'ArrowDown' ? (active + 1) % current.length : (active <= 0 ? current.length : active) - 1;
-      updateActive();
-    }
-    else if (event.key === 'Enter') {
-      event.preventDefault();
-      const result = current[active];
-      if (result) { close(); location.href = result.url; }
-    }
-  });
-
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    const q = input.value.trim();
-    if (!q) { request?.abort(); show([]); results.replaceChildren(); return; }
-    timer = setTimeout(() => void search(q), 150);
-  });
-
-  async function search(q: string): Promise<void> {
-    request?.abort();
-    request = new AbortController();
+    const own = request = new AbortController();
     try {
-      const response = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: request.signal });
-      const data = await response.json() as { results: Result[] };
-      show(data.results);
-      render(q);
+      const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: own.signal });
+      const { results } = await response.json() as { results: Result[] };
+      if (own.signal.aborted) return false;
+      show(query, results.map(result => ({ text: result.title, supportingText: result.snippet, group: result.section, icon: icons.get(result.section), url: result.url })));
+      return results.length > 0;
     }
     catch (error) {
       if ((error as Error).name !== 'AbortError') console.error('Search failed:', error);
+      return false;
     }
   }
 
-  function show(items: Result[]): void {
-    current = items;
-    active = items.length ? 0 : -1;
-    input.setAttribute('aria-expanded', String(items.length > 0));
-    input.removeAttribute('aria-activedescendant');
-  }
-
-  const escape = (text: string): string => text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  // The matched words, marked where a word starts: `peek` in `peek-height`.
-  function highlight(text: string, terms: string[]): string {
-    const words = [...new Set(terms)].filter(Boolean).sort((a, b) => b.length - a.length).map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    if (!words.length) return escape(text);
-    const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.join('|')})`, 'giu');
-    let html = '';
-    let last = 0;
-    for (const match of text.matchAll(pattern)) {
-      html += `${escape(text.slice(last, match.index))}<mark>${escape(match[0])}</mark>`;
-      last = match.index + match[0].length;
-    }
-    return html + escape(text.slice(last));
-  }
-
-  function render(q: string): void {
-    if (!current.length) {
-      results.innerHTML = `<div class="search-dialog__empty" role="status">No results for “${escape(q)}”</div>`;
-      return;
-    }
-    const sections = [...new Set(current.map(result => result.section))];
-    results.innerHTML = `<div role="listbox" id="search-listbox" aria-label="Search results">${sections.map((section, s) => `
-      <div class="search-dialog__group" role="group" aria-labelledby="search-group-${s}">
-        <div class="search-dialog__group-label" id="search-group-${s}">${escape(section)}</div>
-        ${current.map((result, i) => result.section !== section ? '' : `
-        <a href="${escape(result.url)}" class="search-dialog__result" id="search-result-${i}" role="option" aria-selected="false" tabindex="-1" data-index="${i}">
-          <div class="search-dialog__result-body">
-            <div class="search-dialog__result-title">${highlight(result.title, result.terms)}</div>
-            <div class="search-dialog__result-snippet${result.snippet.startsWith('<m-') ? ' search-dialog__result-snippet--code' : ''}">${highlight(result.snippet, result.terms)}</div>
-          </div>
-          <span class="search-dialog__result-badge">${escape(result.group || result.section)}</span>
-          <svg class="search-dialog__result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>`).join('')}
-      </div>`).join('')}</div>`;
-    for (const link of results.querySelectorAll<HTMLAnchorElement>('.search-dialog__result')) {
-      link.addEventListener('mouseenter', () => { active = Number(link.dataset.index); updateActive(); });
-      link.addEventListener('click', close);
-    }
-    updateActive();
-  }
-
-  function updateActive(): void {
-    for (const link of results.querySelectorAll<HTMLElement>('.search-dialog__result')) {
-      const on = Number(link.dataset.index) === active;
-      link.classList.toggle('search-dialog__result--active', on);
-      link.setAttribute('aria-selected', String(on));
-      if (on) {
-        link.scrollIntoView({ block: 'nearest' });
-        input.setAttribute('aria-activedescendant', link.id);
-      }
-    }
-  }
-
-  // A deep link, or typing before the module arrived, can already have filled the field.
-  const query = input.value.trim();
-  if (dialog.open && query) void search(query);
+  root.append(search.element);
+  root.adoptedStyleSheets = [scrolling];
+  dialog.addEventListener('close', () => {
+    clearTimeout(timer);
+    request?.abort();
+    search.collapse();
+    search.setValue('');
+    show('', start);
+  });
+  return {
+    open(query: string): void {
+      search.expand();
+      if (query) { search.setValue(query); void find(query); }
+    },
+  };
 }
