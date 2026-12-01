@@ -1,6 +1,6 @@
 <div class="page-wrap docs-overview<%= it.frameworkIndex ? ' frameworks-overview' : '' %>"><header class="page-hero"><div class="page-hero__text">
   <% if (it.frameworkIndex) { %><h1 id="frameworks">Frameworks</h1><p><%= it.intro %> Without one, use the <a class="text-link" href="/develop/factory/">factories</a> or the <a class="text-link" href="/develop/web-components/">web components</a>.</p>
-  <% } else if (it.stylesIndex) { %><h1>Styles</h1><p>Color roles, type, shapes and density as CSS custom properties, and what each stylesheet holds.</p>
+  <% } else if (it.stylesIndex) { %><h1>Styles</h1><p>Color roles, type, shapes and density as CSS custom properties.</p>
   <% } else { %><h1>Develop</h1><p>How <code>material</code> is built, and how to use it in your framework. Each component's API is on its Develop tab.</p><% } %>
 </div><div class="page-hero__art" aria-hidden="true" data-shape="<%= it.stylesIndex ? 'pebbles' : 'dunes' %>"></div></header>
 <div class="page-hero-body"><% it.groups.forEach(group => { %><section class="docs-group"><h2<% if (it.frameworkIndex) { %> class="sr-only"<% } %>><%= group.label %></h2><div class="docs-grid"><% group.items.forEach(item => { %><%~ it.docCard(item) %><% }); %></div></section><% }); %></div>
