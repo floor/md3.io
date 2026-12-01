@@ -48,10 +48,11 @@ function markup(spec: DocsFigure, framework: Framework | 'ssr'): string {
 }
 export function docsFigureCode(spec: DocsFigure): Record<Framework,string> {
   const styles=diagramCss;
+  const literal=(text:string)=>'`'+text.replaceAll('\\','\\\\').replaceAll('`','\\`').replaceAll('${','\\${')+'`';
   const html=`<style>${styles}</style>\n${markup(spec,'html')}\n<script type="module">\nimport 'material/styles/base-elements';\nimport 'material/elements/css/card';\nimport { defineCard } from 'material/elements';\ndefineCard();\n</script>\n`;
-  const vanilla=`import 'material/styles/base-elements';\nimport 'material/elements/css/card';\nimport { defineCard } from 'material/elements';\n\ndefineCard();\nconst figure = document.createElement('div');\nfigure.innerHTML = ${JSON.stringify(`<style>${styles}</style>${markup(spec,'vanilla')}`)};\ndocument.body.append(figure);\n`;
-  const react=`import 'material/styles/base-elements';\nimport { Card } from 'material/react';\n\nexport function Example() {\n  return <><style>{${JSON.stringify(styles)}}</style>${markup(spec,'react')}</>;\n}\n`;
-  const solid=`import 'material/styles/base-elements';\nimport { Card } from 'material/solid';\n\nexport function Example() {\n  return <><style>{${JSON.stringify(styles)}}</style>${markup(spec,'solid')}</>;\n}\n`;
+  const vanilla=`import 'material/styles/base-elements';\nimport 'material/elements/css/card';\nimport { defineCard } from 'material/elements';\n\ndefineCard();\nconst figure = document.createElement('div');\nfigure.innerHTML = ${literal(`<style>${styles}</style>\n${markup(spec,'vanilla').replaceAll('><','>\n<')}`)};\ndocument.body.append(figure);\n`;
+  const react=`import 'material/styles/base-elements';\nimport { Card } from 'material/react';\n\nconst styles = ${literal(styles)};\n\nexport function Example() {\n  return <><style>{styles}</style>${markup(spec,'react')}</>;\n}\n`;
+  const solid=`import 'material/styles/base-elements';\nimport { Card } from 'material/solid';\n\nconst styles = ${literal(styles)};\n\nexport function Example() {\n  return <><style>{styles}</style>${markup(spec,'solid')}</>;\n}\n`;
   const vue=`<script setup>\nimport 'material/styles/base-elements';\nimport { Card as MCard } from 'material/vue';\n</script>\n<template>\n${markup(spec,'vue')}\n</template>\n<style>\n${styles}\n</style>\n`;
   const svelteCss=styles.replace(/^([^@\s][^{\n]*?)\s*\{/gm,(_,selectors:string)=>selectors.split(',').map(s=>`:global(${s.trim()})`).join(', ')+' {').replace(/(\{\s*)(\.docs-[^{]+)\{/g,(_,open,selector)=>open+`:global(${selector.trim()}) {`);
   const svelte=`<script>\nimport 'material/styles/base-elements';\nimport { Card } from 'material/svelte';\n</script>\n${markup(spec,'svelte')}\n<style>\n${svelteCss}\n</style>\n`;
