@@ -54,6 +54,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.dataset.siteTheme), theme);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page fits viewport');
+      for (const link of await page.locator('.page-nav__link').all()) assert(await link.evaluate(node => node.querySelector('.page-nav__title')!.getBoundingClientRect().top >= node.querySelector('.page-nav__label')!.getBoundingClientRect().bottom - 1), 'pager title sits below its label');
       if (captures) await captureRegion(page, page.locator('.start-header'), `${width}-${theme}-${mode}-header`);
       for (const section of getStartedSections) {
         const region = page.locator(`section[aria-labelledby="${section.id}"]`);

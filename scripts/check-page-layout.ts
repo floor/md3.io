@@ -1,3 +1,4 @@
+import { components } from '../src/shared/components';
 import assert from 'node:assert/strict';
 import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -122,7 +123,7 @@ async function checkRouteFrame(page: Page, entry: RouteCase) {
     const frame = await loadedFrame(target);
     const button = frame.getByRole('button', { name: 'Button', exact: true });
     await button.click();
-    await page.getByRole('status').filter({ hasText: 'Button clicked' }).waitFor();
+    await page.getByRole('status').filter({ hasText: `${components.button.name} clicked` }).waitFor();
     await page.evaluate(() => scrollTo(0, 0));
   }
   const preview = page.locator('#styles-preview');
