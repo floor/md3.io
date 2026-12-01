@@ -6,11 +6,13 @@ import { escapeHTML } from './content';
 
 function stage(slug: string, marks: 'focus' | 'targets', figures: AccessibilityFigure[]): string {
   const spec = accessibilitySpec(slug)!;
-  const values = figures.map(({ name, dir, set, start, measure, passive }, index) => {
+  const values = figures.map(({ name, dir, set, stops, start, measure, passive }, index) => {
     const value = { ...spec.figure, content: { ...spec.figure.content!, ...set } };
     const markup = valueFigure(slug, value, `a11y-${slug}-${marks}-${index + 1}`);
     const surface = passive ? `<div class="marks__surface" inert aria-hidden="true">${markup}</div>` : markup;
-    return `<figure class="property-value marks__value"${dir ? ` dir="${dir}"` : ''}${start ? ` data-marks-start="${escapeHTML(start)}"` : ''}${measure ? ` data-marks-measure="${escapeHTML(measure)}"` : ''}>${surface}<figcaption dir="ltr">${escapeHTML(name)}</figcaption></figure>`;
+    const focus = marks === 'focus';
+    const scene = focus ? `<div class="marks__scene">${surface}</div>` : surface;
+    return `<figure class="property-value marks__value"${focus ? ` style="--focus-stops:${stops}"` : ''}${dir ? ` dir="${dir}"` : ''}${start ? ` data-marks-start="${escapeHTML(start)}"` : ''}${measure ? ` data-marks-measure="${escapeHTML(measure)}"` : ''}>${scene}<figcaption dir="ltr">${escapeHTML(name)}</figcaption></figure>`;
   });
   return `<div class="catalog-visual catalog-visual--${slug} property-stage marks" data-marks="${marks}">${values.join('')}</div>`;
 }
