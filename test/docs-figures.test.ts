@@ -27,6 +27,11 @@ describe('named Docs figures',()=>{
    else{expect(html).not.toContain('docs-figures');expect(html).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);}
   }
  });
+ test('existing Docs framework controls survive the figure pass',async()=>{
+  const html=await(await handleRequest(new Request('http://localhost/docs/frameworks/'))).text();
+  expect(html).toContain('framework-chips-row playground--material docs-frameworks');
+  expect(html).not.toContain('docs-figures');
+ });
  test('unknown names fail visibly rather than silently dropping a figure',()=>{
   expect(()=>withDocsFigures('architecture','<!-- figure: missing -->')).toThrow('Unknown Docs figure');
   expect(docsFigures('../architecture')).toEqual({});
