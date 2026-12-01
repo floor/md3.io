@@ -51,8 +51,8 @@
 .search-overlay .search-overlay__place {
     width: min(640px, 100% - 32px);
     margin: 12dvh auto 0;
-    /* Half material's scrim: 16% of it, not 32% (the owner, 2026-12-01). */
-    --mtrl-sys-color-scrim: color-mix(in srgb, var(--search-scrim) 50%, transparent);
+    /* 64% of material's scrim, which is at 32%: about 20% (the owner, 2026-12-01). */
+    --mtrl-sys-color-scrim: color-mix(in srgb, var(--search-scrim) 64%, transparent);
 }
 
 .search-overlay__status {
