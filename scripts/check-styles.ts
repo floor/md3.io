@@ -599,7 +599,8 @@ try {
       && geometry.cardFits && geometry.fabFits, `${label}: sample geometry ${JSON.stringify(geometry)}`);
   };
   await page.setViewportSize({ width: 600, height: 900 });
-  await page.goto(`${base}/styles/`);
+  // The published /styles/ is the index. The docked preview stayed on the workbench.
+  await page.goto(`${base}/styles/workbench/`);
   await previewToggle.click();
   await comparePreview.check();
   await stylesPreview.getByRole('radio', { name: 'Base', exact: true }).check();
