@@ -6,8 +6,12 @@ import { resolve } from 'node:path';
 import { chromium, firefox, webkit, type Locator, type Page } from 'playwright';
 import { handleRequest } from '../server';
 import { accessibilityProblems, accessibilitySpec, type AccessibilityState } from '../src/server/accessibility';
+import { auditFocus, focusFigure, focusGeometry } from './focus-markers';
 
-const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
+const focusOnly = process.argv.includes('--focus-markers');
+const captureFocus = process.argv.includes('--capture-focus');
+const server = Bun.serve({ port: Number(process.env.CHECK_ACCESSIBILITY_PORT || 0), hostname: '127.0.0.1', fetch: handleRequest });
+const base = new URL(process.env.CHECK_ACCESSIBILITY_URL || server.url);
 const engines = process.argv.includes('--all') ? [chromium, firefox, webkit] : [chromium];
 const asked = process.argv.slice(2).filter(argument => !argument.startsWith('--'));
 const slugs = readdirSync(resolve(import.meta.dir, '../data/accessibility')).map(name => name.replace(/\.json$/, '')).filter(slug => !asked.length || asked.includes(slug));
@@ -46,14 +50,24 @@ try {
     const key = (name: string) => engine === webkit ? name.replace(/(^|\+)Tab$/, '$1Alt+Tab') : name;
     const check = async (slug: string) => {
       const spec = accessibilitySpec(slug)!;
+      if (focusOnly && !spec.focus?.figures.length) return;
       const element = spec.element ?? `m-${slug}`;
       const at = (what: string) => `${engine.name()} ${slug}: ${what}`;
       const context = await browser.newContext({ viewport: DESKTOP, reducedMotion: 'reduce' });
       const page = await context.newPage();
       page.on('pageerror', error => failures.push(at(error.message)));
+      if (focusOnly) {
+        try {
+          await auditFocus(page, base, slug, spec.focus!.figures, captureFocus, (width, mode, issues) => {
+            for (const issue of issues) console.log(`focus ${slug} ${width}px ${mode}: ${issue}`);
+            expect(issues.length === 0, at(`${width}px ${mode} focus markers: ${issues.join(' | ')}`));
+          });
+        } finally { await context.close(); }
+        return;
+      }
       const open = async () => {
         const ready = async () => {
-          await page.goto(`${server.url}components/${slug}/accessibility/`);
+          await page.goto(new URL(`components/${slug}/accessibility/`, base).href);
           await page.locator(`${FIGURE} .playground[data-playground-fitted]`).waitFor();
         };
         // A slow load is not the page's fault: once more.
@@ -178,9 +192,8 @@ try {
           expect(ring === `solid ${width} ${offset}`, at(`the ring is ${ring}, not solid ${width} ${offset}`));
         }
         if (spec.focus.figures.length) {
-          const figure = page.locator('[data-marks="focus"]');
-          await figure.scrollIntoViewIfNeeded();
-          await figure.locator('.marks__number').first().waitFor();
+          const figure = await focusFigure(page, spec.focus.figures);
+          for (const problem of await focusGeometry(figure)) expect(false, at(problem));
           for (const [index, { name, stops, start, passive }] of spec.focus.figures.entries()) {
             const value = figure.locator('.marks__value').nth(index);
             const numbers = (await figure.locator(`.marks__number[data-marks-value="${index}"]`).allTextContents()).join();
@@ -342,7 +355,7 @@ try {
         if (process.argv.includes('--all')) console.log(`${engine.name()} ${slug}: ${failures.filter(failure => failure.startsWith(`${engine.name()} ${slug}: `)).map(failure => failure.split("\n")[0]).join(" | ") || "pass"}`);
       }
     };
-    await Promise.all(Array.from({ length: process.argv.includes('--all') ? 3 : 1 }, worker));
+    await Promise.all(Array.from({ length: process.argv.includes('--all') || focusOnly && process.env.CI ? 3 : 1 }, worker));
     await browser.close();
   }
 } finally {
