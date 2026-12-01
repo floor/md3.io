@@ -16,6 +16,7 @@ export function setAppearance(next: Partial<Appearance>): void {
   root.dataset.siteTheme = choice.theme;
   root.dataset.themeColor = choice.color; root.dataset.themeStyle = choice.style; root.dataset.themeContrast = choice.contrast;
   root.dataset.themeMode = root.dataset.previewMode = mode;
+  root.style.colorScheme = mode;
   try {
     const saved = JSON.parse(localStorage.getItem(APPEARANCE_KEY) || '{}') || {};
     localStorage.setItem(APPEARANCE_KEY, JSON.stringify({ ...saved, ...choice, mode }));
