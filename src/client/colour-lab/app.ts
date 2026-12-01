@@ -61,7 +61,7 @@ export function createColourLab(root: HTMLElement): { destroy: () => void } {
     contrast.setAttribute('aria-valuetext', signed + ', ' + preset.toLowerCase() + ' contrast');
     for (const input of root.querySelectorAll<HTMLInputElement>('input[name="lab-contrast-preset"]')) input.checked = Number(input.value) === state.contrast;
     for (const input of root.querySelectorAll<HTMLInputElement>('input[name="lab-mode"]')) input.checked = input.value === state.mode;
-    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-seed]')) button.setAttribute('aria-pressed', String(button.dataset.seed?.toLowerCase() === state.seed));
+    for (const button of root.querySelectorAll<HTMLButtonElement>('.lab-seed')) button.setAttribute('aria-pressed', String(button.dataset.seed?.toLowerCase() === state.seed));
     const hct = Hct.fromInt(0xff000000 + Number.parseInt(state.seed.slice(1), 16));
     sourceNote.value = 'H ' + hct.hue.toFixed(0) + ' · C ' + hct.chroma.toFixed(0) + ' · T ' + hct.tone.toFixed(0);
     const variantName = LAB_VARIANTS.find(([value]) => value === state.variant)![1];
@@ -111,7 +111,7 @@ export function createColourLab(root: HTMLElement): { destroy: () => void } {
     }
   });
   listen(picker, 'input', () => setSeed(picker.value));
-  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-seed]')) listen(button, 'click', () => setSeed(button.dataset.seed!.toLowerCase()));
+  for (const button of root.querySelectorAll<HTMLButtonElement>('.lab-seed')) listen(button, 'click', () => setSeed(button.dataset.seed!.toLowerCase()));
   listen(variant, 'change', () => { state.variant = variant.value as LabState['variant']; schedule(); });
   for (const input of root.querySelectorAll<HTMLInputElement>('input[name="lab-mode"]')) listen(input, 'change', () => { state.mode = input.value === 'dark' ? 'dark' : 'light'; schedule(); });
   for (const input of root.querySelectorAll<HTMLInputElement>('input[name="lab-contrast-preset"]')) listen(input, 'change', () => { state.contrast = Number(input.value); schedule(); });

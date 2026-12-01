@@ -126,14 +126,15 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
       }, anchor);
       // The landings are smooth scrolls of about two seconds, so a fixed sleep reads
       // them mid-glide and the two readings differ by the animation's phase. Wait
-      // instead until the glide has started and the position has held for ten frames.
+      // instead until the glide has started and the position has held for ten frames, or, when the
+      // glide is already over, until the position has held for two seconds' worth of frames.
       const scrollSettled = () => page.waitForFunction(() => new Promise<boolean>(resolve => {
         let last = scrollY, still = 0, moved = false;
         const frame = () => {
           const now = scrollY;
-          if (now !== last) { moved = true; still = 0; } else if (moved) still += 1;
+          if (now !== last) { moved = true; still = 0; } else still += 1;
           last = now;
-          if (moved && still >= 10) return resolve(true);
+          if (still >= (moved ? 10 : 120)) return resolve(true);
           requestAnimationFrame(frame);
         };
         requestAnimationFrame(frame);

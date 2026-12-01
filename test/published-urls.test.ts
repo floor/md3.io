@@ -13,6 +13,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
+import { isHiddenPath } from '../src/shared/visibility';
 import { sitemapPages } from '../src/server/seo';
 
 const urls = readFileSync(resolve(import.meta.dir, '../data/published-urls.txt'), 'utf8')
@@ -47,6 +48,13 @@ describe('published URLs', () => {
     ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);
     for (const path of ['/docs/missing/', '/docs/constructor/', '/docs/components/constructor/', '/docs/frameworks/missing/']) expect((await at(path)).status, path).toBe(404);
   }, 30_000);
+
+  test('a link to a section of a public Styles page stays a link', async () => {
+    expect(isHiddenPath('/styles/theming/#dark-mode')).toBe(false);
+    expect(isHiddenPath('/styles/theming/?x=1#dark-mode')).toBe(false);
+    expect(isHiddenPath('/styles/color/#primary')).toBe(true);
+    expect(await (await handleRequest(new Request('http://localhost/develop/tailwind/'))).text()).toContain('href="/styles/theming/#dark-mode"');
+  });
 
   test('every sitemap path is in the list', () => {
     const listed = new Set(urls);

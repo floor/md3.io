@@ -31,7 +31,7 @@ try {
   const button = preview.getByRole('button', { name: 'Button', exact: true });
   await button.waitFor();
   await button.click();
-  await page.getByRole('status').filter({ hasText: 'Button clicked' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Buttons clicked' }).waitFor();
   await page.screenshot({ animations: 'disabled', path: `${output}/button-desktop.png`, fullPage: true });
 
   const originalButton = await button.elementHandle();

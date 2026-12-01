@@ -25,4 +25,7 @@ export const isStylesPath = (path: string): boolean => path.startsWith('/styles/
 export const isSpecsPath = (path: string): boolean => path.startsWith('/specs/') || /^\/components\/[a-z-]+\/specs\/$/.test(path);
 export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-]+\/playground\/$/.test(path);
 /** A page of a hidden section: served, never linked, not indexed. */
-export const isHiddenPath = (path: string): boolean => (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path));
+export const isHiddenPath = (href: string): boolean => {
+  const path = href.replace(/[?#].*$/, '');
+  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path));
+};
