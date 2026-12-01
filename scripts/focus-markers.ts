@@ -1,0 +1,92 @@
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import type { Locator, Page } from 'playwright';
+import type { AccessibilityFigure } from '../src/server/accessibility';
+
+const FOCUS = '[data-marks="focus"]';
+const MARK = '.marks__number';
+
+export async function focusFigure(page: Page, figures: readonly AccessibilityFigure[]): Promise<Locator> {
+  const stage = page.locator(FOCUS);
+  await stage.scrollIntoViewIfNeeded();
+  await page.waitForFunction(({ selector, count }) => document.querySelectorAll(selector).length === count,
+    { selector: `${FOCUS} ${MARK}`, count: figures.reduce((total, figure) => total + figure.stops, 0) });
+  return stage;
+}
+
+export async function focusGeometry(stage: Locator): Promise<string[]> {
+  return stage.evaluate(element => {
+    const figures = [...element.querySelectorAll<HTMLElement>('.marks__value')];
+    const markers = [...element.querySelectorAll<HTMLElement>('.marks__number')];
+    const boxOf = (node: Element) => node.getBoundingClientRect();
+    const visibleBox = (box: DOMRect) => box.width > 0 && box.height > 0;
+    const overlap = (a: DOMRect, b: DOMRect) =>
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5
+      && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+    const obstacles: { box: DOMRect; name: string }[] = [];
+    const controls = 'button, a[href], input, select, textarea, [role="button"], [role="checkbox"], [role="combobox"], [role="menuitem"], [role="option"], [role="radio"], [role="slider"], [role="spinbutton"], [role="switch"], [role="tab"], [role="textbox"]';
+    const visit = (node: Node) => {
+      if (node instanceof Element) {
+        if (node.matches('.marks__layer, svg, style, script, template, [hidden]')) return;
+        const style = getComputedStyle(node);
+        if (style.display === 'none' || style.visibility !== 'visible' || style.opacity === '0') return;
+        if (node.matches(controls)) {
+          const box = boxOf(node);
+          if (visibleBox(box)) obstacles.push({ box, name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName });
+        }
+        const slotted = node instanceof HTMLSlotElement ? node.assignedNodes({ flatten: true }) : [];
+        const children = slotted.length ? slotted : (node.shadowRoot ?? node).childNodes;
+        for (const child of children) visit(child);
+      } else if (node instanceof Text && node.data.trim()) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const box of range.getClientRects()) if (visibleBox(box)) obstacles.push({ box, name: node.data.trim() });
+      }
+    };
+    for (const figure of figures) visit(figure);
+
+    const messages: string[] = [];
+    const geometry = markers.map(marker => ({ marker, box: boxOf(marker) }));
+    const rows = new Map<number, number>();
+    for (const [index, { marker, box }] of geometry.entries()) {
+      const figure = figures[Number(marker.dataset.marksValue)];
+      if (!figure) { messages.push('marker has no figure'); continue; }
+      const variant = figure.querySelector('figcaption')?.textContent?.trim() ?? '';
+      const name = `${variant} #${marker.textContent}`;
+      const covered = [...new Set(obstacles.filter(item => overlap(box, item.box)).map(item => item.name))];
+      if (covered.length) messages.push(`${name} overlaps content: ${covered.map(text => JSON.stringify(text.slice(0, 60))).join(', ')}`);
+      if (geometry.slice(index + 1).some(other => overlap(box, other.box))) messages.push(`${name} overlaps another marker`);
+
+      const children = [...figure.children].filter(child => !child.matches('figcaption, .marks__layer'));
+      const top = Math.min(...children.map(boxOf).filter(visibleBox).map(rect => rect.top));
+      if (box.bottom > top - 1) messages.push(`${name} is below the space above its component`);
+      const frame = boxOf(figure);
+      const row = Math.round(frame.top);
+      const established = rows.get(row);
+      if (established !== undefined && Math.abs(established - box.top) > 1) messages.push(`${name} does not share the row's marker line`);
+      rows.set(row, box.top);
+      if (box.top < boxOf(element).top || box.left < frame.left - 0.5 || box.right > frame.right + 0.5) messages.push(`${name} falls outside its figure's marker space`);
+    }
+    return messages;
+  });
+}
+
+export async function auditFocus(
+  page: Page, base: URL, slug: string, figures: readonly AccessibilityFigure[], capture: boolean,
+  report: (width: number, mode: string, issues: string[]) => void,
+): Promise<void> {
+  const output = resolve(import.meta.dir, '../analysis/browser/focus-markers');
+  if (capture) await mkdir(output, { recursive: true });
+  const url = new URL(`components/${slug}/accessibility/`, base);
+  for (const width of [1440, 390]) for (const mode of ['light', 'dark'] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: mode });
+    await page.goto(url.href);
+    await page.evaluate(() => document.fonts.ready);
+    const stage = await focusFigure(page, figures);
+    // Let lazy controls draw and the focus layer follow their final boxes.
+    await page.waitForTimeout(300);
+    report(width, mode, await focusGeometry(stage));
+    if (capture) await stage.screenshot({ path: `${output}/${slug}-${width}-${mode}.png`, animations: 'disabled' });
+  }
+}
