@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { chromium, type Locator, type Page } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { handleRequest } from '../server';
 import { getStartedSections } from '../src/server/get-started';
@@ -9,6 +9,18 @@ await mkdir(output, { recursive: true });
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const browser = await chromium.launch();
 const captures = process.argv.includes('--captures');
+// Viewport slices preserve the actual rail and sticky picture geometry. A tall locator screenshot
+// temporarily enlarges the viewport, which changes this responsive layout while taking the shot.
+async function captureRegion(page: Page, region: Locator, name: string) {
+  const bounds = await region.evaluate(node => ({ top: node.getBoundingClientRect().top + scrollY, height: node.getBoundingClientRect().height }));
+  const step = page.viewportSize()!.height - 160;
+  for (let offset = 0, index = 0; offset < bounds.height; offset += step, index++) {
+    await page.evaluate(top => scrollTo(0, Math.max(0, top - 72)), bounds.top + offset);
+    await page.mouse.move(page.viewportSize()!.width - 2, 0);
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${output}/${name}${index ? `-${index + 1}` : ''}.png` });
+  }
+}
 let checked = 0;
 try {
   for (const width of [1440, 900, 390]) for (const theme of ['baseline', 'monochrome']) for (const mode of ['light', 'dark']) {
@@ -42,7 +54,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.dataset.siteTheme), theme);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page fits viewport');
-      if (captures) await page.locator('.start-header').screenshot({ path: `${output}/${width}-${theme}-${mode}-header.png` });
+      if (captures) await captureRegion(page, page.locator('.start-header'), `${width}-${theme}-${mode}-header`);
       for (const section of getStartedSections) {
         const region = page.locator(`section[aria-labelledby="${section.id}"]`);
         assert(await region.locator('.start-intro').evaluate(node => node.getBoundingClientRect().height <= parseFloat(getComputedStyle(node).lineHeight) * 2 + 1), `${width}: ${section.id} introduction fits two lines`);
@@ -53,8 +65,21 @@ try {
         assert.equal(await picture.evaluate(node => getComputedStyle(node).position), width >= 900 ? 'sticky' : 'relative');
         assert.equal(await region.locator('.start-card a[href]').count(), section.cards.length);
         assert.equal(await region.locator('.start-card').evaluateAll(cards => cards.every(card => card.querySelectorAll('a[href],button,[tabindex="0"]').length === 1)), true, 'one native control per card');
+        for (const card of await region.locator('.start-card').all()) {
+          await card.evaluate(node => {
+            const marker = document.createElement('button'); marker.id = 'before-start-card'; marker.textContent = 'Before card'; marker.style.position = 'fixed';
+            node.before(marker); marker.focus();
+          });
+          await page.keyboard.press('Tab');
+          assert(await card.locator('a').evaluate(link => document.activeElement === link), 'Tab enters each card at its link');
+          await page.keyboard.press('Tab');
+          assert(await card.evaluate(node => !node.contains(document.activeElement)), 'the next Tab leaves the card');
+          await page.locator('#before-start-card').evaluate(node => node.remove());
+        }
+        await page.locator('#content').focus();
         await region.scrollIntoViewIfNeeded();
-        if (captures) await region.screenshot({ path: `${output}/${width}-${theme}-${mode}-${section.id}.png` });
+        assert(await text.evaluate(node => node.getBoundingClientRect().left >= 0), 'section text stays inside the viewport');
+        if (captures) await captureRegion(page, region, `${width}-${theme}-${mode}-${section.id}`);
       }
       await page.emulateMedia({ reducedMotion: 'reduce' });
       assert.equal(await page.locator('.start-section__picture').first().evaluate(node => getComputedStyle(node).position), 'relative', 'reduced motion removes sticky picture changes');
