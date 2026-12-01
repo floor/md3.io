@@ -53,7 +53,7 @@ describe('site search', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
   test('the Styles pages are found by what they list', () => {
-    if (!stylesPublic) { expect(searchSite('typography').some(result => result.section === 'Styles')).toBe(false); return; }
+    if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/'))).toBe(false); return; }
     expect(searchSite('typography')[0]).toMatchObject({ section: 'Styles', url: '/styles/typography/' });
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
   });

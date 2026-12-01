@@ -36,17 +36,18 @@ export type FrameworkGuide = typeof frameworkGuides[number];
 export const frameworkGuideHref = (guide: FrameworkGuide) => `${frameworksPath}${guide.route}/`;
 const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
 
-const START = ['why-material', 'getting-started', 'upgrading'];
+const START = ['why-material', 'getting-started'];
+/** The guides under Styles, at their own addresses. */
+const STYLES = ['theming', 'stylesheets'];
 
 /** Reading order for every Develop drawer and the pager. */
 const DEVELOP = [
-  { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: frameworkGuides.map(guide => guide.slug) },
-  'server-rendering',
-  { name: 'Styling', id: 'styling', slugs: ['theming', 'stylesheets'] },
-  { name: 'Scaffold', id: 'scaffold', overview: 'scaffold', slugs: ['markup'] },
-  { name: 'How it works', id: 'how-it-works', slugs: ['architecture', 'events-and-overlays', 'bundle-size'] },
+  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup', 'bundle-size'] },
+  { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
+  { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
+  'upgrading',
 ] as const;
-const GUIDES = [...START, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
+const GUIDES = [...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
 const names: Record<string, string> = { frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'getting-started': 'Getting started', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
@@ -144,16 +145,15 @@ const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) :
 export const developDrawer = [developOverview, ...developMenu];
 export const developOrder = [developOverview, ...developMenu.flatMap(item =>
   'items' in item ? [...item.overview ? [item.overview] : [], ...item.items] : [item])];
-/** Develop's overview links to the Frameworks index; that page holds the framework cards. */
-export const developOverviewGroups = developMenu.reduce<{ label: string; items: ReturnType<typeof entry>[] }[]>((groups, item) => {
-  if ('id' in item && item.id === 'how-it-works') groups.push({ label: item.name, items: [] });
-  groups.at(-1)!.items.push(...'items' in item ? item.id === 'frameworks' ? [item.overview!] : [...item.overview ? [item.overview] : [], ...item.items] : [item]);
-  return groups;
-}, [{ label: 'Build', items: [] }]);
+/** Develop's overview: a group per parent; Frameworks' own page holds the six ways. */
+export const developOverviewGroups = developMenu.map(item => 'items' in item
+  ? { label: item.name, items: [...item.overview ? [item.overview] : [], ...item.items] } : { label: item.name, items: [item] });
+export const stylesGuides = STYLES.map(entry);
+export const isStylesGuide = (path: string) => stylesGuides.some(guide => guide.href === path);
 export const guideGroups = [
   { label: 'Get started', items: START.map(entry) },
-  ...developOverviewGroups.map(group => ({ ...group, items: group.items.flatMap(item =>
-    item.href === frameworksPath ? [item, ...frameworkCards] : [item]) })),
+  ...developOverviewGroups,
+  { label: 'Styles', items: stylesGuides },
 ];
 export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */

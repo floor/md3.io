@@ -15,12 +15,12 @@ const output = resolve(import.meta.dir, '../analysis/browser/site-navigation');
 await mkdir(output, { recursive: true });
 const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-const destinations = ['Get started', 'Develop', ...(stylesPublic ? ['Styles'] : []), 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
+const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/docs/frameworks/${name}/`);
-const developLinks = ['/docs/', '/docs/frameworks/', ...frameworkPaths, '/docs/server-rendering/', '/docs/theming/', '/docs/stylesheets/',
-  '/docs/scaffold/', '/docs/markup/', '/docs/architecture/', '/docs/events-and-overlays/', '/docs/bundle-size/'];
-const developParents = ['Frameworks', 'Styling', 'Scaffold', 'How it works'];
+const developLinks = ['/docs/', '/docs/architecture/', '/docs/frameworks/factory/', '/docs/frameworks/web-components/', '/docs/server-rendering/', '/docs/events-and-overlays/', '/docs/markup/', '/docs/bundle-size/',
+  '/docs/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/docs/frameworks/${name}/`), '/docs/scaffold/', '/docs/upgrading/'];
+const developParents = ['Architecture', 'Frameworks', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
 
@@ -195,7 +195,7 @@ try {
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
     { label: 'Develop', path: '/docs/frameworks/', hrefs: developLinks },
-    ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
+    { label: 'Styles', path: '/docs/theming/', hrefs: ['/styles/', '/docs/theming/', '/docs/stylesheets/'] },
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -240,7 +240,7 @@ try {
     await page.getByRole('heading', { level: 1, name: 'Get started', exact: true }).waitFor();
     assert.equal(await page.locator('#section-index').count(), 0, `Get started has no index at ${width}px`);
     assert.equal(await page.getByRole('navigation', { name: 'Get started links', exact: true }).count(), 0);
-    for (const path of ['/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/']) {
+    for (const path of ['/docs/why-material/', '/docs/getting-started/']) {
       await goto(path);
       assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
       await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();

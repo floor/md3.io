@@ -6,7 +6,7 @@ import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
-import { root, componentName, docHref, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, docHref, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
@@ -150,16 +150,17 @@ const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, hr
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
-  const isDocs = path.startsWith('/docs');
+  const isStylesDoc = isStylesGuide(path);
+  const isDocs = path.startsWith('/docs') && !isStylesDoc;
   const isStart = path === GET_STARTED_HREF || START_GUIDES.some(slug => path === `/docs/${slug}/`);
-  const isStyles = path.startsWith('/styles/');
+  const isStyles = path.startsWith('/styles/') || isStylesDoc;
   const isHome = path === '/';
   const isCatalog = template === 'catalog';
   const isComponentDetail = template === 'component' || template === 'component-tab';
   const isComponents = isCatalog || isComponentDetail;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
-  const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? stylesDrawer : [];
+  const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
   const guide = frameworkGuides.find(item => frameworkGuideHref(item) === path);
   const guideSlug = guide?.slug ?? /^\/docs\/([a-z-]+)\/$/.exec(path)?.[1];
   const pager = status !== 200 ? ''
@@ -173,13 +174,13 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), back: isStart ? { href: '/get-started/', name: 'Get started' } : isStyles ? { href: '/styles/', name: 'Styles' } : { href: '/docs/', name: 'Develop' }, groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
-  const css: StylesheetBundle = template === 'get-started' ? 'get-started' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
+  const css: StylesheetBundle = template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section).map(jsonForScript) : [];
   return html(eta.render('base', {
@@ -197,8 +198,11 @@ function page(path: string, title: string, description: string, template: string
   }), status);
 }
 const styleDescription = (href: string) => stylePages.find(entry => entry.href === href)!.description;
-const stylesItems = stylePages.map(({ name, href }) => ({ name, href }));
-const stylesDrawer = [{ name: 'Styles' }, ...stylesItems];
+const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...(stylesPublic ? stylePages.map(({ name, href }) => ({ name, href })) : [])];
+const stylesDrawer = stylesItems;
+// A hidden page lists its siblings, for review; nothing public links to them.
+const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => ({ name, href }))];
+const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: stylePages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
 // Get started has an overview; its three introductory guides retain their addresses.
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
@@ -326,7 +330,7 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
 const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
   { label: 'Get started', href: startHref, icon: 'apps' },
   { label: 'Develop', href: '/docs/', icon: 'code' },
-  ...(stylesPublic ? [{ label: 'Styles', href: '/styles/', icon: 'palette' }] : []),
+  { label: 'Styles', href: '/styles/', icon: 'palette' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
 ];
@@ -353,7 +357,7 @@ function railSections(): string {
   if (railSectionsJson) return railSectionsJson;
   const sections: Record<string, { label: string; rows: string }> = {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
-    ...(stylesPublic ? { '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) } } : {}),
+    '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) },
     '/docs/': { label: 'Develop links', rows: drawerItems(developDrawer) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
@@ -372,7 +376,7 @@ const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }
 const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
 const readingOrder: PagerItem[] = [
   ...developOrder.map(item => ({ ...item, section: 'Develop' })),
-  ...(stylesPublic ? stylesItems.map(item => ({ ...item, section: 'Styles' })) : []),
+  ...stylesItems.map(item => ({ ...item, section: 'Styles' })),
 ];
 
 // material's light-DOM stylesheets for a set of components, dependencies first: each
@@ -519,7 +523,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   // The Showcase (formerly Examples) was removed (the owner, 2026-11-30); its addresses go to the components.
   else if (/^\/(showcase|examples)\/([a-z-]+\/)?(frame\/[a-z]+\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/' } });
   else if (path === '/styles/frame/') response = internalHtml(eta.render('styles-frame', { themes, themeSheets, appearanceBoot: themeBootScript(), styles: styleClosure(STYLES_FRAME_COMPONENTS) }));
-  else if (path === '/styles/') response = page(path, 'Styles — material', styleDescription('/styles/'), 'styles-overview', { stylePages, comingStyles, themeBase });
+  else if (path === '/styles/') response = page(path, 'Styles — material', 'Theming and stylesheets of the material library: color roles, type, shapes, density and what each sheet holds.', 'docs', { docCard, stylesIndex: true });
+  else if (path === '/styles/workbench/') response = page(path, 'Styles — material', styleDescription('/styles/workbench/'), 'styles-overview', { stylePages, comingStyles, themeBase });
   else if (path === '/styles/themes/') {
     const linked = url.searchParams.get('theme');
     response = page(path, 'Themes — material', styleDescription('/styles/themes/'), 'styles-themes', { themes: builtInThemes, roles: THEME_ROLES, selected: linked ? resolveTheme(linked).theme : 'baseline', mtrlVersion, themeBase });
@@ -564,7 +569,7 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/docs/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: frameworks, theming, server rendering and how the material library works.', 'docs', { docCard });
+  else if (path === '/docs/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
   else if (path === '/docs/components/components/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/docs/architecture/' } });
   else if (path === '/docs/components/segmented-button/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `/components/button-group/develop/${url.search}` } });
   else if (path === '/components/textfield/' || path === '/preview/textfield/' || path === '/docs/components/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${movedDoc(path.replace('textfield', 'text-field'))}${url.search}` } });

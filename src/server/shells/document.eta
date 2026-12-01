@@ -1,5 +1,5 @@
 <div class="page-wrap"><% if (it.heading) { %><header class="page-hero"><div class="page-hero__text"><%~ it.heading %><p><%= it.headline %></p></div><div class="page-hero__art" aria-hidden="true" data-shape="petals"></div></header><% } %><div class="document-layout"><article class="md">
-  <% if (it.frameworkParent) { %><nav class="doc-toolbar" aria-label="Breadcrumb"><a href="/docs/">Develop</a><span aria-hidden="true">/</span><a href="<%= it.frameworkParent %>">Frameworks</a></nav>
-  <% } else { %><div class="doc-toolbar"><a href="<%= it.isStart ? '/get-started/' : '/docs/' %>"><%~ it.icon('arrow_back') %> <%= it.isStart ? 'Get started' : 'Develop' %></a><% if (it.playground) { %><a href="<%= it.playground %>">Open playground <%~ it.icon('arrow_outward') %></a><% } %></div><% } %>
+  <% if (it.frameworkParent) { %><nav class="doc-toolbar" aria-label="Breadcrumb"><a href="/docs/">Develop</a><span aria-hidden="true">/</span><a href="<%= /\/(factory|web-components)\/$/.test(it.path) ? '/docs/architecture/' : it.frameworkParent %>"><%= /\/(factory|web-components)\/$/.test(it.path) ? 'Architecture' : 'Frameworks' %></a></nav>
+  <% } else { %><div class="doc-toolbar"><a href="<%= it.back.href %>"><%~ it.icon('arrow_back') %> <%= it.back.name %></a><% if (it.playground) { %><a href="<%= it.playground %>">Open playground <%~ it.icon('arrow_outward') %></a><% } %></div><% } %>
   <%~ it.html %>
 </article><%~ it.onThisPage %></div><% if (it.pager) { %><div class="doc-pager"><%~ it.pager %></div><% } %></div>

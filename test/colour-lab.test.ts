@@ -32,7 +32,7 @@ describe('Colour Lab', () => {
     // A hidden Styles section (src/shared/visibility.ts) is served but neither in the sitemap nor in search.
     expect(await (await handleRequest(new Request('http://localhost/sitemap.xml'))).text()).toContain(stylesPublic ? 'https://md3.io/styles/color-lab/' : '<urlset');
     expect(searchSite('sourceColorFromImage').some(item => item.url === '/styles/color-lab/')).toBe(stylesPublic);
-    const overview = await (await handleRequest(new Request('http://localhost/styles/'))).text();
+    const overview = await (await handleRequest(new Request('http://localhost/styles/workbench/'))).text();
     expect(overview).toContain('Open Colour Lab');
   });
   test('validates complete hex input, leaving unfinished input unusable', () => {

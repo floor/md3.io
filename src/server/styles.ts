@@ -1,6 +1,6 @@
 // The Styles section's pages: the sidebar, the routes and the search index read this list.
 export const stylePages = [
-  { href: '/styles/', name: 'Overview', title: 'Styles', description: 'Shape your own Material: tune the material library’s tokens, watch real components follow, and export one theme.' },
+  { href: '/styles/workbench/', name: 'Workbench', title: 'Styles', description: 'Shape your own Material: tune the material library’s tokens, watch real components follow, and export one theme.' },
   { href: '/styles/themes/', name: 'Themes', title: 'Themes', description: 'Six source colors, nine styles and three contrast levels: explore light and dark schemes and the tonal palettes they come from.' },
   { href: '/styles/color/', name: 'Color', title: 'Color', description: 'Every color role of the material library in each theme, light and dark, with its CSS variable and contrast.' },
   { href: '/styles/color-lab/', name: 'Colour Lab', title: 'Colour Lab', description: 'Explore runtime colour with a seed or an image, seven variants, light and dark modes, live components, and copyable colour tokens.' },

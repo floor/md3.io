@@ -21,7 +21,7 @@ const output = resolve(import.meta.dir, '../analysis/browser');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const PAGES = ['/styles/', '/styles/color/', '/styles/typography/', '/styles/shape/'];
+const PAGES = ['/styles/workbench/', '/styles/color/', '/styles/typography/', '/styles/shape/'];
 /** Polls until `read` returns `want` (storage writes are throttled, corners transition). */
 async function until<T>(read: () => Promise<T>, want: T, message: string) {
   let got: T | undefined;

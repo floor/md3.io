@@ -10,13 +10,13 @@ import { stylesPublic } from '../src/shared/visibility';
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
 describe('Styles pages', () => {
-  for (const [path, heading] of [['/styles/', 'Styles'], ['/styles/color/', 'Color'], ['/styles/typography/', 'Typography'], ['/styles/shape/', 'Shape']] as const) {
+  for (const [path, heading] of [['/styles/workbench/', 'Styles'], ['/styles/color/', 'Color'], ['/styles/typography/', 'Typography'], ['/styles/shape/', 'Shape']] as const) {
     test(`${path} renders with Styles active in the nav and the sidebar`, async () => {
       const response = await get(path);
       expect(response.status).toBe(200);
       const html = await response.text();
       expect(html).toContain(`<h1>${heading}</h1>`);
-      if (stylesPublic) expect(html).toContain(`<a class="site-nav-link" href="/styles/" aria-current="${path === '/styles/' ? 'page' : 'location'}">`);
+      if (stylesPublic) expect(html).toContain(`<a class="site-nav-link" href="/styles/" aria-current="location">`);
       else expect(html).toContain('<meta name="robots" content="noindex" />');
       expect(html).toMatch(new RegExp(`<a(?=[^>]*part="item")(?=[^>]*href="${path}")(?=[^>]*aria-current="page")[^>]*>`));
       expect(html).toMatch(/\/dist\/css\/styles\.[a-f0-9]{10}\.css/);
@@ -33,7 +33,7 @@ describe('Styles pages', () => {
     });
   }
   test('the overview lists the coming pages as disabled cards, and Shape as a page', async () => {
-    const html = await (await get('/styles/')).text();
+    const html = await (await get('/styles/workbench/')).text();
     for (const name of ['Elevation', 'Motion', 'States', 'Icons']) expect(html).toContain(`<h3>${name}</h3>`);
     expect(html.match(/aria-disabled="true"/g)?.length).toBe(4);
     expect(html).toContain('<a class="styles-card ui-card ui-card--interactive" href="/styles/shape/">');
