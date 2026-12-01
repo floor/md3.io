@@ -82,7 +82,7 @@ async function checkTargets(page: Page, label: string) {
   const selector = [
     'button', 'summary', 'select', 'textarea', 'input:not([type="hidden"])',
     '.header__logo', '.site-nav-link', '.mtrl-drawer__item', '.doc-toc a', '.site-footer__links a',
-    '.component-card h3 a', 'a.styles-card', 'a.doc-card', '.hero__actions a.mtrl-button', '.page-nav__link', '.not-found > a',
+    '.component-card h3 a', 'a.styles-card', 'a.doc-card', '.hero__actions a.mtrl-button', '.hero__start a.mtrl-button', '.page-nav__link', '.not-found > a',
     '.page-heading__top a', '.doc-toolbar a', '.catalog-note a', '.lab-api-link', '.lab-upload', '.search-dialog__result',
     '[part~="container"].mtrl-slider__container',
   ].join(', ');

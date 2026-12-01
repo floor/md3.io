@@ -1,8 +1,7 @@
+<%/* The pages' own header, as https://m3.material.io/ opens (the owner's captures, 2026-12-01). */%>
+<div class="page-wrap docs-overview home-header"><header class="page-hero"><div class="page-hero__text"><span class="eyebrow">THE MATERIAL COMPONENT LIBRARY</span><h1 id="hero-title">Material Design.<br><span class="hero__accent">Made for the web.</span></h1><p class="hero__tagline">Expressive components. Your framework.<br>A little TypeScript, a lot of possibility.</p><div class="hero__start"><a class="mtrl-button mtrl-button--filled mtrl-button--m mtrl-button--round" href="/docs/getting-started/"><span class="mtrl-button__text">Get started</span></a></div></div><div class="page-hero__art" aria-hidden="true" data-shape="blobs"></div></header></div>
 <div class="landing">
-  <section class="hero" aria-labelledby="hero-title">
-    <span class="eyebrow">THE MATERIAL COMPONENT LIBRARY</span>
-    <h1 class="hero__name" id="hero-title">Material Design.<br><span class="hero__accent">Made for the web.</span></h1>
-    <p class="hero__tagline">Expressive components. Your framework.<br>A little TypeScript, a lot of possibility.</p>
+  <section class="hero" aria-label="Install">
     <%/* material's buttons, as links: the same classes and parts as an m-button's own <button>
      (material/styles/button.css), so they stay links that open in a new tab and work
      without scripts. */%>
