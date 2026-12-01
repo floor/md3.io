@@ -28,7 +28,7 @@
 /* ─── Overlay ────────────────────────────────────────────────────── */
 
 /* A modal <dialog> over the page: the top layer, an inert page, and Escape for free.
-   material's Search inside draws the bar, the view and the scrim. */
+   material's Search inside draws the bar and the view. */
 .search-overlay {
     position: fixed;
     inset: 0;
@@ -40,19 +40,18 @@
     border: none;
     padding: 0;
     background: transparent;
-    --search-scrim: var(--mtrl-sys-color-scrim, #000);
 }
 
+/* The scrim at 64% (the owner, 2026-12-01), over the whole modal: material's own, at 32%, stands aside. */
 .search-overlay::backdrop {
-    background: transparent;
+    background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 64%, transparent);
 }
 
 /* Where the bar stands; under 600px the view takes the whole window. */
 .search-overlay .search-overlay__place {
     width: min(640px, 100% - 32px);
     margin: 12dvh auto 0;
-    /* 64% of material's scrim, which is at 32%: about 20% (the owner, 2026-12-01). */
-    --mtrl-sys-color-scrim: color-mix(in srgb, var(--search-scrim) 64%, transparent);
+    --mtrl-sys-color-scrim: transparent;
 }
 
 .search-overlay__status {
