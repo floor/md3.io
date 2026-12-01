@@ -164,6 +164,8 @@ const inspect = (page: Page) => page.evaluate(() => {
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
+  // The colors below are Baseline's: the site opens in Monochrome (2026-11-30), so the style is chosen first.
+  await context.addInitScript(() => { if (!localStorage.getItem('md3-preview-appearance')) localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: 'baseline' })); });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const errors: string[] = [];

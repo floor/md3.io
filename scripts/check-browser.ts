@@ -250,14 +250,17 @@ try {
     await loadingPage.waitForFunction(() => getComputedStyle(document.querySelector('#preview')!).colorScheme === 'dark');
     const background = await loadingPage.locator('#preview').evaluate(element => getComputedStyle(element).backgroundColor);
     // The loading backdrop is the chosen theme's surface (ocean, dark, here), not a fixed colour.
-    const surface = await loadingPage.evaluate(() => {
+    const role = (name: string) => loadingPage.evaluate(name => {
       const probe = document.createElement('span');
-      probe.style.color = 'var(--mtrl-sys-color-surface)';
+      probe.style.color = `var(--mtrl-sys-color-${name})`;
       document.body.append(probe);
       const color = getComputedStyle(probe).color;
       probe.remove();
       return color;
-    });
+    }, name);
+    const surface = await role('surface');
+    // The preview's own page is the theme's surface-container-low.
+    const preview = await role('surface-container-low');
     assert(background === surface, `The empty iframe has a light loading background (${background} vs the theme surface ${surface})`);
     releaseDocument();
     const loadingFrame = loadingPage.frameLocator('#preview');
@@ -267,7 +270,7 @@ try {
     await loadingPage.waitForFunction(surface => {
       const doc = document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument;
       return doc?.body && getComputedStyle(doc.body).backgroundColor === surface;
-    }, surface);
+    }, preview);
     await loadingFrame.locator('html').evaluate(root => {
       const modes: string[] = [];
       (window as any).__previewModes = modes;
@@ -314,12 +317,14 @@ try {
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'light', 'The site mode and the preview mode moved apart');
   await page.evaluate(() => localStorage.setItem('md3-preview-appearance', '{invalid json'));
   await page.reload();
-  await assertAppearance('baseline', 'light');
+  await assertAppearance('monochrome', 'light');
 
   await page.goto(`${base}components/button/develop/`);
   await page.locator('.component-hero h1').waitFor();
   await page.screenshot({ animations: 'disabled', path: `${output}/docs-desktop.png`, fullPage: false });
-  const tocHref = await page.locator('.doc-toc a').first().getAttribute('href');
+  // The first entry is the page itself, at its own address; the next ones are its sections.
+  assert(await page.locator('.doc-toc a').first().getAttribute('href') === '/components/button/develop/', 'The contents do not start with the page');
+  const tocHref = await page.locator('.doc-toc a').nth(1).getAttribute('href');
   assert(tocHref && await page.locator(tocHref).count() === 1, 'TOC target is missing');
 
   // Each served CSS bundle can override the shared shell. Check computed styles
@@ -328,7 +333,7 @@ try {
     { name: 'home', path: '' },
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
-    { name: 'docs', path: 'docs/frameworks/' },
+    { name: 'docs', path: 'develop/frameworks/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },
@@ -419,7 +424,7 @@ try {
   await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/develop/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}docs/frameworks/react/`);
+  await page.goto(`${base}develop/frameworks/react/`);
   const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();
