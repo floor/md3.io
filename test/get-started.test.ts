@@ -13,6 +13,7 @@ describe('Get started without a drawer', () => {
     expect(page).not.toContain('id="section-index"');
     expect(page).not.toContain('Get started links');
     expect(page.match(/class="start-section"/g)?.length).toBe(5);
+    expect(page.match(/class="start-card__badge"/g)?.length).toBe(page.match(/class="doc-card start-card"/g)?.length);
     expect(page.match(/class="page-hero__waves"/g)?.length).toBe(6);
     expect(page.match(/class="doc-card start-card"/g)?.length).toBe(5 + getStartedSections.reduce((n, section) => n + section.cards.length, 0));
     for (const section of getStartedSections) for (const card of section.cards) {

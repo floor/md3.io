@@ -3,6 +3,7 @@ import { chromium, type Locator, type Page } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { handleRequest } from '../server';
 import { getStartedSections } from '../src/server/get-started';
+import { contrastRatio } from '../src/shared/color';
 
 const output = 'analysis/get-started/captures';
 await mkdir(output, { recursive: true });
@@ -90,6 +91,39 @@ try {
       assert.equal(errors.length, 0, errors.join('\n'));
       checked++;
     } finally { ready.resolve(); await context.close(); }
+  }
+  for (const theme of ['baseline', 'content', 'monochrome']) for (const mode of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await context.addInitScript(({ theme, mode }) => { localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme, mode })); localStorage.setItem('md3-site-mode', mode); }, { theme, mode });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${server.url}get-started/`);
+      await page.evaluate(() => document.fonts.ready);
+      const card = page.locator('.start-card').first();
+      let hovered: unknown;
+      for (const state of ['rest', 'hover', 'focus']) {
+        await page.locator('#content').focus();
+        await page.mouse.move(1438, 0);
+        if (state === 'hover') await card.hover();
+        if (state === 'focus') { await page.locator('#content').focus(); await page.keyboard.press('Tab'); assert(await card.locator('a').evaluate(link => document.activeElement === link), 'keyboard focuses the card link'); }
+        await page.waitForTimeout(1000);
+        const colors = await card.evaluate(host => {
+          const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d')!;
+          const hex = (color: string) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = color; ctx.fillRect(0, 0, 1, 1); return '#' + [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n.toString(16).padStart(2, '0')).join(''); };
+          const root = host.shadowRoot!.querySelector('[part~="card"]')!;
+          return { background: hex(getComputedStyle(root).backgroundColor), title: hex(getComputedStyle(host.querySelector('h3 a')!).color), text: hex(getComputedStyle(host.querySelector('p')!).color), shape: hex(getComputedStyle(host.querySelector('.start-card__shape path')!).fill), icon: hex(getComputedStyle(host.querySelector('.start-card__icon')!).color), transition: getComputedStyle(root).transitionDuration };
+        });
+        if (state === 'hover') hovered = colors;
+        if (state === 'focus') assert.deepEqual(colors, hovered, 'keyboard focus matches hover');
+        const ratios = { title: contrastRatio(colors.title, colors.background)!, text: contrastRatio(colors.text, colors.background)!, icon: contrastRatio(colors.icon, colors.shape)! };
+        assert(ratios.title >= 4.5 && ratios.text >= 4.5 && ratios.icon >= 3, `${theme} ${mode} ${state}: contrast ${JSON.stringify(ratios)}`);
+        assert(colors.transition.split(',').every(t => parseFloat(t) === .25), 'card transition is 250ms');
+        console.log('Card contrast ' + JSON.stringify({ theme, mode, state, ...colors, ratios }));
+        if (captures) await card.screenshot({ path: `${output}/card-${theme}-${mode}-${state}.png` });
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      assert.equal(await card.evaluate(host => getComputedStyle(host.shadowRoot!.querySelector('[part~="card"]')!).transitionDuration), '0s', 'no card transition under reduced motion');
+    } finally { await context.close(); }
   }
   const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
   const page = await plain.newPage();
