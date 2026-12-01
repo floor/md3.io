@@ -1,0 +1,115 @@
+const DIAMETER = 24;
+const STEP = 32;
+let maskSequence = 0;
+
+/** The text and controls a leader must leave clear, including slotted content. */
+function protectedRects(scene: HTMLElement, controls: string): DOMRect[] {
+  const boxes: DOMRect[] = [];
+  const visit = (node: Node) => {
+    if (node instanceof Element) {
+      if (node.matches('svg, style, script, template, [hidden]')) return;
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility !== 'visible' || style.opacity === '0') return;
+      if (node.matches(controls)) boxes.push(node.getBoundingClientRect());
+      const assigned = node instanceof HTMLSlotElement ? node.assignedNodes({ flatten: true }) : [];
+      for (const child of assigned.length ? assigned : (node.shadowRoot ?? node).childNodes) visit(child);
+    } else if (node instanceof Text && node.data.trim()) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      boxes.push(...range.getClientRects());
+    }
+  };
+  visit(scene);
+  return boxes.filter(box => box.width > 0 && box.height > 0);
+}
+
+/** Keep the label centred over its stop where possible, and spread crowded stops in visual order. */
+function centres(targets: readonly { x: number; index: number }[], width: number, rtl: boolean): number[] {
+  const ordered = [...targets].sort((a, b) => a.x - b.x || (rtl ? b.index - a.index : a.index - b.index));
+  const points: number[] = [];
+  let previous = DIAMETER / 2 - STEP;
+  for (const [at, { x, index }] of ordered.entries()) {
+    const right = width - DIAMETER / 2 - (ordered.length - at - 1) * STEP;
+    previous = Math.max(previous + STEP, Math.min(x, right));
+    points[index] = previous;
+  }
+  return points;
+}
+
+export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) => HTMLElement[], controls: string): () => void {
+  const figures = [...visual.querySelectorAll<HTMLElement>('.marks__value')].map((figure, index) => {
+    const scene = figure.querySelector<HTMLElement>('.marks__scene')!;
+    const layer = document.createElement('div');
+    layer.className = 'marks__layer';
+    layer.setAttribute('aria-hidden', 'true');
+    figure.append(layer);
+    return { figure, scene, layer, index, mask: `marks-ink-${++maskSequence}` };
+  });
+
+  const place = () => {
+    for (const { figure, scene, layer, index, mask } of figures) {
+      const stops = stopsOf(figure);
+      const count = String(stops.length);
+      if (figure.style.getPropertyValue('--focus-stops') !== count) figure.style.setProperty('--focus-stops', count);
+      const protectedBoxes = protectedRects(scene, controls);
+      const bounds = stops.map(stop => stop.getBoundingClientRect());
+      const sceneTop = scene.getBoundingClientRect().top;
+      const frame = figure.getBoundingClientRect();
+      const { clientWidth: width, clientHeight: height } = figure;
+      if (!frame.width || !frame.height) continue;
+      // DOM rectangles include zoom; the layer and its CSS positions use the figure's own units.
+      const unitX = width / frame.width;
+      const unitY = height / frame.height;
+      const localX = (x: number) => (x - frame.left) * unitX;
+      const localY = (y: number) => (y - frame.top) * unitY;
+      const firstInk = Math.min(sceneTop, ...protectedBoxes.map(box => box.top), ...bounds.map(box => box.top));
+      const overhang = Math.ceil((sceneTop - firstInk) * unitY);
+      if (parseFloat(figure.style.getPropertyValue('--focus-overhang') || '0') !== overhang) {
+        figure.style.setProperty('--focus-overhang', `${overhang}px`);
+        // Re-read positions on the next resize after making room for the scene.
+        continue;
+      }
+
+      const targets = bounds.map((box, index) => ({ x: localX(box.left + box.width / 2), y: localY(box.top), index }));
+      const points = centres(targets, width, getComputedStyle(figure).direction === 'rtl');
+      const leaders = targets.flatMap(({ x, y }, at) => {
+        const centre = points[at]!;
+        if (Math.abs(centre - x) <= 0.5 && y <= localY(firstInk) + 1) return [];
+        const bend = Math.max(DIAMETER, y - 4);
+        return [`M${centre},${DIAMETER} V${bend} H${x} V${y}`];
+      });
+      const keepClear = protectedBoxes.map(box =>
+        `<rect x="${localX(box.left) - 1}" y="${localY(box.top) - 1}" width="${box.width * unitX + 2}" height="${box.height * unitY + 2}" fill="black"/>`).join('');
+      // Leaders may cross the component's surface. Mask its text and controls so their ink stays clear.
+      const lines = leaders.length
+        ? `<svg class="marks__leaders" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><mask id="${mask}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="white"/>${keepClear}</mask><path mask="url(#${mask})" d="${leaders.join(' ')}"/></svg>`
+        : '';
+      layer.innerHTML = lines + points.map((left, at) =>
+        `<span class="property-number marks__number" data-marks-value="${index}" style="left:${left}px">${at + 1}</span>`).join('');
+    }
+  };
+
+  let visible = false;
+  let frame = 0;
+  const schedule = () => {
+    if (!visible || frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; place(); });
+  };
+  const view = new IntersectionObserver(([entry]) => {
+    visible = entry!.isIntersecting;
+    schedule();
+  });
+  view.observe(visual);
+  const resize = new ResizeObserver(schedule);
+  for (const { figure, scene } of figures) { resize.observe(figure); resize.observe(scene); }
+  document.fonts.addEventListener('loadingdone', schedule);
+  window.addEventListener('resize', schedule);
+  return () => {
+    view.disconnect();
+    resize.disconnect();
+    document.fonts.removeEventListener('loadingdone', schedule);
+    window.removeEventListener('resize', schedule);
+    cancelAnimationFrame(frame);
+    for (const { layer } of figures) layer.remove();
+  };
+}
