@@ -904,7 +904,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual:is([data-accessibility-figure] *, .marks) { --mtrl-sys-color-primary-container: inherit; --mtrl-sys-color-secondary-container: inherit; --mtrl-sys-color-tertiary-container: inherit; }
 /* An Accessibility page's figures (catalog/marks.ts): what Tab stops at, numbered, and what can be pressed, outlined. */
 .catalog-visual.property-stage.marks { gap: 48px 72px; padding-block: 56px 32px; align-items: flex-end; justify-content: center; }
-.catalog-visual.property-stage[data-marks="focus"] { padding-block-start: 28px; align-items: flex-start; }
+.catalog-visual.property-stage[data-marks="focus"] { padding-block-start: 28px; align-items: flex-start; justify-content: safe center; }
 [data-marks="focus"] .marks__value {
   position: relative; min-inline-size: max(0px, calc(var(--focus-stops) * 32px - 8px));
   padding-block-start: calc(36px + var(--focus-overhang, 0px));

@@ -47,6 +47,11 @@ export async function focusGeometry(stage: Locator): Promise<string[]> {
 
     const messages: string[] = [];
     const geometry = markers.map(marker => ({ marker, box: boxOf(marker) }));
+    const stage = boxOf(element);
+    const scrollScale = stage.width / element.clientWidth;
+    const left = stage.left - element.scrollLeft * scrollScale;
+    const right = left + element.scrollWidth * scrollScale;
+    const scrolls = ['auto', 'scroll'].includes(getComputedStyle(element).overflowX);
     const rows = new Map<number, number>();
     for (const [index, { marker, box }] of geometry.entries()) {
       const figure = figures[Number(marker.dataset.marksValue)];
@@ -65,7 +70,8 @@ export async function focusGeometry(stage: Locator): Promise<string[]> {
       const established = rows.get(row);
       if (established !== undefined && Math.abs(established - box.top) > 1) messages.push(`${name} does not share the row's marker line`);
       rows.set(row, box.top);
-      if (box.top < boxOf(element).top || box.left < frame.left - 0.5 || box.right > frame.right + 0.5) messages.push(`${name} falls outside its figure's marker space`);
+      if (box.top < stage.top || box.left < frame.left - 0.5 || box.right > frame.right + 0.5) messages.push(`${name} falls outside its figure's marker space`);
+      if (scrolls && (box.left < left - 1 || box.right > right + 1)) messages.push(`${name} cannot be reached by scrolling its stage`);
     }
     return messages;
   });
@@ -90,11 +96,20 @@ export async function auditFocus(
     // Let lazy controls draw and the focus layer follow their final boxes.
     await page.waitForTimeout(300);
     report(width, zoom === 1 ? mode : `${mode}, 200% zoom`, await focusGeometry(stage));
-    if (capture) await stage.screenshot({
-      path: `${output}/${slug}-${width}-${mode}.png`,
-      animations: 'disabled',
-      // The crop shows the whole figure, including when a sticky tab bar would sit in front of it.
-      style: '.header, .navigation-tabs, #site-primary-bar { visibility: hidden !important; }',
-    });
+    if (capture) {
+      const screenshot = (suffix = '') => stage.screenshot({
+        path: `${output}/${slug}-${width}-${mode}${suffix}.png`,
+        animations: 'disabled',
+        // The crop shows the whole figure, including when a sticky tab bar would sit in front of it.
+        style: '.header, .navigation-tabs, #site-primary-bar { visibility: hidden !important; }',
+      });
+      await screenshot();
+      const scrolled = await stage.evaluate(element => {
+        const start = element.scrollLeft;
+        element.scrollLeft = element.scrollWidth;
+        return element.scrollLeft > start;
+      });
+      if (scrolled) await screenshot('-end');
+    }
   }
 }
