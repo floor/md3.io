@@ -326,21 +326,28 @@ try {
       const familyStyle = await itemStyle(family);
       for (const prop of ['height', 'padding', 'radius'] as const) assert.equal(familyStyle[prop], selectedStyle[prop], `family ${prop}`);
 
-      // The reference drawer is the catalog's live Drawer card on the overview.
+      // Compare with a real material drawer in the page's stock theme, outside the
+      // catalog tile's deliberately different container colours and scaled scene.
       await themedPage.goto(url('/components/'));
       await themedPage.locator(`html[data-theme="${resolveTheme(theme).theme}"][data-theme-mode="${mode}"]`).waitFor();
       const materialDrawer = themedPage.locator('.catalog-visual md3-catalog-drawer');
       await materialDrawer.scrollIntoViewIfNeeded();
       await themedPage.locator('.catalog-visual md3-catalog-drawer:defined').waitFor();
       await materialDrawer.evaluate(node => {
-        node.setAttribute('dense', '');
-        // The card draws its scene smaller: measure the drawer at its own size.
-        const parentZoom = (node.parentElement as (HTMLElement & { currentCSSZoom: number }) | null)?.currentCSSZoom ?? 1;
-        (node as HTMLElement).style.zoom = String(1 / parentZoom);
+        const box = document.createElement('div');
+        box.style.cssText = 'position:fixed;left:-10000px;top:0;width:280px';
+        box.inert = true;
+        const reference = node.cloneNode(true) as HTMLElement;
+        reference.id = 'stock-drawer-reference';
+        reference.setAttribute('dense', '');
+        reference.style.zoom = '1';
+        box.append(reference);
+        document.body.append(box);
       });
-      const reference = materialDrawer.locator('.mtrl-drawer__item--active');
-      await themedPage.waitForFunction(() => document.querySelector('.catalog-visual md3-catalog-drawer')?.shadowRoot
+      const reference = themedPage.locator('#stock-drawer-reference .mtrl-drawer__item--active');
+      await themedPage.waitForFunction(() => document.getElementById('stock-drawer-reference')?.shadowRoot
         ?.querySelector('.mtrl-drawer__item--active')?.getBoundingClientRect().height === 36);
+      await themedPage.evaluate(() => document.fonts.ready);
       const { fontFamily, ...listStyle } = selectedStyle;
       const { fontFamily: materialFont, ...drawerStyle } = await itemStyle(reference);
       assert.match(fontFamily, /Google Sans/);
