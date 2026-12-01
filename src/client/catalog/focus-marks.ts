@@ -1,5 +1,7 @@
 const DIAMETER = 24;
 const STEP = 32;
+const SCENE_INSET = 36;
+const CLEARANCE = 6;
 let maskSequence = 0;
 
 /** The text and controls a leader must leave clear, including slotted content. */
@@ -51,24 +53,30 @@ export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) =
       const stops = stopsOf(figure);
       const count = String(stops.length);
       if (figure.style.getPropertyValue('--focus-stops') !== count) figure.style.setProperty('--focus-stops', count);
-      const protectedBoxes = protectedRects(scene, controls);
-      const bounds = stops.map(stop => stop.getBoundingClientRect());
-      const sceneTop = scene.getBoundingClientRect().top;
-      const frame = figure.getBoundingClientRect();
+      if (!stops.length) { layer.replaceChildren(); continue; }
+      const measure = () => {
+        const protectedBoxes = protectedRects(scene, controls);
+        const bounds = stops.map(stop => stop.getBoundingClientRect());
+        const sceneTop = scene.getBoundingClientRect().top;
+        const firstInk = Math.min(sceneTop, ...protectedBoxes.map(box => box.top), ...bounds.map(box => box.top));
+        return { protectedBoxes, bounds, frame: figure.getBoundingClientRect(), sceneTop, firstInk };
+      };
+      let geometry = measure();
+      if (!geometry.frame.width || !geometry.frame.height) continue;
+      const spill = Math.ceil((geometry.sceneTop - geometry.firstInk) * figure.clientHeight / geometry.frame.height);
+      const overhang = Math.max(0, spill - (SCENE_INSET - DIAMETER - CLEARANCE));
+      if (parseFloat(figure.style.getPropertyValue('--focus-overhang') || '0') !== overhang) {
+        figure.style.setProperty('--focus-overhang', `${overhang}px`);
+        geometry = measure();
+      }
+
+      const { protectedBoxes, bounds, frame, firstInk } = geometry;
       const { clientWidth: width, clientHeight: height } = figure;
-      if (!frame.width || !frame.height) continue;
       // DOM rectangles include zoom; the layer and its CSS positions use the figure's own units.
       const unitX = width / frame.width;
       const unitY = height / frame.height;
       const localX = (x: number) => (x - frame.left) * unitX;
       const localY = (y: number) => (y - frame.top) * unitY;
-      const firstInk = Math.min(sceneTop, ...protectedBoxes.map(box => box.top), ...bounds.map(box => box.top));
-      const overhang = Math.ceil((sceneTop - firstInk) * unitY);
-      if (parseFloat(figure.style.getPropertyValue('--focus-overhang') || '0') !== overhang) {
-        figure.style.setProperty('--focus-overhang', `${overhang}px`);
-        // Re-read positions on the next resize after making room for the scene.
-        continue;
-      }
 
       const targets = bounds.map((box, index) => ({ x: localX(box.left + box.width / 2), y: localY(box.top), index }));
       const points = centres(targets, width, getComputedStyle(figure).direction === 'rtl');

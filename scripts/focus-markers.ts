@@ -90,6 +90,11 @@ export async function auditFocus(
     // Let lazy controls draw and the focus layer follow their final boxes.
     await page.waitForTimeout(300);
     report(width, zoom === 1 ? mode : `${mode}, 200% zoom`, await focusGeometry(stage));
-    if (capture) await stage.screenshot({ path: `${output}/${slug}-${width}-${mode}.png`, animations: 'disabled' });
+    if (capture) await stage.screenshot({
+      path: `${output}/${slug}-${width}-${mode}.png`,
+      animations: 'disabled',
+      // The crop shows the whole figure, including when a sticky tab bar would sit in front of it.
+      style: '.header, .navigation-tabs, #site-primary-bar { visibility: hidden !important; }',
+    });
   }
 }
