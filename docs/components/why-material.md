@@ -2,7 +2,7 @@
 created: 2026-11-05
 updated: 2026-11-09
 status: published
-description: Material 3 and Expressive coverage, measured bundle sizes, browser and server support, release history, and alternatives for the web.
+description: Material 3 and Expressive coverage, measured bundle sizes, browser and server support, and release history.
 ---
 
 # Why material
@@ -95,8 +95,9 @@ describes the shared implementation and binding contracts.
 For SSR, `renderElement` from **`material/ssr`** emits **Declarative Shadow DOM**, and the
 framework bridges are `material/ssr/react`, `material/ssr/vue`, `material/ssr/svelte` and
 `material/ssr/solid`. They render the same element roots on the server and hydrate in the
-browser. **SSR targets Node and Bun; worker and edge runtimes are unsupported.** Plain factories
-need a browser DOM; use the server entry for server output.
+browser. SSR supports Node and Bun. Workers can use the renderer and all four bridges through the
+`workerd` and `worker` export conditions. See the [server rendering guide](server-rendering.md#runtimes)
+for runtime setup. Plain factories need a browser DOM. Use the server entry for server output.
 
 The [SSR contract](https://github.com/floor/material/blob/v3.16.17/README.md#server-rendering)
 describes inline styles for a styled first paint and link mode for smaller HTML. Link mode can
