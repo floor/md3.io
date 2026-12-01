@@ -22,6 +22,10 @@ const fixedRoutes = [
   // A component's Overview tab (its scenarios) and its Playground tab (the playground).
   ['component-detail', '/components/button/'],
   ['component-playground', '/components/button/playground/', '#preview'],
+  ['get-started', '/get-started/'],
+  ['why-material', '/docs/why-material/'],
+  ['getting-started', '/docs/getting-started/'],
+  ['upgrading', '/docs/upgrading/'],
   ['documentation', '/docs/'],
   ['guide', '/docs/frameworks/'],
   ['api-reference', '/components/button/develop/'],
@@ -181,7 +185,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
     ...stylePages.map(({ href }) => ({ name: href.replace(/^\/|\/$/g, '').replaceAll('/', '-'), path: href })),
   ];
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-  const destinations = ['/docs/getting-started/', '/docs/', ...(stylesPublic ? ['/styles/'] : []), '/components/', ...(addonsPublic ? ['/addons/'] : [])];
+  const destinations = ['/get-started/', '/docs/', ...(stylesPublic ? ['/styles/'] : []), '/components/', ...(addonsPublic ? ['/addons/'] : [])];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {

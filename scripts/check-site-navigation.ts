@@ -191,7 +191,6 @@ try {
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
     { label: 'Develop', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.filter(group => group.label !== 'Get started').flatMap(group => group.items).map(item => item.href)] },
-    { label: 'Get started', path: '/docs/why-material/', hrefs: guideGroups.find(group => group.label === 'Get started')!.items.map(item => item.href) },
     ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
@@ -214,6 +213,31 @@ try {
     await page.keyboard.press('Escape');
     await indexLinks.waitFor({ state: 'hidden' });
   }
+
+  // Get started is a page, including its three guides: no section drawer at any width.
+  for (const width of widths) {
+    await size(width);
+    await goto('/components/button/');
+    if (width >= 600 && width < 840) await showRail();
+    await nav.getByRole('link', { name: 'Get started', exact: true }).click();
+    await page.waitForURL(url('/get-started/'));
+    await page.getByRole('heading', { level: 1, name: 'Get started', exact: true }).waitFor();
+    assert.equal(await page.locator('#section-index').count(), 0, `Get started has no index at ${width}px`);
+    assert.equal(await page.getByRole('navigation', { name: 'Get started links', exact: true }).count(), 0);
+    for (const path of ['/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/']) {
+      await goto(path);
+      assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
+      await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();
+      await page.waitForURL(url('/get-started/'));
+    }
+  }
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const startPage = await desktop.newPage();
+  await startPage.goto(url('/get-started/'));
+  await startPage.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'Get started', exact: true }).hover();
+  await startPage.waitForTimeout(900);
+  assert.equal(await startPage.locator('.site-rail-drawer[data-open]').count(), 0, 'resting on Get started opens no drawer');
+  await desktop.close();
 
   if (addonsPublic) for (const width of [390, 1440]) {
     const detailCurrent = width < 600 ? 'location' : 'page';
@@ -443,7 +467,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === 'Get started' ? '/docs/getting-started/' : name === 'Develop' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Get started' ? '/get-started/' : name === 'Develop' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];

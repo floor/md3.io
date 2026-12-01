@@ -1,4 +1,4 @@
 <div class="page-wrap"><% if (it.heading) { %><header class="page-hero"><div class="page-hero__text"><%~ it.heading %><p><%= it.headline %></p></div><div class="page-hero__art" aria-hidden="true" data-shape="petals"></div></header><% } %><div class="document-layout"><article class="md">
-  <% if (!it.isStart || it.playground) { %><div class="doc-toolbar"><% if (!it.isStart) { %><a href="/docs/"><%~ it.icon('arrow_back') %> Develop</a><% } %><% if (it.playground) { %><a href="<%= it.playground %>">Open playground <%~ it.icon('arrow_outward') %></a><% } %></div><% } %>
+  <div class="doc-toolbar"><a href="<%= it.isStart ? '/get-started/' : '/docs/' %>"><%~ it.icon('arrow_back') %> <%= it.isStart ? 'Get started' : 'Develop' %></a><% if (it.playground) { %><a href="<%= it.playground %>">Open playground <%~ it.icon('arrow_outward') %></a><% } %></div>
   <%~ it.html %>
 </article><%~ it.onThisPage %></div><% if (it.pager) { %><div class="doc-pager"><%~ it.pager %></div><% } %></div>

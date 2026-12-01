@@ -1,3 +1,4 @@
+import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-started';
 // Site search: one MiniSearch index over the components, the docs and the
 // examples, built once when the server starts. GET /api/search?q= reads it.
 //
@@ -21,7 +22,7 @@ import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop'] as const;
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop', 'Get started'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -136,7 +137,7 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: 'Develop', title: index ? '' : title, heading, group,
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : 'Develop', title: index ? '' : title, heading, group,
       description: index ? '' : intro.slice(0, 200), tags: '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));
@@ -177,7 +178,8 @@ function styleDocuments(): IndexDocument[] {
 }
 
 const started = performance.now();
-const documents = [...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...docDocuments()];
+const startDocument: IndexDocument = { id: 'get-started', section: 'Get started', title: 'Get started', heading: '', group: 'Get started', description: 'Install material, choose your framework and theme the components.', tags: 'installation npm bun pnpm yarn', api: '', body: getStartedSections.map(section => `${section.title} ${section.text} ${section.cards.map(card => card.name).join(' ')}`).join(' '), url: GET_STARTED_HREF, page: GET_STARTED_HREF };
+const documents = [startDocument, ...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...docDocuments()];
 const titles = new Map(documents.filter(document => document.title).map(document => [document.page, document.title]));
 
 const index = new MiniSearch<IndexDocument>({
