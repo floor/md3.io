@@ -6,7 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 export async function checkContentsNavigation(browser: Browser, base: string, output: string) {
   const results: unknown[] = [], failures: string[] = [];
   const edgeCases: Record<string, unknown> = {};
-  const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/docs/upgrading/', '/docs/architecture/'];
+  const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/docs/upgrading/', '/docs/architecture/', '/docs/frameworks/react/'];
   const viewports = [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 1280, height: 480 }];
   const context = await browser.newContext({ reducedMotion: 'no-preference' });
   try {
@@ -115,9 +115,17 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
       const links = page.locator('.doc-toc a');
       const chosen = links.nth(await links.count() - 2);
       await chosen.click();
-      await page.waitForTimeout(1000);
+      // Capture the history position once the browser's smooth anchor scroll has landed.
+      const anchor = (await chosen.getAttribute('href'))!.slice(1);
+      await page.waitForFunction(id => {
+        const heading = document.getElementById(id)!;
+        const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+        const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+        const wanted = Math.min(max, Math.max(0, heading.getBoundingClientRect().top + scrollY - margin));
+        return Math.abs(scrollY - wanted) <= 2;
+      }, anchor);
       const prior = await page.evaluate(() => ({ hash: location.hash, y: scrollY }));
-      await links.first().focus();
+      await links.first().evaluate(link => link.focus({ preventScroll: true }));
       await page.keyboard.press('Enter');
       await page.waitForTimeout(1000);
       await page.goBack();

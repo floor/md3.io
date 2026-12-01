@@ -11,7 +11,8 @@ const browser = await chromium.launch();
 const output = resolve(import.meta.dir, '../analysis/browser/client-navigation');
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
-const paths = ['/components/button/', '/docs/frameworks/', '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const reactGuide = '/docs/frameworks/react/';
+const paths = ['/components/button/', '/docs/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
@@ -100,6 +101,8 @@ try {
         const attr = selector.startsWith('link') ? 'href' : 'content';
         assert.equal(await page.locator(selector).getAttribute(attr), await direct.locator(selector).getAttribute(attr), `${path}: ${selector}`);
       }
+      const markdown = (target: Page) => target.locator('head').evaluate(head => head.querySelector('link[rel="alternate"][type="text/markdown"]')?.getAttribute('href') ?? null);
+      assert.equal(await markdown(page), await markdown(direct), `${path}: Markdown twin`);
       assert.equal(await mainText(page), await mainText(direct), `${path}: direct and swapped main text`);
       // A server-rendered material element keeps the shadow root the server sent (a swap
       // that copies nodes drops it, and the element shows empty and unstyled).
@@ -129,30 +132,36 @@ try {
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /outlined/);
+    await page.evaluate(() => localStorage.setItem('md3-example-framework', 'vue'));
     for (const path of paths.slice(1)) {
       await go(path);
-      if (path === '/docs/frameworks/') {
-        await page.locator('.docs-frameworks m-chips').getByRole('gridcell', { name: 'React', exact: true }).click();
-        await page.waitForFunction(() => document.documentElement.dataset.framework === 'react');
+      if (path === reactGuide) {
+        assert.equal(await page.locator('#content h1').textContent(), 'React');
+        assert.equal(await page.locator('main .docs-frameworks').count(), 0);
+        assert.match((await page.locator('main .md pre').first().textContent()) ?? '', /material\/react/);
+        assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'vue');
       }
       if (path === '/styles/typography/') {
         await page.locator('#type-sample').fill('Navigation remains interactive');
         assert.equal(await page.locator('.type-sample').first().textContent(), 'Navigation remains interactive');
       }
     }
-    await go('/docs/frameworks/');
-    await page.evaluate(() => scrollTo(0, 500));
+    await go(reactGuide + '?framework=solid');
+    assert.equal(await page.locator('html').getAttribute('data-framework'), 'vue');
+    assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'vue');
+    await page.evaluate(() => scrollTo({ top: 500, behavior: 'instant' }));
     const scroll = await page.evaluate(() => scrollY);
     await go('/styles/color/');
     await page.goBack();
-    await page.waitForFunction(() => location.pathname === '/docs/frameworks/' && document.querySelector('.docs-frameworks'));
+    await page.waitForFunction(() => location.pathname === '/docs/frameworks/react/' && document.querySelector('#events'));
     await page.waitForFunction(y => Math.abs(scrollY - y) < 2, scroll);
     await page.goForward();
     await page.waitForFunction(() => location.pathname === '/styles/color/' && document.querySelector('#color-tokens'));
     // An anchor on a new page scrolls after its content exists.
-    await go('/docs/frameworks/#react-events');
-    await page.waitForFunction(() => (document.getElementById('react-events')?.getBoundingClientRect().top ?? Infinity) < 200);
+    await go(reactGuide + '#events');
+    await page.waitForFunction(() => (document.getElementById('events')?.getBoundingClientRect().top ?? Infinity) < 200);
     await go('/components/button/');
+    assert.equal(await page.locator('html').getAttribute('data-framework'), 'vue');
     const listenersBefore = await listenerCount(page);
     for (let i = 0; i < 10; i++) await go(i % 2 ? '/components/button/' : '/docs/frameworks/');
     assert.deepEqual(await listenerCount(page), listenersBefore, 'window/document listeners do not accumulate across ten visits');
@@ -237,6 +246,81 @@ try {
       await exit.unrouteAll({ behavior: 'wait' });
     }
     await exits.close();
+  }
+  // Seed the browser's HTTP cache with the old permanent redirects, then change
+  // what the same origin serves. A cache hit must still arrive at the new guide.
+  const legacyFrameworks = [
+    ['vanilla', 'vanilla', 'factory', 'listen-to-events'],
+    ['web-components', 'html', 'web-components', 'events'],
+    ['react', 'react', 'react', 'events'],
+    ['vue', 'vue', 'vue', 'events'],
+    ['svelte', 'svelte', 'svelte', 'events'],
+    ['solid', 'solid', 'solid', 'events'],
+  ] as const;
+  const aliases = new Map(legacyFrameworks.flatMap(([slug, id, route, heading]) =>
+    [`/docs/${slug}/`, `/docs/components/${slug}/`].map(path => [path, { id, route, heading }] as const)));
+  for (const modernFirst of [true, false]) {
+    const requests = new Map<string, number>();
+    let old = true;
+    const cacheSite = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch(request) {
+      const current = new URL(request.url);
+      const alias = aliases.get(current.pathname);
+      if (alias) {
+        requests.set(current.pathname, (requests.get(current.pathname) ?? 0) + 1);
+        if (old) return new Response(null, { status: 301, headers: { Location: `/docs/frameworks/?framework=${alias.id}` } });
+      }
+      if (old && current.pathname === '/docs/frameworks/') {
+        return new Response('<!doctype html><title>Previous Frameworks page</title>', {
+          headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' },
+        });
+      }
+      return handleRequest(request);
+    } });
+    const cached = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    try {
+      const page = await cached.newPage();
+      const visit = (path: string) => page.goto(new URL(path, cacheSite.url).href);
+      for (const [path, { id }] of aliases) {
+        await visit(path);
+        assert.equal(new URL(page.url()).search, `?framework=${id}`);
+      }
+      old = false;
+      await page.evaluate(() => localStorage.setItem('md3-example-framework', 'solid'));
+      for (const [path, { id, route, heading }] of aliases) {
+        const canonical = `/docs/frameworks/${route}/`;
+        const anchor = modernFirst ? heading : `${id}-${heading}`;
+        if (modernFirst) await visit(canonical);
+        await visit(path + '#' + anchor);
+        await page.waitForURL(new URL(canonical + '#' + heading, cacheSite.url).href);
+        const headingLocator = page.locator(`#content h2[id="${heading}"]`);
+        await headingLocator.waitFor();
+        await page.waitForFunction(id => {
+          const heading = document.getElementById(id)?.getBoundingClientRect();
+          return heading && heading.top >= 0 && heading.top < 200;
+        }, heading);
+        assert.equal(requests.get(path), 1, `${path}: the browser reused the old permanent redirect`);
+        assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'solid');
+        if (!modernFirst) await visit(canonical);
+      }
+      for (const [path, landing] of [
+        ['/docs/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
+        ['/docs/frameworks/?framework=react#events', reactGuide + '#events'],
+        ['/docs/frameworks/#react-events', reactGuide + '#events'],
+        ['/docs/frameworks/#events', '/docs/frameworks/solid/#events'],
+        ['/docs/frameworks/?framework=vanilla', '/docs/frameworks/factory/'],
+      ] as const) {
+        await visit(path);
+        await page.waitForURL(new URL(landing, cacheSite.url).href);
+      }
+      await visit('/docs/');
+      await page.locator('.navigation-announcement').waitFor({ state: 'attached' });
+      await page.locator('.docs-grid').getByRole('link', { name: 'Frameworks', exact: true }).click();
+      await page.locator('h1#frameworks').waitFor();
+      await page.evaluate(() => { location.hash = 'react-events'; });
+      await page.waitForURL(new URL(reactGuide + '#events', cacheSite.url).href);
+      await page.locator('#content h2#events').waitFor();
+      assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'solid');
+    } finally { await cached.close(); cacheSite.stop(true); }
   }
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const plain = await nojs.newPage();

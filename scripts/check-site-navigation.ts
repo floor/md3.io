@@ -17,6 +17,10 @@ const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
 const destinations = ['Get started', 'Develop', ...(stylesPublic ? ['Styles'] : []), 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
+const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/docs/frameworks/${name}/`);
+const developLinks = ['/docs/', '/docs/frameworks/', ...frameworkPaths, '/docs/theming/', '/docs/stylesheets/',
+  '/docs/scaffold/', '/docs/server-rendering/', '/docs/markup/', '/docs/architecture/', '/docs/events-and-overlays/', '/docs/bundle-size/'];
+const developParents = ['Frameworks', 'Styling', 'How it works'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
 
@@ -190,7 +194,7 @@ try {
 
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
-    { label: 'Develop', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.filter(group => group.label !== 'Get started').flatMap(group => group.items).map(item => item.href)] },
+    { label: 'Develop', path: '/docs/frameworks/', hrefs: developLinks },
     { label: 'Get started', path: '/docs/why-material/', hrefs: guideGroups.find(group => group.label === 'Get started')!.items.map(item => item.href) },
     ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
   ];
@@ -210,6 +214,18 @@ try {
     await indexLinks.waitFor();
     assert.deepEqual(await indexLinks.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), hrefs);
     assert.equal(await indexLinks.locator('[aria-current="page"]').getAttribute('href'), path);
+    if (label === 'Develop') {
+      assert.deepEqual(await indexLinks.locator('button[part~="item-toggle"]').evaluateAll(buttons =>
+        buttons.map(button => [button.getAttribute('aria-label'), button.getAttribute('aria-expanded')])),
+      developParents.map(name => [name, 'true']));
+      assert.equal(await indexLinks.locator('[part~="section"]').count(), 0, 'Develop has disclosure rows and no section headers');
+      const framework = indexLinks.getByRole('button', { name: 'Frameworks', exact: true });
+      await framework.click();
+      assert.equal(await framework.getAttribute('aria-expanded'), 'false');
+      await indexLinks.getByRole('link', { name: 'Factory', exact: true }).waitFor({ state: 'hidden' });
+      await framework.click();
+      await indexLinks.getByRole('link', { name: 'Factory', exact: true }).waitFor();
+    }
     if (width === 839 || width === 840) await capture(`index-${label.toLowerCase()}-${width}`);
     await page.keyboard.press('Escape');
     await indexLinks.waitFor({ state: 'hidden' });
@@ -313,6 +329,9 @@ try {
         // The card draws its scene smaller: measure the drawer at its own size.
         const parentZoom = (node.parentElement as (HTMLElement & { currentCSSZoom: number }) | null)?.currentCSSZoom ?? 1;
         (node as HTMLElement).style.zoom = String(1 / parentZoom);
+        // The catalog card tints its scene. Compare both drawers on the page's theme.
+        const role = '--mtrl-sys-color-secondary-container';
+        (node as HTMLElement).style.setProperty(role, getComputedStyle(document.documentElement).getPropertyValue(role));
       });
       const reference = materialDrawer.locator('.mtrl-drawer__item--active');
       await themedPage.waitForFunction(() => document.querySelector('.catalog-visual md3-catalog-drawer')?.shadowRoot
@@ -413,6 +432,16 @@ try {
   const staticLink = staticDrawer.getByRole('link', { name: 'Navigation rail', exact: true });
   await staticLink.click();
   await staticPage.waitForURL(url('/components/navigation-rail/'));
+  for (const width of [390, 700, 1440]) {
+    await staticPage.setViewportSize({ width, height: 900 });
+    await staticPage.goto(url('/docs/frameworks/react/'));
+    await staticPage.locator('#section-index > summary').click();
+    const docs = staticPage.getByRole('navigation', { name: 'Develop links', exact: true });
+    assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), developLinks);
+    assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/docs/frameworks/react/');
+    await docs.getByRole('link', { name: 'Svelte', exact: true }).click();
+    await staticPage.waitForURL(url('/docs/frameworks/svelte/'));
+  }
   await noScript.close();
 
   // Production pages carry a host-injected third-party script (Cloudflare Web Analytics).
@@ -511,6 +540,49 @@ try {
     assert.equal(nested, 0, `${path}: no scroller inside the drawer competes with the pane`);
   }
   await hosted.unrouteAll({ behavior: 'ignoreErrors' });
+  for (const width of [1440, 390]) for (const mode of ['light', 'dark'] as const) {
+    const profile = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: mode, reducedMotion: 'reduce' });
+    try {
+      let releaseScripts!: () => void;
+      const scripts = new Promise<void>(resolve => { releaseScripts = resolve; });
+      await profile.route('**/*.js', async route => {
+        await scripts;
+        await route.continue();
+      });
+      await profile.addInitScript(() => localStorage.setItem('md3-example-framework', 'vue'));
+      const sample = await profile.newPage();
+      const captureName = `develop-menu-${width}-${mode}`;
+      const h1 = sample.getByRole('heading', { name: 'React', level: 1, exact: true });
+      try {
+        await sample.goto(url('/docs/frameworks/react/?framework=solid'), { waitUntil: 'commit' });
+        await h1.waitFor();
+        await sample.evaluate(() => document.fonts.ready);
+        const early = await h1.boundingBox();
+        assert.ok(early, 'the dedicated guide is visible before modules run');
+        assert.equal(await sample.locator('html').getAttribute('data-framework'), 'vue');
+        assert.equal(await sample.locator('html').getAttribute('data-theme-mode'), mode);
+        assert.equal(await sample.locator('main .docs-frameworks').count(), 0);
+        assert.equal(await sample.locator('#sidebar m-drawer a[href="/docs/frameworks/react/"]').getAttribute('aria-current'), 'page');
+        await sample.screenshot({ path: `${output}/${captureName}-early.png` });
+        releaseScripts();
+        await sample.waitForLoadState('load');
+        const settled = await h1.boundingBox();
+        assert.ok(settled && Math.abs(early.x - settled.x) < 1 && Math.abs(early.y - settled.y) < 1, 'loading scripts keeps the heading in place');
+        assert.equal(await sample.evaluate(() => localStorage.getItem('md3-example-framework')), 'vue');
+        if (width === 390) await sample.getByRole('button', { name: 'Open section navigation' }).click();
+        else await sample.locator('#site-primary-rail').getByRole('link', { name: 'Develop', exact: true }).hover();
+        const docs = sample.getByRole('navigation', { name: 'Develop links', exact: true });
+        await docs.waitFor();
+        assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/docs/frameworks/react/');
+        assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), developLinks);
+        await sample.screenshot({ path: `${output}/${captureName}.png` });
+        await sample.goto(url('/docs/frameworks/'));
+        const cards = sample.locator('.docs-grid m-card');
+        assert.deepEqual(await cards.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), frameworkPaths);
+        await sample.screenshot({ path: `${output}/${captureName}-cards.png` });
+      } finally { releaseScripts(); }
+    } finally { await profile.close(); }
+  }
   await checkContentsNavigation(browser, server.url.href, output);
   await hosted.close();
   console.log(`Site navigation checks passed at ${widths.join(', ')}px, with 599/600 and 839/840 transitions. Captures: ${output}`);

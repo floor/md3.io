@@ -8,7 +8,7 @@ status: published
 
 `material/solid` has a Solid component for every `material` web component, for Solid 1 (1.8 or later) and
 SolidStart. Solid 2 is not supported yet. Each one renders its `<m-*>` element, so it looks and behaves exactly as the element
-does. This page covers only what is particular to Solid; [Getting started](../getting-started/)
+does. This page covers only what is particular to Solid; [Getting started](getting-started.md)
 has the install and the base stylesheet, and each component page has its options and events.
 
 ## Components and props
@@ -233,5 +233,5 @@ the script arrives. Import it once in `src/app.tsx`:
 import 'material/elements/preupgrade.css';
 ```
 
-[Server rendering](../server-rendering/) explains what the server sends and how the upgrade
+[Server rendering](server-rendering.md) explains what the server sends and how the upgrade
 happens, for every framework.

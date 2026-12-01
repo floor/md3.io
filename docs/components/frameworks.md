@@ -1,12 +1,12 @@
 ---
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-01
 status: published
-description: Use material in your framework: the vanilla factories, web components, React, Vue, Svelte or Solid. Pick yours with the chips above.
+description: Choose a guide for the material factories, Web Components, React, Vue, Svelte or Solid.
 ---
 
 # Frameworks
 
-The same components, in the way you build: the vanilla factories, web components, or the React, Vue, Svelte and Solid components. Pick your framework with the chips above; this page shows its guide, and the rest of the documentation follows the same choice. [Getting started](getting-started.md) covers the install and the base stylesheet.
+Choose the guide for how you build with `material`.
 
 <!-- framework-guides -->
