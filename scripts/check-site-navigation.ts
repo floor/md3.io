@@ -18,9 +18,9 @@ const url = (path: string) => new URL(path, server.url).href;
 const destinations = ['Get started', 'Develop', ...(stylesPublic ? ['Styles'] : []), 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['factory', 'web-components', 'react', 'vue', 'svelte', 'solid'].map(name => `/docs/frameworks/${name}/`);
-const developLinks = ['/docs/', '/docs/frameworks/', ...frameworkPaths, '/docs/theming/', '/docs/stylesheets/',
-  '/docs/scaffold/', '/docs/server-rendering/', '/docs/markup/', '/docs/architecture/', '/docs/events-and-overlays/', '/docs/bundle-size/'];
-const developParents = ['Frameworks', 'Styling', 'How it works'];
+const developLinks = ['/docs/', '/docs/frameworks/', ...frameworkPaths, '/docs/server-rendering/', '/docs/theming/', '/docs/stylesheets/',
+  '/docs/scaffold/', '/docs/markup/', '/docs/architecture/', '/docs/events-and-overlays/', '/docs/bundle-size/'];
+const developParents = ['Frameworks', 'Styling', 'Scaffold', 'How it works'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
 
