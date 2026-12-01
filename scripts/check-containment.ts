@@ -10,6 +10,8 @@ const output = resolve(import.meta.dir, '../analysis/browser');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
+// Each opener names one surface, independent of the catalog heading.
+const openerNames = { dialog: 'Open dialog', 'bottom-sheet': 'Open bottom sheet', 'side-sheet': 'Open side sheet' } as const;
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await context.newPage();
@@ -19,6 +21,7 @@ try {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   const frame = page.frameLocator('#preview');
+  const open = (surface: keyof typeof openerNames) => frame.getByRole('button', { name: openerNames[surface], exact: true }).click();
   // The panel's controls, by name (scripts/panel-driver.ts). The material panel has no
   // Reset: the Scenario select's Default is the way back.
   const choose = (key: string, value: string) => panel.choose(page, key, value);
@@ -153,7 +156,7 @@ try {
       await frame.getByRole('separator').waitFor();
       await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('hr')?.getAttribute('aria-orientation') === 'vertical');
     } else if (slug === 'dialog') {
-      await frame.getByRole('button', { name: 'Open dialog' }).click();
+      await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();
       await page.screenshot({ path: `${output}/dialog-open.png`, fullPage: true, animations: 'disabled' });
       // The centred dialog can start below the fold. Wheel over the visible preview,
@@ -171,11 +174,11 @@ try {
       await frame.getByRole('button', { name: 'Save', exact: true }).click();
       await page.waitForFunction(() => !document.querySelector<HTMLInputElement>('#configuration [name="open"]')?.checked);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor({ state: 'hidden' });
-      await frame.getByRole('button', { name: 'Open dialog' }).click();
+      await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).press('Escape');
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor({ state: 'hidden' });
     } else if (slug === 'bottom-sheet') {
-      await frame.getByRole('button', { name: 'Open bottom sheet' }).click();
+      await open(slug);
       await valueIs('initialState', 'expanded');
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();
       await page.screenshot({ path: `${output}/bottom-sheet-open.png`, fullPage: true, animations: 'disabled' });
@@ -184,12 +187,12 @@ try {
       await choose('initialState', 'partial');
       await frame.locator('.mtrl-bottom-sheet--partial').waitFor();
     } else if (slug === 'side-sheet') {
-      await frame.getByRole('button', { name: 'Open side sheet' }).click();
+      await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();
       await page.screenshot({ path: `${output}/side-sheet-open.png`, fullPage: true, animations: 'disabled' });
       await frame.getByRole('button', { name: /Close/ }).click();
       await page.waitForFunction(() => !document.querySelector<HTMLInputElement>('#configuration [name="open"]')?.checked);
-      await frame.getByRole('button', { name: 'Open side sheet' }).click();
+      await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).press('Escape');
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor({ state: 'hidden' });
     }
@@ -205,14 +208,14 @@ try {
           assert(bounds && bounds.width > 0 && bounds.height > 0, 'Divider has no visible length');
         }
         if (slug === 'dialog' && key === 'size') {
-          await frame.getByRole('button', { name: 'Open dialog' }).click();
+          await open(slug);
           const dialog = frame.getByRole('dialog').or(frame.getByRole('alertdialog'));
           await dialog.waitFor();
           await dialog.press('Escape');
           await dialog.waitFor({ state: 'hidden' });
         }
         if ((slug === 'bottom-sheet' || slug === 'side-sheet') && key === 'variant') {
-          await frame.getByRole('button', { name: `Open ${components[slug].name.toLowerCase()}` }).click();
+          await open(slug);
           const sheet = frame.locator(`.mtrl-${slug}__container`);
           await sheet.waitFor();
           assert(await sheet.getAttribute('role') === (option === 'modal' ? 'dialog' : slug === 'bottom-sheet' ? 'region' : 'complementary'), 'Wrong sheet semantics');
@@ -236,8 +239,8 @@ try {
     await panel.checkPlaygroundScroll(page, slug, 'page');
     await page.setViewportSize({ width: 390, height: 844 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}: mobile page overflows horizontally`);
-    if (['dialog', 'bottom-sheet', 'side-sheet'].includes(slug)) {
-      await frame.getByRole('button', { name: `Open ${components[slug].name.toLowerCase()}` }).click();
+    if (slug === 'dialog' || slug === 'bottom-sheet' || slug === 'side-sheet') {
+      await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();
     }
     await page.screenshot({ path: `${output}/${slug}-mobile.png`, fullPage: true, animations: 'disabled' });
