@@ -176,7 +176,7 @@ registerPage('site-content', (content, life) => {
     root.dataset.packageManager = manager;
     for (const option of managerOptions) option.setAttribute('aria-pressed', String(option.dataset.packageManager === manager));
   }
-  if (managerOptions.length) showManager(root.dataset.packageManager ?? 'bun');
+  if (managerOptions.length) showManager(root.dataset.packageManager ?? 'npm');
   for (const option of managerOptions) {
     life.events(option).addEventListener('click', () => {
       showManager(option.dataset.packageManager!);

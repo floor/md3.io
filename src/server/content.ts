@@ -79,13 +79,13 @@ export const defaultRelease = () => RELEASES.find(({ specifier }) => specifier =
 /**
  * An `install` fence (its text is the packages) as one command per package manager, with a
  * switch between them. The reader's choice is on :root[data-package-manager] before paint
- * (base.eta), and site.ts remembers it; bun without it. `material` follows the reader's
+ * (base.eta), and site.ts remembers it; npm without it. `material` follows the reader's
  * release the same way (:root[data-release], the home page's chips).
  */
 export function renderInstall(packages: string): string {
   const names = packages.split(/\s+/).filter(Boolean);
   const options = PACKAGE_MANAGERS.map(({ id }) =>
-    `<button type="button" class="doc-install__option" data-package-manager="${id}" aria-pressed="${id === 'bun'}">${id}</button>`).join('');
+    `<button type="button" class="doc-install__option" data-package-manager="${id}" aria-pressed="${id === 'npm'}">${id}</button>`).join('');
   const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
     `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
   const body = names.includes('material')
