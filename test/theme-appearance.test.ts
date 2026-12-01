@@ -28,6 +28,7 @@ const windowFake = {
 Object.assign(globalThis, { document: documentFake, window: windowFake, localStorage: windowFake.localStorage, location: windowFake.location, history: windowFake.history, addEventListener: on });
 
 const { enterThemePage, themeStore } = await import('../src/client/theme-store');
+const { setAppearance } = await import('../src/client/appearance');
 
 const visit = (url: string) => { href = url; };
 const savedTheme = (state: ThemeState) => storage.set('md3-styles-theme', serialize(state));
@@ -58,5 +59,19 @@ describe('a named theme link', () => {
     expect(themeStore.get()).toMatchObject({ base: 'blue-baseline', mode: 'light', contrast: 'medium' });
     expect(root.dataset.themeMode).toBe('light');
     expect(root.dataset.themeContrast).toBe('medium');
+  });
+});
+
+describe('color-scheme', () => {
+  test('follows the mode, including the inline value a navigation keeps', () => {
+    root.dataset.siteTheme = 'baseline';
+    root.dataset.themeMode = 'light';
+    root.dataset.themeContrast = 'standard';
+    root.style.colorScheme = 'light';
+    setAppearance({ mode: 'dark' });
+    expect(root.dataset.themeMode).toBe('dark');
+    expect(root.style.colorScheme).toBe('dark');
+    setAppearance({ mode: 'light' });
+    expect(root.style.colorScheme).toBe('light');
   });
 });
