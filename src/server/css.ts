@@ -2,6 +2,7 @@
 // shells/base.eta: a page gets exactly the files it used to request, in that order.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { docsFigureCss } from './docs-figures';
 import { materialTokens } from './playground-panel';
 
 const root = resolve(import.meta.dir, '../..');
@@ -15,6 +16,7 @@ const catalog = [...shell, 'site', 'component:navigation-tabs', 'search', 'robot
 const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button', 'mtrl:menu', 'component:playground'] as const;
 
 export const stylesheetBundles = {
+  'docs-figures': ['mtrl-tokens', 'roboto', 'mtrl:menu', 'component:playground', 'docs-figures'],
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
   // The home's calls to action are material's buttons (links with its button classes).
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
@@ -177,6 +179,7 @@ export function minifyCss(css: string): string {
 
 export function bundleCss(name: StylesheetBundle): string {
   const css = stylesheetBundles[name].map(file => {
+    if (file === 'docs-figures') return docsFigureCss;
     if (file === 'mtrl-tokens') return mtrlTokens();
     if (file === 'mtrl-ripple') return mtrlRipple();
     return readFileSync(fileFor(file), 'utf8');
