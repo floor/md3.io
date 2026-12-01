@@ -2,13 +2,13 @@
   <% if (it.withHome) { %>
     <a class="site-nav-link" href="/"<% if (it.path === '/') { %> aria-current="page"<% } %>>
       <span class="site-nav-link__icon"><%~ it.icon('pixel_circle') %></span>
-      <span class="site-nav-link__label">Material</span>
+      <span class="site-nav-link__label">Home</span>
     </a>
   <% } %>
   <% it.primaryDestinations.forEach(destination => { %>
     <% const current = it.path === destination.href ? 'page' : it.section === destination.label ? 'location' : ''; %>
     <a class="site-nav-link" href="<%= destination.href %>"<% if (current) { %> aria-current="<%= current %>"<% } %>>
-      <span class="site-nav-link__icon"><%~ it.icon(destination.icon) %></span>
+      <span class="site-nav-link__icon"><%~ it.icon(current && destination.selectedIcon || destination.icon) %></span>
       <span class="site-nav-link__label"><%= destination.label %></span>
     </a>
   <% }); %>

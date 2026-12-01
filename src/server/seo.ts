@@ -80,7 +80,7 @@ export function sitemapXml(): string {
 export const robotsTxt = (): string =>
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
-const SECTIONS: Record<string, string> = { Components: '/components/', 'Add-ons': '/addons/', Docs: '/docs/', Styles: '/styles/' };
+const SECTIONS: Record<string, string> = { 'Get started': '/docs/getting-started/', Components: '/components/', 'Add-ons': '/addons/', Docs: '/docs/', Styles: '/styles/' };
 const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.io' };
 /**
  * A page's structured data: on the home page mtrl itself and the site, with the search

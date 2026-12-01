@@ -164,6 +164,8 @@ const names = [
   // The home hero's releases: Latest and Next.
   'verified',
   'science',
+  'apps',
+  'add_circle',
 ];
 // Rounded, weight 400, grade 0, optical size 24: the Google Fonts defaults for the
 // Rounded style. Each symbol comes outlined (`name.svg`) and filled (`name-fill.svg`),
