@@ -78,15 +78,18 @@ export async function auditFocus(
   const output = resolve(import.meta.dir, '../analysis/browser/focus-markers');
   if (capture) await mkdir(output, { recursive: true });
   const url = new URL(`components/${slug}/accessibility/`, base);
-  for (const width of [1440, 390]) for (const mode of ['light', 'dark'] as const) {
+  const views = [1440, 390].flatMap(width => (['light', 'dark'] as const).map(mode => ({ width, mode, zoom: 1 })));
+  if (!capture) views.push({ width: 390, mode: 'light', zoom: 2 });
+  for (const { width, mode, zoom } of views) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: mode });
     await page.goto(url.href);
     await page.evaluate(() => document.fonts.ready);
+    if (zoom !== 1) await page.evaluate(scale => { document.documentElement.style.zoom = String(scale); }, zoom);
     const stage = await focusFigure(page, figures);
     // Let lazy controls draw and the focus layer follow their final boxes.
     await page.waitForTimeout(300);
-    report(width, mode, await focusGeometry(stage));
+    report(width, zoom === 1 ? mode : `${mode}, 200% zoom`, await focusGeometry(stage));
     if (capture) await stage.screenshot({ path: `${output}/${slug}-${width}-${mode}.png`, animations: 'disabled' });
   }
 }
