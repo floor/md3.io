@@ -9,10 +9,7 @@
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, FRAMEWORK_GUIDES, frameworkHref } from './content';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { docsDir } from './content';
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref } from './content';
 import { elementMeta } from './elements-meta';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, playgroundHref } from '../shared/addons';
@@ -113,16 +110,12 @@ function componentDocuments(): IndexDocument[] {
 /** One entry for a document's introduction, one for each section, with its anchor. */
 function docDocuments(): IndexDocument[] {
   const lexer = new Marked();
-  // The documents, then the six framework guides: they are read on the Frameworks page, so
-  // each lands there with its framework chosen and its section's anchor (ids prefixed).
-  const sources = [
-    ...docSlugs.filter(slug => addonsPublic || !isAddonPath(docHref(slug))).map(slug => ({ key: slug, title: componentName(slug), page: docHref(slug), group: isComponent(slug) && componentDeprecations[slug] ? 'Deprecated' : isGuide(slug) ? 'Docs' : isAddon(slug) ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component', source: documentSource(slug), url: (id: string) => id ? `${docHref(slug)}#${id}` : docHref(slug) })),
-    ...Object.entries(FRAMEWORK_GUIDES).map(([guide, framework]) => ({
-      key: `frameworks:${framework}`, title: `${componentName(guide)} · Frameworks`, page: frameworkHref(framework), group: 'Guides',
-      source: readFileSync(resolve(docsDir, `${guide}.md`), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''),
-      url: (id: string) => frameworkHref(framework, id),
-    })),
-  ];
+  const sources = docSlugs.filter(slug => addonsPublic || !isAddonPath(docHref(slug))).map(slug => ({
+    key: slug, title: componentName(slug), page: docHref(slug),
+    group: isComponent(slug) && componentDeprecations[slug] ? 'Deprecated' : isGuide(slug) ? 'Docs' : isAddon(slug) ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component',
+    source: documentSource(slug),
+    url: (id: string) => id ? `${docHref(slug)}#${id}` : docHref(slug),
+  }));
   return sources.flatMap(({ key: slug, title, page, group, source, url }) => {
     const headingId = headingIds();
     const sections: { heading: string; id: string; text: string[] }[] = [{ heading: '', id: '', text: [] }];

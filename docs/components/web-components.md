@@ -8,7 +8,7 @@ status: published
 
 `material/elements` has every component as a custom element: `<m-switch>`, `<m-tabs>`, `<m-dialog>`.
 Each element builds its factory inside its own shadow root, so it works in plain HTML, server
-templates and any framework. [Getting started](../getting-started/) covers the install and the
+templates and any framework. [Getting started](getting-started.md) covers the install and the
 styles; this page covers what is specific to the elements.
 
 ## Register the elements
@@ -51,7 +51,7 @@ defineMenu();
 To defer a closed menu, load `material/elements/preupgrade/menu.css` before upgrade, then defer
 both `material/elements/menu` and `material/elements/css/menu`. Call `defineMenu()` when both
 imports resolve; callers must await registration before using element methods. Initially open
-menus need eager registration and ready styles. See [Menus](../components/menu/#deferred-delivery).
+menus need eager registration and ready styles. See [Menus](menu.md#deferred-delivery).
 
 ## Attributes and properties
 
@@ -169,7 +169,7 @@ omitting global light-DOM ripple rules already carried by each element's shadow 
 Use `base` for factories or page-level `data-ripple`, or `material/styles/base-lite` for element
 pages omitting the reset and contrast modes. Explicit `data-theme-contrast` still needs
 `material/styles/contrast`. Choose one base; the typography JavaScript entry imports the full
-base, so see [Theming](../theming/#the-baseline) for loading typography CSS separately.
+base, so see [Theming](theming.md#the-baseline) for loading typography CSS separately.
 
 The shadow root keeps the page's CSS out, except what inherits. The chosen base and themes
 stay in the page: the `--mtrl-sys-*` colour, type and shape tokens are custom properties, which
@@ -190,7 +190,7 @@ expose no `::part` yet: the custom properties are the styling surface.
 
 To opt custom elements into the Sass typography role-fallback profile (`$typescale-tokens: true`),
 or configure `$tag-prefix` and `$contrast-emit` once through `material/src/styles/config` (see
-[Theming](../theming/#typography-role-fallbacks)):
+[Theming](theming.md#typography-role-fallbacks)):
 
 1. Compile matching pre-upgrade CSS through `material/src/styles/preupgrade` (which includes the
    `mtrl.preupgrade` layer and linked-SSR rollback; add `$tag-prefix: "md"` when registering
@@ -281,7 +281,7 @@ fields mount in about 290 ms as elements against about 150 ms as factories; with
 four times, in about 1.4 s against about 0.63 s. These are medians of 15 runs.
 
 A form or a page has far fewer. For hundreds of instances created at once, a long
-editable table for example, use the [Vanilla](../vanilla/) factories there; they mix with the
+editable table for example, use the [factories](vanilla.md) there; they mix with the
 elements on the same page.
 
 The React, Vue, Svelte and Solid components render these elements, so all of this holds there

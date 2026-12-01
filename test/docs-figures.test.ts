@@ -28,7 +28,7 @@ describe('named Docs figures',()=>{
   }
  });
  test('existing Docs framework controls survive the figure pass',async()=>{
-  const html=await(await handleRequest(new Request('http://localhost/docs/frameworks/'))).text();
+  const html=await(await handleRequest(new Request('http://localhost/docs/getting-started/'))).text();
   expect(html).toContain('framework-chips-row playground--material docs-frameworks');
   expect(html).not.toContain('docs-figures');
  });
