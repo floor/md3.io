@@ -81,11 +81,6 @@ function spline(points: readonly Point[], closed = false): string {
 const role = (name: string) => `var(--mtrl-sys-color-${name})`;
 const darker = (color: string) => `color-mix(in srgb, ${color} 45%, ${role('on-surface')})`;
 
-function element<K extends keyof SVGElementTagNameMap>(name: K, attributes: Record<string, string | number>): SVGElementTagNameMap[K] {
-  const node = document.createElementNS(SVG, name);
-  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
-  return node;
-}
 
 const range = (value: string | undefined, fallback: readonly [number, number], limits: readonly [number, number]): [number, number] => {
   const [min, max] = (value ?? '').split('-').map(Number);
@@ -223,40 +218,34 @@ function shapePath(shape: WavesShape, i: number, count: number, steps: number, s
   return `${spline(points)} L ${end.x} ${SIZE} L ${start.x} ${SIZE} Z`;
 }
 
-/** A drawing for one tile, from its data attributes unless options are given. */
-export function drawWaves(tile: HTMLElement, options: WavesOptions = wavesOptions(tile)): void {
+/** The same still drawing on the server and in the browser, with theme colours left as CSS roles. */
+export function wavesMarkup(options: WavesOptions): string {
+  const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const random = source(options.seed);
   const between = (min: number, max: number) => min + random() * (max - min);
   const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)]!;
-  // The next stop's colour is the next role along: a turn of the palette, as the sketch
-  // spins its colour by 60°.
   const turn = (name: string) => options.roles[(options.roles.indexOf(name) + 1) % options.roles.length]!;
-
-  const svg = element('svg', { viewBox: `0 0 ${SIZE} ${SIZE}`, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' });
-  svg.classList.add('page-hero__waves');
-  const defs = element('defs', {});
-  svg.append(defs, element('rect', { width: SIZE, height: SIZE, style: `fill: ${darker(role(pick(options.roles)))}` }));
+  const background = darker(role(pick(options.roles)));
+  let defs = '', paths = '';
   const id = `waves-${Math.floor(random() * 1e9).toString(36)}`;
   for (let i = 0; i < options.waves; i++) {
     const steps = Math.round(between(options.points[0], options.points[1]));
     const stray = between(options.amplitude[0], options.amplitude[1]);
     const d = shapePath(options.shape, i, options.waves, steps, stray, between);
     const accent = pick(options.roles);
-    // The back waves are darker, as in the sketch.
     const back = i < options.depth;
     const from = back ? darker(role(accent)) : role(accent);
     const to = back ? darker(role(turn(accent))) : role(turn(accent));
-    if (!options.gradient) {
-      svg.append(element('path', { d, style: `fill: ${from}` }));
-      continue;
+    if (!options.gradient) paths += `<path d="${escape(d)}" style="fill: ${escape(from)}"/>`;
+    else {
+      defs += `<linearGradient id="${id}-${i}" x1="0.5" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: ${escape(`color-mix(in srgb, ${from} 60%, white)`)}"/><stop offset="${map(i, 0, options.waves, 0.1, 1)}" style="stop-color: ${escape(to)}"/></linearGradient>`;
+      paths += `<path d="${escape(d)}" fill="url(#${id}-${i})"/>`;
     }
-    const gradient = element('linearGradient', { id: `${id}-${i}`, x1: 0.5, y1: 0, x2: 0, y2: 1 });
-    gradient.append(
-      element('stop', { offset: 0, style: `stop-color: color-mix(in srgb, ${from} 60%, white)` }),
-      element('stop', { offset: map(i, 0, options.waves, 0.1, 1), style: `stop-color: ${to}` }),
-    );
-    defs.append(gradient);
-    svg.append(element('path', { d, fill: `url(#${id}-${i})` }));
   }
-  tile.replaceChildren(svg);
+  return `<svg xmlns="${SVG}" viewBox="0 0 ${SIZE} ${SIZE}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="page-hero__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
+}
+
+/** A drawing for one tile, from its data attributes unless options are given. */
+export function drawWaves(tile: HTMLElement, options: WavesOptions = wavesOptions(tile)): void {
+  tile.innerHTML = wavesMarkup(options);
 }

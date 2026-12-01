@@ -22,7 +22,7 @@ describe('sitemap and robots', () => {
     const xml = await response.text();
     const paths = [...xml.matchAll(/<loc>https:\/\/md3\.io([^<]*)<\/loc>/g)].map(match => match[1]!);
     // Hidden sections (src/shared/visibility.ts) are left out of the sitemap.
-    const expected = ['/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/docs/', '/privacy/', '/credits/',
+    const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/docs/', '/privacy/', '/credits/',
       ...[...componentSlugs, ...(addonsPublic ? addonSlugs : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
       ...(stylesPublic ? stylePages.map(page => page.href) : [])];
     expect([...paths].sort()).toEqual([...new Set(expected)].sort());

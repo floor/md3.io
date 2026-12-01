@@ -223,3 +223,4 @@
 /components/snackbar/playground/
 /components/tooltip/playground/
 /docs/bundle-size/
+/get-started/
