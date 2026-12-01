@@ -376,7 +376,7 @@ try {
       assert(await bar.isVisible() === compact && await rail.isVisible() === !compact
         && await primary.count() === 1, `${tier}: wrong primary navigation`);
       if (!compact) {
-        assert(Math.abs((await rail.boundingBox())!.width - 96) < 1, `${tier}: wrong rail width`);
+        assert(Math.abs((await rail.boundingBox())!.width - 88) < 1, `${tier}: wrong rail width`);
       }
       if ([390, 599, 600, 700].includes(width)) {
         const focused = await inactive.locator('a').first().evaluate(node => {

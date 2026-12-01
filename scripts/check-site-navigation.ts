@@ -99,7 +99,7 @@ try {
       assert.ok(last.y + last.height <= chrome.y - 1, 'the focused last link clears the bar');
       assert.deepEqual((await shown.boundingBox())!.y, chrome.y, 'bar stays reachable at the end of the page');
     } else {
-      assert.equal(chrome.width, 96, 'collapsed rail uses its layout width');
+      assert.equal(chrome.width, 88, 'collapsed rail uses its layout width');
       await capture(`rail-${width}`);
     }
     if (medium) {

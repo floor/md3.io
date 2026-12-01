@@ -1,6 +1,6 @@
 /* Primary navigation and the section index share the site's chrome. */
 :root {
-    --site-nav-rail-width: 96px;
+    --site-nav-rail-width: 88px;
     --site-nav-bar-space: calc(72px + env(safe-area-inset-bottom, 0px));
     --header-height: calc(64px + env(safe-area-inset-top, 0px));
     scroll-padding-bottom: calc(var(--site-nav-bar-space) + 12px);
@@ -354,17 +354,21 @@ body {
         /* A hairline that separates it from the rail without drawing the eye. */
         border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
         background: var(--mtrl-sys-color-surface-container-low);
-        box-shadow: 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent);
+        /* Its shadow comes with the pointer, over it or the rail, and goes with it (the owner, 2026-12-01). */
+        box-shadow: 0 1px 2px transparent, 0 2px 6px 2px transparent;
         visibility: hidden;
         transform: translateX(-100%);
-        transition: transform 200ms cubic-bezier(0.3, 0, 0.8, 0.15), visibility 0s linear 200ms;
+        transition: transform 200ms cubic-bezier(0.3, 0, 0.8, 0.15), visibility 0s linear 200ms, box-shadow 250ms ease;
     }
     .site-rail-drawer .site-drawer::part(drawer),
     .site-rail-drawer .site-drawer::part(sheet) { visibility: inherit; }
     .site-rail-drawer[data-open] {
         visibility: visible;
         transform: none;
-        transition: transform 280ms cubic-bezier(0.05, 0.7, 0.1, 1), visibility 0s;
+        transition: transform 280ms cubic-bezier(0.05, 0.7, 0.1, 1), visibility 0s, box-shadow 250ms ease;
+    }
+    .site-rail-drawer:hover, #site-primary-rail:hover + .site-rail-drawer {
+        box-shadow: 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent);
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -407,6 +411,9 @@ body {
     #site-primary-rail m-navigation-rail::part(item) { width: 100%; max-width: none; margin-inline: 0; }
     #site-primary-rail m-navigation-rail::part(content) { width: 100%; padding-inline: 0; align-items: center; }
     #site-primary-rail m-navigation-rail::part(label) { inset-inline: 50% auto; width: max-content; max-width: none; translate: -50% 0; overflow: visible; text-overflow: clip; text-align: center; white-space: nowrap; }
+    /* The component places these for its own 96px; in this narrower rail they keep its middle. */
+    #site-primary-rail m-navigation-rail::part(indicator) { left: calc(50% - 28px); }
+    #site-primary-rail m-navigation-rail::part(icon) { left: calc(50% - 12px); }
     #site-primary-rail .site-rail-top { width: 100%; }
 }
 /* A tab page too: without scripts there is no drawer, so its own list shows, in a column beside the tabs. */
