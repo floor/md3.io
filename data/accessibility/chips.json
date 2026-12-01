@@ -570,7 +570,7 @@
     ]
   },
   "targets": {
-    "text": "In a single row, one-action chips and remove buttons can be pressed over at least 48 by 48px. The short input action is about 30px wide. When rows wrap, targets can be only about 40px high.",
+    "text": "In a single row, one-action chips can be pressed over at least 48 by 48px. An input chip’s remove button is 30px wide, and its short action about 57px. When rows wrap, targets can be only about 40px high.",
     "least": 30,
     "figures": [
       {
@@ -674,7 +674,7 @@
     ]
   },
   "issues": [
-    "**Short input targets:** in Chromium, the primary action of an input chip without a leading icon can answer over only 30px in width, though it looks 62px wide. Its remove button’s touch area covers part of that action.",
+    "**Remove targets:** in Chromium, an input chip’s remove button answers over 30px in width, below 48px, so that a press on the label does not remove the chip.",
     "**Wrapped targets:** expanded touch areas can overlap between rows. In Chromium, this leaves only 39px of target height, and a press below one chip can activate a chip in the next row."
   ]
 }
