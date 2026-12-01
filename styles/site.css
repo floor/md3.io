@@ -92,7 +92,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 }
 /* The title fills its tile and never overflows it: sized from the tile's own width. */
 .page-hero__text { container-type: inline-size; }
-.page-hero__text h1 { margin: 0; font-size: clamp(40px, 18cqi, 112px); line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+.page-hero__text h1 { margin: 0; font-size: clamp(36px, 15.5cqi, 96px); line-height: 1.04; font-weight: 500; letter-spacing: -0.02em; }
 .page-hero__text p { margin: 0; max-width: 34em; font-size: clamp(18px, 4.2cqi, 24px); line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
 /* For now a plain field of the theme's primary container colour. */
 .page-hero__art { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
@@ -103,7 +103,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (max-width: 759px) { .page-hero__text { justify-content: flex-start; } }
 @container (min-width: 760px) {
   .page-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .page-hero__text { min-height: 420px; padding: 56px 48px; }
+  /* Every header is 544px tall (the owner, 2026-12-01). */
+  .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
 .page-hero-body {
   box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
@@ -122,9 +123,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }
-.frameworks-overview .page-hero { grid-template-columns: minmax(0, 1fr); }
-.frameworks-overview .page-hero__text { min-height: auto; padding: clamp(24px, 4vw, 48px); gap: 12px; }
-.frameworks-overview .page-hero__text h1 { font-size: clamp(36px, 8cqi, 64px); }
 .frameworks-overview .page-hero-body { padding-block-start: 24px; }
 .docs-group h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
 .docs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -165,7 +163,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 }
 .landing { width: 100%; max-width: 1120px; margin: auto; padding: 0 22px; }
 /* The home's header: two sentences, each on its line. */
-.home-header .page-hero__text h1 { font-size: clamp(36px, 11cqi, 76px); line-height: 1.08; }
+.home-header .page-hero__text h1 { font-size: clamp(34px, 10.4cqi, 72px); line-height: 1.08; }
 .home-header .hero__tagline .text-link { font-size: inherit; }
 /* The icon stays with the link's last word. */
 .hero__external { white-space: nowrap; }
