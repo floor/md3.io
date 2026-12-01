@@ -47,7 +47,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         await page.goto(new URL(`components/${slug}/playground/`, base).href);
         if (width >= 600) {
           const rail = await page.locator('#site-primary-rail').boundingBox();
-          assert(rail && Math.abs(rail.width - 96) < 1, `${label}: the collapsed rail must reserve 96px`);
+          assert(rail && Math.abs(rail.width - 88) < 1, `${label}: the collapsed rail must reserve 88px`);
         }
         await panel.showCode(page, false);
         await panel.openSettings(page);
