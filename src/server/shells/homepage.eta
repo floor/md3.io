@@ -17,7 +17,7 @@
     <div><span class="feature-index">03 / LIGHTWEIGHT</span><h2>Small by design.</h2><p>Tree-shakable, with zero runtime dependencies: a <%= it.shaking.core %> KB core, then each component adds from <%= it.shaking.min %> KB gzip. <a class="text-link" href="/docs/bundle-size/">See every size</a></p></div>
     <div><span class="feature-index">04 / ACCESSIBLE</span><h2>Checked in three engines.</h2><p>Keys, screen reader tree, focus, touch targets and contrast, measured in Chromium, Firefox and WebKit. Each Accessibility page says what is checked.</p></div>
     <div><span class="feature-index">05 / CUSTOMIZABLE</span><h2>Your colors, your shapes.</h2><p>Colors, type, shapes and density are CSS custom properties: one declaration restyles every component that reads it. <a class="text-link" href="/docs/theming/">Theming</a></p></div>
-    <div><span class="feature-index">06 / AI</span><h2>Built and maintained by AI.</h2><p>AI agents write, review and test the code; a person decides. Every guide and component has a Markdown version, listed in <a class="text-link" href="/llms.txt">llms.txt</a>.</p></div>
+    <div><span class="feature-index">06 / AI</span><h2>Built and maintained by AI.</h2><p>AI agents write, review and test the code; the community decides. Every guide and component has a Markdown version, listed in <a class="text-link" href="/llms.txt">llms.txt</a>.</p></div>
   </div>
   <%/* Expressive: what M3 Expressive brings, as material ships it. Google's description from
      https://m3.material.io/blog/building-with-m3-expressive (read 2026-11-25); the components'
