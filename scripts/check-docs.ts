@@ -53,6 +53,7 @@ import { chromium } from 'playwright';
 import { exampleCode, parseExample, type ExampleBlock, type ExampleCode } from '../src/server/example-block';
 import { FRAMEWORKS } from '../src/shared/frameworks';
 import { compileFramework, errorLine } from './check-docs/compile';
+import { docsFigures, docsFigureCode, type DocsFigure } from '../src/server/docs-figures';
 import { checkDocsPages } from './check-docs-pages';
 import { svelteToTs, vueToTs, type Generated } from './check-docs/templates';
 
@@ -99,6 +100,20 @@ for (const { slug: page, path } of pages) {
     blocks.push({ page, line, lang, flags, code, untriggered });
   }
 }
+// Named Docs figures are generated from the same data/code used by the page.
+const figureExamples = new Map<Block, DocsFigure>();
+for (const { slug: page, path } of pages) {
+  const figures = docsFigures(page);
+  if (!Object.keys(figures).length) continue;
+  const source = readFileSync(path, 'utf8');
+  for (const match of source.matchAll(/<!-- figure: ([a-z0-9-]+) -->/g)) {
+    const spec = figures[match[1]!];
+    const line = source.slice(0, match.index).split('\n').length;
+    if (!spec) { fail(page, line, 'figure', `unknown figure ${match[1]}`); continue; }
+    const block: Block = { page, line, lang: 'example', flags: [], code: '', untriggered: new Map() };
+    blocks.push(block); figureExamples.set(block, spec);
+  }
+}
 const scripts = blocks.filter(block => block.lang === 'javascript' || block.lang === 'typescript');
 
 // Framework blocks: vue, svelte, and tsx or jsx for React or Solid (see the top)
@@ -115,6 +130,8 @@ const uncompiled = new Set<Markup>();
 type Rendered = { block: Block; example: ExampleBlock; code: ExampleCode['code'] };
 const examples: Rendered[] = [];
 for (const block of blocks.filter(block => block.lang === 'example')) {
+  const figure = figureExamples.get(block);
+  if (figure) { examples.push({ block, example: { slug: 'card', config: {}, handlers: [], actions: [] }, code: docsFigureCode(figure) }); continue; }
   try {
     const example = parseExample(block.code);
     const { element, code } = exampleCode(example);
