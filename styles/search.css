@@ -42,9 +42,9 @@
     background: transparent;
 }
 
-/* The scrim at 64% (the owner, 2026-12-01), over the whole modal: material's own, at 32%, stands aside. */
+/* The scrim at 16% (the owner, 2026-12-01), over the whole modal: material's own, at 32%, stands aside. */
 .search-overlay::backdrop {
-    background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 64%, transparent);
+    background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 16%, transparent);
 }
 
 /* Where the bar stands; under 600px the view takes the whole window. */
