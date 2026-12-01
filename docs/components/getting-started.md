@@ -26,7 +26,7 @@ has, and installs none of them itself.
 
 | Way | Import from | Good for |
 |-----|-------------|----------|
-| [Factory](vanilla.md) | `material` | The smallest bundles, full control, any stack |
+| [Vanilla](../vanilla/) | `material` | The smallest bundles, full control, any stack |
 | [Web Components](../web-components/) | `material/elements` | Plain HTML, server templates, any framework |
 | [React](../react/) | `material/react` | React 18 and 19, Next.js |
 | [Vue](../vue/) | `material/vue` | Vue 3, Nuxt |
