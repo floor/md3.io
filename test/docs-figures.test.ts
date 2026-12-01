@@ -26,7 +26,11 @@ describe('named Docs figures',()=>{
   expect(codes.solid).toContain('<Scaffold');expect(codes.solid).toContain('<Card');
   expect(codes.vue).toContain('<MScaffold');expect(codes.vue).toContain('<MCard');
   expect(codes.svelte).toContain('<Scaffold');expect(codes.svelte).toContain('<Card');
-  for(const framework of FRAMEWORKS){for(const card of [...layers.flow,layers.aside]){expect(codes[framework.id]).toContain(card.name);for(const path of card.paths)expect(codes[framework.id]).toContain(path);}expect(codes[framework.id]).not.toContain('shadowrootmode');}
+  for(const framework of FRAMEWORKS){
+   for(const rule of ['.docs-flow { display: grid; gap: 8px; }','.docs-flow > span { text-align: center; color: var(--mtrl-sys-color-on-surface-variant); }','.docs-flow code { display: block; }'])expect(codes[framework.id]).toContain(rule);
+   for(const card of [...layers.flow,layers.aside]){expect(codes[framework.id]).toContain(card.name);for(const path of card.paths)expect(codes[framework.id]).toContain(path);}
+   expect(codes[framework.id]).not.toContain('shadowrootmode');
+  }
  });
  test('only a Docs page that holds a named figure loads its added assets',async()=>{
   for(const path of ['/docs/architecture/','/docs/theming/']){
