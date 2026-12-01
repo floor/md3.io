@@ -42,8 +42,10 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.dataset.siteTheme), theme);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page fits viewport');
+      if (captures) await page.locator('.start-header').screenshot({ path: `${output}/${width}-${theme}-${mode}-header.png` });
       for (const section of getStartedSections) {
         const region = page.locator(`section[aria-labelledby="${section.id}"]`);
+        assert(await region.locator('.start-intro').evaluate(node => node.getBoundingClientRect().height <= parseFloat(getComputedStyle(node).lineHeight) * 2 + 1), `${width}: ${section.id} introduction fits two lines`);
         const picture = region.locator('.start-section__picture');
         const text = region.locator('.start-section__content');
         const p = (await picture.boundingBox())!, t = (await text.boundingBox())!;
