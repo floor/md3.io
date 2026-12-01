@@ -595,7 +595,7 @@ try {
   await page.waitForURL(`${base}privacy/`);
   await page.getByRole('heading', { level: 1, name: 'Privacy', exact: true }).waitFor();
   await page.goto(`${base}components/button/playground/`);
-  assert(await page.locator('.site-footer').count() === 0, 'A component page still has the removed global footer');
+  assert(await page.locator('.site-footer').count() === 1, 'A component page has the footer once');
   assert(errors.length === 0, `Browser errors: ${errors.join('\n')}`);
   await checkPlaygroundLayout(context, base, output);
   await checkInputTargets(browser, base, output);
