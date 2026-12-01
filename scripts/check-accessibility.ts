@@ -90,6 +90,31 @@ try {
         const now = await stateOf(part(name), of);
         expect(now === is, at(`${what}: ${name}'s ${of} is ${now}, not ${is}`));
       };
+      // An empty component can retain its role while a max-content row gives it no width.
+      if (spec.figure.content?.template === 'element-row') {
+        for (const width of [1440, 390]) {
+          await page.setViewportSize({ width, height: 900 });
+          await open();
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForTimeout(900);
+          const sizes = await page.locator(`${FIGURE} .playground__set--row > ${element}`).evaluateAll(hosts => hosts.map((host, index) => {
+            const root = (host as HTMLElement & { component?: { element: HTMLElement } }).component?.element ?? host;
+            const hidden = [host, root].some(node => {
+              const style = getComputedStyle(node);
+              return style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse';
+            });
+            return { index, hidden, width: root.getBoundingClientRect().width };
+          }));
+          const elements = spec.figure.content.elements;
+          expect(Array.isArray(elements) && sizes.length === elements.length, at(`${width}px row: ${sizes.length} elements measured`));
+          for (const size of sizes) {
+            // A zero-count badge is deliberately display:none; zero width alone is never an exemption.
+            if (!size.hidden) expect(size.width > 0, at(`${width}px row element ${size.index + 1}: width ${size.width}px`));
+          }
+          if (process.argv.includes('--ratios')) console.log(`${slug} ${width}px row widths ${sizes.map(size => size.hidden ? 'hidden' : size.width.toFixed(2)).join(', ')}`);
+        }
+        await page.setViewportSize({ width: 1280, height: 900 });
+      }
       // Closed, or at rest, Tab goes through the component and on: no reader is kept in it.
       await open();
       const inFigure = () => page.evaluate(figure => !!document.activeElement?.closest(figure), FIGURE);
