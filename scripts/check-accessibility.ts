@@ -122,12 +122,17 @@ try {
           await start(check.from);
           expect(await hasFocus(part(check.from)), at(`${what}: the focus starts on ${await focused(page)}, not ${check.from}`));
           if (check.event) await page.evaluate(({ figure, element, event }) => {
-            const seen = window as unknown as { seen: number };
-            seen.seen = 0;
-            for (const host of document.querySelectorAll(`${figure} ${element}`)) host.addEventListener(event, () => { seen.seen += 1; }, { once: true });
+            const log = window as unknown as { eventHosts: string[] };
+            log.eventHosts = [];
+            document.querySelectorAll(`${figure} ${element}`).forEach((host, index) => {
+              host.addEventListener(event, () => log.eventHosts.push(host.id || `${host.localName} ${index + 1}`), { once: true });
+            });
           }, { figure: FIGURE, element, event: check.event });
           await press(check.press);
-          if (check.event) expect(await page.evaluate(() => (window as unknown as { seen: number }).seen) >= 1, at(`${what}: no ${check.event}`));
+          if (check.event) {
+            const hosts = await page.evaluate(() => (window as unknown as { eventHosts: string[] }).eventHosts);
+            expect(hosts.length === 1, at(`${what}: ${check.event} reached ${hosts.length} hosts, expected one${hosts.length ? ` (${hosts.join(', ')})` : ''}`));
+          }
           if (check.focus) expect(await hasFocus(part(check.focus)), at(`${what}: the focus is on ${await focused(page)}, not ${check.focus}`));
           if (check.gone) expect(!(await part(check.gone).isVisible().catch(() => false)), at(`${what}: ${check.gone} is still there`));
           for (const state of check.states ?? []) await stateIs(state, what);
@@ -162,7 +167,7 @@ try {
         }
       }
       if (spec.targets) {
-        const sizes: string[] = [];
+        const sizes: [width: number, height: number][] = [];
         if (spec.targets.figures.length) {
           await open();
           const figure = page.locator('[data-marks="targets"]');
@@ -170,7 +175,11 @@ try {
           await figure.locator('.marks__size').first().waitFor();
           await page.waitForTimeout(300);
           for (const [index, { name, stops, passive }] of spec.targets.figures.entries()) {
-            const measured = await figure.locator(`.marks__size[data-marks-value="${index}"]`).allTextContents();
+            const measured = await figure.locator(`.marks__target[data-marks-value="${index}"]`).evaluateAll(targets =>
+              targets.map(target => {
+                const { width, height } = (target as HTMLElement).style;
+                return [parseFloat(width), parseFloat(height)] as [number, number];
+              }));
             expect(measured.length === stops, at(`${name}: ${measured.length} drawn targets, not ${stops}`));
             if (passive) expect(await figure.locator('.marks__value').nth(index).locator('.marks__surface[inert]').count() === 1, at(`${name}: the diagram is in the Tab order`));
             sizes.push(...measured);
@@ -226,16 +235,15 @@ try {
               return root instanceof ShadowRoot && hit === root.host && root.elementsFromPoint(px, py).includes(control);
             };
             const reach = (dx: number, dy: number) => { let far = 0; while (far < 200 && answers(x + dx * (far + 0.5), y + dy * (far + 0.5))) far += 0.5; return far; };
-            return `${Math.round(reach(-1, 0) + reach(1, 0))} × ${Math.round(reach(0, -1) + reach(0, 1))}`;
+            return [reach(-1, 0) + reach(1, 0), reach(0, -1) + reach(0, 1)] as [number, number];
           }));
         }
-        if (process.argv.includes('--ratios')) console.log(`${slug} targets ${sizes.join(', ')}`);
+        if (process.argv.includes('--ratios')) console.log(`${slug} targets ${sizes.map(size => size.join(' × ')).join(', ')}`);
         // A figure's controls come first, in order; a figure may have a least of its own (a compact field).
         const leasts = spec.targets.figures.flatMap(({ stops, least }) => Array<number>(stops).fill(least ?? spec.targets!.least));
-        for (const [index, size] of sizes.entries()) {
-          const [width, height] = size.split(' × ').map(Number);
-          // A browser answers in whole pixels: a target that starts on part of one reads up to a pixel less.
-          expect(Math.min(width!, height!) >= (leasts[index] ?? spec.targets.least) - 1, at(`a target is ${size}`));
+        for (const [index, [width, height]] of sizes.entries()) {
+          const least = leasts[index] ?? spec.targets.least;
+          expect(Math.min(width, height) >= least, at(`target ${index + 1} is ${width} × ${height}px, expected at least ${least}px on both axes`));
         }
         const said = spec.targets.figures.reduce((sum, { stops }) => sum + stops, spec.targets.parts?.length ?? 0);
         expect(sizes.length === said, at(`${sizes.length} targets are measured, not ${said}`));
