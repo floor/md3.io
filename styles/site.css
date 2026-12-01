@@ -117,6 +117,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   padding-inline: clamp(12px, 5cqi, 64px); gap: 48px;
 }
 .page-wrap > .document-layout > .md { padding-inline: 0; }
+/* Under a header, the text starts as far from it as an overview's body. */
+.page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(48px, 7cqi, 96px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }

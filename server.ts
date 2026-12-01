@@ -197,6 +197,11 @@ const stylesGroups = [{ label: 'Styles', items: stylePages.map(({ name, href }) 
 // Get started is a destination of its own, at the guides' addresses (the owner, 2026-12-01).
 const startHref = '/docs/getting-started/';
 const startGroups = guideGroups.filter(group => group.label === 'Get started');
+const startLines: Record<string, string> = {
+  'why-material': 'What material ships, what a page downloads, and the limits to know before choosing it.',
+  'getting-started': 'From install to a first component, in the way you build.',
+  upgrading: 'From 3.16 to 3.17, and how to keep the 3.16 look.',
+};
 const docsGuideGroups = guideGroups.filter(group => group.label !== 'Get started');
 const documentationGroups = [{ label: 'Develop', items: [{ name: 'Develop overview', href: '/docs/' }] }, ...docsGuideGroups];
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -580,8 +585,10 @@ export async function handleRequest(request: Request): Promise<Response> {
   else if (/^\/docs\/[a-z-]+\/$/.test(path) && isGuide(path.slice(6, -1)) && renderDocument(path.slice(6, -1))) {
     const slug = path.slice(6, -1);
     const document = withFrameworkChips(renderDocument(slug))!;
-    const figures = withDocsFigures(slug, document.html);
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null });
+    // A Get started page's title is its header's, as the overviews' (shells/document.eta).
+    const heading = startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/.exec(document.html)?.[0] : undefined;
+    const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug] });
   }
   else {
     const match = /^\/docs\/(components|addons)\/([a-z0-9-]+)\/$/.exec(path);
