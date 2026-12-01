@@ -41,10 +41,9 @@ const START = ['why-material', 'getting-started', 'upgrading'];
 /** Reading order for every Develop drawer and the pager. */
 const DEVELOP = [
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: frameworkGuides.map(guide => guide.slug) },
-  { name: 'Styling', id: 'styling', slugs: ['theming', 'stylesheets'] },
-  'scaffold',
   'server-rendering',
-  'markup',
+  { name: 'Styling', id: 'styling', slugs: ['theming', 'stylesheets'] },
+  { name: 'Scaffold', id: 'scaffold', overview: 'scaffold', slugs: ['markup'] },
   { name: 'How it works', id: 'how-it-works', slugs: ['architecture', 'events-and-overlays', 'bundle-size'] },
 ] as const;
 const GUIDES = [...START, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
@@ -148,7 +147,7 @@ export const developOrder = [developOverview, ...developMenu.flatMap(item =>
 /** Develop's overview links to the Frameworks index; that page holds the framework cards. */
 export const developOverviewGroups = developMenu.reduce<{ label: string; items: ReturnType<typeof entry>[] }[]>((groups, item) => {
   if ('id' in item && item.id === 'how-it-works') groups.push({ label: item.name, items: [] });
-  groups.at(-1)!.items.push(...'items' in item ? item.overview ? [item.overview] : item.items : [item]);
+  groups.at(-1)!.items.push(...'items' in item ? item.id === 'frameworks' ? [item.overview!] : [...item.overview ? [item.overview] : [], ...item.items] : [item]);
   return groups;
 }, [{ label: 'Build', items: [] }]);
 export const guideGroups = [
