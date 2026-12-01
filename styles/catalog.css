@@ -910,6 +910,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
   padding-block-start: calc(36px + var(--focus-overhang, 0px));
   padding-inline-end: var(--focus-leader-gutter, 0px);
 }
+.marks__value[data-marks-side-leaders] { flex-shrink: 0; }
 .marks__scene { display: grid; justify-items: center; min-inline-size: 0; }
 .catalog-visual.property-stage.marks:has(.property-picker, .property-snackbar) { column-gap: 32px; }
 [data-accessibility-figure], .marks { margin-bottom: 24px; }
