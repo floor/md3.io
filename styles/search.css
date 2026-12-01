@@ -40,6 +40,7 @@
     border: none;
     padding: 0;
     background: transparent;
+    --search-scrim: var(--mtrl-sys-color-scrim, #000);
 }
 
 .search-overlay::backdrop {
@@ -50,6 +51,8 @@
 .search-overlay .search-overlay__place {
     width: min(640px, 100% - 32px);
     margin: 12dvh auto 0;
+    /* Half material's scrim: 16% of it, not 32% (the owner, 2026-12-01). */
+    --mtrl-sys-color-scrim: color-mix(in srgb, var(--search-scrim) 50%, transparent);
 }
 
 .search-overlay__status {
