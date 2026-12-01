@@ -10,7 +10,7 @@ import { escapeHTML, highlightCode } from './content';
 export interface LayerCard { name: string; text: string; paths: string[] }
 export interface DocsFigure { kind: 'card-flow'; label: string; flow: LayerCard[]; aside: LayerCard }
 const root = resolve(import.meta.dir, '../..');
-const arrow = readFileSync(resolve(root, 'icons/arrow_downward.svg'), 'utf8').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const arrow = readFileSync(resolve(root, 'icons/arrow_downward.svg'), 'utf8').replace('<svg ', '<svg focusable="false" ');
 const diagramCss = `
 .docs-layer-diagram { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; width: 100%; min-width: 0; }
 .docs-layer-flow { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; min-width: 0; }
