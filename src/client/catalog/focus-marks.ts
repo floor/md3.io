@@ -163,7 +163,8 @@ export function focusMarks(visual: HTMLElement, stopsOf: (figure: HTMLElement) =
 
   const measure = () => {
     const stage = visual.getBoundingClientRect();
-    const zoom = visual.currentCSSZoom || 1;
+    // The stage is border-box. Its resolved width is in CSS pixels even when WebKit zooms the rectangle.
+    const zoom = stage.width / parseFloat(getComputedStyle(visual).width) || 1;
     const local = (box: DOMRect) => new DOMRect((box.left - stage.left) / zoom + visual.scrollLeft, (box.top - stage.top) / zoom, box.width / zoom, box.height / zoom);
     const ink: DOMRect[] = [];
     const measured = figures.map((figure): Figure => {
