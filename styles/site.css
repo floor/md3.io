@@ -294,7 +294,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* A section's title on the Overview (Playground), as More on <component>. */
 .component-section-title { margin: 48px 0 20px; font-size: clamp(24px, 3cqi, 32px); line-height: 1.25; font-weight: 400; }
 
-/* The site's footer, at the end of the home: who builds it, the source, npm, credits and
+/* The site's footer, at the end of every page: who builds it, the source, npm, credits and
    privacy (shells/footer.eta). */
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; position: relative; padding: 16px 0 24px; color: var(--text-dim); font-size: var(--fs-xs); }
 /* Its top line is the wavy progress indicator's wave (material's constants: 40px long, 3px high), 1px thick. */
