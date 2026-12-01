@@ -157,10 +157,11 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .doc-toc a { min-height: 32px; padding-block: 4px; line-height: 1.4; }
 }
 .landing { width: 100%; max-width: 1120px; margin: auto; padding: 0 22px; }
+/* The home's header: two sentences, each on its line. */
+.home-header .page-hero__text h1 { font-size: clamp(36px, 11cqi, 76px); line-height: 1.08; }
+.home-header .hero__start .mtrl-button { padding: 0 24px; font-family: var(--font-sans); text-decoration: none; }
 .landing .hero { padding: 50px 0 36px; }
-.landing .hero__name { font-size: clamp(44px, 6vw, 72px); line-height: 1.08; margin: 24px 0; }
 .hero__accent { color: var(--accent-text); }
-.landing .hero__tagline { max-width: 540px; font-size: var(--fs-lg); }
 .install { display: inline-flex; align-items: center; gap: 32px; padding: 9px 10px 9px 18px; background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 28px 0 0; font-size: var(--fs-ui); }
 .install code span { color: var(--text-dim); }
 .hero__notes { display: flex; gap: 8px 16px; justify-content: center; flex-wrap: wrap; color: var(--text-dim); font-size: var(--fs-xs); margin-top: 25px; }
@@ -191,7 +192,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .code-panel { padding: 24px; }
   .landing { padding: 0 40px; }
   .landing .hero { padding: 72px 0 48px; }
-  .landing .hero__tagline { font-size: var(--fs-xl); }
   .hero__notes { gap: 22px; }
   .landing-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px; padding: 32px 0 40px; }
   .landing-features h2 { margin-top: 12px; }
