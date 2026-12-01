@@ -29,8 +29,13 @@ function load(): { state: ThemeState; fromLink: boolean } {
   const linked = url.searchParams.get('theme');
   if (linked !== null && (themeBase.themes.includes(linked) || Object.hasOwn(LEGACY_THEME_COLORS, linked))) {
     const saved = parse(read(STORAGE_KEY) ?? '', themeBase) ?? defaultState();
-    const choice = resolveTheme({ theme: linked, variant: url.pathname === '/styles/themes/' ? url.searchParams.get('variant') : null, contrast: url.searchParams.get('contrast') ?? saved.contrast });
-    return { state: normalize({ ...saved, base: choice.theme, contrast: choice.contrast }, themeBase), fromLink: true };
+    // The head script has already kept the visitor's mode and contrast. A named link
+    // replaces the theme only, unless it names a mode or a contrast of its own.
+    const appearance = currentAppearance();
+    const askedMode = url.searchParams.get('mode');
+    const mode = askedMode === 'light' || askedMode === 'dark' ? askedMode : appearance.mode;
+    const choice = resolveTheme({ theme: linked, variant: url.pathname === '/styles/themes/' ? url.searchParams.get('variant') : null, contrast: url.searchParams.has('contrast') ? url.searchParams.get('contrast') : appearance.contrast });
+    return { state: normalize({ ...saved, base: choice.theme, mode, contrast: choice.contrast }, themeBase), fromLink: true };
   }
   if (linked !== null) {
     url.searchParams.delete('theme');

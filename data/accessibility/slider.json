@@ -548,7 +548,7 @@
     },
     "points": [
       "**Contrast** in the baseline theme, light and dark, is at least 10.1:1 for the visible value label in every color variant.",
-      "**Reduced motion:** the value popup still has a 250ms animation with the system’s setting.",
+      "**Reduced motion:** the value popup does not scale. It is full size at once and fades in over 250ms.",
       "**Text size:** the label stays at 16px and the value at 14px when the base text size doubles. Page zoom enlarges both.",
       "**Right to left:** the lower handle moves to the right, but Tab still reaches it first."
     ]
