@@ -198,9 +198,9 @@ const stylesGroups = [{ label: 'Styles', items: stylePages.map(({ name, href }) 
 const startHref = '/docs/getting-started/';
 const startGroups = guideGroups.filter(group => group.label === 'Get started');
 const startLines: Record<string, string> = {
-  'why-material': 'What material ships, what a page downloads, and the limits to know before choosing it.',
-  'getting-started': 'From install to a first component, in the way you build.',
-  upgrading: 'From 3.16 to 3.17, and how to keep the 3.16 look.',
+  'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
+  'getting-started': 'Install the package, import the styles, render a component.',
+  upgrading: 'What changes from 3.16 to 3.17, and how to keep the 3.16 look.',
 };
 const docsGuideGroups = guideGroups.filter(group => group.label !== 'Get started');
 const documentationGroups = [{ label: 'Develop', items: [{ name: 'Develop overview', href: '/docs/' }] }, ...docsGuideGroups];
