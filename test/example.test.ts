@@ -61,7 +61,11 @@ describe('the example fence', () => {
     expect(page).toContain('class="framework-chips-row playground--material docs-frameworks component-frameworks"');
     expect(page).not.toContain('framework-switch');
     const architecture = await (await handleRequest(new Request('http://localhost/docs/architecture/'))).text();
-    expect(architecture).not.toContain('docs-frameworks');
+    expect(architecture).not.toMatch(/class="[^"]*\bdocs-frameworks(?=[\s"])/);
+    const guideExample = renderExample(withEvent, 'react');
+    expect(guideExample.match(/class="doc-example__panel doc-example__panel--fixed"/g)).toHaveLength(1);
+    expect(guideExample).toContain('class="doc-example__label">React</span>');
+    expect(guideExample).not.toContain('data-framework=');
   });
 });
 

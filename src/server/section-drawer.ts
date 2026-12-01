@@ -2,7 +2,7 @@ import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
 
 type Link = { name: string; href: string; badge?: string };
-type Family = { name: string; id: string; items: readonly Link[] };
+type Family = { name: string; id: string; href?: string; items: readonly Link[] };
 type Entry = Link | Family | { name: string };
 
 const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]!);
@@ -15,11 +15,12 @@ export function drawerItems(entries: readonly Entry[]): string {
   const link = ({ name, href, badge }: Link) =>
     `<m-drawer-item href="${escape(href)}" value="${escape(href)}"${badge ? ` badge="${escape(badge)}"` : ''}>${escape(name)}</m-drawer-item>`;
   return entries.map(entry => {
-    if ('href' in entry) return link(entry);
     if ('items' in entry) {
       // Every section starts open (the owner, 2026-11-29).
-      return `<m-drawer-item value="${escape(entry.id)}" expanded>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
+      const destination = entry.href ? ` href="${escape(entry.href)}"` : '';
+      return `<m-drawer-item value="${escape(entry.href ?? entry.id)}"${destination} expanded>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
     }
+    if ('href' in entry) return link(entry);
     return `<m-drawer-item type="section">${escape(entry.name)}</m-drawer-item>`;
   }).join('');
 }

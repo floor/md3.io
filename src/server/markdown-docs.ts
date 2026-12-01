@@ -4,11 +4,9 @@ import { getStartedMarkdown } from './get-started';
 // Develop and Accessibility tabs. The sources are the docs' own Markdown, with the library's
 // facts filled in, links made absolute (to the .md twins), and each ```example block turned
 // into the code the page shows, framework by framework.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
 import { components, componentSlugs } from '../shared/components';
-import { docsDir, documentSource, FRAMEWORK_GUIDES, guideGroups, isGuide, addonDocSlugs } from './content';
+import { docHref, documentSource, frameworkCards, frameworkGuides, guideGroups, isGuide, addonDocSlugs } from './content';
 import { exampleCode, parseExample } from './example-block';
 import { SITE } from './seo';
 import { withoutFigures } from './accessibility';
@@ -18,18 +16,18 @@ const FENCE: Record<Framework, string> = { vanilla: 'js', html: 'html', react: '
 
 const isComponentDoc = (slug: string) => !isGuide(slug) && !addonDocSlugs.includes(slug) && (componentSlugs as readonly string[]).includes(slug);
 
-/** A document's Markdown address: a guide's twin (a framework's is the Frameworks page), or a component's Develop tab's. */
+/** A document's Markdown address: a guide's twin, or a component's Develop or Accessibility tab. */
 export const markdownHref = (slug: string, anchor = ''): string =>
-  slug in FRAMEWORK_GUIDES ? '/docs/frameworks.md' : isGuide(slug) ? `/docs/${slug}.md` : isComponentDoc(slug)
+  isGuide(slug) ? `${docHref(slug).slice(0, -1)}.md` : isComponentDoc(slug)
     ? `/components/${slug}/${anchor === 'accessibility' ? 'accessibility' : 'develop'}.md`
     : `/docs/addons/${slug}.md`;
 
 /** Each ```example block as the code the page shows: one fenced block per framework. */
-function expandExamples(source: string): string {
+function expandExamples(source: string, framework?: Framework): string {
   return source.replace(/^```example\n([\s\S]*?)^```$/gm, (_, body: string) => {
     const { code } = exampleCode(parseExample(body));
-    return FRAMEWORKS.filter(({ id }) => code[id])
-      .map(({ id, label }) => `${label}:\n\n\`\`\`${FENCE[id]}\n${code[id]!.trimEnd()}\n\`\`\``).join('\n\n');
+    return FRAMEWORKS.filter(({ id }) => code[id] && (!framework || id === framework))
+      .map(({ id, label }) => `${framework === 'vanilla' ? 'Factory' : label}:\n\n\`\`\`${FENCE[id]}\n${code[id]!.trimEnd()}\n\`\`\``).join('\n\n');
   });
 }
 
@@ -43,13 +41,12 @@ const absoluteLinks = (source: string): string =>
 /** A guide's or a component's whole document, as Markdown. */
 export function documentMarkdown(slug: string): string {
   let source = documentSource(slug);
-  // The Frameworks page holds the six framework guides: each follows, whole.
   if (slug === 'frameworks') {
-    const guides = Object.keys(FRAMEWORK_GUIDES).map(guide =>
-      readFileSync(resolve(docsDir, `${guide}.md`), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').replace(/^# /m, '## ')).join('\n\n');
-    source = source.replace('<!-- framework-guides -->', guides);
+    const links = frameworkCards.map(guide => `- [${guide.name}](${SITE}${markdownHref(guide.slug)})`).join('\n');
+    source = source.replace('<!-- framework-guides -->', links);
   }
-  return absoluteLinks(expandExamples(withoutFigures(source))).trim() + '\n';
+  const framework = frameworkGuides.find(guide => guide.slug === slug)?.id;
+  return absoluteLinks(expandExamples(withoutFigures(source), framework)).trim() + '\n';
 }
 
 /** A component's Develop or Accessibility tab: its document split at `## Accessibility`. */

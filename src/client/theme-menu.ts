@@ -27,8 +27,8 @@ export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>
   made.addEventListener('close', event => { if (event.target === made) { fill(false); onOpen(false); } });
   made.addEventListener('select', event => {
     const [kind, value] = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').split(':');
-    // Monochrome has no color: choosing one leaves it.
-    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect({ color: value, ...document.documentElement.dataset.themeStyle === 'monochrome' ? { style: 'baseline' } : {} });
+    // A color keeps the style, Monochrome included (the owner, 2026-12-01).
+    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect({ color: value });
     if (kind === 'style' && THEME_STYLES.some(s => s.id === value)) onSelect({ style: value });
     if (kind === 'contrast' && THEME_CONTRASTS.includes(value as never)) onSelect({ contrast: value as Appearance['contrast'] });
   });

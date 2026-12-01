@@ -154,6 +154,6 @@ while a modal dialog is open appears inside that dialog, so it stays visible and
 ## Where to go next
 
 - [Getting started](../getting-started/) to add `material` to an app.
-- The guide for your way of using it: [Vanilla](../vanilla/), [Web Components](../web-components/),
+- The guide for your way of using it: [Factory](vanilla.md), [Web Components](../web-components/),
   [React](../react/), [Vue](../vue/), [Svelte](../svelte/) or [Solid](../solid/).
 - [Theming](../theming/) for tokens and themes, [Server rendering](../server-rendering/) for SSR.
