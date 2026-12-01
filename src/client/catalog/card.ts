@@ -8,5 +8,8 @@ import { anatomy } from './anatomy';
 export const define = (visual?: Element): void | (() => void) => {
   defineButtonCard();
   defineCard();
+  if (visual?.querySelector('m-scaffold')) {
+    void Promise.all([import('material/elements/css/scaffold'), import('material/components/scaffold/element')]).then(([, { defineScaffold }]) => defineScaffold());
+  }
   return visual ? anatomy(visual) : undefined;
 };
