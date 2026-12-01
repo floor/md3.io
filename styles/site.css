@@ -94,6 +94,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* The title fills its tile and never overflows it: sized from the tile's own width. */
 .page-hero__text { container-type: inline-size; }
 .page-hero__text h1 { margin: 0; font-size: clamp(36px, 15.5cqi, 96px); line-height: 1.04; font-weight: 500; letter-spacing: -0.02em; }
+.page-hero__text .text-link { font-size: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .page-hero__text p { margin: 0; max-width: 34em; font-size: clamp(18px, 4.2cqi, 24px); line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
 /* For now a plain field of the theme's primary container colour. */
 .page-hero__art { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
@@ -129,6 +130,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .docs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @container (min-width: 580px) { .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 900px) { .docs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Four frameworks, two by two. */
+@container (min-width: 900px) { .frameworks-overview .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .doc-card { display: block; height: 100%; }
 .doc-card::part(card) { height: 100%; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); transition: background-color 150ms ease; }
 .doc-card:hover::part(card) { background: var(--mtrl-sys-color-surface-container-high); }
