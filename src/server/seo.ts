@@ -65,9 +65,10 @@ export function sitemapPages(): SitemapPage[] {
   }
   add('/get-started/', '0.9', shell('get-started'), 'src/server/get-started.ts');
   add('/docs/', '0.9', shell('docs'));
+  add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
   for (const slug of [...docSlugs].filter(slug => addonsPublic || !isAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
-  if (stylesPublic) for (const { href } of stylePages) add(href, href === '/styles/' ? '0.8' : '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
+  if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
   add('/privacy/', '0.3', shell('privacy'));
   add('/credits/', '0.3', shell('credits'));
   return pages;

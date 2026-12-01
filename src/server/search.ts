@@ -10,7 +10,7 @@ import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-starte
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref } from './content';
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide } from './content';
 import { elementMeta } from './elements-meta';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, playgroundHref } from '../shared/addons';
@@ -130,7 +130,7 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : 'Develop', title: index ? '' : title, heading, group,
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : isStylesGuide(docHref(slug)) ? 'Styles' : 'Develop', title: index ? '' : title, heading, group,
       description: index ? '' : intro.slice(0, 200), tags: '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));

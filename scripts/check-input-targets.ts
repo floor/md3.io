@@ -296,7 +296,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(docsList.locator('a[part~="item"]'), `${width}px documentation list links`);
       await page.keyboard.press('Escape');
       await docsList.waitFor({ state: 'hidden' });
-      await goto('/styles/');
+      await goto('/styles/workbench/');
       const previewToggle = page.locator('#styles-preview-toggle');
       if (width < 840) {
         await checkTargets(previewToggle, `${width}px preview toggle`);

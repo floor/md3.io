@@ -8,7 +8,7 @@ import { shapePath } from '../shared/shape-library';
 import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/hero-waves';
 
 export const GET_STARTED_HREF = '/get-started/';
-export const START_GUIDES = ['why-material', 'getting-started', 'upgrading'];
+export const START_GUIDES = ['why-material', 'getting-started'];
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);
 const card = (name: string, href: string, summary: string) => ({ name, href, summary });
 export const getStartedSections = [

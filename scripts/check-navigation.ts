@@ -41,7 +41,7 @@ async function listenerCount(page: Page) {
 // The shell's one section drawer, beside the rail.
 const RAIL_DRAWER = '.site-rail-drawer m-drawer';
 // The sections with a drawer: a hidden section (src/shared/visibility.ts) has none.
-const drawerSections = ['components', 'docs', ...(stylesPublic ? ['styles'] : []), ...(addonsPublic ? ['addons'] : [])];
+const drawerSections = ['components', 'docs', 'styles', ...(addonsPublic ? ['addons'] : [])];
 try {
   // Both paths run the same navigation and widget assertions; removing the API before
   // modules load exercises Safari/older-browser click and popstate enhancement.
@@ -79,7 +79,7 @@ try {
       assert.equal(await drawer!.evaluate((node, selector) => node === document.querySelector(selector), RAIL_DRAWER), true, `${path}: drawer stays mounted`);
       assert.equal(await drawerInstance.evaluate((instance, selector) => instance === (document.querySelector(selector) as any)?.component, RAIL_DRAWER), true, `${path}: drawer component remains mounted`);
       // Docked (from 1600px), a page with a section shows that section's rows, the page current.
-      const isStart = ['/get-started/', '/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/'].includes(path);
+      const isStart = ['/get-started/', '/docs/why-material/', '/docs/getting-started/'].includes(path);
       if (isStart) assert.equal(await page.locator('.site-rail-drawer[data-open]').count(), 0, `${path}: no section drawer`);
       if (!isStart && drawerSections.includes(section(path)!) && page.viewportSize()!.width >= 1600) {
         await page.waitForFunction(([selector, current]) => {
