@@ -28,6 +28,10 @@
   --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-secondary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+  /* The ink of these mixes: some themes' own is made for a container of the opposite tone. */
+  --mtrl-sys-color-on-primary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-tertiary-container: var(--mtrl-sys-color-on-surface);
 }
 .catalog-visual--loading-indicator, .catalog-visual--progress { --catalog-stage: var(--mtrl-sys-color-surface-container-low); }
 /* The default theme's cards have the colors of https://m3.material.io/components, read in the owner's capture of
@@ -192,6 +196,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-frame--picker {
   --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 38%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-on-primary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-tertiary-container: var(--mtrl-sys-color-on-surface);
   top: calc(var(--frame) * -1); bottom: calc(var(--frame) * -1); background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 22%, var(--mtrl-sys-color-surface)); }
 .catalog-frame--picker .catalog-frame__screen { align-items: flex-start; padding: 16px 0 0; overflow: hidden; }
 .catalog-visual--datepicker md3-catalog-datepicker, .catalog-visual--timepicker md3-catalog-timepicker { width: auto; zoom: 0.62; }
