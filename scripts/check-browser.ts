@@ -513,7 +513,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}${route}`);
     // A guide's title is in its article; a component's Develop tab carries it in its header.
-    await page.locator(':is(.md, .component-hero) h1').first().waitFor();
+    await page.locator(':is(.md, .component-hero, .page-hero) h1').first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     const reading = await measureProse();
     assert(reading.count >= 2 && reading.narrow === 0 && reading.longest <= 125,
@@ -531,7 +531,7 @@ try {
     })));
     assert(blocks.length > 0 && blocks.every(block => block.focusable && /code$/i.test(block.name)),
       `${route} at ${width}: a code block is not a named focusable group (${JSON.stringify(blocks.slice(0, 3))})`);
-    if (width === 360 && route.includes('button')) {
+    if (width === 360 && route.includes('/develop/')) {
       const first = page.locator('.md pre').first();
       await first.focus();
       assert(await first.evaluate(pre => document.activeElement === pre), 'A code block did not take keyboard focus');
@@ -545,17 +545,17 @@ try {
     return reading;
   };
   for (const width of [360, 390, 412, 700, 1024, 1440]) {
-    // Guide prose and API prose: Getting started reads like a guide, Button carries
-    // the API tables.
+    // Guide prose and API prose: Installation reads like a guide, Navigation rail carries the
+    // API tables and enough full lines of prose to measure.
     await measureAt(width, 'get-started/installation/');
-    const api = await measureAt(width, 'components/button/develop/');
+    const api = await measureAt(width, 'components/navigation-rail/develop/');
     if (width === 1024) assert(api.toc === false, 'The table of contents shows below its breakpoint');
     if (width === 1440) {
       assert(api.toc === true, 'The table of contents is hidden at 1440 px');
-      await page.locator('.doc-toc a').first().click();
+      await page.locator('.doc-toc a').nth(1).click();
       await page.waitForTimeout(400);
       const landed = await page.evaluate(() => {
-        const toc = document.querySelector('.doc-toc a')!;
+        const toc = document.querySelectorAll('.doc-toc a')[1]!;
         const heading = document.querySelector(toc.getAttribute('href')!)!;
         const box = heading.getBoundingClientRect();
         return box.top >= 0 && box.top < window.innerHeight;
