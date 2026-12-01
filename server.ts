@@ -149,6 +149,7 @@ const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, hr
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const isDocs = path.startsWith('/docs');
+  const isStart = startGroups.some(group => group.items.some(item => item.href === path));
   const isStyles = path.startsWith('/styles/');
   const isHome = path === '/';
   const isCatalog = template === 'catalog';
@@ -156,7 +157,7 @@ function page(path: string, title: string, description: string, template: string
   const isComponents = isCatalog || isComponentDetail;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
-  const sidebarGroups = isDocs ? documentationGroups : isStyles ? stylesGroups : [];
+  const sidebarGroups = isStart ? startGroups : isDocs ? documentationGroups : isStyles ? stylesGroups : [];
   const pager = status !== 200 ? ''
     // Components read in their drawer's order, the overview first (add-ons stay apart).
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
@@ -168,8 +169,8 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, onThisPage, path, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), docGroups, guideGroup, guideGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isDocs ? 'Docs' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), docGroups, guideGroup, guideGroups: docsGuideGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const section = isStart ? 'Get started' : isDocs ? 'Docs' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebarGroups.length ? renderSectionDrawer(path, `${section} links`, sidebarEntries(sidebarGroups, isDocs)) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
@@ -192,7 +193,11 @@ function page(path: string, title: string, description: string, template: string
 }
 const styleDescription = (href: string) => stylePages.find(entry => entry.href === href)!.description;
 const stylesGroups = [{ label: 'Styles', items: stylePages.map(({ name, href }) => ({ name, href })) }];
-const documentationGroups = [{ label: 'Docs', items: [{ name: 'Docs overview', href: '/docs/' }] }, ...guideGroups];
+// Get started is a destination of its own, at the guides' addresses (the owner, 2026-12-01).
+const startHref = '/docs/getting-started/';
+const startGroups = guideGroups.filter(group => group.label === 'Get started');
+const docsGuideGroups = guideGroups.filter(group => group.label !== 'Get started');
+const documentationGroups = [{ label: 'Docs', items: [{ name: 'Docs overview', href: '/docs/' }] }, ...docsGuideGroups];
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /**
  * A component's pages, as tabs under one header: the overview (the playground), its
@@ -308,8 +313,9 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
   const at = document.html.indexOf('</p>');
   return { ...document, html: at < 0 ? row + document.html : document.html.slice(0, at + 4) + '\n' + row + document.html.slice(at + 4) };
 };
-const primaryDestinations = [
-  { label: 'Components', href: '/components/', icon: 'tab' },
+const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
+  { label: 'Get started', href: startHref, icon: 'apps' },
+  { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
   ...(stylesPublic ? [{ label: 'Styles', href: '/styles/', icon: 'palette' }] : []),
   { label: 'Docs', href: '/docs/', icon: 'article' },
@@ -322,8 +328,8 @@ const primaryRail = (current: string): string => {
   let markup = railCache.get(current);
   if (!markup) {
     // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
-    const items = [{ label: 'Material', href: '/', icon: 'pixel_circle' }, ...primaryDestinations]
-      .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}">${item.label}</m-navigation-rail-item>`).join('');
+    const items = [{ label: 'Home', href: '/', icon: 'pixel_circle' }, ...primaryDestinations]
+      .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
       .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch);
@@ -334,7 +340,7 @@ const primaryRail = (current: string): string => {
 /** A section page's own drawer: its groups, and on Docs every component's reference. */
 function sidebarEntries(groups: readonly { label: string; items: readonly { name: string; href: string }[] }[], isDocs: boolean) {
   return [
-    // Docs' first group is its overview alone, under no header (as Components overview is).
+    // The first group is under no header: Docs' is its overview alone, Get started has no other.
     ...groups.flatMap((group, index) => [...(isDocs && index === 0 ? [] : [{ name: group.label }]), ...group.items]),
     // Docs is the guides: a component's documentation is its Develop tab, an add-on's too (the owner, 2026-11-29).
   ];
@@ -346,13 +352,14 @@ function railSections(): string {
   const sections: Record<string, { label: string; rows: string }> = {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
     ...(stylesPublic ? { '/styles/': { label: 'Styles links', rows: drawerItems(sidebarEntries(stylesGroups, false)) } } : {}),
+    [startHref]: { label: 'Get started links', rows: drawerItems(sidebarEntries(startGroups, true)) },
     '/docs/': { label: 'Docs links', rows: drawerItems(sidebarEntries(documentationGroups, true)) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
   // Safe inside a script element: no "</script" can survive the escape.
   return railSectionsJson = JSON.stringify(sections).replaceAll('<', '\\u003c');
 }
-/** The reading order across sections, a cycle: the documentation, Styles, and back. */
+/** The reading order across sections, a cycle: Get started, the documentation, Styles, and back. */
 const documentationOrder = [...documentationGroups];
 /** The components overview, then every component in the drawer's order: a loop. */
 const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
@@ -363,7 +370,7 @@ const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/com
 const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
-const readingOrder = [documentationOrder, ...(stylesPublic ? [stylesGroups] : [])].flatMap(groups => groups.flatMap(group => group.items.map(item => ({ ...item, section: groups[0]!.label }))));
+const readingOrder = [startGroups, documentationOrder, ...(stylesPublic ? [stylesGroups] : [])].flatMap(groups => groups.flatMap(group => group.items.map(item => ({ ...item, section: groups[0]!.label }))));
 
 // material's light-DOM stylesheets for a set of components, dependencies first: each
 // dist/material/styles/<name>.js imports the stylesheets its component needs.
@@ -539,7 +546,7 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/docs/') response = page(path, 'Docs — material', 'Guides to Material Design 3 on the web: getting started, frameworks, theming, server rendering and how the material library works.', 'docs', { docCard });
+  else if (path === '/docs/') response = page(path, 'Docs — material', 'Guides to Material Design 3 on the web: frameworks, theming, server rendering and how the material library works.', 'docs', { docCard });
   else if (path === '/docs/components/components/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/docs/architecture/' } });
   else if (path === '/docs/components/segmented-button/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `/components/button-group/develop/${url.search}` } });
   else if (path === '/components/textfield/' || path === '/preview/textfield/' || path === '/docs/components/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${movedDoc(path.replace('textfield', 'text-field'))}${url.search}` } });

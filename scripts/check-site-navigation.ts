@@ -15,7 +15,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/site-navigation');
 await mkdir(output, { recursive: true });
 const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-const destinations = ['Components', ...(addonsPublic ? ['Add-ons'] : []), ...(stylesPublic ? ['Styles'] : []), 'Docs'];
+const destinations = ['Get started', 'Components', ...(addonsPublic ? ['Add-ons'] : []), ...(stylesPublic ? ['Styles'] : []), 'Docs'];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -35,8 +35,8 @@ try {
 
   const assertDestinations = async (label: string) => {
     assert.equal(await nav.count(), 1, `${label}: one primary navigation landmark`);
-    // The rail (from 600px) leads with the home page, Material; the phone's bar does not.
-    const expected = page.viewportSize()!.width < 600 ? destinations : ['Material', ...destinations];
+    // The rail (from 600px) leads with the home page; the phone's bar does not.
+    const expected = page.viewportSize()!.width < 600 ? destinations : ['Home', ...destinations];
     assert.deepEqual((await linkNames(nav)).map(name => name.trim()), expected, label);
   };
   const showRail = async () => {
@@ -190,7 +190,8 @@ try {
 
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
-    { label: 'Docs', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.flatMap(group => group.items).map(item => item.href)] },
+    { label: 'Docs', path: '/docs/frameworks/', hrefs: ['/docs/', ...guideGroups.filter(group => group.label !== 'Get started').flatMap(group => group.items).map(item => item.href)] },
+    { label: 'Get started', path: '/docs/why-material/', hrefs: guideGroups.find(group => group.label === 'Get started')!.items.map(item => item.href) },
     ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
@@ -398,7 +399,7 @@ try {
     await staticPage.goto(url('/'));
     const primary = staticPage.getByRole('navigation', { name: 'Primary navigation', exact: true });
     assert.equal(await primary.count(), 1);
-    assert.deepEqual((await linkNames(primary)).map(name => name.trim()), width < 600 ? destinations : ['Material', ...destinations]);
+    assert.deepEqual((await linkNames(primary)).map(name => name.trim()), width < 600 ? destinations : ['Home', ...destinations]);
     await primary.getByRole('link', { name: 'Docs', exact: true }).click();
     await staticPage.waitForURL(url('/docs/'));
   }
@@ -442,7 +443,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === 'Docs' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Get started' ? '/docs/getting-started/' : name === 'Docs' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];
