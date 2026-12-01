@@ -195,7 +195,6 @@ try {
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
     { label: 'Develop', path: '/docs/frameworks/', hrefs: developLinks },
-    { label: 'Get started', path: '/docs/why-material/', hrefs: guideGroups.find(group => group.label === 'Get started')!.items.map(item => item.href) },
     ...(stylesPublic ? [{ label: 'Styles', path: '/styles/shape/', hrefs: stylePages.map(style => style.href) }] : []),
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
@@ -230,6 +229,31 @@ try {
     await page.keyboard.press('Escape');
     await indexLinks.waitFor({ state: 'hidden' });
   }
+
+  // Get started is a page, including its three guides: no section drawer at any width.
+  for (const width of widths) {
+    await size(width);
+    await goto('/components/button/');
+    if (width >= 600 && width < 840) await showRail();
+    await nav.getByRole('link', { name: 'Get started', exact: true }).click();
+    await page.waitForURL(url('/get-started/'));
+    await page.getByRole('heading', { level: 1, name: 'Get started', exact: true }).waitFor();
+    assert.equal(await page.locator('#section-index').count(), 0, `Get started has no index at ${width}px`);
+    assert.equal(await page.getByRole('navigation', { name: 'Get started links', exact: true }).count(), 0);
+    for (const path of ['/docs/why-material/', '/docs/getting-started/', '/docs/upgrading/']) {
+      await goto(path);
+      assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
+      await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();
+      await page.waitForURL(url('/get-started/'));
+    }
+  }
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const startPage = await desktop.newPage();
+  await startPage.goto(url('/get-started/'));
+  await startPage.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'Get started', exact: true }).hover();
+  await startPage.waitForTimeout(900);
+  assert.equal(await startPage.locator('.site-rail-drawer[data-open]').count(), 0, 'resting on Get started opens no drawer');
+  await desktop.close();
 
   if (addonsPublic) for (const width of [390, 1440]) {
     const detailCurrent = width < 600 ? 'location' : 'page';
@@ -318,7 +342,8 @@ try {
       const familyStyle = await itemStyle(family);
       for (const prop of ['height', 'padding', 'radius'] as const) assert.equal(familyStyle[prop], selectedStyle[prop], `family ${prop}`);
 
-      // The reference drawer is the catalog's live Drawer card on the overview.
+      // Compare with a real material drawer in the page's stock theme, outside the
+      // catalog tile's deliberately different container colours and scaled scene.
       await themedPage.goto(url('/components/'));
       await themedPage.locator(`html[data-theme="${resolveTheme(theme).theme}"][data-theme-mode="${mode}"]`).waitFor();
       const materialDrawer = themedPage.locator('.catalog-visual md3-catalog-drawer');
@@ -336,6 +361,7 @@ try {
       const reference = materialDrawer.locator('.mtrl-drawer__item--active');
       await themedPage.waitForFunction(() => document.querySelector('.catalog-visual md3-catalog-drawer')?.shadowRoot
         ?.querySelector('.mtrl-drawer__item--active')?.getBoundingClientRect().height === 36);
+      await themedPage.evaluate(() => document.fonts.ready);
       const { fontFamily, ...listStyle } = selectedStyle;
       const { fontFamily: materialFont, ...drawerStyle } = await itemStyle(reference);
       assert.match(fontFamily, /Google Sans/);
@@ -472,7 +498,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === 'Get started' ? '/docs/getting-started/' : name === 'Develop' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Get started' ? '/get-started/' : name === 'Develop' ? '/docs/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];
