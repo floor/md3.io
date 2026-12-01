@@ -198,11 +198,13 @@ function page(path: string, title: string, description: string, template: string
   }), status);
 }
 const styleDescription = (href: string) => stylePages.find(entry => entry.href === href)!.description;
-const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...(stylesPublic ? stylePages.map(({ name, href }) => ({ name, href })) : [])];
+// Off the menu for now (the owner, 2026-12-01); their addresses still answer.
+const reviewPages = stylePages.filter(({ href }) => !['/styles/workbench/', '/styles/color/', '/styles/color-lab/'].includes(href));
+const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...(stylesPublic ? reviewPages.map(({ name, href }) => ({ name, href })) : [])];
 const stylesDrawer = stylesItems;
 // A hidden page lists its siblings, for review; nothing public links to them.
 const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => ({ name, href }))];
-const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: stylePages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
+const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
 // Get started has an overview; its three introductory guides retain their addresses.
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
