@@ -12,8 +12,9 @@ export const addonsPublic = typeof process !== 'undefined' && !!process.env?.MD3
 // The owner, 2026-11-24: "hide the styles menu as it is messy and not finished".
 // The rail's Styles holds the pages that are ready (2026-12-01); the older ones show only under `bun run dev`, for review.
 export const stylesPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
-// The owner, 2026-11-26 (FLO-1607): the specs matrix is reviewed by the owner before it is public.
-export const specsPublic = false;
+// The owner, 2026-11-26 (FLO-1607): the specs matrix is reviewed by the owner before it is public. A component's
+// Specs tab shows under `bun run dev` (2026-12-01).
+export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;

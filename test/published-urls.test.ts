@@ -41,7 +41,7 @@ describe('published URLs', () => {
     }
     for (const [from, to] of [
       ['/docs/', '/develop/'], ['/docs/theming/?x=1', '/styles/theming/?x=1'], ['/docs/stylesheets/', '/develop/stylesheets/'],
-      ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/get-started/why-material/'],
+      ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/why/'],
       ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/develop/frameworks/web-components/?x=1'],
       ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/styles/theming.md'],
     ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);

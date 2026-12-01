@@ -36,7 +36,9 @@ export type FrameworkGuide = typeof frameworkGuides[number];
 export const frameworkGuideHref = (guide: FrameworkGuide) => `${frameworksPath}${guide.route}/`;
 const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
 
-const START = ['why-material', 'installation'];
+const START = ['installation'];
+/** The guides outside the sections, at their own addresses. */
+const ALONE: Record<string, string> = { 'why-material': '/why/' };
 const STYLES = ['theming'];
 
 /** Reading order for every Develop drawer and the pager. */
@@ -47,7 +49,7 @@ const DEVELOP = [
   { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
   'upgrading',
 ] as const;
-const GUIDES = [...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
+const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
 const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
@@ -61,6 +63,7 @@ const addonDocuments = new Set(addonDocSlugs);
 export function docHref(slug: string): string {
   const guide = frameworkGuide(slug);
   if (guide) return frameworkGuideHref(guide);
+  if (Object.hasOwn(ALONE, slug)) return ALONE[slug]!;
   if (isGuide(slug)) return `/${START.includes(slug) ? 'get-started' : STYLES.includes(slug) ? 'styles' : 'develop'}/${slug}/`;
   return addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
 }
@@ -173,6 +176,7 @@ export const guideGroups = [
   { label: 'Get started', items: START.map(entry) },
   ...developOverviewGroups,
   { label: 'Styles', items: stylesGuides },
+  { label: 'Why material', items: [entry('why-material')] },
 ];
 export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */

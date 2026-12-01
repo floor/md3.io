@@ -241,6 +241,6 @@
 /develop/stylesheets/
 /develop/upgrading/
 /get-started/installation/
-/get-started/why-material/
+/why/
 /styles/theming/
 /develop/tailwind/

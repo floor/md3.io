@@ -24,7 +24,7 @@ const fixedRoutes = [
   ['component-detail', '/components/button/'],
   ['component-playground', '/components/button/playground/', '#preview'],
   ['get-started', '/get-started/'],
-  ['why-material', '/get-started/why-material/'],
+  ['why-material', '/why/'],
   ['installation', '/get-started/installation/'],
   ['upgrading', '/develop/upgrading/'],
   ['documentation', '/develop/'],
