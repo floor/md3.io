@@ -63,6 +63,7 @@ export function sitemapPages(): SitemapPage[] {
     add('/addons/', '0.9', shell('catalog'), 'src/shared/addons.ts', 'src/server/catalog.ts');
     for (const slug of addonSlugs) add(playgroundHref(slug), '0.8', `src/shared/content/${slug}.ts`, shell('component'));
   }
+  add('/get-started/', '0.9', shell('get-started'), 'src/server/get-started.ts');
   add('/docs/', '0.9', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
   for (const slug of [...docSlugs].filter(slug => addonsPublic || !isAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
@@ -80,7 +81,7 @@ export function sitemapXml(): string {
 export const robotsTxt = (): string =>
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
-const SECTIONS: Record<string, string> = { 'Get started': '/docs/getting-started/', Components: '/components/', 'Add-ons': '/addons/', Develop: '/docs/', Styles: '/styles/' };
+const SECTIONS: Record<string, string> = { 'Get started': '/get-started/', Components: '/components/', 'Add-ons': '/addons/', Develop: '/docs/', Styles: '/styles/' };
 const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.io' };
 /**
  * A page's structured data: on the home page mtrl itself and the site, with the search

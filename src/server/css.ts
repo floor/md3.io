@@ -22,6 +22,7 @@ export const stylesheetBundles = {
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
   home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:card'],
   // Docs, a component playground, and every other page: the shell, without the homepage.
+  'get-started': [...shell, 'site', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],
   // The specs matrix (src/server/specs.ts).
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
