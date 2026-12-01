@@ -1,4 +1,6 @@
 import { RELEASES } from './releases';
+import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookmarks';
+export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
 import { resolve } from 'node:path';
@@ -31,7 +33,6 @@ export const frameworkGuides = [
   { slug: 'solid', id: 'solid', route: 'solid' },
 ] as const;
 export type FrameworkGuide = typeof frameworkGuides[number];
-export const frameworksPath = '/docs/frameworks/';
 export const frameworkGuideHref = (guide: FrameworkGuide) => `${frameworksPath}${guide.route}/`;
 const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
 
@@ -231,28 +232,13 @@ export function frameworkNavigationBoot(guide?: FrameworkGuide): string {
     })();</script>`;
   }
   const options = frameworkGuides.map(item => ({ id: item.id, path: frameworkGuideHref(item), headings: guideHeadings![item.id] }));
-  return `<script>(() => {
-    const guides = ${json(options)};
-    const followBookmark = () => {
-      if (location.pathname !== ${json(frameworksPath)}) return;
-      let hash;
-      try { hash = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      if (!hash || hash === 'frameworks') return;
-      for (const { id, path, headings } of guides) {
-        const prefix = id + '-';
-        const heading = hash.slice(prefix.length);
-        if (hash.startsWith(prefix) && headings.includes(heading)) {
-          location.replace(path + location.search + '#' + encodeURIComponent(heading));
-          return;
-        }
-      }
-      let saved;
-      try { saved = localStorage.getItem('md3-example-framework'); } catch {}
-      const guide = guides.find(item => item.id === (saved || 'vanilla'));
-      if (guide?.headings.includes(hash)) location.replace(guide.path + location.search + '#' + encodeURIComponent(hash));
-    };
-    followBookmark();
-    addEventListener('hashchange', followBookmark);
+  return `<script id="framework-bookmarks" type="application/json" data-page-head>${json(options)}</script>
+  <script>(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('md3-example-framework'); } catch {}
+    const guides = JSON.parse(document.getElementById('framework-bookmarks').textContent);
+    const landing = (${frameworkBookmarkHref.toString()})(new URL(location.href), guides, saved);
+    if (landing) location.replace(landing);
   })();</script>`;
 }
 /** A page's front matter (created, updated, status, and an optional description), as vlist.io's docs carry it. */
