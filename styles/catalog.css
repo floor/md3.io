@@ -364,6 +364,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .playground__set--row:has(> m-progress) { gap: 48px; }
 .playground__set--row > m-progress { flex: none; width: 240px; }
 .playground__set--row > m-progress[variant="circular"] { width: auto; }
+/* A horizontal divider has no intrinsic length in a max-content row. */
+.playground__set--row > m-divider:not([orientation="vertical"]) { flex: none; width: 240px; }
 .property-progress { width: 240px; display: grid; place-items: center; min-height: 48px; }
 /* Navigation shown in a phone-sized box, so a bar or a rail has its own width or height. */
 .property-screen { position: relative; overflow: hidden; border-radius: 12px; background: var(--mtrl-sys-color-surface); box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
