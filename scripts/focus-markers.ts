@@ -61,7 +61,7 @@ async function readFocus(stage: Locator) {
       if (hit) messages.push(`a leader crosses ${JSON.stringify(hit.name)}`);
     }
     const poses: number[][][] = figures.map(() => []);
-    const zoom = element.currentCSSZoom || 1;
+    const zoom = stage.width / parseFloat(getComputedStyle(element).width) || 1;
     for (const [index, { marker, box }] of geometry.entries()) {
       const at = Number(marker.dataset.marksValue);
       const figure = figures[at];
