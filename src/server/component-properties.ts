@@ -25,6 +25,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
 
+/** An overview carousel: its chosen photos first, then the layout's collection, forty in all (the owner, 2026-12-02: way more photos). */
+const overviewPhotos = (layout: CarouselVariant, chosen: number[] = []) => {
+  const first = chosen.map(carouselPhoto);
+  return [...first, ...carouselPhotos(layout).filter(photo => !chosen.includes(photo.id))].slice(0, Math.max(40, first.length));
+};
+
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string | number | boolean | undefined>;
 const attributes = (attrs: Attributes) => Object.entries(attrs)
@@ -334,7 +340,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   carousel: (slug, settings) => {
     const { layout, photos, ...options } = settings as { layout: CarouselVariant; photos?: number[] };
     const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
-      slides: (photos?.map(carouselPhoto) ?? carouselPhotos(layout).slice(0, 6)).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
+      slides: overviewPhotos(layout, photos).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
     const strip = markup.replace(/ style="[^"]*"/, '');
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel">${strip}</div>` };
   },
