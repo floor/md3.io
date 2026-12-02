@@ -1,3 +1,4 @@
+import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createAutocomplete } from 'material-addons/components/autocomplete';
