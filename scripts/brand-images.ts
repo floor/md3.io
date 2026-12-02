@@ -1,12 +1,13 @@
-// The site's icons and link preview, all from one mark (assets/brand/mark.svg, which the
-// header shows too), drawn in a browser and committed: the server serves them from
+// The site's icons and link preview, drawn in a browser and committed: the server serves them from
 // public/ and the deploy builds nothing. Run after changing the mark or the card below:
 // `bun run brand-images`.
 //
-//   - favicon.svg: the mark as it is.
-//   - favicon.ico: the mark at 16 and 32 px (PNG payloads in an ICO).
-//   - apple-touch-icon.png: 180 px, the mark on the site's background with 12% padding,
+//   - favicon.svg: the rail's Home icon (icons/gem.svg; the owner, 2026-12-02), in on-surface-variant,
+//     lighter on a dark tab.
+//   - favicon.ico: that icon at 16 and 32 px (PNG payloads in an ICO).
+//   - apple-touch-icon.png: 180 px, that icon on the site's background with 12% padding,
 //     square: iOS rounds the corners itself.
+//   - og-image.png's mark is assets/brand/mark.svg, which the header shows too.
 //   - og-image.png: the 1200×630 link preview, in vlist.io's card language.
 import { chromium, type Page } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -17,12 +18,18 @@ const root = resolve(import.meta.dir, '..');
 const publicDir = resolve(root, 'public');
 const mark = readFileSync(resolve(root, 'assets/brand/mark.svg'), 'utf8');
 const dataUrl = `data:image/svg+xml;base64,${Buffer.from(mark).toString('base64')}`;
+const gem = readFileSync(resolve(root, 'icons/gem.svg'), 'utf8');
+/** The gem in one color, for the raster icons. */
+const gemIn = (color: string) => gem.replace(' aria-hidden="true"', '').replace('fill="currentColor"', `fill="${color}"`);
+const favicon = gem.replace(' width="24" height="24"', '').replace('fill="currentColor" aria-hidden="true">',
+  'fill="#49454f" role="img" aria-label="material"><title>material</title><style>@media (prefers-color-scheme: dark) { svg { fill: #cac4d0 } }</style>');
+const urlOf = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 const font = (file: string) => `url(data:font/woff2;base64,${readFileSync(resolve(root, 'fonts', file)).toString('base64')}) format("woff2")`;
 
 /** The mark at a size, with padding on a background, or on nothing. */
-async function renderMark(page: Page, size: number, padding = 0, background = 'transparent'): Promise<Buffer> {
+async function renderMark(page: Page, size: number, padding = 0, background = 'transparent', source = dataUrl): Promise<Buffer> {
   await page.setViewportSize({ width: size, height: size });
-  await page.setContent(`<style>html,body{margin:0;background:${background}}img{display:block;box-sizing:border-box;width:${size}px;height:${size}px;padding:${padding}px}</style><img src="${dataUrl}" alt="">`);
+  await page.setContent(`<style>html,body{margin:0;background:${background}}img{display:block;box-sizing:border-box;width:${size}px;height:${size}px;padding:${padding}px}</style><img src="${source}" alt="">`);
   await page.locator('img').evaluate((img: HTMLImageElement) => img.decode());
   return page.screenshot({ omitBackground: background === 'transparent' });
 }
@@ -107,10 +114,10 @@ const card = `<!doctype html><html><head><style>
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
-  writeFileSync(resolve(publicDir, 'favicon.svg'), mark);
-  const [png16, png32] = [await renderMark(page, 16), await renderMark(page, 32)];
+  writeFileSync(resolve(publicDir, 'favicon.svg'), favicon.trim() + '\n');
+  const [png16, png32] = [await renderMark(page, 16, 0, 'transparent', urlOf(gemIn('#49454f'))), await renderMark(page, 32, 0, 'transparent', urlOf(gemIn('#49454f')))];
   writeFileSync(resolve(publicDir, 'favicon.ico'), ico([{ size: 16, png: png16 }, { size: 32, png: png32 }]));
-  writeFileSync(resolve(publicDir, 'apple-touch-icon.png'), await renderMark(page, 180, Math.round(180 * 0.12), '#0c0c10'));
+  writeFileSync(resolve(publicDir, 'apple-touch-icon.png'), await renderMark(page, 180, Math.round(180 * 0.12), '#0c0c10', urlOf(gemIn('#cac4d0'))));
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(card);
   await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(img => img.decode())]));
