@@ -118,8 +118,8 @@ export function installSpecifier(version: string): string {
 const libraryVersion = (): string =>
   JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')).version as string;
 
-/** The release an install block shows until the reader chooses: the one this site is built against. */
-export const defaultRelease = () => RELEASES.find(({ specifier }) => specifier === installSpecifier(libraryVersion()))!.id;
+/** The release an install block shows until the reader chooses: npm's latest (the owner, 2026-12-02). */
+export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
 
 /**
  * An `install` fence (its text is the packages) as one command per package manager, with a
