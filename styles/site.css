@@ -166,9 +166,10 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .doc-toc a { min-height: 32px; padding-block: 4px; line-height: 1.4; }
 }
 /* The home body at the width and inset of the Components page's body, .page-hero-body
-   (the owner, 2026-12-02): 1208px, inside the page's 8px and its 12 to 64px side inset. */
+   (the owner, 2026-12-02): 1208px, inside the page's 8px and its 12 to 64px side inset; above
+   1600px too, where shell.css caps the page at 1500px. */
 .home .content { container-type: inline-size; }
-.landing { box-sizing: border-box; width: 100%; max-width: calc(1208px + 2 * (8px + clamp(12px, 5cqi, 64px))); margin: auto; padding: 0 calc(8px + clamp(12px, 5cqi, 64px)); }
+.landing, .home .content > .landing { box-sizing: border-box; width: 100%; max-width: calc(1208px + 2 * (8px + clamp(12px, 5cqi, 64px))); margin: auto; padding: 0 calc(8px + clamp(12px, 5cqi, 64px)); }
 /* The home's header: two sentences, each on its line. */
 .home-header .page-hero__text h1 { font-size: clamp(34px, 10.4cqi, 72px); line-height: 1.08; }
 .home-header .hero__tagline .text-link { font-size: inherit; }
