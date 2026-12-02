@@ -77,7 +77,7 @@
     {
       "key": "caret",
       "title": "Caret",
-      "text": "Without one, 4dp from its target; with one, 8dp, as 3.16 always had it.",
+      "text": "Opt-in: by default a tooltip has none, and sits 4dp from its target; with one, 8dp, as 3.16 always had it.",
       "layout": "stage",
       "row": true,
       "values": [
