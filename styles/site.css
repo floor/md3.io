@@ -104,7 +104,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
    when the site font arrived. */
 @container (max-width: 759px) { .page-hero__text { justify-content: flex-start; } }
 @container (min-width: 760px) {
-  .page-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  /* Its two parts the same width (the owner, 2026-12-02). */
+  .page-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Every header is 544px tall (the owner, 2026-12-01). */
   .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
