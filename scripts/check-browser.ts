@@ -317,7 +317,8 @@ try {
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'light', 'The site mode and the preview mode moved apart');
   await page.evaluate(() => localStorage.setItem('md3-preview-appearance', '{invalid json'));
   await page.reload();
-  await assertAppearance('monochrome', 'light');
+  // An unreadable saved appearance is no choice: Purple, Baseline (the owner, 2026-12-02).
+  await assertAppearance('baseline', 'light');
 
   await page.goto(`${base}components/button/develop/`);
   await page.locator('.component-hero h1').waitFor();
