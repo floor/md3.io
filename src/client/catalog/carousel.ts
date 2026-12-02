@@ -1,5 +1,6 @@
 // The carousel card (and a component page's hero): the factory, so it can scroll freely.
 // <m-carousel> takes no snap attribute (material 3.16.4), and snapping is on by default.
+import '../carousel-engine';
 import 'material/elements/css/carousel';
 import createCarousel from 'material/components/carousel';
 import { defineCarousel } from 'material/elements';

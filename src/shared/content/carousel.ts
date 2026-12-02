@@ -5,7 +5,7 @@ import type { CarouselConfig, CarouselSlide } from 'material/components/carousel
 import { type CarouselVariant, carouselPhoto, carouselPhotos, carouselPhotoUrl } from '../carousel-photos';
 import { type ComponentState, type Control, type Scenario, bool, choose, pick, range, section, string, toggle } from './types';
 
-/** Twenty-four photos per layout, enough for each to scroll as it does with a real collection. */
+/** Every captioned photo, the layout's own twenty-four first: a collection long enough to browse. */
 const carouselSlides = (state: ComponentState) => {
   const variant = pick(state, 'variant', ['multi-browse', 'uncontained', 'hero', 'hero-center', 'full-screen'], 'multi-browse');
   return carouselPhotos(variant).map(photo => ({ image: carouselPhotoUrl(variant, photo.id), alt: `${photo.title}, ${photo.location}`, ...(state.captions ? { title: photo.title, description: photo.location } : {}) }));
@@ -27,8 +27,8 @@ interface CarouselSet {
 /**
  * Named collections from m3.material.io/components/carousel/guidelines (read 6
  * October 2026); each photo was opened and checked to be what its figure shows.
- * `default` is not here: today's twenty-four photos per layout stay exactly as
- * they were. The figures' trailing "Show all" is in neither set: the carousel
+ * `default` is not here: each layout shows its own twenty-four photos first,
+ * then the rest of the catalog. The figures' trailing "Show all" is in neither set: the carousel
  * offers no place for one action after the last item
  * (material/src/components/carousel/types.ts, CarouselConfig), so it is
  * recorded as a gap rather than faked.
@@ -103,7 +103,7 @@ export const carouselComponent = {
     return {
       variant: pick(state, 'variant', ['multi-browse', 'uncontained', 'hero', 'hero-center', 'full-screen'], 'multi-browse'),
       itemWidth: Number(state.itemWidth), gap: Number(state.gap), padding: Number(state.padding), cornerRadius: Number(state.cornerRadius), snap: bool(state, 'snap'),
-      // A named collection is shorter than the default's twenty-four photos.
+      // A named collection is shorter than the default collection.
       initialSlide: Math.min(Number(state.initialSlide), slides.length - 1),
       ariaLabel: set?.ariaLabel ?? 'Places to explore',
       slides,
