@@ -215,7 +215,6 @@ const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
   'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
   installation: 'Install the package, import the styles, render a component.',
-  upgrading: 'What changes from 3.16 to 3.17, and how to keep the 3.16 look.',
 };
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /**
@@ -576,7 +575,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
+  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and bundle size.', 'docs', { docCard });
+  else if (path === '/develop/upgrading/' || path === '/develop/upgrading.md') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/develop/' } });
   else if (path === '/components/textfield/' || path === '/preview/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${path.replace('textfield', 'text-field')}${url.search}` } });
   else if (componentTabMatch && isComponent(componentTabMatch[1]!) && inSection(componentTabMatch[1]!) && componentTabs(componentTabMatch[1]!).includes(componentTabMatch[2] as ComponentTab)) {
     const slug = componentTabMatch[1]!;

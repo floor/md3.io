@@ -13,7 +13,7 @@ describe('Markdown for AI tools', () => {
     const llms = await get('/llms.txt');
     expect([llms.status, llms.type, llms.robots]).toEqual([200, 'text/plain; charset=utf-8', null]);
     expect(llms.body).toStartWith('# md3.io: material, Material 3 Expressive components for the web\n\n> ');
-    for (const heading of ['## Get started', '## Architecture', '## Frameworks', '## Layout', '## Upgrading to 3.17', '## Styles', '## Components', '## Optional']) expect(llms.body).toContain(heading);
+    for (const heading of ['## Get started', '## Architecture', '## Frameworks', '## Styling', '## Layout', '## Bundle size', '## Styles', '## Components', '## Optional']) expect(llms.body).toContain(heading);
     const links = [...llms.body.matchAll(/https:\/\/md3\.io(\/[^)\s]+\.(?:md|txt))/g)].map(match => match[1]!);
     expect(links.length).toBeGreaterThan(40);
     for (const link of new Set(links)) {

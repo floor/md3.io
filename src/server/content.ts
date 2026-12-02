@@ -50,10 +50,9 @@ const DEVELOP = [
   { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
   { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
   'bundle-size',
-  'upgrading',
 ] as const;
 const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
-const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -86,6 +85,8 @@ export function movedDoc(path: string, framework: string | null = null): string 
     : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
   const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);
   const known = section === 'addons' ? isAddon(slug) : isGuide(slug) || section === 'components' && (slug === 'form' || slug === 'colorpicker' || Object.hasOwn(components, slug));
+  // Upgrading to 3.17 waits for 3.17.0 (the owner, 2026-12-02): its file is docs/components/_upgrading.md.
+  if (slug === 'upgrading' && section !== 'components') return '/develop/';
   if (!known) return null;
   return ending === '.md' && !addonDocuments.has(slug) ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
 }
