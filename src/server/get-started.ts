@@ -18,7 +18,7 @@ export const getStartedSections = [
     cards: [card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.'), ...ownApiCards.map(guideCard)] },
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle', icon: 'download', href: '#install',
     summary: 'Package managers and the first component.', text: 'Install material, import its styles, render a component.',
-    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', '/develop/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
+    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.')] },
   { id: 'frameworks', title: 'Frameworks', shape: 'rings', mark: 'clover4Leaf', icon: 'code', href: '#frameworks',
     summary: 'React, Vue, Svelte and Solid.', text: 'The components in React, Vue, Svelte and Solid.',
     cards: frameworkCards.map(guideCard) },

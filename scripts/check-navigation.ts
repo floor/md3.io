@@ -13,7 +13,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/client-navigation')
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
 const reactGuide = '/develop/frameworks/react/';
-const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/develop/upgrading/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/develop/server-rendering/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
