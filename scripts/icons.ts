@@ -53,7 +53,7 @@ const names = [
   'chevron_right',
   'first_page',
   'last_page',
-  // The device chooser (src/client/device-frame.ts).
+  // Devices.
   'desktop_windows',
   'screen_rotation',
   'smartphone',
@@ -156,7 +156,7 @@ const names = [
   // The search dialog's key hints (src/server/shells/search.eta): ↓ and ↵ as icons.
   'arrow_downward',
   'keyboard_return',
-  // The Email example (examples/email/): reply on a message, the Drafts destination.
+  // A mail app's figures: reply on a message, the Drafts destination.
   'reply',
   'drafts',
   // The bottom sheet's open button, to expand it full.
@@ -164,6 +164,8 @@ const names = [
   // The home hero's releases: Latest and Next.
   'verified',
   'science',
+  'apps',
+  'add_circle',
 ];
 // Rounded, weight 400, grade 0, optical size 24: the Google Fonts defaults for the
 // Rounded style. Each symbol comes outlined (`name.svg`) and filled (`name-fill.svg`),

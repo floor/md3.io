@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { minifyCss } from '../src/server/css';
+import { isStockThemeSheet } from '../src/server/assets';
 
 const root = resolve(import.meta.dir, '..');
 const dist = resolve(root, 'dist');
@@ -70,8 +71,9 @@ for (const library of ['material', 'material-addons']) {
   for (const file of walk(resolve(dist, library), name => name.endsWith('.css'))) {
     const rel = relative(resolve(dist, library), file).split('\\').join('/');
     const logical = `/dist/${library}/${rel}`;
-    const minified = Buffer.from(minifyCss(readFileSync(file, 'utf8')));
-    await publish(logical, minified, dirname(file), basename(file), logical.slice(0, logical.lastIndexOf('/') + 1));
+    const source = readFileSync(file);
+    const bytes = isStockThemeSheet(logical) ? source : Buffer.from(minifyCss(source.toString('utf8')));
+    await publish(logical, bytes, dirname(file), basename(file), logical.slice(0, logical.lastIndexOf('/') + 1));
   }
 }
 
@@ -83,22 +85,6 @@ for (const name of readdirSync(stylesDir)) {
   const logical = `/styles/${name}`;
   const minified = Buffer.from(minifyCss(readFileSync(join(stylesDir, name), 'utf8')));
   await publish(logical, minified, resolve(dist, 'styles'), name, '/dist/styles/');
-}
-
-// An example's layout CSS is read from examples/<slug>/styles.css at request time.
-// The hashed copy is the minified text that route sends. Folders starting with _
-// (examples/_template) are scaffolding to copy, not examples: nothing registers
-// them, so nothing else in the build ever looks at them either.
-const examplesRoot = resolve(root, 'examples');
-if (existsSync(examplesRoot)) {
-  for (const slug of readdirSync(examplesRoot)) {
-    if (slug.startsWith('_')) continue;
-    const file = join(examplesRoot, slug, 'styles.css');
-    if (!statSafe(file)) continue;
-    const logical = `/examples-styles/${slug}.css`;
-    const minified = Buffer.from(minifyCss(readFileSync(file, 'utf8')));
-    await publish(logical, minified, resolve(dist, 'examples-styles'), `${slug}.css`, '/dist/examples-styles/');
-  }
 }
 
 // The header mark. Hashed under dist so a server restart does not change the HTML.

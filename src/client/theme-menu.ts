@@ -1,41 +1,58 @@
-// The header's Themes menu: material's own menu, loaded on first use (site.ts imports
-// this chunk on the button's first hover, focus or click), with the icon button's own
-// definition, so a page that never opens it carries neither. The items come from the
-// inert #theme-menu-template (base.eta); the current theme's item shows a check.
+// Native Color and Style menus; Contrast is the Style menu’s only submenu.
 import 'material/elements/css/menu';
 import 'material/elements/css/icon-button';
 import { defineIconButton, defineMenu } from 'material/elements';
-
-defineIconButton();
-defineMenu();
-
+import { THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, resolveTheme } from '../shared/theme-choice';
+import type { Appearance } from './appearance';
+defineIconButton(); defineMenu();
 type MenuHost = HTMLElement & { show(): void; hide(): void };
-let menu: MenuHost | null = null;
+type Picker = 'color' | 'theme';
+const menus = new Map<Picker, MenuHost>();
 const check = document.querySelector<HTMLTemplateElement>('#theme-menu-template')?.dataset.check ?? '';
-
-/** The menu, made once from the template inside the header's material scope. */
-export function themeMenu(onSelect: (theme: string) => void, onOpen: (open: boolean) => void): MenuHost | null {
-  if (menu) return menu;
-  const template = document.querySelector<HTMLTemplateElement>('#theme-menu-template');
+export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>) => void, onOpen: (open: boolean) => void): MenuHost | null {
+  if (menus.has(picker)) return menus.get(picker)!;
+  const template = document.querySelector<HTMLTemplateElement>(`#${picker}-menu-template`);
   const made = template?.content.firstElementChild?.cloneNode(true) as MenuHost | undefined;
   if (!template || !made) return null;
-  template.after(made);
-  // Material's menu opens itself from its anchor after the first time: the current
-  // theme's check is refreshed on every open.
-  made.addEventListener('open', () => { markTheme(document.documentElement.dataset.siteTheme ?? 'baseline'); onOpen(true); });
-  made.addEventListener('close', () => onOpen(false));
-  made.addEventListener('select', event => {
-    const theme = (event as CustomEvent<{ value?: string }>).detail?.value;
-    if (theme) onSelect(theme);
+  template.after(made); menus.set(picker, made);
+  // The button is filled while its menu is open, as M3's selected icons.
+  const button = document.querySelector<HTMLElement>(`#${picker}-picker`);
+  const outlined = button?.getAttribute('icon');
+  const fill = (open: boolean) => { const icon = open ? template.dataset.filled : outlined; if (icon) button?.setAttribute('icon', icon); };
+  made.addEventListener('open', event => {
+    if (event.target !== made) return;
+    for (const other of menus.values()) if (other !== made) other.hide();
+    markTheme(document.documentElement.dataset.siteTheme ?? 'baseline'); fill(true); onOpen(true);
   });
-  menu = made;
-  return menu;
+  made.addEventListener('close', event => { if (event.target === made) { fill(false); onOpen(false); } });
+  made.addEventListener('select', event => {
+    const [kind, value] = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').split(':');
+    // A color keeps the style, Monochrome included (the owner, 2026-12-01).
+    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect({ color: value });
+    if (kind === 'style' && THEME_STYLES.some(s => s.id === value)) onSelect({ style: value });
+    if (kind === 'contrast' && THEME_CONTRASTS.includes(value as never)) onSelect({ contrast: value as Appearance['contrast'] });
+  });
+  return made;
 }
-
-/** Marks the current theme's item with the check icon. */
 export function markTheme(theme: string): void {
-  for (const item of menu?.querySelectorAll('m-menu-item') ?? []) {
-    if (item.getAttribute('value') === theme && check) item.setAttribute('icon', check);
-    else item.removeAttribute('icon');
+  const choice = resolveTheme({ theme, contrast: document.documentElement.dataset.themeContrast });
+  const set = (item: Element, key: string, value: string | null) => {
+    if (value === null) { if (item.hasAttribute(key)) item.removeAttribute(key); }
+    else if (item.getAttribute(key) !== value) item.setAttribute(key, value);
+  };
+  for (const menu of menus.values()) for (const item of menu.querySelectorAll('m-menu-item')) {
+    const value = item.getAttribute('value') ?? '';
+    if (value === 'group-contrast') {
+      set(item, 'supporting-text', choice.contrast[0]!.toUpperCase()+choice.contrast.slice(1));
+      continue;
+    }
+    const [kind, id] = value.split(':');
+    if (!['color', 'style', 'contrast'].includes(kind!)) continue;
+    const selected = id === choice[kind as 'color' | 'style' | 'contrast'];
+    if (kind === 'color') {
+      const color = THEME_COLORS.find(c => c.id === id)!;
+      set(item, 'icon', `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${color.seed}"/>${selected ? '<path d="m7 12 3 3 7-7" fill="none" stroke="white" stroke-width="2"/>' : ''}</svg>`);
+    } else set(item, 'icon', selected ? check : null);
+    set(item, 'disabled', kind === 'style' && choice.color !== 'purple' && (id === 'rainbow' || id === 'fruit-salad') ? '' : null);
   }
 }

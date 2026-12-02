@@ -7,7 +7,7 @@
     "name": "time picker",
     "content": {
       "template": "picker",
-      "surface": "type-dial",
+      "title": "Select time",
       "type": "dial",
       "value": "11:00"
     }
@@ -19,7 +19,7 @@
     "name": "time entry",
     "content": {
       "template": "picker",
-      "surface": "type-input",
+      "title": "Select time",
       "type": "input",
       "value": "11:00"
     }
@@ -37,8 +37,8 @@
           "name": "Dial",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "type-dial",
             "type": "dial"
           }
         },
@@ -47,8 +47,8 @@
           "name": "Input",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "type-input",
             "type": "input"
           }
         }
@@ -66,8 +66,8 @@
           "name": "12-hour",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "format-12h",
             "format": "12h"
           }
         },
@@ -76,8 +76,8 @@
           "name": "24-hour",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "format-24h",
             "format": "24h"
           }
         }
@@ -94,8 +94,8 @@
           "label": "vertical",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "orientation-vertical",
             "orientation": "vertical"
           }
         },
@@ -103,8 +103,8 @@
           "label": "horizontal",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "orientation-horizontal",
             "orientation": "horizontal"
           }
         }
@@ -122,8 +122,8 @@
           "name": "Without seconds",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "seconds-off",
             "showSeconds": false
           }
         },
@@ -132,9 +132,38 @@
           "name": "With seconds",
           "content": {
             "template": "picker",
+            "title": "Select time",
             "value": "11:00",
-            "surface": "seconds-on",
             "showSeconds": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "spring",
+      "title": "Dial motion",
+      "text": "Choose an hour: the hand moves with the fast spatial spring, or the default one of 3.16.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "fast-spatial",
+          "name": "Fast",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "dialSpring": "fast-spatial"
+          }
+        },
+        {
+          "label": "default-spatial",
+          "name": "Default",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "dialSpring": "default-spatial"
           }
         }
       ]

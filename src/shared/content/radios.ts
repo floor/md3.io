@@ -156,7 +156,7 @@ const radiosScenarios: readonly Scenario[] = [
 ];
 
 export const radiosComponent = {
-  group: 'Selection & input', name: 'Radio buttons', factory: 'createRadios', variable: 'radios',
+  group: 'Selection & input', name: 'Radio button', factory: 'createRadios', variable: 'radios',
   description: 'Choose one option from a set. Explore orientation, label placement, and disabled options.',
   summary: 'One choice from a related set.', styles: ['radios'],
   scenarios: radiosScenarios,

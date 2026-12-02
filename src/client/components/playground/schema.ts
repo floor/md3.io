@@ -11,6 +11,12 @@ export interface PlaygroundValueSpec {
   name?: string;
   /** The component's options for this value: its code in every framework comes from them. */
   config?: Record<string, unknown>;
+  /**
+   * Where the preview must differ from its code, and why. By default they are the same: the preview is the element
+   * its code writes (the owner, 2026-11-30). `set` is over the options, in the preview only; test/playground.test.ts
+   * allows these differences and no other.
+   */
+  preview?: { set: Record<string, unknown>; because: string };
   /** The vanilla code written out, where the value needs more than its config. */
   vanilla?: string;
   /** What the page shows: a named template and its settings, resolved by the page. */
@@ -36,6 +42,8 @@ export interface PlaygroundGroupSpec {
   set?: boolean;
   /** A set's values one under the other (wide ones), their numbers beside them. */
   stack?: boolean;
+  /** A set's values two to a row: one property across, another down. */
+  pairs?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
 }
@@ -112,6 +120,7 @@ function checkValue(value: unknown, at: string, errors: string[], onLabel?: (lab
   else onLabel?.(value.label);
   if (value.config !== undefined && !isRecord(value.config)) errors.push(`${at}.config: an object`);
   if (value.content !== undefined && !(isRecord(value.content) && typeof value.content.template === 'string')) errors.push(`${at}.content: { template, … }`);
+  if (value.preview !== undefined && !(isRecord(value.preview) && isRecord(value.preview.set) && Object.keys(value.preview.set).length && typeof value.preview.because === 'string' && value.preview.because)) errors.push(`${at}.preview: { set: { option: value }, because: why }`);
   checkLayout(value.layout, at, errors);
   checkTools(value.tools, at, errors);
   if (value.background !== undefined && value.background !== 'dots' && value.background !== 'none') errors.push(`${at}.background: dots or none`);

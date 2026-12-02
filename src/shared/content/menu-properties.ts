@@ -1,6 +1,6 @@
 // The menu's Overview values (the owner's reference, M3's figures, 2026-11-26): each value's items, config,
-// selected item and the control that opens it. The browser builds them (src/client/catalog/menu.ts); the server
-// writes their code from them (src/server/component-properties.ts).
+// selected item and the control that opens it. The server writes their code and their figure from them
+// (src/server/component-properties.ts); the browser builds the figure (src/client/catalog/menu.ts).
 import type { MenuConfig } from 'material/components/menu';
 import { symbols } from '../icons';
 
@@ -28,7 +28,9 @@ const format: Entries = [item('Text', { icon: symbols.bold, hasSubmenu: true, su
   item('Format options', { icon: symbols.formatPaint, hasSubmenu: true, submenu: [item('Size & rotation'), item('Position'), item('Recolour'), item('Adjustments'), { type: 'divider' }, item('Drop shadow'), item('Reflection')] as never }), item('Clear formatting', { icon: symbols.formatClear, shortcut: '⌘\\' })] as Entries;
 const photo: Entries = [item('Share', { icon: symbols.share }), item('Download', { icon: symbols.download }), item('Copy link', { icon: symbols.link }), { type: 'divider' }, item('Delete', { icon: symbols.delete })] as Entries;
 export type Trigger = 'button' | 'icon' | 'split' | 'photo' | 'fab' | 'format';
-/** `md3-catalog-menu-<suffix>`: the menu's config, items, selected item and the control that opens it. */
+/** A figure's scene: what opens the menu and stands around it, the item selected, the submenu open. */
+export interface MenuScene { kind?: Trigger; selected?: string; submenu?: string }
+/** Each figure: the menu's config, items, selected item and the control that opens it. */
 export const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; entries: Entries; selected?: string; trigger?: Trigger; submenu?: string }> = {
   submenu: { entries: format, trigger: 'format', submenu: 'line-paragraph-spacing', selected: 'line-paragraph-spacing' },
   'variant-gap': { entries: vertical('gap'), selected: 'item-3' }, 'variant-divider': { entries: vertical('divider'), selected: 'item-3' },

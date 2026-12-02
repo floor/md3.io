@@ -138,7 +138,7 @@
     --text: var(--mtrl-sys-color-on-surface, #1a1a2e);
     --text-muted: var(--mtrl-sys-color-on-surface-variant, #40405a);
     --text-dim: var(--mtrl-sys-color-on-surface-variant, #5c5c78);
-    --bg: var(--mtrl-sys-color-surface, #ffffff);
+    --bg: var(--mtrl-sys-color-surface-container-lowest, #ffffff);
     --bg-sidebar: var(--mtrl-sys-color-surface-container-low, #f5f5f8);
     --bg-card: var(--mtrl-sys-color-surface-container, #f0f0f5);
     --bg-card-hover: var(--mtrl-sys-color-surface-container-high, #e8e8f0);

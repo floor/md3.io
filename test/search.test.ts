@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
-import { SECTIONS, searchSite, tokenize } from '../src/server/search';
-import { addonsPublic, showcasePublic, stylesPublic } from '../src/shared/visibility';
+import { SECTIONS, nameForms, searchSite, tokenize } from '../src/server/search';
+import { componentSlugs, components as componentRegistry } from '../src/shared/components';
+import { addonsPublic, stylesPublic } from '../src/shared/visibility';
 
 
 const components = (query: string) => searchSite(query).filter(result => result.section === 'Components').map(result => result.url);
@@ -13,7 +14,7 @@ describe('site search', () => {
   });
   test('an attribute finds its component first', () => {
     const [first] = searchSite('peek-height');
-    expect(first).toMatchObject({ section: 'Components', title: 'Bottom sheet', url: '/components/bottom-sheet/' });
+    expect(first).toMatchObject({ section: 'Components', title: 'Bottom sheets', url: '/components/bottom-sheet/' });
     expect(first!.snippet).toContain('peek-height');
     expect(searchSite('peek')[0]!.url).toBe('/components/bottom-sheet/');
   });
@@ -28,15 +29,15 @@ describe('site search', () => {
     expect(searchSite('createDialog')[0]!.url).toBe('/components/dialog/');
   });
   test('a docs heading links to its section, and the anchor exists', () => {
-    const result = searchSite('swatches only').find(hit => hit.section === 'Docs');
+    const result = searchSite('swatches only').find(hit => hit.section === 'Develop');
     if (!addonsPublic) { expect(result?.url.startsWith('/docs/addons/') ?? false).toBe(false); return; }
-    expect(result).toMatchObject({ section: 'Docs', url: '/docs/addons/colorpicker/#swatches-only' });
+    expect(result).toMatchObject({ section: 'Develop', url: '/docs/addons/colorpicker/#swatches-only' });
     expect(renderDocument('colorpicker')!.html).toContain('id="swatches-only"');
   });
   test('component search labels name a family or Component', () => {
     expect(searchSite('peek-height').find(result => result.section === 'Components')?.group).toBe('Sheets');
     expect(searchSite('Dialog').find(result => result.url === '/components/dialog/')?.group).toBe('Component');
-    if (addonsPublic) expect(searchSite('swatches only').find(result => result.section === 'Docs')?.group).toBe('Add-on');
+    if (addonsPublic) expect(searchSite('swatches only').find(result => result.section === 'Develop')?.group).toBe('Add-on');
     expect(searchSite('side sheet', 50).find(result => result.url.startsWith('/components/side-sheet/develop/'))?.group).toBe('Sheets');
   });
   test('an add-on uses its own path and result label', () => {
@@ -45,20 +46,32 @@ describe('site search', () => {
       section: 'Add-ons', group: 'Add-on', title: 'Avatar',
     });
   });
-  test('an example is found by its name', () => {
-    if (!showcasePublic) { expect(searchSite('settings').some(result => result.section === 'Showcase')).toBe(false); return; }
-    expect(searchSite('settings').find(result => result.section === 'Showcase')?.url).toBe('/showcase/settings/');
-  });
-  test('results come one per page, grouped Components, Add-ons, Styles, Docs, Showcase', () => {
+  test('results come one per page, grouped Components, Add-ons, Styles, Develop', () => {
     const results = searchSite('dialog', 50);
     expect(new Set(results.map(result => result.url.split('#')[0])).size).toBe(results.length);
     const order = results.map(result => SECTIONS.indexOf(result.section));
     expect(order).toEqual([...order].sort((a, b) => a - b));
   });
   test('the Styles pages are found by what they list', () => {
-    if (!stylesPublic) { expect(searchSite('typography').some(result => result.section === 'Styles')).toBe(false); return; }
+    if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/') && !result.url.startsWith('/styles/theming/'))).toBe(false); return; }
     expect(searchSite('typography')[0]).toMatchObject({ section: 'Styles', url: '/styles/typography/' });
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
+  });
+  test('a singular or plural name finds that component first', () => {
+    expect(componentSlugs).toHaveLength(36);
+    for (const slug of componentSlugs) {
+      for (const query of nameForms(componentRegistry[slug].name)) {
+        expect(searchSite(query)[0]?.url, query).toBe(`/components/${slug}/`);
+      }
+    }
+  });
+  test('these names open their own page, written out', () => {
+    expect(searchSite('button')[0]?.url).toBe('/components/button/');
+    expect(searchSite('fab')[0]?.url).toBe('/components/fab/');
+    expect(searchSite('dialog')[0]?.url).toBe('/components/dialog/');
+    expect(searchSite('text field')[0]?.url).toBe('/components/text-field/');
+    expect(searchSite('date picker')[0]?.url).toBe('/components/datepicker/');
+    expect(searchSite('progress indicator')[0]?.url).toBe('/components/progress/');
   });
   test('an empty or blank query has no results', () => {
     expect(searchSite('')).toEqual([]);

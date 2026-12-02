@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-10
+updated: 2026-11-30
 status: published
 ---
 
@@ -8,7 +8,7 @@ status: published
 
 `material/elements` has every component as a custom element: `<m-switch>`, `<m-tabs>`, `<m-dialog>`.
 Each element builds its factory inside its own shadow root, so it works in plain HTML, server
-templates and any framework. [Getting started](../getting-started/) covers the install and the
+templates and any framework. [Installation](installation.md) covers the install and the
 styles; this page covers what is specific to the elements.
 
 ## Register the elements
@@ -51,7 +51,7 @@ defineMenu();
 To defer a closed menu, load `material/elements/preupgrade/menu.css` before upgrade, then defer
 both `material/elements/menu` and `material/elements/css/menu`. Call `defineMenu()` when both
 imports resolve; callers must await registration before using element methods. Initially open
-menus need eager registration and ready styles. See [Menu](../components/menu/#deferred-delivery).
+menus need eager registration and ready styles. See [Menus](menu.md#deferred-delivery).
 
 ## Attributes and properties
 
@@ -105,6 +105,10 @@ A composite reads its items from children that render nothing: `<m-tab>` in `<m-
 and so on. Their text is the label, unless they have a `label` attribute. The parent watches
 them, so adding, removing or editing one updates it.
 
+They are data: the parent draws the tabs, the options and the destinations in its own shadow
+root, and the children have no box. So a click, a style or a test locator goes to the parent, or
+to the control inside it by its role and name.
+
 ```html
 <m-tabs value="songs">
   <m-tab value="songs">Songs</m-tab>
@@ -138,7 +142,8 @@ form-associated, as native controls are.
   a checkbox submits its `value` (or `on`) when checked, and nothing otherwise.
 - **Reset:** `form.reset()` returns each control to its attributes.
 - **Validity:** `required`, and a text field's `pattern`, set the element's validity: an invalid
-  control blocks the submit and matches `:invalid`.
+  control blocks the submit and matches `:invalid`. It does not take the error look by itself:
+  set `error` and `supporting-text` when your app wants to show why.
 - **Restore:** when the browser restores a form (a back navigation, an autofill), each control
   gets its value back.
 - **Labels:** a `<label for>` pointing at the element activates it: it toggles a switch, focuses
@@ -164,7 +169,7 @@ omitting global light-DOM ripple rules already carried by each element's shadow 
 Use `base` for factories or page-level `data-ripple`, or `material/styles/base-lite` for element
 pages omitting the reset and contrast modes. Explicit `data-theme-contrast` still needs
 `material/styles/contrast`. Choose one base; the typography JavaScript entry imports the full
-base, so see [Theming](../theming/#the-baseline) for loading typography CSS separately.
+base, so see [Theming](theming.md#the-baseline) for loading typography CSS separately.
 
 The shadow root keeps the page's CSS out, except what inherits. The chosen base and themes
 stay in the page: the `--mtrl-sys-*` colour, type and shape tokens are custom properties, which
@@ -185,7 +190,7 @@ expose no `::part` yet: the custom properties are the styling surface.
 
 To opt custom elements into the Sass typography role-fallback profile (`$typescale-tokens: true`),
 or configure `$tag-prefix` and `$contrast-emit` once through `material/src/styles/config` (see
-[Theming](../theming/#typography-role-fallbacks)):
+[Theming](theming.md#typography-role-fallbacks)):
 
 1. Compile matching pre-upgrade CSS through `material/src/styles/preupgrade` (which includes the
    `mtrl.preupgrade` layer and linked-SSR rollback; add `$tag-prefix: "md"` when registering
@@ -276,7 +281,7 @@ fields mount in about 290 ms as elements against about 150 ms as factories; with
 four times, in about 1.4 s against about 0.63 s. These are medians of 15 runs.
 
 A form or a page has far fewer. For hundreds of instances created at once, a long
-editable table for example, use the [Vanilla](../vanilla/) factories there; they mix with the
+editable table for example, use the [factories](vanilla.md) there; they mix with the
 elements on the same page.
 
 The React, Vue, Svelte and Solid components render these elements, so all of this holds there

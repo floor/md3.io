@@ -30,10 +30,17 @@
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
 .playground .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
+/* On a phone the number goes under its value, as in a set: its column would take a third of the block. */
+@media (max-width: 599px) {
+  .playground > .property-value { grid-template-columns: minmax(0, auto); justify-items: center; gap: 12px; margin-inline: auto; }
+  .playground > .property-value figcaption { grid-row: auto; justify-self: center; }
+}
 /* A set: a property's values on one stage, their numbers under them. */
 .playground__set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; width: 100%; }
 .playground__set > .property-value { grid-template-columns: auto; justify-items: center; gap: 12px; }
 .playground__set > .property-value figcaption { grid-row: auto; justify-self: center; }
+/* Two to a row, from the width of a tablet. */
+@media (min-width: 600px) { .playground__set--pairs { display: grid; grid-template-columns: repeat(2, auto); justify-items: center; } }
 .playground__set--stack { flex-direction: column; flex-wrap: nowrap; gap: 20px; width: max-content; min-width: 100%; }
 .playground__set--stack > .property-value { grid-template-columns: 6em auto 6em; align-items: center; gap: 16px; }
 @media (max-width: 839px) { .playground__set--stack { align-items: flex-start; width: 100%; min-width: 0; } .playground__set--stack > .property-value { grid-template-columns: auto minmax(0, auto); max-width: 100%; } .playground__set--stack > .property-value > * { max-width: 100%; } }
@@ -51,6 +58,10 @@
 .playground > .playground__corner--top-end { top: var(--playground-edge); inset-inline-end: var(--playground-edge); flex-direction: row-reverse; }
 .playground > .playground__corner--bottom-start { bottom: var(--playground-edge); inset-inline-start: var(--playground-edge); }
 .playground > .playground__corner--bottom-end { bottom: var(--playground-edge); inset-inline-end: var(--playground-edge); flex-direction: row-reverse; }
+/* Nothing scrolls in a block, save what no zoom fits: a figure is fitted to it (fit.ts). Where a narrow stage scrolls (styles/catalog.css), the
+   buttons' 48px targets, past its edge, made it scroll by 4px (the owner, 2026-11-30). */
+.catalog-visual.property-stage.playground { overflow: visible; justify-content: safe center; }
+.catalog-visual.property-stage.playground[data-playground-wide] { overflow: auto hidden; }
 .playground .playground__tool { color: var(--mtrl-sys-color-on-surface-variant); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
 /* Disabled (the open button while its component is open): material's 38%. */
@@ -78,7 +89,8 @@
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
 .playground__copy[data-state="failed"], .playground__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__copy[data-state] svg { fill: currentColor; }
-.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + 2 * (var(--playground-button-size) + 4px)); z-index: 2; }
+/* At the code's start, away from copy and close (the owner, 2026-11-29). */
+.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); inset-inline-start: var(--playground-edge); z-index: 2; }
 .playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
 
 /* ─── The framework menu (features.ts): material's dense menu, logo and name ──────────── */

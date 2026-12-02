@@ -5,7 +5,7 @@ import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
 
 /** Those whose server rendering is their first state as it is (an overlay, or one it cannot render, is left out). */
-const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips', 'm-badge', 'm-navigation-bar', 'm-navigation-rail', 'm-drawer', 'm-toolbar']);
+const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips', 'm-badge', 'm-navigation-bar', 'm-navigation-rail', 'm-drawer', 'm-navigation-drawer', 'm-toolbar']);
 const refused = new Set<string>();
 
 const unescape = (text: string) => text.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, name: string) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[name]!);

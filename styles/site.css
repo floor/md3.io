@@ -7,7 +7,8 @@ html[data-theme-mode="dark"] { color-scheme: dark; }
 html[data-theme-mode="light"] { color-scheme: light; }
 .header__logo { font-size: 20px; letter-spacing: -1px; white-space: nowrap; padding: 3px 4px; }
 /* The mark at the wordmark's cap height, its foot on the baseline. */
-.header__mark { display: inline-block; width: 20px; height: 20px; margin-right: 7px; vertical-align: -1px; }
+.header__mark { display: inline-block; width: 24px; height: 24px; margin-right: 6px; vertical-align: -4px; }
+.header__mark .inline-icon { display: block; width: 100%; height: 100%; }
 /* Keep the section index credits after its links. */
 .sidebar__foot { margin-top: auto; padding: 24px 20px 4px; font-size: var(--fs-xs); color: var(--text-dim); }
 .sidebar__foot a { color: inherit; }
@@ -92,7 +93,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 }
 /* The title fills its tile and never overflows it: sized from the tile's own width. */
 .page-hero__text { container-type: inline-size; }
-.page-hero__text h1 { margin: 0; font-size: clamp(40px, 18cqi, 112px); line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+.page-hero__text h1 { margin: 0; font-size: clamp(36px, 15.5cqi, 96px); line-height: 1.04; font-weight: 500; letter-spacing: -0.02em; }
+.page-hero__text .text-link { font-size: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .page-hero__text p { margin: 0; max-width: 34em; font-size: clamp(18px, 4.2cqi, 24px); line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
 /* For now a plain field of the theme's primary container colour. */
 .page-hero__art { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
@@ -103,7 +105,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (max-width: 759px) { .page-hero__text { justify-content: flex-start; } }
 @container (min-width: 760px) {
   .page-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .page-hero__text { min-height: 420px; padding: 56px 48px; }
+  /* Every header is 544px tall (the owner, 2026-12-01). */
+  .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
 .page-hero-body {
   box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
@@ -117,13 +120,18 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   padding-inline: clamp(12px, 5cqi, 64px); gap: 48px;
 }
 .page-wrap > .document-layout > .md { padding-inline: 0; }
+/* Under a header, the text starts as far from it as an overview's body. */
+.page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(48px, 7cqi, 96px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }
+.frameworks-overview .page-hero-body { padding-block-start: 24px; }
 .docs-group h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
 .docs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @container (min-width: 580px) { .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 900px) { .docs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Four frameworks, two by two. */
+@container (min-width: 900px) { .frameworks-overview .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .doc-card { display: block; height: 100%; }
 .doc-card::part(card) { height: 100%; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); transition: background-color 150ms ease; }
 .doc-card:hover::part(card) { background: var(--mtrl-sys-color-surface-container-high); }
@@ -139,6 +147,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .document-layout { display: flex; min-width: 0; }
 .document-layout .md { min-width: 0; flex: 1; width: 100%; padding: var(--document-padding); }
 .doc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.doc-toolbar[aria-label="Breadcrumb"] { justify-content: flex-start; }
 .doc-toc { display: none; width: 190px; flex-shrink: 0; position: sticky; top: 190px; max-height: calc(100vh - 210px); overflow: auto; margin: 108px 20px 0 0; align-self: flex-start; }
 .doc-toc a {
   display: flex; align-items: center; min-height: var(--site-target-size); padding: 3px 0 3px 16px;
@@ -157,18 +166,25 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .doc-toc a { min-height: 32px; padding-block: 4px; line-height: 1.4; }
 }
 .landing { width: 100%; max-width: 1120px; margin: auto; padding: 0 22px; }
+/* The home's header: two sentences, each on its line. */
+.home-header .page-hero__text h1 { font-size: clamp(34px, 10.4cqi, 72px); line-height: 1.08; }
+.home-header .hero__tagline .text-link { font-size: inherit; }
+/* The icon stays with the link's last word. */
+.hero__external { white-space: nowrap; }
+.hero__external .inline-icon { width: 0.8em; height: 0.8em; margin-inline-start: 0.2em; vertical-align: -0.06em; }
+.home-header .hero__start .mtrl-button { padding: 0 24px; font-family: var(--font-sans); text-decoration: none; }
 .landing .hero { padding: 50px 0 36px; }
-.landing .hero__name { font-size: clamp(44px, 6vw, 72px); line-height: 1.08; margin: 24px 0; }
 .hero__accent { color: var(--accent-text); }
-.landing .hero__tagline { max-width: 540px; font-size: var(--fs-lg); }
 .install { display: inline-flex; align-items: center; gap: 32px; padding: 9px 10px 9px 18px; background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 28px 0 0; font-size: var(--fs-ui); }
 .install code span { color: var(--text-dim); }
 .hero__notes { display: flex; gap: 8px 16px; justify-content: center; flex-wrap: wrap; color: var(--text-dim); font-size: var(--fs-xs); margin-top: 25px; }
-.landing-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--border); padding: 28px 0; }
+.landing-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 0; }
 .landing-features h2 { font-size: var(--fs-lg); margin: 6px 0 8px; }
 .landing-features p { font-size: var(--fs-base); color: var(--text-muted); }
+.landing-features.landing-features--reasons { row-gap: 56px; }
+.landing-features .landing-features__lead { grid-column: 1 / -1; max-width: 34em; margin: 0 0 8px; font-size: clamp(18px, 2vw, 24px); line-height: 1.45; color: var(--text); }
 /* Tree-shaking: text and code, then the measured bars. */
-.shaking { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--border); padding: 40px 0 48px; }
+.shaking { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 48px; }
 .shaking > * { min-width: 0; }
 .shaking h2 { font-size: var(--fs-xl); margin: 6px 0 12px; }
 .shaking p { font-size: var(--fs-base); color: var(--text-muted); max-width: 56ch; }
@@ -191,7 +207,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .code-panel { padding: 24px; }
   .landing { padding: 0 40px; }
   .landing .hero { padding: 72px 0 48px; }
-  .landing .hero__tagline { font-size: var(--fs-xl); }
   .hero__notes { gap: 22px; }
   .landing-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px; padding: 32px 0 40px; }
   .landing-features h2 { margin-top: 12px; }
@@ -226,24 +241,13 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* The framework chips sit below the heading on every page type. The row owns
    the 20px gap above and the 18px gap below. */
 .framework-chips-row { margin: 20px 0 18px; min-width: 0; }
-.component-page .page-heading:has(+ .framework-chips-row), .example-page .page-heading:has(+ .framework-chips-row) { margin-block-end: 0; }
+.component-page .page-heading:has(+ .framework-chips-row) { margin-block-end: 0; }
 .md .framework-chips-row + * { margin-top: 0; }
 /* Leave room inside the scrolling mask for the chips' own 8px hit outset. */
 .framework-chips::part(container) { padding-block-start: 8px; margin-block-start: -8px; }
 .header__themes #theme-toggle { margin-inline-start: 8px; }
-/* The vertical menu draws 44px items. Let their 48px hit areas meet between rows. */
-.header__themes m-menu::part(item) { margin-block: 2px; overflow: visible; }
-.header__themes m-menu::part(item)::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto;
-  height: var(--site-target-size);
-  transform: translateY(-50%);
-}
 
-/* The Showcase source panels' Copy code (material's button in its own small scope,
-   playground-panel.ts showcaseCopyButton): at the panel header's right end. */
-.showcase-copy { margin-left: auto; display: inline-flex; align-items: center; flex-shrink: 0; }
+
 
 /* A component's pages share the overviews' hero and a tab bar under it: Overview (the
    playground), Develop and Accessibility, each its own page. */
@@ -289,7 +293,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* The list's column is declared, not taken by the list: it comes last in the page, and the content
    would first be laid out without it, then move. */
 @media (min-width: 1200px) {
-  .component-tab-page:not(.specs-tab-page) > .component-overview { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
+  .component-tab-page:not(.specs-tab-page) > .component-overview:has(> .doc-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
 }
 .component-overview__toc { margin: 32px 0 0; }
 /* On a component's tabs the list starts 64px below the content's top (the owner, 2026-11-28). */
@@ -304,7 +308,13 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 
 /* The site's footer, at the end of every page: who builds it, the source, npm, credits and
    privacy (shells/footer.eta). */
-.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 8px 0 24px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: var(--fs-xs); }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; position: relative; padding: 16px 0 24px; color: var(--text-dim); font-size: var(--fs-xs); }
+/* Its top line is the wavy progress indicator's wave (material's constants: 40px long, 3px high), 1px thick. */
+.site-footer::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: var(--border);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M-20 4C-12.72 8-7.28 8 0 4S12.72 0 20 4S32.72 8 40 4S52.72 0 60 4' fill='none' stroke='%23000'/%3E%3C/svg%3E");
+  mask: var(--wave) repeat-x left / 40px 8px; -webkit-mask: var(--wave) repeat-x left / 40px 8px;
+}
 .site-footer a { color: inherit; }
 .site-footer__links { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .site-footer__links a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: var(--site-target-size); min-width: var(--site-target-size); padding-inline: 4px; text-decoration: none; }
@@ -342,7 +352,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* A component's tabs stay in reach, as on m3.material.io: the bar sticks under the header,
    and once stuck it narrows to the body's width with a shadow (site-content.ts marks it). */
 /* A section reached from On this page lands below the stuck tabs. */
-:is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground { scroll-margin-top: calc(var(--header-height) + 96px); }
+:is(.component-page, .component-tab-page) :is(h2, h3)[id], .component-page #playground, #property-expressive { scroll-margin-top: calc(var(--header-height) + 96px); }
 /* A tab's body is at least the window's height, so a short tab (Accessibility) still lets the
    bar stay at the top after a switch. */
 :is(.component-page, .component-tab-page) > .component-overview { min-height: calc(100dvh - var(--header-height)); }
@@ -389,10 +399,12 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* material's own card content padding (card.css: 16px), lost to the site's unlayered reset. */
 .compat__tile .mtrl-card__content { padding: 16px; }
 /* Compatible cards: the logo centred in a media band of its own colour; the name in bold, its use below in a smaller line. */
-.compat__tile .mtrl-card__media { display: grid; place-items: center; height: 112px; border-radius: 0; background: var(--mtrl-sys-color-surface-container-lowest); }
+.compat__tile .mtrl-card__media { display: grid; place-items: center; height: 112px; border-radius: 0; background: var(--mtrl-sys-color-surface-container-high); }
 .compat__tile .compat__name { font-size: 16px; line-height: 24px; font-weight: 600; }
 .compat__tile .compat__note { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--mtrl-sys-color-on-surface-variant); }
 @media (max-width: 599px) { .compat__tile .mtrl-card__media { height: 88px; } .compat__logo svg { width: 40px; height: 40px; } }
+/* Dark keeps the darkest tone: the navy and blue logos read better on it. */
+:root[data-theme-mode="dark"] .compat__tile .mtrl-card__media { background: var(--mtrl-sys-color-surface-container-lowest); }
 /* The Web Components logo's near-black ink, lightened in dark mode (frameworkLogo's --brand-ink). */
 :root[data-theme-mode="dark"] { --brand-ink: #e6e1e5; }
 /* Compatible: the cards on the left, the text and code on the right; a smaller name and line. */
@@ -410,6 +422,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .compat__code { grid-template-columns: minmax(0, 1fr); }
 .compat__snippet { min-width: 0; }
 /* The home's sections stay one column until there is room for two (the table and the code need it). */
+/* The home's parts are kept apart by space alone, half above and half below each. */
+.landing > :is(.landing-features, .shaking) { padding-block: clamp(48px, 7vw, 96px); }
 @media (min-width: 600px) and (max-width: 899px) { .shaking, .shaking.compat { grid-template-columns: minmax(0, 1fr); } }
 /* Each framework's radio covers its whole card, unseen: the card's area is the input's target (48dp at least). */
 .compat__tile { position: relative; }
@@ -422,3 +436,6 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 :root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
 /* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
 .page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }
+
+/* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
+[data-landed]:focus { outline: none; }

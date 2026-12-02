@@ -121,7 +121,7 @@ async function checkDetailFocusOrder(page: Page, width: number) {
   await main.focus();
   await page.keyboard.press('Tab');
   assert(await inDetail(), `${width}px: Tab did not reach the component detail`);
-  assert(await main.getByRole('heading', { level: 1 }).first().textContent() === 'Tooltip', `${width}px: the detail H1 is not the first heading`);
+  assert(await main.getByRole('heading', { level: 1 }).first().textContent() === 'Tooltips', `${width}px: the detail H1 is not the first heading`);
 
   await page.getByRole('link', { name: 'Skip to content', exact: true }).press('Enter');
   assert(await page.locator(detail).evaluate(node => document.activeElement === node), `${width}px: Skip to content did not focus the detail`);
@@ -164,6 +164,8 @@ const inspect = (page: Page) => page.evaluate(() => {
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
+  // The colors below are Baseline's: the site opens in Monochrome (2026-11-30), so the style is chosen first.
+  await context.addInitScript(() => { if (!localStorage.getItem('md3-preview-appearance')) localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: 'baseline' })); });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const errors: string[] = [];
@@ -210,11 +212,10 @@ try {
   await loadAll();
   const state = await inspect(page);
   assert(state.cards.length === componentSlugs.length, `The overview shows ${state.cards.length} cards, not ${componentSlugs.length}`);
-  // The title, Develop and Playground while it is public (playgroundPublic), and Accessibility where it exists.
-  const cardLinks = playgroundPublic ? 3 : 2;
+  // One link a card, its title (the owner's card, d64007c).
   for (const [index, card] of state.cards.entries()) {
     const slug = catalogOrder[index]!;
-    assert(card.tag === 'm-card' && (card.links === cardLinks || card.links === cardLinks + 1) && card.href === `/components/${slug}/` && card.name === components[slug].name, `${slug}: the card's links are not its title to the playground and its Playground, Develop (and Accessibility) actions`);
+    assert(card.tag === 'm-card' && card.links === 1 && card.href === `/components/${slug}/` && card.name === components[slug].name, `${slug}: the card's links are not its title to the playground and its Playground, Develop (and Accessibility) actions`);
     assert(card.elements.some(name => name.startsWith('m-') || name.startsWith('md3-catalog-')), `${slug}: no mtrl element in the card`);
     assert(card.undefined.length === 0, `${slug}: not upgraded: ${card.undefined.join(', ')}`);
     assert(card.empty.length === 0, `${slug}: renders nothing: ${card.empty.join(', ')}`);
@@ -235,14 +236,17 @@ try {
     assert(await page.getByRole('region', { name: 'Component previews' }).getByRole('link', { name: components[slug].name, exact: true }).count() === 1, `${slug}: the card's link is not named by its name`);
   }
   const titleLink = (slug: string) => page.locator(`.component-card:has(.catalog-visual--${slug})`).getByRole('link', { name: components[slug as keyof typeof components].name, exact: true });
-  // From a title, Tab goes through that card's actions (Playground, Develop, Accessibility),
-  // then into the next card's preview.
-  await titleLink('button-group').focus();
-  const actions = await page.locator('.component-card:has(.catalog-visual--button-group) .component-card__actions a').count();
-  for (let index = 0; index < actions; index++) {
-    await page.keyboard.press('Tab');
-    assert(await page.evaluate(() => !!document.activeElement?.closest('.component-card__actions')), 'Tab from a title reaches its card\'s actions first');
+  // The whole part under the stage is the link, and nothing else in the card is one.
+  const body = page.locator('.component-card:has(.catalog-visual--button-group) .component-card__body');
+  assert(await body.locator('a').count() === 1, 'A card has one link');
+  await body.scrollIntoViewIfNeeded();
+  const area = (await body.boundingBox())!;
+  for (const [x, y] of [[4, 4], [area.width - 4, 4], [area.width / 2, area.height - 4]] as const) {
+    assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);
   }
+  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage is not the link');
+  // From a title, Tab goes into the next card's preview.
+  await titleLink('button-group').focus();
   await page.keyboard.press('Tab');
   const firstControl = page.locator('.catalog-visual--button m-button').first();
   assert(await firstControl.evaluate(host => document.activeElement === host && !!host.shadowRoot?.activeElement),
@@ -355,14 +359,16 @@ try {
 
   // Light and dark follow the site, from mtrl's baseline.
   const surface = () => page.locator('.catalog-visual--button').evaluate(element => getComputedStyle(element).backgroundColor);
+
   // The stage is the surface tinted with 14% of the primary (styles/catalog.css --catalog-stage).
-  const stage = (mode: 'light' | 'dark') => page.evaluate(([primary, base]) => {
+  const stage = (mode: 'dark') => page.evaluate(([primary, base]) => {
     const probe = document.body.appendChild(document.createElement('div'));
     probe.style.background = `color-mix(in srgb, ${primary} 14%, ${base})`;
     const value = getComputedStyle(probe).backgroundColor;
     probe.remove();
     return value;
   }, [baseline[mode].get('primary')!, baseline[mode].get('surface')!] as const);
+
   // The filled button (no variant): the card's first button is tonal.
   const filled = () => page.locator('.catalog-visual--button m-button:not([variant])').first().evaluate(element => getComputedStyle(element.shadowRoot!.querySelector('button')!).backgroundColor);
   const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(part => parseInt(part, 16)).join(', ')})`;
@@ -372,10 +378,13 @@ try {
     await page.locator('.catalog-visual--button m-button').first().evaluate(element => Promise.all(element.shadowRoot!.getAnimations().map(animation => animation.finished.catch(() => undefined))));
   };
   await setMode('light');
-  assert(await surface() === await stage('light') && await filled() === rgb(baseline.light.get('primary')!), 'Light site: the visuals are not mtrl baseline light');
+
+  // The default theme's cards have m3.material.io's own colors (styles/catalog.css).
+  assert(await surface() === rgb('#e2e0f9') && await filled() === rgb('#675496'), `Light site: the cards are not M3's: ${await surface()} ${await filled()}`);
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-light.png`, fullPage: true });
   await setMode('dark');
   assert(await surface() === await stage('dark') && await filled() === rgb(baseline.dark.get('primary')!), 'Dark site: the visuals are not mtrl baseline dark');
+
   await page.screenshot({ animations: 'disabled', path: `${output}/catalog-dark.png`, fullPage: true });
   // The page around them takes the same roles at the root (layout step 8): the
   // site's own colours follow the chosen theme from <html data-theme>.
@@ -383,7 +392,7 @@ try {
   // And the previews follow the chosen theme: with Spring saved, then Ocean
   // dark, a filled preview takes each theme's primary (this fails with
   // Baseline tokens pinned on .catalog-visual).
-  for (const [theme, mode, hex] of [['spring', 'light', themeTokens.spring!.light.primary!.value], ['ocean', 'dark', themeTokens.ocean!.dark.primary!.value]] as const) {
+  for (const [theme, mode, hex] of [['spring', 'light', themeTokens['green-baseline']!.light.primary!.value], ['ocean', 'dark', themeTokens['blue-baseline']!.dark.primary!.value]] as const) {
     const themedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await themedContext.addInitScript(([t2, m]) => {
       localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: t2, mode: m }));
@@ -432,7 +441,7 @@ try {
   await compactDialog.getByRole('button', { name: 'Cancel', exact: true }).tap();
   await phoneDialog.waitFor({ state: 'hidden' });
   assert(narrow.url() === `${base}/components/`, 'The compact preview navigated away when used');
-  const lastLink = compactGallery.getByRole('link', { name: 'Tooltip', exact: true });
+  const lastLink = compactGallery.getByRole('link', { name: 'Tooltips', exact: true });
   await lastLink.scrollIntoViewIfNeeded();
   const listPosition = await narrow.evaluate(() => scrollY);
   assert(listPosition > 0, 'The history check did not scroll the compact overview');
@@ -472,7 +481,7 @@ try {
     }
     await page.screenshot({ animations: 'disabled', path: `${captures}/overview-${width}.png` });
     await page.goto(`${base}/components/tooltip/`);
-    assert(await page.getByRole('heading', { name: 'Tooltip', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
+    assert(await page.getByRole('heading', { name: 'Tooltips', level: 1, exact: true }).count() === 1, `${width}px: the detail heading is missing`);
     // A component page's tabs: its Overview is the page itself.
     const overviewTab = page.locator('.navigation-tabs a[aria-current="page"]');
     assert(await overviewTab.getAttribute('href') === '/components/tooltip/', `${width}px: missing the Overview tab`);
@@ -482,7 +491,7 @@ try {
     const inPage = page.locator('main .component-list');
     assert(!await inPage.isVisible() && await inPage.getByRole('link').count() === 0, `${width}px: the page's own list is exposed`);
     const pane = await checkComponentList(page);
-    const current = pane.getByRole('link', { name: 'Tooltip', exact: true });
+    const current = pane.getByRole('link', { name: 'Tooltips', exact: true });
     assert(await current.isVisible() && await page.evaluate(() => scrollY === 0), `${width}px: the current link is not in view, or the page scrolled to show it`);
     if (width >= 1600) {
       const paneBox = await page.locator('.site-rail-drawer').boundingBox();
@@ -515,7 +524,7 @@ try {
     await page.screenshot({ animations: 'disabled', path: `${azCaptures}/overview-${width}.png`, fullPage: true });
     const pane = await checkComponentList(page);
     const toggle = pane.getByRole('button', { name: 'Buttons', exact: true });
-    const button = pane.getByRole('link', { name: 'Button', exact: true });
+    const button = pane.getByRole('link', { name: 'Buttons', exact: true });
     await toggle.press('Enter');
     assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Enter closes the Buttons family');
     await toggle.press('Space');

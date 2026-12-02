@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-19
+updated: 2026-11-30
 status: published
 ---
 
@@ -184,13 +184,7 @@ The web component's `change` carries `{ value }`.
 
 ## Accessibility
 
-- The row is a `tablist`, each tab a `tab` with `aria-selected`, and a panel supplied as above
-  a `tabpanel` linked by `aria-controls`. Name the row with `aria-label` when nothing else on
-  the page does.
-- The row is one Tab stop, on the selected tab. The arrows move focus between tabs, following
-  the reading direction; `Home` and `End` go to the ends; disabled tabs are skipped.
-- `Space` or `Enter` selects the focused tab; with `autoActivate`, every arrow press selects.
-- The 3dp focus ring is drawn inside the tab, so the row's edge never clips it.
+<!-- accessibility -->
 
 ## Styling
 
@@ -220,6 +214,7 @@ From the M3 tabs specs, then Compose's `PrimaryNavigationTabTokens` and
 | Tab padding | 16dp on each side |
 | Primary indicator | 3dp, `primary`, top corners 3dp, the label's width inset 2dp on each side, 24dp at least |
 | Secondary indicator | 2dp, `primary`, the tab's full width |
+| Container | `surface`; `--mtrl-tabs-container-color` changes it |
 | Divider | 1dp `outline-variant`, inside the row's height |
 | Scrollable edge | 52dp before the first tab and after the last |
 | States | An inactive tab turns `on-surface` on hover, focus and press, over an `on-surface` layer; a press on a primary tab is `primary`, drawn by the ripple |

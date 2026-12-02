@@ -22,13 +22,37 @@
   color: var(--mtrl-sys-color-on-surface);
   font-family: "Roboto", sans-serif;
 }
-/* Tonal controls standing on the stage need a step more colour than the stage. */
-.catalog-visual:not(:has(> .catalog-frame)) {
+/* Tonal controls standing on a catalog card's stage need a step more colour than it. A playground has the theme's own
+   colors: its preview is what its code gives (the owner, 2026-11-30). */
+.catalog-visual:not(.playground, .property-stage, :has(> .catalog-frame)) {
   --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-secondary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+  /* The ink of these mixes: some themes' own is made for a container of the opposite tone. */
+  --mtrl-sys-color-on-primary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-tertiary-container: var(--mtrl-sys-color-on-surface);
 }
 .catalog-visual--loading-indicator, .catalog-visual--progress { --catalog-stage: var(--mtrl-sys-color-surface-container-low); }
+/* The default theme's cards have the colors of https://m3.material.io/components, read in the owner's capture of
+   2026-11-30. M3 draws no other theme there: the others, and dark, keep the mixes above. */
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card {
+  --m3-strong: #c8b3fd;
+  --m3-soft: #e2e0f9;
+  --m3-pink: #fbaffe;
+}
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card { --card: #f8f1f6; }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.playground, .property-stage) {
+  --mtrl-sys-color-primary: #675496;
+  --mtrl-sys-color-primary-container: var(--m3-strong);
+  --mtrl-sys-color-tertiary-container: var(--m3-pink);
+  --mtrl-sys-color-secondary-container: var(--m3-soft);
+}
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.catalog-visual--loading-indicator, .catalog-visual--progress) { --catalog-stage: var(--m3-soft); }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-frame--picker { --mtrl-sys-color-primary-container: var(--m3-strong); --mtrl-sys-color-tertiary-container: var(--m3-pink); }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual--button-group { --mtrl-sys-color-secondary: #675496; }
+/* A tonal control on the stage itself, not in a screen, is M3's stronger one; the small FAB is the soft one. */
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.playground, .property-stage, .catalog-visual--fab, :has(> .catalog-frame)) { --mtrl-sys-color-secondary-container: var(--m3-strong); }
 
 /* A device around the components that live in a screen; each kind shows one part of it. */
 .catalog-frame {
@@ -83,7 +107,7 @@ md3-catalog-drawer:not(:defined) { visibility: hidden; }
 .catalog-visual--navigation-rail .catalog-frame__screen { padding: 0; align-items: stretch; }
 .catalog-visual--navigation-rail m-navigation-rail { zoom: 0.72; height: auto; }
 .catalog-visual--app-bar { align-items: flex-start; padding: 0; }
-.catalog-visual--app-bar m-top-app-bar { width: 100%; }
+.catalog-visual--app-bar m-app-bar { width: 100%; }
 .catalog-visual--bottom-sheet, .catalog-visual--side-sheet { padding: 0; }
 
 .catalog-badge { position: relative; display: inline-flex; }
@@ -106,25 +130,26 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-catalog { padding: 8px 8px 64px; container-type: inline-size; }
 .component-catalog__section + .component-catalog__section { margin-block-start: 36px; }
 .component-catalog__section h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
-.component-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.component-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .component-card { height: 100%; min-height: 336px; }
-.component-card::part(card) { height: 100%; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); transition: background-color 150ms ease; }
+.component-card { --card: var(--mtrl-sys-color-surface-container-low); }
+.component-card::part(card) { height: 100%; border-radius: 28px; background: var(--card); transition: background-color 250ms cubic-bezier(0.2, 0, 0, 1); }
+/* Hovering the link tints the whole card, behind its stage's corners too: material's hover state layer, as a mix. */
+.component-card:has(> .component-card__body h3 a:hover)::part(card) { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) calc(var(--mtrl-sys-state-hover-state-layer-opacity, 0.08) * 100%), var(--card)); }
+@media (prefers-reduced-motion: reduce) { .component-card::part(card) { transition: none; } }
 .component-card::part(content) { flex: 1; padding: 0; }
 .component-card__body { position: relative; height: 100%; box-sizing: border-box; padding: 20px 24px 16px; }
 .component-card__body h3 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 0 0 8px; }
-.component-card__body h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-/* The card is not a link: its title and its actions are, and its stage stays live to try. */
-.component-card__body h3 a:hover { text-decoration: underline; }
+/* The hidden Specs list keeps a row of actions. */
 .component-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 16px; }
-.component-card__actions .mtrl-button { margin-right: 4px; }
+.component-card__actions .mtrl-button { margin-right: 4px; padding: 0 16px; font-family: var(--font-sans); text-decoration: none; }
 .component-card__actions .mtrl-icon-button { color: var(--mtrl-sys-color-on-surface-variant); }
 .component-card__actions .mtrl-icon-button svg { width: 24px; height: 24px; }
-.component-card__actions .mtrl-button { font-family: var(--font-sans); text-decoration: none; }
-/* material's sheet is layered: the site's unlayered reset wins over its S button's sides. */
-.component-card__actions .mtrl-button--s { padding: 0 16px; }
+/* The part under the stage is the link: the title's link covers it, and the stage above stays live to try. */
+.component-card__body h3 a { color: inherit; text-decoration: none; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 0 0 28px 28px; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .component-card__body p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
 
 @media (min-width: 840px) {
@@ -136,8 +161,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 @container (min-width: 900px) {
   .component-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-/* Three 394.66px cards and their two 12px gaps. */
-@container (min-width: 1208px) {
+/* Three 394.66px cards and their two 8px gaps. */
+@container (min-width: 1200px) {
   .component-grid { grid-template-columns: repeat(3, 394.66px); }
 }
 
@@ -171,6 +196,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-frame--picker {
   --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 38%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-on-primary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-tertiary-container: var(--mtrl-sys-color-on-surface);
   top: calc(var(--frame) * -1); bottom: calc(var(--frame) * -1); background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 22%, var(--mtrl-sys-color-surface)); }
 .catalog-frame--picker .catalog-frame__screen { align-items: flex-start; padding: 16px 0 0; overflow: hidden; }
 .catalog-visual--datepicker md3-catalog-datepicker, .catalog-visual--timepicker md3-catalog-timepicker { width: auto; zoom: 0.62; }
@@ -325,6 +353,10 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 }
 /* A small corner, as m3.material.io's figures: M3's medium corner (12px). */
 .catalog-visual.property-stage { border-radius: var(--mtrl-sys-shape-corner-medium, 12px); }
+/* A figure's picker is built in a shadow root of ours, where material's @property rules register nothing: here, for the
+   page, so its dial's hand moves. An <m-timepicker> registers its own. */
+@property --mtrl-time-picker-angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --mtrl-time-picker-radius { syntax: "<length>"; inherits: true; initial-value: 101px; }
 /* A picker shown open in a property stage keeps its own width: in a flex row it would shrink below its calendar or its fields. */
 .property-picker { display: block; width: max-content; flex-shrink: 0; }
 .property-value:has(.property-picker) { flex-shrink: 0; }
@@ -335,6 +367,12 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-section__heading h2, .md .property-section__heading h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
 /* The sentence takes the section's width: no buttons sit beside it. */
 .property-section__heading p { margin: 0; color: var(--text-muted); }
+/* A line beside a circle: the line its usual length, the circle its own size. */
+.playground__set--row:has(> m-progress) { gap: 48px; }
+.playground__set--row > m-progress { flex: none; width: 240px; }
+.playground__set--row > m-progress[variant="circular"] { width: auto; }
+/* A horizontal divider has no intrinsic length in a max-content row. */
+.playground__set--row > m-divider:not([orientation="vertical"]) { flex: none; width: 240px; }
 .property-progress { width: 240px; display: grid; place-items: center; min-height: 48px; }
 /* Navigation shown in a phone-sized box, so a bar or a rail has its own width or height. */
 .property-screen { position: relative; overflow: hidden; border-radius: 12px; background: var(--mtrl-sys-color-surface); box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
@@ -344,9 +382,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-surface { display: block; }
 .property-screen--wider { width: 600px; }
 .property-screen--appbar { width: 360px; height: 160px; }
-.property-screen--appbar m-top-app-bar { position: relative; display: block; height: 100%; }
+.property-screen--appbar m-app-bar { position: relative; display: block; height: 100%; }
 /* A component's M3 Expressive note: the points beside the component in a phone screen (component-properties.ts). */
-.property-note h2, .md .property-note h2 { margin: 0 0 16px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
 .property-note__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; align-items: start; }
 @media (min-width: 900px) { .property-note__body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 .property-note__points p { margin: 0 0 8px; }
@@ -394,17 +431,17 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual.property-note__stage:has(.property-phone--tablet) { padding: 28px; align-items: center; }
 .property-phone--tablet { width: 100%; height: 100%; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: 28px; }
 .property-phone__screen--side { flex-direction: row; justify-content: flex-start; align-items: stretch; background: var(--mtrl-sys-color-surface); }
-.property-phone__screen--side > m-navigation-rail, .property-phone__screen--side > m-drawer { flex: none; height: 100%; }
+.property-phone__screen--side > m-navigation-rail, .property-phone__screen--side > m-navigation-drawer { flex: none; height: 100%; }
 .property-phone__content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .property-phone__content .property-phone__list { height: 100%; }
 /* The drawer's At a glance, as its card: the screen runs off the stage's right and bottom edges, on the plain stage colour. */
 .catalog-visual.property-note__stage:has(.property-phone--bleed) { padding: 32px 0 0 32px; align-items: stretch; justify-content: flex-start; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
 .property-phone--bleed { width: calc(100% + 8px); height: calc(100% + 8px); border-right: 0; border-bottom: 0; border-radius: 28px 0 0 0; }
-.property-phone--bleed m-drawer { border-inline-end: 1px solid var(--mtrl-sys-color-outline-variant); }
+.property-phone--bleed m-navigation-drawer { border-inline-end: 1px solid var(--mtrl-sys-color-outline-variant); }
 /* The drawer's property boxes: the box is the drawer's width and the drawer fills its height; the box's edge is its divider. */
 .property-screen--drawer { width: 240px; height: 460px; }
-.property-screen--drawer m-drawer { display: block; height: 100%; }
-.property-screen--drawer m-drawer::part(drawer), .property-screen--drawer m-drawer::part(container) { height: 100%; border-inline-end: 0; }
+.property-screen--drawer m-navigation-drawer { display: block; height: 100%; }
+.property-screen--drawer m-navigation-drawer::part(drawer), .property-screen--drawer m-navigation-drawer::part(container) { height: 100%; border-inline-end: 0; }
 .catalog-visual.property-note__stage:has(.property-phone--bleed) { height: 360px; }
 /* A note before At a glance, such as a component M3 no longer recommends. */
 .property-advice { margin: 0 0 8px; padding: 16px 20px; border-radius: 12px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
@@ -509,9 +546,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app__lists > m-list { display: block; }
 .property-app--side, .property-app--tabs { display: flex; }
 .property-app--tabs { flex-direction: column; }
-.property-app--tabs > m-top-app-bar { position: relative; display: block; flex: none; height: 64px; }
+.property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
 .property-app--tabs > m-tabs { flex: none; }
-.property-app--side > :is(m-navigation-rail, m-drawer) { flex: none; height: 100%; }
+.property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }
 .property-app--mail { padding: 8px 8px 0; box-sizing: border-box; height: calc(100% - 16px); }
 /* A playground's rail is its own size, as its lists (the overview's card shrinks its rail). */
 .catalog-visual--navigation-rail.playground m-navigation-rail { zoom: 1; height: 100%; }
@@ -522,6 +559,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app--mail > h3, .property-memo > h3 { font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
 .property-memo { width: 400px; max-width: 100%; box-sizing: border-box; padding-top: 12px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface); }
 .property-memo > m-toolbar { display: block; margin-top: 16px; }
+/* A scene in material's scaffold: its list goes edge to edge. */
+.property-app--scaffold > m-scaffold { display: block; height: 100%; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-app--scaffold m-list { display: block; }
 .property-app--bar { display: flex; flex-direction: column; }
 .property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
 .property-app--bar > m-navigation-bar { flex: none; }
@@ -563,7 +603,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* The top of a phone, for the app bar: the frame runs off the stage's bottom edge; the list scrolls under the bar. */
 .property-top { width: 360px; height: 300px; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; }
 .property-top__screen { position: relative; height: 100%; background: var(--mtrl-sys-color-surface); }
-.property-top__screen m-top-app-bar { position: absolute; inset: 0 0 auto; z-index: 1; display: block; }
+.property-top__screen m-app-bar { position: absolute; inset: 0 0 auto; z-index: 1; display: block; }
 .property-top__list { position: absolute; inset: 0; overflow-y: auto; padding-top: var(--bar, 64px) !important; }
 .property-top--medium .property-top__list { --bar: 112px; }
 .property-top--large .property-top__list { --bar: 152px; }
@@ -574,19 +614,19 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-top { height: 320px; }
 .property-top__screen { display: flex; flex-direction: column; }
 .property-top__screen > .catalog-frame__status { position: relative; flex: none; z-index: 2; padding: 14px 24px 6px; background: var(--mtrl-sys-color-surface); }
-.property-top__screen m-top-app-bar { position: relative; inset: auto; flex: none; height: var(--bar, 64px); }
+.property-top__screen m-app-bar { position: relative; inset: auto; flex: none; height: var(--bar, 64px); }
 .property-top--center .property-top__screen, .property-top--small .property-top__screen { --bar: 64px; }
 .property-top--medium .property-top__screen { --bar: 112px; }
 .property-top--large .property-top__screen { --bar: 152px; }
 .property-top__list { position: static; flex: 1; min-height: 0; padding-top: 0 !important; }
 /* Below the status bar, the bar lies over the list, which scrolls under it: compressed, the bar leaves no gap. */
 .property-top__body { position: relative; flex: 1; min-height: 0; }
-.property-top__body m-top-app-bar { position: absolute; inset: 0 0 auto; height: auto; z-index: 1; }
+.property-top__body m-app-bar { position: absolute; inset: 0 0 auto; height: auto; z-index: 1; }
 .property-top__body .property-top__list { position: absolute; inset: 0; padding-top: var(--bar, 64px) !important; }
 .catalog-visual.property-note__stage:has(.property-top) { height: auto; padding-top: 40px; }
 /* The app bar's variants: each bar alone at its own height (laid out absolutely inside its element). */
 .property-bar { width: 380px; max-width: 100%; position: relative; background: var(--mtrl-sys-color-surface); }
-.property-bar m-top-app-bar { position: relative; display: block; height: 100%; }
+.property-bar m-app-bar { position: relative; display: block; height: 100%; }
 .property-bar--small, .property-bar--center { height: 64px; }
 .property-bar--medium { height: 112px; }
 .property-bar--large { height: 152px; }
@@ -644,7 +684,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-dialog-screen .alarm-list__text strong { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
 .property-dialog-screen .alarm-list__text > span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-dialog-screen .alarm-list m-switch { flex: none; }
-.property-dialog-screen > md3-catalog-dialog-glance.property-surface { top: 0 !important; zoom: 1; display: block !important; }
+.property-dialog-screen > md3-catalog-dialog-figure.property-surface { top: 0 !important; zoom: 1; display: block !important; }
 /* Closed, the dialog's overlay has faded out: the screen under it takes the pointer again. */
 .property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
 .alarm-list__row:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
@@ -686,9 +726,11 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-welcome__screen { padding: 16px 16px 12px; text-align: center; background: var(--mtrl-sys-color-surface-container); }
 .property-welcome .property-scene__hello, .md .property-welcome p.property-scene__hello { margin: 0 0 16px; font-family: var(--font-sans); font-size: 72px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--mtrl-sys-color-primary); }
 .property-welcome .property-scene__row { gap: 0; }
+/* The group at its own widths (a press moves them); the phone is as wide as they need. */
+.property-welcome:has(m-button-group) { width: 480px; }
 .property-welcome m-button-group { --mtrl-button-group-gap: 8px; }
-.property-welcome m-button-group::part(button) { width: 220px; background: var(--mtrl-sys-color-tertiary); color: var(--mtrl-sys-color-on-tertiary); font-size: 24px; }
-.property-welcome m-button-group::part(icon-button) { width: 64px; min-width: 64px; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
+.property-welcome m-button-group::part(button) { background: var(--mtrl-sys-color-tertiary); color: var(--mtrl-sys-color-on-tertiary); font-size: 24px; }
+.property-welcome m-button-group::part(icon-button) { background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
 .property-welcome m-button-group::part(button) { --mtrl-button-label-size: 22px; }
 
 .property-welcome .property-phone__home { display: flex; justify-content: center; padding-top: 24px; }
@@ -810,7 +852,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-welcome--snack { width: 400px; }
 .property-snack-screen { display: flex; flex-direction: column; height: 400px; background: var(--mtrl-sys-color-surface); }
 .property-snack-screen .property-phone__list { flex: 1; overflow-y: auto; margin: 0; }
-.property-snack-screen > md3-catalog-snackbar-glance { display: block; margin: 0 0 8px; }
+.property-snack-screen > md3-catalog-snackbar-figure { display: block; margin: 0 0 8px; }
 .property-snack-screen .property-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; background: var(--mtrl-sys-color-surface-container); }
 .property-snack-screen .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Tooltip: a figure's room above or below its target; the glance, a phone's top corner. */
@@ -857,3 +899,42 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
    only the components' side views stay on the card. */
 .playground--scene.is-layers .catalog-frame { border-color: transparent; background: transparent; }
 .playground--scene.is-layers .catalog-frame__screen::after, .playground--scene.is-layers .catalog-frame__status { visibility: hidden; }
+
+/* An Accessibility page's figures have the theme's own colors: what is measured there is material's, not a card's. */
+.catalog-visual:is([data-accessibility-figure] *, .marks) { --mtrl-sys-color-primary-container: inherit; --mtrl-sys-color-secondary-container: inherit; --mtrl-sys-color-tertiary-container: inherit; }
+/* An Accessibility page's figures (catalog/marks.ts): what Tab stops at, numbered, and what can be pressed, outlined. */
+.catalog-visual.property-stage.marks { gap: 48px 72px; padding-block: 56px 32px; align-items: flex-end; justify-content: center; }
+[data-marks="focus"] .marks__value { row-gap: calc(20px + var(--focus-below, 0px)); }
+.marks__value[data-marks-focus-side] {
+  flex-shrink: 0; min-inline-size: var(--focus-side-width); padding-inline-start: 36px;
+}
+.catalog-visual.property-stage[data-marks="focus"]:has([data-marks-focus-side]) { justify-content: safe center; }
+.catalog-visual.property-stage.marks:has(.property-picker, .property-snackbar) { column-gap: 32px; }
+[data-accessibility-figure], .marks { margin-bottom: 24px; }
+/* A toolbar in an accessibility figure takes the figure's width: shrunk to fit, its
+   icon buttons' 48px targets overlap and the bar clips them to 44 (measured). */
+[data-accessibility-figure] m-toolbar { width: 100%; }
+/* At their own size: a catalog card's zoom is the card's. */
+.catalog-visual.marks .marks__value * { zoom: 1; }
+/* Tall enough for the rail's last destination. */
+.catalog-visual--navigation-rail.marks .marks__value .property-screen--tall { height: 336px; }
+.marks__value { grid-template-columns: auto; justify-items: center; gap: 20px; }
+.marks__sheet {
+  width: 360px;
+  max-width: 100%;
+  height: 224px;
+  transform: translateZ(0);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--mtrl-sys-color-surface-container-low);
+}
+.marks__value figcaption { grid-row: auto; justify-self: center; font-size: 14px; color: var(--text-muted); }
+.marks__layer { position: absolute; inset: 0; pointer-events: none; }
+.marks__number { position: absolute; translate: -50% -100%; }
+.marks__leaders { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marks__leaders line { fill: none; stroke: var(--mtrl-sys-color-outline); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.marks__target { position: absolute; box-sizing: border-box; border: 1px dashed var(--mtrl-sys-color-tertiary); border-radius: 4px; }
+.marks__size { position: absolute; translate: -50% -100%; font-size: 11px; line-height: 16px; white-space: nowrap; color: var(--text-muted); }
+/* Beside its target, where the place above is another's. */
+.marks__size--right { translate: 0 -50%; }
+.marks__size:is(.marks__size--left, .marks__size--inside) { translate: -100% -50%; }

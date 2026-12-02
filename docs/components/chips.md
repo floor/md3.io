@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-30
 status: published
 ---
 
@@ -79,7 +79,7 @@ chips:
 ```
 
 A filter chip's `trailingMenu` gives it a trailing button that opens a menu; `onTrailingClick`
-handles it. A filter chip opening a price menu is planned for [Showcase](/showcase/). A chip
+handles it. A chip
 your app makes `draggable` shows M3's dragged state from `dragstart` to `dragend`; `material` does
 not move chips itself.
 
@@ -104,6 +104,7 @@ Passed to the four factories, and in a set's `chips` or `addChip()`, with `type`
 | `avatar` | `string` | `undefined` | Input chips: a 24dp round avatar (markup), in place of the leading icon |
 | `elevated` | `boolean` | `false` | Assist, filter and suggestion chips: the elevated style |
 | `selected` | `boolean` | `false` | Filter and input chips: whether the chip starts selected |
+| `selectable` | `boolean` | `true` | Input chips: `false` keeps the chip's action and its removal, without a selection. From 3.17 |
 | `disabled` | `boolean` | `false` | Whether the chip starts disabled |
 | `removeLabel` | `string` | `'Remove {label}'` | Input chips: the remove button's accessible name |
 | `onRemove` | `(chip) => void` | `undefined` | Input chips: called when the chip is removed |
@@ -189,18 +190,7 @@ The web component's `change` carries `{ value }`, and `remove` the removed chip'
 
 ## Accessibility
 
-- A set is a `grid` named by its visible label through `aria-labelledby`, with a `row`, and a
-  `gridcell` for each chip; `aria-multiselectable` tells whether several can be selected.
-- The set is one `Tab` stop. The arrow keys move between chips, following the reading
-  direction; `Home` and `End` go to the first and last.
-- A chip with one action is its cell, which takes focus and carries `aria-selected`; `Space` and
-  `Enter` activate it. A chip with two actions keeps two native buttons in its cell, and the
-  arrows reach both.
-- On its own, a filter or input chip is `role="checkbox"` with `aria-checked`; assist and
-  suggestion chips are plain buttons.
-- A removed input chip's focus moves to the chip that took its place, or the previous one.
-- Chips and remove buttons have 48dp touch targets. Keyboard focus draws a 3dp focus ring, 2dp
-  outside the chip.
+<!-- accessibility -->
 
 ## Styling
 

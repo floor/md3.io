@@ -4,7 +4,7 @@ updated: 2026-11-19
 status: published
 ---
 
-# Menu
+# Menus
 
 A menu shows a list of choices on a temporary surface, opened from a button or another
 control: an overflow menu, a context menu, the choices behind an icon button. M3 has the M3
@@ -88,8 +88,7 @@ A choice emits `select` with `{ item, itemId, itemData }`; the web component dis
 `select` with `{ value }`, the item's id. `positionTarget` places the menu against another
 element than its opener, as the select does with its field; the opener still opens it and
 gets focus back. With `manualOpen`, the opener only places the menu and the app calls
-`open()`: a context menu at the pointer uses a zero-sized opener it moves there. Recipes such
-as a context menu or a menu inside a dialog are planned for [Showcase](/showcase/).
+`open()`: a context menu at the pointer uses a zero-sized opener it moves there.
 
 ### Deferred delivery
 
@@ -124,7 +123,7 @@ For elements, `material/elements/menu` exports `defineMenu` and registers nothin
 Applications can defer it together with `material/elements/css/menu`, keeping
 `material/elements/preupgrade/menu.css` loaded before upgrade. Call `defineMenu()` after both
 deferred imports resolve, and await registration before calling element methods. Initially open
-menus use eager registration and ready styles. See [Web Components](../../web-components/).
+menus use eager registration and ready styles. See [Web Components](web-components.md).
 
 ## API
 
@@ -204,18 +203,7 @@ Opening a menu closes any other root menu that is open, whatever opened it; that
 
 ## Accessibility
 
-- The list is a `menu`, a divider a `separator`, and each item a `menuitem` — or, in a menu
-  that carries a selection, a `menuitemradio`; a gap keeps the items in one menu. The opener
-  has `aria-haspopup`, `aria-expanded` and `aria-controls`.
-- `Down` and `Up` move between items, skipping disabled ones; `Home` and `End` go to the ends;
-  typing a letter moves to the next item starting with it. `Enter` or `Space` chooses.
-- `Right` opens a submenu and `Left` closes it. `Escape` closes the menu and returns focus to
-  the opener; `Tab` closes it and moves on.
-- Keyboard focus draws a 3dp inward `secondary` focus ring on the focused item (or on the menu
-  surface when it opens empty); a pointer shows no ring.
-- Disabled items are `aria-disabled`. In a menu that carries a selection the items are
-  `menuitemradio` and the selected one is `aria-checked`, updated by `setSelected`; a menu with
-  no selection keeps plain `menuitem`, and a listbox keeps `option` with `aria-selected`.
+<!-- accessibility -->
 
 ## Styling
 

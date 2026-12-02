@@ -502,9 +502,11 @@ Override only the role properties the application wants to customize:
   as their upgraded buttons.
 - **Custom elements:** compile matching pre-upgrade CSS (`material/src/styles/preupgrade`) and
   shadow style keys (experimental `material/src/styles/element-styles`); see
-  [Web Components](../web-components/#application-compiled-element-styles).
+  [Web Components](web-components.md#application-compiled-element-styles).
 
 ## Sass configuration
+
+For the tokens as Tailwind utilities, see [Tailwind CSS](tailwind.md).
 
 `material/src/styles/config` is a shared configuration gateway that emits zero CSS. Configure it
 once before any Material Sass import in a compilation (`themes/*`, `main`, `elements`,

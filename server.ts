@@ -1,12 +1,16 @@
+import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
+import { withDocsFigures } from './src/server/docs-figures';
+import { themeBootScript, THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
+import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
 import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
-import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, loadAssetManifest } from './src/server/assets';
-import { root, componentName, docGroups, docHref, docSlugs, guideGroup, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, FRAMEWORK_GUIDES, frameworkHref } from './src/server/content';
+import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
+import { root, componentName, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
-import { isHiddenPath, playgroundPublic, showcasePublic, stylesPublic } from './src/shared/visibility';
+import { isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
@@ -14,12 +18,13 @@ import { componentOverview } from './src/server/component-overview';
 import { FIRST_FIT } from './src/client/components/playground/render';
 import { hasPropertyOverview, playgroundHero, propertyOverview } from './src/server/component-properties';
 import { homeCode } from './src/server/home-code';
-import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt } from './src/server/markdown-docs';
+import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
-import { examples, exampleBySlug, exampleVariants, exampleComponents, exampleTags, examplesUsingComponent, filterChips } from './src/server/examples';
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals } from './src/server/catalog';
-import { HEADER_SCOPE, exampleViewTabs, frameworkChipsRow, linkedStylesheets, materialPanel, showcaseCopyButton, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
+import { withFigures } from './src/server/accessibility-figures';
+import { accessibilitySpec } from './src/server/accessibility';
+import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
 import { RELEASES, releaseVersion, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
@@ -30,7 +35,7 @@ import { builtInThemes } from './src/server/themes';
 import { THEME_ROLES } from 'material/core/theme';
 import { minifyCss, type StylesheetBundle } from './src/server/css';
 import { AA_TEXT, contrastRatio } from './src/shared/color';
-import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, typescale, unloadedFonts, roleUsage, fontWeights, shapeUsage, themeBase } from './src/server/tokens';
+import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, contrastThemeTokens, typescale, unloadedFonts, roleUsage, fontWeights, shapeUsage, themeBase } from './src/server/tokens';
 import { CORNER_MAX } from './src/shared/theme-state';
 import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from './src/shared/m3-shape';
 import { SHAPE_LABELS, SHAPE_NAMES, shapePath } from './src/shared/shape-library';
@@ -69,15 +74,22 @@ const icon = (name: string): string => {
 // at <html data-theme>, the default palette needs its sheet like any other.
 const sheetHash = (path: string) => assetManifest[path]?.match(/\.([a-f0-9]{10})\.css$/)?.[1] ?? '';
 const themeSheets = JSON.stringify(Object.fromEntries(themes
-  .map(theme => [theme, [sheetHash(`/dist/material/themes/${theme}.css`), sheetHash(`/dist/material/themes/${theme}-contrast.css`)]])))
+  .map(theme => [theme, [sheetHash(`/dist/material/themes/${theme}.css`), resolveTheme(theme).color === 'purple' ? sheetHash(`/dist/material/themes/${theme}-contrast.css`) : null]])))
   .replaceAll('<', '\\u003c');
 // The header's Themes control, material's own: an icon button server-rendered on every
 // page (styled before any script, from the shared element sheets it links), and the
 // menu's items inert in a template until the first click loads the menu (site.ts).
-const themeLabel = (theme: string) => (theme.charAt(0).toUpperCase() + theme.slice(1)).replaceAll('-', ' ');
-const themeButton = renderElement('m-icon-button', { id: 'theme-picker', 'aria-label': 'Theme', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: readFileSync(resolve(import.meta.dir, 'icons/palette.svg'), 'utf8') }, '', renderStyles);
+const colorButton = renderElement('m-icon-button', { id: 'color-picker', 'aria-label': 'Color', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: readFileSync(resolve(import.meta.dir, 'icons/palette.svg'), 'utf8') }, '', renderStyles);
+const themeButton = renderElement('m-icon-button', { id: 'theme-picker', 'aria-label': 'Style and contrast', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: readFileSync(resolve(import.meta.dir, 'icons/settings.svg'), 'utf8') }, '', renderStyles);
 const checkIcon = readFileSync(resolve(import.meta.dir, 'icons/check.svg'), 'utf8').trim().replaceAll('"', '&quot;');
-const themeMenu = `<template id="theme-menu-template" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" aria-label="Theme">${themes.map(theme => `<m-menu-item value="${theme}">${themeLabel(theme)}</m-menu-item>`).join('')}</m-menu></template>`;
+const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`.replaceAll('"', '&quot;');
+const railAttr = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const colorMenu = `<template id="color-menu-template" data-filled="${railAttr(readFileSync(resolve(import.meta.dir, 'icons/palette-fill.svg'), 'utf8')).replaceAll('>', '&gt;')}"><m-menu anchor="color-picker" position="bottom-end" aria-label="Color" max-height="min(80dvh, 640px)">${THEME_COLORS.map(c => `<m-menu-item value="color:${c.id}" icon="${swatch(c.seed)}">${c.label}</m-menu-item>`).join('')}</m-menu></template>`;
+const themeMenu = `<template id="theme-menu-template" data-filled="${railAttr(readFileSync(resolve(import.meta.dir, 'icons/settings-fill.svg'), 'utf8')).replaceAll('>', '&gt;')}" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" aria-label="Style and contrast" max-height="min(80dvh, 640px)">
+${THEME_STYLES.map(style => `<m-menu-item value="style:${style.id}">${style.label}</m-menu-item>`).join('')}
+<m-menu-item divider></m-menu-item>
+<m-menu-item value="group-contrast" supporting-text="Standard">Contrast${THEME_CONTRASTS.map(c => `<m-menu-item value="contrast:${c}">${c[0]!.toUpperCase()+c.slice(1)}</m-menu-item>`).join('')}</m-menu-item>
+</m-menu></template>`;
 // The mode button, material's icon button too: both Material Symbols in its icon slot,
 // each shown by a root variable the mode sets (shell.css), so it is right at first
 // paint. It shows where a click goes: the moon in light mode, the sun in dark; site.ts keeps its label ("Switch site to … mode") in step.
@@ -91,8 +103,12 @@ const searchButton = renderElement('m-button', { id: 'search-trigger', class: 'h
   .replace('<button part="button"', '<button aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" part="button"');
 // The site header, material's app bar. The logo is a link in the leading slot, so the bar's empty
 // headline is not a heading: each page keeps its own single h1 (site.ts repeats this after an upgrade).
-const headerLogo = '<a slot="leading" class="header__logo" href="/" aria-label="material, home"><img class="header__mark" src="/assets/brand/mark.svg" width="20" height="20" alt="" aria-hidden="true">material</a>';
-const headerScopeScript = '<script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || \'baseline\'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>';
+// Home's icon on the rail and in the menus, M3's gem: outlined, filled when selected; the header's logo is
+// the filled one (the owner, 2026-12-01).
+const HOME_ICON = 'gem';
+const HOME_ICON_SELECTED = 'gem-fill';
+const headerLogo = `<a slot="leading" class="header__logo" href="/" aria-label="material, home"><span class="header__mark" aria-hidden="true">${icon(HOME_ICON_SELECTED)}</span>material</a>`;
+const headerScopeScript = '<script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || \'baseline\'; s.dataset.themeMode = r.dataset.themeMode;s.dataset.themeContrast = r.dataset.themeContrast; })(document.currentScript.parentElement);</script>';
 // A phone has no rail: this opens the section's list in the modal drawer (site-navigation.ts).
 const sectionMenuButton = renderElement('m-icon-button', { id: 'site-section-open', 'aria-label': 'Open section navigation', icon: readFileSync(resolve(import.meta.dir, 'icons/menu.svg'), 'utf8').trim() }, '', renderStyles)
   .replace('<button ', '<button aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" ');
@@ -101,7 +117,7 @@ const appBar = renderElement('m-top-app-bar', { class: 'header', 'no-scroll': tr
   // renderElement refuses light-DOM children that already hold a shadow root, so the button goes in after.
   .replace('HEADER_ACTIONS', () => headerScopeScript + searchButton)
   .replace('<a slot="leading"', () => `<div slot="leading" class="header__menu ${HEADER_SCOPE}">${headerScopeScript}${sectionMenuButton}</div><a slot="leading"`);
-const headerStylesheets = linkedStylesheets(appBar + themeButton + modeButton);
+const headerStylesheets = linkedStylesheets(appBar + colorButton + themeButton + modeButton);
 // Lazy chunks import their entry back by its plain name (`./preview.js`). The HTML
 // loads the hashed name, so the import map sends the plain name to that same file,
 // or the entry would run twice. Site pages retain this map across navigations.
@@ -129,7 +145,7 @@ const liveReloadScript = liveReloadPort
   : '';
 const withLiveReload = (body: string) => liveReloadScript ? body.replace('</head>', `${liveReloadScript}</head>`) : body;
 const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(body)), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': SHORT_CACHE } });
-// Previews and example frames are pages inside pages: never a search result of their own.
+// Previews are pages inside pages: never a search result of their own.
 const internalHtml = (body: string) => new Response(versionAssets(body), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
 const playgroundDirectory = componentDirectory(componentSlugs.map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
@@ -138,8 +154,9 @@ const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, hr
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
-  const isDocs = path.startsWith('/docs');
-  const isExamples = path.startsWith('/showcase');
+  const isStylesDoc = isStylesGuide(path);
+  const isDocs = path.startsWith('/develop/');
+  const isStart = path.startsWith(GET_STARTED_HREF);
   const isStyles = path.startsWith('/styles/');
   const isHome = path === '/';
   const isCatalog = template === 'catalog';
@@ -147,33 +164,36 @@ function page(path: string, title: string, description: string, template: string
   const isComponents = isCatalog || isComponentDetail;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
-  const sidebarGroups = isDocs ? documentationGroups : isExamples ? exampleGroups : isStyles ? stylesGroups : [];
-  // Component docs lead to Styles, and Styles to the Showcase.
+  const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
+  const guide = frameworkGuides.find(item => frameworkGuideHref(item) === path);
+  const guideSlug = guideAt(path);
   const pager = status !== 200 ? ''
-    // Components read in their drawer's order, the overview first (add-ons stay apart).
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
-    : sidebarGroups.length && template !== 'styles-themes' && template !== 'styles-color-lab' ? pagerHtml(readingOrder, path, true) : '';
+    : isStart ? pagerHtml(startReadingOrder, path, true)
+    : sidebar.length && template !== 'styles-themes' && template !== 'styles-color-lab' ? pagerHtml(readingOrder, path, true) : '';
   const componentDrawer = isComponents
     ? isAddons
       ? renderSectionDrawer(path.replace(/(?:develop|accessibility|playground)\/$/, ''), 'Add-ons list', [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries])
       // A component's Develop or Accessibility tab marks the component itself.
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
-  const content = eta.render(template, { ...data, path, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), docGroups, guideGroup, guideGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isDocs ? 'Docs' : isExamples ? 'Showcase' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
-  const sectionDrawer = sidebarGroups.length ? renderSectionDrawer(path, `${section} links`, sidebarEntries(sidebarGroups, isDocs)) : '';
+  const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), back: isStart ? { href: '/get-started/', name: 'Get started' } : isStyles ? { href: '/styles/', name: 'Styles' } : isDocs ? { href: '/develop/', name: 'Develop' } : { href: '/', name: 'Home' }, groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
+  const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
-  const css: StylesheetBundle = isHome ? 'home' : isCatalog ? catalogStyles : isExamples ? 'examples' : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
+  const css: StylesheetBundle = template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section).map(jsonForScript) : [];
   return html(eta.render('base', {
-    icon,
+    icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
-    markdown: /^\/docs\/([a-z-]+)\/$/.exec(path) && isGuide(path.slice(6, -1)) ? `/docs/${path.slice(6, -1)}.md` : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), showcasePublic, isHome, isExamples, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, themeSheets, isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
+    markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     content: template === 'document' || template === 'component-tab' || !pager ? content
@@ -182,16 +202,29 @@ function page(path: string, title: string, description: string, template: string
   }), status);
 }
 const styleDescription = (href: string) => stylePages.find(entry => entry.href === href)!.description;
-const stylesGroups = [{ label: 'Styles', items: stylePages.map(({ name, href }) => ({ name, href })) }];
-const documentationGroups = [{ label: 'Docs', items: [{ name: 'Docs overview', href: '/docs/' }] }, ...guideGroups];
+// Off the menu for now (the owner, 2026-12-01); their addresses still answer.
+const reviewPages = stylePages.filter(({ href }) => !['/styles/workbench/', '/styles/color/', '/styles/color-lab/'].includes(href));
+const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...(stylesPublic ? reviewPages.map(({ name, href }) => ({ name, href })) : [])];
+const stylesDrawer = stylesItems;
+// A hidden page lists its siblings, for review; nothing public links to them.
+const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => ({ name, href }))];
+const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
+// Get started has an overview; its three introductory guides retain their addresses.
+const startHref = GET_STARTED_HREF;
+const startItems = guideGroups[0]!.items;
+const startLines: Record<string, string> = {
+  'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
+  installation: 'Install the package, import the styles, render a component.',
+  upgrading: 'What changes from 3.16 to 3.17, and how to keep the 3.16 look.',
+};
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /**
  * A component's pages, as tabs under one header: the overview (the playground), its
  * developer documentation, and its accessibility notes, each its own page.
  */
-type ComponentTab = 'overview' | 'playground' | 'develop' | 'accessibility';
-const componentTabLabels: Record<ComponentTab, string> = { overview: 'Overview', playground: 'Playground', develop: 'Develop', accessibility: 'Accessibility' };
-const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', accessibility: 'accessibility_new' };
+type ComponentTab = 'overview' | 'playground' | 'develop' | 'specs' | 'accessibility';
+const componentTabLabels: Record<ComponentTab, string> = { overview: 'Overview', playground: 'Playground', develop: 'Develop', specs: 'Specs', accessibility: 'Accessibility' };
+const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', specs: 'table', accessibility: 'accessibility_new' };
 // An add-on's pages are a component's, under /addons/ (the owner, 2026-11-27).
 const componentSection = (slug: string) => isAddon(slug) ? 'addons' : 'components';
 const componentTabHref = (slug: string, tab: ComponentTab) => tab === 'overview' ? `/${componentSection(slug)}/${slug}/` : `/${componentSection(slug)}/${slug}/${tab}/`;
@@ -244,7 +277,7 @@ function componentDocument(slug: string) {
 }
 /** A component's presentation: its document's opening paragraph. */
 const componentIntro = (slug: string): string => componentDocument(slug)?.develop.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
-const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
+const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(specsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
 /** The header every tab of a component shares: the overview's hero, then the tab bar. */
 /** The specs pages' header, as a component's (the owner, 2026-11-26): the hero, then a tab per page. Issues
  *  joins the tabs when its page exists. The seed keeps the header in place across a tab switch (client-navigation). */
@@ -281,14 +314,14 @@ type PagerItem = { name: string; href: string; section?: string };
 function pagerHtml(items: PagerItem[], path: string, cycle = false): string {
   const index = items.findIndex(item => item.href === path);
   if (index < 0) return '';
-  // A cycle wraps: the last page leads back to the first (the last example to the documentation).
+  // A cycle wraps: the last page leads back to the first.
   const at = (i: number) => cycle ? items[(i + items.length) % items.length] : items[i];
   const [current, prev, next] = [items[index]!, at(index - 1), at(index + 1)];
   if (!prev && !next) return '';
   // Crossing into another section names it: "Styles: Overview".
   const title = (item: PagerItem) => item.section && item.section !== current.section ? `${item.section}: ${item.name}` : item.name;
   const link = (item: PagerItem, rel: 'prev' | 'next') =>
-    `<a href="${escapeHtml(item.href)}" rel="${rel}" class="page-nav__link page-nav__link--${rel}"><span class="page-nav__label">${rel === 'prev' ? `${icon('arrow_back')} Previous` : `Next ${icon('arrow_forward')}`}</span><span class="page-nav__title">${escapeHtml(title(item))}</span></a>`;
+    `<a href="${escapeHtml(item.href)}" rel="${rel}" class="navigation-tabs__tab page-nav__link page-nav__link--${rel}"><span class="navigation-tabs__indicator" aria-hidden="true"></span><span class="page-nav__label">${rel === 'prev' ? `${icon('arrow_back')} Previous` : `Next ${icon('arrow_forward')}`}</span><span class="page-nav__title">${escapeHtml(title(item))}</span></a>`;
   return `<nav class="page-nav" aria-label="Previous and next">${prev ? link(prev, 'prev') : '<span></span>'}${next ? link(next, 'next') : ''}</nav>`;
 }
 // A document's framework chips row sits directly under its title and
@@ -299,25 +332,24 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
   const at = document.html.indexOf('</p>');
   return { ...document, html: at < 0 ? row + document.html : document.html.slice(0, at + 4) + '\n' + row + document.html.slice(at + 4) };
 };
-const exampleGroups = [{ label: 'Showcase', items: [{ name: 'Overview', href: '/showcase/' }, ...examples.map(example => ({ name: example.title, href: `/showcase/${example.slug}/` }))] }];
-const primaryDestinations = [
-  { label: 'Components', href: '/components/', icon: 'tab' },
+// M3's names and order (the owner, 2026-12-01: "the same naming and structures").
+const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
+  { label: 'Get started', href: startHref, icon: 'apps' },
+  { label: 'Develop', href: '/develop/', icon: 'code' },
+  { label: 'Styles', href: '/styles/', icon: 'palette' },
+  { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
-  ...(stylesPublic ? [{ label: 'Styles', href: '/styles/', icon: 'palette' }] : []),
-  ...(showcasePublic ? [{ label: exampleGroups[0]!.label, href: exampleGroups[0]!.items[0]!.href, icon: 'desktop_windows' }] : []),
-  { label: 'Docs', href: '/docs/', icon: 'article' },
 ];
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
-const railAttr = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-const railMark = '<img src="/assets/brand/mark.svg" width="24" height="24" alt="">';
 const railMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) document.currentScript.parentElement.append(document.querySelector('#search-trigger'));</script>";
 const railCache = new Map<string, string>();
 const primaryRail = (current: string): string => {
   let markup = railCache.get(current);
   if (!markup) {
-    const items = [{ label: 'Material', href: '/', markup: railMark }, ...primaryDestinations.map(item => ({ label: item.label, href: item.href, markup: icon(item.icon) }))]
-      .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(item.markup)}">${item.label}</m-navigation-rail-item>`).join('');
+    // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
+    const items = [{ label: 'Home', href: '/', icon: HOME_ICON, selectedIcon: HOME_ICON_SELECTED }, ...primaryDestinations]
+      .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
       .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch);
@@ -325,52 +357,38 @@ const primaryRail = (current: string): string => {
   }
   return markup;
 };
-/** A section page's own drawer: its groups, and on Docs every component's reference. */
-function sidebarEntries(groups: readonly { label: string; items: readonly { name: string; href: string }[] }[], isDocs: boolean) {
-  return [
-    // Docs' first group is its overview alone, under no header (as Components overview is).
-    ...groups.flatMap((group, index) => [...(isDocs && index === 0 ? [] : [{ name: group.label }]), ...group.items]),
-    // Docs is the guides: a component's documentation is its Develop tab, an add-on's too (the owner, 2026-11-29).
-  ];
-}
 /** Each rail destination's drawer rows, in the page, so resting on the rail fills the drawer at once. */
 let railSectionsJson = '';
 function railSections(): string {
   if (railSectionsJson) return railSectionsJson;
   const sections: Record<string, { label: string; rows: string }> = {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
-    ...(stylesPublic ? { '/styles/': { label: 'Styles links', rows: drawerItems(sidebarEntries(stylesGroups, false)) } } : {}),
-    '/docs/': { label: 'Docs links', rows: drawerItems(sidebarEntries(documentationGroups, true)) },
+    '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) },
+    '/develop/': { label: 'Develop links', rows: drawerItems(developDrawer) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
-  if (showcasePublic) sections['/showcase/'] = { label: 'Showcase links', rows: drawerItems(sidebarEntries(exampleGroups, false)) };
   // Safe inside a script element: no "</script" can survive the escape.
   return railSectionsJson = JSON.stringify(sections).replaceAll('<', '\\u003c');
 }
-/** The reading order across sections, a cycle: the documentation, Styles, the Showcase, and back. */
-const documentationOrder = [...documentationGroups];
 /** The components overview, then every component in the drawer's order: a loop. */
 const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
   // Each component's tabs in turn: "Button: Develop".
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Components' }));
-/** An overview card (Components, Add-ons) with an action per tab after Overview. */
-const catalogCardWithTabs = (slug: Parameters<typeof catalogCard>[0], href: string, deprecated: boolean) => catalogCard(slug, href, deprecated, isComponent(slug)
-  ? componentTabs(slug).filter(tab => tab !== 'overview').map(tab => ({ label: componentTabLabels[tab], href: componentTabHref(slug, tab), icon: tab === 'playground' ? undefined : icon(tab === 'develop' ? 'code' : componentTabIcons[tab]) }))
-  : []);
 /** The add-ons overview, then every add-on's tabs: a loop of its own. */
 const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
-const readingOrder = [documentationOrder, ...(stylesPublic ? [stylesGroups] : []), ...(showcasePublic ? [exampleGroups] : [])].flatMap(groups => groups.flatMap(group => group.items.map(item => ({ ...item, section: groups[0]!.label }))));
+const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
+const readingOrder: PagerItem[] = [
+  ...developOrder.map(item => ({ ...item, section: 'Develop' })),
+  ...stylesItems.map(item => ({ ...item, section: 'Styles' })),
+];
 
 // material's light-DOM stylesheets for a set of components, dependencies first: each
 // dist/material/styles/<name>.js imports the stylesheets its component needs.
-// material-addons' components are not material's: their light-DOM styles ship as that
-// package's one stylesheet (dist/material-addons/styles.css, copied by the build), so an
-// example using any of them links that sheet instead.
+// material-addons' components are not material's: their styles are that package's own.
 const ADDONS_COMPONENTS = new Set<string>(addonSlugs);
-const addonsStylesheet = (names: string[]): string[] => (names.some(name => ADDONS_COMPONENTS.has(name)) ? ['styles'] : []);
 function styleClosure(names: string[]): string[] {
   const order: string[] = [];
   const visit = (slug: string) => {
@@ -401,15 +419,6 @@ export async function handleRequest(request: Request): Promise<Response> {
   let path: string;
   try { path = decodeURIComponent(url.pathname); } catch { return new Response('Bad request', { status: 400 }); }
   if (/(?:^|\/)\.[^/]/.test(path)) return new Response('Not found', { status: 404 });
-  // An example's own layout CSS lives beside its code: /examples-styles/<slug>.css.
-  const exampleStyle = /^\/examples-styles\/([a-z-]+)\.css$/.exec(path);
-  if (exampleStyle && exampleBySlug(exampleStyle[1]!)) {
-    const file = Bun.file(resolve(root, 'examples', exampleStyle[1]!, 'styles.css'));
-    const body = request.method === 'HEAD' ? null : minifyCss(await file.text());
-    // The hashed copy is what new HTML links. This stable name stays for a page
-    // cached earlier, on the same short lifetime as HTML.
-    return new Response(body, { headers: { ...commonHeaders, 'Content-Type': 'text/css', 'Cache-Control': SHORT_CACHE } });
-  }
   // Until 2027-01-03. Pages cached before this site's assets were content-hashed
   // (2026-10-03), and pages that still say /dist/mtrl/… from before the material
   // rename, request these stable names. They keep answering, with the short HTML
@@ -417,12 +426,12 @@ export async function handleRequest(request: Request): Promise<Response> {
   // left over from the previous scheme does not select an old build.
   // After 2027-01-03, remove this alias and stop serving the unhashed names
   // (/dist/site.js, /dist/material/themes/*.css, /dist/css/*.css, /styles/*.css,
-  // /examples-styles/*.css, /assets/brand/mark.svg). Also delete hashed files left
+  // /assets/brand/mark.svg). Also delete hashed files left
   // in dist that asset-manifest.json no longer lists (scripts/write-asset-manifest.ts).
   const assetPath = path.replace(/^\/dist\/mtrl\//, '/dist/material/');
   const staticMatch = /^\/(styles|fonts|dist|assets)\/(.+)$/.exec(assetPath);
-  // /styles/ is also the Styles section: only a path with an extension is a file.
-  if (staticMatch && extname(path)) {
+  // /styles/ is also the Styles section: only a path with an extension is a file, but a guide's Markdown twin.
+  if (staticMatch && extname(path) && extname(path) !== '.md') {
     const base = resolve(root, staticMatch[1]!);
     const filePath = resolve(base, staticMatch[2]!);
     if (!filePath.startsWith(base + sep) || !mime[extname(filePath)]) return new Response('Not found', { status: 404 });
@@ -435,9 +444,9 @@ export async function handleRequest(request: Request): Promise<Response> {
     const short = path.startsWith('/dist/') || staticMatch[1] === 'styles' || path === '/assets/brand/mark.svg';
     const cache = immutable ? IMMUTABLE_CACHE : short ? SHORT_CACHE : 'no-cache';
     const type = mime[extname(filePath)]!;
-    // Hashed CSS is already the minified bytes its name was hashed from. Minifying
-    // again would not match that name. The stable path is minified on the way out.
-    const body = request.method === 'HEAD' ? null : type === 'text/css' && !immutable ? minifyCss(await file.text()) : file;
+    // Hashed CSS already contains the bytes its name was hashed from. Stock purple
+    // sheets also keep their published bytes at the stable URL.
+    const body = request.method === 'HEAD' ? null : type === 'text/css' && !immutable && !isStockThemeSheet(assetPath) ? minifyCss(await file.text()) : file;
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': type, 'Cache-Control': cache } });
   }
   if (rootFiles.has(path)) {
@@ -451,8 +460,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   // The documentation as Markdown, for AI tools and crawlers (markdown-docs.ts).
   if (path === '/llms.txt') return text(request.method === 'HEAD' ? null : llmsTxt(), 'text/plain');
   if (path === '/llms-full.txt') return text(request.method === 'HEAD' ? null : llmsFullTxt(), 'text/plain');
-  const guideMarkdown = /^\/docs\/([a-z-]+)\.md$/.exec(path);
-  if (guideMarkdown && isGuide(guideMarkdown[1]!)) return text(request.method === 'HEAD' ? null : documentMarkdown(guideMarkdown[1]!), 'text/markdown');
+  const guideMarkdown = path.endsWith('.md') ? guideAt(`${path.slice(0, -3)}/`) : undefined;
+  if (guideMarkdown) return text(request.method === 'HEAD' ? null : documentMarkdown(guideMarkdown), 'text/markdown');
   const tabMarkdown = /^\/components\/([a-z-]+)\/(develop|accessibility)\.md$/.exec(path);
   if (tabMarkdown && isComponent(tabMarkdown[1]!) && !isAddon(tabMarkdown[1]!)) {
     const body = componentTabMarkdown(tabMarkdown[1]!, tabMarkdown[2] as 'develop' | 'accessibility');
@@ -465,7 +474,23 @@ export async function handleRequest(request: Request): Promise<Response> {
     const body = request.method === 'HEAD' ? null : JSON.stringify({ query: q, results: searchSite(q, limit) });
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
   }
+  // Docs became Get started, Develop and Styles (the owner, 2026-12-01). The browser carries the
+  // fragment, and a framework asked of the old Frameworks page is in the new address.
+  const moved = movedDoc(path, url.searchParams.get('framework'));
+  if (moved) {
+    const query = new URLSearchParams(url.search);
+    if (moved === frameworksPath || frameworkGuides.some(guide => frameworkGuideHref(guide) === moved)) query.delete('framework');
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: moved + (query.size ? '?' + query : '') } });
+  }
   if (!path.endsWith('/') && !extname(path)) return new Response(null, { status: 308, headers: { Location: `${url.pathname}/${url.search}` } });
+  const frameworkPage = frameworkGuides.find(guide => frameworkGuideHref(guide) === path);
+  // The combined Frameworks page's address for one framework.
+  const asked = path === frameworksPath ? frameworkGuides.find(guide => guide.id === url.searchParams.get('framework')) : undefined;
+  if (asked) {
+    const query = new URLSearchParams(url.search);
+    query.delete('framework');
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: frameworkGuideHref(asked) + (query.size ? '?' + query : '') } });
+  }
   let response: Response;
   const componentMatch = /^\/(components|addons|preview)\/([a-z-]+)\/$/.exec(path);
   // A component's Playground tab: the playground, on its own page.
@@ -473,16 +498,16 @@ export async function handleRequest(request: Request): Promise<Response> {
   // The section in the address must be the slug's own: /addons/button/ is not a page.
   const inSection = (slug: string) => path.startsWith(`/${componentSection(slug)}/`);
   const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
-  // A renamed component's old documentation address goes straight to its Develop tab, in one redirect.
-  const movedDoc = (to: string) => to.startsWith('/docs/components/') ? `/components/${to.slice(17, -1)}/develop/` : to;
-  if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false, playgroundPublic ? [{ label: 'Playground', href: `/components/${slug}/playground/` }] : [])), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
-  else if (path === '/components/top-app-bar/' || path === '/docs/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: movedDoc(path.replace('top-app-bar', 'app-bar')) + url.search } });
-  else if (path === '/components/drawer/' || path === '/docs/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: movedDoc(path.replace('/drawer/', '/navigation-drawer/')) + url.search } });
+  if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
+  else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
+  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
+  else if (path === '/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('/drawer/', '/navigation-drawer/') + url.search } });
   // Bottom app bar left the site for Toolbar; its published URLs keep working.
-  else if (path === '/components/bottom-app-bar/' || path === '/docs/components/bottom-app-bar/' || path === '/preview/bottom-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: movedDoc(path.replace('bottom-app-bar', 'toolbar')) + url.search } });
-  else if (path === '/components/') response = page(path, 'Components — material', 'Material 3 Expressive components for the web, Material Design 3\'s latest: try each one live, then copy its code for React, Vue, Svelte, Solid or vanilla JS.', 'catalog', { catalogCard: catalogCardWithTabs, catalogVisuals });
+  else if (path === '/components/bottom-app-bar/' || path === '/preview/bottom-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('bottom-app-bar', 'toolbar') + url.search } });
+  else if (path === '/components/') response = page(path, 'Components — material', 'Material 3 Expressive components for the web, Material Design 3\'s latest: try each one live, then copy its code for React, Vue, Svelte, Solid or vanilla JS.', 'catalog', { catalogCard, catalogVisuals });
   // The add-ons overview is the components overview (the owner, 2026-11-27): cards with their tabs' actions.
-  else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard: catalogCardWithTabs, catalogVisuals });
+  else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals });
   else if (componentMatch && isComponent(componentMatch[2]!) &&
     (componentMatch[1] === 'preview' || path === playgroundHref(componentMatch[2]!))
     || (playgroundMatch && isComponent(playgroundMatch[1]!) && inSection(playgroundMatch[1]!))) {
@@ -490,9 +515,9 @@ export async function handleRequest(request: Request): Promise<Response> {
     const component = components[slug];
     const onPlayground = !!playgroundMatch;
     response = componentMatch?.[1] === 'preview'
-      ? internalHtml(eta.render('preview', { themes, themeSheets, slug, component, addonStyles: isAddon(slug) ? ['styles'] : [] }))
+      ? internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component, addonStyles: isAddon(slug) ? ['styles'] : [] }))
       // The Overview: one section per scenario, each live (component-overview.ts).
-      : !onPlayground ? page(path, `${component.name} — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web: each way to use it, live, with its code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component-tab', {
+      : !onPlayground ? page(path, `${component.name} — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web: each way to use this component, live, with the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component-tab', {
         // The component's intro leads the Overview; the framework chips stay on the Playground.
         slug, componentHeader: componentHeader(slug, 'overview'), frameworksRow: `<div class="component-intro component-intro--overview">${componentIntro(slug)}</div>`,
         // By property where a component has its list (component-properties.ts), by scenario otherwise.
@@ -500,39 +525,18 @@ export async function handleRequest(request: Request): Promise<Response> {
           ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name)
           : componentOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') })),
       })
-      : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy its code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), usedIn: showcasePublic ? examplesUsingComponent(slug) : [], panel: materialPanel(component, slug, themes, !!elementMeta(slug)) });
+      : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), panel: materialPanel(component, slug, themes, !!elementMeta(slug)) });
   }
-  else if (path === '/showcase/') response = page(path, 'Showcase — material', 'The same interfaces in every framework: web components, React, Vue, Svelte, Solid and vanilla.', 'examples', { examples, componentFilters: filterChips('Filter by component', 'component', exampleComponents), tagFilters: filterChips('Filter by tag', 'tag', exampleTags) });
-  // Examples became the Showcase (owner, 2026-11-18): every old /examples/… page answers 301
-  // to its /showcase/ twin, the query kept (the browser keeps the fragment).
-  else if (path === '/examples/' || /^\/examples\/[a-z-]+\/(frame\/[a-z]+\/)?$/.test(path)) {
-    response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `/showcase/${path.slice('/examples/'.length)}${url.search}` } });
-  }
-  else if (/^\/showcase\/[a-z-]+\/(frame\/[a-z]+\/)?$/.test(path)) {
-    const [, slug, , framework] = /^\/showcase\/([a-z-]+)\/(frame\/([a-z]+)\/)?$/.exec(path)!;
-    const example = exampleBySlug(slug!);
-    const variants = example ? exampleVariants(slug!) : null;
-    if (!example || !variants) response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
-    else if (framework) {
-      response = variants.some(v => v.id === framework)
-        ? internalHtml(eta.render('example-frame', { example, framework, themes, themeSheets, styles: styleClosure(example.components), addonStyles: addonsStylesheet(example.components) }))
-        : page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
-    }
-    else response = page(path, `${example.title} example — material`, example.description, 'example', { example, variants, themes, frameworksRow: frameworkChipsRow(id => variants.some(variant => variant.id === id)), copyButton: showcaseCopyButton(),
-      // The address's framework when the example has it, so the first paint (frame and source)
-      // is the one the address names; otherwise its first variant. The client keeps it in step.
-      // ?view=code opens Code at first paint (the fragment #code is client-only).
-      framework: variants.some(variant => variant.id === url.searchParams.get('framework')) ? url.searchParams.get('framework')! : variants[0]!.id,
-      view: url.searchParams.get('view') === 'code' ? 'code' : 'preview',
-      viewTabs: exampleViewTabs(url.searchParams.get('view') === 'code' ? 'code' : 'preview') });
-  }
-  else if (path === '/styles/frame/') response = internalHtml(eta.render('styles-frame', { themes, themeSheets, styles: styleClosure(STYLES_FRAME_COMPONENTS) }));
-  else if (path === '/styles/') response = page(path, 'Styles — material', styleDescription('/styles/'), 'styles-overview', { stylePages, comingStyles, themeBase });
+  // The Showcase (formerly Examples) was removed (the owner, 2026-11-30); its addresses go to the components.
+  else if (/^\/(showcase|examples)\/([a-z-]+\/)?(frame\/[a-z]+\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/' } });
+  else if (path === '/styles/frame/') response = internalHtml(eta.render('styles-frame', { themes, themeSheets, appearanceBoot: themeBootScript(), styles: styleClosure(STYLES_FRAME_COMPONENTS) }));
+  else if (path === '/styles/') response = page(path, 'Styles — material', 'Theming and stylesheets of the material library: color roles, type, shapes, density and what each sheet holds.', 'docs', { docCard, stylesIndex: true });
+  else if (path === '/styles/workbench/') response = page(path, 'Styles — material', styleDescription('/styles/workbench/'), 'styles-overview', { stylePages, comingStyles, themeBase });
   else if (path === '/styles/themes/') {
     const linked = url.searchParams.get('theme');
-    response = page(path, 'Themes — material', styleDescription('/styles/themes/'), 'styles-themes', { themes: builtInThemes, roles: THEME_ROLES, selected: linked && themes.includes(linked as never) ? linked : 'baseline', mtrlVersion, themeBase });
+    response = page(path, 'Themes — material', styleDescription('/styles/themes/'), 'styles-themes', { themes: builtInThemes, roles: THEME_ROLES, selected: linked ? resolveTheme(linked).theme : 'baseline', mtrlVersion, themeBase });
   }
-  else if (path === '/styles/color/') response = page(path, 'Color — material', styleDescription('/styles/color/'), 'styles-color', { themes, themeTokens, colorGroups, missingGroups, mtrlVersion, pairFor, contrastRatio, AA_TEXT, themeBase });
+  else if (path === '/styles/color/') response = page(path, 'Color — material', styleDescription('/styles/color/'), 'styles-color', { themes, themeLabel, themeTokens, contrastThemeTokens, colorGroups, missingGroups, mtrlVersion, pairFor, contrastRatio, AA_TEXT, themeBase });
   else if (path === '/styles/color-lab/') response = page(path, 'Colour Lab — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
   else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'styles-typography', { typescale, unloadedFonts, mtrlVersion, roleUsage, fontWeights, components, themeBase });
   else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'styles-shape', { shape: themeBase.shape, mtrlVersion, themeBase, cornerMax: CORNER_MAX, m3Scale: M3_CORNER_SCALE, m3ShapeCount: M3_SHAPE_COUNT, library: shapeLibrary, libraryColors });
@@ -565,58 +569,44 @@ export async function handleRequest(request: Request): Promise<Response> {
   else if (/^\/components\/[a-z-]+\/specs\/$/.test(path) && isComponent(path.split('/')[2]!) && specsComponent(path.split('/')[2]!)) {
     const slug = path.split('/')[2]!;
     const detail = specsComponent(slug)!;
-    response = page(path, `${detail.name}: specs — material`, `${detail.name}: how the material library follows Material 3's specification and Jetpack Compose Material 3, property by property.`, 'component-tab', {
-      slug, componentHeader: componentHeader(slug, 'specs' as ComponentTab), frameworksRow: '', html: detail.html, toc: detail.toc, specs: true,
+    const name = componentName(slug);
+    response = page(path, `${name}: specs — material`, `${name}: how the material library follows Material 3's specification and Jetpack Compose Material 3, property by property.`, 'component-tab', {
+      slug, componentHeader: componentHeader(slug, 'specs'), frameworksRow: '', html: detail.html, toc: detail.toc, specs: true,
     });
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/docs/') response = page(path, 'Docs — material', 'Guides to Material Design 3 on the web: getting started, frameworks, theming, server rendering and how the material library works.', 'docs', { docCard });
-  else if (path === '/docs/components/components/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/docs/architecture/' } });
-  else if (path === '/docs/components/segmented-button/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `/components/button-group/develop/${url.search}` } });
-  else if (path === '/components/textfield/' || path === '/preview/textfield/' || path === '/docs/components/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${movedDoc(path.replace('textfield', 'text-field'))}${url.search}` } });
-  // The six framework guides are one Frameworks page: their URLs, and the guides' older
-  // /docs/components/<slug>/ ones, answer 301 to it with that framework chosen.
+  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
+  else if (path === '/components/textfield/' || path === '/preview/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${path.replace('textfield', 'text-field')}${url.search}` } });
   else if (componentTabMatch && isComponent(componentTabMatch[1]!) && inSection(componentTabMatch[1]!) && componentTabs(componentTabMatch[1]!).includes(componentTabMatch[2] as ComponentTab)) {
     const slug = componentTabMatch[1]!;
     const tab = componentTabMatch[2] as 'develop' | 'accessibility';
     const document = componentDocument(slug)!;
     const component = components[slug];
-    response = page(path, `${component.name}: ${componentTabLabels[tab]} — material`, tab === 'develop' ? `${component.name} API: options, methods, events and examples, for vanilla JS, Web Components, React, Vue, Svelte and Solid. Material Design 3 for the web.` : `How the Material Design 3 ${component.name.toLowerCase()} works with a keyboard and a screen reader: its roles, names and focus, in the material library.`, 'component-tab', {
+    response = page(path, `${component.name}: ${componentTabLabels[tab]} — material`, tab === 'develop' ? `${component.name} API: options, methods, events and examples, for vanilla JS, Web Components, React, Vue, Svelte and Solid. Material Design 3 for the web.` : `How the ${component.name} page in Material Design 3 works with a keyboard and a screen reader: its roles, names and focus, in the material library.`, 'component-tab', {
       slug, componentHeader: componentHeader(slug, tab),
       // The framework switcher heads every tab, icons only, at the right.
       frameworksRow: frameworkChipsRow(() => true, 'docs-frameworks component-frameworks'),
-      html: tab === 'develop' ? document.develop : document.accessibility,
-      toc: [...(tab === 'develop' ? document.developToc : [{ id: 'accessibility', title: 'Accessibility' }])],
-      frameworks: tab === 'develop' && document.frameworks,
+      html: tab === 'develop' ? document.develop : withFigures(slug, document.accessibility),
+      // Its sections, or the section itself where it has none.
+      toc: tab === 'develop' ? [...document.developToc] : accessibilitySpec(slug) ? headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })) : [{ id: 'accessibility', title: 'Accessibility' }],
+      frameworks: document.frameworks && (tab === 'develop' || !!accessibilitySpec(slug)),
     });
   }
-  else if (/^\/docs\/(?:components\/)?[a-z-]+\/$/.test(path) && path.split('/').at(-2)! in FRAMEWORK_GUIDES) {
-    // The request's other query parameters carry over; the fragment stays with the browser
-    // (a Location without one keeps the request's), and the Frameworks page maps an old
-    // guide anchor to its prefixed heading (docs-frameworks.ts).
-    const location = new URL(frameworkHref(FRAMEWORK_GUIDES[path.split('/').at(-2)!]!), url);
-    for (const [key, value] of url.searchParams) if (key !== 'framework') location.searchParams.append(key, value);
-    response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: location.pathname + location.search } });
+  else if (path === frameworksPath) {
+    const index = renderDocument('frameworks')!;
+    response = page(path, 'Frameworks — material', index.description, 'docs', { docCard, frameworkIndex: true, intro: index.summary });
   }
-  else if (/^\/docs\/[a-z-]+\/$/.test(path) && isGuide(path.slice(6, -1)) && renderDocument(path.slice(6, -1))) {
-    const slug = path.slice(6, -1);
-    const document = renderDocument(slug)!;
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...withFrameworkChips(document)!, playground: null });
+  else if (guideAt(path)) {
+    const slug = guideAt(path)!;
+    const document = withFrameworkChips(renderDocument(slug))!;
+    // A Get started page's title is its header's, as the overviews' (shells/document.eta).
+    const heading = startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/.exec(document.html)?.[0] : undefined;
+    const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
-    const match = /^\/docs\/(components|addons)\/([a-z0-9-]+)\/$/.exec(path);
-    const slug = match?.[2];
-    // A component's documentation moved to its Develop tab (the browser keeps the #anchor;
-    // site-content.ts sends #accessibility on to the Accessibility tab).
-    // An add-on's documentation moved to its Develop tab too (the owner, 2026-11-27).
-    if (slug && (match?.[1] === 'components' && (isGuide(slug) || slug === 'form' || slug === 'colorpicker' || isComponent(slug)) || match?.[1] === 'addons' && isAddon(slug))) {
-      return new Response(null, { status: 301, headers: { ...commonHeaders, Location: docHref(slug) + url.search } });
-    }
-    const document = slug && path === docHref(slug) ? renderDocument(slug) : null;
-    response = document
-      ? page(path, `${document.title} documentation — material`, `Configuration, methods, and examples for ${document.title}.`, 'document', { ...withFrameworkChips(document)!, playground: slug && isComponent(slug) ? playgroundHref(slug) : null })
-      : page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
+    response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
   }
   return request.method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
 }

@@ -1,0 +1,176 @@
+{
+  "component": "card",
+  "figure": {
+    "label": "keyboard",
+    "name": "card's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        {
+          "id": "button",
+          "variant": "outlined",
+          "clickable": true,
+          "header": { "title": "Unsaved changes" },
+          "content": { "text": "Your edits have not been published yet." }
+        },
+        {
+          "id": "article",
+          "header": { "title": "A little time outside", "subtitle": "Find your next escape" },
+          "content": { "text": "Take the scenic route." }
+        },
+        {
+          "id": "disabled",
+          "clickable": true,
+          "disabled": true,
+          "header": { "title": "Closed" },
+          "content": { "text": "Not now." }
+        }
+      ]
+    }
+  },
+  "parts": {
+    "button": { "role": "button", "name": "Unsaved changes" },
+    "article": { "role": "article", "name": "A little time outside" },
+    "disabled": { "role": "button", "name": "Closed" }
+  },
+  "keyboard": {
+    "text": "Tab skips a card. With `clickable`, Tab reaches it, and Enter and Space press it. `interactive` adds no key. With `promoteChildActions`, Tab reaches the action and not the card.",
+    "rows": [
+      {
+        "on": "Button",
+        "keys": ["Enter", "Space"],
+        "does": "Presses it.",
+        "checks": [
+          { "from": "button", "press": ["Enter"], "event": "click", "focus": "button" },
+          { "from": "button", "press": ["Space"], "event": "click", "focus": "button" }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "A clickable card is one stop. Its two actions follow the reading direction. The ring is 3px, 2px away from the button. A pointer shows no ring.",
+    "ring": { "part": "button", "width": "3px", "offset": "2px" },
+    "figures": [
+      {
+        "name": "Clickable",
+        "set": {
+          "elements": [
+            {
+              "id": "button",
+              "variant": "outlined",
+              "clickable": true,
+              "header": { "title": "Unsaved changes" },
+              "content": { "text": "Your edits have not been published yet." }
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Actions, left to right",
+        "dir": "ltr",
+        "set": {
+          "elements": [
+            {
+              "id": "actions",
+              "header": { "title": "A little time outside" },
+              "buttons": [
+                { "text": "Explore", "variant": "text" },
+                { "text": "Save", "variant": "tonal" }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Actions, right to left",
+        "dir": "rtl",
+        "set": {
+          "elements": [
+            {
+              "id": "actions",
+              "header": { "title": "A little time outside" },
+              "buttons": [
+                { "text": "Explore", "variant": "text" },
+                { "text": "Save", "variant": "tonal" }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A title makes the card an article of that name. With no name, it has no role. The title is a heading, and a subtitle is a paragraph. The header and the body have no role of their own. Actions are a group of buttons.",
+    "rows": [
+      { "part": "Article", "role": "article", "name": "Its title, or `aria.label`", "state": "" },
+      { "part": "Button", "role": "button", "name": "Its title, or `aria.label`", "state": "" },
+      { "part": "Disabled button", "role": "button", "name": "Its title, or `aria.label`", "state": "Disabled, with `disabled`" }
+    ],
+    "trees": [
+      {
+        "name": "article tree",
+        "root": "article",
+        "tree": "- article \"A little time outside\":\n  - heading \"A little time outside\" [level=3]\n  - paragraph: Find your next escape\n  - text: Take the scenic route."
+      },
+      {
+        "name": "button tree",
+        "root": "button",
+        "tree": "- button \"Unsaved changes\":\n  - heading \"Unsaved changes\" [level=3]\n  - text: Your edits have not been published yet."
+      },
+      {
+        "name": "disabled tree",
+        "root": "disabled",
+        "tree": "- button \"Closed\" [disabled]:\n  - heading \"Closed\" [level=3]\n  - text: Not now."
+      }
+    ]
+  },
+  "targets": {
+    "text": "The actions can be pressed over at least 48 by 48px.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "With actions",
+        "set": {
+          "elements": [
+            {
+              "id": "actions",
+              "header": { "title": "A little time outside" },
+              "buttons": [
+                { "text": "Explore", "variant": "text" },
+                { "text": "Save", "variant": "tonal" }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 9.4,
+      "part": "button",
+      "on": ".mtrl-card__header-title",
+      "variants": ["elevated", "filled", "outlined"]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the title has at least 9.4:1 in every variant.",
+      "**Reduced motion:** with the system's setting, the shadow and the color still change over 0.1s.",
+      "**Text size:** the title is 22px. Doubling the page's root font size leaves it at 22px.",
+      "**Right to left:** the actions trade places, and each keeps its number."
+    ]
+  },
+  "app": {
+    "text": "Give the card a title. Make the whole card the action only when it holds no other control.",
+    "example": "card:\n  variant: outlined\n  clickable: true\n  header: { title: Unsaved changes }\n  content: { text: Your edits have not been published yet. }",
+    "points": [
+      "Leave actions out of a clickable card, or set `promoteChildActions` so the card is an article and Tab reaches the actions.",
+      "`interactive` is the hover and the press, and Tab still skips the card.",
+      "`aria.label` names the card instead of the title.",
+      "`draggable` does not set `aria-grabbed`. `makeDraggable()` sets it false until a drag starts."
+    ]
+  }
+}

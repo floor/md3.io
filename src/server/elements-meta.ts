@@ -47,7 +47,7 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
   },
   'navigation-drawer': {
     // A section headline's text is its `sectionLabel`.
-    name: 'drawer-item', declaration: 'drawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value', activeIcon: 'selected-icon' },
+    name: 'navigation-drawer-item', declaration: 'navigationDrawerItem', from: 'items', text: ['label', 'sectionLabel'], keys: { id: 'value', activeIcon: 'selected-icon' },
     selected: { key: 'active', equals: true, value: 'id' }, nested: { key: 'items' },
   },
   list: {
@@ -107,8 +107,11 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     'header.title': { attribute: 'headline' },
     'header.subtitle': { attribute: 'subhead' },
     'content.text': { text: true },
+    ripple: { attribute: 'no-ripple', values: { false: true }, ignore: [true] },
     // A clickable card is interactive.
     interactive: { same: 'clickable' },
+    // The element disables with the attribute (material dist/elements/card.js). The spec gives it no config key.
+    disabled: { attribute: 'disabled', values: { true: true }, ignore: [false] },
     // The element builds its actions row with `createCardActions({})`
     // (material/src/elements/card.ts:98) and has no attribute for the side. The
     // stylesheet's flex row is the start, so `start` is not repeated. Any other
@@ -146,12 +149,14 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     title: { attribute: 'headline' },
     dragHandle: { attribute: 'no-drag-handle', values: { false: true }, ignore: [true] },
     maxWidth: { ignore: [640] },
+    ariaLabel: { attribute: 'aria-label' },
     closeOnScrimClick: { attribute: 'no-close-on-scrim-click', values: { false: true }, ignore: [true] },
     closeOnEscape: { attribute: 'no-close-on-escape', values: { false: true }, ignore: [true] },
   },
   'side-sheet': {
     variant: { attribute: 'modal', values: { modal: true }, ignore: ['standard'] },
     title: { attribute: 'headline' },
+    ariaLabel: { attribute: 'aria-label' },
     closeButton: { attribute: 'no-close-button', values: { false: true }, ignore: [true] },
     closeOnScrimClick: { attribute: 'no-close-on-scrim-click', values: { false: true }, ignore: [true] },
     closeOnEscape: { attribute: 'no-close-on-escape', values: { false: true }, ignore: [true] },
@@ -294,8 +299,8 @@ function slottedMeta<T extends Slotted | Trigger>(entry: T): Omit<T, 'attributes
 
 export function elementMeta(slug: string): ElementMeta | null {
   // Registry keys are camelCase (`iconButton`); playground slugs are kebab-case.
-  // Site names can change before their library aliases ship.
-  const key = camel(slug === 'app-bar' ? 'top-app-bar' : slug === 'navigation-drawer' ? 'drawer' : slug);
+  // The app bar and the navigation drawer are written with their current names (m-top-app-bar and m-drawer are deprecated).
+  const key = camel(slug);
   const element = registry[key];
   if (!element) return null;
   const spec = element.spec;

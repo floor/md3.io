@@ -13,7 +13,9 @@
       "open": "notifications"
     },
     "content": {
-      "template": "photo-snackbar"
+      "template": "photo-snackbar",
+      "message": "Photo saved to your album",
+      "action": "View"
     }
   },
   "glance": {
@@ -29,7 +31,9 @@
       "open": "notifications"
     },
     "content": {
-      "template": "mail-snackbar"
+      "template": "mail-snackbar",
+      "message": "Email archived",
+      "action": "Undo"
     }
   },
   "groups": [
@@ -47,7 +51,7 @@
           "name": "A message",
           "content": {
             "template": "snackbar",
-            "surface": "content-message"
+            "message": "Photo saved"
           },
           "tools": {
             "open": ""
@@ -58,7 +62,8 @@
           "name": "With an action",
           "content": {
             "template": "snackbar",
-            "surface": "content-action"
+            "message": "Email archived",
+            "action": "Undo"
           }
         },
         {
@@ -66,7 +71,9 @@
           "name": "With a close button",
           "content": {
             "template": "snackbar",
-            "surface": "content-close"
+            "message": "Connected to Wi-Fi",
+            "dismissible": true,
+            "closeLabel": "Dismiss"
           }
         },
         {
@@ -74,7 +81,39 @@
           "name": "Two lines, an action and a close button",
           "content": {
             "template": "snackbar",
-            "surface": "content-long"
+            "message": "Couldn’t send the photo. It will be sent when you’re back online.",
+            "action": "Retry",
+            "dismissible": true,
+            "closeLabel": "Dismiss"
+          }
+        }
+      ]
+    },
+    {
+      "key": "close",
+      "title": "Close button",
+      "text": "A 48dp target, or the 40dp one of 3.16.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "snackbar",
+            "message": "Connected to Wi-Fi",
+            "dismissible": true,
+            "closeLabel": "Dismiss"
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "snackbar",
+            "message": "Connected to Wi-Fi",
+            "dismissible": true,
+            "closeLabel": "Dismiss",
+            "compactClose": true
           }
         }
       ]

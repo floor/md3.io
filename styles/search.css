@@ -27,381 +27,49 @@
 
 /* ─── Overlay ────────────────────────────────────────────────────── */
 
-/* A modal <dialog> filling the viewport: the top layer, an inert page, and
-   Escape for free. The panel inside is the visible dialog. */
+/* A modal <dialog> over the page: the top layer, an inert page, and Escape for free.
+   material's Search inside draws the bar and the view. */
 .search-overlay {
     position: fixed;
-    inset: var(--search-viewport-top, 0px) 0 auto;
+    inset: 0;
     width: 100%;
-    height: var(--search-viewport-height, 100dvh);
+    height: 100dvh;
     max-width: none;
     max-height: none;
     margin: 0;
     border: none;
-    padding: calc(var(--search-viewport-height, 100dvh) / 5) 0 0;
-    justify-content: center;
-    align-items: flex-start;
-    /* material's scrim, as under its dialogs: the scrim colour at 32%, no blur. */
-    background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent);
-    color: var(--text);
-    transition: opacity 0.15s ease-out;
+    padding: 0;
+    background: transparent;
 }
 
-.search-overlay[open] {
-    display: flex;
-}
-
+/* The scrim at 64% (the owner, 2026-12-01), over the whole modal: material's own, at 32%, stands aside. */
 .search-overlay::backdrop {
-    background: transparent;
+    background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 64%, transparent);
 }
 
-@starting-style {
-    .search-overlay[open] {
-        opacity: 0;
-    }
+/* Where the bar stands; under 600px the view takes the whole window. */
+.search-overlay .search-overlay__place {
+    width: min(640px, 100% - 32px);
+    margin: 12dvh auto 0;
+    --mtrl-sys-color-scrim: transparent;
 }
 
-/* ─── Dialog ─────────────────────────────────────────────────────── */
-
-.search-dialog {
-    display: flex;
-    flex-direction: column;
-    width: 90vw;
-    max-width: 640px;
-    max-height: 100%;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow:
-        0 8px 30px color-mix(in srgb, var(--mtrl-sys-color-shadow, #000000) 35%, transparent),
-        0 0 1px color-mix(in srgb, var(--mtrl-sys-color-shadow, #000000) 20%, transparent);
+.search-overlay__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
     overflow: hidden;
-    transition: transform 0.15s ease-out;
-}
-
-@starting-style {
-    .search-overlay[open] .search-dialog {
-        transform: scale(0.98);
-    }
-}
-
-[data-theme-mode="light"] .search-dialog {
-    box-shadow:
-        0 8px 30px color-mix(in srgb, var(--mtrl-sys-color-shadow, #000000) 12%, transparent),
-        0 0 1px color-mix(in srgb, var(--mtrl-sys-color-shadow, #000000) 8%, transparent),
-        0 0 0 1px color-mix(in srgb, var(--mtrl-sys-color-shadow, #000000) 4%, transparent);
-}
-
-/* ─── Input Area ─────────────────────────────────────────────────── */
-
-.search-dialog__input-wrap {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 12px 8px 20px;
-    border-bottom: 1px solid var(--border);
-    transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-/* The field has no box of its own: the row's divider shows that it has focus. */
-.search-dialog__input-wrap:has(.search-dialog__input:focus-visible) {
-    border-bottom-color: var(--accent-text);
-    box-shadow: 0 1px 0 var(--accent-text);
-}
-
-.search-dialog__input-icon {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    color: var(--text-dim);
-}
-
-.search-dialog__input {
-    flex: 1;
-    min-width: 0;
-    min-height: var(--site-target-size);
-    padding-inline: 4px;
-    border: none;
-    outline: none;
-    box-shadow: none;
-    background: transparent;
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: var(--fs-lg);
-    line-height: 1.5;
-}
-
-.search-dialog__input::placeholder {
-    color: var(--text-dim);
-}
-
-.search-dialog__input:focus-visible {
-    outline: none;
-}
-
-.search-dialog__input-esc {
-    flex-shrink: 0;
-    min-width: var(--site-target-size);
-    min-height: var(--site-target-size);
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xs);
-    background: var(--surface-container);
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: 11px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.search-dialog__input-esc:hover {
-    border-color: var(--border-hover);
-    color: var(--text-muted);
-}
-
-/* ─── Results ────────────────────────────────────────────────────── */
-
-.search-dialog__results {
-    max-height: 420px;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 10px;
-}
-
-.search-dialog__results:empty {
-    display: none;
-}
-
-.search-dialog__results::-webkit-scrollbar {
-    width: 4px;
-}
-
-.search-dialog__results::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.search-dialog__results::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 2px;
-}
-
-/* ─── Result Group ───────────────────────────────────────────────── */
-
-.search-dialog__group {
-    padding: 0 0 4px;
-}
-
-.search-dialog__group + .search-dialog__group {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-}
-
-.search-dialog__group-label {
-    padding: 4px 8px 6px;
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-}
-
-/* ─── Result Item ────────────────────────────────────────────────── */
-
-.search-dialog__result {
-    display: flex;
-    min-height: var(--site-target-size);
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.1s;
-}
-
-.search-dialog__result:hover {
-    background: var(--bg-card-hover);
-}
-
-.search-dialog__result--active {
-    background: var(--accent-dim);
-}
-
-.search-dialog__result--active:hover {
-    background: var(--accent-dim);
-}
-
-.search-dialog__result-body {
-    flex: 1;
-    min-width: 0;
-}
-
-.search-dialog__result-title {
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: var(--fs-ui);
-    font-weight: var(--fw-bold);
-    line-height: 1.4;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    clip-path: inset(50%);
     white-space: nowrap;
 }
 
-.search-dialog__result--active .search-dialog__result-title {
-    color: var(--mtrl-sys-color-on-primary-container, var(--accent-text));
-}
-
-.search-dialog__result-snippet {
-    margin-top: 2px;
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: var(--fs-sm);
-    line-height: 1.4;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.search-dialog__result-badge {
-    flex-shrink: 0;
-    align-self: center;
-    padding: 2px 7px;
-    border-radius: var(--radius-xs);
-    background: var(--surface-container);
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    line-height: 1.4;
-    white-space: nowrap;
-}
-
-.search-dialog__result--active .search-dialog__result-badge {
-    background: var(--accent-dim);
-    color: var(--mtrl-sys-color-on-primary-container, var(--accent-text));
-}
-
-.search-dialog__result-arrow {
-    flex-shrink: 0;
-    align-self: center;
-    width: 14px;
-    height: 14px;
-    color: var(--text-dim);
-    opacity: 0;
-    transition: opacity 0.1s;
-}
-
-.search-dialog__result:hover .search-dialog__result-arrow,
-.search-dialog__result--active .search-dialog__result-arrow {
-    opacity: 1;
-}
-
-.search-dialog__result--active .search-dialog__result-arrow {
-    color: var(--mtrl-sys-color-on-primary-container, var(--accent-text));
-}
-
-/* A component's tags and API names: the site font draws < and > as arrows. */
-.search-dialog__result-snippet--code {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-}
-
-/* ─── Match highlight ────────────────────────────────────────────── */
-
-.search-dialog__result mark {
-    background: none;
-    color: var(--accent-text);
-    font-weight: var(--fw-bold);
-}
-
-.search-dialog__result--active mark {
-    color: var(--mtrl-sys-color-on-primary-container, var(--accent-text));
-}
-
-/* ─── Empty State ────────────────────────────────────────────────── */
-
-.search-dialog__empty {
-    padding: 40px 16px;
-    text-align: center;
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: var(--fs-ui);
-    line-height: 1.5;
-}
-
-/* ─── Footer ─────────────────────────────────────────────────────── */
-
-.search-dialog__footer {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 20px;
-    border-top: 1px solid var(--border);
-}
-
-.search-dialog__footer-hint {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    line-height: 1;
-}
-
-.search-dialog__footer-key {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xs);
-    background: var(--surface-container);
-    color: var(--text-dim);
-    font-family: var(--font-sans);
-    font-size: 11px;
-    line-height: 1;
-}
-
-/* ─── Responsive ─────────────────────────────────────────────────── */
+/* ─── The trigger, responsive ────────────────────────────────────── */
 
 @media (width < 600px) {
-    .search-overlay {
-        padding-top: 0;
-        align-items: flex-start;
-    }
-
-    .search-dialog {
-        width: 100vw;
-        max-width: 100%;
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-        border-top: none;
-    }
-
-    .search-dialog__results {
-        max-height: 60vh;
-    }
-
-    .header__search-kbd {
-        display: none;
-    }
-
+    .header__search-kbd,
     .header__search-label {
         display: none;
-    }
-
-    .search-dialog__footer {
-        flex-wrap: wrap;
-        gap: 8px 14px;
     }
 }
 
@@ -420,6 +88,7 @@
     .header__actions #search-trigger::part(text) { display: none; }
     .header__actions #search-trigger::part(button) { width: 40px; min-width: 40px; height: 40px; padding: 0; gap: 0; justify-content: center; border-radius: 50%; background: transparent; color: var(--mtrl-sys-color-on-surface-variant); }
 }
+
 /* Its touch target stays 48 × 48 around the 40px button, as an icon button's does. */
 @media (max-width: 599px) {
     .header__actions #search-trigger::part(button)::after { inset-inline: auto; left: 50%; width: 48px; height: 48px; translate: -50% -50%; transform: none; }

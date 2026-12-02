@@ -152,3 +152,79 @@ describe('an edit in a framework\'s code, as the element (components/playground/
       .toBe('<m-button variant="filled">Save</m-button>');
   });
 });
+
+describe('a picker figure and its code', () => {
+  // The preview once had dates its code did not (the owner, 2026-11-30): both come from the figure's options.
+  test('show the same value', async () => {
+    const { handleRequest } = await import('../server');
+    for (const slug of ['datepicker', 'timepicker']) {
+      const html = await (await handleRequest(new Request(`http://localhost/components/${slug}/`))).text();
+      expect(html).not.toContain('{day+');
+      const blocks = html.split(`<md3-catalog-${slug}-figure `).slice(1);
+      expect(blocks.length).toBeGreaterThan(5);
+      for (const block of blocks) {
+        const options = JSON.parse(/config="([^"]*)"/.exec(block)![1]!.replaceAll('&quot;', '"')) as { value: string | string[] };
+        const code = block.replace(/<[^>]*>/g, '').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
+        for (const value of [options.value].flat()) expect(code, `${slug} ${value}`).toContain(value);
+      }
+    }
+  });
+});
+
+describe('the preview is what its code says (the owner, 2026-11-30)', () => {
+  type Attributes = Record<string, string>;
+  const tagsOf = (markup: string, name: string): Attributes[] => [...markup.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(new RegExp(`<${name}((?:\\s[^>]*)?)>`, 'g'))]
+    .map(([, source]) => Object.fromEntries([...`${source} `.matchAll(/([a-z][\w-]*)(?:="([^"]*)")?(?=[\s>])/g)].map(([, key, value]) => [key!, value ?? ''])));
+  // Page-only: hooks and classes; the app bar's scroll target, an id the page makes unique.
+  const pageOnly = (name: string) => /^(class|style|id|slot|scroll-target|data-.*)$/.test(name);
+  test('every figure has its code\'s options, or declares why not', async () => {
+    const { figuresOf, PLAYGROUND_PAGES } = await import('../src/server/component-properties');
+    const { elementMeta } = await import('../src/server/elements-meta');
+    const { exampleCode } = await import('../src/server/example-block');
+    const wrong: string[] = [];
+    let compared = 0, drawn = 0;
+    for (const slug of PLAYGROUND_PAGES) {
+      const meta = elementMeta(slug)!;
+      const names = [`m-${meta.name}`, ...(meta.children ? [`m-${meta.children.name}`] : [])];
+      for (const { at, slug: own, markup, html, preview } of figuresOf(slug)) {
+        // One a catalog script draws is given its options: its code must be what they write. Only the picker's, the
+        // dialog's and the like being open is the script's to do.
+        const given = /<md3-catalog-[a-z]+-figure [^>]*\bconfig="([^"]*)"/.exec(markup)?.[1];
+        if (given) {
+          const options = JSON.parse(given.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')) as Record<string, unknown>;
+          const written = [options, { ...options, open: true }].map(config => { try { return exampleCode({ slug: own, config, handlers: [], actions: [] }).code.html; } catch { return null; } });
+          if (!written.includes(html)) wrong.push(`${slug} ${at}: its code is not what its figure is given`);
+          drawn++;
+          continue;
+        }
+        if (markup.includes('<md3-catalog-')) { wrong.push(`${slug} ${at}: drawn by a script from options of its own`); continue; }
+        // What the code's script sets (an icon) is not in its markup.
+        const byScript = new Set([...html.matchAll(/setAttribute\('([\w-]+)'/g)].map(match => match[1]!));
+        const found: string[] = [];
+        for (const name of names) {
+          const code = tagsOf(html, name), shown = tagsOf(markup, name);
+          if (name === names[0] && code.length !== shown.length) wrong.push(`${slug} ${at}: ${code.length} ${name} in the code, ${shown.length} shown`);
+          code.forEach((attributes, index) => {
+            const other = shown[index];
+            if (!other) return;
+            for (const key of new Set([...Object.keys(attributes), ...Object.keys(other)])) if (!pageOnly(key) && !byScript.has(key) && attributes[key] !== other[key]) found.push(key);
+          });
+        }
+        compared++;
+        const declared = Object.keys(preview?.set ?? {}).length;
+        if (found.length > declared) wrong.push(`${slug} ${at}: ${found.join(', ')} differ${declared ? `, ${declared} declared` : ''}`);
+        if (declared && !found.length) wrong.push(`${slug} ${at}: declares a difference it does not have`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(drawn).toBe(55);
+    expect(compared).toBeGreaterThan(340);
+  });
+
+  test('a declared difference says why', async () => {
+    const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
+    const page = (preview: unknown) => ({ component: 'x', groups: [{ key: 'a', title: 'A', text: 'A.', values: [{ label: 'a', preview }] }] });
+    expect(validatePlaygroundPage(page({ set: { variant: 'standard' }, because: 'It opens over the page.' }))).toEqual([]);
+    for (const bad of [{ set: { variant: 'standard' } }, { set: {}, because: 'x' }, { because: 'x' }, 'x']) expect(validatePlaygroundPage(page(bad)).length).toBe(1);
+  });
+});

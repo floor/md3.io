@@ -47,7 +47,7 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
         await page.goto(new URL(`components/${slug}/playground/`, base).href);
         if (width >= 600) {
           const rail = await page.locator('#site-primary-rail').boundingBox();
-          assert(rail && Math.abs(rail.width - 96) < 1, `${label}: the collapsed rail must reserve 96px`);
+          assert(rail && Math.abs(rail.width - 88) < 1, `${label}: the collapsed rail must reserve 88px`);
         }
         await panel.showCode(page, false);
         await panel.openSettings(page);
@@ -164,9 +164,8 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
       }
     }
     // One framework chips row per page: in the playground heading on Playground,
-    // at the top right of Develop;
-    // on a Showcase example it sits under the title and description, 20px and 18px apart.
-    for (const [label, path] of [['component', 'components/button/playground/'], ['develop', 'components/button/develop/'], ['showcase', 'showcase/settings/']] as const) {
+    // at the top right of Develop.
+    for (const [label, path] of [['component', 'components/button/playground/'], ['develop', 'components/button/develop/']] as const) {
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(new URL(path, base).href);
@@ -182,7 +181,6 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
           return { count: rows.length, afterTitle: row.top >= h1.bottom, gap: intro ? Math.round(row.top - intro.getBoundingClientRect().bottom) : -1, below: next ? Math.round(next.getBoundingClientRect().top - row.bottom) : -1, inPreview: !!rowEl.closest('.preview-panel'), inHeading: !!rowEl.closest('.preview-heading') };
         });
         assert(place.count === 1 && place.afterTitle && (label === 'component' ? place.inHeading : !place.inPreview), `${label} at ${width}px: not one chips row after the title in its expected heading (${JSON.stringify(place)})`);
-        if (label === 'showcase') assert(place.gap === 20 && place.below === 18, `showcase at ${width}px: the chips row does not keep its 20px/18px gaps (${JSON.stringify(place)})`);
       }
     }
     // Keyboard: on a component's tabs the chips come right after the tab bar.
@@ -196,14 +194,6 @@ export async function checkPlaygroundLayout(context: BrowserContext, base: strin
       }
       assert(await page.evaluate(() => document.activeElement?.closest('.framework-chips-row') !== null), `${path}: the framework chips are not reachable right after the tabs`);
     }
-    await page.goto(new URL('showcase/settings/', base).href);
-    await page.evaluate(() => (document.querySelector('h1') as HTMLElement).setAttribute('tabindex', '-1'));
-    await page.locator('#content h1').focus();
-    for (let i = 0; i < 12; i++) {
-      await page.keyboard.press('Tab');
-      if (await page.evaluate(() => document.activeElement?.closest('.framework-chips-row') !== null)) break;
-    }
-    assert(await page.evaluate(() => document.activeElement?.closest('.framework-chips-row') !== null), 'showcase: the framework chips are not reachable right after the heading');
     assert(errors.length === 0, errors.join('\n'));
     console.log('Playground reflow checks passed at 360, 390, 412, 700, 840, 1024 and 1440px.');
   } finally {

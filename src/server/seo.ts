@@ -4,11 +4,10 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { root, docSlugs, docHref, documentFile, isGuide } from './content';
+import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddonPath, playgroundHref } from '../shared/addons';
-import { playgroundPublic, showcasePublic, stylesPublic } from '../shared/visibility';
-import { examples } from './examples';
+import { playgroundPublic, stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
 import { mtrlVersion } from './tokens';
 
@@ -64,14 +63,12 @@ export function sitemapPages(): SitemapPage[] {
     add('/addons/', '0.9', shell('catalog'), 'src/shared/addons.ts', 'src/server/catalog.ts');
     for (const slug of addonSlugs) add(playgroundHref(slug), '0.8', `src/shared/content/${slug}.ts`, shell('component'));
   }
-  add('/docs/', '0.9', shell('docs'));
+  add('/get-started/', '0.9', shell('get-started'), 'src/server/get-started.ts');
+  add('/develop/', '0.9', shell('docs'));
+  add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
   for (const slug of [...docSlugs].filter(slug => addonsPublic || !isAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
-  if (stylesPublic) for (const { href } of stylePages) add(href, href === '/styles/' ? '0.8' : '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
-  if (showcasePublic) {
-    add('/showcase/', '0.8', shell('examples'), 'examples/index.ts');
-    for (const { slug } of examples) add(`/showcase/${slug}/`, '0.6', `examples/${slug}/`);
-  }
+  if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
   add('/privacy/', '0.3', shell('privacy'));
   add('/credits/', '0.3', shell('credits'));
   return pages;
@@ -85,7 +82,7 @@ export function sitemapXml(): string {
 export const robotsTxt = (): string =>
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
-const SECTIONS: Record<string, string> = { Components: '/components/', 'Add-ons': '/addons/', Docs: '/docs/', Styles: '/styles/', Showcase: '/showcase/' };
+const SECTIONS: Record<string, string> = { 'Get started': '/get-started/', Components: '/components/', 'Add-ons': '/addons/', Develop: '/develop/', Styles: '/styles/' };
 const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.io' };
 /**
  * A page's structured data: on the home page mtrl itself and the site, with the search
@@ -107,7 +104,10 @@ export function structuredData(path: string, name: string, description: string, 
   const sectionPath = SECTIONS[section];
   // A page outside the sections (Privacy) is one step from home: Home, then the page.
   const trail = sectionPath
-    ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath }, ...path === sectionPath ? [] : [{ name, path }]]
+    ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath },
+      ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: 'Frameworks', path: frameworksPath }] : [],
+      ...['/develop/factory/', '/develop/web-components/'].includes(path) ? [{ name: 'Architecture', path: '/develop/architecture/' }] : [],
+      ...path === sectionPath ? [] : [{ name, path }]]
     : [{ name: 'Home', path: '/' }, { name, path }];
   return [{
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -128,12 +128,12 @@ export const jsonForScript = (value: unknown): string =>
 export function documentTitle(path: string, name: string): string {
   if (path === '/') return 'md3.io – Material 3 Expressive components for the web';
   if (path === '/components/') return 'Material 3 Expressive components for the web | md3.io';
-  if (path === '/docs/') return 'Material Design 3 for the web: guides | md3.io';
+  if (path === '/develop/') return 'Material Design 3 for the web: guides | md3.io';
   const tab = /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.exec(path)?.[1];
   const component = name.replace(/: (Develop|Accessibility)$/, '');
   if (tab === 'develop') return `${component} API and examples – Material Design 3 | md3.io`;
   if (tab === 'accessibility') return `${component} accessibility – Material Design 3 | md3.io`;
   if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component | md3.io`;
-  if (/^\/docs\/[a-z-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
+  if (/^\/docs\/(?:frameworks\/)?[a-z-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
   return `${name} | md3.io`;
 }

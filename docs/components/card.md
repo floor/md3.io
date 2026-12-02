@@ -1,10 +1,10 @@
 ---
 created: 2026-09-21
-updated: 2026-11-10
+updated: 2026-11-30
 status: published
 ---
 
-# Card
+# Cards
 
 A card groups the content and actions about one subject on one surface: a title, media,
 supporting text and buttons. Use cards when each item needs its own title, media and
@@ -170,6 +170,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 |--------|------|---------|-------------|
 | `variant` | `'elevated' \| 'filled' \| 'outlined'` | `'elevated'` | Card variant |
 | `clickable` | `boolean` | `false` | A button: ripple, `Enter` and `Space`, and the `click` event |
+| `ripple` | `boolean` | `true` | Whether a press on a clickable card ripples; `false`, or `no-ripple` on the web component, keeps a still pressed state. From 3.17 |
 | `promoteChildActions` | `boolean` | `false` | Opt in so a clickable card with child actions becomes an article container (`promote-child-actions` on `<m-card>`) |
 | `interactive` | `boolean` | `false` | Hover and press states only: no role, no tab stop, no key handling |
 | `fullWidth` | `boolean` | `false` | `width: 100%` |
@@ -216,17 +217,7 @@ The web component's activation is the native `click`.
 
 ## Accessibility
 
-- A card is an `article`, or a `button` with a tab stop for `Enter` and `Space` when clickable
-  without promoted child actions. `interactive` alone changes hover and press states; the card
-  remains an `article` and takes no focus.
-- The headline is an `h3` and names the article; `aria.label` or `aria.labelledby` overrides it.
-  The subtitle is a paragraph, and the header and content carry no role of their own.
-- `makeDraggable()` keeps `aria-grabbed` in step during a drag; `draggable: true` does not set
-  it.
-- A clickable card is one control by default. With `promoteChildActions: true` (or
-  `promote-child-actions` on `<m-card>`), child actions make it an `article` with no card tab stop:
-  Tab reaches the children, child activation does not activate the card, and no development
-  warning is emitted.
+<!-- accessibility -->
 
 ## Styling
 

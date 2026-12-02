@@ -291,6 +291,65 @@
         }
       ],
       "stack": true
+    },
+    {
+      "key": "chevron",
+      "title": "Chevron alignment",
+      "text": "Where the chevron sits in its half while the menu is closed. Center is how 3.16 placed it.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "optical",
+          "name": "Optical",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "l",
+            "chevronAlignment": "optical"
+          }
+        },
+        {
+          "label": "center",
+          "name": "Center",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "l",
+            "chevronAlignment": "center"
+          }
+        }
+      ]
     }
   ]
 }

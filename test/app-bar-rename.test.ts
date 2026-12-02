@@ -5,7 +5,6 @@ import { elementMeta } from '../src/server/elements-meta';
 import { frameworkCode } from '../src/shared/frameworks';
 import { searchSite } from '../src/server/search';
 import { sitemapPages } from '../src/server/seo';
-import { examplesUsingComponent } from '../src/server/examples';
 
 const get = (path: string, method = 'GET') => handleRequest(new Request(`http://localhost${path}`, { method }));
 
@@ -23,12 +22,12 @@ describe('App bar naming and compatibility', () => {
     }
   });
 
-  test('canonical pages, sitemap, search and showcase links use App bar', async () => {
+  test('canonical pages, sitemap and search use App bars', async () => {
     for (const path of ['/components/app-bar/', '/components/app-bar/develop/']) {
       const response = await get(path);
       expect(response.status).toBe(200);
       const html = await response.text();
-      expect(/<h1\b[^>]*>App bar<\/h1>/.test(html)).toBe(true);
+      expect(/<h1\b[^>]*>App bars<\/h1>/.test(html)).toBe(true);
       expect(html).toContain(`href="https://md3.io${path}"`);
       expect(html).not.toContain('href="/components/top-app-bar/"');
       expect(html).not.toContain('href="/docs/components/top-app-bar/"');
@@ -36,8 +35,7 @@ describe('App bar naming and compatibility', () => {
     const paths = sitemapPages().map(page => page.path);
     expect(paths).toContain('/components/app-bar/');
     expect(paths).not.toContain('/components/top-app-bar/');
-    expect(searchSite('createAppBar').find(result => result.section === 'Components')).toMatchObject({ title: 'App bar', url: '/components/app-bar/' });
-    expect(examplesUsingComponent('app-bar').map(example => example.slug).sort()).toEqual(['email', 'notes', 'settings']);
+    expect(searchSite('createAppBar').find(result => result.section === 'Components')).toMatchObject({ title: 'App bars', url: '/components/app-bar/' });
   });
 
   test('frame styles retain the installed Material CSS name', async () => {
@@ -46,35 +44,34 @@ describe('App bar naming and compatibility', () => {
     expect(html.includes('/styles/top-app-bar')).toBe(true);
   });
 
-  test('the installed TopAppBar API remains in working framework samples', () => {
+  test('the framework samples use the current name, not the deprecated TopAppBar', () => {
     const state = initialComponentState('app-bar');
     expect(components['app-bar'].factory).toBe('createAppBar');
     expect(componentCode('app-bar', state)).toContain('createAppBar');
     const meta = elementMeta('app-bar')!;
-    expect(meta.name).toBe('top-app-bar');
+    expect(meta.name).toBe('app-bar');
     expect(meta.slotted?.length).toBeGreaterThan(0);
     for (const framework of ['html', 'react', 'vue', 'svelte', 'solid'] as const) {
       const code = frameworkCode(framework, meta, elementConfig('app-bar', state), { theme: 'baseline', mode: 'light' });
-      expect(code).toMatch(/m-top-app-bar|TopAppBar/);
-      expect(code).not.toMatch(/<m-app-bar|\bcreateAppBar\b/);
+      expect(code).toMatch(/<m-app-bar|\bM?AppBar\b/);
+      expect(code).not.toMatch(/top-app-bar|TopAppBar/);
     }
   });
 
-  test('Navigation drawer is renamed without changing the installed API or deprecating it', async () => {
+  test('Navigation drawer uses its current name, and is not deprecated', async () => {
     for (const path of ['/components/navigation-drawer/', '/components/navigation-drawer/develop/']) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(/<h1\b[^>]*>Navigation drawer<\/h1>/.test(await response.text())).toBe(true);
     }
     const meta = elementMeta('navigation-drawer')!;
-    expect(meta.name).toBe('drawer');
-    expect(meta.children?.name).toBe('drawer-item');
+    expect(meta.name).toBe('navigation-drawer');
+    expect(meta.children?.name).toBe('navigation-drawer-item');
     expect(components['navigation-drawer'].factory).toBe('createNavigationDrawer');
     expect(componentCode('navigation-drawer', initialComponentState('navigation-drawer'))).toContain('createNavigationDrawer');
     expect(componentDeprecations['navigation-drawer']).toBeUndefined();
     expect(searchSite('createNavigationDrawer').find(result => result.section === 'Components')).toMatchObject({ title: 'Navigation drawer', url: '/components/navigation-drawer/' });
     expect(sitemapPages().map(page => page.path)).not.toContain('/components/drawer/');
-    expect(examplesUsingComponent('navigation-drawer').map(example => example.slug).sort()).toEqual(['email','notes']);
   });
 
   test('modal and closed Navigation drawer samples use the same human-readable opener', () => {

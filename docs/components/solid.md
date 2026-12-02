@@ -8,7 +8,7 @@ status: published
 
 `material/solid` has a Solid component for every `material` web component, for Solid 1 (1.8 or later) and
 SolidStart. Solid 2 is not supported yet. Each one renders its `<m-*>` element, so it looks and behaves exactly as the element
-does. This page covers only what is particular to Solid; [Getting started](../getting-started/)
+does. This page covers only what is particular to Solid; [Installation](installation.md)
 has the install and the base stylesheet, and each component page has its options and events.
 
 ## Components and props
@@ -142,20 +142,11 @@ export function DeleteDraft() {
 }
 ```
 
-## Known issue: names in forms
+## Names in forms before 3.16.16
 
-Fixed in 3.17.0-next.4. In the releases from 3.0.0 to 3.16.15, and the 3.17.0 previews before next.4, a
-control mounted in the browser with a `name` is left out of its form's data, and one given a `form` attribute
-is not tied to that form; server-rendered Solid is not affected, nor are the other frameworks. There, pass
-them as attributes:
-
-```tsx
-import { TextField } from 'material/solid';
-
-export const Email = () => <TextField label="Email" {...{ 'attr:name': 'email' }} />;
-```
-
-A control outside its form takes `'attr:form'` in the same object, with the form's id.
+Fixed in 3.16.16 and 3.17.0-next.4. In earlier releases from 3.0.0, a control mounted in the browser leaves its
+`name` out of its form's data and is not tied to a form by `form`. Upgrade, or pass them as attributes:
+`{...{ 'attr:name': 'email' }}`, and `'attr:form'` with the form's id.
 
 ## Refs
 
@@ -242,5 +233,5 @@ the script arrives. Import it once in `src/app.tsx`:
 import 'material/elements/preupgrade.css';
 ```
 
-[Server rendering](../server-rendering/) explains what the server sends and how the upgrade
+[Server rendering](server-rendering.md) explains what the server sends and how the upgrade
 happens, for every framework.

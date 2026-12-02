@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-29
+updated: 2026-11-30
 status: published
 ---
 
@@ -10,7 +10,7 @@ status: published
 shadow root when it upgrades, and a factory needs `document`. So the server sends each component
 as its element, the host tag with its attributes and light DOM, and the browser upgrades it once
 its script defines it. This page covers the first paint and what each framework needs; it holds
-for the plain [web components](../web-components/) in a server template too.
+for the plain [web components](web-components.md) in a server template too.
 
 ## What the server sends
 
@@ -79,7 +79,7 @@ Applications that compile Sass can also build layered pre-upgrade rules (includi
 `[data-mtrl-ssr]` rollback) with `material/src/styles/preupgrade` configured through
 `material/src/styles/config` — for example to set a custom `$tag-prefix` or enable
 `$typescale-tokens: true` (see
-[Web Components](../web-components/#application-compiled-element-styles)).
+[Web Components](web-components.md#application-compiled-element-styles)).
 
 ### What it does
 
@@ -114,9 +114,11 @@ first paint and the upgrade.
   runs, not at first paint. It moves nothing when it does.
 - **Size, not behaviour.** Before upgrade an element looks right but does nothing: it ignores
   clicks.
-- **What a person does first is lost.** On a page drawn with declarative shadow DOM, upgrading
-  replaces what is inside an element: focus, typed text and checked boxes are lost. Measured on
-  3.16.13 and 3.17.0-next.2, in Chromium, Firefox and WebKit.
+- **Some of what a person does first is lost.** On a page drawn with declarative shadow DOM, a
+  text field keeps the text typed before its script, and a checkbox, a switch and radio buttons
+  keep what was chosen. Focus is lost, so the next keys go nowhere, and a password is cleared.
+  Checked on 3.17.0-next.6, in Chromium, Firefox and WebKit. A focused destination of a
+  navigation bar or rail keeps its focus.
 - **A form sent before the script has no values** for `material`'s text fields and checkboxes, not
   even their defaults.
 
@@ -124,15 +126,15 @@ first paint and the upgrade.
 
 Each framework guide has a section on server rendering; in short:
 
-- **[Next.js](../react/#nextjs-and-server-rendering).** `material/react` starts with
+- **[Next.js](react.md#nextjs-and-server-rendering).** `material/react` starts with
   `"use client"`, so Server Components can render its components; handlers and refs need a
   client component of your own. Import both stylesheets in the root layout.
-- **[Nuxt](../vue/#nuxt-and-server-rendering).** The components register in `onMounted`, so
+- **[Nuxt](vue.md#nuxt-and-server-rendering).** The components register in `onMounted`, so
   no `<ClientOnly>` is needed. Load the pre-upgrade stylesheet in `app.vue` or in
   `nuxt.config`'s `css`.
-- **[SvelteKit](../svelte/#sveltekit-and-server-rendering).** Nothing to turn off for the
+- **[SvelteKit](svelte.md#sveltekit-and-server-rendering).** Nothing to turn off for the
   server: import the pre-upgrade stylesheet once in the root `+layout.svelte`.
-- **[SolidStart](../solid/#solidstart-and-server-rendering).** SolidStart adds Solid's
+- **[SolidStart](solid.md#solidstart-and-server-rendering).** SolidStart adds Solid's
   hydration script; a hand-made server render puts `generateHydrationScript()` in the head. No
   `clientOnly` is needed. Import the stylesheet in `src/app.tsx`.
 
@@ -171,6 +173,31 @@ framework in the server bootstrap:
 | Vue | `material/ssr/vue` |
 | Svelte | `material/ssr/svelte` |
 | Solid | `material/ssr/solid` |
+
+Importing a bridge acts on the whole server process, not on the file that imports it: once
+loaded, every route it renders has shadow roots, and a route rendered before has none. Import it
+where every request passes.
+
+In Next.js's App Router that is the root layout, in development and in production:
+
+```tsx react
+import type { ReactNode } from 'react';
+import 'material/ssr/react';
+import 'material/styles/base';
+import 'material/elements/preupgrade.css';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+Not in one page, which changes the others only once it has been requested; and not in
+`instrumentation.js`, which has no effect on pages built by `next build`. Checked on Next.js 16
+with 3.17.0-next.6.
 
 Before upgrade, each toolbar item is its own tab stop; after upgrade, the toolbar is one.
 

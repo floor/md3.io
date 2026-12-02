@@ -4,8 +4,14 @@
 // should reference (`/dist/site.<hash>.js`). The server never invents a hash.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { THEME_STYLES } from '../shared/theme-choice';
 
 const root = resolve(import.meta.dir, '../..');
+
+/** These stock palettes are served exactly as published, including their contrast sheets. */
+const stockThemeSheets = new Set(THEME_STYLES.flatMap(style =>
+  ['', '-contrast'].map(suffix => `/dist/material/themes/${style.id}${suffix}.css`)));
+export const isStockThemeSheet = (urlPath: string): boolean => stockThemeSheets.has(urlPath);
 
 /** A year, and the browser may not revalidate. Only for a URL whose name is the content. */
 export const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable';

@@ -9,7 +9,7 @@ status: published
 A checkbox lets people select one or more items from a list, or turn one item on or off in a
 form that is saved later. It is selected, unselected or indeterminate (a parent whose children
 are partly selected), and any of them in error. For a setting that takes effect at once, use a
-[switch](/docs/components/switch/). See the
+[switch](switch.md). See the
 [M3 checkbox guidelines](https://m3.material.io/components/checkbox/overview).
 
 ## Usage
@@ -51,8 +51,6 @@ checkbox:
     set error: false
 ```
 
-A parent with its children, from the M3 guidelines, is planned for [Showcase](/showcase/).
-
 ## API
 
 <!-- API: generated from mtrl's types and <m-checkbox>'s spec in a later step. Until then these
@@ -72,6 +70,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `value` | `string` | `'on'` | The value submitted when selected |
 | `required` | `boolean` | `false` | Whether the form requires it selected |
 | `ariaLabel` | `string` | `undefined` | Accessible name when there is no visible label |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 
@@ -102,12 +101,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- A native checkbox, named by its label, or by `ariaLabel` without one.
-- Indeterminate reaches assistive tech as "mixed"; error as `aria-invalid`.
-- `Tab` focuses it and `Space` toggles it. `Enter` is left to the form, which it submits, as
-  with a native checkbox.
-- Keyboard focus draws a 0.10 state layer and a 3dp focus ring; a pointer shows no ring.
-- The whole 48dp target and the label toggle it.
+<!-- accessibility -->
 
 ## Styling
 

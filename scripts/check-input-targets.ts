@@ -164,6 +164,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const active = await query.getAttribute('aria-activedescendant');
       await query.press('ArrowDown');
       assert.notEqual(await query.getAttribute('aria-activedescendant'), active, 'ArrowDown selects the next search result');
+      // Escape empties the query, then closes the search.
+      await page.keyboard.press('Escape');
+      assert.equal(await query.inputValue(), '');
       await page.keyboard.press('Escape');
       await searchDialog.waitFor({ state: 'hidden' });
       assert(await search.evaluate(node => node.matches(':focus-visible')), 'Search returns visible keyboard focus');
@@ -188,10 +191,11 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
 
       await search.press('Enter');
       await query.fill('dialog');
-      const result = results.nth(1);
-      const resultHref = await result.getAttribute('href');
+      // The results are the search's own options, not links: the page opened is the site index's.
+      const answer = await (await page.request.get(new URL('/api/search?q=dialog', base).href)).json() as { results: { url: string }[] };
+      const resultHref = answer.results[1]?.url;
       assert(resultHref);
-      await edge(page, result, 'touch');
+      await edge(page, results.nth(1), 'touch');
       await page.waitForURL(new URL(resultHref, base).href);
 
       await checkTargets(nav.getByRole('link'), `${width}px primary destinations`);
@@ -213,7 +217,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
         await edge(page, buttonsFamily, 'touch', 'left');
         assert.equal(await buttonsFamily.getAttribute('aria-expanded'), expanded, `${width}px a tap at the edge toggles the section`);
       }
-      const buttonLink = componentList.getByRole('link', { name: 'Button', exact: true });
+      const buttonLink = componentList.getByRole('link', { name: 'Buttons', exact: true });
       await checkTargets(componentList.getByRole('link'), `${width}px component list rows`);
       await edge(page, buttonLink, 'touch', 'left');
       await page.waitForURL(new URL('components/button/', base).href);
@@ -289,31 +293,14 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       assert(Number(await handle.getAttribute('aria-valuenow')) < after, 'ArrowLeft decreases the slider value');
       await checkPickers(page, base, width, captures);
 
-      await goto('/showcase/settings/');
-      if (width < 600) {
-        await page.locator('.example-phone-note').waitFor();
-        assert.equal(await page.locator('.device__bar').isVisible(), false, 'A phone hides the device bar');
-        await page.locator('.device[data-device="mobile"]').waitFor();
-      } else {
-        const device = page.locator('.device__bar');
-        await checkTargets(device.getByRole('button'), `${width}px device choices and Rotate`);
-        await edge(page, device.getByRole('button', { name: 'Mobile', exact: true }), 'touch', 'right');
-        await page.locator('.device[data-device="mobile"]').waitFor();
-        const rotate = device.getByRole('button', { name: 'Rotate', exact: true });
-        const rotated = await rotate.getAttribute('aria-pressed');
-        await edge(page, rotate, 'pointer', 'top');
-        assert.notEqual(await rotate.getAttribute('aria-pressed'), rotated, 'The edge of Rotate changes orientation');
-      }
-      await page.getByRole('tab', { name: 'Code', exact: true }).click();
-      await checkTargets(page.getByRole('button', { name: 'Copy code', exact: true }), `${width}px example copy`);
-      await goto('/docs/frameworks/');
+      await goto('/develop/frameworks/');
       await page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true }).click();
-      const docsList = page.getByRole('navigation', { name: 'Docs links', exact: true });
+      const docsList = page.getByRole('navigation', { name: 'Develop links', exact: true });
       await docsList.waitFor();
       await checkTargets(docsList.locator('a[part~="item"]'), `${width}px documentation list links`);
       await page.keyboard.press('Escape');
       await docsList.waitFor({ state: 'hidden' });
-      await goto('/styles/');
+      await goto('/styles/workbench/');
       const previewToggle = page.locator('#styles-preview-toggle');
       if (width < 840) {
         await checkTargets(previewToggle, `${width}px preview toggle`);
@@ -331,7 +318,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await goto('/styles/color-lab/');
       await page.locator('#colour-lab-stage[data-ready="true"]').waitFor();
       await checkTargets(page.locator('.lab-seed, .lab-sample, .lab-upload, #lab-contrast'), `${width}px Colour Lab controls`);
-      const seed = page.locator('.lab-seed[data-seed="#0061A4"]');
+      const seed = page.locator('.lab-seed[data-seed="#0061a4"]');
       assert.equal(await seed.getAttribute('aria-pressed'), 'false');
       await edge(page, seed, 'touch', 'right');
       await seed.and(page.locator('[aria-pressed="true"]')).waitFor();

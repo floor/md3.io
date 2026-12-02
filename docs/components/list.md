@@ -1,10 +1,10 @@
 ---
 created: 2026-09-21
-updated: 2026-11-19
+updated: 2026-11-30
 status: published
 ---
 
-# List
+# Lists
 
 A list is a continuous, vertical index of text and images: a headline per row, with an
 overline, supporting text, and leading and trailing content such as an icon, an avatar or a
@@ -127,6 +127,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `initialSelection` | `(string \| number)[]` | `undefined` | The ids selected at creation |
 | `ariaLabel` | `string` | `undefined` | The list's accessible name |
 | `animate` | `boolean` | `false` | Whether `scrollToItem()` and `scrollToIndex()` scroll smoothly by default |
+| `rowSpacing` | `'uniform' \| 'lines'` | `'uniform'` | Segmented lists: 10dp above and below every row, or `lines`, by the row's lines as in 3.16. From 3.17 |
+| `tone` | `'surface' \| 'surface-container'` | `'surface'` | Segmented lists: the unselected rows' color. From 3.17 |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 | `componentName` | `string` | `'list'` | Component name used in class generation |
@@ -174,17 +176,7 @@ activation.
 
 ## Accessibility
 
-- The list is a `list` named by `ariaLabel`, each row a `listitem`, a divider a `separator`.
-- A selectable row holds a button named by the headline and described by the supporting text,
-  with `aria-pressed` for its selection. With `trackSelection`, each row's action is a button
-  with `aria-pressed`: that is this option's contract and it stays. For a single-select listbox
-  of options (`role="listbox"` and `role="option"` with `aria-selected`), wrap the list with
-  `withSingleSelectListbox`. `Up`, `Down`, `Home` and `End` move between
-  the enabled rows; `Enter` or `Space` selects.
-- A disabled row is `aria-disabled` and its button disabled. Leading icons are hidden from
-  assistive tech. A trailing control without a name of its own is named by the row's headline
-  and described by its supporting text; a name the app gives — `ariaLabel`, a label, an
-  `aria-labelledby` — wins.
+<!-- accessibility -->
 
 ## Styling
 

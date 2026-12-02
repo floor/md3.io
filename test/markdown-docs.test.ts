@@ -13,7 +13,7 @@ describe('Markdown for AI tools', () => {
     const llms = await get('/llms.txt');
     expect([llms.status, llms.type, llms.robots]).toEqual([200, 'text/plain; charset=utf-8', null]);
     expect(llms.body).toStartWith('# md3.io: material, Material 3 Expressive components for the web\n\n> ');
-    for (const heading of ['## Get started', '## Build', '## How it works', '## Components', '## Optional']) expect(llms.body).toContain(heading);
+    for (const heading of ['## Get started', '## Architecture', '## Frameworks', '## Layout', '## Upgrading to 3.17', '## Styles', '## Components', '## Optional']) expect(llms.body).toContain(heading);
     const links = [...llms.body.matchAll(/https:\/\/md3\.io(\/[^)\s]+\.(?:md|txt))/g)].map(match => match[1]!);
     expect(links.length).toBeGreaterThan(40);
     for (const link of new Set(links)) {
@@ -22,17 +22,17 @@ describe('Markdown for AI tools', () => {
     }
   }, 30_000);
   test('a guide and a component tab have their Markdown twin, examples as code, facts filled in', async () => {
-    const guide = await get('/docs/theming.md');
+    const guide = await get('/styles/theming.md');
     expect([guide.status, guide.type]).toEqual([200, 'text/markdown; charset=utf-8']);
     expect(guide.body).toStartWith('# Theming');
     const develop = await get('/components/slider/develop.md');
-    expect(develop.body).toStartWith('# Slider');
+    expect(develop.body).toStartWith('# Sliders');
     expect(develop.body).not.toContain('```example');
     expect(develop.body).toContain("```js\nimport { createSlider } from 'material';");
     expect(develop.body).not.toMatch(/^## Accessibility/m);
     const accessibility = await get('/components/slider/accessibility.md');
-    expect(accessibility.body).toStartWith('# Slider: accessibility');
-    expect(accessibility.body).toContain('role="slider"');
+    expect(accessibility.body).toStartWith('# Sliders: accessibility');
+    expect(accessibility.body).toContain('| Lower handle | `slider` | The label with “minimum” |  |');
     const full = (await get('/llms-full.txt')).body;
     expect(full).not.toContain('{{material.');
     // The add-ons are not published: nothing names them, and every Markdown link answers.
@@ -43,6 +43,24 @@ describe('Markdown for AI tools', () => {
   });
   test('an HTML page points to its Markdown twin', async () => {
     expect((await get('/components/slider/develop/')).body).toContain('<link rel="alternate" type="text/markdown" href="/components/slider/develop.md" />');
-    expect((await get('/docs/theming/')).body).toContain('<link rel="alternate" type="text/markdown" href="/docs/theming.md" />');
+    expect((await get('/styles/theming/')).body).toContain('<link rel="alternate" type="text/markdown" href="/styles/theming.md" />');
+  });
+  test('framework links and Markdown twins belong to the separate guides', async () => {
+    const index = await get('/develop/frameworks.md');
+    expect(index.body).toContain('[factories](https://md3.io/develop/factory.md)');
+    expect(index.body).not.toContain('## Events');
+    const react = await get('/develop/frameworks/react.md');
+    expect([react.status, react.type]).toEqual([200, 'text/markdown; charset=utf-8']);
+    expect(react.body).toStartWith('# React');
+    expect(react.body).toContain('## Events');
+    expect(react.body).toContain('https://md3.io/develop/web-components.md');
+    const factory = await get('/develop/factory.md');
+    expect(factory.body).toStartWith('# Factory');
+    const html = await get('/develop/frameworks/react/');
+    expect(html.body).toContain('<link rel="alternate" type="text/markdown" href="/develop/frameworks/react.md" />');
+    expect(html.body).toContain('href="/get-started/installation/"');
+    expect(html.body).toContain('href="/develop/web-components/"');
+    expect(html.body).toContain('href="#events">Events</a>');
+    expect(html.body).toContain('"name":"Frameworks","item":"https://md3.io/develop/frameworks/"');
   });
 });

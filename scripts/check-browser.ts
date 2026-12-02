@@ -1,3 +1,4 @@
+import { resolveTheme, THEME_COLORS, THEME_STYLES } from '../src/shared/theme-choice';
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -30,7 +31,7 @@ try {
   const button = preview.getByRole('button', { name: 'Button', exact: true });
   await button.waitFor();
   await button.click();
-  await page.getByRole('status').filter({ hasText: 'Button clicked' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Buttons clicked' }).waitFor();
   await page.screenshot({ animations: 'disabled', path: `${output}/button-desktop.png`, fullPage: true });
 
   const originalButton = await button.elementHandle();
@@ -92,9 +93,9 @@ try {
   // the panel together.
   assert(await page.locator('.preview-heading #preview-theme').count() === 0, 'The playground heading still has its own theme select');
   assert(await page.locator('#site-primary-rail .header__themes #theme-picker, .header .header__themes #theme-picker').first().isVisible(), 'The shell has no Themes button');
-  await panel.chooseTheme(page, 'Ocean');
+  await panel.chooseTheme(page, 'Blue');
   await panel.chooseMode(page, 'dark');
-  await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'ocean');
+  await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'blue-baseline');
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'dark', 'The site is not in the dark mode it chose');
   await page.locator('#theme-toggle').click();
   const lightKeywordColor = await page.locator('#generated-code .hljs-keyword').first().evaluate(element => getComputedStyle(element).color);
@@ -108,7 +109,7 @@ try {
   await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   assert(copied === await page.locator('#generated-code').textContent(), 'Copied code differs from the highlighted source');
-  assert(copied.includes('Save changes') && copied.includes('disabled: true') && copied.includes('material/themes/ocean'), 'Copied code is stale');
+  assert(copied.includes('Save changes') && copied.includes('disabled: true') && copied.includes("createSchemeByName('#0061a4'"), 'Copied code is stale');
   // Material's component CSS stays in the frame and the elements' shadow roots. The
   // page may load the chosen theme's sheet (one appearance for the whole site): its
   // roles land on <html data-theme> itself (layout step 8: the site's own colours
@@ -126,7 +127,7 @@ try {
     const surface = getComputedStyle(probe).color;
     probe.remove();
     // The page's background is on <html> (styles/shell.css); the body is transparent over it.
-    return document.documentElement.dataset.theme === 'ocean' && getComputedStyle(document.documentElement).backgroundColor === surface;
+    return document.documentElement.dataset.theme === 'blue-baseline' && getComputedStyle(document.documentElement).backgroundColor === surface;
   });
   await page.screenshot({ animations: 'disabled', path: `${output}/button-configured.png`, fullPage: true });
   await switchView(false);
@@ -150,16 +151,22 @@ try {
     }));
     assert(now.site === `${theme}/${mode}` && now.form === `${theme}/${mode}`, `Appearance lost the saved preference: ${JSON.stringify(now)}`);
     const code = await page.locator('#generated-code').textContent();
-    assert(code?.includes(`dataset.theme = '${theme}'`) && code.includes(`dataset.themeMode = '${mode}'`), 'Generated code lost the saved appearance');
+    const choice = resolveTheme(theme);
+    if (choice.color === 'purple') assert(code?.includes(`dataset.theme = '${theme}'`) && code.includes(`dataset.themeMode = '${mode}'`), 'Generated code lost the saved appearance');
+    else {
+      const seed = THEME_COLORS.find(c => c.id === choice.color)!.seed;
+      const variant = THEME_STYLES.find(s => s.id === choice.style)!.variant;
+      assert(code?.includes(`applyScheme(createSchemeByName('${seed}', { variant: '${variant}', mode: '${mode}', contrast: 0 }))`), 'Generated code lost the saved appearance');
+    }
   };
-  await assertAppearance('ocean', 'dark');
+  await assertAppearance('blue-baseline', 'dark');
   // Filled controls and accent-tinted surfaces keep AA contrast in a dark theme
   // and a light one: text on a role fill is that role's on-pair (white on a dark
   // theme's light primary was 1.7:1). Covers the Styles toggles (checked and
   // not), the primary buttons, and every surface the primary-container fill
   // paints — the search dialog's active result, blockquotes, the Colour Lab's
   // checked segments — plus the accent-glow wash behind the Styles "Aa".
-  for (const [theme, mode] of [['ocean', 'dark'], ['baseline', 'dark'], ['forest', 'dark'], ['forest', 'light']] as const) {
+  for (const [theme, mode] of [['blue-baseline', 'dark'], ['baseline', 'dark'], ['green-baseline', 'dark'], ['green-baseline', 'light']] as const) {
     const themedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await themedContext.addInitScript(([t, m]) => {
       localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: t, mode: m }));
@@ -172,8 +179,8 @@ try {
       if (route.endsWith('/develop/')) {
         // The search dialog's active result is an accent-dim surface too.
         await themedPage.locator('#search-trigger').click();
-        await themedPage.locator('#search-input').fill('button');
-        await themedPage.locator('.search-dialog__result').first().waitFor();
+        await themedPage.locator('#search-dialog').getByRole('combobox').fill('button');
+        await themedPage.locator('#search-dialog').getByRole('option').first().waitFor();
         await themedPage.keyboard.press('ArrowDown');
         await themedPage.waitForTimeout(200);
       }
@@ -243,24 +250,27 @@ try {
     await loadingPage.waitForFunction(() => getComputedStyle(document.querySelector('#preview')!).colorScheme === 'dark');
     const background = await loadingPage.locator('#preview').evaluate(element => getComputedStyle(element).backgroundColor);
     // The loading backdrop is the chosen theme's surface (ocean, dark, here), not a fixed colour.
-    const surface = await loadingPage.evaluate(() => {
+    const role = (name: string) => loadingPage.evaluate(name => {
       const probe = document.createElement('span');
-      probe.style.color = 'var(--mtrl-sys-color-surface)';
+      probe.style.color = `var(--mtrl-sys-color-${name})`;
       document.body.append(probe);
       const color = getComputedStyle(probe).color;
       probe.remove();
       return color;
-    });
+    }, name);
+    const surface = await role('surface');
+    // The preview's own page is the theme's surface-container-low.
+    const preview = await role('surface-container-low');
     assert(background === surface, `The empty iframe has a light loading background (${background} vs the theme surface ${surface})`);
     releaseDocument();
     const loadingFrame = loadingPage.frameLocator('#preview');
     await loadingFrame.locator('#stage').waitFor({ state: 'attached' });
     assert(await loadingFrame.locator('html').getAttribute('data-theme-mode') === 'dark', 'Preview waits for a bundle to apply dark mode');
-    assert(await loadingFrame.locator('html').getAttribute('data-theme') === 'ocean', 'Preview waits for a bundle to apply the saved color theme');
-    await loadingPage.waitForFunction(() => {
+    assert(await loadingFrame.locator('html').getAttribute('data-theme') === 'blue-baseline', 'Preview waits for a bundle to apply the saved color theme');
+    await loadingPage.waitForFunction(surface => {
       const doc = document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument;
-      return doc?.body && getComputedStyle(doc.body).backgroundColor === 'rgb(25, 28, 30)';
-    });
+      return doc?.body && getComputedStyle(doc.body).backgroundColor === surface;
+    }, preview);
     await loadingFrame.locator('html').evaluate(root => {
       const modes: string[] = [];
       (window as any).__previewModes = modes;
@@ -292,27 +302,29 @@ try {
     await page.locator("#preview").waitFor();
   };
   await openComponentList();
-  await componentList.getByRole('link', { name: 'Icon button', exact: true }).click();
+  await componentList.getByRole('link', { name: 'Icon buttons', exact: true }).click();
   await openPlayground('icon-button');
-  await assertAppearance('ocean', 'dark');
+  await assertAppearance('blue-baseline', 'dark');
   await page.reload();
-  await assertAppearance('ocean', 'dark');
+  await assertAppearance('blue-baseline', 'dark');
   // A subsequent choice must replace the previous preference on the next component.
-  await panel.chooseTheme(page, 'Forest');
+  await panel.chooseTheme(page, 'Green');
   await panel.chooseMode(page, 'light');
   await openComponentList();
-  await componentList.getByRole('link', { name: 'Button group', exact: true }).click();
+  await componentList.getByRole('link', { name: 'Button groups', exact: true }).click();
   await openPlayground('button-group');
-  await assertAppearance('forest', 'light');
+  await assertAppearance('green-baseline', 'light');
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'light', 'The site mode and the preview mode moved apart');
   await page.evaluate(() => localStorage.setItem('md3-preview-appearance', '{invalid json'));
   await page.reload();
-  await assertAppearance('baseline', 'light');
+  await assertAppearance('monochrome', 'light');
 
   await page.goto(`${base}components/button/develop/`);
   await page.locator('.component-hero h1').waitFor();
   await page.screenshot({ animations: 'disabled', path: `${output}/docs-desktop.png`, fullPage: false });
-  const tocHref = await page.locator('.doc-toc a').first().getAttribute('href');
+  // The first entry is the page itself, at its own address; the next ones are its sections.
+  assert(await page.locator('.doc-toc a').first().getAttribute('href') === '/components/button/develop/', 'The contents do not start with the page');
+  const tocHref = await page.locator('.doc-toc a').nth(1).getAttribute('href');
   assert(tocHref && await page.locator(tocHref).count() === 1, 'TOC target is missing');
 
   // Each served CSS bundle can override the shared shell. Check computed styles
@@ -321,9 +333,7 @@ try {
     { name: 'home', path: '' },
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
-    { name: 'docs', path: 'docs/frameworks/' },
-    // This route redirects to Showcase once the rename lands.
-    { name: 'example', path: 'examples/settings/' },
+    { name: 'docs', path: 'develop/frameworks/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },
@@ -371,7 +381,7 @@ try {
       assert(await bar.isVisible() === compact && await rail.isVisible() === !compact
         && await primary.count() === 1, `${tier}: wrong primary navigation`);
       if (!compact) {
-        assert(Math.abs((await rail.boundingBox())!.width - 96) < 1, `${tier}: wrong rail width`);
+        assert(Math.abs((await rail.boundingBox())!.width - 88) < 1, `${tier}: wrong rail width`);
       }
       if ([390, 599, 600, 700].includes(width)) {
         const focused = await inactive.locator('a').first().evaluate(node => {
@@ -383,11 +393,10 @@ try {
       if ((name === 'home' || name === 'docs') && [390, 599, 600].includes(width)) {
         await page.locator('#search-trigger').click();
         const search = page.getByRole('dialog', { name: 'Search the site' });
-        const searchPanel = search.locator('.search-dialog');
+        const searchPanel = search.locator('.mtrl-search__surface');
         const bounds = await searchPanel.boundingBox();
         assert(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width,
           `${tier}: search exceeds the viewport`);
-        // The opening animation scales the bounds. The computed width tests the layout.
         const panelWidth = await searchPanel.evaluate(node => parseFloat(getComputedStyle(node).width));
         assert(width < 600 ? panelWidth === width : panelWidth < width, `${tier}: wrong search presentation`);
         await page.keyboard.press('Escape');
@@ -403,20 +412,20 @@ try {
 
   await page.goto(`${base}components/button/playground/`);
   await page.setViewportSize({ width: 599, height: 900 });
-  await bar.getByRole('link', { name: 'Docs', exact: true }).focus();
+  await bar.getByRole('link', { name: 'Develop', exact: true }).focus();
   await page.setViewportSize({ width: 600, height: 900 });
   // The rail's links live in m-navigation-rail's shadow root: follow focus into it.
   await page.waitForFunction(() => {
     let active = document.activeElement;
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
-    return !!active?.closest('a[href="/docs/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
+    return !!active?.closest('a[href="/develop/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
   });
   await page.setViewportSize({ width: 599, height: 900 });
-  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/docs/"]'));
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/develop/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}docs/frameworks/`);
-  const tocLink = page.locator('.doc-toc a:visible').first();
+  await page.goto(`${base}develop/frameworks/react/`);
+  const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();
   await page.screenshot({ path: `${capture}/toc-focus-1200.png`, animations: 'disabled' });
@@ -504,7 +513,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}${route}`);
     // A guide's title is in its article; a component's Develop tab carries it in its header.
-    await page.locator(':is(.md, .component-hero) h1').first().waitFor();
+    await page.locator(':is(.md, .component-hero, .page-hero) h1').first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     const reading = await measureProse();
     assert(reading.count >= 2 && reading.narrow === 0 && reading.longest <= 125,
@@ -522,7 +531,7 @@ try {
     })));
     assert(blocks.length > 0 && blocks.every(block => block.focusable && /code$/i.test(block.name)),
       `${route} at ${width}: a code block is not a named focusable group (${JSON.stringify(blocks.slice(0, 3))})`);
-    if (width === 360 && route.includes('button')) {
+    if (width === 360 && route.includes('/develop/')) {
       const first = page.locator('.md pre').first();
       await first.focus();
       assert(await first.evaluate(pre => document.activeElement === pre), 'A code block did not take keyboard focus');
@@ -536,17 +545,17 @@ try {
     return reading;
   };
   for (const width of [360, 390, 412, 700, 1024, 1440]) {
-    // Guide prose and API prose: Getting started reads like a guide, Button carries
-    // the API tables.
-    await measureAt(width, 'docs/getting-started/');
-    const api = await measureAt(width, 'components/button/develop/');
+    // Guide prose and API prose: Installation reads like a guide, Navigation rail carries the
+    // API tables and enough full lines of prose to measure.
+    await measureAt(width, 'get-started/installation/');
+    const api = await measureAt(width, 'components/navigation-rail/develop/');
     if (width === 1024) assert(api.toc === false, 'The table of contents shows below its breakpoint');
     if (width === 1440) {
       assert(api.toc === true, 'The table of contents is hidden at 1440 px');
-      await page.locator('.doc-toc a').first().click();
+      await page.locator('.doc-toc a').nth(1).click();
       await page.waitForTimeout(400);
       const landed = await page.evaluate(() => {
-        const toc = document.querySelector('.doc-toc a')!;
+        const toc = document.querySelectorAll('.doc-toc a')[1]!;
         const heading = document.querySelector(toc.getAttribute('href')!)!;
         const box = heading.getBoundingClientRect();
         return box.top >= 0 && box.top < window.innerHeight;
@@ -579,8 +588,8 @@ try {
   await switchView(true);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile code view overflows the page');
   await page.screenshot({ animations: 'disabled', path: `${output}/button-code-mobile.png`, fullPage: true });
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Docs', exact: true }).click();
-  await page.getByRole('heading', { name: 'Docs', exact: true }).waitFor();
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Develop', exact: true }).click();
+  await page.getByRole('heading', { name: 'Develop', exact: true }).waitFor();
   await page.goto(base);
   await page.screenshot({ animations: 'disabled', path: `${output}/home-mobile.png`, fullPage: true });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile landing overflows');
@@ -590,7 +599,7 @@ try {
   await page.waitForURL(`${base}privacy/`);
   await page.getByRole('heading', { level: 1, name: 'Privacy', exact: true }).waitFor();
   await page.goto(`${base}components/button/playground/`);
-  assert(await page.locator('.site-footer').count() === 0, 'A component page still has the removed global footer');
+  assert(await page.locator('.site-footer').count() === 1, 'A component page has the footer once');
   assert(errors.length === 0, `Browser errors: ${errors.join('\n')}`);
   await checkPlaygroundLayout(context, base, output);
   await checkInputTargets(browser, base, output);

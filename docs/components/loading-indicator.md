@@ -9,7 +9,7 @@ status: published
 A loading indicator shows a short wait, between 200ms and 5 seconds, for content that is
 loading or refreshing. Its shape morphs through seven Material shapes as it turns. For longer
 waits, or work whose progress is worth watching, use a
-[progress indicator](/docs/components/progress/). See the
+[progress indicator](progress.md). See the
 [M3 loading indicator guidelines](https://m3.material.io/components/loading-indicator/overview).
 
 ## Usage
@@ -58,8 +58,7 @@ loading-indicator:
     set value: 0.6
 ```
 
-`stop()` freezes it on its current frame, and `start()` runs it again. Recipes such as a
-button that shows it while its action runs are planned for [Showcase](/showcase/).
+`stop()` freezes it on its current frame, and `start()` runs it again.
 
 ## API
 
@@ -99,11 +98,7 @@ A loading indicator has no events. The web component's attributes are `size`, `c
 
 ## Accessibility
 
-- A `progressbar`, named by `ariaLabel`: say what is loading. The canvas is hidden.
-- Determinate, it has `aria-valuemin`, `aria-valuemax` and `aria-valuenow` from 0 to 100;
-  looping, none of them.
-- Under `prefers-reduced-motion` it shows the shapes in turn, without morphing or turning.
-- It is not focusable; don't move focus to it.
+<!-- accessibility -->
 
 ## Styling
 

@@ -23,6 +23,6 @@ export const define = (visual?: Element): void | (() => void) => {
   defineTabs();
   // A figure's scene may hold one.
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
-  if (visual?.querySelector('m-top-app-bar')) void import('./app-bar').then(scene => scene.define());
+  if (visual?.querySelector('m-app-bar')) void import('./app-bar').then(scene => scene.define());
   return glanceLists(visual);
 };

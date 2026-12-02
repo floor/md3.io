@@ -95,7 +95,7 @@ const appBarScenarios: readonly Scenario[] = [
 ];
 
 export const appBarComponent = {
-  group: 'Navigation', name: 'App bar', factory: 'createAppBar', variable: 'topBar',
+  group: 'Navigation', name: 'App bars', factory: 'createAppBar', variable: 'topBar',
   description: 'Give a view its title and actions. Explore bar sizes and the scrolled appearance.',
   summary: 'A title, navigation, and contextual actions.', styles: ['top-app-bar', 'icon-button'],
   // The Send button's styles: the preview only. Vanilla imports them when a bar has that button.

@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: draft
 ---
 
-# Toolbar
+# Toolbars
 
 A toolbar holds the actions for the current page or the current selection: icon buttons, a
 few buttons, a text field. M3 Expressive has two. The **docked** toolbar spans the bottom of
@@ -260,14 +260,7 @@ dispatch `show` and `hide`; with `scroll-behavior="collapse"`, a docked `<m-tool
 
 ## Accessibility
 
-- The element with the `toolbar` role holds the items and is named by `ariaLabel`; a vertical
-  toolbar sets `aria-orientation="vertical"`. The FAB is beside it, outside the toolbar.
-- The toolbar is one tab stop. The arrow keys move along it (Left and Right follow the reading
-  direction; Up and Down when vertical), Home and End go to the ends, and disabled items are
-  skipped. Tab leaves it, and coming back lands on the item focused last.
-- In a text field inside the toolbar, the arrow keys, Home and End stay with the caret.
-- Off screen (`hide()`, or `scrollBehavior: 'exit'`), the toolbar and its FAB are `inert`.
-- Collapsed (`scrollBehavior: 'collapse'`, docked only), the toolbar stays on screen and is **not** `inert`: items keep their focus order and 48dp target areas, and an icon+label button's label is visually hidden rather than removed so its accessible name is preserved.
+<!-- accessibility -->
 
 ## Styling
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-19
+updated: 2026-11-30
 status: published
 ---
 
@@ -117,6 +117,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `getCurrentSlide()` | `number` | The item in the focal position |
 | `getVariant()` | `CarouselVariant` | The layout |
 | `addSlide(slide, index?)` / `removeSlide(index)` | `CarouselComponent` | Adds or removes an item |
+| `addSlides(slides, index?)` | `CarouselComponent` | Adds several items with one layout; at the end without an index. From 3.17 |
 | `slides.updateSlide(index, slide)` | `SlidesAPI` | Replaces an item's content in place |
 | `slides.getSlide(index)` / `slides.getCount()` / `slides.getElements()` | `CarouselSlide \| null` / `number` / `HTMLElement[]` | Reads the items |
 | `on(event, handler)` / `off(event, handler)` | `CarouselComponent` | Events |

@@ -61,7 +61,11 @@ describe('the example fence', () => {
     expect(page).toContain('class="framework-chips-row playground--material docs-frameworks component-frameworks"');
     expect(page).not.toContain('framework-switch');
     const architecture = await (await handleRequest(new Request('http://localhost/docs/architecture/'))).text();
-    expect(architecture).not.toContain('docs-frameworks');
+    expect(architecture).not.toMatch(/class="[^"]*\bdocs-frameworks(?=[\s"])/);
+    const guideExample = renderExample(withEvent, 'react');
+    expect(guideExample.match(/class="doc-example__panel doc-example__panel--fixed"/g)).toHaveLength(1);
+    expect(guideExample).toContain('class="doc-example__label">React</span>');
+    expect(guideExample).not.toContain('data-framework=');
   });
 });
 
@@ -193,8 +197,8 @@ describe('slotted children a factory takes through a method', () => {
     expect(code(bar, 'html')).toContain('<m-icon-button slot="leading" aria-label="Back"></m-icon-button>');
   });
   test('Vue and Svelte fill each declared slot with their own syntax; React and Solid keep the attribute', () => {
-    expect(code(bar, 'vue')).toContain('<MTopAppBar headline="Inbox">\n    <template #leading>\n      <MIconButton :icon="backIcon" aria-label="Back" />\n    </template>\n    <template #trailing>\n      <MIconButton :icon="searchIcon" aria-label="Search" />\n    </template>\n  </MTopAppBar>');
-    expect(code(bar, 'svelte')).toContain('<TopAppBar headline="Inbox">\n  {#snippet leading()}\n    <IconButton icon={backIcon} ariaLabel="Back" />\n  {/snippet}\n  {#snippet trailing()}\n    <IconButton icon={searchIcon} ariaLabel="Search" />\n  {/snippet}\n</TopAppBar>');
+    expect(code(bar, 'vue')).toContain('<MAppBar headline="Inbox">\n    <template #leading>\n      <MIconButton :icon="backIcon" aria-label="Back" />\n    </template>\n    <template #trailing>\n      <MIconButton :icon="searchIcon" aria-label="Search" />\n    </template>\n  </MAppBar>');
+    expect(code(bar, 'svelte')).toContain('<AppBar headline="Inbox">\n  {#snippet leading()}\n    <IconButton icon={backIcon} ariaLabel="Back" />\n  {/snippet}\n  {#snippet trailing()}\n    <IconButton icon={searchIcon} ariaLabel="Search" />\n  {/snippet}\n</AppBar>');
     expect(code(bar, 'react')).toContain('<IconButton slot="leading" icon={backIcon} ariaLabel="Back" />');
     expect(code(bar, 'solid')).toContain('<IconButton slot="leading" icon={backIcon} ariaLabel="Back" />');
   });

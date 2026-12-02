@@ -8,7 +8,7 @@ status: published
 
 `material/svelte` has a Svelte 5 component for every `material` web component, for Svelte apps and
 SvelteKit. Each one renders its `<m-*>` element, so it looks and behaves exactly as the element
-does. This page covers only what is particular to Svelte; [Getting started](../getting-started/)
+does. This page covers only what is particular to Svelte; [Installation](installation.md)
 has the install and the base stylesheet, and each component page has its options and events.
 
 ## Components
@@ -29,7 +29,7 @@ They ship as `.svelte` source files, not compiled JavaScript: the package's `sve
 condition points at them, and your build compiles them with your own components. The Svelte
 plugin for Vite, which SvelteKit and Vite's Svelte template include, does this without any
 setting. They are written with runes, so they need Svelte 5; with Svelte 4, use the
-[web components](../web-components/) directly.
+[web components](web-components.md) directly.
 
 A component registers its element the first time it mounts, and importing `material/svelte` loads
 the elements' styles, so the base stylesheet is the only CSS you add.
@@ -209,5 +209,5 @@ the script arrives. Import it once in your root `+layout.svelte`:
 import 'material/elements/preupgrade.css';
 ```
 
-[Server rendering](../server-rendering/) explains what the server sends and how the upgrade
+[Server rendering](server-rendering.md) explains what the server sends and how the upgrade
 happens, for every framework.

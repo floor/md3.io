@@ -1,28 +1,31 @@
 /**
  * Sections the site does not publish yet (the owner, 2026-11-21: "the components are not
- * finished"; "hide the showcase"). While a section is hidden nothing links to it: no
- * navigation entry, docs sidebar group, search result, sitemap entry, pager step or
- * "Used in" link. Its pages still answer for review, marked noindex. Flip to true to publish.
+ * finished"). While a section is hidden nothing links to it: no
+ * navigation entry, docs sidebar group, search result, sitemap entry or
+ * pager step. Its pages still answer for review, marked noindex. Flip to true to publish.
  */
 // The add-ons are being built (the owner, 2026-11-27): shown only under `bun run dev`, whose scripts/dev.ts
 // alone sets MD3_LIVE_RELOAD_PORT; md3.io, the tests and the browser checks see the published site.
 // Browser code imports this file too (through shared/addons.ts), where there is no process: there it is false,
 // and nothing in the browser decides by it.
 export const addonsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
-export const showcasePublic = false;
 // The owner, 2026-11-24: "hide the styles menu as it is messy and not finished".
-export const stylesPublic = false;
-// The owner, 2026-11-26 (FLO-1607): the specs matrix is reviewed by the owner before it is public.
-export const specsPublic = false;
+// The rail's Styles holds the pages that are ready (2026-12-01); the older ones show only under `bun run dev`, for review.
+export const stylesPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+// The owner, 2026-11-26 (FLO-1607): the specs matrix is reviewed by the owner before it is public. A component's
+// Specs tab shows under `bun run dev` (2026-12-01).
+export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;
 
-export const isAddonPath = (path: string): boolean => path.startsWith('/addons/') || path.startsWith('/docs/addons/');
-export const isShowcasePath = (path: string): boolean => path.startsWith('/showcase/');
-/** A Styles page; /styles/*.css are the site's own stylesheets, not pages. */
-export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !path.endsWith('.css');
+export const isAddonPath = (path: string): boolean => path.startsWith('/addons/');
+/** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
+export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !['/styles/', '/styles/theming/'].includes(path) && !path.endsWith('.css');
 export const isSpecsPath = (path: string): boolean => path.startsWith('/specs/') || /^\/components\/[a-z-]+\/specs\/$/.test(path);
 export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-]+\/playground\/$/.test(path);
 /** A page of a hidden section: served, never linked, not indexed. */
-export const isHiddenPath = (path: string): boolean => (!addonsPublic && isAddonPath(path)) || (!showcasePublic && isShowcasePath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path));
+export const isHiddenPath = (href: string): boolean => {
+  const path = href.replace(/[?#].*$/, '');
+  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path));
+};

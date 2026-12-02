@@ -209,6 +209,43 @@
           }
         }
       ]
+    },
+    {
+      "key": "ripple",
+      "title": "Press",
+      "text": "Press each card: a ripple from the pointer, or a still pressed state.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "on",
+          "name": "With a ripple",
+          "content": {
+            "template": "field",
+            "variant": "filled",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "clickable": true,
+            "ripple": true
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without",
+          "content": {
+            "template": "field",
+            "variant": "filled",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "clickable": true,
+            "ripple": false
+          }
+        }
+      ]
     }
   ]
 }

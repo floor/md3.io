@@ -1,14 +1,14 @@
 ---
 created: 2026-09-21
-updated: 2026-10-01
+updated: 2026-11-30
 status: published
 ---
 
-# Dialog
+# Dialogs
 
 A dialog asks for a decision, or holds a short task, before anything else continues: discard
 a draft, confirm a deletion, pick a ringtone. It is modal: the page behind it is out of reach
-until it closes. For a message that needs no answer, use a [snackbar](/docs/components/snackbar/).
+until it closes. For a message that needs no answer, use a [snackbar](snackbar.md).
 See the [M3 dialogs guidelines](https://m3.material.io/components/dialogs/overview).
 
 ## Usage
@@ -79,8 +79,7 @@ dialog:
 
 A button's `onClick(event, dialog)` runs its action, and returning `false` keeps the dialog
 open; the web component's actions are buttons of your own. `confirm({ message })` asks a
-question in the dialog and resolves to the answer. Recipes such as confirming a deletion or a
-form that validates before it closes are planned for [Showcase](/showcase/).
+question in the dialog and resolves to the answer.
 
 ## API
 
@@ -95,7 +94,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `subtitle` | `string` | `undefined` | A line below the headline |
 | `content` | `string` | `undefined` | The body, as HTML |
 | `buttons` | `DialogButton[]` | `[]` | The actions, in order |
-| `size` | `'small' \| 'medium' \| 'large' \| 'fullwidth' \| 'fullscreen'` | `'medium'` | The width; `fullscreen` fills the viewport |
+| `size` | `'small' \| 'medium' \| 'large' \| 'fullwidth' \| 'fullscreen'` | `'medium'` | The width; `fullscreen` fills the viewport. `large` is deprecated from 3.17 and leaves in 4.0: `medium` has the same 560dp cap |
 | `animation` | `'scale' \| 'slide-up' \| 'slide-down' \| 'fade'` | `'scale'` | How it enters and leaves |
 | `footerAlignment` | `'right' \| 'left' \| 'center' \| 'space-between'` | `'right'` | Where the actions sit |
 | `divider` | `boolean` | `false` | Lines above and below the content |
@@ -124,7 +123,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `onClick` | `(event, dialog) => void \| boolean` | `undefined` | Its action; `false` keeps the dialog open |
 | `closeDialog` | `boolean` | `true` | Whether it closes the dialog |
 | `autofocus` | `boolean` | `false` | Focuses it when the dialog opens |
-| `attributes` | `Record<string, unknown>` | `undefined` | More of the [button's options](/docs/components/button/) |
+| `attributes` | `Record<string, unknown>` | `undefined` | More of the [button's options](button.md) |
 | `size` | `string` | `undefined` | The button's size |
 
 ### Methods
@@ -158,22 +157,13 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `open` / `close` | Emitted inside `open()` and `close()`, once the dialog is open or closed. The animation finishing is `afteropen` / `afterclose` | `{ dialog }` |
 | `afteropen` / `afterclose` | Its animation is over | `{ dialog }` |
 
-The web component dispatches `open` and `close`, without a detail, and `cancel` when `Escape`
+The web component's `open` attribute and property open and close it, and follow it. It
+dispatches `open` and `close`, without a detail, and `cancel` when `Escape`
 asks it to close, which `preventDefault()` refuses.
 
 ## Accessibility
 
-- An `alertdialog`, or a `dialog` at `fullscreen`, with `aria-modal`. The role follows M3: "On
-  web, basic dialogs should have the alert dialog role" ([M3 dialogs
-  accessibility](https://m3.material.io/components/dialogs/accessibility)). A full-screen dialog
-  holds a task rather than a prompt, so it is a plain `dialog`; `role` overrides either. The title
-  names it (`aria-labelledby`), or `ariaLabel` without one, and shows no tooltip; the content
-  describes it.
-- Opening it focuses its first focusable element, or the dialog; closing it gives focus back.
-  `Tab` stays inside it, and the page behind it is inert.
-- `Escape` and a click on the scrim close it, unless turned off. The close button is named
-  "Close dialog".
-- Its motion is reduced to a fade under `prefers-reduced-motion`.
+<!-- accessibility -->
 
 ## Styling
 

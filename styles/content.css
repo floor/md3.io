@@ -164,6 +164,11 @@
     color: var(--text);
 }
 
+/* On the callout's own colour, bold text takes the callout's ink: some themes' primary container is dark in light mode. */
+.md blockquote :is(strong, em) {
+    color: inherit;
+}
+
 .md a {
     color: var(--accent-text);
     text-decoration: none;
@@ -258,6 +263,7 @@
     margin-bottom: 16px;
 }
 
+.doc-example__panel--fixed,
 .doc-example__panel[data-framework="vanilla"],
 :root[data-framework="html"] .doc-example__panel[data-framework="html"],
 :root[data-framework="react"] .doc-example__panel[data-framework="react"],
@@ -329,6 +335,11 @@
 /* The name column keeps one width across tables, so descriptions line up page-wide. */
 .md table:not(:has([align="right"])) :is(thead th, tbody td):first-child {
     width: 11em;
+}
+/* Of two columns, where there is room, the first takes its share from there, and a name in code stays on one line. */
+@media (min-width: 600px) {
+    .md table:not(:has([align="right"], th:nth-child(3))) :is(thead th, tbody td):first-child { width: auto; min-width: 11em; }
+    .md tbody td:first-child:nth-last-child(2) code { white-space: nowrap; }
 }
 
 /* A right-aligned column (|---:|) holds figures: its header aligns with them, and it
@@ -465,8 +476,8 @@
 
 }
 
-/* A documentation block for one framework (the Frameworks page's guides and their tables
-   of contents, Getting started's per-framework steps): only the reader's framework shows.
+/* A documentation block for one framework (Getting started's per-framework steps):
+   only the reader's framework shows.
    The framework is on :root[data-framework] before paint (base.eta), Vanilla (Factory)
    without it, so the right block is there from the first frame, before any script. */
 [data-for-framework] { display: none; }
@@ -479,7 +490,7 @@
 :root[data-framework]:not([data-framework="vanilla"]) [data-for-framework="vanilla"] { display: none; }
 
 /* An `install` block: one code block, the package managers in its header and the reader's
-   command below, on :root[data-package-manager] before paint (base.eta); bun without it. */
+   command below, on :root[data-package-manager] before paint (base.eta); npm without it. */
 .doc-install { margin: 16px 0 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-code); overflow: hidden; }
 .doc-install__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
 .doc-install__switch { display: flex; flex-wrap: wrap; gap: 2px; }
@@ -495,16 +506,16 @@
 :root[data-release="latest"] .doc-install__release[data-release="latest"],
 :root[data-release="next"] .doc-install__release[data-release="next"] { display: block; }
 pre.doc-install__command { display: none; margin: 0; padding: 14px 18px; border: 0; border-radius: 0; background: transparent; }
-.doc-install__option[data-package-manager="bun"],
-:root[data-package-manager="npm"] .doc-install__option[data-package-manager="npm"],
+.doc-install__option[data-package-manager="npm"],
+:root[data-package-manager="bun"] .doc-install__option[data-package-manager="bun"],
 :root[data-package-manager="pnpm"] .doc-install__option[data-package-manager="pnpm"],
 :root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 14%, transparent); color: var(--text); }
-:root[data-package-manager]:not([data-package-manager="bun"]) .doc-install__option[data-package-manager="bun"] { background: transparent; color: var(--text-dim); }
-pre.doc-install__command[data-package-manager="bun"],
-:root[data-package-manager="npm"] pre.doc-install__command[data-package-manager="npm"],
+:root[data-package-manager]:not([data-package-manager="npm"]) .doc-install__option[data-package-manager="npm"] { background: transparent; color: var(--text-dim); }
+pre.doc-install__command[data-package-manager="npm"],
+:root[data-package-manager="bun"] pre.doc-install__command[data-package-manager="bun"],
 :root[data-package-manager="pnpm"] pre.doc-install__command[data-package-manager="pnpm"],
 :root[data-package-manager="yarn"] pre.doc-install__command[data-package-manager="yarn"] { display: block; }
-:root[data-package-manager]:not([data-package-manager="bun"]) pre.doc-install__command[data-package-manager="bun"] { display: none; }
+:root[data-package-manager]:not([data-package-manager="npm"]) pre.doc-install__command[data-package-manager="npm"] { display: none; }
 
 /* Previous and next at the end of a page, in sidebar order (as on vlist.io). */
 .page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; padding-top: 92px; }
@@ -512,18 +523,18 @@ pre.doc-install__command[data-package-manager="bun"],
 .pager-wrap .page-nav { margin-top: 0; }
 /* The links look like the overviews' cards: no border, the cards' corner and surface,
    and their hover surface. */
-.page-nav__link { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 20px 24px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); text-decoration: none; transition: background-color 150ms ease; }
-.page-nav__link:hover { background: var(--mtrl-sys-color-surface-container-high); }
+/* A tab of the navigation tabs (the owner, 2026-11-30): its state layer and ripple, in a pill of its own. */
+.page-nav .page-nav__link { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: 88px; padding: 12px 40px; background: var(--mtrl-sys-color-surface-container-low); white-space: normal; }
 /* On the overviews, the pager sits in the same inset body as the cards; on a component
    page, in the playground's side padding. */
 .pager-wrap--overview { padding: 0 8px 64px; container-type: inline-size; }
 .pager-wrap--overview .page-hero-body { padding-top: 0; }
 .page-wrap.pager-wrap--component { padding-inline: clamp(18px, 2.4vw, 40px); }
-.page-nav__link:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.page-nav__link--next { grid-column: 2; text-align: right; }
-.page-nav__label { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .5px; text-transform: uppercase; }
+.page-nav .page-nav__link--next { grid-column: 2; align-items: flex-end; text-align: right; }
+.page-nav .page-nav__label .inline-icon { display: block; width: 16px; height: 16px; }
+.page-nav__label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .5px; text-transform: uppercase; }
 .page-nav__title { color: var(--accent-text); font-size: var(--fs-md); font-weight: var(--fw-bold); overflow-wrap: anywhere; }
-@media (width < 600px) { .page-nav { grid-template-columns: 1fr; } .page-nav__link--next { grid-column: 1; } }
+@media (width < 600px) { .page-nav { grid-template-columns: 1fr; } .page-nav .page-nav__link--next { grid-column: 1; } }
 
 /* Documentation pages use the whole column between the sidebar and the table of contents. */
 .document-layout .md { max-width: none; margin: 0; padding: 32px 48px 80px; }
@@ -594,4 +605,3 @@ pre.doc-install__command[data-package-manager="bun"],
 .doc-example__panel > .code-block { position: static; }
 .doc-example__panel > .code-block > .code-block__copy.mtrl-icon-button { top: 6px; right: 6px; }
 @media (hover: hover) { .doc-example__panel:hover > .code-block > .code-block__copy { opacity: 1; } }
-

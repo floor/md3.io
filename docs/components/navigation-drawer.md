@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-22
+updated: 2026-11-30
 status: published
 ---
 
@@ -47,13 +47,15 @@ navigation-drawer:
   headline: Workspace
   items:
     - { id: home, label: Home, icon: homeIcon, href: /, active: true }
-    - { id: projects, label: Projects, icon: inboxIcon, href: /showcase/ }
+    - { id: projects, label: Projects, icon: inboxIcon, href: /components/ }
     - { id: settings, label: Settings, icon: settingsIcon, href: /styles/ }
 ```
 
-A destination with an `items` list is an expandable section: its own row is the toggle, its
-children are nested destinations, and a section opens by itself to reveal the destination made
-active.
+An item with an `items` list is an expandable section: its children are nested destinations, and
+a chevron button beside its label opens and closes it. A click on the label does too, unless the
+section is a destination itself (`selectable: true`, or an `href`): then it is chosen. A section
+opens by itself to reveal the destination made active. (3.16 had no chevron button: the row was
+the toggle. See [Upgrading to 3.17](upgrading.md).)
 
 ```typescript
 import { createNavigationDrawer } from 'material/components/drawer';
@@ -68,7 +70,7 @@ const drawer = createNavigationDrawer({
       icon: inboxIcon,
       expanded: true,
       items: [
-        { id: 'active', label: 'Active', href: '/showcase/' },
+        { id: 'active', label: 'Active', href: '/components/' },
         { id: 'archived', label: 'Archived', href: '/docs/' },
       ],
     },
@@ -119,8 +121,7 @@ navigation-drawer:
 A choice emits `select` with `{ id, label, index, originalEvent }`, `index` counting the
 destinations only; the web component dispatches `change` with `{ value }`, the destination's
 id. `setActive()`, `setBadge()` and `setItems()` keep the drawer in step with the app, and emit
-nothing. Recipes such as a drawer that follows the route, or labels that load late, are planned
-for [Showcase](/showcase/).
+nothing.
 
 ## API
 
@@ -159,8 +160,9 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `icon` | `string` | `undefined` | Leading icon, as an HTML string |
 | `activeIcon` | `string` | `undefined` | Icon shown while this destination is selected, as an HTML string. The element takes it as `selected-icon` |
 | `href` | `string` | `undefined` | Makes the destination a native `<a>` link instead of a button |
-| `items` | `NavigationDrawerItemConfig[]` | `undefined` | A non-empty list makes this destination an expandable section, its children nested destinations |
+| `items` | `NavigationDrawerItemConfig[]` | `undefined` | A non-empty list makes this item an expandable section, its children nested destinations |
 | `expanded` | `boolean` | omitted: a child's `active` decides | Whether a section starts expanded — omitted opens the section when one of its children is `active`; an explicit `false` stays closed |
+| `selectable` | `boolean` | `false` | Makes a section without an `href` a destination, its chevron beside it. From 3.17 |
 | `badge` | `string` | `undefined` | Trailing text, such as an unread count |
 | `active` | `boolean` | `false` | Whether this destination starts selected |
 | `disabled` | `boolean` | `false` | Cannot be clicked or reached by the arrow keys, and carries `aria-disabled` |
@@ -198,19 +200,7 @@ expandable section, which the `expanded` attribute starts open.
 
 ## Accessibility
 
-- A standard drawer is a `navigation` landmark, a modal one a `dialog` with `aria-modal`; both
-  are named by `ariaLabel`, or the headline, or "Navigation". Name them when a page has more
-  than one navigation landmark.
-- Each destination is a button in the tab order — a native `<a>` when it has an `href` —
-  and the current one carries `aria-current="page"`; disabled ones are `aria-disabled` and
-  out of the tab order. Dividers are separators.
-- An expandable section's row is a toggle with `aria-expanded`; a collapsed section's
-  children are inert, out of the tab order and unreachable by the arrow keys. A section
-  opens by itself to reveal the destination made active, `setActive()` included.
-- `Up` and `Down` move between destinations and wrap, `Home` and `End` go to the ends, and
-  `Enter` or `Space` activates — on a section's row it toggles the section. `ArrowRight`
-  and `ArrowLeft` open and close sections, following the reading direction.
-- A modal drawer keeps focus inside and the page behind inert until it closes.
+<!-- accessibility -->
 
 ## Styling
 
@@ -230,6 +220,16 @@ keeps its width and slides its sheet in over the page.
 .mtrl-drawer__divider, .mtrl-drawer__section-label { }
 ```
 
+Custom properties on the drawer:
+
+| Property | Default | Changes |
+|----------|---------|---------|
+| `--mtrl-drawer-child-indent` | `12px` | The indent of a section's rows under a header with an icon |
+| `--mtrl-drawer-section-child-indent` | `0px` | The same under a header without one |
+| `--mtrl-drawer-selected-label-weight` | `500` | The selected destination's weight |
+| `--mtrl-drawer-section-motion-duration`, `--mtrl-drawer-section-motion-easing` | the menu's | A section's opening and closing |
+| `--mtrl-drawer-section-reveal-scale` | the menu's | Its scale as it opens; `1` keeps the rows at full size |
+
 ## Measurements
 
 | Attribute | Value |
@@ -237,4 +237,5 @@ keeps its width and slides its sheet in over the page.
 | Width | 360dp, and at most the window less 56dp for a modal drawer |
 | Corners | 16dp on the edge away from the anchor |
 | Destination | 56dp tall, 12dp from the sheet's sides, a 28dp pill; icon 24dp, 12dp before the label |
+| Selected label | Weight 500; `--mtrl-drawer-selected-label-weight` changes it |
 | Divider | 1dp `outline-variant`, inset 28dp |

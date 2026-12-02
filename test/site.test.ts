@@ -14,7 +14,7 @@ import { elementMeta } from '../src/server/elements-meta';
 const get = (path: string, method = 'GET') => handleRequest(new Request(`http://localhost${path}`, { method }));
 describe('site routes and documentation', () => {
   test('landing, catalog, playground, and docs render', async () => {
-    for (const path of ['/', '/components/', '/docs/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
+    for (const path of ['/', '/components/', '/develop/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('<!doctype html>');
@@ -23,7 +23,7 @@ describe('site routes and documentation', () => {
   test('the header is the logo and the navigation: no section crumb, no brand dot', async () => {
     // The "/ <section>" after the logo and the dot after "material" are gone; the page's
     // eyebrow and the sidebar's label still name the section. The logo link keeps a name.
-    for (const path of ['/docs/', '/docs/getting-started/', '/components/button/']) {
+    for (const path of ['/develop/', '/get-started/installation/', '/components/button/']) {
       const html = await (await get(path)).text();
       expect(html.match(/<m-top-app-bar [^>]*class="([^"]*)"/)?.[1], path).toBe('header');
       expect(html, path).not.toContain('header__sep');
@@ -57,20 +57,20 @@ describe('site routes and documentation', () => {
     expect(installSpecifier('3.0.0')).toBe('material');
     expect(installSpecifier('3.1.0-next.2')).toBe('material@next');
   });
-  test('an install block gives the command of each package manager, npm first', () => {
-    const html = renderDocument('getting-started')!.html;
+  test('an install block gives the command of each package manager, npm chosen', () => {
+    const html = renderDocument('installation')!.html;
     const text = html.replace(/<[^>]+>/g, '');
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     for (const { command } of PACKAGE_MANAGERS) expect(text).toContain(`${command} ${specifier}`);
     expect([...html.matchAll(/class="doc-install__option" data-package-manager="(\w+)" aria-pressed="(\w+)"/g)].map(m => [m[1], m[2]]))
-      .toEqual([['bun', 'true'], ['npm', 'false'], ['pnpm', 'false'], ['yarn', 'false']]);
+      .toEqual([['bun', 'false'], ['npm', 'true'], ['pnpm', 'false'], ['yarn', 'false']]);
     expect(html).not.toContain('language-install');
   });
   test('the homepage and getting started install the specifier for the installed version', async () => {
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     const visible = (html: string) => html.replace(/<[^>]+>/g, '');
     const home = visible(await (await get('/')).text());
-    const started = visible(renderDocument('getting-started')!.html);
+    const started = visible(renderDocument('installation')!.html);
     for (const { command } of PACKAGE_MANAGERS) {
       expect(home).toContain(`${command} ${specifier}`);
       expect(started).toContain(`${command} ${specifier}`);
@@ -91,17 +91,11 @@ describe('site routes and documentation', () => {
     expect(await head.text()).toBe('');
     expect((await get('/', 'POST')).status).toBe(405);
   });
-  test('the old Examples URLs answer 301 to their Showcase twin, query kept', async () => {
-    for (const [from, to] of [
-      ['/examples/', '/showcase/'],
-      ['/examples/settings/', '/showcase/settings/'],
-      ['/examples/settings/?framework=react', '/showcase/settings/?framework=react'],
-      ['/examples/settings/?framework=react&from=x', '/showcase/settings/?framework=react&from=x'],
-      ['/examples/settings/frame/vue/', '/showcase/settings/frame/vue/'],
-    ] as const) {
+  test('the removed Showcase, and the Examples before it, answer 301 to the components', async () => {
+    for (const from of ['/showcase/', '/showcase/settings/', '/showcase/settings/frame/vue/', '/examples/', '/examples/settings/?framework=react']) {
       const response = await get(from);
       expect(response.status, from).toBe(301);
-      expect(response.headers.get('Location'), from).toBe(to);
+      expect(response.headers.get('Location'), from).toBe('/components/');
     }
   });
   test('the retired segmented button URL redirects to the button group', async () => {
@@ -129,8 +123,8 @@ describe('preview configuration and generated code', () => {
   test('copied code uses the same config as the live preview and safely quotes text', () => {
     const state = normalizeComponentState('button', { text: 'Say "hello"\n</script>', icon: 'heart', disabled: true, size: 'xl', theme: 'ocean', mode: 'dark' });
     const source = componentCode('button', state);
-    expect(source).toContain("import 'material/themes/ocean'");
-    expect(source).toContain("dataset.themeMode = 'dark'");
+    expect(source).toContain("createSchemeByName('#0061a4'");
+    expect(source).toContain("variant: 'tonal-spot', mode: 'dark', contrast: 0");
     expect(source).toContain("import favoriteIcon from './icons/favorite.svg?raw';");
     // The icons are imports: bind each imported name to its file's SVG.
     const imports = [...source.matchAll(/^import (\w+) from '\.\/icons\/([\w-]+)\.svg\?raw';$/gm)];
@@ -895,15 +889,15 @@ describe('sheet filters are Material controls', () => {
 });
 
 test('hidden sections are served for review but never linked or indexed', async () => {
-  const { addonsPublic, showcasePublic } = await import('../src/shared/visibility');
+  const { addonsPublic } = await import('../src/shared/visibility');
   const get = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
   const components = await get('/components/button/');
   const rail = [...components.matchAll(/class="site-nav-link__label"[^>]*>([^<]*)</g)].map(match => match[1]);
-  expect(rail).toContain('Docs');
+  expect(rail).toContain('Develop');
   expect(rail).not.toContain('Documentation');
   expect(rail.includes('Add-ons')).toBe(addonsPublic);
-  expect(rail.includes('Showcase')).toBe(showcasePublic);
-  for (const [hidden, path] of [[!addonsPublic, '/addons/avatar/'], [!showcasePublic, '/showcase/booking/']] as const) {
+  expect(rail).not.toContain('Showcase');
+  for (const [hidden, path] of [[!addonsPublic, '/addons/avatar/']] as const) {
     const html = await get(path);
     expect(html.includes('<meta name="robots" content="noindex" />')).toBe(hidden);
   }
@@ -918,9 +912,8 @@ test('the autocomplete preview loads the listbox sheet its popup is drawn with',
 });
 
 test('documents do not link into hidden sections', async () => {
-  const { showcasePublic } = await import('../src/shared/visibility');
-  for (const path of ['/docs/components/button/', '/docs/getting-started/']) {
+  for (const path of ['/docs/components/button/', '/get-started/installation/']) {
     const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
-    expect(/href="\/showcase\//.test(html)).toBe(showcasePublic);
+    expect(/href="\/showcase\//.test(html)).toBe(false);
   }
 });

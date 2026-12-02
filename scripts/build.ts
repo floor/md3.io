@@ -2,6 +2,8 @@ import { mkdir, cp, writeFile, readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { realpathSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { choiceSheet } from './theme-chooser-sheets';
+import { themeChoices } from '../src/shared/theme-choice';
 import { bundleCss, stylesheetBundles } from '../src/server/css';
 
 const root = resolve(import.meta.dir, '..');
@@ -11,7 +13,7 @@ const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].
 // A single lifecycle registry is shared even by independently bundled page entries.
 // Keeping the catalog and material-panel groups separate avoids pulling their full
 // component tables into other pages' initial chunks.
-for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'examples', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs'], ['playground-material'], ['catalog']]) {
+for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs'], ['playground-material'], ['catalog']]) {
   const result = await Bun.build({ ...options,
     entrypoints: names.map(name => resolve(root, `src/client/${name}.ts`)),
     plugins: [{ name: 'page-lifecycle', setup(build) {
@@ -28,6 +30,7 @@ for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'exam
 const mtrlDist = resolve(dirname(realpathSync(resolve(root, 'node_modules/material/package.json'))), 'dist');
 await cp(resolve(mtrlDist, 'styles'), resolve(outdir, 'material/styles'), { recursive: true });
 await cp(resolve(mtrlDist, 'themes'), resolve(outdir, 'material/themes'), { recursive: true });
+for (const choice of themeChoices.filter(c => c.color !== 'purple')) await writeFile(resolve(outdir, 'material/themes', `${choice.theme}.css`), choiceSheet(choice));
 // material-addons' light-DOM styles are that package's one stylesheet; an example frame
 // using an addons component links it (server.ts's addonsStylesheet).
 await mkdir(resolve(outdir, 'material-addons'), { recursive: true });
@@ -54,9 +57,6 @@ await mkdir(cssDir, { recursive: true });
 await Promise.all((Object.keys(stylesheetBundles) as (keyof typeof stylesheetBundles)[]).map(async name => {
   await writeFile(resolve(cssDir, `${name}.css`), bundleCss(name));
 }));
-// Every example in every framework, into dist/examples.
-const examples = Bun.spawnSync(['bun', resolve(root, 'scripts/build-examples.ts')], { stdout: 'inherit', stderr: 'inherit' });
-if (examples.exitCode !== 0) process.exit(1);
 // Hashed names for every asset the HTML links, and the manifest the server reads.
 const manifest = Bun.spawnSync(['bun', resolve(root, 'scripts/write-asset-manifest.ts')], { stdout: 'inherit', stderr: 'inherit' });
 if (manifest.exitCode !== 0) process.exit(1);

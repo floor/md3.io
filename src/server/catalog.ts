@@ -61,7 +61,7 @@ const visuals: Record<ComponentSlug, string> = {
       + m('icon-button', { variant: 'outlined', size: 'm', width: 'narrow', icon: symbols.language, 'aria-label': 'Language' }))),
   'split-button': m('split-button', { label: 'Add to cart', icon: symbols.shoppingCart, size: 'm', 'trailing-label': 'More cart options' },
     ['Buy now', 'Save for later', 'Add to list'].map(label => m('menu-item', {}, text(label))).join('')),
-  fab: div('catalog-row', m('fab', { variant: 'surface', icon: symbols.edit, 'aria-label': 'Edit, small' })
+  fab: div('catalog-row', m('fab', { variant: 'secondary-container', icon: symbols.edit, 'aria-label': 'Edit, small' })
     + m('fab', { variant: 'primary-container', size: 'large', icon: symbols.edit, 'aria-label': 'Edit, large' })
     + m('fab', { variant: 'tertiary-container', size: 'medium', icon: symbols.edit, 'aria-label': 'Edit, medium' })),
   'extended-fab': m('extended-fab', { variant: 'primary-container', size: 'medium', icon: symbols.add }, 'New task'),
@@ -98,7 +98,7 @@ const visuals: Record<ComponentSlug, string> = {
   // A surface: M3's fixed tab row, which <m-tabs> has no attribute for.
   tabs: `<${SURFACES.tabs}></${SURFACES.tabs}>`,
   menu: `<${SURFACES.menu}></${SURFACES.menu}>`,
-  'app-bar': m('top-app-bar', { headline: 'My library', 'no-scroll': true },
+  'app-bar': m('app-bar', { headline: 'My library', 'no-scroll': true },
     m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })),
   // A surface: <m-toolbar>'s item hosts take a tabindex, which a card's link must not hold.
   toolbar: `<${SURFACES.toolbar}></${SURFACES.toolbar}>`,
@@ -152,17 +152,11 @@ export function catalogVisual(slug: ComponentSlug): string {
 }
 
 /** An overview card: a real <m-card>, the live visual as its media, the text as its content. */
-/** A card's actions: links to the component's pages (Playground, Develop, Accessibility), as material's small buttons. */
-export type CardTab = { label: string; href: string; icon?: string };
-export function catalogCard(slug: ComponentSlug, href: string, deprecated: boolean, tabs: readonly CardTab[] = []): string {
+export function catalogCard(slug: ComponentSlug, href: string, deprecated: boolean): string {
   const { name, summary } = components[slug];
   const status = deprecated ? '<span class="catalog-status"><m-badge variant="small" label="Deprecated" color="secondary" aria-hidden="true"></m-badge> Deprecated</span>' : '';
-  // The card itself is not a link (its stage stays live to try): the title and the actions are.
-  const actions = tabs.length ? `<div class="component-card__actions">${tabs.map(({ label, href: to, icon }) => icon
-    // Develop and Accessibility: standard icon buttons, named and titled by their tab.
-    ? `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="${escape(to)}" aria-label="${escape(`${name}: ${label}`)}" title="${escape(label)}"><span class="mtrl-icon-button__icon">${icon}</span></a>`
-    : `<a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${escape(to)}" aria-label="${escape(`${name}: ${label}`)}"><span class="mtrl-button__text">${escape(label)}</span></a>`).join('')}</div>` : '';
-  const body = `<div class="component-card__body"><h3><a href="${escape(href)}">${escape(name)}</a></h3><p>${escape(summary)}</p>${status}${actions}</div>`;
+  // Its stage stays live to try; the whole part under it is the link (the owner, 2026-11-30).
+  const body = `<div class="component-card__body"><h3><a href="${escape(href)}">${escape(name)}</a></h3><p>${escape(summary)}</p>${status}</div>`;
   // Rendering the card renders the elements in its scene. A demo app bar's headline is not
   // the page's title, so it is not a heading (src/client/catalog/app-bar.ts, once upgraded).
   return renderElement('m-card', { variant: 'filled', class: 'component-card' }, `${catalogVisuals[slug].replace('<div class="', '<div slot="media" class="')}${body}`, renderStyles)

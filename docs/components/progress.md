@@ -4,7 +4,7 @@ updated: 2026-09-30
 status: published
 ---
 
-# Progress
+# Progress indicators
 
 A progress indicator shows how far a process has come, such as an upload, or that one is
 running when its length is unknown. It is **linear** or **circular**, **determinate** or
@@ -64,8 +64,7 @@ progress:
 ```
 
 `buffer` draws how much is ready ahead of a linear value, as for streaming media. `showLabel`
-shows the percentage beside the indicator, and `labelFormatter` writes it differently. Recipes
-such as an upload with progress are planned for [Showcase](/showcase/).
+shows the percentage beside the indicator, and `labelFormatter` writes it differently.
 
 ## API
 
@@ -124,13 +123,7 @@ live state, and its attributes the first one.
 
 ## Accessibility
 
-- A `progressbar` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`; indeterminate, it
-  has no `aria-valuenow`. The canvas it draws on is hidden.
-- `ariaLabel` names it, `'Loading'` without one: say what is loading, such as "Loading news
-  article".
-- The stop indicator is needed unless the track has a 3:1 contrast with what is around it.
-- A linear indicator is mirrored in a right-to-left layout. Under `prefers-reduced-motion`
-  nothing moves: it draws a still frame.
+<!-- accessibility -->
 
 ## Styling
 

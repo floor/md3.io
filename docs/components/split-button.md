@@ -1,16 +1,16 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-11-30
 status: published
 ---
 
-# Split button
+# Split buttons
 
 A split button pairs one action with a button that opens more choices: Save, with "Save a
 copy" behind the chevron; Send, with "Schedule send". Use it when one action is the obvious
 default and the rest are variations of it; for unrelated choices use a
-[menu](/docs/components/menu/), for alternatives of equal weight a
-[button group](/docs/components/button-group/). See the
+[menu](menu.md), for alternatives of equal weight a
+[button group](button-group.md). See the
 [M3 split button guidelines](https://m3.material.io/components/split-button/overview).
 
 ## Usage
@@ -67,6 +67,7 @@ these tables are hand-written: keep them in line with the code, and add no prose
 | `icon` | `string` | `undefined` | Icon of the leading button, as an HTML string |
 | `variant` | `'filled' \| 'tonal' \| 'outlined' \| 'elevated'` | `'filled'` | Visual style, shared by both halves |
 | `size` | `'xs' \| 's' \| 'm' \| 'l' \| 'xl'` | `'s'` | Size of both halves |
+| `chevronAlignment` | `'optical' \| 'center'` | `'optical'` | Where the closed chevron sits in its half; `center` as in 3.16. `chevron-alignment` on the web component. From 3.17 |
 | `disabled` | `boolean` | `false` | Whether both halves are disabled |
 | `trailingLabel` | `string` | `'More options'` | Accessible name of the trailing button |
 | `ariaLabel` | `string` | `undefined` | Accessible name of the leading button, when its label is not enough |
@@ -112,15 +113,7 @@ The web component's `select` carries `{ value }`; its `click` is the leading but
 
 ## Accessibility
 
-- The two halves are a `group`, named by `groupLabel`; the leading button is named by its label
-  or `ariaLabel`.
-- The trailing button has `aria-haspopup` and `aria-expanded`. Its label should say how its
-  choices relate to the action: "More watch options" beside "Watch later".
-- `Tab` moves from the leading button to the trailing one; `Space` and `Enter` activate the
-  focused half. When the trailing button opens `items`, `Enter`, `Space` or `Down` focuses the
-  first item and `Up` focuses the last.
-- At `xs` and `s`, each half still offers a 48dp target. The component mirrors in right-to-left
-  layouts.
+<!-- accessibility -->
 
 ## Styling
 

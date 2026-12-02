@@ -2,7 +2,7 @@
 created: 2026-11-05
 updated: 2026-11-09
 status: published
-description: Material 3 and Expressive coverage, measured bundle sizes, browser and server support, release history, and alternatives for the web.
+description: Material 3 and Expressive coverage, measured bundle sizes, browser and server support, and release history.
 ---
 
 # Why material
@@ -10,85 +10,23 @@ description: Material 3 and Expressive coverage, measured bundle sizes, browser 
 `material` is an independent Material Design 3 component library for the web, with Expressive
 components, plain JavaScript factories, web components, and framework bindings. This guide
 sets out what it ships, what a page downloads, and the limits to check before choosing it.
-See [Getting started](getting-started.md) for installation.
+See [Installation](installation.md) for installation.
+
+- **Material 3 Expressive, today.** Google's latest Material Design, built for the web: the new
+  shapes, motion and components, in {{material.count}} components.
+- **One library, every stack.** Plain JavaScript factories, web components, and React, Vue, Svelte
+  and Solid components, with server rendering. In TypeScript.
+- **Small by design.** Tree-shakable, with zero runtime dependencies: a {{material.core}} KB core, then
+  each component adds from {{material.least}} KB gzip. [See every size](bundle-size.md)
 
 ## Material 3 and Expressive coverage
 
 Google describes [M3 Expressive as an evolution of Material 3](https://m3.material.io/blog/building-with-m3-expressive),
 with new and updated components, spring motion, and changes to shape, colour and typography.
 It does not replace every baseline component. `material` combines baseline components with
-Expressive controls and styling; the table below describes its shipped scope, rather than
-claiming that every option in the design guidelines is implemented.
-
-These are the library's **37 components**, grouped as in the [component catalogue](/components/).
-Each link opens the reference for that component's options and limitations.
-
-### Actions
-
-| Component | What ships |
-|-----------|------------|
-| [Button](button.md) | Filled, tonal, elevated, outlined and text; Expressive sizes and round or square shapes. |
-| [Icon button](icon-button.md) | Standard, filled, tonal and outlined; toggles, Expressive sizes, shapes and widths. |
-| [Button group](button-group.md) | Standard and connected groups, with selection and shape changes. |
-| [Split button](split-button.md) | A main action paired with a menu action. |
-| [FAB](fab.md) | Floating primary actions, size and colour variants. |
-| [Extended FAB](extended-fab.md) | A labelled floating action, with size variants and extension or collapse. |
-| [FAB menu](fab-menu.md) | Related actions opened from a FAB; rendered in the browser, not by the SSR renderer. |
-
-### Selection & input
-
-| Component | What ships |
-|-----------|------------|
-| [Checkbox](checkbox.md) | Selected, unselected, indeterminate and error states. |
-| [Switch](switch.md) | On/off state, optional icons and form participation. |
-| [Radio buttons](radios.md) | Mutually exclusive choices with keyboard navigation. |
-| [Chips](chips.md) | Assist, filter, input and suggestion chips. |
-| [Slider](slider.md) | Standard, centred and range sliders, discrete steps and Expressive sizes. |
-| [Text field](text-field.md) | Filled and outlined fields, multiline input, labels, affixes and validation. |
-| [Select](select.md) | A field with a menu of options. |
-| [Search](search.md) | A search bar and a docked or full-screen search view. |
-| [Date picker](datepicker.md) | Docked and modal pickers, typed input, full-screen and range selection. |
-| [Time picker](timepicker.md) | Clock dial or keyboard input in a modal. |
-
-### Navigation
-
-| Component | What ships |
-|-----------|------------|
-| [Navigation rail](navigation-rail.md) | Expressive collapsed and expanded rails. |
-| [Navigation bar](navigation-bar.md) | Destinations with labels below or beside icons, badges and hiding on scroll. |
-| [Navigation drawer](navigation-drawer.md) | Baseline standard and modal navigation drawers. |
-| [Tabs](tabs.md) | Primary and secondary tabs with keyboard navigation. |
-| [Menu](menu.md) | Baseline and Expressive vertical menus. |
-| [App bar](app-bar.md) | Small, centre-aligned, medium and large bars; medium and large compress on scroll. |
-| [Toolbar](toolbar.md) | Expressive docked and floating toolbars, horizontal or vertical layouts, colour variants and scroll behavior. |
-
-Google's [toolbar overview](https://m3.material.io/components/toolbars/overview) recommends the
-docked toolbar in place of the bottom app bar. Docked toolbars now support scroll collapse with
-`scrollBehavior: 'collapse'`. **Floating-toolbar collapse is not done yet:** floating toolbars
-can hide on scroll with `scrollBehavior: 'exit'`, but `'collapse'` has no effect on them; it does
-not turn a floating toolbar into a smaller control or FAB.
-
-### Containment
-
-| Component | What ships |
-|-----------|------------|
-| [Card](card.md) | Elevated, filled and outlined cards. |
-| [List](list.md) | Rows with leading and trailing content, supporting text and selection. |
-| [Carousel](carousel.md) | Multi-browse, uncontained, hero, centre-aligned hero and full-screen layouts. |
-| [Divider](divider.md) | Horizontal and vertical separators, including inset variants. |
-| [Dialog](dialog.md) | Modal decisions and short tasks, with focus management. |
-| [Bottom sheet](bottom-sheet.md) | Standard and modal sheets anchored to the bottom. |
-| [Side sheet](side-sheet.md) | Standard and modal sheets at the side. |
-
-### Communication
-
-| Component | What ships |
-|-----------|------------|
-| [Badge](badge.md) | A dot or a short count/status label. |
-| [Progress](progress.md) | Linear and circular, determinate and indeterminate, flat and Expressive wavy indicators. |
-| [Loading indicator](loading-indicator.md) | The Expressive morphing-shape indicator for short waits. |
-| [Snackbar](snackbar.md) | A brief message with an optional action. |
-| [Tooltip](tooltip.md) | Hover and focus descriptions, placement and timing; plain and rich colour variants. |
+Expressive controls and styling, without claiming every option of the design guidelines: the
+[component catalogue](/components/) has all {{material.count}} components, and each page its options,
+limits and known issues.
 
 The colour roles, shape tokens and motion are shared across these components. See
 [Theming](theming.md) for customisation and [Architecture](architecture.md) for how the same
@@ -104,8 +42,7 @@ package when this site is built, so it follows each release.
 
 {{material.sizes}}
 
-The full stylesheet is **about {{material.stylesheet}} kB gzip**, against a **63.75 kB** gzip
-[CI budget](https://github.com/floor/material/blob/v{{material.version}}/scripts/budgets.ts#L33).
+The full stylesheet is **about {{material.stylesheet}} kB gzip**.
 The [release changelog](https://github.com/floor/material/blob/v{{material.version}}/CHANGELOG.md)
 records the underlying package measurements.
 
@@ -120,7 +57,7 @@ production build too.
 ## Browser support
 
 The supported target is **current Chrome, Edge, Firefox and Safari**. The
-[library's browser support statement](https://github.com/floor/material/blob/v3.7.2/README.md#browser-support)
+[library's browser support statement](https://github.com/floor/material/blob/v3.16.17/README.md#browser-support)
 also names the ES2022 JavaScript floor and the platform features used by its elements.
 
 | Browser | Components, forms and overlays | CSS `linear()` spring motion |
@@ -143,7 +80,7 @@ than the current releases.
 
 There are **zero runtime dependencies**. React, Vue, Svelte and Solid are optional peer
 dependencies: the library uses the framework your app already has. The
-[published README](https://github.com/floor/material/blob/v3.7.2/README.md#react-vue-svelte-and-solid)
+[published README](https://github.com/floor/material/blob/v3.16.17/README.md#react-vue-svelte-and-solid)
 describes the shared implementation and binding contracts.
 
 | Way to use it | Entry | Guide |
@@ -158,10 +95,11 @@ describes the shared implementation and binding contracts.
 For SSR, `renderElement` from **`material/ssr`** emits **Declarative Shadow DOM**, and the
 framework bridges are `material/ssr/react`, `material/ssr/vue`, `material/ssr/svelte` and
 `material/ssr/solid`. They render the same element roots on the server and hydrate in the
-browser. **SSR targets Node and Bun; worker and edge runtimes are unsupported.** Plain factories
-need a browser DOM; use the server entry for server output.
+browser. SSR supports Node and Bun. Workers can use the renderer and all four bridges through the
+`workerd` and `worker` export conditions. See the [server rendering guide](server-rendering.md#runtimes)
+for runtime setup. Plain factories need a browser DOM. Use the server entry for server output.
 
-The [SSR contract](https://github.com/floor/material/blob/v3.7.2/README.md#server-rendering)
+The [SSR contract](https://github.com/floor/material/blob/v3.16.17/README.md#server-rendering)
 describes inline styles for a styled first paint and link mode for smaller HTML. Link mode can
 paint unstyled roots in WebKit until its stylesheets arrive. The FAB menu opts out of server
 rendering, and the React and Svelte bridges have limits around context and `Suspense`; check
@@ -169,11 +107,7 @@ the [server-rendering guide](server-rendering.md) before designing around those 
 
 ## Release history and reporting issues
 
-As of November 5, 2026, the latest published release is
-[3.7.2](https://github.com/floor/material/releases/tag/v3.7.2). Recent releases have been frequent:
-[3.7.0](https://github.com/floor/material/releases/tag/v3.7.0) was published on November 4, and
-[3.7.1](https://github.com/floor/material/releases/tag/v3.7.1) and 3.7.2 on November 5. That is an
-observed recent pace, not a promised release schedule or support response time.
+Releases are frequent; that is what has been seen, not a promised schedule or support response time.
 
 Read the [changelog](https://github.com/floor/material/blob/main/CHANGELOG.md) for changes and
 migration notes, and the [release history](https://github.com/floor/material/releases) to check
@@ -183,20 +117,3 @@ Report bugs or request features in the [issue tracker](https://github.com/floor/
 Include the package version, browser and framework, a small reproduction, and what you expected
 to happen. An independent project still needs evidence you can inspect: working examples,
 release notes and reproducible issue reports are more useful than a blanket completeness claim.
-
-## Other libraries, as of November 2026
-
-These projects make different tradeoffs. The links below lead to each project's own description;
-check its current component docs and maintenance status when deciding.
-
-| Library | Approach and scope |
-|---------|--------------------|
-| [material](https://github.com/floor/material) | Independent M3 and Expressive implementation with factories, web components and React, Vue, Svelte and Solid bindings; scope and limits are listed above. |
-| [@material/web](https://github.com/material-components/material-web) | Google's baseline M3 web components. It does not implement the M3 Expressive update; its [roadmap](https://github.com/material-components/material-web/blob/main/docs/roadmap.md) states that it is in maintenance mode with no new features or components planned. |
-| [material-esm/material](https://github.com/material-esm/material) | A community fork of Material Web; its README links an Expressive demo and component-specific documentation. It is a separate project from the `material` npm package documented here. |
-| [MDUI](https://www.mdui.org/) | A Material Design 3 library built with web components, with dynamic colour, dark mode and on-demand imports. |
-| [M3E](https://github.com/matraic/m3e) | An independent Material 3 Expressive web-component project, with web components and React bindings in its package list. |
-
-There is no bundle-size ranking here: different imports, styling strategies and measurement
-fixtures would make the figures incomparable. Try the components your app needs and compare
-accessibility, integration and production output in the same app.

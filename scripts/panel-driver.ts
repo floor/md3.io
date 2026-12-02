@@ -1,3 +1,4 @@
+import { resolveTheme, THEME_STYLES } from '../src/shared/theme-choice';
 // Drives the playground's configuration controls by name, whichever way a row is
 // rendered: material's elements (m-select, m-switch, m-text-field, m-button-group
 // with its hidden input) or the native inputs the panel keeps for the kinds it does
@@ -148,17 +149,39 @@ export function isDisabled(page: Page, name: string): Promise<boolean> {
 }
 
 /** Picks the preview's theme (the heading's select, material or native). */
+/** A color in the Baseline style: the site opens in Monochrome (2026-11-30), so the style is chosen too. */
 export async function chooseTheme(page: Page, label: string): Promise<void> {
+  await chooseStyle(page, 'Baseline');
   // The site header's Themes control: material's icon button and menu (one theme for
   // the whole site, preview and panel). The button toggles the menu: open it only if
   // its items are not showing, then pick.
-  const value = await page.locator('#theme-menu-template').evaluate((template, wanted) =>
+  const value = await page.locator('#color-menu-template').evaluate((template, wanted) =>
     [...(template as HTMLTemplateElement).content.querySelectorAll('m-menu-item')].find(item => item.textContent?.trim() === wanted)?.getAttribute('value') ?? '', label);
+  const wanted = await page.evaluate(value => {
+    const root = document.documentElement;
+    return { color: value.split(':')[1], style: root.dataset.themeStyle };
+  }, value);
+  const theme = resolveTheme(wanted).theme;
   await clickUntil(page, async () => {
     const item = page.getByRole('menuitem', { name: label, exact: true });
-    if (!await item.isVisible().catch(() => false)) await page.locator('#theme-picker').click();
+    if (!await item.isVisible().catch(() => false)) {
+      if (await page.locator('#color-picker').getAttribute('aria-expanded') !== 'true') await page.locator('#color-picker').click();
+    }
     await item.click();
-  }, () => page.evaluate(wanted => document.documentElement.dataset.siteTheme === wanted, value), `theme ${label}`);
+  }, () => page.evaluate(wanted => document.documentElement.dataset.siteTheme === wanted, theme), `theme ${label}`);
+}
+
+/** The header's Theme menu: a style, for the color in use. */
+export async function chooseStyle(page: Page, label: string): Promise<void> {
+  const style = THEME_STYLES.find(item => item.label === label)!.id;
+  if (await page.evaluate(() => document.documentElement.dataset.themeStyle) === style) return;
+  await clickUntil(page, async () => {
+    const item = page.getByRole('menuitem', { name: label, exact: true });
+    if (!await item.isVisible().catch(() => false)) {
+      if (await page.locator('#theme-picker').getAttribute('aria-expanded') !== 'true') await page.locator('#theme-picker').click();
+    }
+    await item.click();
+  }, () => page.evaluate(wanted => document.documentElement.dataset.themeStyle === wanted, style), `style ${label}`);
 }
 
 /**

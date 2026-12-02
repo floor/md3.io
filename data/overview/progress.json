@@ -23,7 +23,6 @@
       },
       "value": 60,
       "shape": "wavy",
-      "thickness": "thick",
       "ariaLabel": "Uploading 3 photos"
     }
   },
@@ -83,6 +82,7 @@
       "text": "A flat or a wavy active indicator.",
       "layout": "stage",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "flat",
@@ -134,9 +134,11 @@
       "text": "Thin (4px) or thick (8px).",
       "layout": "stage",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "thin",
+          "name": "Thin line",
           "content": {
             "template": "field",
             "thickness": "thin",
@@ -146,8 +148,31 @@
         },
         {
           "label": "thick",
+          "name": "Thick line",
           "content": {
             "template": "field",
+            "thickness": "thick",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "thin-circle",
+          "name": "Thin circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "thickness": "thin",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "thick-circle",
+          "name": "Thick circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
             "thickness": "thick",
             "value": 60,
             "ariaLabel": "Progress"
@@ -161,10 +186,11 @@
       "text": "A value from 0 to the maximum, or activity without a value.",
       "layout": "stage",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "determinate",
-          "name": "Determinate, at 60%",
+          "name": "Determinate line, at 60%",
           "content": {
             "template": "field",
             "value": 60,
@@ -173,9 +199,29 @@
         },
         {
           "label": "indeterminate",
-          "name": "Indeterminate",
+          "name": "Indeterminate line",
           "content": {
             "template": "field",
+            "indeterminate": true,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "determinate-circle",
+          "name": "Determinate circle, at 60%",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "indeterminate-circle",
+          "name": "Indeterminate circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
             "indeterminate": true,
             "ariaLabel": "Progress"
           }
@@ -188,10 +234,11 @@
       "text": "The value can be shown as a percentage beside the indicator.",
       "layout": "stage",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "off",
-          "name": "Without the percentage",
+          "name": "Line without the percentage",
           "content": {
             "template": "field",
             "value": 60,
@@ -200,9 +247,30 @@
         },
         {
           "label": "on",
-          "name": "With the percentage",
+          "name": "Line with the percentage",
           "content": {
             "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "showLabel": true
+          }
+        },
+        {
+          "label": "off-circle",
+          "name": "Circle without the percentage",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "on-circle",
+          "name": "Circle with the percentage",
+          "content": {
+            "template": "field",
+            "variant": "circular",
             "value": 60,
             "ariaLabel": "Progress",
             "showLabel": true

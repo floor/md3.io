@@ -6,6 +6,7 @@ import { closeSiteNavigation } from './site-navigation';
 import { preparePage, enterPage, leavePage, pageInitializations, updatingPageURL } from './page-lifecycle';
 import { currentAppearance } from './appearance';
 import { applyTheme } from './theme-sheets';
+import { frameworkBookmarkHref, frameworksPath, type FrameworkBookmarkGuide } from '../shared/framework-bookmarks';
 
 const shell = document.documentElement.dataset.navigationShell;
 const content = document.getElementById('content');
@@ -31,8 +32,10 @@ document.body.append(status);
 function eligible(url: URL) {
   // These HTML documents deliberately have a different shell and no site router.
   // Keep their native history entry rather than first committing an API intercept.
-  const frame = /^\/preview\//.test(url.pathname) || url.pathname === '/styles/frame/' || /^\/showcase\/[^/]+\/frame\//.test(url.pathname);
-  return !frame && url.origin === location.origin && /^https?:$/.test(url.protocol);
+  const frame = /^\/preview\//.test(url.pathname) || url.pathname === '/styles/frame/';
+  // The head resolves old bookmarks on the Frameworks index during a full load.
+  const frameworkBookmark = url.pathname === frameworksPath && url.hash && url.hash !== '#frameworks';
+  return !frame && !frameworkBookmark && url.origin === location.origin && /^https?:$/.test(url.protocol);
 }
 function excluded(link: Element | null | undefined) {
   return !!link?.closest('[data-full-load], [download], [target]');
@@ -40,7 +43,7 @@ function excluded(link: Element | null | undefined) {
 function closeShell() {
   closeSiteNavigation();
   for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) dialog.close();
-  document.querySelector<HTMLElement & { hide?(): void }>('.header__themes m-menu')?.hide?.();
+  for (const menu of document.querySelectorAll<HTMLElement & { hide?(): void }>('.header__themes m-menu')) menu.hide?.();
 }
 function move(node: Element, parent: Element, before: Node | null = null) {
   if (typeof parent.moveBefore === 'function') parent.moveBefore(node, before);
@@ -99,7 +102,7 @@ function swapBody(next: Document, keepHeader = false) {
   if (replacement && persistentDrawer && nextSignature !== signature) {
     // Another section: use the destination's server-rendered drawer, exactly as a direct
     // load does. Re-filling a live drawer with another section's items can leave its
-    // shadow list unrendered (blank Showcase drawer after Docs -> Showcase).
+    // shadow list unrendered (a blank drawer after Docs).
     const previous = persistentDrawer;
     persistentDrawer = replacement;
     if (previous.closest('#navigation-drawer-parking')) previous.remove();
@@ -166,7 +169,7 @@ function pageScripts(doc: Document, origin = location.origin) {
 }
 const pageStyles = (doc: Document) => [...doc.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')]
   .filter(link => new URL(link.getAttribute('href')!, location.origin).pathname.startsWith('/dist/css/'));
-const headSelector = 'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], script[type="application/ld+json"], [data-page-head]';
+const headSelector = 'meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][type="text/markdown"], script[type="application/ld+json"], [data-page-head]';
 function swapHead(next: Document, url: URL) {
   document.title = next.title;
   document.querySelectorAll(`head > :is(${headSelector})`).forEach(node => node.remove());
@@ -180,7 +183,7 @@ function swapHead(next: Document, url: URL) {
   let saved: string | null = null;
   try { saved = localStorage.getItem('md3-example-framework'); } catch { /* Optional storage. */ }
   // Documentation pages, Docs' and a component's Develop and Accessibility tabs, honour ?framework=.
-  const asked = /^\/(docs\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(url.pathname) ? url.searchParams.get('framework') : null;
+  const asked = /^\/(get-started\/[a-z-]+\/|develop\/|styles\/theming\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(url.pathname) && !/^\/develop\/(frameworks|factory|web-components)\//.test(url.pathname) ? url.searchParams.get('framework') : null;
   const frameworks = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
   const framework = asked && frameworks.includes(asked) ? asked : saved;
   if (framework && frameworks.includes(framework)) {
@@ -226,7 +229,51 @@ function nameTransitionContent() {
 function hashTarget(url: URL) {
   let id: string;
   try { id = decodeURIComponent(url.hash.slice(1)); } catch { id = url.hash.slice(1); }
-  return document.getElementById(id) ?? document.getElementById(`${document.documentElement.dataset.framework}-${id}`);
+  const target = document.getElementById(id) ?? document.getElementById(`${document.documentElement.dataset.framework}-${id}`);
+  return target?.classList.contains('doc-anchor-alias') ? target.parentElement : target;
+}
+// A same-document bookmark can also arrive after the index was swapped in.
+addEventListener('hashchange', () => {
+  if (location.pathname !== frameworksPath) return;
+  const data = document.getElementById('framework-bookmarks')?.textContent;
+  if (!data) return;
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('md3-example-framework'); } catch { /* Optional storage. */ }
+  const landing = frameworkBookmarkHref(new URL(location.href), JSON.parse(data) as FrameworkBookmarkGuide[], saved);
+  if (landing) location.replace(landing);
+});
+let landing: AbortController | undefined;
+/**
+ * Arrives on an anchor at once, and stays on it while the page draws: the figures above it take their size after it
+ * has landed (a picker's is all drawn on the client). Until the reader moves, or for a few seconds.
+ * A scroll that is not ours, on a page that did not change, is the reader's (Find in page, a screen reader).
+ */
+function land(target: HTMLElement) {
+  landing?.abort();
+  const { signal } = landing = new AbortController();
+  const stop = () => landing?.signal === signal && landing.abort();
+  // Each frame: a page can shrink and grow back between two, or grow under an anchor it was too short to reach.
+  let changed = true, left = 0, height = 0, place = 0;
+  const changes = new MutationObserver(() => { changed = true; });
+  changes.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  signal.addEventListener('abort', () => changes.disconnect());
+  const stay = () => {
+    if (signal.aborted) return;
+    if (!target.isConnected) { stop(); return; }
+    const { scrollHeight } = document.documentElement;
+    const top = target.getBoundingClientRect().top + scrollY;
+    if (!changed && scrollHeight === height && Math.abs(top - place) < 1 && Math.abs(scrollY - left) > 1) { stop(); return; }
+    target.scrollIntoView({ behavior: 'instant' });
+    changed = false; left = scrollY; height = scrollHeight; place = top;
+    requestAnimationFrame(stay);
+  };
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click', 'popstate']) addEventListener(type, stop, { passive: true, capture: true, signal });
+  setTimeout(stop, 8000);
+  // The browser's own scroll anchoring would move the page again, after it.
+  const { style } = document.documentElement;
+  style.overflowAnchor = 'none';
+  signal.addEventListener('abort', () => { style.overflowAnchor = ''; });
+  stay();
 }
 /** Where the component tabs stick: the scroll at which the hero has left and the bar meets its sticky top. */
 function stuckAt(): number {
@@ -246,7 +293,7 @@ function keepTabs(scrolled: number) {
   const tabs = content?.querySelector<HTMLElement>('.navigation-tabs');
   const hero = content?.querySelector<HTMLElement>('.component-hero');
   const title = content?.querySelector<HTMLElement>('h1');
-  if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.focus({ preventScroll: true }); }
+  if (title) { if (!title.hasAttribute('tabindex')) title.tabIndex = -1; title.dataset.landed = ''; title.focus({ preventScroll: true }); }
   if (!tabs || !hero) return;
   // A component's tabs after Overview go further (the owner: the playground 2026-11-26, Develop and
   // Accessibility 2026-11-27): the hero scrolls out of view and the tabs stick, so the tab's body has the
@@ -263,13 +310,23 @@ function keepTabs(scrolled: number) {
   status.textContent = document.title;
 }
 function restore(url: URL, position?: [number, number]) {
-  const target = content?.querySelector<HTMLElement>('h1') ?? content;
-  if (target) { if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.focus({ preventScroll: true }); }
+  // Tab goes on from where the page lands: its anchor, or its title (a component hands the focus on inside).
+  const anchor = !position && url.hash ? hashTarget(url) : null;
+  const target = (anchor?.localName.includes('-') ? null : anchor) ?? content?.querySelector<HTMLElement>('h1') ?? content;
+  if (target) {
+    // A control has its own place in the Tab order.
+    if (!target.hasAttribute('tabindex') && target.tabIndex < 0) {
+      target.tabIndex = -1;
+      if (target === anchor) target.dataset.landed = '';
+    }
+    if (/^H[1-6]$/.test(target.tagName)) target.dataset.landed = '';
+    target.focus({ preventScroll: true });
+  }
   // A new page starts where it lands, at once: the site's smooth scrolling (shell.css) is for
   // moving within a page, not for arriving on another.
   if (position) scrollTo({ left: position[0], top: position[1], behavior: 'instant' });
-  else if (url.hash) hashTarget(url)?.scrollIntoView({ behavior: 'instant' });
-  else scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  else if (anchor) land(anchor);
+  else if (!url.hash) scrollTo({ left: 0, top: 0, behavior: 'instant' });
   status.textContent = document.title;
 }
 /** Dynamic imports cannot be cancelled; stop waiting on them when a visit expires. */
@@ -318,7 +375,9 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
     // drawer stay live throughout. Only a closing modal drawer uses a view transition, to slide
     // out over the whole window while the page changes behind it.
     const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tabSwitch = sameComponentTabs(next);
+    // A same-page link is an ordinary page visit, including the first contents entry.
+    // Only a move to a different component tab keeps the hero and sticky bar in place.
+    const tabSwitch = new URL(renderedURL).pathname !== url.pathname && sameComponentTabs(next);
     const scrolled = scrollY;
     const modalClosing = !!document.querySelector<HTMLDialogElement>('#site-nav-dialog')?.open;
     const transitionEnabled = motion && modalClosing && !!document.startViewTransition;
@@ -416,11 +475,16 @@ function parsePage(html: string): Document {
   attach(page);
   return page;
 }
+// A reload, or a return, has its own scroll to go back to.
+if (location.hash && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'navigate') {
+  const anchor = hashTarget(new URL(location.href));
+  if (anchor) land(anchor);
+}
 if (shell && content && layout) {
   if (api) {
     api.addEventListener('navigate', event => {
       const url = new URL(event.destination.url);
-      if (!event.canIntercept || event.hashChange || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;
+      if (!event.canIntercept || event.hashChange && !!url.hash || event.downloadRequest !== null || event.formData || event.navigationType === 'reload' || !eligible(url) || excluded(event.sourceElement)) return;
       // Do not intercept replaceState/pushState used by framework chips and theme links.
       if (event.navigationType !== 'traverse' && !event.sourceElement) return;
       remember();
@@ -443,8 +507,7 @@ if (shell && content && layout) {
           history.pushState({ md3Navigation: fallbackKey }, '', url);
         }
         renderedURL = url.href;
-        const target = hashTarget(url);
-        if (target) { if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.focus({ preventScroll: true }); target.scrollIntoView(); }
+        restore(url);
         remember();
         return;
       }

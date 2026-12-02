@@ -1,7 +1,7 @@
 // The documentation's framework chips (document.eta): material's filter chip set, the same
-// picker as the playgrounds and the Showcase. The choice is :root[data-framework], which
+// picker as the playgrounds. The choice is :root[data-framework], which
 // the head script sets before paint (base.eta) and the page's CSS reads to show that
-// framework's examples, guide and steps; a chip saves it for the whole site.
+// framework's examples and steps; a chip saves it for the whole site.
 import 'material/elements/css/chips';
 import { defineChips } from 'material/elements';
 import { applyTheme } from './theme-sheets';
@@ -33,16 +33,4 @@ registerPage('docs-frameworks', (content, life) => {
     void applyTheme(document, theme, scopes);
   }));
 
-  // An old guide link's anchor (/docs/react/#events, redirected here with the hash kept)
-  // names the guide's own heading; on this page the headings are prefixed with the
-  // framework (react-events). Map it, once the markup exists, and go there.
-  if (location.pathname === '/docs/frameworks/' && location.hash.length > 1) {
-    const anchor = decodeURIComponent(location.hash.slice(1));
-    const framework = root.dataset.framework ?? 'vanilla';
-    const prefixed = content.querySelector<HTMLElement>(`#${CSS.escape(`${framework}-${anchor}`)}`);
-    if (!content.querySelector<HTMLElement>(`#${CSS.escape(anchor)}`) && prefixed) {
-      replacePageURL(`${location.pathname}${location.search}#${prefixed.id}`);
-      prefixed.scrollIntoView();
-    }
-  }
 });

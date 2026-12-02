@@ -98,7 +98,7 @@ export function frameworkLogo(id: string): string {
  * framework's logo, Factory for the vanilla entry (its id stays 'vanilla', so a choice
  * saved anywhere still applies). Six choices are past the five a segmented button takes,
  * and M3 points to chips beyond that (segmented-buttons guidelines, read 2026-11-18).
- * Shared by the component playgrounds and the Showcase pages; `available` says which
+ * Shared by the component playgrounds; `available` says which
  * frameworks a page offers (the others are disabled).
  */
 export function frameworkChips(available: (id: string) => boolean): string {
@@ -108,24 +108,12 @@ export function frameworkChips(available: (id: string) => boolean): string {
 }
 
 /**
- * The one framework chips row for every page type (component, documentation and
- * Showcase): the same markup, directly under the page's title and description.
+ * The one framework chips row for every page type (component and documentation): the same markup, directly under the page's title and description.
  * The row carries the material scope and takes the site theme as it is parsed.
  */
 export function frameworkChipsRow(available: (id: string) => boolean, extraClass = ''): string {
   return `<div class="framework-chips-row playground--material${extraClass ? ` ${extraClass}` : ''}"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>${frameworkChips(available)}</div>`;
 }
-
-/**
- * The Showcase source panels' Copy code: material's xs tonal button with the content_copy
- * symbol, as in the playground's heading, in a small material scope of its own (the
- * panel is not one) that takes the site theme as it is parsed and follows it after
- * (examples.ts). A copy confirms with material's snackbar.
- */
-export const showcaseCopyButton = (): string =>
-  `<span class="playground--material showcase-copy"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>`
-  + renderElement('m-button', { variant: 'tonal', size: 'xs', icon: readFileSync(resolve(root, 'icons/content_copy.svg'), 'utf8').trim(), class: 'preview-copy', 'data-copy': '' }, 'Copy code', renderStyles)
-  + '</span>';
 
 /** An icon's name as a select option reads it: calendarToday → calendar today, none → none. */
 const iconName = (value: string) => value.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
@@ -229,15 +217,6 @@ export function materialControl(control: Control, slug: string, initial: Record<
     ' control-row', `label-${control.key}`);
 }
 
-/**
- * Preview / Code on a Showcase example. The same `m-tabs` markup as the playground's
- * Preview / Code (styles/playground-material.css seats that row).
- */
-export function exampleViewTabs(view: 'preview' | 'code'): string {
-  return renderElement('m-tabs', { value: view, 'aria-label': 'Example view' },
-    declaration('tab', 'preview', 'Preview') + declaration('tab', 'code', 'Code'), renderStyles);
-}
-
 /** The panel's markup, piece by piece, for the component template to place. */
 export function materialPanel(component: ComponentDefinition, slug: string, themes: readonly string[], hasElement: boolean): { frameworks: string; tabs: string; appearance: string; scenario: string; sections: PanelSection[]; copy: string; codepen: string; settings: string; code: string } {
   // The framework picker above the heading: a single-select filter chip set.
@@ -262,6 +241,7 @@ export function materialPanel(component: ComponentDefinition, slug: string, them
   // site.ts): the heading keeps only the form's copy of them, for the state and the
   // generated code. playground.ts sets them from the site and on md3:appearance.
   const appearance = '<input type="hidden" name="theme" value="baseline" form="configuration" data-appearance="theme">'
+    + '<input type="hidden" name="contrast" value="standard" form="configuration" data-appearance="contrast">'
     + '<input type="hidden" name="mode" value="light" form="configuration" data-appearance="mode">';
   // Every page has the Scenario row, Default and Custom at least: with no Reset, its
   // Default is the way back to the starting options, also on the pages that have no

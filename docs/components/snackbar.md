@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-11-30
 status: published
 ---
 
@@ -8,7 +8,7 @@ status: published
 
 A snackbar tells people about something the app has done, at the bottom of the screen: a
 message archived, a photo saved. It doesn't take focus or ask for anything, and has one action
-at most, such as Undo. For a decision, use a [dialog](/docs/components/dialog/). See the
+at most, such as Undo. For a decision, use a [dialog](dialog.md). See the
 [M3 snackbar guidelines](https://m3.material.io/components/snackbar/overview).
 
 ## Usage
@@ -85,6 +85,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `action` | `string` | `undefined` | The action's label |
 | `dismissible` | `boolean` | `false` | A close button |
 | `closeLabel` | `string` | `'Dismiss'` | The close button's accessible name |
+| `compactClose` | `boolean` | `false` | A 40dp close button in place of the 48dp one; `compact-close` on the web component. From 3.17 |
 | `focusShortcut` | `string \| false` | `'F8'` | One non-character `KeyboardEvent.key` name (such as `'F6'`, `'F8'` or `'F9'`, with no modifiers held) that moves focus to the action button while on screen; `false`, `'off'`, `''` or a single-character string disables it (`<m-snackbar focus-shortcut>`) |
 | `duration` | `'short' \| 'long' \| 'indefinite' \| number` | `'indefinite'` with an action, else `'short'` | How long it stays: 4s, 10s, until closed, or milliseconds (`0` is indefinite) |
 | `position` | `'center' \| 'start' \| 'end'` | `'center'` | Where along the bottom edge |
@@ -128,21 +129,12 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 `reason` is `timeout`, `action`, `close-button`, `escape`, `api` or `queue` (replaced or
 cleared). The web component takes `focus-shortcut` (`focus-shortcut="F6"`,
 `focus-shortcut="false"`) and dispatches `open`, `action`, `focus` and `close`; its `close`
-carries `{ reason }`, and its `open` property is true from `show()` on, while it waits too.
+carries `{ reason }`. Its `open` property is true while it is on screen, not while it waits its
+turn.
 
 ## Accessibility
 
-- A `status` live region: its message is announced politely, and focus is not moved to it.
-- Pressing `focusShortcut` (`F8` by default, with no modifiers held; stamped on the action
-  button as `aria-keyshortcuts`) moves focus to an actionable snackbar's action button, pauses
-  the auto-dismiss timer while focus stays inside (`focusin` / `focusout`), and restores focus
-  on `close()` to the element that had focus when the key was pressed. On macOS the platform
-  may require the Fn key: press `Fn+F8` unless function keys are set as standard keys.
-- `Escape` closes it while focus is inside it. If focus was inside when it closed, it goes back
-  where it came from.
-- Its countdown pauses while the pointer is over it or focus is inside it. With an action, it
-  stays until it is used or dismissed.
-- The close button is named by `closeLabel`.
+<!-- accessibility -->
 
 ## Styling
 

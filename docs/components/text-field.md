@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: published
 ---
 
-# Text field
+# Text fields
 
 A text field lets people enter free-form text: a name, an email address, a password, a
 paragraph. Use one whenever the answer can't be picked from a list. It wraps a native
@@ -76,9 +76,6 @@ text-field:
   leadingIcon: labelIcon
 ```
 
-A password field with a reveal button, and validating an email as it is left, are planned for
-[Showcase](/showcase/).
-
 ## API
 
 <!-- API: generated from mtrl's types and <m-text-field>'s spec in a later step. Until then these
@@ -92,6 +89,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `variant` | `'filled' \| 'outlined'` | `'filled'` | Container style |
 | `density` | `'default' \| 'compact'` | `'default'` | Field height: 56dp, or 40dp when compact (step `-4` on the `--mtrl-density` scale; type and 24dp icons stay unchanged) |
 | `label` | `string` | `undefined` | The floating label |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
 | `name` | `string` | `undefined` | The input's `name`, for forms |
 | `value` | `string` | `''` | Initial value |
 | `placeholder` | `string` | `' '` | Placeholder text; a single space when omitted, so the CSS can tell an empty field |
@@ -180,18 +178,7 @@ Autofill fires no keystrokes: it is detected and emitted as `input` with
 
 ## Accessibility
 
-- The label is a `<label for>` pointing at the input, so it names the field and a click on it
-  focuses the input.
-- `aria-describedby` names the supporting text and the counter while they are shown, merged
-  with ids you set yourself; `aria-invalid="true"` marks the error state.
-- `name`, `required`, `readonly`, `maxlength`, `pattern`, `autocomplete`, `inputmode` and
-  `enterkeyhint` reach the native input, so native validation, password managers and
-  virtual-keyboard hints work.
-- The default placeholder, a single space, is invisible and is not a label; a placeholder you
-  pass shows while the field is focused or has no label.
-- Icon HTML is inserted as it is: a clickable reveal or clear icon needs its own
-  `role="button"`, `tabindex` and `aria-label`.
-- The keyboard is the browser's: `Enter` submits the form, except in `multiline`.
+<!-- accessibility -->
 
 ## Styling
 

@@ -4,7 +4,7 @@ updated: 2026-11-19
 status: published
 ---
 
-# Date picker
+# Date pickers
 
 A date picker lets people select a date, or a range of dates. M3 has four forms: a
 **docked** calendar under its field, a **modal** dialog, a **modal date input** for typing,
@@ -169,16 +169,7 @@ the `Date`.
 
 ## Accessibility
 
-- The dialog forms are native modal dialogs: the page behind is inert, focus stays inside and
-  returns to the field on close. The docked calendar is a non-modal dialog that closes when
-  focus or a click leaves it.
-- A month is a `grid` with weekday column headers; each day is a button named by its full
-  date, the selection is `aria-selected` and today `aria-current="date"`. A live region
-  announces the month and year as they change; months swiped out of view are inert.
-- The calendar is one Tab stop: the arrows move by day and week, `Home` and `End` to the ends
-  of the week, `Page Up` and `Page Down` by month, and by year with `Shift`. `Enter` or
-  `Space` selects, `Escape` closes.
-- The docked field takes typing; in the dialog forms the field opens the calendar.
+<!-- accessibility -->
 
 ## Styling
 

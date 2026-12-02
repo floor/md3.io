@@ -17,6 +17,18 @@ export function surface(tag: string, styles: string[], create: () => ElementComp
   customElements.define(tag, defineElement({ name: tag, create, styles: ['catalog-surface', ...styles] }).element);
 }
 
+/**
+ * A figure's element: built from the options its code shows, which the server writes as its `config`. Its `scene` is
+ * what stands around it and is no option (the control that opens a menu, a phone's screen).
+ */
+export function figure(tag: string, styles: string[], create: (options: Record<string, unknown>, scene: Record<string, unknown>) => ElementComponent): void {
+  if (customElements.get(tag)) return;
+  customElements.define(tag, defineElement({
+    name: tag, styles: ['catalog-surface', ...styles], attributes: { config: { type: 'string', config: 'config' }, scene: { type: 'string', config: 'scene' } },
+    create: ({ config, scene }) => create(JSON.parse(String(config ?? '{}')) as Record<string, unknown>, JSON.parse(String(scene ?? '{}')) as Record<string, unknown>),
+  }).element);
+}
+
 /** A container the overlay's scaffolding stays in, off the page. */
 export const detached = () => document.createElement('div');
 

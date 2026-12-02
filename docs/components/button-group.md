@@ -4,7 +4,7 @@ updated: 2026-11-09
 status: published
 ---
 
-# Button group
+# Button groups
 
 A button group is a row, or a column, of buttons that belong together: a formatting toolbar, a
 set of views, a unit picker. **Standard** groups space their buttons apart, each its own
@@ -188,12 +188,7 @@ dispatches `action` with `{ value, index }`.
 
 ## Accessibility
 
-- The container has `role="group"` and an `aria-label`, `"Button group"` unless you name it.
-- In a selection group every button has `aria-pressed`, kept in step whether the selection
-  changed by a press or a method.
-- Name icon-only buttons with `ariaLabel`; nothing warns when one is missing.
-- `Tab` moves through the buttons, native `<button>`s that `Space` and `Enter` activate. The
-  group adds no arrow-key navigation.
+<!-- accessibility -->
 
 ## Styling
 
