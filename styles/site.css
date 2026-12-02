@@ -281,8 +281,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @media (width >= 840px) { .component-tab-page .component-frameworks { float: right; margin: 0 0 16px 24px; } }
 :is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(label),
 :is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(checkmark) { display: none; }
-/* Selected, the chip keeps its logo (material swaps it for the checkmark). */
-:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(leading-icon) { display: inline-flex !important; width: 18px !important; opacity: 1 !important; margin: 0 !important; }
+/* Selected, the chip keeps its logo (material swaps it for the checkmark, and since 3.17.0-next.8 also hides it). */
+:is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(leading-icon) { display: inline-flex !important; width: 18px !important; opacity: 1 !important; visibility: visible !important; margin: 0 !important; }
 :is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(action) { padding-inline: 11px; gap: 0; }
 /* Six icon chips fit any width: shown whole, not in a scroller that clips the last. */
 :is(.component-lede, .component-tab-page, .preview-heading) .framework-chips::part(container) { overflow: visible; }
