@@ -106,8 +106,11 @@ describe('internal routes, errors and images', () => {
     const size = async (path: string) => { const png = Buffer.from(await (await get(path)).arrayBuffer()); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
     expect(await size('/og-image.png')).toEqual([1200, 630]);
     expect(await size('/apple-touch-icon.png')).toEqual([180, 180]);
-    // One source: favicon.svg is the mark as scripts/brand-images.ts copied it. The header shows Home's icon.
-    expect(await (await get('/favicon.svg')).text()).toBe(readFileSync(join(import.meta.dir, '../assets/brand/mark.svg'), 'utf8'));
+    // One source: favicon.svg is the rail's Home icon as scripts/brand-images.ts drew it (the owner, 2026-12-02).
+    const favicon = await (await get('/favicon.svg')).text();
+    const gemPath = readFileSync(join(import.meta.dir, '../icons/gem.svg'), 'utf8').match(/<path [^>]*\/>/)![0];
+    expect(favicon).toContain(gemPath);
+    expect(favicon).toMatch(/^<svg [^>]*fill="#49454f"[^>]*><title>material<\/title><style>@media \(prefers-color-scheme: dark\) \{ svg \{ fill: #cac4d0 \} \}<\/style><path [^>]*\/><\/svg>\n$/);
     const manifest = JSON.parse(readFileSync(join(import.meta.dir, '../dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
     const mark = manifest['/assets/brand/mark.svg']!;
     expect(mark).toMatch(/^\/dist\/brand\/mark\./);

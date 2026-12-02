@@ -114,7 +114,7 @@ const card = `<!doctype html><html><head><style>
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
-  writeFileSync(resolve(publicDir, 'favicon.svg'), favicon + '\n');
+  writeFileSync(resolve(publicDir, 'favicon.svg'), favicon.trim() + '\n');
   const [png16, png32] = [await renderMark(page, 16, 0, 'transparent', urlOf(gemIn('#49454f'))), await renderMark(page, 32, 0, 'transparent', urlOf(gemIn('#49454f')))];
   writeFileSync(resolve(publicDir, 'favicon.ico'), ico([{ size: 16, png: png16 }, { size: 32, png: png32 }]));
   writeFileSync(resolve(publicDir, 'apple-touch-icon.png'), await renderMark(page, 180, Math.round(180 * 0.12), '#0c0c10', urlOf(gemIn('#cac4d0'))));
