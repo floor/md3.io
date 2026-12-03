@@ -47,6 +47,16 @@
 .start-install { margin-bottom: 24px; }
 .start-install .hero__release { display: block; margin-bottom: 16px; }
 .start-wave { display: block; width: 120px; height: 12px; margin-top: 64px; fill: none; stroke: var(--mtrl-sys-color-primary); stroke-width: 2; }
+/* On a wide screen each section is the screen's height, its wave at the foot, and a topic card lands on the
+   section's top edge (the owner, 2026-12-03). */
+@media (width >= 900px) {
+  .start-section { box-sizing: border-box; min-height: 100dvh; align-items: stretch; }
+  .start-section__picture { align-self: start; }
+  .start-section__content { display: flex; flex-direction: column; }
+  .start-section__content > .start-wave { margin-top: auto; padding-top: 64px; box-sizing: content-box; }
+  /* 96px of the section's padding, the 24px index and the title's 16px margin. */
+  .start-section h2 { scroll-margin-top: 136px; }
+}
 @media (width < 900px) {
   .start-section { grid-template-columns: minmax(0, 1fr); padding: 48px 16px 16px; gap: 32px; }
   .start-section__picture { grid-column: 1; grid-row: 1; position: relative; top: auto; height: 320px; min-height: 0; }
