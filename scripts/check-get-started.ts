@@ -58,7 +58,7 @@ try {
       for (const link of await page.locator('.page-nav__link').all()) assert(await link.evaluate(node => node.querySelector('.page-nav__title')!.getBoundingClientRect().top >= node.querySelector('.page-nav__label')!.getBoundingClientRect().bottom - 1), 'pager title sits below its label');
       if (captures) await captureRegion(page, page.locator('.start-header'), `${width}-${theme}-${mode}-header`);
       for (const section of getStartedSections) {
-        const region = page.locator(`section[aria-labelledby="${section.id}"]`);
+        const region = page.locator(`section#${section.id}`);
         assert(await region.locator('.start-intro').evaluate(node => node.getBoundingClientRect().height <= parseFloat(getComputedStyle(node).lineHeight) * 2 + 1), `${width}: ${section.id} introduction fits two lines`);
         const picture = region.locator('.start-section__picture');
         const text = region.locator('.start-section__content');

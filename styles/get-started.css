@@ -40,22 +40,25 @@
 .start-section__picture { grid-column: 2; grid-row: 1; position: sticky; top: 96px; height: min(580px, calc(100dvh - 128px)); min-height: 320px; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-primary-container); }
 .start-section__mark { position: absolute; inset: 25%; display: grid; place-items: center; }
 .start-section__mark svg { width: 100%; height: 100%; fill: var(--mtrl-sys-color-on-primary-container); opacity: .9; }
-.start-index { color: var(--mtrl-sys-color-primary); font: 500 14px/24px monospace; }
-.start-section h2 { margin: 16px 0 24px; font-size: clamp(32px, 4vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -.02em; scroll-margin-top: 96px; }
+.start-section h2 { margin: 0 0 24px; font-size: clamp(32px, 4vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -.02em; }
 .start-intro { margin: 0 0 28px; font-size: 18px; line-height: 1.5; }
 .start-section .start-cards { grid-template-columns: minmax(0, 1fr); }
 .start-install { margin-bottom: 24px; }
 .start-install .hero__release { display: block; margin-bottom: 16px; }
-.start-wave { display: block; width: 120px; height: 12px; margin-top: 64px; fill: none; stroke: var(--mtrl-sys-color-primary); stroke-width: 2; }
-/* On a wide screen each section is the screen's height, its wave at the foot, and a topic card lands on the
-   section's top edge (the owner, 2026-12-03). */
+.start-wave { display: block; align-self: center; margin-inline: auto; width: 120px; height: 12px; margin-top: 64px; fill: none; stroke: var(--mtrl-sys-color-inverse-primary); stroke-width: 2; }
+/* On a wide screen the page follows m3.material.io/get-started as the owner's captures of it show
+   (2026-12-03): the header and each section the screen's height, the header's words in its middle, each
+   section's text centred in the left half with its wave at the foot, its picture the right half's full
+   height. */
 @media (width >= 900px) {
-  .start-section { box-sizing: border-box; min-height: 100dvh; align-items: stretch; }
-  .start-section__picture { align-self: start; }
-  .start-section__content { display: flex; flex-direction: column; }
-  .start-section__content > .start-wave { margin-top: auto; padding-top: 64px; box-sizing: content-box; }
-  /* 96px of the section's padding, the 24px index and the title's 16px margin. */
-  .start-section h2 { scroll-margin-top: 136px; }
+  .start-header { display: flex; min-height: calc(100dvh - 16px); }
+  .start-header__body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .start-section { box-sizing: border-box; min-height: 100dvh; align-items: stretch; gap: 8px; padding: 8px 0 0; }
+  .start-section__picture { align-self: start; top: 8px; height: calc(100dvh - 16px); min-height: 0; }
+  .start-section__content { display: flex; flex-direction: column; padding: 32px clamp(32px, 6vw, 88px) 32px; }
+  .start-section__content > :first-child { margin-top: auto; }
+  .start-section__content > .start-cards { margin-bottom: auto; }
+  .start-section__content > .start-wave { align-self: center; margin-top: 64px; }
 }
 @media (width < 900px) {
   .start-section { grid-template-columns: minmax(0, 1fr); padding: 48px 16px 16px; gap: 32px; }
