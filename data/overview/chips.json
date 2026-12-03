@@ -205,6 +205,85 @@
       ]
     },
     {
+      "key": "icons",
+      "title": "Icons",
+      "text": "A leading icon names an action; a trailing icon opens more choices; an avatar stands for a person on an input chip.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "leading",
+          "name": "Leading icon",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Actions",
+            "chips": [
+              {
+                "label": "Directions",
+                "value": "directions",
+                "type": "assist",
+                "leadingIcon": "nearMe"
+              },
+              {
+                "label": "Book a table",
+                "value": "book-a-table",
+                "type": "assist",
+                "leadingIcon": "restaurant"
+              }
+            ]
+          }
+        },
+        {
+          "label": "trailing",
+          "name": "Trailing icon",
+          "content": {
+            "template": "field",
+            "ariaLabel": "Filters",
+            "multiSelect": true,
+            "chips": [
+              {
+                "label": "Price",
+                "value": "price",
+                "type": "filter",
+                "trailingIcon": "expandMore"
+              },
+              {
+                "label": "Distance",
+                "value": "distance",
+                "type": "filter",
+                "trailingIcon": "expandMore"
+              }
+            ]
+          }
+        },
+        {
+          "label": "avatar",
+          "name": "Avatar",
+          "content": {
+            "template": "field",
+            "ariaLabel": "People",
+            "chips": [
+              {
+                "label": "Ada Vale",
+                "value": "ada-vale",
+                "type": "input",
+                "avatar": "accountCircle",
+                "removeLabel": "Remove Ada Vale"
+              },
+              {
+                "label": "Sam Holt",
+                "value": "sam-holt",
+                "type": "input",
+                "avatar": "accountCircle",
+                "removeLabel": "Remove Sam Holt"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "key": "elevated",
       "title": "Elevation",
       "text": "Flat, with an outline; or elevated, where the chip sits over an image or a busy surface.",

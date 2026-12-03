@@ -264,7 +264,7 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[] };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
-  [key, /icon(AtMin)?$/i.test(key) && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown)
+  [key, (/icon(AtMin)?$/i.test(key) || key === 'avatar') && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown)
     : key === 'content' && options.type === 'icon' ? symbols[value as keyof typeof symbols] : value && typeof value === 'object' ? withIcons(value as Record<string, unknown>) : value]));
 /** The code's icon constants (`editIcon`), as their markup. */
 const iconConstants = new Map(Object.values(symbols).map(svg => [`${(symbolFile(svg) ?? '').replace(/[-_]([a-z0-9])/g, (_, c: string) => c.toUpperCase())}Icon`, svg]));
