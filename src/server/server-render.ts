@@ -36,7 +36,7 @@ export function serverRender(markup: string): string {
     // material draws the elements inside too: one whose drawing is not its first state waits for the script, with
     // what holds it.
     const inside = [...markup.slice(start, close[0]).matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
-    if (inside.some(name => !RENDERED.has(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab)$/.test(name))) continue;
+    if (inside.some(name => !RENDERED.has(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
     try {
       const drawn = renderElement(tag, attributesOf(attributes), markup.slice(start, close[0]), renderStyles);
       out += markup.slice(at, match.index) + drawn;
