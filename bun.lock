@@ -9,7 +9,7 @@
         "eta": "4.5.1",
         "highlight.js": "11.11.1",
         "marked": "17.0.2",
-        "material": "3.17.0-next.8",
+        "material": "3.17.0-next.9",
         "minisearch": "^7.2.0",
         "vlist": "3.3.4",
       },
@@ -240,7 +240,7 @@
 
     "marked": ["marked@17.0.2", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-s5HZGFQea7Huv5zZcAGhJLT3qLpAfnY7v7GWkICUr0+Wd5TFEtdlRR2XUL5Gg+RH7u2Df595ifrxR03mBaw7gA=="],
 
-    "material": ["material@3.17.0-next.8", "", { "peerDependencies": { "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-+sIed6xCGnQew94ol2sc9vVC68gHJXhj+yOk857cKb7oulFWt26zh+xDt0J5P4kpuoSjPg0Q8tLXQAPSnbh/Ag=="],
+    "material": ["material@3.17.0-next.9", "", { "peerDependencies": { "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-J101gfuDfXZC6QNh3ZF0xkRhOiB+nJa81h/G7zWJhyob5wfnXY9ab5fHo36HOQYl+wfpxXg/Q7G5YDhIIEbXdA=="],
 
     "material-addons": ["material-addons@3.2.0", "", { "peerDependencies": { "material": "^3.15.1", "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-5zcWiFNny8JPSqovwmCcw2HKJ+ms/Sj3IA1++DN7Pa+TaOwgpEu9lvd/KA7VO75JyvxxoG3yY5MSQUP0WnBbuw=="],
 
