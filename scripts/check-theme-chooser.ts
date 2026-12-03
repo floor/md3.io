@@ -86,7 +86,7 @@ try {
   assert.equal(await menu.locator('m-menu-item[value^="group-"]').count(), 1, 'Contrast is the only submenu');
   const arrows = await menu.locator('[data-id="group-contrast"]').evaluateAll(items => items.map(item => { const after = getComputedStyle(item, '::after'); return { right: after.right, height: after.height, row: item.getBoundingClientRect().height, width: item.getBoundingClientRect().width, left: parseFloat(after.left) }; }));
   assert.equal(arrows.length, 1);
-  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert(arrow.row >= 48); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
+  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert.equal(arrow.row, 44, 'the compact two-line Contrast row: 4 + 20 + 16 + 4 (the owner chose the compact menu, 2026-12-03)'); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
   assert.equal(await menu.locator('m-menu-item[value="style:rainbow"]').getAttribute('disabled'), '');
   assert.equal(await menu.locator('m-menu-item[value="style:fruit-salad"]').getAttribute('disabled'), '');
   assert.equal(await menu.locator('m-menu-item[value="group-contrast"]').getAttribute('supporting-text'), 'Standard');

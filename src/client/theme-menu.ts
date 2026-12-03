@@ -1,9 +1,14 @@
 // Native Color and Style menus; Contrast is the Style menu’s only submenu.
 import 'material/elements/css/menu';
 import 'material/elements/css/icon-button';
-import { defineIconButton, defineMenu } from 'material/elements';
+import menuCss from 'material/elements/css/menu.css' with { type: 'text' };
+import { defineIconButton, defineMenu, registerStyles } from 'material/elements';
 import { THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, resolveTheme, isMoreColor } from '../shared/theme-choice';
 import type { Appearance } from './appearance';
+// Until material 3.17.0 (floor/material#816, FLO-1942): a dense item's second line at body-small, as the
+// owner asked twice (2026-12-03). The menu's own sheet, registered again through material's registerStyles
+// with this one rule, before any menu is made; remove it with the bump.
+registerStyles({ menu: `${menuCss}\n.mtrl-menu--dense .mtrl-menu__item-supporting{font-size:12px;line-height:16px;letter-spacing:.4px}` });
 defineIconButton(); defineMenu();
 type MenuHost = HTMLElement & { show(): void; hide(): void };
 type Picker = 'color' | 'theme';
