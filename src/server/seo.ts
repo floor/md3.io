@@ -89,7 +89,9 @@ const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.
  * that /?q= opens; elsewhere the trail Home → section → page. `name` is the page's own
  * name, its title without the site suffix.
  */
-export function structuredData(path: string, name: string, description: string, section: string): object[] {
+/** A guide's dates, from its front matter, for its TechArticle. */
+export type ArticleDates = { created?: string; updated?: string };
+export function structuredData(path: string, name: string, description: string, section: string, article?: ArticleDates): object[] {
   if (path === '/') return [
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'material', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web',
@@ -109,9 +111,20 @@ export function structuredData(path: string, name: string, description: string, 
       ...['/develop/factory/', '/develop/web-components/'].includes(path) ? [{ name: 'Architecture', path: '/develop/architecture/' }] : [],
       ...path === sectionPath ? [] : [{ name, path }]]
     : [{ name: 'Home', path: '/' }, { name, path }];
-  return [{
+  const breadcrumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: trail.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: SITE + item.path })),
+  };
+  if (!article) return [breadcrumbs];
+  // A guide is a TechArticle about Material Design 3 Expressive, and about its framework on a framework guide.
+  const framework = path !== frameworksPath && path.startsWith(frameworksPath) ? name : null;
+  const date = (value?: string) => value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
+  return [breadcrumbs, {
+    '@context': 'https://schema.org', '@type': 'TechArticle', headline: framework ? `${framework} components for Material Design 3 Expressive` : name,
+    description, url: SITE + path, mainEntityOfPage: SITE + path, inLanguage: 'en',
+    datePublished: date(article.created), dateModified: date(article.updated ?? article.created), author, publisher: author,
+    about: [{ '@type': 'Thing', name: 'Material Design 3 Expressive' }, ...framework ? [{ '@type': 'Thing', name: framework }] : []],
+    isPartOf: { '@type': 'WebSite', name: 'md3.io', url: SITE },
   }];
 }
 /** JSON for a <script> element: `<` escaped, so no text in it can close the element. */
@@ -134,6 +147,9 @@ export function documentTitle(path: string, name: string): string {
   if (tab === 'develop') return `${component} API and examples – Material Design 3 | md3.io`;
   if (tab === 'accessibility') return `${component} accessibility – Material Design 3 | md3.io`;
   if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component | md3.io`;
-  if (/^\/docs\/(?:frameworks\/)?[a-z-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
+  // A framework guide ties its framework to Material Design 3 Expressive (the owner, 2026-12-03); the other
+  // guides, under /develop/, /styles/ and /get-started/, name Material Design 3 for the web.
+  if (/^\/develop\/frameworks\/[a-z]+\/$/.test(path)) return `${name} components for Material Design 3 Expressive | md3.io`;
+  if (/^\/(?:develop|styles|get-started)\/[a-z0-9-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
   return `${name} | md3.io`;
 }

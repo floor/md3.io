@@ -3,6 +3,7 @@ created: 2026-09-30
 updated: 2026-09-30
 status: published
 lead: Imports, rendering and events in Svelte.
+description: Material Design 3 Expressive components for Svelte 5: props, events, binding, snippets and SvelteKit server rendering, from the material library.
 ---
 
 # Svelte

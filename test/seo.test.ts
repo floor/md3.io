@@ -73,7 +73,8 @@ describe('structured data', () => {
     expect(site).toMatchObject({ '@type': 'WebSite', url: 'https://md3.io', potentialAction: { '@type': 'SearchAction', target: 'https://md3.io/?q={search_term_string}' } });
   });
   test('every other page has its trail: Home, its section, the page', async () => {
-    const trail = async (path: string) => jsonLd(await (await get(path)).text()).map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
+    // A guide also has its TechArticle (test/guide-seo.test.ts); the trail is its BreadcrumbList.
+    const trail = async (path: string) => jsonLd(await (await get(path)).text()).filter(data => data['@type'] === 'BreadcrumbList').map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
     expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
     expect(await trail('/styles/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Theming https://md3.io/styles/theming/']]]);
     expect(await trail('/components/switch/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Switch https://md3.io/components/switch/']]]);

@@ -3,6 +3,7 @@ created: 2026-09-30
 updated: 2026-09-30
 status: published
 lead: Imports, rendering and events in Vue.
+description: Material Design 3 Expressive components for Vue 3.3 or later: props, events, v-model, slots, template refs and Nuxt server rendering, from the material library.
 ---
 
 # Vue

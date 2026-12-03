@@ -40,7 +40,7 @@ import { CORNER_MAX } from './src/shared/theme-state';
 import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from './src/shared/m3-shape';
 import { SHAPE_LABELS, SHAPE_NAMES, shapePath } from './src/shared/shape-library';
 import { readFileSync, existsSync } from 'node:fs';
-import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle } from './src/server/seo';
+import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, type ArticleDates } from './src/server/seo';
 
 /** The home hero's install block, with material's chips to choose the release. */
 const homeInstall = (): string =>
@@ -192,7 +192,7 @@ function page(path: string, title: string, description: string, template: string
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
   const css: StylesheetBundle = template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
-  const jsonLd = status === 200 ? structuredData(path, pageName, description, section).map(jsonForScript) : [];
+  const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
   return html(eta.render('base', {
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
@@ -610,7 +610,7 @@ export async function handleRequest(request: Request): Promise<Response> {
     // title and status are a small header's (the owner, 2026-12-03).
     const heading = (startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/ : /<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<div class="meta">[\s\S]*?<\/div>)?/).exec(document.html)?.[0];
     const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], lead: startLines[slug] ? undefined : documentMeta(slug).lead, frameworkParent: frameworkPage ? frameworksPath : null });
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], lead: startLines[slug] ? undefined : documentMeta(slug).lead, article: { created: documentMeta(slug).created, updated: documentMeta(slug).updated }, frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
     response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
