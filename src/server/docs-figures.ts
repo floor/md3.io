@@ -9,7 +9,18 @@ import { frameworkLogo, renderStyles } from './playground-panel';
 import { escapeHTML, highlightCode } from './content';
 
 export interface LayerCard { name: string; text: string; paths: string[] }
-export interface DocsFigure { kind: 'card-flow'; label: string; flow: LayerCard[]; aside: LayerCard }
+export interface DocsFigure { kind: 'card-flow' | 'stack'; label: string; flow: LayerCard[]; aside: LayerCard }
+/**
+ * A layer diagram drawn in the page's own tokens (the owner, 2026-12-02: a diagram, not a playground):
+ * the flow runs from its core down, its aside runs beside every layer, and it follows the theme
+ * and the mode. The list keeps the reading order, first layer first; no script, no extra stylesheet.
+ */
+function stackFigure(spec: DocsFigure): string {
+  const paths = (card: LayerCard) => `<span class="layer-stack__paths">${card.paths.map(path => `<code>${escapeHTML(path)}</code>`).join('')}</span>`;
+  const layer = (card: LayerCard, i: number) => `<li class="layer-stack__layer" data-level="${i}"><span class="layer-stack__name">${escapeHTML(card.name)}</span><span class="layer-stack__text">${escapeHTML(card.text)}</span>${paths(card)}</li>`;
+  return `<figure class="layer-stack" aria-label="${escapeHTML(spec.label)}"><ol class="layer-stack__flow">${spec.flow.map(layer).join('')}</ol>`
+    + `<div class="layer-stack__aside"><span class="layer-stack__name">${escapeHTML(spec.aside.name)}</span><span class="layer-stack__text">${escapeHTML(spec.aside.text)}</span>${paths(spec.aside)}</div></figure>`;
+}
 const root = resolve(import.meta.dir, '../..');
 const diagramCss = `.docs-flow { display: grid; gap: 8px; }
 .docs-flow > span { text-align: center; color: var(--mtrl-sys-color-on-surface-variant); }
@@ -101,6 +112,7 @@ export function withDocsFigures(slug: string, html: string): { html: string; has
   const rendered = html.replace(/<!-- figure: ([a-z0-9-]+) -->/g, (_, name: string) => {
     const spec = figures[name];
     if (!spec) throw new Error(`Unknown Docs figure ${slug}/${name}`);
+    if (spec.kind === 'stack') return stackFigure(spec);
     hasFigures = true;
     const code = docsFigureCode(spec);
     return `<figure class="docs-figure" data-doc-figure="${escapeHTML(name)}">${renderPlaygrounds({ id: `docs-${slug}-${name}`, slug: 'card', frameworks: FRAMEWORKS.map(f => ({ ...f, logo: frameworkLogo(f.id) })), values: [{ key: name, name: spec.label, figure: markup(spec, 'ssr'), codes: FRAMEWORKS.map(f => ({ framework: f.id, html: highlightCode(code[f.id], f.language) })) }] })}</figure>`;
