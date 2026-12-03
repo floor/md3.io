@@ -493,24 +493,23 @@
    command below, on :root[data-package-manager] before paint (base.eta); npm without it. */
 .doc-install { margin: 16px 0 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-code); overflow: hidden; }
 .doc-install__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
-.doc-install__switch { display: flex; flex-wrap: wrap; gap: 2px; }
-.doc-install__option, .doc-install__copy { min-width: var(--site-target-size); min-height: var(--site-target-size); border: 0; border-radius: 6px; padding: 4px 10px; background: transparent; color: var(--text-dim); font-family: var(--font-mono); font-size: var(--fs-2xs); cursor: pointer; }
-.doc-install__option:hover, .doc-install__copy:hover { color: var(--text); }
-.doc-install__option:focus-visible, .doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
-.doc-install__copy { font-family: inherit; }
+.doc-install__copy { min-width: var(--site-target-size); min-height: var(--site-target-size); border: 0; border-radius: 6px; padding: 4px 10px; background: transparent; color: var(--text-dim); font-family: inherit; font-size: var(--fs-2xs); cursor: pointer; }
+.doc-install__copy:hover { color: var(--text); }
+.doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 /* With a mouse the row is dense (the owner, 2026-11-29); touch keeps the 48px target. */
-@media (hover: hover) and (pointer: fine) { .doc-install__option, .doc-install__copy { min-height: 24px; padding-block: 0; } }
+@media (hover: hover) and (pointer: fine) { .doc-install__copy { min-height: 24px; padding-block: 0; } }
+/* One button group per package manager (content.ts, renderInstall): only the reader's shows. */
+:root:not([data-package-manager]) .doc-install__switch:not([data-package-manager="npm"]),
+:root[data-package-manager="bun"] .doc-install__switch:not([data-package-manager="bun"]),
+:root[data-package-manager="npm"] .doc-install__switch:not([data-package-manager="npm"]),
+:root[data-package-manager="pnpm"] .doc-install__switch:not([data-package-manager="pnpm"]),
+:root[data-package-manager="yarn"] .doc-install__switch:not([data-package-manager="yarn"]) { display: none; }
 .doc-install__release:not(.doc-install__release--default),
 :root[data-release="latest"] .doc-install__release[data-release="next"],
 :root[data-release="next"] .doc-install__release[data-release="latest"] { display: none; }
 :root[data-release="latest"] .doc-install__release[data-release="latest"],
 :root[data-release="next"] .doc-install__release[data-release="next"] { display: block; }
 pre.doc-install__command { display: none; margin: 0; padding: 14px 18px; border: 0; border-radius: 0; background: transparent; }
-.doc-install__option[data-package-manager="npm"],
-:root[data-package-manager="bun"] .doc-install__option[data-package-manager="bun"],
-:root[data-package-manager="pnpm"] .doc-install__option[data-package-manager="pnpm"],
-:root[data-package-manager="yarn"] .doc-install__option[data-package-manager="yarn"] { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 14%, transparent); color: var(--text); }
-:root[data-package-manager]:not([data-package-manager="npm"]) .doc-install__option[data-package-manager="npm"] { background: transparent; color: var(--text-dim); }
 pre.doc-install__command[data-package-manager="npm"],
 :root[data-package-manager="bun"] pre.doc-install__command[data-package-manager="bun"],
 :root[data-package-manager="pnpm"] pre.doc-install__command[data-package-manager="pnpm"],

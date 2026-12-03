@@ -85,7 +85,8 @@ try {
       }
       await page.emulateMedia({ reducedMotion: 'reduce' });
       assert.equal(await page.locator('.start-section__picture').first().evaluate(node => getComputedStyle(node).position), 'relative', 'reduced motion removes sticky picture changes');
-      await page.locator('.doc-install__option[data-package-manager="pnpm"]').click();
+      await page.locator('m-button-group.doc-install__switch:visible').first().getByRole('button', { name: 'pnpm', exact: true }).click();
+      assert.equal(await page.locator('m-button-group.doc-install__switch:visible').first().getAttribute('data-package-manager'), 'pnpm', 'the pnpm group shows');
       await page.reload();
       assert.equal(await page.evaluate(() => document.documentElement.dataset.packageManager), 'pnpm', 'manager survives a visit');
       assert.equal(errors.length, 0, errors.join('\n'));

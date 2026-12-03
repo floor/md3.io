@@ -170,17 +170,21 @@ registerPage('site-content', (content, life) => {
     });
   }
 
-  // The package manager of the `install` blocks: one choice for every block, remembered.
-  const managerOptions = [...content.querySelectorAll<HTMLButtonElement>('.doc-install__option')];
-  function showManager(manager: string) {
-    root.dataset.packageManager = manager;
-    for (const option of managerOptions) option.setAttribute('aria-pressed', String(option.dataset.packageManager === manager));
-  }
-  if (managerOptions.length) showManager(root.dataset.packageManager ?? 'npm');
-  for (const option of managerOptions) {
-    life.events(option).addEventListener('click', () => {
-      showManager(option.dataset.packageManager!);
-      try { localStorage.setItem('md3-package-manager', option.dataset.packageManager!); } catch { /* Storage may be unavailable. */ }
+  // The package manager of the `install` blocks: one choice for every block, remembered. Each block
+  // has a group per manager (content.ts); a press shows that manager's group, and the pressed group
+  // goes back to its own manager, hidden.
+  const managerGroups = [...content.querySelectorAll<HTMLElement & { value: unknown }>('m-button-group.doc-install__switch')];
+  if (managerGroups.length) void Promise.all([import('material/elements/css/button'), import('material/elements/css/button-group'), import('material/elements')])
+    .then(([, , { defineButtonGroup }]) => { if (life.active) defineButtonGroup(); });
+  for (const group of managerGroups) {
+    life.events(group).addEventListener('change', event => {
+      const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? group.value;
+      const manager = String(Array.isArray(value) ? value[0] ?? '' : value ?? '');
+      const own = group.dataset.packageManager!;
+      if (!manager || manager === own) return;
+      root.dataset.packageManager = manager;
+      try { localStorage.setItem('md3-package-manager', manager); } catch { /* Storage may be unavailable. */ }
+      group.value = own;
     });
   }
 

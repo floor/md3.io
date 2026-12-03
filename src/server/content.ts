@@ -1,4 +1,6 @@
 import { RELEASES } from './releases';
+import { renderElement } from 'material/ssr';
+import { renderStyles } from './element-styles';
 import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookmarks';
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
@@ -129,14 +131,17 @@ export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
  */
 export function renderInstall(packages: string): string {
   const names = packages.split(/\s+/).filter(Boolean);
-  const options = PACKAGE_MANAGERS.map(({ id }) =>
-    `<button type="button" class="doc-install__option" data-package-manager="${id}" aria-pressed="${id === 'npm'}">${id}</button>`).join('');
+  // Material's connected button group, its buttons one width (the owner, 2026-12-03). One group per
+  // package manager, each with its own selected: the CSS shows the reader's before paint, as it shows
+  // their command, since a group's selection is drawn inside its shadow root.
+  const items = PACKAGE_MANAGERS.map(({ id }) => `<m-button-group-item value="${id}">${id}</m-button-group-item>`).join('');
+  const options = PACKAGE_MANAGERS.map(({ id }) => renderElement('m-button-group', { kind: 'connected', selection: 'single', required: true, size: 'xs', variant: 'tonal', value: id, 'aria-label': 'Package manager', class: 'doc-install__switch', 'data-package-manager': id }, items, renderStyles)).join('');
   const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
     `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
   const body = names.includes('material')
     ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === defaultRelease() ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
     : commands(names.join(' '));
-  return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switch" role="group" aria-label="Package manager">${options}</div>` +
+  return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switches">${options}</div>` +
     `<button type="button" class="doc-install__copy">Copy</button></div>${body}</div>\n`;
 }
 
