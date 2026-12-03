@@ -11,15 +11,18 @@ describe('named Docs figures',()=>{
   expect(layers.flow[3]!.paths).toEqual(['material/react','material/vue','material/svelte','material/solid']);
   expect(layers.aside).toEqual({name:'styles',text:'tokens, themes, one stylesheet per component',paths:['material/styles','material/themes']});
  });
- test('five real cards in a scaffold, three hidden arrows, six framework code renderings',()=>{
+ test('a layer stack drawn in the page tokens: four layers in order, the styles beside them, no playground',()=>{
   const {html,hasFigures}=withDocsFigures('architecture','<!-- figure: layers -->');
-  expect(hasFigures).toBe(true);
-  expect([...html.matchAll(/<m-scaffold /g)]).toHaveLength(1);
-  expect([...html.matchAll(/<m-card /g)]).toHaveLength(5);
-  expect([...html.matchAll(/<span aria-hidden="true">↓<\/span>/g)]).toHaveLength(3);
-  expect(html).toContain('shadowrootmode="open"');
-  for(const framework of FRAMEWORKS)expect(html).toContain(`data-framework="${framework.id}"`);
-  const codes=docsFigureCode(layers);
+  expect(hasFigures).toBe(false);
+  expect(html).toStartWith('<figure class="layer-stack" aria-label="material library layers"><ol class="layer-stack__flow">');
+  expect([...html.matchAll(/<li class="layer-stack__layer" data-level="(\d)"><span class="layer-stack__name">([^<]+)<\/span>/g)].map(m=>[m[1],m[2]])).toEqual([['0','core'],['1','factories'],['2','elements'],['3','adapters']]);
+  expect(html).toContain('<div class="layer-stack__aside"><span class="layer-stack__name">styles</span>');
+  for(const card of [...layers.flow,layers.aside])for(const path of card.paths)expect(html).toContain(`<code>${path}</code>`);
+  expect(html).toContain('&lt;m-button&gt;, &lt;m-menu&gt;, …');
+  for(const absent of ['<m-scaffold','<m-card','playground','<script'])expect(html).not.toContain(absent);
+ });
+ test('the card-flow kind still writes the layers as a scaffold of cards in every framework',()=>{
+  const codes=docsFigureCode({...layers,kind:'card-flow'});
   expect(codes.vanilla).toContain('createScaffold');expect(codes.vanilla).toContain('createCard');expect(codes.vanilla).not.toContain('innerHTML');
   expect(codes.html).toContain('<m-scaffold');expect(codes.html).toContain('<m-card');
   expect(codes.react).toContain('<Scaffold');expect(codes.react).toContain('<Card');
@@ -32,11 +35,11 @@ describe('named Docs figures',()=>{
    expect(codes[framework.id]).not.toContain('shadowrootmode');
   }
  });
- test('only a Docs page that holds a named figure loads its added assets',async()=>{
+ test('the layer stack needs no added assets: neither page loads the figure stylesheet or the catalog',async()=>{
   for(const path of ['/develop/architecture/','/styles/theming/']){
    const response=await handleRequest(new Request('http://localhost'+path));expect(response.status).toBe(200);const html=await response.text();
-   if(path.includes('architecture')){expect(html).toMatch(/\/dist\/css\/docs-figures(?:\.[a-f0-9]+)?\.css/);expect(html).toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);expect(html).toContain('data-doc-figure="layers"');expect(html).not.toContain('<code class="language-text">core');}
-   else{expect(html).not.toContain('docs-figures');expect(html).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);}
+   if(path.includes('architecture')){expect(html).toContain('<figure class="layer-stack"');expect(html).not.toContain('<code class="language-text">core');}
+   expect(html).not.toContain('docs-figures');expect(html).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);
   }
  });
  test('the component Develop framework controls survive the figure pass',async()=>{
