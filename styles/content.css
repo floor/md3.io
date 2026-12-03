@@ -622,6 +622,9 @@ pre.doc-install__command[data-package-manager="npm"],
 .md .layer-stack__text { font-size: 14px; line-height: 20px; opacity: .9; }
 .md .layer-stack__paths { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .md .layer-stack__paths code { padding: 2px 8px; border-radius: 8px; font-size: 13px; line-height: 20px; color: inherit; background: color-mix(in srgb, currentColor 12%, transparent); }
+/* On the lighter layers a wash of the text would bring the chip toward it (4.1:1 in dark Monochrome): a surface instead. */
+.md .layer-stack__layer:not([data-level="0"]) .layer-stack__paths code { color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface-container-lowest); }
+.md .layer-stack__aside .layer-stack__paths code { color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface-container-high); }
 @media (max-width: 599px) {
   .md .layer-stack { grid-template-columns: minmax(0, 1fr); }
   .md .layer-stack__layer, .md .layer-stack__aside { padding: 16px 20px; border-radius: 20px; }
