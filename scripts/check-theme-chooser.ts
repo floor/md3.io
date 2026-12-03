@@ -112,6 +112,14 @@ try {
   await colorMenu.locator('[data-id="color:blue"]').click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-baseline');
   assert.equal(await page.locator('html').getAttribute('data-theme-contrast'), 'medium', 'color changes keep contrast while normalizing purple-only styles');
+  // Monochrome is the same for every color: a color chosen from it comes with Baseline (the owner, 2026-12-03).
+  await page.locator('#theme-picker').click();
+  await menu.locator('[data-id="style:monochrome"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-monochrome');
+  await page.locator('#color-picker').click();
+  await colorMenu.locator('[data-id="color:teal"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'teal-baseline');
+  assert.equal(await page.locator('html').getAttribute('data-theme-contrast'), 'medium', 'a color chosen from Monochrome keeps contrast');
   assert.deepEqual(await page.locator('pre[data-framework]').allTextContents(), figureSamples, 'property figures keep their small app-level snippets when the palette changes');
   await page.goto(`${base}/components/button/playground/?theme=blue-baseline&mode=light`);
   await page.waitForFunction(() => !!document.getElementById('generated-code')?.textContent);

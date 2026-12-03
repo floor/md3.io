@@ -27,8 +27,9 @@ export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>
   made.addEventListener('close', event => { if (event.target === made) { fill(false); onOpen(false); } });
   made.addEventListener('select', event => {
     const [kind, value] = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').split(':');
-    // A color keeps the style, Monochrome included (the owner, 2026-12-01).
-    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect({ color: value });
+    // A color keeps the style, but Monochrome, the same for every color, gives way to Baseline so the
+    // color shows (the owner, 2026-12-03; until then a color kept Monochrome too).
+    if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect(document.documentElement.dataset.themeStyle === 'monochrome' ? { color: value, style: 'baseline' } : { color: value });
     if (kind === 'style' && THEME_STYLES.some(s => s.id === value)) onSelect({ style: value });
     if (kind === 'contrast' && THEME_CONTRASTS.includes(value as never)) onSelect({ contrast: value as Appearance['contrast'] });
   });
