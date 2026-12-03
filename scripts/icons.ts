@@ -149,6 +149,7 @@ const names = [
   'brush',
   // The site header's Themes and mode buttons (src/server/shells/base.eta).
   'palette',
+  'tune',
   'light_mode',
   'dark_mode',
   // The site's links to a related page (component heading, doc toolbar, Colour Lab): ↗ as an icon.
