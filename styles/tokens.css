@@ -93,7 +93,7 @@
     --site-target-size: 48px;
     /* Widest the header and page shell grow, and the room they keep at each
        side of the window (see the window size classes below) */
-    --content-max-width: 1500px;
+    --content-max-width: 1760px;
 
     /* The reading measure for prose only, not the column: 100ch in the body font at
        --fs-md; narrower columns (phones) simply fill. */
