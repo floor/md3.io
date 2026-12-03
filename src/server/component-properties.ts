@@ -371,11 +371,13 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
   downloads: (slug, settings) => {
-    const { title, rows, ...options } = settings as { title: string; rows: string[][] };
+    // One material list per segment, the selected one shown; choosing another shows its own (src/client/catalog/glance.ts).
+    const { title, lists, ...options } = settings as { title: string; lists: Record<string, string[][]>; segments: { value: string; selected?: boolean }[] };
     const { markup, config } = elementOf(slug, options);
-    const list = m('list', { 'aria-label': title, selection: 'none' }, rows.map(([headline, supporting, image]) =>
-      m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''));
-    return { config, markup: `<div class="property-app property-app--downloads"><h3>${escape(title)}</h3>${markup}${list}</div>` };
+    const selected = options.segments.find(segment => segment.selected)?.value;
+    const shown = Object.entries(lists).map(([kind, rows]) => m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': kind, 'data-for': kind, ...(kind === selected ? {} : { hidden: true }) },
+      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''))).join('');
+    return { config, markup: `<div class="property-app property-app--downloads" data-places><h3>${escape(title)}</h3>${markup}${shown}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
