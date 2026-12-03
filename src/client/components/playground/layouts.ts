@@ -46,7 +46,8 @@ export function resolveLayout(ref: PlaygroundLayoutRef = 'stage'): PlaygroundLay
   return { ...LAYOUTS[name], ...changes };
 }
 
-const STATUS_BAR = '<div class="playground__status" aria-hidden="true"><span>9:30</span><span class="playground__status-icons"><span></span><span></span><span></span></span></div>';
+// The visitor's time (src/client/clock.ts), and M3's figure's Wi-Fi, signal and battery icons.
+const STATUS_BAR = '<div class="playground__status" aria-hidden="true"><span data-clock>9:30</span><svg class="status-icons" viewBox="0 0 46 16" width="46" height="16" fill="currentColor"><path d="M8 15 .4 5.6a12 12 0 0 1 15.2 0z"/><path d="M18 15 30 3v12z"/><rect x="36.5" y=".5" width="3" height="1.5" rx=".5" opacity=".38"/><path d="M35 3.5A1.5 1.5 0 0 1 36.5 2h3A1.5 1.5 0 0 1 41 3.5V8h-6z" opacity=".38"/><path d="M35 8h6v5.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5z"/></svg></div>';
 const HOME_BAR = '<div class="playground__home" aria-hidden="true"><span></span></div>';
 
 /** The content in its layout's frame (server and browser): nothing around it on the stage. */

@@ -459,3 +459,6 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 
 /* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
 [data-landed]:focus { outline: none; }
+
+/* A phone's clock shows once it has the visitor's time (src/client/clock.ts): no glimpse of the server's 9:30. */
+@media (scripting: enabled) { [data-clock]:not([data-clock-set]) { visibility: hidden; } }

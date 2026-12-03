@@ -108,8 +108,7 @@
 .playground__frame--crop-top { border-bottom: 0; border-radius: var(--playground-device-radius) var(--playground-device-radius) 0 0; }
 .playground__frame--crop-bottom { border-top: 0; border-radius: 0 0 var(--playground-device-radius) var(--playground-device-radius); }
 .playground__status { display: flex; justify-content: space-between; align-items: center; flex: none; height: 32px; padding: 0 20px; font: 500 13px/1 Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface); }
-.playground__status-icons { display: flex; gap: 4px; }
-.playground__status-icons span { width: 12px; height: 10px; border-radius: 2px; background: currentColor; opacity: 0.8; }
+.playground__status .status-icons { height: 14px; width: auto; }
 .playground__home { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
 .playground__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 
