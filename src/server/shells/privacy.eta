@@ -1,4 +1,4 @@
-<article class="md">
+<%/* The guides' layout: their wrapper, inset and text column (the owner, 2026-12-03). */%><div class="page-wrap"><div class="document-layout"><article class="md">
   <h1>Privacy</h1>
   <h2>How the site reaches you</h2>
   <p>md3.io is served through Cloudflare. To deliver the pages, Cloudflare processes information about your request, including your IP address. Cloudflare describes this in its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
@@ -26,4 +26,4 @@
   <h2>Contact</h2>
   <p>Questions about this page: open an issue on <a href="https://github.com/floor/md3.io/issues">GitHub</a>.</p>
   <p>Last updated 29 November 2026.</p>
-</article>
+</article></div></div>

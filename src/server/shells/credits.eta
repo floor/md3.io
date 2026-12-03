@@ -1,4 +1,4 @@
-<article class="md">
+<%/* The guides' layout: their wrapper, inset and text column (the owner, 2026-12-03). */%><div class="page-wrap"><div class="document-layout"><article class="md">
   <h1>Credits</h1>
   <p>md3.io and the material library are an independent project by <a href="https://floor.io">Floor IO</a>. They are not affiliated with or endorsed by Google. They owe a great deal to the work below.</p>
   <h2>Material Design</h2>
@@ -16,4 +16,4 @@
   <h2>The library</h2>
   <p><a href="https://github.com/floor/material">material</a> is open source under the MIT License.</p>
   <p>Last updated 1 December 2026.</p>
-</article>
+</article></div></div>
