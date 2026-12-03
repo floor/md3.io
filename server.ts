@@ -184,7 +184,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), back: isStart ? { href: '/get-started/', name: 'Get started' } : isStyles ? { href: '/styles/', name: 'Styles' } : isDocs ? { href: '/develop/', name: 'Develop' } : { href: '/', name: 'Home' }, groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
@@ -606,8 +606,9 @@ export async function handleRequest(request: Request): Promise<Response> {
   else if (guideAt(path)) {
     const slug = guideAt(path)!;
     const document = withFrameworkChips(renderDocument(slug))!;
-    // A Get started page's title is its header's, as the overviews' (shells/document.eta).
-    const heading = startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/.exec(document.html)?.[0] : undefined;
+    // A Get started page's title is its header's, as the overviews' (shells/document.eta); every other guide's
+    // title and status are a small header's (the owner, 2026-12-03).
+    const heading = (startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/ : /<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<div class="meta">[\s\S]*?<\/div>)?/).exec(document.html)?.[0];
     const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
     response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], frameworkParent: frameworkPage ? frameworksPath : null });
   }

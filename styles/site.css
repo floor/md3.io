@@ -109,6 +109,19 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   /* Every header is 544px tall (the owner, 2026-12-01). */
   .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
+/* A guide's small header (the owner, 2026-12-03): the overviews' two tiles at their inset, corners and
+   breakpoint, 200px tall; the title and status, and the section's waves. */
+.page-hero--small .page-hero__text { min-height: 0; gap: 16px; padding: 32px 24px; }
+.page-hero--small .page-hero__text h1 { font-size: clamp(36px, 7cqi, 57px); line-height: 1.12; font-weight: 400; letter-spacing: -0.01em; }
+.page-hero--small .meta { margin: 0; }
+/* A framework guide's parents, above its title. */
+.page-hero--small .page-hero__crumbs { margin: 0; }
+/* On a phone a strip of waves under the title, as the overviews' art under theirs. */
+.page-hero--small .page-hero__art { min-height: 96px; }
+@container (min-width: 760px) {
+  .page-hero--small .page-hero__text { min-height: 200px; padding: 40px 48px; }
+  .page-hero--small .page-hero__art { min-height: 0; }
+}
 .page-hero-body {
   box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
   padding: clamp(48px, 7cqi, 96px) clamp(12px, 5cqi, 64px) 0;
@@ -123,6 +136,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .page-wrap > .document-layout > .md { padding-inline: 0; }
 /* Under a header, the text starts as far from it as an overview's body. */
 .page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(48px, 7cqi, 96px); }
+/* Under a small header, half that. */
+.page-wrap > .page-hero--small + .document-layout > .md { padding-top: clamp(24px, 3.5cqi, 48px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }

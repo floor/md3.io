@@ -243,7 +243,9 @@ try {
     for (const path of ['/get-started/installation/']) {
       await goto(path);
       assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
-      await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();
+      // No link back in the page (the owner, 2026-12-03): the navigation holds it.
+      assert.equal(await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).count(), 0, `${path} has no back link`);
+      await nav.getByRole('link', { name: 'Get started', exact: true }).click();
       await page.waitForURL(url('/get-started/'));
     }
   }
