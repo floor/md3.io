@@ -108,6 +108,13 @@ try {
   assert.equal(await menu.locator('m-menu-item[value="style:fruit-salad"]').getAttribute('disabled'), null);
   await menu.locator('[data-id="style:rainbow"]').click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'rainbow');
+  // The chosen style is the menu's selected item, on its container color, and no style row has an icon
+  // (the owner, 2026-12-03).
+  await page.locator('#theme-picker').click();
+  await menu.locator('.mtrl-menu__item--selected').first().waitFor();
+  assert.deepEqual(await menu.locator('.mtrl-menu__item--selected').allTextContents().then(texts => texts.map(text => text.trim())), ['Rainbow'], 'the chosen style is the selected item');
+  assert.equal(await menu.locator('m-menu-item[value^="style:"][icon]').count(), 0, 'no style row has an icon');
+  await page.keyboard.press('Escape');
   await page.locator('#color-picker').click();
   await colorMenu.locator('[data-id="color:blue"]').click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-baseline');

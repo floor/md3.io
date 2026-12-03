@@ -58,7 +58,10 @@ export function markTheme(theme: string): void {
     if (kind === 'color') {
       const color = THEME_COLORS.find(c => c.id === id)!;
       set(item, 'icon', `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${color.seed}"/>${selected ? '<path d="m7 12 3 3 7-7" fill="none" stroke="white" stroke-width="2"/>' : ''}</svg>`);
-    } else set(item, 'icon', selected ? check : null);
+    } else if (kind === 'contrast') set(item, 'icon', selected ? check : null);
     set(item, 'disabled', kind === 'style' && choice.color !== 'purple' && (id === 'rainbow' || id === 'fruit-salad') ? '' : null);
   }
+  // The chosen style is the menu's selected item, drawn on its container color, with no check before it
+  // (the owner, 2026-12-03): no icon comes or goes, so the menu keeps one width.
+  (menus.get('theme') as (MenuHost & { component?: { setSelected(id: string): void } | null }) | undefined)?.component?.setSelected(`style:${choice.style}`);
 }
