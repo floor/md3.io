@@ -546,6 +546,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app__lists > m-list { display: block; }
 .property-app--side, .property-app--tabs { display: flex; }
 .property-app--tabs { flex-direction: column; }
+.property-app.property-app--downloads { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.property-app.property-app--downloads > h3 { margin: 16px 16px 0; font: 400 28px/36px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-app.property-app--downloads > m-segmented-button { display: grid; margin: 0 16px; }
 .property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
 .property-app--tabs > m-tabs { flex: none; }
 .property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }

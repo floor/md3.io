@@ -2,26 +2,48 @@
   "component": "segmented-button",
   "hero": {
     "label": "hero",
-    "name": "calendar views",
+    "name": "music app's downloads",
     "background": "none",
-    "layout": "stage",
+    "layout": {
+      "name": "phone-top",
+      "width": 400,
+      "height": 400
+    },
     "content": {
-      "template": "element",
-      "ariaLabel": "Calendar view",
+      "template": "downloads",
+      "title": "Your downloads",
+      "ariaLabel": "Downloads",
       "segments": [
         {
-          "value": "day",
-          "text": "Day"
-        },
-        {
-          "value": "week",
-          "text": "Week",
+          "value": "songs",
+          "text": "Songs",
           "selected": true
         },
         {
-          "value": "month",
-          "text": "Month"
+          "value": "albums",
+          "text": "Albums"
+        },
+        {
+          "value": "podcasts",
+          "text": "Podcasts"
         }
+      ],
+      "rows": [
+        [
+          "Harbour lights",
+          "68 MB",
+          "https://picsum.photos/id/1025/112/112"
+        ],
+        [
+          "Night bus",
+          "72 MB",
+          "https://picsum.photos/id/1062/112/112"
+        ],
+        [
+          "Low tide",
+          "54 MB",
+          "https://picsum.photos/id/1011/112/112"
+        ]
       ]
     }
   },

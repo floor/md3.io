@@ -369,6 +369,14 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`)}</div>` };
     return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
   },
+  // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
+  downloads: (slug, settings) => {
+    const { title, rows, ...options } = settings as { title: string; rows: string[][] };
+    const { markup, config } = elementOf(slug, options);
+    const list = m('list', { 'aria-label': title, selection: 'none' }, rows.map(([headline, supporting, image]) =>
+      m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''));
+    return { config, markup: `<div class="property-app property-app--downloads"><h3>${escape(title)}</h3>${markup}${list}</div>` };
+  },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
   // A message open in a mail app, its actions in a toolbar over it.
@@ -814,12 +822,13 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     // As M3's figure: an app's welcome screen, its first step between accessibility and language.
     caption: 'An app\'s welcome screen: Get started, between accessibility and language. Press one: it widens and its neighbours narrow.', kind: 'button-group',
   },
-  // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03).
+  // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03); its note:
+  // "Segmented buttons are no longer recommended in the Material 3 expressive update".
   'segmented-button': {
+    advice: '<strong>Deprecated.</strong> M3 Expressive no longer recommends segmented buttons, and material 3.17 deprecates them: use the <a class="text-link" href="/components/button-group/">connected button group</a>, which does most of the same with the expressive look. <a class="text-link" href="https://m3.material.io/components/segmented-buttons/overview">M3\'s note</a>',
     points: '<ul><li>Two to five options side by side, to choose an option, switch views or sort.</li>'
       + '<li>Single-select keeps one chosen; multi-select allows any number, none included.</li>'
-      + '<li>Text, or an icon beside it; a check mark shows what is selected.</li>'
-      + '<li>Deprecated in material 3.17: the connected button group replaces it.</li></ul>',
+      + '<li>Text, or an icon beside it; a check mark shows what is selected.</li></ul>',
     caption: 'A drink ordered in one of three sizes.', kind: 'segmented-button',
   },
   'split-button': {
@@ -972,7 +981,6 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   ] },
   'button-group': { missing: ['A variant, size or width per button: every button takes the group\'s, so a wide filled action between tonal icons, as in M3\'s figures, is not possible.'], bugs: ['The group follows its buttons\' height at every density level, so at −3 it inherits the small button\'s 32px floor (M3: 28dp).'] },
   'segmented-button': { missing: [
-    'Segmented buttons are deprecated in material 3.17; the <a href="/components/button-group/">connected button group</a> replaces them.',
     'An icon-only segment of the web component cannot be named: <code>&lt;m-segment&gt;</code> has no <code>aria-label</code>. <a href="https://github.com/floor/material/issues/832">#832</a>',
     'Svelte has no <code>Segment</code> component; its code writes <code>&lt;m-segment&gt;</code>. <a href="https://github.com/floor/material/issues/833">#833</a>',
   ] },
