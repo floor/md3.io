@@ -6,12 +6,18 @@ export const THEME_COLORS = [
   { id: 'green', label: 'Green', seed: '#386a20' },
   { id: 'orange', label: 'Orange', seed: '#9c4400' },
   { id: 'pink', label: 'Pink', seed: '#b42579' },
-  // Under More colors in the Color menu (the owner, 2026-12-03): tone 40, hues between the six above.
+  // Under More colors in the Color menu (the owner, 2026-12-03, twice): tone 40, hues between the six above, in hue order.
+  { id: 'crimson', label: 'Crimson', seed: '#af2850', more: true },
   { id: 'red', label: 'Red', seed: '#af2e27', more: true },
+  { id: 'amber', label: 'Amber', seed: '#875200', more: true },
   { id: 'gold', label: 'Gold', seed: '#755b00', more: true },
   { id: 'lime', label: 'Lime', seed: '#566500', more: true },
+  { id: 'emerald', label: 'Emerald', seed: '#006d42', more: true },
+  { id: 'turquoise', label: 'Turquoise', seed: '#006b59', more: true },
   { id: 'cyan', label: 'Cyan', seed: '#00677c', more: true },
+  { id: 'sky', label: 'Sky', seed: '#00658c', more: true },
   { id: 'indigo', label: 'Indigo', seed: '#1d50dd', more: true },
+  { id: 'violet', label: 'Violet', seed: '#8235c3', more: true },
   { id: 'magenta', label: 'Magenta', seed: '#932ead', more: true },
 ] as const;
 export const isMoreColor = (color: typeof THEME_COLORS[number]): boolean => 'more' in color;
