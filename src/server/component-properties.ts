@@ -680,11 +680,13 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     caption: 'A list of tables refreshing, the indicator contained over it.', kind: 'loading-indicator',
   },
   timepicker: {
-    points: '<ul><li>A time, chosen on a dial or typed.</li>'
-      + '<li>People switch between the two in the dialog.</li>'
+    // https://m3.material.io/components/time-pickers/overview (read 2026-12-03): scroll pickers inline, dial pickers in a
+    // modal, an option to swap to input pickers; 12-hour or 24-hour, horizontal or vertical.
+    points: '<ul><li>A time, chosen on scroll fields, on a dial or typed.</li>'
+      + '<li>Scroll fields in the page, a dial in a dialog, and a toggle to type the time instead.</li>'
       + '<li>12-hour or 24-hour, with seconds where they matter; the value is 24-hour either way.</li>'
       + '<li>Upright, or on its side with the dial beside the time.</li></ul>',
-    caption: 'A time typed rather than dialled.', kind: 'timepicker',
+    caption: 'A time typed rather than scrolled or dialled.', kind: 'timepicker',
   },
   datepicker: {
     points: '<ul><li>A date, or a start and an end.</li>'
@@ -1012,8 +1014,19 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // Oct 2026; "Baseline time pickers are no longer recommended".
   timepicker: { missing: [
     'The expressive input and dial time pickers. material draws the baseline ones, which M3 no longer recommends since its October 2026 update.',
-    'The scroll time picker, and time pickers placed inline with the page; in progress.',
-  ], bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
+  ], bugs: [
+    'With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.',
+    // Measured against https://m3.material.io/components/time-pickers/accessibility in three browsers (filed 2026-12-03).
+    'On the scroll fields, the rows beside the selection are under 48px tall. <a href="https://github.com/floor/material/issues/822">#822</a>',
+    'Inline, the PM button and the mode toggle are under 48px. <a href="https://github.com/floor/material/issues/823">#823</a>',
+    'In the dialogs, the AM and PM buttons are under 48px tall. <a href="https://github.com/floor/material/issues/824">#824</a>',
+    'On the dial, a tap inside a number can select the number beside it. <a href="https://github.com/floor/material/issues/825">#825</a>',
+    'On the dial, the arrows and Tab can focus a disabled hour. <a href="https://github.com/floor/material/issues/826">#826</a>',
+    'In keyboard entry, Left and Right do not move between the hour and the minute. <a href="https://github.com/floor/material/issues/827">#827</a>',
+    'On a scroll field, Space does nothing. <a href="https://github.com/floor/material/issues/828">#828</a>',
+    'A scroll field announces its full range, not the one the time limits allow. <a href="https://github.com/floor/material/issues/829">#829</a>',
+    'On the dial, the keyboard cannot pick the minutes between the marks. <a href="https://github.com/floor/material/issues/830">#830</a>',
+  ] },
   progress: { missing: ['The web component <code>&lt;m-progress&gt;</code> cannot hide the stop indicator; the JavaScript factory can, with <code>showStopIndicator: false</code>.'] },
   'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'], bugs: ['The headline shrinks and its text is cut when the destinations are taller than the drawer.'] },
 };
