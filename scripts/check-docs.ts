@@ -110,6 +110,8 @@ for (const { slug: page, path } of pages) {
     const spec = figures[match[1]!];
     const line = source.slice(0, match.index).split('\n').length;
     if (!spec) { fail(page, line, 'figure', `unknown figure ${match[1]}`); continue; }
+    // A layer stack is a diagram, not an example: it has no code to show or to run.
+    if (spec.kind === 'stack') continue;
     const block: Block = { page, line, lang: 'example', flags: [], code: '', untriggered: new Map() };
     blocks.push(block); figureExamples.set(block, spec);
   }

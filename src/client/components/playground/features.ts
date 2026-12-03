@@ -183,14 +183,27 @@ export const withFit = <T extends Parts>(component: T): T => {
   const content = fitFigure(block);
   if (!content) { block.dataset.playgroundFitted = ''; return component; }
   let frame = 0;
+  // A picker that changes inside a block of the same size (a date picker switched to its input, a time picker to its
+  // fields) keeps the zoom it had, so it does not grow (the owner, 2026-12-03); a new size, or a new figure, fits afresh.
+  let held: { node: HTMLElement; size: string; zoom: string } | null = null;
+  let drawn = false;
   // Not while the code covers it, nor while the height moves: the figure is measured in its own block's height.
-  const fit = () => { frame = 0; if (!block.classList.contains(C.IS_CODE) && !block.getAnimations().length) fitFigure(block); };
+  const fit = () => {
+    frame = 0;
+    if (block.classList.contains(C.IS_CODE) || block.getAnimations().length) return;
+    const size = `${block.clientWidth}x${block.clientHeight}`;
+    const node = fitFigure(block);
+    if (!node) { held = null; return; }
+    if (held && held.node === node && held.size === size && held.zoom && (parseFloat(node.style.zoom) || 1) > parseFloat(held.zoom)) node.style.zoom = held.zoom;
+    held = drawn && node.matches('.property-picker, :has(.property-picker)') ? { node, size, zoom: node.style.zoom } : null;
+  };
   // Fitted, then shown once every component in it is drawn (playground.css keeps it hidden until then): no glimpse
   // of it unzoomed or of a component's bare content on load (the owner, 2026-11-28 and 2026-11-29). A figure the
   // server drew may be shown already (firstFit).
   let live = true;
   void near(block).then(() => whenDrawn(content)).then(() => {
     if (!live) return;
+    drawn = true;
     fit();
     block.dataset.playgroundFitted = '';
   });

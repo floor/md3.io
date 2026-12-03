@@ -1,6 +1,6 @@
 {
   "layers": {
-    "kind": "card-flow",
+    "kind": "stack",
     "label": "material library layers",
     "flow": [
       { "name": "core", "text": "pipe, events, lifecycle, DOM, state", "paths": ["material/core"] },
