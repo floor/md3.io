@@ -498,6 +498,9 @@
 .doc-install__copy:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 /* With a mouse the row is dense (the owner, 2026-11-29); touch keeps the 48px target. */
 @media (hover: hover) and (pointer: fine) { .doc-install__copy { min-height: 24px; padding-block: 0; } }
+/* The switch denser with a mouse (the owner, 2026-12-03): xs is the group's smallest size (floor/material#820),
+   so the host is zoomed, as the playgrounds zoom a preview; 32px becomes 28px. Touch keeps the 32px group. */
+@media (hover: hover) and (pointer: fine) { .doc-install__switch { zoom: .875; } }
 /* One button group per package manager (content.ts, renderInstall): only the reader's shows. */
 :root:not([data-package-manager]) .doc-install__switch:not([data-package-manager="npm"]),
 :root[data-package-manager="bun"] .doc-install__switch:not([data-package-manager="bun"]),
