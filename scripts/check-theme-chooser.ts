@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_COLORS, THEME_CONTRASTS, themeChoices } from '../src/shared/theme-choice';
+import { resolveTheme, LEGACY_THEME_COLORS, THEME_STYLES, THEME_COLORS, THEME_CONTRASTS, themeChoices, isMoreColor } from '../src/shared/theme-choice';
 import { contrastRatio } from '../src/shared/color';
 import { choicePalette } from './theme-chooser-sheets';
 import { loadAssetManifest } from '../src/server/assets';
@@ -68,7 +68,7 @@ try {
   const colorMenu = page.locator('m-menu[anchor="color-picker"]');
   const menu = page.locator('m-menu[anchor="theme-picker"]');
   await colorMenu.locator('[role="menuitem"]').first().waitFor();
-  assert.deepEqual(await colorMenu.locator(':scope > m-menu-item').evaluateAll(items => items.map(i => i.getAttribute('value'))), THEME_COLORS.map(c => `color:${c.id}`));
+  assert.deepEqual(await colorMenu.locator(':scope > m-menu-item').evaluateAll(items => items.map(i => i.getAttribute('value'))), [...THEME_COLORS.filter(c => !isMoreColor(c)).map(c => `color:${c.id}`), null, 'group-more']);
   for (const color of THEME_COLORS) assert.match(await colorMenu.locator(`m-menu-item[value="color:${color.id}"]`).getAttribute('icon') ?? '', new RegExp(color.seed));
   // Native keyboard: Purple is first; Down then Enter chooses Blue directly.
   await page.waitForTimeout(900);

@@ -6,7 +6,15 @@ export const THEME_COLORS = [
   { id: 'green', label: 'Green', seed: '#386a20' },
   { id: 'orange', label: 'Orange', seed: '#9c4400' },
   { id: 'pink', label: 'Pink', seed: '#b42579' },
+  // Under More colors in the Color menu (the owner, 2026-12-03): tone 40, hues between the six above.
+  { id: 'red', label: 'Red', seed: '#af2e27', more: true },
+  { id: 'gold', label: 'Gold', seed: '#755b00', more: true },
+  { id: 'lime', label: 'Lime', seed: '#566500', more: true },
+  { id: 'cyan', label: 'Cyan', seed: '#00677c', more: true },
+  { id: 'indigo', label: 'Indigo', seed: '#1d50dd', more: true },
+  { id: 'magenta', label: 'Magenta', seed: '#932ead', more: true },
 ] as const;
+export const isMoreColor = (color: typeof THEME_COLORS[number]): boolean => 'more' in color;
 export const THEME_STYLES = [
   { id: 'baseline', label: 'Baseline', variant: 'tonal-spot' },
   { id: 'neutral', label: 'Neutral', variant: 'neutral' },
