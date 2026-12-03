@@ -221,7 +221,6 @@ const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
   'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
   installation: 'Install the package, import the styles, render a component.',
-  upgrading: 'What changes from 3.16 to 3.17, and how to keep the 3.16 look.',
 };
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /**
