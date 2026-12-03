@@ -168,7 +168,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 }
 /* The home body at the width and inset of the Components page's body, .page-hero-body
    (the owner, 2026-12-02): 1208px, inside the page's 8px and its 12 to 64px side inset; above
-   1600px too, where shell.css caps the page at 1500px. */
+   1600px too, where shell.css caps the page at --content-max-width. */
 .home .content { container-type: inline-size; }
 .landing, .home .content > .landing { box-sizing: border-box; width: 100%; max-width: calc(1208px + 2 * (8px + clamp(12px, 5cqi, 64px))); margin: auto; padding: 0 calc(8px + clamp(12px, 5cqi, 64px)); }
 /* The home's header: two sentences, each on its line. */
