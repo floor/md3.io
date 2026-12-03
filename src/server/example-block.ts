@@ -180,7 +180,9 @@ export function vanillaCode(block: ExampleBlock): string {
   const trigger = vanillaTrigger(block);
   const slotted = vanillaSlotted(block, trigger.config, variable);
   const config = Object.keys(slotted.config).length ? vanillaValue(slotted.config) : '';
+  const entry = elementMeta(block.slug)?.entry;
   const imports = addon(block.slug) ? `import { ${factory} } from 'material-addons';`
+    : entry ? `import { ${factory} } from 'material/components/${entry}';`
     : `import { ${[factory, trigger.factory, ...slotted.factories].filter(Boolean).join(', ')} } from 'material';`;
   const renamed = factoryFields[block.slug] ?? {};
   const handlers = block.handlers.map(h => {

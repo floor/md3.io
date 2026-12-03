@@ -623,7 +623,7 @@ export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: str
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
@@ -814,6 +814,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     // As M3's figure: an app's welcome screen, its first step between accessibility and language.
     caption: 'An app\'s welcome screen: Get started, between accessibility and language. Press one: it widens and its neighbours narrow.', kind: 'button-group',
   },
+  // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03).
+  'segmented-button': {
+    points: '<ul><li>Two to five options side by side, to choose an option, switch views or sort.</li>'
+      + '<li>Single-select keeps one chosen; multi-select allows any number, none included.</li>'
+      + '<li>Text, or an icon beside it; a check mark shows what is selected.</li>'
+      + '<li>Deprecated in material 3.17: the connected button group replaces it.</li></ul>',
+    caption: 'A drink ordered in one of three sizes.', kind: 'segmented-button',
+  },
   'split-button': {
     points: '<ul><li>One main action and a menu of related ones, in two halves.</li>'
       + '<li>The leading half does the action; the trailing half opens the menu.</li>'
@@ -963,6 +971,11 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     'The keyboard focus ring is 2px wide, where M3\'s focus ring is 3dp (colour and offset match).',
   ] },
   'button-group': { missing: ['A variant, size or width per button: every button takes the group\'s, so a wide filled action between tonal icons, as in M3\'s figures, is not possible.'], bugs: ['The group follows its buttons\' height at every density level, so at −3 it inherits the small button\'s 32px floor (M3: 28dp).'] },
+  'segmented-button': { missing: [
+    'Segmented buttons are deprecated in material 3.17; the <a href="/components/button-group/">connected button group</a> replaces them.',
+    'An icon-only segment of the web component cannot be named: <code>&lt;m-segment&gt;</code> has no <code>aria-label</code>. <a href="https://github.com/floor/material/issues/832">#832</a>',
+    'Svelte has no <code>Segment</code> component; its code writes <code>&lt;m-segment&gt;</code>. <a href="https://github.com/floor/material/issues/833">#833</a>',
+  ] },
   'split-button': { missing: ['Density: the split button keeps its height at every density level.'], bugs: [
     'A selected split button shows no state layer on its trailing half, where M3 applies one without changing the colour.',
     'At rest, the inner corners at sizes M, L and XL are 4dp rounder than M3: 8, 12 and 16px instead of 4, 8 and 12dp.',

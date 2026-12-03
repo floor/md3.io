@@ -55,6 +55,18 @@
         "added": 26009
       }
     },
+    "segmented-button": {
+      "factory": {
+        "alone": 11663,
+        "lazy": 0,
+        "added": 3456
+      },
+      "element": {
+        "alone": 17616,
+        "lazy": 0,
+        "added": 4490
+      }
+    },
     "fab": {
       "factory": {
         "alone": 10839,

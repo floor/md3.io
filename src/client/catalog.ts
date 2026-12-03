@@ -25,6 +25,7 @@ registerPage('catalog', (content, life) => {
     'icon-button': () => import('./catalog/icon-button'),
     'button-group': () => import('./catalog/button-group'),
     'split-button': () => import('./catalog/split-button'),
+    'segmented-button': () => import('./catalog/segmented-button'),
     fab: () => import('./catalog/fab'),
     'extended-fab': () => import('./catalog/extended-fab'),
     'fab-menu': () => import('./catalog/fab-menu'),

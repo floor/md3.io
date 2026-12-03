@@ -61,6 +61,9 @@ const visuals: Record<ComponentSlug, string> = {
       + m('icon-button', { variant: 'outlined', size: 'm', width: 'narrow', icon: symbols.language, 'aria-label': 'Language' }))),
   'split-button': m('split-button', { label: 'Add to cart', icon: symbols.shoppingCart, size: 'm', 'trailing-label': 'More cart options' },
     ['Buy now', 'Save for later', 'Add to list'].map(label => m('menu-item', {}, text(label))).join('')),
+  // The beverage sizes of m3.material.io/components/segmented-buttons/guidelines (read 2026-12-03).
+  'segmented-button': m('segmented-button', { 'aria-label': 'Beverage size' },
+    [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']].map(([value, label]) => m('segment', { value: value!, ...(value === 'medium' ? { selected: true } : {}) }, text(label!))).join('')),
   fab: div('catalog-row', m('fab', { variant: 'secondary-container', icon: symbols.edit, 'aria-label': 'Edit, small' })
     + m('fab', { variant: 'primary-container', size: 'large', icon: symbols.edit, 'aria-label': 'Edit, large' })
     + m('fab', { variant: 'tertiary-container', size: 'medium', icon: symbols.edit, 'aria-label': 'Edit, medium' })),

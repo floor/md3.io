@@ -244,3 +244,5 @@
 /why/
 /styles/theming/
 /develop/tailwind/
+/components/segmented-button/
+/components/segmented-button/develop/

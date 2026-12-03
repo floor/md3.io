@@ -1,0 +1,250 @@
+{
+  "component": "segmented-button",
+  "hero": {
+    "label": "hero",
+    "name": "calendar views",
+    "background": "none",
+    "layout": "stage",
+    "content": {
+      "template": "element",
+      "ariaLabel": "Calendar view",
+      "segments": [
+        {
+          "value": "day",
+          "text": "Day"
+        },
+        {
+          "value": "week",
+          "text": "Week",
+          "selected": true
+        },
+        {
+          "value": "month",
+          "text": "Month"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "name": "beverage sizes",
+    "background": "none",
+    "layout": "stage",
+    "content": {
+      "template": "element",
+      "ariaLabel": "Beverage size",
+      "segments": [
+        {
+          "value": "small",
+          "text": "Small"
+        },
+        {
+          "value": "medium",
+          "text": "Medium",
+          "selected": true
+        },
+        {
+          "value": "large",
+          "text": "Large"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "mode",
+      "title": "Selection",
+      "text": "Single-select keeps one segment chosen, as radio buttons do; multi-select lets people choose any number, none included, as checkboxes do.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "single",
+          "name": "Single-select",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Places",
+            "segments": [
+              {
+                "value": "restaurants",
+                "text": "Restaurants",
+                "selected": true
+              },
+              {
+                "value": "bars",
+                "text": "Bars"
+              }
+            ]
+          }
+        },
+        {
+          "label": "multi",
+          "name": "Multi-select",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Price range",
+            "segments": [
+              {
+                "value": "1",
+                "text": "$"
+              },
+              {
+                "value": "2",
+                "text": "$$",
+                "selected": true
+              },
+              {
+                "value": "3",
+                "text": "$$$",
+                "selected": true
+              },
+              {
+                "value": "4",
+                "text": "$$$$"
+              }
+            ],
+            "mode": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "key": "icons",
+      "title": "Icons",
+      "text": "Text, or an icon beside the text. A selected segment shows a check mark in place of its icon.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "text",
+          "name": "Text",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Library",
+            "segments": [
+              {
+                "value": "music",
+                "text": "Music",
+                "selected": true
+              },
+              {
+                "value": "albums",
+                "text": "Albums"
+              },
+              {
+                "value": "podcasts",
+                "text": "Podcasts"
+              }
+            ]
+          }
+        },
+        {
+          "label": "icon",
+          "name": "Icon and text",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Library",
+            "segments": [
+              {
+                "value": "music",
+                "text": "Music",
+                "icon": "musicNote",
+                "selected": true
+              },
+              {
+                "value": "albums",
+                "text": "Albums",
+                "icon": "album"
+              },
+              {
+                "value": "podcasts",
+                "text": "Podcasts",
+                "icon": "podcasts"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "density",
+      "title": "Density",
+      "text": "Each step down takes 4px from the height: 40, 36 and 32px. Only the height changes.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Calendar view",
+            "segments": [
+              {
+                "value": "day",
+                "text": "Day"
+              },
+              {
+                "value": "week",
+                "text": "Week",
+                "selected": true
+              },
+              {
+                "value": "month",
+                "text": "Month"
+              }
+            ]
+          }
+        },
+        {
+          "label": "comfortable",
+          "name": "Comfortable",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Calendar view",
+            "segments": [
+              {
+                "value": "day",
+                "text": "Day"
+              },
+              {
+                "value": "week",
+                "text": "Week",
+                "selected": true
+              },
+              {
+                "value": "month",
+                "text": "Month"
+              }
+            ],
+            "density": "comfortable"
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Calendar view",
+            "segments": [
+              {
+                "value": "day",
+                "text": "Day"
+              },
+              {
+                "value": "week",
+                "text": "Week",
+                "selected": true
+              },
+              {
+                "value": "month",
+                "text": "Month"
+              }
+            ],
+            "density": "compact"
+          }
+        }
+      ]
+    }
+  ]
+}

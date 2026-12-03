@@ -23,7 +23,7 @@ function assert(value: unknown, message: string): asserts value { if (!value) th
 
 const sections = [
   // The Buttons family keeps M3's own order (src/server/component-directory.ts).
-  { name: 'Buttons', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'split-button'] },
+  { name: 'Buttons', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'segmented-button', 'split-button'] },
   { name: 'Date & time pickers', slugs: ['datepicker', 'timepicker'] },
   { name: 'Loading & progress', slugs: ['loading-indicator', 'progress'] },
   { name: 'Navigation', slugs: ['navigation-bar', 'navigation-drawer', 'navigation-rail'] },

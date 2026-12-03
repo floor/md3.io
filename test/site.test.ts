@@ -105,10 +105,11 @@ describe('site routes and documentation', () => {
       expect(response.headers.get('Location'), from).toBe('/components/');
     }
   });
-  test('the retired segmented button URL redirects to the button group', async () => {
+  // Retired on 2026-10-02 for the button group; back on 2026-12-03 with material 3.17's opt-in element.
+  test('the old segmented button docs URL redirects to its Develop tab', async () => {
     const response = await get('/docs/components/segmented-button/');
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/components/button-group/develop/');
+    expect(response.headers.get('Location')).toBe('/components/segmented-button/develop/');
   });
   test('the text field slug redirects from textfield to text-field', async () => {
     for (const [from, to] of [['/components/textfield/', '/components/text-field/'], ['/preview/textfield/', '/preview/text-field/'], ['/docs/components/textfield/', '/components/text-field/develop/']] as const) {

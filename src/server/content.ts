@@ -19,7 +19,7 @@ export const root = resolve(import.meta.dir, '../..');
 export const docsDir = resolve(root, 'docs/components');
 export const addonDocsDir = resolve(root, 'docs/addons');
 const groups: Record<string, string[]> = {
-  'Actions': ['button', 'icon-button', 'button-group', 'split-button', 'fab', 'extended-fab', 'fab-menu'],
+  'Actions': ['button', 'icon-button', 'button-group', 'split-button', 'segmented-button', 'fab', 'extended-fab', 'fab-menu'],
   'Selection & input': ['checkbox', 'switch', 'radios', 'chips', 'slider', 'text-field', 'select', 'search', 'datepicker', 'timepicker'],
   'Navigation': ['navigation-rail', 'navigation-bar', 'navigation-drawer', 'tabs', 'menu', 'app-bar', 'toolbar', 'navigation'],
   'Containment': ['card', 'list', 'carousel', 'divider', 'dialog', 'bottom-sheet', 'side-sheet'],
@@ -75,7 +75,7 @@ export function docHref(slug: string): string {
 /** The guide at an address. */
 export const guideAt = (path: string): string | undefined => GUIDES.find(slug => docHref(slug) === path);
 const renamedDocs = new Map([
-  ['getting-started', 'installation'], ['components', 'architecture'], ['segmented-button', 'button-group'], ['textfield', 'text-field'],
+  ['getting-started', 'installation'], ['components', 'architecture'], ['textfield', 'text-field'],
   ['top-app-bar', 'app-bar'], ['drawer', 'navigation-drawer'], ['bottom-app-bar', 'toolbar'],
 ]);
 /** Where an address under /docs/ moved to, in one step; null when it never was a page. */
