@@ -16,9 +16,9 @@ describe('color, style and contrast', () => {
       expect(readFileSync(`dist/material/themes/${file}`, 'utf8'), file).toBe(readFileSync(`node_modules/material/dist/themes/${file}`, 'utf8'));
     }
   });
-  test('44 supported choices, purple-only special styles, no retired menu names', () => {
-    expect(themeNames).toHaveLength(44);
-    expect(new Set(themeNames).size).toBe(44);
+  test('128 supported choices, purple-only special styles, no retired menu names', () => {
+    expect(themeNames).toHaveLength(128);
+    expect(new Set(themeNames).size).toBe(128);
     for (const choice of themeChoices) expect(resolveTheme(choice.theme)).toEqual(resolveTheme(choice));
     for (const color of ['blue', 'teal', 'green', 'orange', 'pink']) for (const style of ['rainbow', 'fruit-salad']) {
       expect(themeNames).not.toContain(`${color}-${style}`);
@@ -68,7 +68,7 @@ describe('color, style and contrast', () => {
     expect(values.has('md3-site-mode')).toBe(false);
     expect(values.has('md3-preview-appearance')).toBe(false);
   });
-  test('792 container pairs meet 4.5:1; every sheet contains every generated role', () => {
+  test('2304 container pairs meet 4.5:1; every sheet contains every generated role', () => {
     let count = 0, worst = { ratio: 21, at: '' };
     for (const choice of themeChoices) for (const mode of ['light', 'dark'] as const) for (const contrast of THEME_CONTRASTS) {
       const palette = choicePalette(choice, mode, contrast);
@@ -82,7 +82,7 @@ describe('color, style and contrast', () => {
         count++;
       }
     }
-    expect(count).toBe(792);
+    expect(count).toBe(2304);
     console.log(`Container contrast: ${count} pairs; worst ${worst.ratio.toFixed(6)}:1 (${worst.at})`);
   });
   test('full non-purple examples use the actual seed, variant, mode and contrast without setup markers or root attributes', () => {

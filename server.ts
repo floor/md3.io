@@ -1,6 +1,6 @@
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
 import { withDocsFigures } from './src/server/docs-figures';
-import { themeBootScript, THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
+import { themeBootScript, THEME_COLORS, isMoreColor, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
 import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
 import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
@@ -87,7 +87,8 @@ const themeButton = renderElement('m-icon-button', { id: 'theme-picker', 'aria-l
 const checkIcon = readFileSync(resolve(import.meta.dir, 'icons/check.svg'), 'utf8').trim().replaceAll('"', '&quot;');
 const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`.replaceAll('"', '&quot;');
 const railAttr = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-const colorMenu = `<template id="color-menu-template" data-filled="${railAttr(colorDot(true)).replaceAll('>', '&gt;')}"><m-menu anchor="color-picker" position="bottom-end" aria-label="Color" max-height="min(80dvh, 640px)">${THEME_COLORS.map(c => `<m-menu-item value="color:${c.id}" icon="${swatch(c.seed)}">${c.label}</m-menu-item>`).join('')}</m-menu></template>`;
+const colorItems = (colors: readonly typeof THEME_COLORS[number][]) => colors.map(c => `<m-menu-item value="color:${c.id}" icon="${swatch(c.seed)}">${c.label}</m-menu-item>`).join('');
+const colorMenu = `<template id="color-menu-template" data-filled="${railAttr(colorDot(true)).replaceAll('>', '&gt;')}"><m-menu anchor="color-picker" position="bottom-end" aria-label="Color" max-height="min(80dvh, 640px)">${colorItems(THEME_COLORS.filter(c => !isMoreColor(c)))}<m-menu-item divider></m-menu-item><m-menu-item value="group-more">More colors${colorItems(THEME_COLORS.filter(isMoreColor))}</m-menu-item></m-menu></template>`;
 const themeMenu = `<template id="theme-menu-template" data-filled="${railAttr(readFileSync(resolve(import.meta.dir, 'icons/tune-fill.svg'), 'utf8')).replaceAll('>', '&gt;')}" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" aria-label="Style and contrast" max-height="min(80dvh, 640px)">
 ${THEME_STYLES.map(style => `<m-menu-item value="style:${style.id}">${style.label}</m-menu-item>`).join('')}
 <m-menu-item divider></m-menu-item>

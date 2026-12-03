@@ -1,8 +1,8 @@
 import type { ThemeVariant } from 'material/theme/variants';
 import type { SchemeMode } from 'material/theme';
 
-import { THEME_COLORS } from './theme-choice';
-export const LAB_SEEDS = THEME_COLORS.map(color => [color.seed, color.label] as const);
+import { THEME_COLORS, isMoreColor } from './theme-choice';
+export const LAB_SEEDS = THEME_COLORS.filter(color => !isMoreColor(color)).map(color => [color.seed, color.label] as const);
 export const LAB_VARIANTS = [
   ['tonal-spot', 'Tonal spot', 'tonalSpot'], ['vibrant', 'Vibrant', 'vibrant'],
   ['expressive', 'Expressive', 'expressive'], ['fidelity', 'Fidelity', 'fidelity'],

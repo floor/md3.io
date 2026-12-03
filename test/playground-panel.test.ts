@@ -37,7 +37,9 @@ describe('the material playground panel', () => {
     expect(html).toMatch(/<template id="theme-menu-template"/);
     const colorMenu = html.match(/<template id="color-menu-template"[^>]*>([\s\S]*?)<\/template>/)![1]!;
     const styleMenu = html.match(/<template id="theme-menu-template"[^>]*>([\s\S]*?)<\/template>/)![1]!;
-    expect([...colorMenu.matchAll(/value="color:/g)]).toHaveLength(6);
+    expect([...colorMenu.matchAll(/value="color:/g)]).toHaveLength(18);
+    const more = colorMenu.match(/<m-menu-item divider><\/m-menu-item><m-menu-item value="group-more">More colors([\s\S]*?)<\/m-menu-item><\/m-menu>/)![1]!;
+    expect([...more.matchAll(/value="color:([a-z]+)"/g)].map(m => m[1])).toEqual(['crimson', 'red', 'amber', 'gold', 'lime', 'emerald', 'turquoise', 'cyan', 'sky', 'indigo', 'violet', 'magenta']);
     expect([...styleMenu.matchAll(/value="style:/g)]).toHaveLength(9);
     expect(styleMenu).toContain('<m-menu-item divider></m-menu-item>');
     expect(styleMenu).not.toContain('value="group-style"');
