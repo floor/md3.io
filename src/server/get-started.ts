@@ -12,13 +12,14 @@ export const START_GUIDES = ['installation'];
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);
 const card = (name: string, href: string, summary: string) => ({ name, href, summary });
 const guideCard = ({ name, href }: { name: string; href: string }) => card(name, href, name === 'Factory' ? 'Imports, rendering and events with JavaScript factories.' : name === 'Web Components' ? 'Imports, rendering and events with custom elements.' : `Imports, rendering and events in ${name}.`);
+// Install first, then Architecture (the owner, 2026-12-03).
 export const getStartedSections = [
-  { id: 'architecture', title: 'Architecture', shape: 'petals', mark: 'flower', icon: 'layers', href: '#architecture',
-    summary: 'Composition, lifecycle and the component APIs.', text: 'One implementation behind the factories, the elements and the framework components.',
-    cards: [card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.'), ...ownApiCards.map(guideCard)] },
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle', icon: 'download', href: '#install',
     summary: 'Package managers and the first component.', text: 'Install material, import its styles, render a component.',
     cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', '/develop/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
+  { id: 'architecture', title: 'Architecture', shape: 'petals', mark: 'flower', icon: 'layers', href: '#architecture',
+    summary: 'Composition, lifecycle and the component APIs.', text: 'One implementation behind the factories, the elements and the framework components.',
+    cards: [card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.'), ...ownApiCards.map(guideCard)] },
   { id: 'frameworks', title: 'Frameworks', shape: 'rings', mark: 'clover4Leaf', icon: 'code', href: '#frameworks',
     summary: 'React, Vue, Svelte and Solid.', text: 'The components in React, Vue, Svelte and Solid.',
     cards: frameworkCards.map(guideCard) },
