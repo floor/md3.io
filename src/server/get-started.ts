@@ -35,7 +35,8 @@ export const getStartedSections = [
 const mark = (name: Parameters<typeof shapePath>[0]) => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${shapePath(name)}"/></svg>`;
 const art = (shape: WavesShape, seed: string) => wavesMarkup({ ...WAVES_DEFAULTS, shape, seed: `get-started-${seed}`, waves: 5 });
 const linkCard = (name: string, href: string, summary: string, icon: string) => renderElement('m-card', { variant: 'filled', class: 'doc-card start-card' }, `<div class="doc-card__body"><span class="start-card__badge" aria-hidden="true">${mark('cookie4Sided').replace('<svg ', '<svg class="start-card__shape" ')}<span class="start-card__icon">${icon}</span></span><h3><a href="${escapeHTML(href)}">${escapeHTML(name)}</a></h3><p>${escapeHTML(summary)}</p></div>`, renderStyles);
-const separator = '<svg class="start-wave" viewBox="0 0 120 12" aria-hidden="true" focusable="false"><path d="M0 6 Q5 0 10 6 T30 6 T50 6 T70 6 T90 6 T110 6 T130 6"/></svg>';
+// Five even waves, as m3.material.io/get-started's separator (the owner's capture, 2026-12-03).
+const separator = '<svg class="start-wave" viewBox="0 0 112 12" aria-hidden="true" focusable="false"><path d="M1 6 Q6.5 1 12 6 T23 6 T34 6 T45 6 T56 6 T67 6 T78 6 T89 6 T100 6 T111 6"/></svg>';
 
 export function getStartedHtml(install: string, icon: (name: string) => string): string {
   // The overviews' wrapper, inset and breakpoint (the owner, 2026-12-03); the header stays special: the topic
