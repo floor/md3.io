@@ -68,8 +68,9 @@ const visuals: Record<ComponentSlug, string> = {
   'fab-menu': m('fab-menu', { open: true, icon: symbols.edit, 'aria-label': 'Create', presentation: 'list' },
     [['first', 'First'], ['second', 'Second'], ['third', 'Third']].map(([value, label]) => m('fab-menu-item', { value, icon: symbols.star }, text(label!))).join('')),
   // Selection & input
-  checkbox: div('catalog-stack', m('checkbox', { 'data-indeterminate': true }, 'Additions')
-    + div('catalog-stack catalog-stack--inset', m('checkbox', {}, 'Pickles') + m('checkbox', { checked: true }, 'Tomato'))),
+  // The parent follows its children: all, some (indeterminate) or none (src/client/catalog/checkbox.ts).
+  checkbox: div('catalog-stack', m('checkbox', { 'data-indeterminate': true, 'data-parent': true }, 'Additions')
+    + div('catalog-stack catalog-stack--inset', m('checkbox', { 'data-child': true }, 'Pickles') + m('checkbox', { checked: true, 'data-child': true }, 'Tomato'))),
   switch: m('switch', { checked: true, icon: symbols.check, 'supporting-text': 'Stay up to date' }, 'Notifications'),
   // A settings group: its heading, and two choices.
   radios: div('catalog-choice', `<span class="catalog-choice__title" aria-hidden="true">Delivery</span>`
