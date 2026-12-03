@@ -2,7 +2,7 @@
 import 'material/elements/css/menu';
 import 'material/elements/css/icon-button';
 import { defineIconButton, defineMenu } from 'material/elements';
-import { THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, resolveTheme } from '../shared/theme-choice';
+import { THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, resolveTheme, isMoreColor } from '../shared/theme-choice';
 import type { Appearance } from './appearance';
 defineIconButton(); defineMenu();
 type MenuHost = HTMLElement & { show(): void; hide(): void };
@@ -44,6 +44,11 @@ export function markTheme(theme: string): void {
     const value = item.getAttribute('value') ?? '';
     if (value === 'group-contrast') {
       set(item, 'supporting-text', choice.contrast[0]!.toUpperCase()+choice.contrast.slice(1));
+      continue;
+    }
+    if (value === 'group-more') {
+      const color = THEME_COLORS.find(c => c.id === choice.color)!;
+      set(item, 'supporting-text', isMoreColor(color) ? color.label : null);
       continue;
     }
     const [kind, id] = value.split(':');
