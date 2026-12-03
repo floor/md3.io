@@ -14,6 +14,7 @@ import { inflateSync } from 'node:zlib';
 import { THEME_ROLES, argbFromRgba, seedsFromPixels, themeColors, type VariantName } from '../src/shared/theme-engine';
 import { contrastRatio } from '../src/shared/color';
 import { checkedThemeRoles, INHERITED_FIXED_ROLES } from './theme-css-expectations';
+import { THEME_COLORS } from '../src/shared/theme-choice';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -399,7 +400,8 @@ try {
   await page.keyboard.press('Escape');
   await page.locator('.mtrl-menu--visible').waitFor({ state: 'detached' });
   const VARIANT_THEMES: [string, string][] = [['neutral', 'Neutral'], ['vibrant', 'Vibrant'], ['expressive', 'Expressive'], ['fidelity', 'Fidelity'], ['content', 'Content'], ['monochrome', 'Monochrome'], ['rainbow', 'Rainbow'], ['fruit-salad', 'Fruit Salad']];
-  assert(listed.length === 6 && listed.includes('Orange') && listed.includes('Blue') && !VARIANT_THEMES.some(([, label]) => listed.includes(label)), `The theme select lists themes, not variants: ${listed.join(', ')}`);
+  // Every header color, in order (More colors included, the owner, 2026-12-03), and no style.
+  assert(listed.join() === THEME_COLORS.map(c => c.label).join() && !VARIANT_THEMES.some(([, label]) => listed.includes(label)), `The theme select lists themes, not variants: ${listed.join(', ')}`);
   // Baseline × each variant is mtrl's shipped variant theme, every role.
   await pickTheme('Purple');
   const mode = (await siteMode()) === 'light' ? 'light' : 'dark';
