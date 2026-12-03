@@ -4,12 +4,12 @@
     "label": "hero",
     "background": "none",
     "layout": "stage",
-    "name": "time picker",
+    "name": "scroll time picker",
     "content": {
       "template": "picker",
-      "title": "Select time",
-      "type": "dial",
-      "value": "11:00"
+      "type": "scroll",
+      "inline": true,
+      "value": "07:00"
     }
   },
   "glance": {
@@ -27,18 +27,28 @@
   "groups": [
     {
       "key": "type",
-      "title": "Input mode",
-      "text": "A clock dial, or keyboard entry; people can switch between them with the toggle in the dialog.",
+      "title": "Variant",
+      "text": "Scroll fields that snap to a value, a clock dial, or keyboard entry. People switch to keyboard entry with the toggle in the picker.",
       "layout": "stage",
       "row": true,
       "values": [
+        {
+          "label": "scroll",
+          "name": "Scroll",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "07:00",
+            "type": "scroll"
+          }
+        },
         {
           "label": "dial",
           "name": "Dial",
           "content": {
             "template": "picker",
             "title": "Select time",
-            "value": "11:00",
+            "value": "07:00",
             "type": "dial"
           }
         },
@@ -48,8 +58,37 @@
           "content": {
             "template": "picker",
             "title": "Select time",
-            "value": "11:00",
+            "value": "07:00",
             "type": "input"
+          }
+        }
+      ]
+    },
+    {
+      "key": "inline",
+      "title": "Inline or modal",
+      "text": "In the page, each choice commits at once, with no Cancel and OK; in a dialog, OK commits the time.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "inline",
+          "name": "Inline",
+          "content": {
+            "template": "picker",
+            "value": "07:00",
+            "type": "scroll",
+            "inline": true
+          }
+        },
+        {
+          "label": "modal",
+          "name": "Modal",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "07:00",
+            "type": "scroll"
           }
         }
       ]
