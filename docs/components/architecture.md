@@ -3,6 +3,7 @@ created: 2026-09-21
 updated: 2026-11-19
 status: published
 description: How the material library is built in layers, from features and component factories to web components and the React, Vue, Svelte and Solid components.
+lead: Composition, lifecycle and the component APIs.
 ---
 
 # Architecture

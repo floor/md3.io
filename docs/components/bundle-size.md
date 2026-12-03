@@ -2,6 +2,7 @@
 created: 2026-11-25
 updated: 2026-11-25
 status: published
+lead: The size of each component, tree-shaking and how to measure.
 ---
 
 # Bundle size

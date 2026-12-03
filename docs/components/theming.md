@@ -2,6 +2,7 @@
 created: 2026-09-30
 updated: 2026-11-19
 status: published
+lead: Built-in themes, generated schemes and contrast.
 ---
 
 # Theming

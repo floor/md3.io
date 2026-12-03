@@ -2,6 +2,7 @@
 created: 2026-10-02
 updated: 2026-10-02
 status: published
+lead: Handlers, open state, Escape and stacked modals.
 ---
 
 # Events and overlays

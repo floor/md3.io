@@ -6,7 +6,7 @@ import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
-import { root, componentName, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
@@ -610,7 +610,7 @@ export async function handleRequest(request: Request): Promise<Response> {
     // title and status are a small header's (the owner, 2026-12-03).
     const heading = (startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/ : /<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<div class="meta">[\s\S]*?<\/div>)?/).exec(document.html)?.[0];
     const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], frameworkParent: frameworkPage ? frameworksPath : null });
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], lead: startLines[slug] ? undefined : documentMeta(slug).lead, frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
     response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);

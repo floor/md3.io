@@ -2,6 +2,7 @@
 created: 2026-09-30
 updated: 2026-11-30
 status: published
+lead: Imports, rendering and events with custom elements.
 ---
 
 # Web Components

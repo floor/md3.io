@@ -2,6 +2,7 @@
 created: 2026-11-30
 updated: 2026-11-30
 status: published
+lead: What to import, what each sheet holds, and how your CSS wins.
 ---
 
 # Stylesheets

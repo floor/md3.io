@@ -2,6 +2,7 @@
 created: 2026-11-30
 updated: 2026-11-30
 status: published
+lead: Changes in 3.17 and compatibility with 3.16.
 ---
 
 # Upgrading to 3.17
