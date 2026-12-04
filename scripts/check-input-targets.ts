@@ -137,9 +137,19 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
     const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', viewport: { width, height: 900 } });
     try {
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        const ready = () => { document.documentElement.dataset.inputRouteReady = location.pathname; };
+        addEventListener('load', ready, { once: true });
+        document.addEventListener('md3:navigated', ready);
+      });
       const errors: string[] = [];
       page.setDefaultTimeout(10000);
       page.on('pageerror', error => errors.push(error.message));
+      const arrived = async (path: string) => {
+        const url = new URL(path, base);
+        await page.waitForURL(url.href);
+        await page.waitForFunction(pathname => document.documentElement.dataset.inputRouteReady === pathname, url.pathname);
+      };
       // A component page opens with its settings closed: they are opened to reach the controls.
       const goto = async (path: string) => {
         await page.goto(new URL(path, base).href);
@@ -200,13 +210,12 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const resultHref = answer.results[1]?.url;
       assert(resultHref);
       await edge(page, results.nth(1), 'touch');
-      await page.waitForURL(new URL(resultHref, base).href);
+      await arrived(resultHref);
 
       await checkTargets(nav.getByRole('link'), `${width}px primary destinations`);
       await edge(page, nav.getByRole('link', { name: 'Components', exact: true }), 'touch', 'right');
-      await page.waitForURL(new URL('components/', base).href);
-      // The address can change while the previous page's section button is still visible.
-      await page.locator('.component-catalog').waitFor();
+      // The section button can look ready before the catalog's navigation is initialized.
+      await arrived('components/');
       const componentList = page.getByRole('navigation', { name: 'Component list', exact: true });
       // On a touchscreen the section list opens from the navigation button at every width.
       const sectionOpener = page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true });
@@ -228,7 +237,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const buttonLink = componentList.getByRole('link', { name: 'Buttons', exact: true });
       await checkTargets(componentList.getByRole('link'), `${width}px component list rows`);
       await edge(page, buttonLink, 'touch', 'left');
-      await page.waitForURL(new URL('components/button/', base).href);
+      await arrived('components/button/');
       // The list opens the Overview; the controls are on the Playground tab.
       await goto('/components/button/playground/');
       await checkVisualControlSizes(page);
