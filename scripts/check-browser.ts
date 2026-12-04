@@ -31,7 +31,7 @@ try {
   const button = preview.getByRole('button', { name: 'Button', exact: true });
   await button.waitFor();
   await button.click();
-  await page.getByRole('status').filter({ hasText: 'Button clicked' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Buttons clicked' }).waitFor();
   await page.screenshot({ animations: 'disabled', path: `${output}/button-desktop.png`, fullPage: true });
 
   const originalButton = await button.elementHandle();
@@ -250,24 +250,27 @@ try {
     await loadingPage.waitForFunction(() => getComputedStyle(document.querySelector('#preview')!).colorScheme === 'dark');
     const background = await loadingPage.locator('#preview').evaluate(element => getComputedStyle(element).backgroundColor);
     // The loading backdrop is the chosen theme's surface (ocean, dark, here), not a fixed colour.
-    const surface = await loadingPage.evaluate(() => {
+    const role = (name: string) => loadingPage.evaluate(name => {
       const probe = document.createElement('span');
-      probe.style.color = 'var(--mtrl-sys-color-surface)';
+      probe.style.color = `var(--mtrl-sys-color-${name})`;
       document.body.append(probe);
       const color = getComputedStyle(probe).color;
       probe.remove();
       return color;
-    });
+    }, name);
+    const surface = await role('surface');
+    // The preview's own page is the theme's surface-container-low.
+    const preview = await role('surface-container-low');
     assert(background === surface, `The empty iframe has a light loading background (${background} vs the theme surface ${surface})`);
     releaseDocument();
     const loadingFrame = loadingPage.frameLocator('#preview');
     await loadingFrame.locator('#stage').waitFor({ state: 'attached' });
     assert(await loadingFrame.locator('html').getAttribute('data-theme-mode') === 'dark', 'Preview waits for a bundle to apply dark mode');
     assert(await loadingFrame.locator('html').getAttribute('data-theme') === 'blue-baseline', 'Preview waits for a bundle to apply the saved color theme');
-    await loadingPage.waitForFunction(() => {
+    await loadingPage.waitForFunction(surface => {
       const doc = document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument;
-      return doc?.body && getComputedStyle(doc.body).backgroundColor === 'rgb(25, 28, 30)';
-    });
+      return doc?.body && getComputedStyle(doc.body).backgroundColor === surface;
+    }, preview);
     await loadingFrame.locator('html').evaluate(root => {
       const modes: string[] = [];
       (window as any).__previewModes = modes;
@@ -314,12 +317,15 @@ try {
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'light', 'The site mode and the preview mode moved apart');
   await page.evaluate(() => localStorage.setItem('md3-preview-appearance', '{invalid json'));
   await page.reload();
+  // An unreadable saved appearance is no choice: Purple, Baseline (the owner, 2026-12-02).
   await assertAppearance('baseline', 'light');
 
   await page.goto(`${base}components/button/develop/`);
   await page.locator('.component-hero h1').waitFor();
   await page.screenshot({ animations: 'disabled', path: `${output}/docs-desktop.png`, fullPage: false });
-  const tocHref = await page.locator('.doc-toc a').first().getAttribute('href');
+  // The first entry is the page itself, at its own address; the next ones are its sections.
+  assert(await page.locator('.doc-toc a').first().getAttribute('href') === '/components/button/develop/', 'The contents do not start with the page');
+  const tocHref = await page.locator('.doc-toc a').nth(1).getAttribute('href');
   assert(tocHref && await page.locator(tocHref).count() === 1, 'TOC target is missing');
 
   // Each served CSS bundle can override the shared shell. Check computed styles
@@ -328,7 +334,7 @@ try {
     { name: 'home', path: '' },
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
-    { name: 'docs', path: 'docs/frameworks/' },
+    { name: 'docs', path: 'develop/frameworks/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },
@@ -419,7 +425,7 @@ try {
   await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/develop/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}docs/frameworks/react/`);
+  await page.goto(`${base}develop/frameworks/react/`);
   const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();
@@ -508,7 +514,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}${route}`);
     // A guide's title is in its article; a component's Develop tab carries it in its header.
-    await page.locator(':is(.md, .component-hero) h1').first().waitFor();
+    await page.locator(':is(.md, .component-hero, .page-hero) h1').first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     const reading = await measureProse();
     assert(reading.count >= 2 && reading.narrow === 0 && reading.longest <= 125,
@@ -526,7 +532,7 @@ try {
     })));
     assert(blocks.length > 0 && blocks.every(block => block.focusable && /code$/i.test(block.name)),
       `${route} at ${width}: a code block is not a named focusable group (${JSON.stringify(blocks.slice(0, 3))})`);
-    if (width === 360 && route.includes('button')) {
+    if (width === 360 && route.includes('/develop/')) {
       const first = page.locator('.md pre').first();
       await first.focus();
       assert(await first.evaluate(pre => document.activeElement === pre), 'A code block did not take keyboard focus');
@@ -540,17 +546,17 @@ try {
     return reading;
   };
   for (const width of [360, 390, 412, 700, 1024, 1440]) {
-    // Guide prose and API prose: Getting started reads like a guide, Button carries
-    // the API tables.
+    // Guide prose and API prose: Installation reads like a guide, Navigation rail carries the
+    // API tables and enough full lines of prose to measure.
     await measureAt(width, 'get-started/installation/');
-    const api = await measureAt(width, 'components/button/develop/');
+    const api = await measureAt(width, 'components/navigation-rail/develop/');
     if (width === 1024) assert(api.toc === false, 'The table of contents shows below its breakpoint');
     if (width === 1440) {
       assert(api.toc === true, 'The table of contents is hidden at 1440 px');
-      await page.locator('.doc-toc a').first().click();
+      await page.locator('.doc-toc a').nth(1).click();
       await page.waitForTimeout(400);
       const landed = await page.evaluate(() => {
-        const toc = document.querySelector('.doc-toc a')!;
+        const toc = document.querySelectorAll('.doc-toc a')[1]!;
         const heading = document.querySelector(toc.getAttribute('href')!)!;
         const box = heading.getBoundingClientRect();
         return box.top >= 0 && box.top < window.innerHeight;

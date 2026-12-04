@@ -164,6 +164,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const active = await query.getAttribute('aria-activedescendant');
       await query.press('ArrowDown');
       assert.notEqual(await query.getAttribute('aria-activedescendant'), active, 'ArrowDown selects the next search result');
+      // Escape empties the query, then closes the search.
+      await page.keyboard.press('Escape');
+      assert.equal(await query.inputValue(), '');
       await page.keyboard.press('Escape');
       await searchDialog.waitFor({ state: 'hidden' });
       assert(await search.evaluate(node => node.matches(':focus-visible')), 'Search returns visible keyboard focus');
@@ -188,10 +191,11 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
 
       await search.press('Enter');
       await query.fill('dialog');
-      const result = results.nth(1);
-      const resultHref = await result.getAttribute('href');
+      // The results are the search's own options, not links: the page opened is the site index's.
+      const answer = await (await page.request.get(new URL('/api/search?q=dialog', base).href)).json() as { results: { url: string }[] };
+      const resultHref = answer.results[1]?.url;
       assert(resultHref);
-      await edge(page, result, 'touch');
+      await edge(page, results.nth(1), 'touch');
       await page.waitForURL(new URL(resultHref, base).href);
 
       await checkTargets(nav.getByRole('link'), `${width}px primary destinations`);
@@ -314,7 +318,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await goto('/styles/color-lab/');
       await page.locator('#colour-lab-stage[data-ready="true"]').waitFor();
       await checkTargets(page.locator('.lab-seed, .lab-sample, .lab-upload, #lab-contrast'), `${width}px Colour Lab controls`);
-      const seed = page.locator('.lab-seed[data-seed="#0061A4"]');
+      const seed = page.locator('.lab-seed[data-seed="#0061a4"]');
       assert.equal(await seed.getAttribute('aria-pressed'), 'false');
       await edge(page, seed, 'touch', 'right');
       await seed.and(page.locator('[aria-pressed="true"]')).waitFor();

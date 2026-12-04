@@ -18,6 +18,8 @@ function assert(condition: unknown, message: string): asserts condition { if (!c
 try {
   // A fresh context: theme baseline, mode light, vanilla code.
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  // The states below are Baseline's: the site opens in Monochrome (2026-11-30), so the style is chosen first.
+  await context.addInitScript(() => { if (!localStorage.getItem('md3-preview-appearance')) localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: 'baseline' })); });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const errors: string[] = [];

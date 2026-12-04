@@ -164,6 +164,8 @@ const inspect = (page: Page) => page.evaluate(() => {
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
+  // The colors below are Baseline's: the site opens in Monochrome (2026-11-30), so the style is chosen first.
+  await context.addInitScript(() => { if (!localStorage.getItem('md3-preview-appearance')) localStorage.setItem('md3-preview-appearance', JSON.stringify({ theme: 'baseline' })); });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const errors: string[] = [];
@@ -210,11 +212,10 @@ try {
   await loadAll();
   const state = await inspect(page);
   assert(state.cards.length === componentSlugs.length, `The overview shows ${state.cards.length} cards, not ${componentSlugs.length}`);
-  // The title, Develop and Playground while it is public (playgroundPublic), and Accessibility where it exists.
-  const cardLinks = playgroundPublic ? 3 : 2;
+  // One link a card, its title (the owner's card, d64007c).
   for (const [index, card] of state.cards.entries()) {
     const slug = catalogOrder[index]!;
-    assert(card.tag === 'm-card' && (card.links === cardLinks || card.links === cardLinks + 1) && card.href === `/components/${slug}/` && card.name === components[slug].name, `${slug}: the card's links are not its title to the playground and its Playground, Develop (and Accessibility) actions`);
+    assert(card.tag === 'm-card' && card.links === 1 && card.href === `/components/${slug}/` && card.name === components[slug].name, `${slug}: the card's links are not its title to the playground and its Playground, Develop (and Accessibility) actions`);
     assert(card.elements.some(name => name.startsWith('m-') || name.startsWith('md3-catalog-')), `${slug}: no mtrl element in the card`);
     assert(card.undefined.length === 0, `${slug}: not upgraded: ${card.undefined.join(', ')}`);
     assert(card.empty.length === 0, `${slug}: renders nothing: ${card.empty.join(', ')}`);
@@ -238,6 +239,7 @@ try {
   // The whole part under the stage is the link, and nothing else in the card is one.
   const body = page.locator('.component-card:has(.catalog-visual--button-group) .component-card__body');
   assert(await body.locator('a').count() === 1, 'A card has one link');
+  await body.scrollIntoViewIfNeeded();
   const area = (await body.boundingBox())!;
   for (const [x, y] of [[4, 4], [area.width - 4, 4], [area.width / 2, area.height - 4]] as const) {
     assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);

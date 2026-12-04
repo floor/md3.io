@@ -49,7 +49,7 @@ try {
   await field.fill('Colour studies');
   const originalField = await field.elementHandle();
   for (const [seed] of LAB_SEEDS) {
-    await page.locator('[data-seed="' + seed + '"]').click();
+    await page.locator('.lab-seed[data-seed="' + seed + '"]').click();
     state.seed = seed.toLowerCase();
     await checkScheme();
   }
@@ -135,7 +135,7 @@ try {
   // An older extraction must not replace a seed chosen while it was pending.
   await page.route('**/assets/playground/landscape-1.svg', async route => { await new Promise(resolve => setTimeout(resolve, 150)); await route.continue(); });
   await page.getByRole('button', { name: 'Use Alpine image', exact: true }).click();
-  await page.locator('[data-seed="#0061A4"]').click(); state.seed = '#0061a4'; await checkScheme();
+  await page.locator('.lab-seed[data-seed="#0061a4"]').click(); state.seed = '#0061a4'; await checkScheme();
   await page.waitForLoadState('networkidle');
   await checkScheme();
   await page.waitForFunction(() => !document.querySelector('#lab-announcement')?.textContent);
