@@ -170,7 +170,8 @@ export const frameworkCards = frameworkGuides.filter(({ slug }) => !isOwnApi(slu
 export const ownApiCards = frameworkGuides.filter(({ slug }) => isOwnApi(slug)).map(({ slug }) => entry(slug));
 const developOverview = { name: 'Develop overview', href: '/develop/' };
 const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) : {
-  name: item.name, id: item.id, items: item.slugs.map(entry),
+  // Develop's groups start open (the owner, 2026-12-04).
+  name: item.name, id: item.id, items: item.slugs.map(entry), expanded: true,
   ...'overview' in item ? { overview: entry(item.overview), href: docHref(item.overview) } : {},
 });
 export const developDrawer = [developOverview, ...developMenu];
