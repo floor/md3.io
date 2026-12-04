@@ -29,9 +29,9 @@ const setNames = ['views', 'places', 'sizes', 'price', 'media'] as const;
  */
 const source = 'https://m3.material.io/components/segmented-buttons/guidelines';
 const segmentedButtonScenarios: readonly Scenario[] = [
-  { id: 'places', name: 'Restaurants or bars', source, description: 'Someone looking for a place to eat switches the results between restaurants and bars.', options: { segments: 'places', mode: 'single' } },
-  { id: 'beverage-size', name: 'Beverage size', source, description: 'Someone ordering a drink chooses one of three sizes.', options: { segments: 'sizes', mode: 'single' } },
-  { id: 'price-filter', name: 'Price filter', source, description: 'Someone searching restaurants filters by any number of price ranges.', options: { segments: 'price', mode: 'multi' } },
+  { id: 'places', name: 'Restaurants or bars', source, description: 'Someone looking for a place to eat switches the results between restaurants and bars.', options: { segments: 'places', selection: 'single' } },
+  { id: 'beverage-size', name: 'Beverage size', source, description: 'Someone ordering a drink chooses one of three sizes.', options: { segments: 'sizes', selection: 'single' } },
+  { id: 'price-filter', name: 'Price filter', source, description: 'Someone searching restaurants filters by any number of price ranges.', options: { segments: 'price', selection: 'multi' } },
 ];
 
 export const segmentedButtonComponent = {
@@ -41,13 +41,13 @@ export const segmentedButtonComponent = {
   styles: ['segmented-button'],
   scenarios: segmentedButtonScenarios,
   controls: [
-    ...section('Appearance', [choose('mode', 'Selection', ['single', 'multi'], 'single'), choose('density', 'Density', ['default', 'comfortable', 'compact'], 'default')]),
+    ...section('Appearance', [choose('selection', 'Selection', ['single', 'multi'], 'single'), choose('density', 'Density', ['default', 'comfortable', 'compact'], 'default')]),
     ...section('Content', [{ ...choose('segments', 'Segments', setNames, 'views', 'select'), labels: { views: 'Day, week, month', places: 'Restaurants, bars', sizes: 'Beverage sizes', price: 'Price ranges', media: 'Music, albums, podcasts' } }, toggle('icons', 'Icons (music set)')]),
     ...section('Behavior', [disabled]),
   ],
   config: (state: ComponentState): SegmentedButtonConfig => {
     const set = segmentSets[pick(state, 'segments', setNames, 'views')]!;
-    const mode = pick(state, 'mode', ['single', 'multi'], 'single');
+    const mode = pick(state, 'selection', ['single', 'multi'], 'single');
     const chosen = mode === 'multi' ? set.selected : set.selected.slice(0, 1);
     const segments: SegmentConfig[] = set.segments.map(segment => ({
       text: segment.text, value: segment.value,
