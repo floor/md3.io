@@ -166,7 +166,8 @@ try {
   const directory = desk.getByRole('navigation', { name: 'Component list', exact: true });
   const buttons = directory.getByRole('button', { name: 'Buttons', exact: true });
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'desktop client visit retains the open family');
-  assert.equal(await directory.getByRole('button', { name: 'Sheets', exact: true }).getAttribute('aria-expanded'), 'true', 'every family starts open');
+  // Families start closed but the current page's (the owner, 2026-12-04).
+  assert.equal(await directory.getByRole('button', { name: 'Sheets', exact: true }).getAttribute('aria-expanded'), 'false', 'a family without the current page starts closed');
   await buttons.click();
   assert.equal(await buttons.getAttribute('aria-expanded'), 'false', 'a click closes the family');
   await desk.locator('.component-card h3').getByRole('link', { name: 'Icon buttons', exact: true }).click();
