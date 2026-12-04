@@ -2,12 +2,12 @@
 // request of 2026-11-26). Laid out as the parity matrix the owner likes, from material's components in
 // md3.io's design: a masthead, a summary card per browser, a caution line, a controls bar (search and
 // filter chips with counts), a sticky column header, a section per component (its meters and its rows,
-// each disclosing its detail), and a tray of what the filters select, with a copy button.
+// each disclosing its detail).
 //
 // The data is material's public matrix file, schema v1 agreed with material on 2026-11-26, vendored at the
 // pinned version by `bun run specs:sync` into data/specs/<version>.json. Until material tags the
 // first real file, the page renders a labelled sample. Scores are derived here. The search, the chips and
-// the tray run in src/client/specs.ts; without scripts every row shows, details open.
+// the count run in src/client/specs.ts; without scripts every row shows, details open.
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
@@ -247,10 +247,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
 
-  const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`
-    + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
-
-  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], html: `<div class="matrix" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div>${tray}</div>` };
+  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], html: `<div class="matrix" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div></div>` };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

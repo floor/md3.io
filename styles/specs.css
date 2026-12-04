@@ -1,6 +1,6 @@
 /* The specs matrix (src/server/specs.ts), laid out as the parity matrix the owner likes:
    masthead, a summary card per browser, a caution line, the controls bar, a sticky column header, a section
-   per component with its rows, and a tray of the selection. md3.io's tokens, both themes. */
+   per component with its rows. md3.io's tokens, both themes. */
 .specs-page { box-sizing: border-box; width: min(100% - 2 * clamp(16px, 4vw, 48px), 1208px); margin: 40px auto 120px; color: var(--text); }
 .matrix { --matrix-cols: minmax(0, 1fr) repeat(2, minmax(120px, 200px)) minmax(88px, 140px); }
 .matrix[data-only="spec"], .matrix[data-only="compose"] { --matrix-cols: minmax(0, 1fr) minmax(120px, 200px) minmax(88px, 140px); }
@@ -87,10 +87,6 @@
 .matrix-detail dd { margin: 0; line-height: 1.5; }
 .matrix-detail strong { font-weight: 500; }
 
-/* The tray: what the filters select, and the copy */
-.matrix-tray { position: fixed; z-index: 3; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 20px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-high, var(--surface-2)); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15), 0 8px 24px rgb(0 0 0 / 0.12); }
-.matrix-tray__count { margin: 0; font-size: 14px; }
-.matrix-tray__count[data-copied]::after { content: ' · copied'; color: var(--mtrl-sys-color-primary); }
 .matrix--list.matrix--scripted .matrix-fallback, .matrix--list:not(.matrix--scripted) .matrix-list { display: none; }
 .matrix-list { height: min(70vh, 720px); border: 1px solid var(--mtrl-sys-color-outline-variant); border-radius: 16px; overflow: hidden; }
 .matrix-list .matrix-row { height: 100%; display: grid; align-items: center; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
@@ -119,13 +115,12 @@
 .matrix-group { margin: 0; padding: 0 16px; height: 100%; display: flex; align-items: center; font: 500 16px/24px var(--font-sans); background: var(--mtrl-sys-color-surface-container-low); }
 .matrix--list .matrix-row__main { padding-left: 16px; }
 .matrix-fallback .matrix-group { height: 48px; margin-top: 16px; border-radius: 12px; }
-.matrix:not(.matrix--scripted) .matrix-tray, .matrix:not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
+.matrix:not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
 @media (max-width: 599px) {
   .matrix { --matrix-cols: minmax(0, 1fr) repeat(2, 44px) 0; }
   .matrix-row__cell .matrix-value, .matrix-row__material, .matrix-colhead > [data-col="material"] { display: none; }
   .matrix-row__cell { justify-content: center; padding: 0; }
   .matrix-colhead > span:not(:first-child) { text-align: center; padding: 0; font-size: 10px; }
-  .matrix-tray { left: 16px; right: 16px; bottom: calc(80px + 12px + env(safe-area-inset-bottom)); justify-content: space-between; }
   .matrix-detail { padding-left: 16px; }
 }
 .matrix-detail dd { overflow-wrap: anywhere; }
