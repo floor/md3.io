@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { components, componentSlugs } from '../src/shared/components';
+import { carouselPhotos } from '../src/shared/carousel-photos';
 import * as panel from './panel-driver';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
@@ -136,7 +137,8 @@ try {
       await frame.locator('.mtrl-carousel__item').first().press('ArrowRight');
       await valueIs('initialSlide', '1');
       // End reaches the collection's last photo, and the control names it (it listed the first 24 only).
-      const last = String(await frame.locator('.mtrl-carousel__item').count() - 1);
+      // The carousel renders a window of items, so the last index comes from the collection.
+      const last = String(carouselPhotos('multi-browse').length - 1);
       await frame.locator('.mtrl-carousel__item').nth(23).press('End');
       await valueIs('initialSlide', last);
       await frame.locator('.mtrl-carousel__item').last().press('Home');
