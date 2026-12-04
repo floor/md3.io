@@ -55,14 +55,18 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
+    "layout": {
+      "name": "phone-top",
+      "width": 460,
+      "height": 380
+    },
     "name": "places at a glance",
     "content": {
-      "template": "carousel",
-      "layout": "multi-browse",
+      "template": "carousel-show-all",
+      "layout": "hero",
       "gap": 8,
       "padding": 0,
-      "itemWidth": 200,
+      "itemWidth": 300,
       "photos": [
         703,
         984,
@@ -70,7 +74,10 @@
         670,
         129,
         65
-      ]
+      ],
+      "count": 7,
+      "height": 240,
+      "action": "Show all"
     },
     "tools": {
       "options": [

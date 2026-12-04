@@ -16,6 +16,7 @@ export const define = (visual?: Element): void => {
   });
   // The Overview's playgrounds: the element itself.
   defineCarousel();
-  // The header's saved places: the visitor's lists under the carousel.
+  // The header's saved places, the visitor's lists under the carousel; At a glance's button to show them all.
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
+  if (visual?.querySelector('m-button')) void import('./button').then(scene => scene.define(visual));
 };

@@ -174,6 +174,25 @@ dialog.getContentElement().append(sounds.element);
 dialog.open();`,
   };
 };
+/** A string as the generated code writes it: single-quoted. */
+const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+/**
+ * A phone screen with a carousel at its top (the carousel's header and At a glance, as M3's figures): `count` photos
+ * at most, alone as M3's are (each named by its alt text), `height` tall (200px), then what the screen adds below. Its code is the whole
+ * screen: the carousel's own generated code first, then the parts below, appended in order.
+ */
+function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
+  const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
+  const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
+    slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
+  const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
+  const vanilla = nameIcons(carousel
+    .replace("import { createCarousel } from 'material';", `import { ${['createCarousel', ...below.imports].join(', ')} } from 'material';`)
+    .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
+    .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
+    + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
+  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="height: ${height}px"`)}${below.markup}</div>` };
+}
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
 const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
   `<md3-catalog-${slug}-figure class="property-surface" data-playground-surface="events" config="${escape(JSON.stringify(config))}"${scene ? ` scene="${escape(JSON.stringify(scene))}"` : ''}></md3-catalog-${slug}-figure>`;
@@ -345,40 +364,41 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
-  // list row with its icon and a menu. Its code is the whole screen, the carousel's own code first.
+  // list row with its icon and a menu.
   'carousel-lists': (slug, settings) => {
-    const { layout, photos, count, title, rows, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; title: string; rows: string[][] };
-    // `count` photos at most (the owner, 2026-12-04: seven here).
-    const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
-      // Photos alone, as M3's figure: each named by its alt text, no title over it.
-      slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
+    const { title, rows, ...options } = settings as { title: string; rows: string[][] };
     const icon = (name: string) => symbols[name as keyof typeof symbols];
     const items = rows.flatMap(([headline, supporting, symbol], at) => [
       ...(at ? [m('list-item', { kind: 'divider' })] : []),
       m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-icon': icon(symbol!), 'trailing-icon': symbols.moreVert }),
     ]).join('');
-    const list = m('list', { 'aria-label': title, selection: 'none' }, items);
-    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
-    const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
-    const vanilla = nameIcons(carousel
-      .replace("import { createCarousel } from 'material';", "import { createCarousel, createList } from 'material';")
-      .replace(/carousel\.element\.style\.height = [^\n]*\n/, "carousel.element.style.height = '200px';\n")
-      .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
-      + `
+    return carouselScreen(slug, options, {
+      markup: `<h3>${escape(title)}</h3>${m('list', { 'aria-label': title, selection: 'none' }, items)}`,
+      imports: ['createList'], parts: ['heading', 'lists.element'],
+      code: `
 const heading = document.createElement('h2');
-heading.textContent = ${q(title)};
+heading.textContent = ${quoted(title)};
 
 // The visitor's lists, a line between each, an icon leading and a menu trailing.
 const lists = createList({
-  ariaLabel: ${q(title)},
+  ariaLabel: ${quoted(title)},
   items: [
-${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider' },\n" : ''}    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, leading: { type: 'icon', content: '${icon(symbol!)}' }, trailing: { type: 'icon', content: '${symbols.moreVert}' } },`).join('\n')}
+${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider' },\n" : ''}    { headline: ${quoted(headline!)}, supportingText: ${quoted(supporting!)}, leading: { type: 'icon', content: '${icon(symbol!)}' }, trailing: { type: 'icon', content: '${symbols.moreVert}' } },`).join('\n')}
   ],
 });
-
-document.body.append(carousel.element, heading, lists.element);
-`);
-    return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, '')}<h3>${escape(title)}</h3>${list}</div>` };
+`,
+    });
+  },
+  // Places at a glance (as M3's hero carousel figure): the carousel, and a text button under it to show them all.
+  'carousel-show-all': (slug, settings) => {
+    const { action, ...options } = settings as { action: string };
+    return carouselScreen(slug, options, {
+      markup: `<div class="property-app__actions">${m('button', { variant: 'text' }, escape(action))}</div>`,
+      imports: ['createButton'], parts: ['showAll.element'],
+      code: `
+const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
+`,
+    });
   },
   // An app's list, filling its screen.
   'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
@@ -1037,7 +1057,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Its items change size as they scroll, and settle into place.</li>'
       + '<li>Five layouts: multi-browse, uncontained, hero, centred hero and full-screen.</li>'
       + '<li>Scrolling settles on an item by default; an uncontained carousel scrolls freely.</li></ul>',
-    caption: 'Places to explore, in the default multi-browse layout: drag or scroll it.', kind: 'carousel',
+    caption: 'Places to explore in the hero layout: one large photo, the next one narrow, and a button to show them all. Drag or scroll it.', kind: 'carousel',
   },
   card: {
     points: '<ul><li>One subject on one surface: its media, a title, supporting text and its actions.</li>'
