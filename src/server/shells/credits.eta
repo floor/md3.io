@@ -13,7 +13,11 @@
   <h2>Icons</h2>
   <p>The icons are <strong>Material Symbols</strong> by Google (<a href="https://github.com/google/material-design-icons">google/material-design-icons</a>), licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
   <p>The GitHub mark in the footer is from <strong>Octicons</strong> by GitHub (<a href="https://github.com/primer/octicons">primer/octicons</a>), licensed under the MIT License; the npm and Material Design logos are from <strong>Simple Icons</strong> (<a href="https://github.com/simple-icons/simple-icons">simple-icons/simple-icons</a>), released under CC0 1.0. GitHub, npm and Material Design are trademarks of their owners.</p>
+  <h2>Photos</h2>
+  <p>The photos in the examples come from <strong>Lorem Picsum</strong> (<a href="https://picsum.photos">picsum.photos</a>), created by David Marby and Nijiko Yonskai (<a href="https://github.com/DMarby/picsum-photos">DMarby/picsum-photos</a>, MIT License). Its images are from <a href="https://unsplash.com">Unsplash</a>, each credited to its photographer there.</p>
+  <h2>Tools</h2>
+  <p>md3.io is built, tested and served with <strong>Bun</strong> (<a href="https://bun.sh">bun.sh</a>, <a href="https://github.com/oven-sh/bun">oven-sh/bun</a>).</p>
   <h2>The library</h2>
   <p><a href="https://github.com/floor/material">material</a> is open source under the MIT License.</p>
-  <p>Last updated 1 December 2026.</p>
+  <p>Last updated 5 December 2026.</p>
 </article></div></div>
