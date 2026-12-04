@@ -205,6 +205,8 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(nav.getByRole('link'), `${width}px primary destinations`);
       await edge(page, nav.getByRole('link', { name: 'Components', exact: true }), 'touch', 'right');
       await page.waitForURL(new URL('components/', base).href);
+      // The address can change while the previous page's section button is still visible.
+      await page.locator('.component-catalog').waitFor();
       const componentList = page.getByRole('navigation', { name: 'Component list', exact: true });
       // On a touchscreen the section list opens from the navigation button at every width.
       const sectionOpener = page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true });
