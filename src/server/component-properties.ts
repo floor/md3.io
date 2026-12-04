@@ -344,6 +344,42 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     const strip = markup.replace(/ style="[^"]*"/, '');
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },
+  // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
+  // list row with its icon and a menu. Its code is the whole screen, the carousel's own code first.
+  'carousel-lists': (slug, settings) => {
+    const { layout, photos, count, title, rows, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; title: string; rows: string[][] };
+    // `count` photos at most (the owner, 2026-12-04: seven here).
+    const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
+      // Photos alone, as M3's figure: each named by its alt text, no title over it.
+      slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
+    const icon = (name: string) => symbols[name as keyof typeof symbols];
+    const items = rows.flatMap(([headline, supporting, symbol], at) => [
+      ...(at ? [m('list-item', { kind: 'divider' })] : []),
+      m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-icon': icon(symbol!), 'trailing-icon': symbols.moreVert }),
+    ]).join('');
+    const list = m('list', { 'aria-label': title, selection: 'none' }, items);
+    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
+    const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
+    const vanilla = nameIcons(carousel
+      .replace("import { createCarousel } from 'material';", "import { createCarousel, createList } from 'material';")
+      .replace(/carousel\.element\.style\.height = [^\n]*\n/, "carousel.element.style.height = '200px';\n")
+      .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
+      + `
+const heading = document.createElement('h2');
+heading.textContent = ${q(title)};
+
+// The visitor's lists, a line between each, an icon leading and a menu trailing.
+const lists = createList({
+  ariaLabel: ${q(title)},
+  items: [
+${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider' },\n" : ''}    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, leading: { type: 'icon', content: '${icon(symbol!)}' }, trailing: { type: 'icon', content: '${symbols.moreVert}' } },`).join('\n')}
+  ],
+});
+
+document.body.append(carousel.element, heading, lists.element);
+`);
+    return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, '')}<h3>${escape(title)}</h3>${list}</div>` };
+  },
   // An app's list, filling its screen.
   'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
   // Tasks to tick (src/client/catalog/list.ts).
@@ -695,7 +731,11 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
-      codes: optionCodes(value.tools, on => codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
+      // With options on, a template that writes its own code is made again with them (the carousel screen's loop).
+      codes: optionCodes(value.tools, on => {
+        const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
+        return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, slug: made.slug, after: made.after, items: made.items });
+      }) }],
   }));
 }
 const idRefAttributes = new Set(['for', 'headers', 'form', 'list', 'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details', 'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'popovertarget', 'commandfor']);

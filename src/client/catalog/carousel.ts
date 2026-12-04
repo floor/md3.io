@@ -9,11 +9,13 @@ import { surface } from './surface';
 
 const slides = () => carouselPlaces.map(place => ({ image: picsum(place.id), alt: `${place.title}, ${place.location}`, title: place.title, description: place.location }));
 
-export const define = (): void => {
+export const define = (visual?: Element): void => {
   surface('md3-catalog-carousel', ['carousel'], () => {
     const carousel = createCarousel({ ariaLabel: 'Places to explore', itemWidth: 200, gap: 8, padding: 0, cornerRadius: 28, snap: false, slides: slides() });
     return { element: carousel.element, destroy: () => carousel.destroy() };
   });
   // The Overview's playgrounds: the element itself.
   defineCarousel();
+  // The header's saved places: the visitor's lists under the carousel.
+  if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
 };

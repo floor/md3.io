@@ -553,6 +553,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app.property-app--downloads > h3 { margin: 16px 16px 0; font: 400 28px/36px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
 .property-app.property-app--downloads > m-segmented-button { display: grid; margin: 0 16px; }
 .property-app.property-app--downloads > m-list { margin: 0 16px; }
+.property-app.property-app--carousel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
+.property-app.property-app--carousel > m-carousel { flex: none; height: 200px; margin: 0 16px; }
+.property-app.property-app--carousel > h3 { margin: 16px 16px 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
 .property-app.property-app--usage { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 16px 0; }
 .property-app.property-app--usage > m-icon-button { align-self: flex-start; margin-inline-start: -8px; }
 .property-usage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
