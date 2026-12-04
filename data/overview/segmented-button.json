@@ -95,7 +95,7 @@
     "layout": {
       "name": "phone-top",
       "width": 380,
-      "height": 440
+      "height": 380
     },
     "content": {
       "template": "data-usage",
@@ -293,7 +293,6 @@
       "title": "Density",
       "text": "Each step down takes 4px from the height: 40, 36 and 32px. Only the height changes.",
       "layout": "stage",
-      "row": true,
       "values": [
         {
           "label": "default",
@@ -366,7 +365,9 @@
             "density": "compact"
           }
         }
-      ]
+      ],
+      "set": true,
+      "stack": true
     }
   ]
 }
