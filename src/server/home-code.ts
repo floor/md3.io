@@ -11,8 +11,9 @@ const FRAMEWORK_SNIPPETS: readonly [id: string, name: string, code: string, note
   ['solid', 'Solid', "import { Button } from 'material/solid';\n\n<Button variant=\"filled\">Save</Button>", "<Button> and the others, from material/solid."],
 ];
 
-let cached: { frameworks: { id: string; name: string; note: string; html: string }[]; lightweight: string } | undefined;
+let cached: { frameworks: { id: string; name: string; note: string; html: string; imports: string }[]; lightweight: string } | undefined;
 export const homeCode = () => cached ??= {
-  frameworks: FRAMEWORK_SNIPPETS.map(([id, name, code, note]) => ({ id, name, note, html: highlightCode(code, 'javascript') })),
+  // `imports`: the snippet's opening lines, its imports, for the hero's install box (the owner, 2026-12-05).
+  frameworks: FRAMEWORK_SNIPPETS.map(([id, name, code, note]) => ({ id, name, note, html: highlightCode(code, 'javascript'), imports: highlightCode(code.split('\n\n')[0]!, 'javascript') })),
   lightweight: highlightCode("import { createButton } from 'material';\nimport 'material/styles/base';\nimport 'material/styles/button';", 'javascript'),
 };

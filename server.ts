@@ -47,7 +47,10 @@ import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, ty
 const homeInstall = (): string =>
   renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: defaultRelease(), 'aria-label': 'Release to install' },
     offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${[label, releaseVersion(id)].filter(Boolean).join(' ')}</m-chip>`).join(''), renderStyles)
-  + renderInstall('material');
+  // The framework chips of the playgrounds and guides, and the chosen framework's import under the command (the owner, 2026-12-05).
+  + frameworkChipsRow(() => true, 'docs-frameworks hero__frameworks', false)
+  + renderInstall('material')
+  + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('');
 
 const eta = new Eta({ views: resolve(root, 'src/server/shells'), cache: process.env.NODE_ENV === 'production' });
 const commonHeaders = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
