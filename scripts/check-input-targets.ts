@@ -214,10 +214,11 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(componentList.getByRole('button'), `${width}px component family disclosures`);
       // The drawer is dense (36dp rows, 48dp targets), so neighbouring targets overlap
       // vertically by design: tap a row's side edge, not its top outset.
-      // The sections start open: a tap closes one, another opens it.
+      // The sections start closed on the overview, which none holds (the owner, 2026-12-04): a tap opens one, the
+      // next closes it, a third opens it again for the rows below.
       const buttonsFamily = componentList.getByRole('button', { name: 'Buttons', exact: true });
-      assert.equal(await buttonsFamily.getAttribute('aria-expanded'), 'true', `${width}px sections start open`);
-      for (const expanded of ['false', 'true']) {
+      assert.equal(await buttonsFamily.getAttribute('aria-expanded'), 'false', `${width}px sections start closed`);
+      for (const expanded of ['true', 'false', 'true']) {
         await edge(page, buttonsFamily, 'touch', 'left');
         assert.equal(await buttonsFamily.getAttribute('aria-expanded'), expanded, `${width}px a tap at the edge toggles the section`);
       }
