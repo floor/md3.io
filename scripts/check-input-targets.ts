@@ -213,9 +213,10 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(sectionOpener, `${width}px section navigation button`);
       await edge(page, sectionOpener, 'touch');
       await componentList.waitFor();
+      assert.equal(await page.locator('#site-nav-dialog m-drawer.site-drawer').getAttribute('dense') !== null, width >= 600,
+        `${width}px section drawer uses the expected density`);
       await checkTargets(componentList.getByRole('button'), `${width}px component family disclosures`);
-      // The drawer is dense (36dp rows, 48dp targets), so neighbouring targets overlap
-      // vertically by design: tap a row's side edge, not its top outset.
+      // Tap the side edge: a dense drawer's 36dp rows can overlap vertically with the next target.
       // The sections start closed on the overview, which none holds (the owner, 2026-12-04): a tap opens one, the
       // next closes it, a third opens it again for the rows below.
       const buttonsFamily = componentList.getByRole('button', { name: 'Buttons', exact: true });

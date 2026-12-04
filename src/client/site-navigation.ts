@@ -266,6 +266,10 @@ export function initSiteNavigation(content: HTMLElement, life: PageLifecycle) {
     const drawer = section?.querySelector('m-drawer');
     const sectionParent = section?.parentNode;
     const sectionNext = section?.nextSibling ?? null;
+    // Fetched pages do not run the parser-time script. Set density before the drawer can open.
+    const syncDensity = () => drawer?.toggleAttribute('dense', !compact.matches);
+    syncDensity();
+    life.events(compact).addEventListener('change', syncDensity);
 
     void import('./catalog/navigation-rail').then(({ define }) => { if (life.active) define(); });
     if (drawer) void import('./catalog/drawer').then(({ defineSiteDrawer }) => {
