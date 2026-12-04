@@ -16,7 +16,7 @@ export async function checkTargets(targets: Locator, description: string, allowE
   for (const disclosure of await disclosures.all()) {
     if (await disclosure.isVisible()) await disclosure.scrollIntoViewIfNeeded();
   }
-  const targetBoxes = await targets.evaluateAll((nodes, layout) => nodes.flatMap(node => {
+  const targetBoxes = await targets.evaluateAll((nodes, { layout, targetSize, denseToggleHeight }) => nodes.flatMap(node => {
     // A long list does not fit the window: each disclosure is measured where it can be hit.
     if (node.matches('[part~="item-toggle"]')) node.scrollIntoView({ block: 'center', behavior: 'instant' });
     if (node.matches(':disabled, [aria-disabled="true"]') || layout && node.matches('[type="file"], [tabindex="-1"][aria-hidden="true"]')) return [];
@@ -62,23 +62,30 @@ export async function checkTargets(targets: Locator, description: string, allowE
         }
         return total;
       };
-      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName, denseToggle: true }];
+      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName, minHeight: denseToggleHeight }];
     }
     const hitPart = target.matches('.mtrl-chip__action') ? '::before'
       : target.matches('.component-card h3 a, .doc-card h3 a, .mtrl-button, .mtrl-icon-button, .site-icon-button, .mtrl-drawer__item, .mtrl-menu__item, .mtrl-select, [part~="field"], .mtrl-slider__container, [part~="toggle-type"], [part~="cancel"], [part~="confirm"], .mtrl-text-field__trailing-icon')
         ? '::after' : null;
     const hit = hitPart && getComputedStyle(target, hitPart);
     const expanded = hit && hit.content !== 'none' && hit.pointerEvents !== 'none';
+    let minHeight = targetSize;
+    if (matchMedia('(min-width: 600px)').matches && root instanceof ShadowRoot) {
+      // The owner (2026-12-04) accepts 36px for dense section links until floor/material#864 is fixed.
+      if (root.host.matches('m-drawer[dense]') && target.matches('a[href].mtrl-drawer__item--selectable[part~="item"]')) minHeight = 36;
+      // The owner chose compact menus from 600px (2026-12-03 and 2026-12-04). Keep their 44px floor until floor/material#864 is fixed.
+      if (root.host.matches('m-menu[dense]') && target.matches('.mtrl-menu__item')) minHeight = 44;
+    }
     return [{
       width: Math.max(bounds.width, expanded ? parseFloat(hit.width) || 0 : 0),
       height: Math.max(bounds.height, expanded ? parseFloat(hit.height) || 0 : 0),
       name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName,
-      denseToggle: false,
+      minHeight,
     }];
-  }), allowEmpty);
+  }), { layout: allowEmpty, targetSize, denseToggleHeight });
   assert(allowEmpty || targetBoxes.length > 0, `${description}: no visible controls`);
-  const undersized = targetBoxes.filter(({ width, height, denseToggle }) => width < targetSize - 0.1 || height < (denseToggle ? denseToggleHeight : targetSize) - 0.1);
-  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48 × 48px (a dense drawer's toggle, 48 × 36px)`);
+  const undersized = targetBoxes.filter(({ width, height, minHeight }) => width < targetSize - 0.1 || height < minHeight - 0.1);
+  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48px wide and meet their minimum height in pixels`);
 }
 
 async function edge(page: Page, target: Locator, input: 'touch' | 'pointer', side: 'left' | 'right' | 'top' | 'top-right' = 'top') {
