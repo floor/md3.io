@@ -80,7 +80,8 @@ export function initializeTheme(): void {
   const root = document.documentElement;
   let saved: Record<string, unknown> = {};
   let chosenMode: string | null = null;
-  try { saved = JSON.parse(localStorage.getItem('md3-preview-appearance') || '{}') || {}; chosenMode = localStorage.getItem('md3-site-mode'); } catch { /* Storage is optional. */ }
+  // The mode first: an appearance that cannot be read does not lose it.
+  try { chosenMode = localStorage.getItem('md3-site-mode'); saved = JSON.parse(localStorage.getItem('md3-preview-appearance') || '{}') || {}; } catch { /* Storage is optional. */ }
   const params = new URLSearchParams(location.search);
   const linked = params.get('theme');
   let input: unknown = saved;
