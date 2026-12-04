@@ -528,10 +528,13 @@ try {
     const pane = await checkComponentList(page);
     const toggle = pane.getByRole('button', { name: 'Buttons', exact: true });
     const button = pane.getByRole('link', { name: 'Buttons', exact: true });
+    // The overview holds no family, so Buttons starts closed (the owner, 2026-12-04).
     await toggle.press('Enter');
-    assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Enter closes the Buttons family');
+    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Enter opens the Buttons family');
     await toggle.press('Space');
-    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Space opens the Buttons family');
+    assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Space closes the Buttons family');
+    await toggle.press('Enter');
+    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Enter opens the Buttons family again');
     await page.screenshot({ animations: 'disabled', path: `${azCaptures}/sidebar-${width}.png` });
 
     for (const family of families) {
