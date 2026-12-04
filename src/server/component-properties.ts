@@ -370,14 +370,114 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
+  // A phone's data usage, overall or today (as M3's figure): the amount used and its share of the limit, then the
+  // apps that used it; choosing Overall or Daily shows that period's (src/client/catalog/glance.ts).
+  'data-usage': (slug, settings) => {
+    type Period = { used: string; unit: string; of: string; value: number; apps: string[][] };
+    const { title, periods, ...options } = settings as { title: string; periods: Record<string, Period>; segments: { value: string; text?: string; selected?: boolean }[]; ariaLabel?: string };
+    const { markup, config } = elementOf(slug, options);
+    const selected = options.segments.find(segment => segment.selected)?.value;
+    const icon = (name: string) => symbols[name as keyof typeof symbols];
+    const shown = Object.entries(periods).map(([period, { used, unit, of, value, apps }]) => `<div class="property-usage" data-for="${period}"${period === selected ? '' : ' hidden'}>`
+      + `<p class="property-usage__amount"><strong>${escape(used)}</strong> ${escape(unit)}<span>${escape(of)}</span></p>`
+      + m('progress', { value, 'aria-label': `${used} ${unit} ${of}` })
+      + m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': `Apps, ${period}` },
+        apps.map(([name, amount, symbol]) => m('list-item', { headline: name!, 'leading-icon': icon(symbol!), 'trailing-text': amount! })).join(''))
+      + '</div>').join('');
+    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
+    const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
+import { createIconButton, createList, createProgress } from 'material';
+
+const screen = document.createElement('section');
+const back = createIconButton({ icon: '${symbols.arrowBack}', ariaLabel: 'Back' });
+const title = document.createElement('h1');
+title.textContent = ${q(title)};
+
+const period = createSegmentedButton({
+  ariaLabel: ${q(String(options.ariaLabel ?? title))},
+  segments: [
+${options.segments.map(segment => `    { value: ${q(segment.value)}, text: ${q(segment.text ?? segment.value)}${segment.selected ? ', selected: true' : ''} },`).join('\n')}
+  ],
+});
+
+// Each period: the amount used, its share of the limit, and the apps that used it.
+const usage = {
+${Object.entries(periods).map(([period, { used, unit, of, value, apps }]) => `  ${period}: {\n    used: ${q(`${used} ${unit}`)}, of: ${q(of)}, value: ${value},\n    apps: [\n${apps.map(([name, amount]) => `      { headline: ${q(name!)}, trailingText: ${q(amount!)} },`).join('\n')}\n    ],\n  },`).join('\n')}
+};
+const panels = Object.fromEntries(Object.entries(usage).map(([key, { used, of, value, apps }]) => {
+  const panel = document.createElement('div');
+  const amount = document.createElement('p');
+  amount.textContent = \`\${used} \${of}\`;
+  const share = createProgress({ value, ariaLabel: \`\${used} \${of}\` });
+  const list = createList({
+    variant: 'segmented',
+    tone: 'surface-container',
+    ariaLabel: \`Apps, \${key}\`,
+    items: apps.map(({ trailingText, ...app }) => ({ ...app, trailing: { type: 'text', content: trailingText } })),
+  });
+  panel.append(amount, share.element, list.element);
+  return [key, panel];
+}));
+
+// The chosen period shows; the other waits hidden.
+const show = key => { for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== key; };
+period.on('change', ({ value }) => show(value[0]));
+show(${q(selected ?? Object.keys(periods)[0]!)});
+
+screen.append(back.element, title, period.element, ...Object.values(panels));
+document.body.append(screen);
+`);
+    return { config, vanilla, markup: `<div class="property-app property-app--usage" data-places>${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<div class="property-usage__head"><h3>${escape(title)}</h3>${markup}</div>${shown}</div>` };
+  },
   downloads: (slug, settings) => {
     // One material list per segment, the selected one shown; choosing another shows its own (src/client/catalog/glance.ts).
-    const { title, lists, ...options } = settings as { title: string; lists: Record<string, string[][]>; segments: { value: string; selected?: boolean }[] };
+    const { title, lists, ...options } = settings as { title: string; lists: Record<string, string[][]>; segments: { value: string; text?: string; selected?: boolean }[]; ariaLabel?: string };
     const { markup, config } = elementOf(slug, options);
     const selected = options.segments.find(segment => segment.selected)?.value;
     const shown = Object.entries(lists).map(([kind, rows]) => m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': kind, 'data-for': kind, ...(kind === selected ? {} : { hidden: true }) },
       rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''))).join('');
-    return { config, markup: `<div class="property-app property-app--downloads" data-places><h3>${escape(title)}</h3>${markup}${shown}</div>` };
+    // Its code is the whole screen: the title, the segmented button, a list per choice and the switch between them.
+    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
+    const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
+import { createList } from 'material';
+
+const screen = document.createElement('section');
+const title = document.createElement('h1');
+title.textContent = ${q(title)};
+
+const choice = createSegmentedButton({
+  ariaLabel: ${q(String(options.ariaLabel ?? title))},
+  segments: [
+${options.segments.map(segment => `    { value: ${q(segment.value)}, text: ${q(segment.text ?? segment.value)}${segment.selected ? ', selected: true' : ''} },`).join('\n')}
+  ],
+});
+
+const downloads = {
+${Object.entries(lists).map(([kind, rows]) => `  ${kind}: [\n${rows.map(([headline, supporting, image]) => `    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, cover: ${q(image!)} },`).join('\n')}\n  ],`).join('\n')}
+};
+
+// One segmented list per choice, its covers leading and a play icon trailing.
+const cover = src => Object.assign(document.createElement('img'), { src, alt: '' });
+const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) => [kind, createList({
+  variant: 'segmented',
+  tone: 'surface-container',
+  ariaLabel: kind,
+  items: rows.map(({ cover: src, ...row }) => ({
+    ...row,
+    leading: { type: 'image', content: cover(src) },
+    trailing: { type: 'icon', content: '${symbols.playCircle}' },
+  })),
+})]));
+
+// The chosen list shows; the others wait hidden.
+const show = kind => { for (const [key, list] of Object.entries(lists)) list.element.hidden = key !== kind; };
+choice.on('change', ({ value }) => show(value[0]));
+show(${q(selected ?? Object.keys(lists)[0]!)});
+
+screen.append(title, choice.element, ...Object.values(lists).map(list => list.element));
+document.body.append(screen);
+`);
+    return { config, vanilla, markup: `<div class="property-app property-app--downloads" data-places><h3>${escape(title)}</h3>${markup}${shown}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
@@ -831,7 +931,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     points: '<ul><li>Two to five options side by side, to choose an option, switch views or sort.</li>'
       + '<li>Single-select keeps one chosen; multi-select allows any number, none included.</li>'
       + '<li>Text, or an icon beside it; a check mark shows what is selected.</li></ul>',
-    caption: 'A drink ordered in one of three sizes.', kind: 'segmented-button',
+    caption: 'A phone\'s data usage, for the month or for today: choosing a period shows its amount and the apps that used it.', kind: 'segmented-button',
   },
   'split-button': {
     points: '<ul><li>One main action and a menu of related ones, in two halves.</li>'

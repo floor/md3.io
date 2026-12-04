@@ -90,27 +90,86 @@
   },
   "glance": {
     "label": "glance",
-    "name": "beverage sizes",
+    "name": "data usage",
     "background": "none",
-    "layout": "stage",
+    "layout": {
+      "name": "phone-top",
+      "width": 380,
+      "height": 440
+    },
     "content": {
-      "template": "element",
-      "ariaLabel": "Beverage size",
+      "template": "data-usage",
+      "title": "Data usage",
+      "ariaLabel": "Period",
       "segments": [
         {
-          "value": "small",
-          "text": "Small"
-        },
-        {
-          "value": "medium",
-          "text": "Medium",
+          "value": "overall",
+          "text": "Overall",
           "selected": true
         },
         {
-          "value": "large",
-          "text": "Large"
+          "value": "daily",
+          "text": "Daily"
         }
-      ]
+      ],
+      "periods": {
+        "overall": {
+          "used": "8.94",
+          "unit": "GB",
+          "of": "of 15 GB this month",
+          "value": 60,
+          "apps": [
+            [
+              "Video",
+              "3.42 GB",
+              "videocam"
+            ],
+            [
+              "Maps",
+              "2.18 GB",
+              "explore"
+            ],
+            [
+              "Music",
+              "1.96 GB",
+              "libraryMusic"
+            ],
+            [
+              "Browser",
+              "1.38 GB",
+              "language"
+            ]
+          ]
+        },
+        "daily": {
+          "used": "412",
+          "unit": "MB",
+          "of": "of 500 MB a day",
+          "value": 82,
+          "apps": [
+            [
+              "Video",
+              "168 MB",
+              "videocam"
+            ],
+            [
+              "Maps",
+              "104 MB",
+              "explore"
+            ],
+            [
+              "Music",
+              "86 MB",
+              "libraryMusic"
+            ],
+            [
+              "Browser",
+              "54 MB",
+              "language"
+            ]
+          ]
+        }
+      }
     }
   },
   "groups": [
