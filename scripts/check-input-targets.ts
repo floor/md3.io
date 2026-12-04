@@ -160,6 +160,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(query, `${width}px search input`);
       await query.fill('dialog');
       const results = searchDialog.getByRole('option');
+      // Until the results arrive the options are the search's shortcuts (Get started, Develop…): wait for them.
+      const answered = () => results.filter({ hasText: 'Time pickers' }).first().waitFor();
+      await answered();
       await checkTargets(results, `${width}px search results`);
       const active = await query.getAttribute('aria-activedescendant');
       await query.press('ArrowDown');
@@ -191,6 +194,7 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
 
       await search.press('Enter');
       await query.fill('dialog');
+      await answered();
       // The results are the search's own options, not links: the page opened is the site index's.
       const answer = await (await page.request.get(new URL('/api/search?q=dialog', base).href)).json() as { results: { url: string }[] };
       const resultHref = answer.results[1]?.url;
