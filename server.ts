@@ -47,10 +47,11 @@ import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, ty
 const homeInstall = (): string =>
   renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: defaultRelease(), 'aria-label': 'Release to install' },
     offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${[label, releaseVersion(id)].filter(Boolean).join(' ')}</m-chip>`).join(''), renderStyles)
-  // The framework chips of the playgrounds and guides, and the chosen framework's import under the command (the owner, 2026-12-05).
-  + frameworkChipsRow(() => true, 'docs-frameworks hero__frameworks', false)
   + renderInstall('material')
-  + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('');
+  // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
+  // as the playgrounds' code view has (the owner, 2026-12-05). One button per framework, the CSS shows the reader's before paint.
+  + `<div class="hero__import-row">${FRAMEWORKS.map(({ id, label }) => `<span class="hero__framework" data-for-framework="${id}">${renderElement('m-icon-button', { variant: 'standard', 'aria-label': `Framework: ${label}`, 'aria-haspopup': 'menu', icon: frameworkLogo(id) }, '', renderStyles)}</span>`).join('')}`
+  + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div>';
 
 const eta = new Eta({ views: resolve(root, 'src/server/shells'), cache: process.env.NODE_ENV === 'production' });
 const commonHeaders = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };

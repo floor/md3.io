@@ -91,9 +91,9 @@ export function frameworkLogo(id: string): string {
  * Shared by the component playgrounds; `available` says which
  * frameworks a page offers (the others are disabled).
  */
-export function frameworkChips(available: (id: string) => boolean, scrollable = true): string {
+export function frameworkChips(available: (id: string) => boolean): string {
   const chipLabel = (id: string, label: string) => id === 'vanilla' ? 'Factory' : label;
-  return renderElement('m-chips', { selection: 'single', 'selection-required': true, scrollable, 'aria-label': 'Framework', class: 'framework-chips' },
+  return renderElement('m-chips', { selection: 'single', 'selection-required': true, scrollable: true, 'aria-label': 'Framework', class: 'framework-chips' },
     FRAMEWORKS.map(({ id, label }) => `<m-chip value="${escape(id)}" icon="${escape(frameworkLogo(id))}"${available(id) ? '' : ' disabled'}>${escape(chipLabel(id, label))}</m-chip>`).join(''), renderStyles);
 }
 
@@ -101,8 +101,8 @@ export function frameworkChips(available: (id: string) => boolean, scrollable = 
  * The one framework chips row for every page type (component and documentation): the same markup, directly under the page's title and description.
  * The row carries the material scope and takes the site theme as it is parsed.
  */
-export function frameworkChipsRow(available: (id: string) => boolean, extraClass = '', scrollable = true): string {
-  return `<div class="framework-chips-row playground--material${extraClass ? ` ${extraClass}` : ''}"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>${frameworkChips(available, scrollable)}</div>`;
+export function frameworkChipsRow(available: (id: string) => boolean, extraClass = ''): string {
+  return `<div class="framework-chips-row playground--material${extraClass ? ` ${extraClass}` : ''}"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>${frameworkChips(available)}</div>`;
 }
 
 /** An icon's name as a select option reads it: calendarToday → calendar today, none → none. */

@@ -569,8 +569,6 @@
 /* The install block, the documentation's, centred under the actions. */
 .hero__install { width: min(100%, 440px); margin: 28px auto 0; text-align: left; }
 .hero__install .doc-install { margin: 0; }
-.hero__install .hero__frameworks { margin: 0 0 8px; }
-.hero__install .hero__import { margin: 0; padding: 0 16px 12px; background: none; font-size: var(--fs-xs); white-space: pre; overflow-x: auto; }
 .hero__release { display: block; margin-bottom: 12px; }
 
 

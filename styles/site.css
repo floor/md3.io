@@ -460,3 +460,13 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 
 /* A phone's clock shows once it has the visitor's time (src/client/clock.ts): no glimpse of the server's 9:30. */
 @media (scripting: enabled) { [data-clock]:not([data-clock-set]) { visibility: hidden; } }
+
+/* The install box's import row (server.ts, homeInstall; home and Get started): the framework's icon button,
+   which opens material's menu of the frameworks (home-framework.ts), and its import (the owner, 2026-12-05). */
+.hero__import-row { display: flex; align-items: center; gap: 4px; padding: 0 8px 8px; }
+.hero__import-row .hero__framework[data-for-framework] { flex: none; }
+.hero__import-row .hero__framework m-icon-button svg { width: 20px; height: 20px; }
+.hero__import { flex: 1; min-width: 0; margin: 0; padding: 0; background: none; font-size: var(--fs-xs); white-space: pre; overflow-x: auto; }
+.hero__framework-menu, .hero__framework-menu * { padding: revert-layer; margin: revert-layer; }
+.hero__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
+.hero__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
