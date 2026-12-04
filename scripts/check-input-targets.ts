@@ -84,7 +84,7 @@ export async function checkTargets(targets: Locator, description: string, allowE
 async function edge(page: Page, target: Locator, input: 'touch' | 'pointer', side: 'left' | 'right' | 'top' | 'top-right' = 'top') {
   await target.evaluate(node => node.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
   const box = await target.boundingBox();
-  assert(box, 'The input target has no bounds');
+  assert(box, `${page.viewportSize()?.width}px ${new URL(page.url()).pathname}: ${input} target ${target} has no bounds`);
   const x = box.x + box.width / 2 + (side === 'left' ? 2 - Math.max(targetSize, box.width) / 2
     : side.endsWith('right') ? Math.max(targetSize, box.width) / 2 - 2 : 0);
   const y = box.y + box.height / 2 + (side.startsWith('top') ? 2 - Math.max(targetSize, box.height) / 2 : 0);
