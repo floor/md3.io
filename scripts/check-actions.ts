@@ -33,7 +33,8 @@ try {
     }
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.screenshot({ animations: 'disabled', path: `${output}/${slug}-desktop.png`, fullPage: true });
-    for (const key of ['variant', 'size']) {
+    // The keys the component has: the segmented button chooses a selection and a density instead.
+    for (const key of ['variant', 'size'].filter(key => components[slug].controls.some(value => value.key === key))) {
       const control = components[slug].controls.find(value => value.key === key)!;
       for (const value of control.options!) {
         await choose(key, value);
@@ -87,6 +88,16 @@ try {
       await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('.mtrl-button-group')?.getAttribute('data-orientation') === 'vertical');
       await choose('content', 'icons');
       assert(await frame.getByRole('button', { name: 'Bold', exact: true }).count() === 1, 'Icon-only group lost accessible name');
+    } else if (slug === 'segmented-button') {
+      // Single selection moves the one pressed segment; multi keeps the others pressed.
+      const pressed = () => frame.locator('#stage button[aria-pressed="true"]').evaluateAll(buttons => buttons.map(button => button.textContent!.trim()));
+      await frame.getByRole('button', { name: 'Month', exact: true }).click();
+      await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('#stage button[aria-pressed="true"]')?.textContent?.trim() === 'Month');
+      assert((await pressed()).join() === 'Month', 'Single selection kept more than one segment');
+      await choose('selection', 'multi');
+      await frame.getByRole('button', { name: 'Day', exact: true }).click();
+      await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelectorAll('#stage button[aria-pressed="true"]').length === 2);
+      assert((await pressed()).join() === 'Day,Week', 'Multi-selection did not keep the others');
     } else if (slug === 'split-button') {
       await frame.getByRole('button', { name: 'More save options' }).click();
       await frame.getByRole('menuitem', { name: 'Save a copy' }).waitFor();
