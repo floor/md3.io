@@ -12,7 +12,7 @@ export function defaultSample(slug: ComponentSlug, mode: 'light' | 'dark', frame
 }
 
 export function assertPropertySamples(html: string, page: string): number {
-  type Sample = { framework: string | null; text: string };
+  type Sample = { framework: string | null; options: string | null; text: string };
   type Figure = { codeId?: string | null; samples: Sample[] };
   const expected = FRAMEWORKS.map(({ id }) => id);
   const figures: Figure[] = [];
@@ -31,7 +31,7 @@ export function assertPropertySamples(html: string, page: string): number {
     })
     .on('.playground-group > .playground > .playground__code > pre', {
       element(element) {
-        sample = { framework: element.getAttribute('data-framework'), text: '' };
+        sample = { framework: element.getAttribute('data-framework'), options: element.getAttribute('data-options'), text: '' };
         figure.samples.push(sample);
       },
       text(chunk) { sample.text += chunk.text; },
@@ -41,7 +41,11 @@ export function assertPropertySamples(html: string, page: string): number {
   assert.ok(figures.length, `${page}: no playground figures`);
   for (const [index, { codeId, samples }] of figures.entries()) {
     const name = `${page} ${codeId ?? `figure ${index + 1}`}`;
-    assert.deepEqual(samples.map(({ framework }) => framework), expected, `${name}: expected every framework snippet`);
+    // With option buttons (render.ts), every framework for each set of options on.
+    for (const options of new Set(samples.map(sample => sample.options))) {
+      assert.deepEqual(samples.filter(sample => sample.options === options).map(({ framework }) => framework), expected,
+        `${name}${options === null ? '' : ` (options "${options}")`}: expected every framework snippet`);
+    }
     for (const { framework, text } of samples) {
       assert.ok(text.trim(), `${name} ${framework}: empty snippet`);
       assert.doesNotMatch(text, /material\/theme|applyScheme|createSchemeByName|dataset\.theme|data-theme|Theme choice/,

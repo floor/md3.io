@@ -71,7 +71,19 @@ function checkTools(tools: unknown, at: string, errors: string[]) {
   if (tools === undefined) return;
   if (!isRecord(tools)) { errors.push(`${at}.tools: an object`); return; }
   for (const [kind, setting] of Object.entries(tools)) {
-    if (!['open', 'code', 'mode'].includes(kind)) errors.push(`${at}.tools.${kind}: not a tool (open, code, mode)`);
+    if (!['open', 'code', 'mode', 'options'].includes(kind)) errors.push(`${at}.tools.${kind}: not a tool (open, code, mode, options)`);
+    if (kind === 'options') {
+      // On and off buttons, each { attribute, icon, label } (render.ts), an attribute once.
+      if (!Array.isArray(setting) || !setting.length) { errors.push(`${at}.tools.options: a list of { attribute, icon, label }`); continue; }
+      const seen = new Set<string>();
+      setting.forEach((option, index) => {
+        if (!isRecord(option) || typeof option.attribute !== 'string' || typeof option.icon !== 'string' || typeof option.label !== 'string') errors.push(`${at}.tools.options[${index}]: { attribute, icon, label }`);
+        else if (seen.has(option.attribute)) errors.push(`${at}.tools.options[${index}]: ${option.attribute} twice`);
+        else seen.add(option.attribute);
+        if (isRecord(option) && option.at !== undefined && !CORNERS.includes(option.at as PlaygroundCorner)) errors.push(`${at}.tools.options[${index}].at: ${JSON.stringify(option.at)} is not a corner`);
+      });
+      continue;
+    }
     const placed = isRecord(setting) ? setting.at : undefined;
     if (placed !== undefined && !CORNERS.includes(placed as PlaygroundCorner)) errors.push(`${at}.tools.${kind}.at: ${JSON.stringify(placed)} is not a corner`);
     if (kind === 'open' && setting !== undefined && typeof setting !== 'string' && !(isRecord(setting) && typeof setting.icon === 'string')) errors.push(`${at}.tools.open: an icon, or { icon, at }`);

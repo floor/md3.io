@@ -695,7 +695,7 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
-      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
+      codes: optionCodes(value.tools, on => codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
   }));
 }
 const idRefAttributes = new Set(['for', 'headers', 'form', 'list', 'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details', 'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'popovertarget', 'commandfor']);
@@ -1167,6 +1167,25 @@ export const hasPropertyOverview = (slug: string): boolean => slug in PROPERTIES
 const LANGUAGES: Record<string, string> = Object.fromEntries(FRAMEWORKS.map(framework => [framework.id, framework.language]));
 let frameworkLogos: { id: string; label: string; logo: string }[] | undefined;
 // Vanilla first (shown until the reader's framework is known), then the frameworks' order, highlighted.
+/**
+ * A playground's codes; with option buttons (render.ts, `options`), its codes for each set of options on, the set
+ * with none first (the one shown as served). `codes` makes the code with the options on as config (`loop: true`).
+ */
+/** The options on, among the config's own options: before its first list (a carousel's slides), where the code shows them. */
+const withOptionsOn = (config: Record<string, unknown> | undefined, on: Record<string, boolean>) => {
+  if (!Object.keys(on).length) return config;
+  const entries = Object.entries(config ?? {});
+  const at = entries.findIndex(([, value]) => Array.isArray(value));
+  return Object.fromEntries(at < 0 ? [...entries, ...Object.entries(on)] : [...entries.slice(0, at), ...Object.entries(on), ...entries.slice(at)]);
+};
+const optionCodes = (tools: PlaygroundTools | undefined, codes: (on: Record<string, boolean>) => Partial<Record<Framework, string>>) => {
+  const attributes = (tools?.options ?? []).map(option => option.attribute).sort();
+  if (!attributes.length) return orderedCodes(codes({}));
+  const sets = attributes.reduce<string[][]>((all, attribute) => [...all, ...all.map(set => [...set, attribute])], [[]]);
+  const configKey = (attribute: string) => attribute.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+  return sets.flatMap(set => orderedCodes(codes(Object.fromEntries(set.map(attribute => [configKey(attribute), true]))))
+    .map(code => ({ ...code, options: [...set].sort().join(' ') })));
+};
 const orderedCodes = (codes: Partial<Record<Framework, string>>) => FRAMEWORKS.flatMap(({ id }) =>
   codes[id] ? [{ framework: id, html: highlightCode(codes[id]!, LANGUAGES[id] ?? 'javascript') }] : []);
 const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
@@ -1184,10 +1203,10 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         values: section.set ? [{
           key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
           figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
-          codes: orderedCodes(codesOf(slug, { items: section.values.flatMap(value => value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]) })),
+          codes: optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))) })),
         }] : section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
-          codes: orderedCodes(codesOf(slug, value)),
+          codes: optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value)),
         })),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`

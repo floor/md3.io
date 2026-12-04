@@ -62,7 +62,10 @@
    buttons' 48px targets, past its edge, made it scroll by 4px (the owner, 2026-11-30). */
 .catalog-visual.property-stage.playground { overflow: visible; justify-content: safe center; }
 .catalog-visual.property-stage.playground[data-playground-wide] { overflow: auto hidden; }
-.playground .playground__tool { color: var(--mtrl-sys-color-on-surface-variant); }
+/* An option's button is a filled toggle: material colours its icon, on and off. */
+.playground .playground__tool:not(.playground__tool--option) { color: var(--mtrl-sys-color-on-surface-variant); }
+/* It stays round when on, as the block's other buttons (the owner, 2026-12-04): material's selected shape token. */
+.playground .playground__tool--option { --mtrl-icon-button-shape-selected: var(--mtrl-sys-shape-corner-full, 9999px); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
 /* Disabled (the open button while its component is open): material's 38%. */
 .playground .playground__tool:disabled { opacity: 0.38; }

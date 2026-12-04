@@ -1,6 +1,7 @@
 import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
+import createTooltip from 'material/components/tooltip';
 import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type SurfaceState } from './constants';
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
@@ -34,20 +35,66 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
  */
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
-    const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn' : 'mode';
+    const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn'
+      : placeholder.classList.contains(C.OPTION) ? 'option' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
-      // The open button is the block's main action: tonal (the owner, 2026-11-28); the others standard.
-      variant: kind === 'open' ? 'tonal' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn', class: placeholder.className, disabled: placeholder.disabled,
+      // The open button is the block's main action: tonal (the owner, 2026-11-28); an option's, filled, so on and
+      // off read apart on any stage (M3's filled toggle: primary when on); the others standard.
+      variant: kind === 'open' ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn' || kind === 'option', class: placeholder.className, disabled: placeholder.disabled,
     });
-    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps']) {
+    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps', 'data-playground-option', 'data-playground-target']) {
       const value = placeholder.getAttribute(name);
       if (value !== null) button.element.setAttribute(name, value);
     }
     placeholder.replaceWith(button.element);
-    component.tools[kind] = button;
+    // A block has several option buttons: withOptions finds them by their class.
+    if (kind !== 'option') component.tools[kind] = button;
     component.cleanups.push(() => button.destroy());
   }
+  return component;
+};
+
+/** Sent on the block when an option button turns its option on or off: the code view shows that code. */
+const OPTIONS_EVENT = 'playground-options';
+
+/**
+ * The option buttons (render.ts, `options`): each sets its boolean attribute on the figure's element (`loop` on
+ * <m-carousel>, which rebuilds itself with it) and the block notes the options on, for the code view.
+ */
+export const withOptions = <T extends Parts>(component: T): T => {
+  const block = component.element;
+  const buttons = [...block.querySelectorAll<HTMLElement>(`:scope > .${C.CORNER} > .${C.OPTION}`)];
+  if (!buttons.length) return component;
+  const targetOf = (button: HTMLElement) => block.querySelector<HTMLElement>(button.dataset.playgroundTarget ?? '');
+  const note = () => {
+    block.dataset.playgroundOptions = buttons.filter(button => button.getAttribute('aria-pressed') === 'true')
+      .map(button => button.dataset.playgroundOption!).sort().join(' ');
+    block.dispatchEvent(new CustomEvent(OPTIONS_EVENT));
+  };
+  const onClick = (event: Event) => {
+    const button = event.currentTarget as HTMLElement;
+    const attribute = button.dataset.playgroundOption;
+    const target = targetOf(button);
+    if (!attribute || !target) return;
+    const on = !target.hasAttribute(attribute);
+    target.toggleAttribute(attribute, on);
+    button.setAttribute('aria-pressed', String(on));
+    note();
+  };
+  // Each button's name in material's plain tooltip, under it (the owner, 2026-12-04).
+  const tooltips = buttons.map(button => createTooltip({ text: button.getAttribute('aria-label') ?? '', variant: 'plain', target: button, position: 'bottom' }));
+  for (const button of buttons) {
+    // As the figure is served: an option its element already has starts on.
+    const on = !!button.dataset.playgroundOption && !!targetOf(button)?.hasAttribute(button.dataset.playgroundOption);
+    button.setAttribute('aria-pressed', String(on));
+    button.addEventListener('click', onClick);
+  }
+  note();
+  component.cleanups.push(() => {
+    for (const button of buttons) button.removeEventListener('click', onClick);
+    for (const tooltip of tooltips) tooltip.destroy();
+  });
   return component;
 };
 
@@ -265,10 +312,16 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   if (!view) return { ...component, showCode() {}, isCodeShown: () => false };
   const pres = [...view.querySelectorAll<HTMLPreElement>(':scope > pre[data-framework]')];
   const shownPre = () => pres.find(pre => !pre.hidden) ?? pres[0];
+  // With option buttons, a pre per set of options on (render.ts): the one for the options on now.
+  const optionsOn = () => block.dataset.playgroundOptions ?? '';
+  const ofOptions = (pre: HTMLPreElement) => pre.dataset.options === undefined || pre.dataset.options === optionsOn();
   const showFramework = () => {
-    const wanted = pres.some(pre => pre.dataset.framework === framework.get()) ? framework.get() : pres[0]?.dataset.framework;
-    for (const pre of pres) pre.hidden = pre.dataset.framework !== wanted;
+    const mine = pres.filter(ofOptions);
+    const wanted = mine.some(pre => pre.dataset.framework === framework.get()) ? framework.get() : mine[0]?.dataset.framework;
+    for (const pre of pres) pre.hidden = !ofOptions(pre) || pre.dataset.framework !== wanted;
   };
+  block.addEventListener(OPTIONS_EVENT, showFramework);
+  component.cleanups.push(() => block.removeEventListener(OPTIONS_EVENT, showFramework));
   const copy = createCopy(config, () => shownPre()?.textContent ?? '');
   view.append(copy.element);
   // The code can be edited (the owner, 2026-11-28); back to the preview, the live framework's edit (the Web
