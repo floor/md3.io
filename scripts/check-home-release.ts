@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { chromium, webkit, type Browser } from 'playwright';
 import { handleRequest } from '../server';
+import { offeredReleases } from '../src/server/releases';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const origin = `http://127.0.0.1:${server.port}`;
@@ -15,7 +16,8 @@ try {
       if (saved) await context.addInitScript(value => localStorage.setItem('md3-release', value), saved);
       const page = await context.newPage();
       await page.goto(`${origin}/`);
-      const expected = saved ?? 'latest';
+      // A saved Preview falls back to Latest while npm's next is not ahead of latest (the owner, 2026-12-04).
+      const expected = saved && offeredReleases().some(({ id }) => id === saved) ? saved : 'latest';
       const where = `${engine.name()}, saved ${saved ?? 'nothing'}`;
       // The parsed page, before any script upgrades it, and the settled page. A saved choice is checked settled only:
       // the server cannot know it, so its chip moves when the chips upgrade (the install command is right from the first paint).
