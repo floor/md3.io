@@ -409,7 +409,8 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
   // After the picker is in the page: a modal's dialog opens only once it is connected.
   const openAfter = slug === 'datepicker' && state.dateOpen === true ? `${component.variable}.open();\n` : '';
   const styles = component.styles.includes('full') ? "import 'material/styles';\n" : ["base", ...component.styles].map(style => `import 'material/styles/${style}';\n`).join('');
-  const library = isAddon(slug) ? 'material-addons' : 'material';
+  // An opt-in factory is not on the package entry (material 3.17.0's dist/components/index.js): its own module.
+  const library = isAddon(slug) ? 'material-addons' : optInFactories[slug] ? `material/components/${optInFactories[slug]}` : 'material';
   const addonStyle = isAddon(slug) ? "import 'material-addons/styles';\n" : '';
   return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from '${library}';\n${styles}${addonStyle}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +

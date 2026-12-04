@@ -68,7 +68,10 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
       `${family.name}: a native button controls the list following its header row`);
     equal(await list.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), expected.map(item => item.href),
       `${family.name}: the members follow the expected A–Z order`);
-    assert(await toggle.getAttribute('aria-expanded') === 'true' && await list.isVisible(), `${family.name}: every family is open on load`);
+    // Families start closed but the one holding the current page (the owner, 2026-12-04).
+    const holdsPage = expected.some(item => item.href === path.replace(/(?:develop|accessibility)\/$/, ''));
+    assert(await toggle.getAttribute('aria-expanded') === String(holdsPage) && await list.isVisible() === holdsPage,
+      `${family.name}: ${holdsPage ? 'the family holding the page is open' : 'a family without the page is closed'} on load`);
   }
   const current = pane.locator('a[aria-current="page"]');
   const route = path.replace(/(?:develop|accessibility)\/$/, '');

@@ -19,6 +19,8 @@ export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>
   const template = document.querySelector<HTMLTemplateElement>(`#${picker}-menu-template`);
   const made = template?.content.firstElementChild?.cloneNode(true) as MenuHost | undefined;
   if (!template || !made) return null;
+  // Compact from 600px; a phone's rows are material's regular 48px, the touch target M3 asks for (the owner, 2026-12-04).
+  if (matchMedia('(width < 600px)').matches) made.removeAttribute('dense');
   template.after(made); menus.set(picker, made);
   // The button is filled while its menu is open, as M3's selected icons.
   const button = document.querySelector<HTMLElement>(`#${picker}-picker`);

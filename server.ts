@@ -90,7 +90,7 @@ const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width=
 const railAttr = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const colorItems = (colors: readonly typeof THEME_COLORS[number][]) => colors.map(c => `<m-menu-item value="color:${c.id}" icon="${swatch(c.seed)}">${c.label}</m-menu-item>`).join('');
 const colorMenu = `<template id="color-menu-template" data-filled="${railAttr(colorDot(true)).replaceAll('>', '&gt;')}"><m-menu anchor="color-picker" position="bottom-end" dense aria-label="Color" max-height="min(80dvh, 640px)">${colorItems(THEME_COLORS.filter(c => !isMoreColor(c)))}<m-menu-item divider></m-menu-item><m-menu-item value="group-more">More colors${colorItems(THEME_COLORS.filter(isMoreColor))}</m-menu-item></m-menu></template>`;
-// The Color and the Style and contrast menus are the compact ones (the owner, 2026-12-03): material's `dense`, deprecated
+// The Color and the Style and contrast menus are the compact ones from 600px (the owner, 2026-12-03 and -04; theme-menu.ts): material's `dense`, deprecated
 // since 3.10 and removed in 4.0, as menus are outside its density scale.
 const themeMenu = `<template id="theme-menu-template" data-filled="${railAttr(readFileSync(resolve(import.meta.dir, 'icons/tune-fill.svg'), 'utf8')).replaceAll('>', '&gt;')}" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" dense aria-label="Style and contrast" max-height="min(80dvh, 640px)">
 ${THEME_STYLES.map(style => `<m-menu-item value="style:${style.id}">${style.label}</m-menu-item>`).join('')}
