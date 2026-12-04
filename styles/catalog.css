@@ -539,6 +539,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
 .catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
+/* The header's scroll time picker, larger: it is small in the stage at its own size. */
+.component-hero__visual .catalog-visual--timepicker.playground .property-picker { zoom: 1.5; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }
 .property-divider m-list, .property-scene--divided m-list { display: block; }
