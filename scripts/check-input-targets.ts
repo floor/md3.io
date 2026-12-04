@@ -189,8 +189,14 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const onTheme = () => page.evaluate(() => !!document.activeElement?.closest('#theme-picker'));
       for (let step = 0; step < 8 && !await onTheme(); step++) await page.keyboard.press('Tab');
       assert(await onTheme(), `${width}px: Tab does not reach the theme button`);
-      // The search dialog's close releases the page a moment later: measure once nothing is inert.
-      await page.waitForFunction(() => !document.querySelector('#theme-picker')?.closest('[inert]'));
+      // Focusing Theme loads its definition and replaces the server-rendered button.
+      // Wait until the upgraded button has its popup state and the page is usable.
+      await page.waitForFunction(() => {
+        const picker = document.querySelector('#theme-picker');
+        return customElements.get('m-icon-button') && !picker?.closest('[inert]')
+          && picker?.shadowRoot?.querySelector('button[aria-haspopup="menu"]')?.getClientRects().length;
+      });
+      assert(await onTheme(), `${width}px the upgraded theme button keeps keyboard focus`);
       await checkTargets(theme, `${width}px upgraded theme trigger`);
       await page.keyboard.press('Enter');
       const menu = page.locator('.header__themes m-menu [part~="menu"]');
