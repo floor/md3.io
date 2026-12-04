@@ -22,8 +22,9 @@
 .matrix-card__browser { font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .matrix-card__score { margin-top: 8px !important; font-size: 16px; }
 .matrix-card__score strong { font-weight: 500; }
-.matrix-card__percent { margin: 4px 0 12px !important; font: 400 57px/64px var(--font-sans); letter-spacing: -0.25px; }
-.matrix-card m-progress { display: block; width: 100%; }
+.matrix-card__body { display: flex; align-items: center; gap: 16px; }
+.matrix-card__text { flex: 1; min-width: 0; }
+.matrix-card m-progress { flex: none; }
 .matrix-card__rest { margin-top: 12px !important; font-size: 13px; color: var(--text-muted); }
 .matrix-card::part(card), .matrix-card .mtrl-card { padding: 8px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 
@@ -147,7 +148,6 @@
 .md .matrix a.matrix-row__anchor { color: var(--text); text-decoration: none; }
 .md .matrix .matrix-card p, .md .matrix .matrix-card__rest { font-size: 13px; line-height: 1.5; }
 .md .matrix p.matrix-card__browser, .md .matrix p.matrix-card__score { font-size: 14px; }
-.md .matrix p.matrix-card__percent { font-size: 36px; line-height: 44px; }
 .md .matrix .matrix-caution { font-size: 14px; }
 .md .matrix ul.matrix-rows { margin: 0; padding: 0; }
 .md .matrix li.matrix-row { max-width: none; margin: 0; }
