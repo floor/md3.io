@@ -281,11 +281,12 @@ const STATUS: Record<string, string> = { draft: 'Draft', review: 'In review', pu
 const formatDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 /** The status badge and the date under a page's title. */
 function metaHtml(meta: Record<string, string>): string {
-  const parts: string[] = [];
+  // What the page belongs to, beside its status: a line above the title read as a kicker (the owner, 2026-12-04).
+  const parts: string[] = ['<span class="meta__item">Material Design 3 Expressive</span>'];
   if (meta.status) parts.push(`<span class="meta__badge meta__badge--${STATUS[meta.status] ? meta.status : 'draft'}">${escapeHTML(STATUS[meta.status] ?? meta.status)}</span>`);
   const date = meta.updated ?? meta.created;
   if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) parts.push(`<span class="meta__item">${meta.updated ? 'Updated' : 'Created'} <time datetime="${date}">${formatDate(date)}</time></span>`);
-  return parts.length ? `<div class="meta">${parts.join('')}</div>` : '';
+  return parts.length > 1 ? `<div class="meta">${parts.join('')}</div>` : '';
 }
 /** Markdown to HTML, with examples, heading ids and links to the documents' pages. */
 function renderMarkdown(source: string, guide?: FrameworkGuide) {
