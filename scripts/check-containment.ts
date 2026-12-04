@@ -135,9 +135,11 @@ try {
       await valueIs('initialSlide', '0');
       await frame.locator('.mtrl-carousel__item').first().press('ArrowRight');
       await valueIs('initialSlide', '1');
+      // End reaches the collection's last photo, and the control names it (it listed the first 24 only).
+      const last = String(await frame.locator('.mtrl-carousel__item').count() - 1);
       await frame.locator('.mtrl-carousel__item').nth(23).press('End');
-      await valueIs('initialSlide', '23');
-      await frame.locator('.mtrl-carousel__item').nth(23).press('Home');
+      await valueIs('initialSlide', last);
+      await frame.locator('.mtrl-carousel__item').last().press('Home');
       await valueIs('initialSlide', '0');
       await choose('variant', 'full-screen');
       await frame.locator('.mtrl-carousel--vertical').waitFor();
