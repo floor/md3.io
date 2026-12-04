@@ -53,6 +53,8 @@ const names = [
   'chevron_right',
   'first_page',
   'last_page',
+  // The carousel playgrounds' loop button.
+  'loop',
   // Devices.
   'desktop_windows',
   'screen_rotation',
