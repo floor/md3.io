@@ -357,9 +357,10 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
   carousel: (slug, settings) => {
-    const { layout, photos, ...options } = settings as { layout: CarouselVariant; photos?: number[] };
+    // `count` photos at most: the Accessibility page's five.
+    const { layout, photos, count, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number };
     const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
-      slides: overviewPhotos(layout, photos).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
+      slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
     const strip = markup.replace(/ style="[^"]*"/, '');
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },

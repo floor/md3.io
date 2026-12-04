@@ -134,15 +134,9 @@ The web component's `change` carries `{ value }` too.
 
 ## Accessibility
 
-- The carousel is a `region` with `aria-roledescription="carousel"`, named by `ariaLabel`:
-  name each carousel on a page distinctly.
-- Each item is a focusable `group` with `aria-roledescription="slide"`, named by a nonempty
-  `title`, then the image's `alt` text, and "n of total" only when neither supplies a name.
-  Focusing one brings it into the focal position.
-- The arrows move between items, `Left` and `Right` (`Up` and `Down` full screen); `Home` and
-  `End` go to the ends. Touch, trackpad and wheel scroll it natively.
-- Alt text is the app's to give; `title` stands in for it, which is rarely what a screen
-  reader needs.
+Measured against [M3's carousel accessibility guidance](https://m3.material.io/components/carousel/accessibility), read 2026-12-04.
+
+<!-- accessibility -->
 
 ## Styling
 

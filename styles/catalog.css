@@ -945,6 +945,8 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual.marks .marks__value * { zoom: 1; }
 /* Tall enough for the rail's last destination. */
 .catalog-visual--navigation-rail.marks .marks__value .property-screen--tall { height: 336px; }
+/* A carousel has no width of its own: the focus figures give it one, two side by side on a wide screen. */
+.catalog-visual--carousel.marks .property-carousel { width: min(400px, 80vw); }
 .marks__value { grid-template-columns: auto; justify-items: center; gap: 20px; }
 .marks__sheet {
   width: 360px;

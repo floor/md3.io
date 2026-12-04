@@ -1,0 +1,113 @@
+{
+  "component": "carousel",
+  "figure": {
+    "label": "keyboard",
+    "name": "carousel's keyboard",
+    "content": {
+      "template": "carousel",
+      "layout": "multi-browse",
+      "gap": 8,
+      "padding": 0,
+      "itemWidth": 200,
+      "photos": [703, 984, 247, 670, 129],
+      "count": 5
+    }
+  },
+  "parts": {
+    "carousel": { "role": "region", "name": "Places to explore" },
+    "first": { "role": "group", "name": "City Rainbow, 1 of 5" },
+    "second": { "role": "group", "name": "Highland Drama, 2 of 5" },
+    "last": { "role": "group", "name": "Golden Gate View, 5 of 5" }
+  },
+  "keyboard": {
+    "text": "Each place is a Tab stop. Focus one, then try the arrows, Home and End.",
+    "rows": [
+      {
+        "on": "Items",
+        "keys": ["Tab", "Shift+Tab"],
+        "does": "Goes to the next or the previous item.",
+        "checks": [
+          { "from": "first", "press": ["Tab"], "focus": "second" },
+          { "from": "second", "press": ["Shift+Tab"], "focus": "first" }
+        ]
+      },
+      {
+        "on": "Items",
+        "keys": ["Left", "Right"],
+        "does": "Goes to the previous or the next item and brings it into the focal position.",
+        "checks": [
+          { "from": "first", "press": ["ArrowRight"], "focus": "second" },
+          { "from": "second", "press": ["ArrowLeft"], "focus": "first" }
+        ]
+      },
+      {
+        "on": "Items",
+        "keys": ["Home", "End"],
+        "does": "Goes to the first or the last item.",
+        "checks": [
+          { "from": "first", "press": ["End"], "focus": "last" },
+          { "from": "last", "press": ["Home"], "focus": "first" }
+        ]
+      },
+      {
+        "on": "Items",
+        "keys": ["Up", "Down"],
+        "does": "Leaves the focus on the same item; M3 asks them to leave the carousel for the next element.",
+        "checks": [
+          { "from": "first", "press": ["ArrowDown"], "focus": "first" },
+          { "from": "first", "press": ["ArrowUp"], "focus": "first" }
+        ]
+      },
+      {
+        "on": "Items",
+        "keys": ["Enter", "Space"],
+        "does": "Leaves the focus on the item and activates nothing; M3 asks them to activate it.",
+        "checks": [
+          { "from": "first", "press": ["Enter"], "focus": "first" },
+          { "from": "first", "press": ["Space"], "focus": "first" }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches every item in order, the first one first, as M3 asks: the carousel itself is no stop. The ring is 3px, drawn inside the item.",
+    "ring": { "part": "first", "pseudo": "::after", "border": true, "width": "3px", "offset": "0px" },
+    "figures": [
+      { "name": "Left to right", "dir": "ltr", "set": { "count": 3 }, "stops": 3 },
+      { "name": "Right to left", "dir": "rtl", "set": { "count": 3 }, "stops": 3 }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      { "part": "Carousel", "role": "region", "name": "`ariaLabel`, described as a carousel", "state": "" },
+      { "part": "Item", "role": "group", "name": "Its `title`, then its place: 3 of 5", "state": "Described as a slide" },
+      { "part": "Image", "role": "img", "name": "Its `alt`", "state": "" }
+    ],
+    "trees": [
+      {
+        "name": "carousel tree",
+        "root": "carousel",
+        "tree": "- region \"Places to explore\":\n  - group \"City Rainbow, 1 of 5\":\n    - img \"City Rainbow, New York\"\n    - text: City Rainbow New York\n  - group \"Highland Drama, 2 of 5\":\n    - img \"Highland Drama, Scotland\"\n    - text: Highland Drama Scotland\n  - group \"Red Rock, 3 of 5\":\n    - img \"Red Rock, Australia\"\n    - text: Red Rock Australia\n  - group \"Red Tram, 4 of 5\":\n    - img \"Red Tram, Istanbul\"\n    - text: Red Tram Istanbul\n  - group \"Golden Gate View, 5 of 5\":\n    - img \"Golden Gate View, San Francisco\"\n    - text: Golden Gate View San Francisco"
+      }
+    ]
+  },
+  "display": {
+    "points": [
+      "**Reduced motion:** with the system's setting, every item has the same size, as M3 asks, and one that does not fit is cut at the edge."
+    ]
+  },
+  "app": {
+    "text": "Name each carousel for what it holds, and give every image alt text that says what it shows.",
+    "example": "carousel:\n  ariaLabel: Places to explore\n  slides:\n    - { image: city-rainbow.jpg, alt: A rainbow over Manhattan, title: City Rainbow }\n    - { image: highland-drama.jpg, alt: Storm clouds over the Scottish Highlands, title: Highland Drama }",
+    "points": [
+      "On a page that scrolls down, offer every item without scrolling sideways: M3 puts a **Show all** text button under the carousel, or an arrow icon button in the row of its header, that opens a page of all the items.",
+      "Place such buttons above or below the carousel, never inside it or beside it.",
+      "A full-screen carousel scrolls down already and needs no Show all."
+    ]
+  },
+  "issues": [
+    "Up and Down stay on the item; M3 asks them to leave the carousel for the next element, such as its Show all button. [#843](https://github.com/floor/material/issues/843)",
+    "Enter and Space activate nothing, and the carousel has no event for an activated item. [#844](https://github.com/floor/material/issues/844)"
+  ]
+}
