@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-30
+updated: 2026-12-04
 status: published
 ---
 
@@ -24,6 +24,14 @@ list:
     - { id: read, headline: Read a chapter }
     - { id: cook, headline: Try a new recipe }
 ```
+
+### Compact density
+
+Interactive list rows can have touch targets below 48 CSS px at `--mtrl-density` values
+`-3` through `-5`. A compact one-line row can be 36 CSS px tall. That meets the
+[WCAG 2.5.8 size requirement](https://www.w3.org/TR/WCAG22/#target-size-minimum) when its
+actionable area contains a full 24 × 24 CSS px square. Offer these densities as an opt-in with
+an accessible control to return to density `0`. Keep that control at least 48 × 48 CSS px.
 
 ## Examples
 
@@ -105,11 +113,16 @@ const list = withSingleSelectListbox(
 - **Manual activation:** `ArrowDown`, `ArrowRight`, `ArrowUp`, `ArrowLeft`, `Home`, `End`, and printable-character typeahead move focus across enabled options and update the roving `tabindex="0"` while focus is inside the listbox (on `focusout`, `tabindex="0"` syncs back to the selected option); `Space`, `Enter`, or a pointer click activates and selects the option (setting `aria-selected="true"` and firing `select`).
 - **Constraints:** Refuses `multiSelect: true`, rows with interactive secondary actions, and link rows (`href`). Pages that do not import `withSingleSelectListbox` pay `0 B`.
 
+An in-page listbox created with `withSingleSelectListbox` follows the list's
+[compact density](#compact-density) settings. At `-3` through `-5`, its option targets
+can also be below 48 CSS px.
+
 For a lean standalone popup rather than a list in the page, the opt-in
 `material/components/listbox` entry (with `material/styles/listbox`) provides a synchronous
 single-selection popup following the APG select-only combobox pattern: flat text options,
 separate active and committed state, keyboard and typeahead interaction, disabled options and
-top-layer placement. Import is SSR-safe; construction is client-only.
+top-layer placement. Its option targets stay at least 48 CSS px tall when compact
+density is applied elsewhere on the page. Import is SSR-safe; construction is client-only.
 
 ## API
 
