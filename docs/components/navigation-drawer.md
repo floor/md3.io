@@ -55,7 +55,7 @@ An item with an `items` list is an expandable section: its children are nested d
 a chevron button beside its label opens and closes it. A click on the label does too, unless the
 section is a destination itself (`selectable: true`, or an `href`): then it is chosen. A section
 opens by itself to reveal the destination made active. (3.16 had no chevron button: the row was
-the toggle.)
+the toggle. See [Upgrading to 3.17](upgrading.md).)
 
 ```typescript
 import { createNavigationDrawer } from 'material/components/drawer';

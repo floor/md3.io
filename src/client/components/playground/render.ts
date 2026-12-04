@@ -22,7 +22,13 @@ export interface PlaygroundTools {
   code?: boolean | Placed;
   /** The block's own light or dark mode (default on, bottom-start). */
   mode?: boolean | Placed;
+  /** On and off buttons for the component's options (a carousel's `loop`): each sets its boolean attribute on the
+   *  figure's element, and the code shown is the code with the options that are on (default top-start). */
+  options?: readonly PlaygroundOption[];
 }
+
+/** An option's button: the element's attribute it sets, with the icon and label the button shows. */
+export interface PlaygroundOption extends Placed { attribute: string; icon: string; label: string }
 
 const DEFAULT_CORNERS: Record<'open' | 'code' | 'mode', PlaygroundCorner> = { open: 'top-start', code: 'top-end', mode: 'bottom-start' };
 const cornerOf = (kind: 'open' | 'code' | 'mode', setting: unknown): PlaygroundCorner =>
@@ -37,8 +43,9 @@ export interface PlaygroundValue {
   name: string;
   /** The figure: the live component and its number. */
   figure: string;
-  /** Its code per framework, already highlighted: `<code>` markup. Vanilla first is the one shown at first. */
-  codes?: readonly { framework: string; html: string }[];
+  /** Its code per framework, already highlighted: `<code>` markup. Vanilla first is the one shown at first. With
+   *  option buttons, a code per set of options on (`options`: their attributes, sorted, space-separated). */
+  codes?: readonly { framework: string; html: string; options?: string }[];
   /** This value's buttons, over the section's (`{ mode: false }`). */
   tools?: PlaygroundTools;
   /** Its background: the dotted stage (default), or none, so the place it stands in keeps its own (the owner,
@@ -84,6 +91,8 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
     ...(codes.length && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
+    ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
+      ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
   // Each corner that holds a button, its buttons in order.
   const buttons = (['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const)
@@ -96,7 +105,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
       + `<span class="playground__frameworks" hidden>${frameworks.map(framework => `<span data-framework="${framework.id}" data-label="${escape(framework.label)}">${framework.logo}</span>`).join('')}</span>`
     : '';
   const view = codes.length
-    ? `<div class="playground__code" id="${codeId}" hidden>${codes.map((code, index) => `<pre class="playground__source" data-framework="${code.framework}"${index ? ' hidden' : ''}>${code.html}</pre>`).join('')}${menu}</div>`
+    ? `<div class="playground__code" id="${codeId}" hidden>${codes.map((code, index) => `<pre class="playground__source" data-framework="${code.framework}"${code.options !== undefined ? ` data-options="${escape(code.options)}"` : ''}${index ? ' hidden' : ''}>${code.html}</pre>`).join('')}${menu}</div>`
     : '';
   return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}${FIRST_FIT_CALL}</div>`;
 }

@@ -16,7 +16,7 @@ export async function checkTargets(targets: Locator, description: string, allowE
   for (const disclosure of await disclosures.all()) {
     if (await disclosure.isVisible()) await disclosure.scrollIntoViewIfNeeded();
   }
-  const targetBoxes = await targets.evaluateAll((nodes, layout) => nodes.flatMap(node => {
+  const targetBoxes = await targets.evaluateAll((nodes, { layout, targetSize, denseToggleHeight }) => nodes.flatMap(node => {
     // A long list does not fit the window: each disclosure is measured where it can be hit.
     if (node.matches('[part~="item-toggle"]')) node.scrollIntoView({ block: 'center', behavior: 'instant' });
     if (node.matches(':disabled, [aria-disabled="true"]') || layout && node.matches('[type="file"], [tabindex="-1"][aria-hidden="true"]')) return [];
@@ -62,29 +62,36 @@ export async function checkTargets(targets: Locator, description: string, allowE
         }
         return total;
       };
-      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName, denseToggle: true }];
+      return [{ width: span(true), height: span(false), name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName, minHeight: denseToggleHeight }];
     }
     const hitPart = target.matches('.mtrl-chip__action') ? '::before'
       : target.matches('.component-card h3 a, .doc-card h3 a, .mtrl-button, .mtrl-icon-button, .site-icon-button, .mtrl-drawer__item, .mtrl-menu__item, .mtrl-select, [part~="field"], .mtrl-slider__container, [part~="toggle-type"], [part~="cancel"], [part~="confirm"], .mtrl-text-field__trailing-icon')
         ? '::after' : null;
     const hit = hitPart && getComputedStyle(target, hitPart);
     const expanded = hit && hit.content !== 'none' && hit.pointerEvents !== 'none';
+    let minHeight = targetSize;
+    if (matchMedia('(min-width: 600px)').matches && root instanceof ShadowRoot) {
+      // The owner (2026-12-04) accepts 36px for dense section links until floor/material#864 is fixed.
+      if (root.host.matches('m-drawer[dense]') && target.matches('a[href].mtrl-drawer__item--selectable[part~="item"]')) minHeight = 36;
+      // The owner chose compact menus from 600px (2026-12-03 and 2026-12-04). Keep their 44px floor until floor/material#864 is fixed.
+      if (root.host.matches('m-menu[dense]') && target.matches('.mtrl-menu__item')) minHeight = 44;
+    }
     return [{
       width: Math.max(bounds.width, expanded ? parseFloat(hit.width) || 0 : 0),
       height: Math.max(bounds.height, expanded ? parseFloat(hit.height) || 0 : 0),
       name: node.getAttribute('aria-label') || node.textContent?.trim() || node.localName,
-      denseToggle: false,
+      minHeight,
     }];
-  }), allowEmpty);
+  }), { layout: allowEmpty, targetSize, denseToggleHeight });
   assert(allowEmpty || targetBoxes.length > 0, `${description}: no visible controls`);
-  const undersized = targetBoxes.filter(({ width, height, denseToggle }) => width < targetSize - 0.1 || height < (denseToggle ? denseToggleHeight : targetSize) - 0.1);
-  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48 × 48px (a dense drawer's toggle, 48 × 36px)`);
+  const undersized = targetBoxes.filter(({ width, height, minHeight }) => width < targetSize - 0.1 || height < minHeight - 0.1);
+  assert.deepEqual(undersized, [], `${description}: actual targets must be at least 48px wide and meet their minimum height in pixels`);
 }
 
 async function edge(page: Page, target: Locator, input: 'touch' | 'pointer', side: 'left' | 'right' | 'top' | 'top-right' = 'top') {
   await target.evaluate(node => node.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
   const box = await target.boundingBox();
-  assert(box, 'The input target has no bounds');
+  assert(box, `${page.viewportSize()?.width}px ${new URL(page.url()).pathname}: ${input} target ${target} has no bounds`);
   const x = box.x + box.width / 2 + (side === 'left' ? 2 - Math.max(targetSize, box.width) / 2
     : side.endsWith('right') ? Math.max(targetSize, box.width) / 2 - 2 : 0);
   const y = box.y + box.height / 2 + (side.startsWith('top') ? 2 - Math.max(targetSize, box.height) / 2 : 0);
@@ -137,9 +144,19 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
     const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', viewport: { width, height: 900 } });
     try {
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        const ready = () => { document.documentElement.dataset.inputRouteReady = location.pathname; };
+        addEventListener('load', ready, { once: true });
+        document.addEventListener('md3:navigated', ready);
+      });
       const errors: string[] = [];
       page.setDefaultTimeout(10000);
       page.on('pageerror', error => errors.push(error.message));
+      const arrived = async (path: string) => {
+        const url = new URL(path, base);
+        await page.waitForURL(url.href);
+        await page.waitForFunction(pathname => document.documentElement.dataset.inputRouteReady === pathname, url.pathname);
+      };
       // A component page opens with its settings closed: they are opened to reach the controls.
       const goto = async (path: string) => {
         await page.goto(new URL(path, base).href);
@@ -160,6 +177,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(query, `${width}px search input`);
       await query.fill('dialog');
       const results = searchDialog.getByRole('option');
+      // Until the results arrive the options are the search's shortcuts (Get started, Develop…): wait for them.
+      const answered = () => results.filter({ hasText: 'Time pickers' }).first().waitFor();
+      await answered();
       await checkTargets(results, `${width}px search results`);
       const active = await query.getAttribute('aria-activedescendant');
       await query.press('ArrowDown');
@@ -176,8 +196,14 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const onTheme = () => page.evaluate(() => !!document.activeElement?.closest('#theme-picker'));
       for (let step = 0; step < 8 && !await onTheme(); step++) await page.keyboard.press('Tab');
       assert(await onTheme(), `${width}px: Tab does not reach the theme button`);
-      // The search dialog's close releases the page a moment later: measure once nothing is inert.
-      await page.waitForFunction(() => !document.querySelector('#theme-picker')?.closest('[inert]'));
+      // Focusing Theme loads its definition and replaces the server-rendered button.
+      // Wait until the upgraded button has its popup state and the page is usable.
+      await page.waitForFunction(() => {
+        const picker = document.querySelector('#theme-picker');
+        return customElements.get('m-icon-button') && !picker?.closest('[inert]')
+          && picker?.shadowRoot?.querySelector('button[aria-haspopup="menu"]')?.getClientRects().length;
+      });
+      assert(await onTheme(), `${width}px the upgraded theme button keeps keyboard focus`);
       await checkTargets(theme, `${width}px upgraded theme trigger`);
       await page.keyboard.press('Enter');
       const menu = page.locator('.header__themes m-menu [part~="menu"]');
@@ -191,36 +217,40 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
 
       await search.press('Enter');
       await query.fill('dialog');
+      await answered();
       // The results are the search's own options, not links: the page opened is the site index's.
       const answer = await (await page.request.get(new URL('/api/search?q=dialog', base).href)).json() as { results: { url: string }[] };
       const resultHref = answer.results[1]?.url;
       assert(resultHref);
       await edge(page, results.nth(1), 'touch');
-      await page.waitForURL(new URL(resultHref, base).href);
+      await arrived(resultHref);
 
       await checkTargets(nav.getByRole('link'), `${width}px primary destinations`);
       await edge(page, nav.getByRole('link', { name: 'Components', exact: true }), 'touch', 'right');
-      await page.waitForURL(new URL('components/', base).href);
+      // The section button can look ready before the catalog's navigation is initialized.
+      await arrived('components/');
       const componentList = page.getByRole('navigation', { name: 'Component list', exact: true });
       // On a touchscreen the section list opens from the navigation button at every width.
       const sectionOpener = page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true });
       await checkTargets(sectionOpener, `${width}px section navigation button`);
       await edge(page, sectionOpener, 'touch');
       await componentList.waitFor();
+      assert.equal(await page.locator('#site-nav-dialog m-drawer.site-drawer').getAttribute('dense') !== null, width >= 600,
+        `${width}px section drawer uses the expected density`);
       await checkTargets(componentList.getByRole('button'), `${width}px component family disclosures`);
-      // The drawer is dense (36dp rows, 48dp targets), so neighbouring targets overlap
-      // vertically by design: tap a row's side edge, not its top outset.
-      // The sections start open: a tap closes one, another opens it.
+      // Tap the side edge: a dense drawer's 36dp rows can overlap vertically with the next target.
+      // The sections start closed on the overview, which none holds (the owner, 2026-12-04): a tap opens one, the
+      // next closes it, a third opens it again for the rows below.
       const buttonsFamily = componentList.getByRole('button', { name: 'Buttons', exact: true });
-      assert.equal(await buttonsFamily.getAttribute('aria-expanded'), 'true', `${width}px sections start open`);
-      for (const expanded of ['false', 'true']) {
+      assert.equal(await buttonsFamily.getAttribute('aria-expanded'), 'false', `${width}px sections start closed`);
+      for (const expanded of ['true', 'false', 'true']) {
         await edge(page, buttonsFamily, 'touch', 'left');
         assert.equal(await buttonsFamily.getAttribute('aria-expanded'), expanded, `${width}px a tap at the edge toggles the section`);
       }
       const buttonLink = componentList.getByRole('link', { name: 'Buttons', exact: true });
       await checkTargets(componentList.getByRole('link'), `${width}px component list rows`);
       await edge(page, buttonLink, 'touch', 'left');
-      await page.waitForURL(new URL('components/button/', base).href);
+      await arrived('components/button/');
       // The list opens the Overview; the controls are on the Playground tab.
       await goto('/components/button/playground/');
       await checkVisualControlSizes(page);

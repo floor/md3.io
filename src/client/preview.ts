@@ -55,6 +55,7 @@ import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
+import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
@@ -573,6 +574,11 @@ function create(state: ComponentState) {
       group.on('click', event => message(`${event.button.element.getAttribute('aria-label') || 'Action'} clicked`));
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
       return group;
+    }
+    case 'segmented-button': {
+      const segmented = createSegmentedButton(components['segmented-button'].config(state));
+      segmented.on('change', event => message(event.value.length ? `Selected: ${event.selected.map(segment => segment.element.textContent?.trim() || segment.value).join(', ')}` : 'Selection cleared'));
+      return segmented;
     }
     case 'split-button': {
       const button = createSplitButton(components['split-button'].config(state));

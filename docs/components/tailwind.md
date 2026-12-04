@@ -2,6 +2,7 @@
 created: 2026-12-01
 updated: 2026-12-01
 status: published
+lead: Cascade layers, tokens as utilities and dark mode beside Tailwind CSS 4.
 ---
 
 # Tailwind CSS

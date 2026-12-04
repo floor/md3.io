@@ -11,14 +11,15 @@ export const componentDrawerEntries = (entries: readonly (Link | Family)[]): rea
   [{ name: 'Components overview', href: '/components/' }, ...entries];
 
 /** A drawer's declaration children: links, families and section headings. */
-export function drawerItems(entries: readonly Entry[]): string {
+export function drawerItems(entries: readonly Entry[], path = ''): string {
   const link = ({ name, href, badge }: Link) =>
     `<m-drawer-item href="${escape(href)}" value="${escape(href)}"${badge ? ` badge="${escape(badge)}"` : ''}>${escape(name)}</m-drawer-item>`;
   return entries.map(entry => {
     if ('items' in entry) {
-      // Every section starts open (the owner, 2026-11-29).
+      // Groups start closed, but the one holding the current page (the owner, 2026-12-04; open until then).
       const destination = entry.href ? ` href="${escape(entry.href)}"` : '';
-      return `<m-drawer-item value="${escape(entry.href ?? entry.id)}"${destination} expanded>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
+      const current = entry.href === path || entry.items.some(item => item.href === path);
+      return `<m-drawer-item value="${escape(entry.href ?? entry.id)}"${destination}${current ? ' expanded' : ''}>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
     }
     if ('href' in entry) return link(entry);
     return `<m-drawer-item type="section">${escape(entry.name)}</m-drawer-item>`;
@@ -27,7 +28,7 @@ export function drawerItems(entries: readonly Entry[]): string {
 
 /** The element uses the standard drawer when its modal attribute is absent. */
 export function renderSectionDrawer(path: string, label: string, entries: readonly Entry[]): string {
-  const items = drawerItems(entries);
+  const items = drawerItems(entries, path);
   const markup = renderElement('m-drawer', { class: 'site-drawer', open: true, dense: true, value: path, 'aria-label': label }, items, renderStyles);
   // The element builds fresh interactive rows on upgrade. Native links and buttons
   // already tab in document order. CSS hides closed groups before upgrade and
@@ -35,5 +36,6 @@ export function renderSectionDrawer(path: string, label: string, entries: readon
   return markup
     .replaceAll(/ data-(?:nav-index|parent-id)="[^"]*"| tabindex="0"/g, '')
     .replaceAll('<div part="ripple" class="mtrl-ripple"></div>', '')
-    .replaceAll('part="group-items" inert=""', 'part="group-items"');
+    .replaceAll('part="group-items" inert=""', 'part="group-items"')
+    + '<script>if (matchMedia("(width < 600px)").matches) document.currentScript.previousElementSibling.removeAttribute("dense");</script>';
 }

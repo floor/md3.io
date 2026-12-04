@@ -2,6 +2,7 @@
 created: 2026-11-30
 updated: 2026-11-30
 status: published
+lead: What changes from 3.16 to 3.17, and how to keep the 3.16 look.
 ---
 
 # Upgrading to 3.17

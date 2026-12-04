@@ -58,30 +58,31 @@ const timepickerScenarios: readonly Scenario[] = [
 
 export const timePickerComponent = {
   group: 'Selection & input', name: 'Time pickers', factory: 'createTimePicker', variable: 'timePicker',
-  description: 'Choose a time with a dial or keyboard. Explore clock formats, orientation, and precision.',
-  summary: 'Time entry with a dial or keyboard.', styles: ['progress', 'button', 'timepicker'],
+  description: 'Choose a time on scroll fields, a dial or the keyboard, in the page or in a dialog. Explore clock formats, orientation, and precision.',
+  summary: 'Time entry on scroll fields, a dial or the keyboard.', styles: ['progress', 'button', 'timepicker'],
   scenarios: timepickerScenarios,
   controls: [
-    ...section('Appearance', [choose('type', 'Input mode', ['dial', 'input'], 'dial'), choose('format', 'Clock format', ['12h', '24h'], '12h'), choose('orientation', 'Orientation', ['vertical', 'horizontal'], 'vertical')]),
+    ...section('Appearance', [choose('type', 'Variant', ['dial', 'scroll', 'input'], 'dial'), toggle('inline', 'Inline'), choose('format', 'Clock format', ['12h', '24h'], '12h'), choose('orientation', 'Orientation', ['vertical', 'horizontal'], 'vertical')]),
     ...section('Content', [timeSetControl, { ...text('title', 'Title', 'Select time'), ...gated }, { ...text('value', 'Time', '09:30'), kind: 'time', ...gated }]),
     ...section('Behavior', [toggle('showSeconds', 'Show seconds'), choose('minuteStep', 'Minute step', ['1', '5', '15'], '1'), toggle('bounded', 'Limit times'), { ...text('minTime', 'Earliest time', '09:00'), kind: 'time', enabledWhen: 'bounded' }, { ...text('maxTime', 'Latest time', '17:30'), kind: 'time', enabledWhen: 'bounded' }]),
   ],
   config: (state: ComponentState): TimePickerConfig => {
     const named = timeSet(state);
     const shared = {
-      type: state.type === 'input' ? TIME_PICKER_TYPE.INPUT : TIME_PICKER_TYPE.DIAL,
+      type: state.type === 'input' ? TIME_PICKER_TYPE.INPUT : state.type === 'scroll' ? TIME_PICKER_TYPE.SCROLL : TIME_PICKER_TYPE.DIAL,
       format: state.format === '24h' ? TIME_FORMAT.MILITARY : TIME_FORMAT.AMPM,
       orientation: state.orientation === 'horizontal' ? TIME_PICKER_ORIENTATION.HORIZONTAL : TIME_PICKER_ORIENTATION.VERTICAL,
       showSeconds: bool(state, 'showSeconds'), minuteStep: Number(state.minuteStep),
       ...(state.bounded ? { minTime: string(state, 'minTime'), maxTime: string(state, 'maxTime') } : {}),
+      ...(bool(state, 'inline') ? { inline: true } : {}),
       name: 'time',
     };
     // A named dialog carries the figure's own title and time, and it is open.
     // The default stays today's closed 09:30 dial, its title and time controls driving it.
     if (named) return { ...shared, title: named.title, value: named.value, open: true };
-    return { type: state.type === 'input' ? TIME_PICKER_TYPE.INPUT : TIME_PICKER_TYPE.DIAL,
+    return { type: state.type === 'input' ? TIME_PICKER_TYPE.INPUT : state.type === 'scroll' ? TIME_PICKER_TYPE.SCROLL : TIME_PICKER_TYPE.DIAL,
       format: state.format === '24h' ? TIME_FORMAT.MILITARY : TIME_FORMAT.AMPM,
       orientation: state.orientation === 'horizontal' ? TIME_PICKER_ORIENTATION.HORIZONTAL : TIME_PICKER_ORIENTATION.VERTICAL,
-      title: string(state, 'title'), value: string(state, 'value'), showSeconds: bool(state, 'showSeconds'), minuteStep: Number(state.minuteStep), ...(state.bounded ? { minTime: string(state, 'minTime'), maxTime: string(state, 'maxTime') } : {}), name: 'time' };
+      title: string(state, 'title'), value: string(state, 'value'), showSeconds: bool(state, 'showSeconds'), minuteStep: Number(state.minuteStep), ...(state.bounded ? { minTime: string(state, 'minTime'), maxTime: string(state, 'maxTime') } : {}), ...(bool(state, 'inline') ? { inline: true } : {}), name: 'time' };
   },
 };

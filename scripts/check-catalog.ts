@@ -23,7 +23,7 @@ function assert(value: unknown, message: string): asserts value { if (!value) th
 
 const sections = [
   // The Buttons family keeps M3's own order (src/server/component-directory.ts).
-  { name: 'Buttons', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'split-button'] },
+  { name: 'Buttons', slugs: ['button-group', 'button', 'extended-fab', 'fab-menu', 'fab', 'icon-button', 'segmented-button', 'split-button'] },
   { name: 'Date & time pickers', slugs: ['datepicker', 'timepicker'] },
   { name: 'Loading & progress', slugs: ['loading-indicator', 'progress'] },
   { name: 'Navigation', slugs: ['navigation-bar', 'navigation-drawer', 'navigation-rail'] },
@@ -68,7 +68,10 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
       `${family.name}: a native button controls the list following its header row`);
     equal(await list.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), expected.map(item => item.href),
       `${family.name}: the members follow the expected A–Z order`);
-    assert(await toggle.getAttribute('aria-expanded') === 'true' && await list.isVisible(), `${family.name}: every family is open on load`);
+    // Families start closed but the one holding the current page (the owner, 2026-12-04).
+    const holdsPage = expected.some(item => item.href === path.replace(/(?:develop|accessibility)\/$/, ''));
+    assert(await toggle.getAttribute('aria-expanded') === String(holdsPage) && await list.isVisible() === holdsPage,
+      `${family.name}: ${holdsPage ? 'the family holding the page is open' : 'a family without the page is closed'} on load`);
   }
   const current = pane.locator('a[aria-current="page"]');
   const route = path.replace(/(?:develop|accessibility)\/$/, '');
@@ -525,10 +528,13 @@ try {
     const pane = await checkComponentList(page);
     const toggle = pane.getByRole('button', { name: 'Buttons', exact: true });
     const button = pane.getByRole('link', { name: 'Buttons', exact: true });
+    // The overview holds no family, so Buttons starts closed (the owner, 2026-12-04).
     await toggle.press('Enter');
-    assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Enter closes the Buttons family');
+    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Enter opens the Buttons family');
     await toggle.press('Space');
-    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Space opens the Buttons family');
+    assert(await toggle.getAttribute('aria-expanded') === 'false' && await button.count() === 0, 'Space closes the Buttons family');
+    await toggle.press('Enter');
+    assert(await toggle.getAttribute('aria-expanded') === 'true' && await button.isVisible(), 'Enter opens the Buttons family again');
     await page.screenshot({ animations: 'disabled', path: `${azCaptures}/sidebar-${width}.png` });
 
     for (const family of families) {

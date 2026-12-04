@@ -10,13 +10,14 @@ const style = (name: string) => resolve(root, 'styles', `${name}.css`);
 // mtrl-ripple: material's ripple, from its base sheet, once for every page (mtrlRipple).
 const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax', 'mtrl-ripple'] as const;
 // The overview cards' actions are material's buttons (links with its button classes).
-const catalog = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button'] as const;
+// mtrl:tooltip: the playgrounds' option buttons have a tooltip under them (features.ts withOptions).
+const catalog = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:tooltip'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button', 'mtrl:menu', 'component:playground'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'] as const;
 
 export const stylesheetBundles = {
-  'docs-figures': ['mtrl-tokens', 'roboto', 'mtrl:menu', 'component:playground', 'docs-figures'],
+  'docs-figures': ['mtrl-tokens', 'roboto', 'mtrl:menu', 'component:playground', 'docs-figures', 'mtrl:tooltip'],
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
   // The home's calls to action are material's buttons (links with its button classes).
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
@@ -28,11 +29,11 @@ export const stylesheetBundles = {
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': materialPanel,
-  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground'],
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
-  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'addons:styles'],
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
-  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs'],
+  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],

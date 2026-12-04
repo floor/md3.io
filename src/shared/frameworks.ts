@@ -142,6 +142,8 @@ export interface OpenMeta {
 export interface ElementMeta {
   name: string;
   library?: 'material-addons';
+  /** An opt-in element outside material/elements: its entry, `material/components/<entry>/element` and `material/<framework>/<entry>`. */
+  entry?: string;
   attributes: Record<string, { type: AttributeType; config?: string }>;
   /** Live properties; those with a config key are written when the config differs from `default`. */
   properties: Record<string, { config?: string; default?: unknown }>;
@@ -156,8 +158,8 @@ export interface ElementMeta {
   /** Config keys (`header.title` for a nested one) the spec does not map, or maps otherwise. */
   keys?: Record<string, ConfigKey>;
   slotted?: SlottedMeta[];
-  /** The selection is multiple when this config key is true: the model is an array, or with `children` the children are `selected`. */
-  multiple?: { key: string; children?: boolean };
+  /** The selection is multiple when this config key is true (or `equals`): the model is an array, or with `children` the children are `selected`. */
+  multiple?: { key: string; equals?: string; children?: boolean };
   /** Inline styles the element needs in the page, as the preview gives it: the carousel's height. */
   style?: Record<string, string>;
   /** The button beside the element: its opener, or a tooltip's target. */
@@ -506,7 +508,7 @@ function plan(meta: ElementMeta, config: Config): Plan {
     if (!selection && selectable) selection = chosen;
   }
   if (selection?.length && meta.model) {
-    const many = !!meta.multiple && config[meta.multiple.key] === true;
+    const many = !!meta.multiple && config[meta.multiple.key] === (meta.multiple.equals ?? true);
     if (many && meta.multiple!.children) {
       // A model of one value: each selected child says so itself.
       for (const child of children) {
@@ -914,6 +916,9 @@ function content(p: Plan, markup: Markup, indent: string, closing: string): stri
 }
 
 /** The framework components a plan renders, host first: `Tabs`, `Tab`, `IconButton`. */
+/** The module a framework's wrappers come from: the package's, or an opt-in element's own entry. */
+const wrappers = (meta: ElementMeta, framework: 'react' | 'solid' | 'vue' | 'svelte'): string =>
+  `${meta.library ?? 'material'}/${framework}${meta.entry ? `/${meta.entry}` : ''}`;
 const componentNames = (meta: ElementMeta, p: Plan, name: (element: string) => string): string[] =>
   [...new Set([meta.name, ...(meta.children && p.children.length ? [meta.children.name] : []),
     ...p.slotted.filter(s => !s.native).flatMap(s => [s.element, ...s.children.map(nested => nested.element)]), ...(p.trigger && !p.trigger.native ? [p.trigger.element] : [])].map(name))];
@@ -1018,9 +1023,11 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const define = `define${pascal(meta.name)}`;
   const imports = meta.library
     ? `import 'material-addons/elements/css/${meta.name}';\n  import { ${define} } from 'material-addons/elements/${meta.name}';`
-    : "import 'material/elements/css';\n  import { defineAll } from 'material/elements';";
+    : meta.entry
+      ? `import 'material/elements/css/ripple';\n  import 'material/elements/css/${meta.entry}';\n  import { ${define} } from 'material/components/${meta.entry}/element';`
+      : "import 'material/elements/css';\n  import { defineAll } from 'material/elements';";
   return `<script type="module">\n  ${styleImports(context).trim().replaceAll('\n', '\n  ')}\n  ${imports}\n${icons ? `\n${icons}` : ''}\n` +
-    (early ? `${hostLine}${iconAttrs}\n` : '') + `  ${meta.library ? define : 'defineAll'}();\n` +
+    (early ? `${hostLine}${iconAttrs}\n` : '') + `  ${meta.library || meta.entry ? define : 'defineAll'}();\n` +
     `  document.documentElement.dataset.theme = '${context.theme}';\n  document.documentElement.dataset.themeMode = '${context.mode}';\n` +
     (triggerIcons ? `\n${triggerIcons}` : '') +
     host + (early ? '' : iconAttrs) + props + opening + closing + startOpen + calls +
@@ -1133,7 +1140,7 @@ function reactOrSolid(meta: ElementMeta, p: Plan, context: CodeContext, solid: b
   const hook = solid ? 'createSignal' : 'useState';
   const syntax = reactOpen(solid);
   const stateful = p.model || p.open !== undefined || p.example?.states.length;
-  const imports = `${stateful ? `import { ${hook} } from '${solid ? 'solid-js' : 'react'}';\n` : ''}import { ${componentNames(meta, p, pascal).join(', ')} } from '${meta.library ?? 'material'}/${lib}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}`;
+  const imports = `${stateful ? `import { ${hook} } from '${solid ? 'solid-js' : 'react'}';\n` : ''}import { ${componentNames(meta, p, pascal).join(', ')} } from '${wrappers(meta, lib)}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}`;
   // The model's event sets it; an example's handlers on that event run beside.
   const events = new Map<string, { payload: boolean; calls: string[] }>();
   const on = (name: string, payload: boolean, call: string) => {
@@ -1183,7 +1190,7 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
     ? `  ${element(p.trigger.native ? p.trigger.element : `M${pascal(p.trigger.element)}`, `${vueAttrs(p.trigger.attrs)}${clickOpens(meta, p, vueOpen, true)}`, triggerBody(meta, p, `{{ ${p.model?.name} }}`))}\n` : '';
   const state = p.model || p.open !== undefined || p.example?.states.length;
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state}.value = ${jsValue(step.value)}`), '', false)).join('');
-  return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from '${meta.library ?? 'material'}/vue';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}` +
+  return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from '${wrappers(meta, 'vue')}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}` +
     (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
     (p.model ? `const ${p.model.name} = ref(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `const ${state.name} = ref(${state.value});\n`).join('') +
@@ -1193,7 +1200,8 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
 }
 
 function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
-  const Child = meta.children ? pascal(meta.children.name) : '';
+  // An opt-in entry exports its one component by default, and its children stay declarations (`<m-segment>`).
+  const Child = meta.children ? (meta.entry ? `m-${meta.children.name}` : pascal(meta.children.name)) : '';
   const constants = hoist(meta, p, '  ');
   const body = content(p, {
     child: { tag: Child, attrs: attrs => jsxAttrs(attrs) },
@@ -1219,7 +1227,7 @@ function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state} = ${jsValue(step.value)}`), '  ', false)).join('');
   const styles = styleImports(context);
   const defined = embeddedSetup(p);
-  return `<script lang="ts">\n  import { ${componentNames(meta, p, pascal).join(', ')} } from '${meta.library ?? 'material'}/svelte';\n${appImport(p, '  ')}${styles ? `  ${styles.trim().replaceAll('\n', '\n  ')}\n` : ''}${defined ? `  ${defined.trim().replaceAll('\n', '\n  ')}\n` : ''}` +
+  return `<script lang="ts">\n  ${meta.entry ? `import ${pascal(meta.name)} from '${wrappers(meta, 'svelte')}';` : `import { ${componentNames(meta, p, pascal).join(', ')} } from '${wrappers(meta, 'svelte')}';`}\n${appImport(p, '  ')}${styles ? `  ${styles.trim().replaceAll('\n', '\n  ')}\n` : ''}${defined ? `  ${defined.trim().replaceAll('\n', '\n  ')}\n` : ''}` +
     (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
     (p.model ? `  let ${p.model.name} = $state(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `  let ${state.name} = $state(${state.value});\n`).join('') +

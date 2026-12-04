@@ -2,6 +2,8 @@
 created: 2026-09-30
 updated: 2026-11-30
 status: published
+lead: Imports, rendering and events in React.
+description: Material Design 3 Expressive components for React 18 and 19: props, events, forms, refs, children and Next.js server rendering, from the material library.
 ---
 
 # React

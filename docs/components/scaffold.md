@@ -1,7 +1,8 @@
 ---
 created: 2026-11-30
 updated: 2026-11-30
-status: published
+status: draft
+lead: A frame for a screen: layouts by width, panes and regions.
 ---
 
 # Scaffold

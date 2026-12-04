@@ -1,14 +1,15 @@
 ---
 created: 2026-09-21
-updated: 2026-11-30
+updated: 2026-12-03
 status: published
 ---
 
 # Time pickers
 
-A time picker asks for a time of day, on a clock dial or by typing it, in a modal dialog: a
-meeting, an alarm, a delivery window. It renders no field of its own; the app opens it from
-its own button or field, and shows the time where it likes. See the
+A time picker asks for a time of day, on scroll fields, on a clock dial or by typing it: a
+meeting, an alarm, a delivery window. It opens in a modal dialog, or sits in the page with
+`inline`. It renders no field of its own; the app opens it from its own button or field, and
+shows the time where it likes. See the
 [M3 time picker guidelines](https://m3.material.io/components/time-pickers/overview).
 
 ## Usage
@@ -25,6 +26,20 @@ timepicker:
 ```
 
 ## Examples
+
+### Scroll and inline
+
+`type: 'scroll'` shows scroll fields that snap to a value, the M3 Expressive picker.
+`inline: true` puts the picker in the page instead of a dialog: there is no Cancel and OK, and
+each choice commits, with `input` then `change`. An inline picker has no dial: `'dial'` shows
+the scroll fields, and its toggle switches between them and keyboard entry.
+
+```example
+timepicker:
+  type: scroll
+  inline: true
+  value: '07:00'
+```
 
 ### Seconds
 
@@ -57,7 +72,7 @@ timepicker:
 
 `format: '24h'` shows a dial with two rings, 00–11 outside and 12–23 inside, and no AM/PM; the
 value is 24-hour either way. `type: 'input'` starts on keyboard entry; the toggle in the
-dialog switches between the two. `orientation: 'horizontal'` puts the dial beside the time.
+picker switches back to the dial or the scroll fields. `orientation: 'horizontal'` puts the dial beside the time.
 The factory takes these as the `TIME_FORMAT`, `TIME_PICKER_TYPE` and
 `TIME_PICKER_ORIENTATION` enums from `material/components/timepicker`; the web component takes
 the strings. With `name`, the time is submitted with the form the picker's element is in.
@@ -72,7 +87,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `value` | `string` | the current time | Initial time, 24-hour `HH:MM` or `HH:MM:SS` |
-| `type` | `TIME_PICKER_TYPE` (`'dial' \| 'input'`) | `'dial'` | Clock dial or keyboard entry. People can switch with the toggle in the dialog |
+| `type` | `TIME_PICKER_TYPE` (`'dial' \| 'input' \| 'scroll'`) | `'dial'` | Clock dial, keyboard entry or scroll fields. People switch to keyboard entry and back with the toggle |
+| `inline` | `boolean` | `false` | In the page instead of a dialog: no Cancel and OK, and each choice commits. An inline `'dial'` shows the scroll fields. `inline` on the web component. From 3.17 |
 | `format` | `TIME_FORMAT` (`'12h' \| '24h'`) | `'12h'` | How the time is shown. The value is 24-hour either way |
 | `orientation` | `TIME_PICKER_ORIENTATION` (`'vertical' \| 'horizontal'`) | `'vertical'` | The dialog's layout; horizontal puts the dial beside the time |
 | `title` | `string` | — | The dialog's heading, and its accessible name |
@@ -84,7 +100,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `open` | `boolean` | `false` | Whether the dialog opens as soon as it is created |
 | `disabled` | `boolean` | `false` | A disabled picker does not open |
 | `cancelText` / `confirmText` | `string` | `'Cancel'` / `'OK'` | The action buttons |
-| `clockIcon` / `keyboardIcon` | `string` | built-in | SVG for the mode toggle |
+| `clockIcon` / `keyboardIcon` / `scrollIcon` | `string` | built-in | SVG for the mode toggle |
 | `container` | `string \| HTMLElement` | the component's element | Where the dialog is appended. By default it stays in `picker.element`; `open()` puts that element in the page if you never did |
 | `class` | `string` | — | Extra classes on the component's element |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
@@ -98,14 +114,14 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | Member | Returns | Description |
 |--------|---------|-------------|
 | `element` | `HTMLElement` | The component's element; holds the form value when `name` is set |
-| `dialogElement` | `HTMLElement` | The native `<dialog>`. `modalElement` is the same element |
-| `isOpen()` | `boolean` | Whether the dialog is open |
+| `dialogElement` | `HTMLElement` | The native `<dialog>`, or the inline picker's surface. `modalElement` is the same element |
+| `isOpen()` | `boolean` | Whether the dialog is open; always `true` inline |
 | `open()` / `close()` / `toggle()` | `TimePickerComponent` | Shows or hides the dialog |
 | `getValue()` | `string` | The committed time, 24-hour `HH:MM` (or `HH:MM:SS`) |
 | `setValue(time)` | `TimePickerComponent` | Sets the time from a 24-hour string; an invalid one is logged and ignored. Not held to `minTime` and `maxTime` |
 | `getTimeObject()` | `TimeValue` | The committed time as `{ hours, minutes, seconds, period }`, `hours` 0–23 |
 | `enable()` / `disable()` / `isDisabled()` | `TimePickerComponent` / `boolean` | Disabled state; `disable()` cancels an open picker |
-| `setType(type)` / `getType()` | `TimePickerComponent` / `TIME_PICKER_TYPE` | Dial or keyboard entry |
+| `setType(type)` / `getType()` | `TimePickerComponent` / `TIME_PICKER_TYPE` | Dial, keyboard entry or scroll fields |
 | `setFormat(format)` / `getFormat()` | `TimePickerComponent` / `TIME_FORMAT` | 12- or 24-hour display |
 | `setOrientation(o)` / `getOrientation()` | `TimePickerComponent` / `TIME_PICKER_ORIENTATION` | The layout |
 | `setTitle(title)` / `getTitle()` | `TimePickerComponent` / `string` | The heading |
@@ -156,7 +172,8 @@ swap are disabled, and no `--leaving` clone is created.
 ```css
 .mtrl-time-picker { }                              /* the component's element */
 .mtrl-time-picker__dialog { }                      /* the native dialog */
-.mtrl-time-picker__dialog--dial, .mtrl-time-picker__dialog--input { }
+.mtrl-time-picker--inline, .mtrl-time-picker__inline { } /* an inline picker and its surface */
+.mtrl-time-picker__dialog--dial, .mtrl-time-picker__dialog--input, .mtrl-time-picker__dialog--scroll { }
 .mtrl-time-picker__dialog--vertical, .mtrl-time-picker__dialog--horizontal { }
 .mtrl-time-picker__dialog--12h, .mtrl-time-picker__dialog--24h { }
 .mtrl-time-picker__title, .mtrl-time-picker__content { }

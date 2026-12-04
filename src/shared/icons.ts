@@ -130,6 +130,7 @@ import libraryMusic from '../../icons/library_music.svg' with { type: 'text' };
 import person from '../../icons/person.svg' with { type: 'text' };
 import pets from '../../icons/pets.svg' with { type: 'text' };
 import playCircle from '../../icons/play_circle.svg' with { type: 'text' };
+import loop from '../../icons/loop.svg' with { type: 'text' };
 import radio from '../../icons/radio.svg' with { type: 'text' };
 import shoppingCart from '../../icons/shopping_cart.svg' with { type: 'text' };
 import stop from '../../icons/stop-fill.svg' with { type: 'text' };
@@ -274,6 +275,7 @@ export const symbols = {
   person: trim(person),
   pets: trim(pets),
   playCircle: trim(playCircle),
+  loop: trim(loop),
   radio: trim(radio),
   shoppingCart: trim(shoppingCart),
   stop: trim(stop),
@@ -417,6 +419,7 @@ const files: Record<keyof typeof symbols, string> = {
   person: 'person',
   pets: 'pets',
   playCircle: 'play_circle',
+  loop: 'loop',
   radio: 'radio',
   shoppingCart: 'shopping_cart',
   stop: 'stop-fill',

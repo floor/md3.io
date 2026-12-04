@@ -6,7 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 export async function checkContentsNavigation(browser: Browser, base: string, output: string) {
   const results: unknown[] = [], failures: string[] = [];
   const edgeCases: Record<string, unknown> = {};
-  const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/develop/server-rendering/', '/develop/architecture/', '/develop/frameworks/react/'];
+  const routes = ['/components/button/', '/components/button/develop/', '/components/button/accessibility/', '/develop/upgrading/', '/develop/architecture/', '/develop/frameworks/react/'];
   const viewports = [{ width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 1280, height: 480 }];
   const context = await browser.newContext({ reducedMotion: 'no-preference' });
   try {

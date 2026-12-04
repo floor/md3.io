@@ -6,7 +6,7 @@ import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
-import { root, componentName, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, defaultRelease, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
@@ -40,7 +40,8 @@ import { CORNER_MAX } from './src/shared/theme-state';
 import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from './src/shared/m3-shape';
 import { SHAPE_LABELS, SHAPE_NAMES, shapePath } from './src/shared/shape-library';
 import { readFileSync, existsSync } from 'node:fs';
-import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle } from './src/server/seo';
+import { externalLinksInNewTab } from './src/server/external-links';
+import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, type ArticleDates } from './src/server/seo';
 
 /** The home hero's install block, with material's chips to choose the release. */
 const homeInstall = (): string =>
@@ -88,8 +89,10 @@ const checkIcon = readFileSync(resolve(import.meta.dir, 'icons/check.svg'), 'utf
 const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`.replaceAll('"', '&quot;');
 const railAttr = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const colorItems = (colors: readonly typeof THEME_COLORS[number][]) => colors.map(c => `<m-menu-item value="color:${c.id}" icon="${swatch(c.seed)}">${c.label}</m-menu-item>`).join('');
-const colorMenu = `<template id="color-menu-template" data-filled="${railAttr(colorDot(true)).replaceAll('>', '&gt;')}"><m-menu anchor="color-picker" position="bottom-end" aria-label="Color" max-height="min(80dvh, 640px)">${colorItems(THEME_COLORS.filter(c => !isMoreColor(c)))}<m-menu-item divider></m-menu-item><m-menu-item value="group-more">More colors${colorItems(THEME_COLORS.filter(isMoreColor))}</m-menu-item></m-menu></template>`;
-const themeMenu = `<template id="theme-menu-template" data-filled="${railAttr(readFileSync(resolve(import.meta.dir, 'icons/tune-fill.svg'), 'utf8')).replaceAll('>', '&gt;')}" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" aria-label="Style and contrast" max-height="min(80dvh, 640px)">
+const colorMenu = `<template id="color-menu-template" data-filled="${railAttr(colorDot(true)).replaceAll('>', '&gt;')}"><m-menu anchor="color-picker" position="bottom-end" dense aria-label="Color" max-height="min(80dvh, 640px)">${colorItems(THEME_COLORS.filter(c => !isMoreColor(c)))}<m-menu-item divider></m-menu-item><m-menu-item value="group-more">More colors${colorItems(THEME_COLORS.filter(isMoreColor))}</m-menu-item></m-menu></template>`;
+// The Color and the Style and contrast menus are the compact ones from 600px (the owner, 2026-12-03 and -04; theme-menu.ts): material's `dense`, deprecated
+// since 3.10 and removed in 4.0, as menus are outside its density scale.
+const themeMenu = `<template id="theme-menu-template" data-filled="${railAttr(readFileSync(resolve(import.meta.dir, 'icons/tune-fill.svg'), 'utf8')).replaceAll('>', '&gt;')}" data-check="${checkIcon}"><m-menu anchor="theme-picker" position="bottom-end" dense aria-label="Style and contrast" max-height="min(80dvh, 640px)">
 ${THEME_STYLES.map(style => `<m-menu-item value="style:${style.id}">${style.label}</m-menu-item>`).join('')}
 <m-menu-item divider></m-menu-item>
 <m-menu-item value="group-contrast" supporting-text="Standard">Contrast${THEME_CONTRASTS.map(c => `<m-menu-item value="contrast:${c}">${c[0]!.toUpperCase()+c.slice(1)}</m-menu-item>`).join('')}</m-menu-item>
@@ -148,9 +151,9 @@ const liveReloadScript = liveReloadPort
   ? `<script>if(window===top&&!window.__md3LiveReload){window.__md3LiveReload=new EventSource('http://127.0.0.1:${liveReloadPort}/');window.__md3LiveReload.onmessage=()=>location.reload()}</script>`
   : '';
 const withLiveReload = (body: string) => liveReloadScript ? body.replace('</head>', `${liveReloadScript}</head>`) : body;
-const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(body)), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': SHORT_CACHE } });
+const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(externalLinksInNewTab(body))), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': SHORT_CACHE } });
 // Previews are pages inside pages: never a search result of their own.
-const internalHtml = (body: string) => new Response(versionAssets(body), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
+const internalHtml = (body: string) => new Response(versionAssets(externalLinksInNewTab(body)), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
 const playgroundDirectory = componentDirectory(componentSlugs.map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
 })));
@@ -182,7 +185,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), back: isStart ? { href: '/get-started/', name: 'Get started' } : isStyles ? { href: '/styles/', name: 'Styles' } : isDocs ? { href: '/develop/', name: 'Develop' } : { href: '/', name: 'Home' }, groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
@@ -190,7 +193,7 @@ function page(path: string, title: string, description: string, template: string
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
   const css: StylesheetBundle = template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
-  const jsonLd = status === 200 ? structuredData(path, pageName, description, section).map(jsonForScript) : [];
+  const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
   return html(eta.render('base', {
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
@@ -303,7 +306,7 @@ function componentHeader(slug: string, current: ComponentTab): string {
   const note = deprecation ? `<p role="note"><strong>Deprecated.</strong> Use <a class="text-link" href="${escapeHtml(deprecation.href)}">${escapeHtml(deprecation.replacement)}</a> instead.</p>` : '';
   const hero = playgroundHero(slug);
   const tabs = renderNavigationTabs(`${component.name} pages`, componentTabs(slug).map(tab => ({ href: componentTabHref(slug, tab), label: componentTabLabels[tab], icon: icon(componentTabIcons[tab]), current: tab === current })));
-  return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p>${note}</div>`
+  return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p></div>`
     // The art is a stage: the generated waves, and over them the component's live scene from
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
@@ -579,8 +582,7 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and bundle size.', 'docs', { docCard });
-  else if (path === '/develop/upgrading/' || path === '/develop/upgrading.md') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/develop/' } });
+  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
   else if (path === '/components/textfield/' || path === '/preview/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${path.replace('textfield', 'text-field')}${url.search}` } });
   else if (componentTabMatch && isComponent(componentTabMatch[1]!) && inSection(componentTabMatch[1]!) && componentTabs(componentTabMatch[1]!).includes(componentTabMatch[2] as ComponentTab)) {
     const slug = componentTabMatch[1]!;
@@ -604,10 +606,11 @@ export async function handleRequest(request: Request): Promise<Response> {
   else if (guideAt(path)) {
     const slug = guideAt(path)!;
     const document = withFrameworkChips(renderDocument(slug))!;
-    // A Get started page's title is its header's, as the overviews' (shells/document.eta).
-    const heading = startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/.exec(document.html)?.[0] : undefined;
+    // A Get started page's title is its header's, as the overviews' (shells/document.eta); every other guide's
+    // title and status are a small header's (the owner, 2026-12-03).
+    const heading = (startLines[slug] ? /<h1[^>]*>[\s\S]*?<\/h1>\n?/ : /<h1[^>]*>[\s\S]*?<\/h1>\s*(?:<div class="meta">[\s\S]*?<\/div>)?/).exec(document.html)?.[0];
     const figures = withDocsFigures(slug, heading ? document.html.replace(heading, '') : document.html);
-    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], frameworkParent: frameworkPage ? frameworksPath : null });
+    response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], lead: startLines[slug] ? undefined : documentMeta(slug).lead, article: { created: documentMeta(slug).created, updated: documentMeta(slug).updated }, frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
     response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);

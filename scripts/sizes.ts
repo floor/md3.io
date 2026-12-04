@@ -16,7 +16,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { components, componentSlugs } from "../src/shared/components";
+import { components, componentSlugs, optInFactories } from "../src/shared/components";
 import { addonSlugs, isAddon } from "../src/shared/addons";
 import { elementMeta } from "../src/server/elements-meta";
 
@@ -43,7 +43,9 @@ function imports(slug: string, flavour: Flavour, id: string): string {
   const moduleSlug = slug === "app-bar" ? "top-app-bar" : slug === "navigation-drawer" ? "drawer" : slug;
   if (flavour === "element") {
     const define = `define${pascal(moduleSlug)}`;
-    return `import "material/elements/css/${moduleSlug}";\nimport { ${define} as ${id} } from "material/elements";\n${id}();\n`;
+    // An opt-in element (the segmented button) is outside material/elements: its own entry.
+    const from = optInFactories[slug] ? `material/components/${moduleSlug}/element` : "material/elements";
+    return `import "material/elements/css/${moduleSlug}";\nimport { ${define} as ${id} } from "${from}";\n${id}();\n`;
   }
   const index = readFileSync(resolve(mtrl, "dist/components", moduleSlug, "index.js"), "utf8");
   const creator = /export default|as default\b|export \{ default(?: \}|,)/.test(index) ? `import ${id} from` : `import { create${pascal(moduleSlug)} as ${id} } from`;

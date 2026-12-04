@@ -62,8 +62,15 @@ describe('site routes and documentation', () => {
     const text = html.replace(/<[^>]+>/g, '');
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     for (const { command } of PACKAGE_MANAGERS) expect(text).toContain(`${command} ${specifier}`);
-    expect([...html.matchAll(/class="doc-install__option" data-package-manager="(\w+)" aria-pressed="(\w+)"/g)].map(m => [m[1], m[2]]))
-      .toEqual([['bun', 'false'], ['npm', 'true'], ['pnpm', 'false'], ['yarn', 'false']]);
+    // One material button group per manager, each with its own selected and all four in order.
+    const groups = [...html.matchAll(/<m-button-group ([^>]*)>([\s\S]*?)<\/m-button-group>/g)];
+    expect(groups.map(m => [/data-package-manager="(\w+)"/.exec(m[1]!)?.[1], /\bvalue="(\w+)"/.exec(m[1]!)?.[1]]))
+      .toEqual(PACKAGE_MANAGERS.map(({ id }) => [id, id]));
+    for (const [, attributes, body] of groups) {
+      for (const attribute of ['class="doc-install__switch"', 'kind="connected"', 'selection="single"', 'required', 'aria-label="Package manager"']) expect(attributes).toContain(attribute);
+      expect([...body!.matchAll(/<m-button-group-item value="(\w+)">\1<\/m-button-group-item>/g)].map(m => m[1])).toEqual(['bun', 'npm', 'pnpm', 'yarn']);
+    }
+    expect(html).not.toContain('doc-install__option');
     expect(html).not.toContain('language-install');
   });
   test('the homepage and getting started install the specifier for the installed version', async () => {
@@ -98,10 +105,11 @@ describe('site routes and documentation', () => {
       expect(response.headers.get('Location'), from).toBe('/components/');
     }
   });
-  test('the retired segmented button URL redirects to the button group', async () => {
+  // Retired on 2026-10-02 for the button group; back on 2026-12-03 with material 3.17's opt-in element.
+  test('the old segmented button docs URL redirects to its Develop tab', async () => {
     const response = await get('/docs/components/segmented-button/');
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/components/button-group/develop/');
+    expect(response.headers.get('Location')).toBe('/components/segmented-button/develop/');
   });
   test('the text field slug redirects from textfield to text-field', async () => {
     for (const [from, to] of [['/components/textfield/', '/components/text-field/'], ['/preview/textfield/', '/preview/text-field/'], ['/docs/components/textfield/', '/components/text-field/develop/']] as const) {

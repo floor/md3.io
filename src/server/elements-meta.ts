@@ -7,6 +7,7 @@ import { autocompleteElement, autocompleteOptionDeclaration } from 'material-add
 import { expansionPanelElement } from 'material-addons/elements/expansion-panel';
 import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
+import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
 import { isAddon } from '../shared/addons';
 import type { ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
 
@@ -21,12 +22,18 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement } as Record<string, { spec: Spec } | undefined>;
+// Elements outside material/elements and its registry, each imported from its own entry
+// (material/components/<entry>/element, material/<framework>/<entry>).
+const entries: Record<string, string> = { segmentedButton: 'segmented-button' };
+const allDeclarations = { ...declarations, segment: segmentDeclaration };
 const camel = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
 // How a playground's config array becomes declaration children: what mtrl's
 // spec cannot say, because the factories take arrays and the elements children.
-const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration: keyof typeof declarations }> = {
+const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration: keyof typeof allDeclarations }> = {
+  // A segment's text is its label; the factory's `checkmarkIcon` is the attribute `checkmark-icon`.
+  'segmented-button': { name: 'segment', declaration: 'segment', from: 'segments', text: 'text', keys: { checkmarkIcon: 'checkmark-icon' }, selected: { key: 'selected', equals: true, value: 'value' } },
   tabs: { name: 'tab', declaration: 'tab', from: 'tabs', text: 'text', selected: { key: 'state', equals: 'active', value: 'value' } },
   radios: { name: 'radio', declaration: 'radio', from: 'options', text: 'label' },
   'button-group': { name: 'button-group-item', declaration: 'buttonGroupItem', from: 'buttons', text: 'text' },
@@ -274,6 +281,8 @@ const states: Record<string, NonNullable<ElementMeta['states']>> = {
 // array, or with `children` the children are `selected` (list's `value` is one).
 const multiple: Record<string, ElementMeta['multiple']> = {
   chips: { key: 'multiSelect' },
+  // A multi segmented button's model is the values, written `value="a,b"`.
+  'segmented-button': { key: 'mode', equals: 'multi' },
   list: { key: 'multiSelect', children: true },
 };
 
@@ -311,12 +320,13 @@ export function elementMeta(slug: string): ElementMeta | null {
       ? { name: 'step', from: 'steps', text: 'content', attributes: Object.fromEntries(Object.entries(stepDeclaration.attributes).map(([name, a]) => [name, a.type])) }
       : undefined;
   const kids = children[slug];
-  const declared = kids ? declarations[kids.declaration] : undefined;
+  const declared = kids ? allDeclarations[kids.declaration] : undefined;
   // The text is the child's label (or headline): not written again as an attribute.
   const textAttributes = new Set(['label', ...[kids?.text ?? []].flat()]);
   return {
     name: spec.name,
     ...(isAddon(slug) ? { library: 'material-addons' as const } : {}),
+    ...(entries[key] ? { entry: entries[key] } : {}),
     attributes,
     properties: Object.fromEntries(Object.entries(spec.properties ?? {}).map(([name, p]) => [name, {
       ...(p.config ? { config: p.config } : {}),

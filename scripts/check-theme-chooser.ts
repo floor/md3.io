@@ -86,7 +86,7 @@ try {
   assert.equal(await menu.locator('m-menu-item[value^="group-"]').count(), 1, 'Contrast is the only submenu');
   const arrows = await menu.locator('[data-id="group-contrast"]').evaluateAll(items => items.map(item => { const after = getComputedStyle(item, '::after'); return { right: after.right, height: after.height, row: item.getBoundingClientRect().height, width: item.getBoundingClientRect().width, left: parseFloat(after.left) }; }));
   assert.equal(arrows.length, 1);
-  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert(arrow.row >= 48); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
+  for (const arrow of arrows) { assert.equal(arrow.right, '12px'); assert.equal(arrow.height, '24px'); assert.equal(arrow.row, 44, 'the compact two-line Contrast row: 4 + 20 + 16 + 4 (the owner chose the compact menu, 2026-12-03)'); assert(arrow.left > arrow.width / 2, 'submenu arrow trails its label'); }
   assert.equal(await menu.locator('m-menu-item[value="style:rainbow"]').getAttribute('disabled'), '');
   assert.equal(await menu.locator('m-menu-item[value="style:fruit-salad"]').getAttribute('disabled'), '');
   assert.equal(await menu.locator('m-menu-item[value="group-contrast"]').getAttribute('supporting-text'), 'Standard');
@@ -108,10 +108,25 @@ try {
   assert.equal(await menu.locator('m-menu-item[value="style:fruit-salad"]').getAttribute('disabled'), null);
   await menu.locator('[data-id="style:rainbow"]').click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'rainbow');
+  // The chosen style is the menu's selected item, on its container color, and no style row has an icon
+  // (the owner, 2026-12-03).
+  await page.locator('#theme-picker').click();
+  await menu.locator('.mtrl-menu__item--selected').first().waitFor();
+  assert.deepEqual(await menu.locator('.mtrl-menu__item--selected').allTextContents().then(texts => texts.map(text => text.trim())), ['Rainbow'], 'the chosen style is the selected item');
+  assert.equal(await menu.locator('m-menu-item[value^="style:"][icon]').count(), 0, 'no style row has an icon');
+  await page.keyboard.press('Escape');
   await page.locator('#color-picker').click();
   await colorMenu.locator('[data-id="color:blue"]').click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-baseline');
   assert.equal(await page.locator('html').getAttribute('data-theme-contrast'), 'medium', 'color changes keep contrast while normalizing purple-only styles');
+  // Monochrome is the same for every color: a color chosen from it comes with Baseline (the owner, 2026-12-03).
+  await page.locator('#theme-picker').click();
+  await menu.locator('[data-id="style:monochrome"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'blue-monochrome');
+  await page.locator('#color-picker').click();
+  await colorMenu.locator('[data-id="color:teal"]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'teal-baseline');
+  assert.equal(await page.locator('html').getAttribute('data-theme-contrast'), 'medium', 'a color chosen from Monochrome keeps contrast');
   assert.deepEqual(await page.locator('pre[data-framework]').allTextContents(), figureSamples, 'property figures keep their small app-level snippets when the palette changes');
   await page.goto(`${base}/components/button/playground/?theme=blue-baseline&mode=light`);
   await page.waitForFunction(() => !!document.getElementById('generated-code')?.textContent);

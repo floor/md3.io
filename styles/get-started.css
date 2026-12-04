@@ -1,9 +1,19 @@
-.start-page { padding-bottom: 48px; }
+.start-page { padding-bottom: 48px; container-name: start-page; }
+/* The overviews' wrapper and breakpoint (site.css, .page-hero), its title and text sized as theirs, but its
+   own height: the topic cards are inside it (the owner, 2026-12-03, twice). */
 .start-header { position: relative; overflow: hidden; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 .start-header__art { position: absolute; inset: 0; opacity: .16; }
-.start-header__body { position: relative; padding: clamp(32px, 6vw, 88px); text-align: center; }
-.start-header h1 { margin: 24px 0; font-size: clamp(42px, 7vw, 88px); line-height: 1.05; font-weight: 500; letter-spacing: -.025em; }
-.start-header__body > p { margin: 0 auto 40px; font-size: clamp(18px, 2vw, 24px); line-height: 1.5; max-width: 46em; }
+/* The body is the size container, as the other headers' text tile is: the same title on a phone. */
+.start-header__body { position: relative; padding: clamp(32px, 6vw, 88px); text-align: center; container-type: inline-size; }
+.start-header h1 { margin: 24px 0; font-size: clamp(36px, 15.5cqi, 96px); line-height: 1.04; font-weight: 500; letter-spacing: -0.02em; }
+.start-header__body > p { margin: 0 auto 40px; max-width: 34em; font-size: clamp(18px, 4.2cqi, 24px); line-height: 1.45; }
+/* The breakpoint is the page's, as theirs is (the body is a container of its own). */
+@container start-page (min-width: 760px) {
+  /* The others' title and text are sized from a half-width tile, (header - 8) / 2 - 96 of padding: half
+     this body's width, plus its padding, less 100px. */
+  .start-header h1 { font-size: clamp(36px, calc((50cqi + clamp(32px, 6vw, 88px) - 100px) * .155), 96px); }
+  .start-header__body > p { font-size: clamp(18px, calc((50cqi + clamp(32px, 6vw, 88px) - 100px) * .042), 24px); }
+}
 .start-marks { display: flex; justify-content: center; align-items: center; gap: 16px; }
 .start-marks svg { width: 40px; height: 40px; fill: var(--mtrl-sys-color-primary); }
 .start-marks svg:nth-child(2) { fill: var(--mtrl-sys-color-tertiary); }
@@ -30,18 +40,31 @@
 .start-section__picture { grid-column: 2; grid-row: 1; position: sticky; top: 96px; height: min(580px, calc(100dvh - 128px)); min-height: 320px; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-primary-container); }
 .start-section__mark { position: absolute; inset: 25%; display: grid; place-items: center; }
 .start-section__mark svg { width: 100%; height: 100%; fill: var(--mtrl-sys-color-on-primary-container); opacity: .9; }
-.start-index { color: var(--mtrl-sys-color-primary); font: 500 14px/24px monospace; }
-.start-section h2 { margin: 16px 0 24px; font-size: clamp(32px, 4vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -.02em; scroll-margin-top: 96px; }
+.start-section h2 { margin: 0 0 24px; font-size: clamp(32px, 4vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -.02em; }
 .start-intro { margin: 0 0 28px; font-size: 18px; line-height: 1.5; }
 .start-section .start-cards { grid-template-columns: minmax(0, 1fr); }
 .start-install { margin-bottom: 24px; }
 .start-install .hero__release { display: block; margin-bottom: 16px; }
-.start-wave { display: block; width: 120px; height: 12px; margin-top: 64px; fill: none; stroke: var(--mtrl-sys-color-primary); stroke-width: 2; }
+.start-wave { display: block; align-self: center; margin-inline: auto; width: 112px; height: 12px; margin-top: 64px; fill: none; stroke: var(--mtrl-sys-color-inverse-primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* On a wide screen the page follows m3.material.io/get-started as the owner's captures of it show
+   (2026-12-03): the header 80% of the screen's height (the owner), each section the screen's height, the header's words in its middle, each
+   section's text centred in the left half with its wave at the foot, its picture the right half's full
+   height. */
+@media (width >= 900px) {
+  .start-header { display: flex; min-height: 80dvh; }
+  .start-header__body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .start-section { box-sizing: border-box; min-height: 100dvh; align-items: stretch; gap: 8px; padding: 8px 0 0; }
+  .start-section__picture { align-self: start; top: 8px; height: calc(100dvh - 16px); min-height: 0; }
+  .start-section__content { display: flex; flex-direction: column; padding: 32px clamp(32px, 6vw, 88px) 32px; }
+  .start-section__content > :first-child { margin-top: auto; }
+  .start-section__content > .start-cards { margin-bottom: auto; }
+  .start-section__content > .start-wave { align-self: center; margin-top: 64px; }
+}
 @media (width < 900px) {
   .start-section { grid-template-columns: minmax(0, 1fr); padding: 48px 16px 16px; gap: 32px; }
   .start-section__picture { grid-column: 1; grid-row: 1; position: relative; top: auto; height: 320px; min-height: 0; }
   .start-section__content { grid-column: 1; grid-row: 2; }
-  .start-header__body { padding: 32px 20px; }
+  .start-header__body { padding: 40px 24px; }
   .start-topics { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .start-section__picture { position: relative; top: auto; } .start-page .start-card::part(card), .start-card__badge, .start-card__icon { transition: none; } }

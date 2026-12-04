@@ -70,6 +70,7 @@
 .catalog-frame__screen { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; contain: layout; }
 .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 2px; font-size: 12px; font-weight: 500; }
 .catalog-frame__status svg { fill: currentColor; }
+.catalog-frame__status .status-icons { height: 12px; width: auto; }
 .catalog-frame--top { top: 24px; bottom: calc(var(--frame) * -1); border-bottom: 0; border-radius: 24px 24px 0 0; }
 .catalog-frame--top .catalog-frame__screen { align-items: flex-start; }
 .catalog-frame--bottom { top: calc(var(--frame) * -1); bottom: 24px; border-top: 0; border-radius: 0 0 24px 24px; }
@@ -285,6 +286,10 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   .property-note__figure > .playground-group > .playground { height: 100%; box-sizing: border-box; overflow: hidden; padding-bottom: 24px; }
   /* The FAB menu's is taller than its points (the owner, 2026-11-29): its menu opens whole inside it. */
   .property-note__body:has(> .property-note__figure > .playground-group > .catalog-visual--fab-menu) { grid-auto-rows: minmax(304px, auto); }
+  /* The segmented button's data usage: its amount and the apps below the period's choice. */
+  .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
+  /* The carousel's: its photos and the button under them. */
+  .property-note__body:has(> .property-note__figure .property-app--carousel) { grid-auto-rows: minmax(360px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; left: 0; right: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
@@ -534,6 +539,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
 .catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
+/* The header's scroll time picker, larger: it is small in the stage at its own size. */
+.component-hero__visual .catalog-visual--timepicker.playground .property-picker { zoom: 1.5; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }
 .property-divider m-list, .property-scene--divided m-list { display: block; }
@@ -546,6 +553,25 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app__lists > m-list { display: block; }
 .property-app--side, .property-app--tabs { display: flex; }
 .property-app--tabs { flex-direction: column; }
+.property-app.property-app--downloads { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.property-app.property-app--downloads > h3 { margin: 16px 16px 0; font: 400 28px/36px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-app.property-app--downloads > m-segmented-button { display: grid; margin: 0 16px; }
+.property-app.property-app--downloads > m-list { margin: 0 16px; }
+.property-app.property-app--carousel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
+/* Its height is the screen's setting, on the element (carouselScreen). */
+.property-app.property-app--carousel > m-carousel { flex: none; margin: 0 16px; }
+.property-app.property-app--carousel > .property-app__actions { display: flex; justify-content: flex-end; margin: 0 16px; }
+.property-app.property-app--carousel > h3 { margin: 16px 16px 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-app.property-app--usage { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 16px 0; }
+.property-app.property-app--usage > m-icon-button { align-self: flex-start; margin-inline-start: -8px; }
+.property-usage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.property-usage__head > m-segmented-button { flex: none; }
+.property-usage__head > h3 { margin: 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-usage { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.property-usage[hidden] { display: none; }
+.property-usage__amount { display: flex; align-items: baseline; gap: 4px; margin: 0; font: 400 16px/24px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.property-usage__amount > strong { font: 400 45px/52px var(--font-sans); }
+.property-usage__amount > span { margin-inline-start: 8px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
 .property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
 .property-app--tabs > m-tabs { flex: none; }
 .property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }
@@ -921,6 +947,8 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual.marks .marks__value * { zoom: 1; }
 /* Tall enough for the rail's last destination. */
 .catalog-visual--navigation-rail.marks .marks__value .property-screen--tall { height: 336px; }
+/* A carousel has no width of its own: the focus figures give it one, two side by side on a wide screen. */
+.catalog-visual--carousel.marks .property-carousel { width: min(400px, 80vw); }
 .marks__value { grid-template-columns: auto; justify-items: center; gap: 20px; }
 .marks__sheet {
   width: 360px;
@@ -941,3 +969,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* Beside its target, where the place above is another's. */
 .marks__size--right { translate: 0 -50%; }
 .marks__size:is(.marks__size--left, .marks__size--inside) { translate: -100% -50%; }
+
+/* A segmented button in an Overview figure keeps its labels whole: wider than a phone's block, the figure zooms
+   (fit.ts) instead of the segments cutting their text. */
+.catalog-visual--segmented-button .property-value > m-segmented-button { flex: none; min-width: max-content; }

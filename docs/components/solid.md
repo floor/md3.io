@@ -2,6 +2,8 @@
 created: 2026-09-30
 updated: 2026-11-29
 status: published
+lead: Imports, rendering and events in Solid.
+description: Material Design 3 Expressive components for Solid 1.8 or later: props, events, signals, refs and SolidStart server rendering, from the material library.
 ---
 
 # Solid

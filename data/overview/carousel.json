@@ -3,34 +3,70 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
-    "name": "places",
+    "layout": {
+      "name": "phone-top",
+      "width": 400,
+      "height": 420
+    },
+    "name": "saved places",
     "content": {
-      "template": "carousel",
+      "template": "carousel-lists",
       "layout": "multi-browse",
       "gap": 8,
       "padding": 0,
-      "itemWidth": 280,
+      "itemWidth": 200,
       "photos": [
         392,
         685,
         110,
         296,
         588
+      ],
+      "count": 7,
+      "title": "Your lists",
+      "rows": [
+        [
+          "Starred places",
+          "Private · 62 places",
+          "star"
+        ],
+        [
+          "Want to go",
+          "Shared · 18 places",
+          "bookmark"
+        ],
+        [
+          "Favourites",
+          "Private · 9 places",
+          "heart"
+        ]
+      ]
+    },
+    "tools": {
+      "options": [
+        {
+          "attribute": "loop",
+          "icon": "loop",
+          "label": "Loop the carousel"
+        }
       ]
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
+    "layout": {
+      "name": "phone-top",
+      "width": 430,
+      "height": 320
+    },
     "name": "places at a glance",
     "content": {
-      "template": "carousel",
-      "layout": "multi-browse",
+      "template": "carousel-show-all",
+      "layout": "hero",
       "gap": 8,
       "padding": 0,
-      "itemWidth": 200,
+      "itemWidth": 300,
       "photos": [
         703,
         984,
@@ -38,6 +74,18 @@
         670,
         129,
         65
+      ],
+      "count": 7,
+      "height": 210,
+      "action": "Show all"
+    },
+    "tools": {
+      "options": [
+        {
+          "attribute": "loop",
+          "icon": "loop",
+          "label": "Loop the carousel"
+        }
       ]
     }
   },
@@ -68,7 +116,16 @@
             ]
           }
         }
-      ]
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
     },
     {
       "key": "uncontained",
@@ -88,7 +145,16 @@
             "itemWidth": 280
           }
         }
-      ]
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
     },
     {
       "key": "hero",
@@ -108,7 +174,16 @@
             "itemWidth": 780
           }
         }
-      ]
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
     },
     {
       "key": "hero-center",
@@ -128,7 +203,16 @@
             "itemWidth": 780
           }
         }
-      ]
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
     },
     {
       "key": "full-screen",
@@ -147,7 +231,16 @@
             "padding": 0
           }
         }
-      ]
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
     }
   ]
 }

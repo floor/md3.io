@@ -30,6 +30,7 @@ const ROOT_NAMES = new Set([
   'radio',
   'radios',
   'search',
+  'segmented-button',
   'select',
   'side-sheet',
   'slider',

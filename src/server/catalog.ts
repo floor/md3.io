@@ -61,6 +61,9 @@ const visuals: Record<ComponentSlug, string> = {
       + m('icon-button', { variant: 'outlined', size: 'm', width: 'narrow', icon: symbols.language, 'aria-label': 'Language' }))),
   'split-button': m('split-button', { label: 'Add to cart', icon: symbols.shoppingCart, size: 'm', 'trailing-label': 'More cart options' },
     ['Buy now', 'Save for later', 'Add to list'].map(label => m('menu-item', {}, text(label))).join('')),
+  // The beverage sizes of m3.material.io/components/segmented-buttons/guidelines (read 2026-12-03).
+  'segmented-button': m('segmented-button', { 'aria-label': 'Beverage size' },
+    [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']].map(([value, label]) => m('segment', { value: value!, ...(value === 'medium' ? { selected: true } : {}) }, text(label!))).join('')),
   fab: div('catalog-row', m('fab', { variant: 'secondary-container', icon: symbols.edit, 'aria-label': 'Edit, small' })
     + m('fab', { variant: 'primary-container', size: 'large', icon: symbols.edit, 'aria-label': 'Edit, large' })
     + m('fab', { variant: 'tertiary-container', size: 'medium', icon: symbols.edit, 'aria-label': 'Edit, medium' })),
@@ -135,7 +138,7 @@ const frames: Partial<Record<ComponentSlug, FrameKind>> = {
   switch: 'right',
   'navigation-drawer': 'drawer', 'side-sheet': 'side',
 };
-export const statusBar = '<div class="catalog-frame__status" aria-hidden="true"><span data-clock>9:30</span><svg viewBox="0 0 34 12" width="34" height="12"><path d="M0 2h12L6 10zM15 10 25 1v9z"/><rect x="28" y="2" width="6" height="9" rx="1"/></svg></div>';
+export const statusBar = '<div class="catalog-frame__status" aria-hidden="true"><span data-clock>9:30</span><svg class="status-icons" viewBox="0 0 46 16" width="46" height="16" fill="currentColor"><path d="M8 15 .4 5.6a12 12 0 0 1 15.2 0z"/><path d="M18 15 30 3v12z"/><rect x="36.5" y=".5" width="3" height="1.5" rx=".5" opacity=".38"/><path d="M35 3.5A1.5 1.5 0 0 1 36.5 2h3A1.5 1.5 0 0 1 41 3.5V8h-6z" opacity=".38"/><path d="M35 8h6v5.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5z"/></svg></div>';
 const frame = (kind: FrameKind, content: string) =>
   `<div class="catalog-frame catalog-frame--${kind}">${kind === 'top' ? statusBar : ''}<div class="catalog-frame__screen">${content}</div></div>`;
 

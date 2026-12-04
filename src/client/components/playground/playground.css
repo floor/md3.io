@@ -62,7 +62,10 @@
    buttons' 48px targets, past its edge, made it scroll by 4px (the owner, 2026-11-30). */
 .catalog-visual.property-stage.playground { overflow: visible; justify-content: safe center; }
 .catalog-visual.property-stage.playground[data-playground-wide] { overflow: auto hidden; }
-.playground .playground__tool { color: var(--mtrl-sys-color-on-surface-variant); }
+/* An option's button is a filled toggle: material colours its icon, on and off. */
+.playground .playground__tool:not(.playground__tool--option) { color: var(--mtrl-sys-color-on-surface-variant); }
+/* It stays round when on, as the block's other buttons (the owner, 2026-12-04): material's selected shape token. */
+.playground .playground__tool--option { --mtrl-icon-button-shape-selected: var(--mtrl-sys-shape-corner-full, 9999px); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
 /* Disabled (the open button while its component is open): material's 38%. */
 .playground .playground__tool:disabled { opacity: 0.38; }
@@ -103,13 +106,12 @@
 .playground__frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--playground-frame-width, auto); height: var(--playground-frame-height, auto); overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); text-align: start; }
 .playground__screen { position: relative; flex: 1; min-height: 0; overflow: hidden; transform: translateZ(0); }
 .playground__frame--screen { border-radius: 12px; box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
-.playground__frame--phone, .playground__frame--tablet { --playground-device-radius: 40px; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: var(--playground-device-radius); }
+.playground__frame--phone, .playground__frame--tablet { --playground-device-radius: 24px; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: var(--playground-device-radius); }
 .playground__frame--tablet { --playground-device-radius: 28px; }
 .playground__frame--crop-top { border-bottom: 0; border-radius: var(--playground-device-radius) var(--playground-device-radius) 0 0; }
 .playground__frame--crop-bottom { border-top: 0; border-radius: 0 0 var(--playground-device-radius) var(--playground-device-radius); }
 .playground__status { display: flex; justify-content: space-between; align-items: center; flex: none; height: 32px; padding: 0 20px; font: 500 13px/1 Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface); }
-.playground__status-icons { display: flex; gap: 4px; }
-.playground__status-icons span { width: 12px; height: 10px; border-radius: 2px; background: currentColor; opacity: 0.8; }
+.playground__status .status-icons { height: 14px; width: auto; }
 .playground__home { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
 .playground__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 

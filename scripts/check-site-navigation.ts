@@ -19,7 +19,7 @@ const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addo
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
 const developLinks = ['/develop/', '/develop/architecture/', '/develop/factory/', '/develop/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/',
-  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/'];
+  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/', '/develop/upgrading/'];
 const developParents = ['Architecture', 'Frameworks', 'Styling', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -166,7 +166,8 @@ try {
   const directory = desk.getByRole('navigation', { name: 'Component list', exact: true });
   const buttons = directory.getByRole('button', { name: 'Buttons', exact: true });
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'desktop client visit retains the open family');
-  assert.equal(await directory.getByRole('button', { name: 'Sheets', exact: true }).getAttribute('aria-expanded'), 'true', 'every family starts open');
+  // Families start closed but the current page's (the owner, 2026-12-04).
+  assert.equal(await directory.getByRole('button', { name: 'Sheets', exact: true }).getAttribute('aria-expanded'), 'false', 'a family without the current page starts closed');
   await buttons.click();
   assert.equal(await buttons.getAttribute('aria-expanded'), 'false', 'a click closes the family');
   await desk.locator('.component-card h3').getByRole('link', { name: 'Icon buttons', exact: true }).click();
@@ -216,7 +217,8 @@ try {
     if (label === 'Develop') {
       assert.deepEqual(await indexLinks.locator('button[part~="item-toggle"]').evaluateAll(buttons =>
         buttons.map(button => [button.getAttribute('aria-label'), button.getAttribute('aria-expanded')])),
-      developParents.map(name => [name, 'true']));
+      // Only the group holding the current page starts open (the owner, 2026-12-04).
+      developParents.map(name => [name, name === 'Frameworks' ? 'true' : 'false']));
       assert.equal(await indexLinks.locator('[part~="section"]').count(), 0, 'Develop has disclosure rows and no section headers');
       const framework = indexLinks.getByRole('button', { name: 'Frameworks', exact: true });
       await framework.click();
@@ -243,7 +245,9 @@ try {
     for (const path of ['/get-started/installation/']) {
       await goto(path);
       assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
-      await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).click();
+      // No link back in the page (the owner, 2026-12-03): the navigation holds it.
+      assert.equal(await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).count(), 0, `${path} has no back link`);
+      await nav.getByRole('link', { name: 'Get started', exact: true }).click();
       await page.waitForURL(url('/get-started/'));
     }
   }

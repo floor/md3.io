@@ -174,6 +174,25 @@ dialog.getContentElement().append(sounds.element);
 dialog.open();`,
   };
 };
+/** A string as the generated code writes it: single-quoted. */
+const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+/**
+ * A phone screen with a carousel at its top (the carousel's header and At a glance, as M3's figures): `count` photos
+ * at most, alone as M3's are (each named by its alt text), `height` tall (200px), then what the screen adds below. Its code is the whole
+ * screen: the carousel's own generated code first, then the parts below, appended in order.
+ */
+function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
+  const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
+  const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
+    slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
+  const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
+  const vanilla = nameIcons(carousel
+    .replace("import { createCarousel } from 'material';", `import { ${['createCarousel', ...below.imports].join(', ')} } from 'material';`)
+    .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
+    .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
+    + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
+  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="height: ${height}px"`)}${below.markup}</div>` };
+}
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
 const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
   `<md3-catalog-${slug}-figure class="property-surface" data-playground-surface="events" config="${escape(JSON.stringify(config))}"${scene ? ` scene="${escape(JSON.stringify(scene))}"` : ''}></md3-catalog-${slug}-figure>`;
@@ -338,11 +357,49 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A carousel in its strip, or a phone's screen: the code's own element, its photos the layout's (carousel-photos.ts).
   carousel: (slug, settings) => {
-    const { layout, photos, ...options } = settings as { layout: CarouselVariant; photos?: number[] };
+    // `count` photos at most: the Accessibility page's five.
+    const { layout, photos, count, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number };
     const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
-      slides: overviewPhotos(layout, photos).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
+      slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
     const strip = markup.replace(/ style="[^"]*"/, '');
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
+  },
+  // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
+  // list row with its icon and a menu.
+  'carousel-lists': (slug, settings) => {
+    const { title, rows, ...options } = settings as { title: string; rows: string[][] };
+    const icon = (name: string) => symbols[name as keyof typeof symbols];
+    const items = rows.flatMap(([headline, supporting, symbol], at) => [
+      ...(at ? [m('list-item', { kind: 'divider' })] : []),
+      m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-icon': icon(symbol!), 'trailing-icon': symbols.moreVert }),
+    ]).join('');
+    return carouselScreen(slug, options, {
+      markup: `<h3>${escape(title)}</h3>${m('list', { 'aria-label': title, selection: 'none' }, items)}`,
+      imports: ['createList'], parts: ['heading', 'lists.element'],
+      code: `
+const heading = document.createElement('h2');
+heading.textContent = ${quoted(title)};
+
+// The visitor's lists, a line between each, an icon leading and a menu trailing.
+const lists = createList({
+  ariaLabel: ${quoted(title)},
+  items: [
+${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider' },\n" : ''}    { headline: ${quoted(headline!)}, supportingText: ${quoted(supporting!)}, leading: { type: 'icon', content: '${icon(symbol!)}' }, trailing: { type: 'icon', content: '${symbols.moreVert}' } },`).join('\n')}
+  ],
+});
+`,
+    });
+  },
+  // Places at a glance (as M3's hero carousel figure): the carousel, and a text button under it to show them all.
+  'carousel-show-all': (slug, settings) => {
+    const { action, ...options } = settings as { action: string };
+    return carouselScreen(slug, options, {
+      markup: `<div class="property-app__actions">${m('button', { variant: 'text' }, escape(action))}</div>`,
+      imports: ['createButton'], parts: ['showAll.element'],
+      code: `
+const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
+`,
+    });
   },
   // An app's list, filling its screen.
   'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
@@ -368,6 +425,116 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     // Over a bar: material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server.
     if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`)}</div>` };
     return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
+  },
+  // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
+  // A phone's data usage, overall or today (as M3's figure): the amount used and its share of the limit, then the
+  // apps that used it; choosing Overall or Daily shows that period's (src/client/catalog/glance.ts).
+  'data-usage': (slug, settings) => {
+    type Period = { used: string; unit: string; of: string; value: number; apps: string[][] };
+    const { title, periods, ...options } = settings as { title: string; periods: Record<string, Period>; segments: { value: string; text?: string; selected?: boolean }[]; ariaLabel?: string };
+    const { markup, config } = elementOf(slug, options);
+    const selected = options.segments.find(segment => segment.selected)?.value;
+    const icon = (name: string) => symbols[name as keyof typeof symbols];
+    const shown = Object.entries(periods).map(([period, { used, unit, of, value, apps }]) => `<div class="property-usage" data-for="${period}"${period === selected ? '' : ' hidden'}>`
+      + `<p class="property-usage__amount"><strong>${escape(used)}</strong> ${escape(unit)}<span>${escape(of)}</span></p>`
+      + m('progress', { value, 'aria-label': `${used} ${unit} ${of}` })
+      + m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': `Apps, ${period}` },
+        apps.map(([name, amount, symbol]) => m('list-item', { headline: name!, 'leading-icon': icon(symbol!), 'trailing-text': amount! })).join(''))
+      + '</div>').join('');
+    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
+    const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
+import { createIconButton, createList, createProgress } from 'material';
+
+const screen = document.createElement('section');
+const back = createIconButton({ icon: '${symbols.arrowBack}', ariaLabel: 'Back' });
+const title = document.createElement('h1');
+title.textContent = ${q(title)};
+
+const period = createSegmentedButton({
+  ariaLabel: ${q(String(options.ariaLabel ?? title))},
+  segments: [
+${options.segments.map(segment => `    { value: ${q(segment.value)}, text: ${q(segment.text ?? segment.value)}${segment.selected ? ', selected: true' : ''} },`).join('\n')}
+  ],
+});
+
+// Each period: the amount used, its share of the limit, and the apps that used it.
+const usage = {
+${Object.entries(periods).map(([period, { used, unit, of, value, apps }]) => `  ${period}: {\n    used: ${q(`${used} ${unit}`)}, of: ${q(of)}, value: ${value},\n    apps: [\n${apps.map(([name, amount]) => `      { headline: ${q(name!)}, trailingText: ${q(amount!)} },`).join('\n')}\n    ],\n  },`).join('\n')}
+};
+const panels = Object.fromEntries(Object.entries(usage).map(([key, { used, of, value, apps }]) => {
+  const panel = document.createElement('div');
+  const amount = document.createElement('p');
+  amount.textContent = \`\${used} \${of}\`;
+  const share = createProgress({ value, ariaLabel: \`\${used} \${of}\` });
+  const list = createList({
+    variant: 'segmented',
+    tone: 'surface-container',
+    ariaLabel: \`Apps, \${key}\`,
+    items: apps.map(({ trailingText, ...app }) => ({ ...app, trailing: { type: 'text', content: trailingText } })),
+  });
+  panel.append(amount, share.element, list.element);
+  return [key, panel];
+}));
+
+// The chosen period shows; the other waits hidden.
+const show = key => { for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== key; };
+period.on('change', ({ value }) => show(value[0]));
+show(${q(selected ?? Object.keys(periods)[0]!)});
+
+screen.append(back.element, title, period.element, ...Object.values(panels));
+document.body.append(screen);
+`);
+    return { config, vanilla, markup: `<div class="property-app property-app--usage" data-places>${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<div class="property-usage__head"><h3>${escape(title)}</h3>${markup}</div>${shown}</div>` };
+  },
+  downloads: (slug, settings) => {
+    // One material list per segment, the selected one shown; choosing another shows its own (src/client/catalog/glance.ts).
+    const { title, lists, ...options } = settings as { title: string; lists: Record<string, string[][]>; segments: { value: string; text?: string; selected?: boolean }[]; ariaLabel?: string };
+    const { markup, config } = elementOf(slug, options);
+    const selected = options.segments.find(segment => segment.selected)?.value;
+    const shown = Object.entries(lists).map(([kind, rows]) => m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': kind, 'data-for': kind, ...(kind === selected ? {} : { hidden: true }) },
+      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''))).join('');
+    // Its code is the whole screen: the title, the segmented button, a list per choice and the switch between them.
+    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
+    const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
+import { createList } from 'material';
+
+const screen = document.createElement('section');
+const title = document.createElement('h1');
+title.textContent = ${q(title)};
+
+const choice = createSegmentedButton({
+  ariaLabel: ${q(String(options.ariaLabel ?? title))},
+  segments: [
+${options.segments.map(segment => `    { value: ${q(segment.value)}, text: ${q(segment.text ?? segment.value)}${segment.selected ? ', selected: true' : ''} },`).join('\n')}
+  ],
+});
+
+const downloads = {
+${Object.entries(lists).map(([kind, rows]) => `  ${kind}: [\n${rows.map(([headline, supporting, image]) => `    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, cover: ${q(image!)} },`).join('\n')}\n  ],`).join('\n')}
+};
+
+// One segmented list per choice, its covers leading and a play icon trailing.
+const cover = src => Object.assign(document.createElement('img'), { src, alt: '' });
+const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) => [kind, createList({
+  variant: 'segmented',
+  tone: 'surface-container',
+  ariaLabel: kind,
+  items: rows.map(({ cover: src, ...row }) => ({
+    ...row,
+    leading: { type: 'image', content: cover(src) },
+    trailing: { type: 'icon', content: '${symbols.playCircle}' },
+  })),
+})]));
+
+// The chosen list shows; the others wait hidden.
+const show = kind => { for (const [key, list] of Object.entries(lists)) list.element.hidden = key !== kind; };
+choice.on('change', ({ value }) => show(value[0]));
+show(${q(selected ?? Object.keys(lists)[0]!)});
+
+screen.append(title, choice.element, ...Object.values(lists).map(list => list.element));
+document.body.append(screen);
+`);
+    return { config, vanilla, markup: `<div class="property-app property-app--downloads" data-places><h3>${escape(title)}</h3>${markup}${shown}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
@@ -585,7 +752,11 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
-      codes: orderedCodes(codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items })) }],
+      // With options on, a template that writes its own code is made again with them (the carousel screen's loop).
+      codes: optionCodes(value.tools, on => {
+        const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
+        return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, slug: made.slug, after: made.after, items: made.items });
+      }) }],
   }));
 }
 const idRefAttributes = new Set(['for', 'headers', 'form', 'list', 'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details', 'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'popovertarget', 'commandfor']);
@@ -623,7 +794,7 @@ export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: str
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
@@ -680,11 +851,13 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     caption: 'A list of tables refreshing, the indicator contained over it.', kind: 'loading-indicator',
   },
   timepicker: {
-    points: '<ul><li>A time, chosen on a dial or typed.</li>'
-      + '<li>People switch between the two in the dialog.</li>'
+    // https://m3.material.io/components/time-pickers/overview (read 2026-12-03): scroll pickers inline, dial pickers in a
+    // modal, an option to swap to input pickers; 12-hour or 24-hour, horizontal or vertical.
+    points: '<ul><li>A time, chosen on scroll fields, on a dial or typed.</li>'
+      + '<li>Scroll fields in the page, a dial in a dialog, and a toggle to type the time instead.</li>'
       + '<li>12-hour or 24-hour, with seconds where they matter; the value is 24-hour either way.</li>'
       + '<li>Upright, or on its side with the dial beside the time.</li></ul>',
-    caption: 'A time typed rather than dialled.', kind: 'timepicker',
+    caption: 'A time typed rather than scrolled or dialled.', kind: 'timepicker',
   },
   datepicker: {
     points: '<ul><li>A date, or a start and an end.</li>'
@@ -812,6 +985,15 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     // As M3's figure: an app's welcome screen, its first step between accessibility and language.
     caption: 'An app\'s welcome screen: Get started, between accessibility and language. Press one: it widens and its neighbours narrow.', kind: 'button-group',
   },
+  // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03); its note:
+  // "Segmented buttons are no longer recommended in the Material 3 expressive update".
+  'segmented-button': {
+    advice: '<strong>Deprecated.</strong> M3 Expressive no longer recommends segmented buttons, and material 3.17 deprecates them: use the <a class="text-link" href="/components/button-group/">connected button group</a>, which does most of the same with the expressive look. <a class="text-link" href="https://m3.material.io/components/segmented-buttons/overview">M3\'s note</a>',
+    points: '<ul><li>Two to five options side by side, to choose an option, switch views or sort.</li>'
+      + '<li>Single-select keeps one chosen; multi-select allows any number, none included.</li>'
+      + '<li>Text, or an icon beside it; a check mark shows what is selected.</li></ul>',
+    caption: 'A phone\'s data usage, for the month or for today: choosing a period shows its amount and the apps that used it.', kind: 'segmented-button',
+  },
   'split-button': {
     points: '<ul><li>One main action and a menu of related ones, in two halves.</li>'
       + '<li>The leading half does the action; the trailing half opens the menu.</li>'
@@ -876,7 +1058,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Its items change size as they scroll, and settle into place.</li>'
       + '<li>Five layouts: multi-browse, uncontained, hero, centred hero and full-screen.</li>'
       + '<li>Scrolling settles on an item by default; an uncontained carousel scrolls freely.</li></ul>',
-    caption: 'Places to explore, in the default multi-browse layout: drag or scroll it.', kind: 'carousel',
+    caption: 'Places to explore in the hero layout: one large photo, the next one narrow, and a button to show them all. Drag or scroll it.', kind: 'carousel',
   },
   card: {
     points: '<ul><li>One subject on one surface: its media, a title, supporting text and its actions.</li>'
@@ -961,6 +1143,10 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     'The keyboard focus ring is 2px wide, where M3\'s focus ring is 3dp (colour and offset match).',
   ] },
   'button-group': { missing: ['A variant, size or width per button: every button takes the group\'s, so a wide filled action between tonal icons, as in M3\'s figures, is not possible.'], bugs: ['The group follows its buttons\' height at every density level, so at −3 it inherits the small button\'s 32px floor (M3: 28dp).'] },
+  'segmented-button': { missing: [
+    'An icon-only segment of the web component cannot be named: <code>&lt;m-segment&gt;</code> has no <code>aria-label</code>. <a href="https://github.com/floor/material/issues/832">#832</a>',
+    'Svelte has no <code>Segment</code> component; its code writes <code>&lt;m-segment&gt;</code>. <a href="https://github.com/floor/material/issues/833">#833</a>',
+  ] },
   'split-button': { missing: ['Density: the split button keeps its height at every density level.'], bugs: [
     'A selected split button shows no state layer on its trailing half, where M3 applies one without changing the colour.',
     'At rest, the inner corners at sizes M, L and XL are 4dp rounder than M3: 8, 12 and 16px instead of 4, 8 and 12dp.',
@@ -1012,8 +1198,19 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // Oct 2026; "Baseline time pickers are no longer recommended".
   timepicker: { missing: [
     'The expressive input and dial time pickers. material draws the baseline ones, which M3 no longer recommends since its October 2026 update.',
-    'The scroll time picker, and time pickers placed inline with the page; in progress.',
-  ], bugs: ['With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.'] },
+  ], bugs: [
+    'With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.',
+    // Measured against https://m3.material.io/components/time-pickers/accessibility in three browsers (filed 2026-12-03).
+    'On the scroll fields, the rows beside the selection are under 48px tall. <a href="https://github.com/floor/material/issues/822">#822</a>',
+    'Inline, the PM button and the mode toggle are under 48px. <a href="https://github.com/floor/material/issues/823">#823</a>',
+    'In the dialogs, the AM and PM buttons are under 48px tall. <a href="https://github.com/floor/material/issues/824">#824</a>',
+    'On the dial, a tap inside a number can select the number beside it. <a href="https://github.com/floor/material/issues/825">#825</a>',
+    'On the dial, the arrows and Tab can focus a disabled hour. <a href="https://github.com/floor/material/issues/826">#826</a>',
+    'In keyboard entry, Left and Right do not move between the hour and the minute. <a href="https://github.com/floor/material/issues/827">#827</a>',
+    'On a scroll field, Space does nothing. <a href="https://github.com/floor/material/issues/828">#828</a>',
+    'A scroll field announces its full range, not the one the time limits allow. <a href="https://github.com/floor/material/issues/829">#829</a>',
+    'On the dial, the keyboard cannot pick the minutes between the marks. <a href="https://github.com/floor/material/issues/830">#830</a>',
+  ] },
   progress: { missing: ['The web component <code>&lt;m-progress&gt;</code> cannot hide the stop indicator; the JavaScript factory can, with <code>showStopIndicator: false</code>.'] },
   'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'], bugs: ['The headline shrinks and its text is cut when the destinations are taller than the drawer.'] },
 };
@@ -1031,6 +1228,25 @@ export const hasPropertyOverview = (slug: string): boolean => slug in PROPERTIES
 const LANGUAGES: Record<string, string> = Object.fromEntries(FRAMEWORKS.map(framework => [framework.id, framework.language]));
 let frameworkLogos: { id: string; label: string; logo: string }[] | undefined;
 // Vanilla first (shown until the reader's framework is known), then the frameworks' order, highlighted.
+/**
+ * A playground's codes; with option buttons (render.ts, `options`), its codes for each set of options on, the set
+ * with none first (the one shown as served). `codes` makes the code with the options on as config (`loop: true`).
+ */
+/** The options on, among the config's own options: before its first list (a carousel's slides), where the code shows them. */
+const withOptionsOn = (config: Record<string, unknown> | undefined, on: Record<string, boolean>) => {
+  if (!Object.keys(on).length) return config;
+  const entries = Object.entries(config ?? {});
+  const at = entries.findIndex(([, value]) => Array.isArray(value));
+  return Object.fromEntries(at < 0 ? [...entries, ...Object.entries(on)] : [...entries.slice(0, at), ...Object.entries(on), ...entries.slice(at)]);
+};
+const optionCodes = (tools: PlaygroundTools | undefined, codes: (on: Record<string, boolean>) => Partial<Record<Framework, string>>) => {
+  const attributes = (tools?.options ?? []).map(option => option.attribute).sort();
+  if (!attributes.length) return orderedCodes(codes({}));
+  const sets = attributes.reduce<string[][]>((all, attribute) => [...all, ...all.map(set => [...set, attribute])], [[]]);
+  const configKey = (attribute: string) => attribute.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+  return sets.flatMap(set => orderedCodes(codes(Object.fromEntries(set.map(attribute => [configKey(attribute), true]))))
+    .map(code => ({ ...code, options: [...set].sort().join(' ') })));
+};
 const orderedCodes = (codes: Partial<Record<Framework, string>>) => FRAMEWORKS.flatMap(({ id }) =>
   codes[id] ? [{ framework: id, html: highlightCode(codes[id]!, LANGUAGES[id] ?? 'javascript') }] : []);
 const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
@@ -1048,10 +1264,10 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         values: section.set ? [{
           key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
           figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
-          codes: orderedCodes(codesOf(slug, { items: section.values.flatMap(value => value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]) })),
+          codes: optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))) })),
         }] : section.values.map((value, index) => ({
           key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
-          codes: orderedCodes(codesOf(slug, value)),
+          codes: optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value)),
         })),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`

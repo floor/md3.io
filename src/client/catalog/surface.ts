@@ -8,7 +8,8 @@ registerStyles({
     + ':host .catalog-tooltip{display:flex;flex-direction:column;align-items:center}'
     + '.catalog-picker dialog{position:static;display:block;margin:0;inset:auto;transform:none;max-height:none}'
     + '.catalog-picker>.mtrl-datepicker{display:contents}'
-    + '.catalog-picker>*>:not(dialog):not(:has(dialog)){display:none}',
+    // An inline time picker has no dialog: its surface is the part shown.
+    + '.catalog-picker>*>:not(dialog):not(:has(dialog)):not([part=inline]){display:none}',
 });
 
 /** A live overlay card's element: `create` builds its trigger and component. */

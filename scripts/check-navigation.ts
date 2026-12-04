@@ -13,7 +13,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/client-navigation')
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
 const reactGuide = '/develop/frameworks/react/';
-const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/develop/server-rendering/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/develop/upgrading/', '/develop/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
@@ -126,8 +126,9 @@ try {
     await page.waitForFunction(n => (window as any).visits.length === n + 1, visits);
     assert.equal(await drawer!.evaluate((node, selector) => node === document.querySelector(selector), RAIL_DRAWER), true);
     await page.locator(RAIL_DRAWER).getByRole('link', { name: 'Icon buttons', exact: true }).getAttribute('aria-current').then(value => assert.equal(value, 'page'));
-    // Sections start open: the one the click closed stays closed, the others open.
-    assert.deepEqual(await drawer!.evaluate(node => ['navigation', 'buttons', 'sheets'].map(id => (node as any).isSectionExpanded(id))), [false, true, true], 'the drawer sections keep their state');
+    // Sections start closed but the current page's (the owner, 2026-12-04): the one the click opened stays open,
+    // the destination's opens, the others stay closed.
+    assert.deepEqual(await drawer!.evaluate(node => ['navigation', 'buttons', 'sheets'].map(id => (node as any).isSectionExpanded(id))), [true, true, false], 'the drawer sections keep their state');
     // The playground and its settings are on the Playground tab since the component tabs.
     await go('/components/button/playground/');
     await panel.choose(page, 'variant', 'outlined');

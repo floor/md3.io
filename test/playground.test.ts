@@ -217,7 +217,7 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(drawn).toBe(55);
+    expect(drawn).toBe(58);
     expect(compared).toBeGreaterThan(340);
   });
 

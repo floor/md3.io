@@ -48,6 +48,7 @@ import { fabComponent } from './content/fab';
 import { fabMenuComponent } from './content/fab-menu';
 import { iconButtonComponent } from './content/icon-button';
 import { splitButtonComponent } from './content/split-button';
+import { segmentedButtonComponent } from './content/segmented-button';
 import { checkboxChildChecked, checkboxComponent, currentCheckboxChildren } from './content/checkbox';
 import { chipsComponent } from './content/chips';
 import { datepickerComponent } from './content/datepicker';
@@ -99,6 +100,7 @@ const materialComponents = {
   'icon-button': iconButtonComponent,
   'button-group': buttonGroupComponent,
   'split-button': splitButtonComponent,
+  'segmented-button': segmentedButtonComponent,
   fab: fabComponent,
   'fab-menu': fabMenuComponent,
   'extended-fab': extendedFabComponent,
@@ -135,7 +137,11 @@ const materialComponents = {
 export const components = { ...materialComponents, ...addons };
 export type ComponentSlug = keyof typeof components;
 /** Site status, independent of the installed Material factory/module names. */
+/** Components outside the `material` index, by the entry their factory is imported from. */
+export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button' };
 export const componentDeprecations: Partial<Record<ComponentSlug, { replacement: string; href: string }>> = {
+  // material 3.17 deprecates it: "Use the connected button group" (dist/components/segmented-button/element.d.ts).
+  'segmented-button': { replacement: 'Button groups', href: '/components/button-group/' },
 };
 export const componentSlugs = Object.keys(materialComponents) as (keyof typeof materialComponents)[];
 export const isComponent = (slug: string): slug is ComponentSlug => Object.hasOwn(components, slug);
@@ -403,7 +409,8 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
   // After the picker is in the page: a modal's dialog opens only once it is connected.
   const openAfter = slug === 'datepicker' && state.dateOpen === true ? `${component.variable}.open();\n` : '';
   const styles = component.styles.includes('full') ? "import 'material/styles';\n" : ["base", ...component.styles].map(style => `import 'material/styles/${style}';\n`).join('');
-  const library = isAddon(slug) ? 'material-addons' : 'material';
+  // An opt-in factory is not on the package entry (material 3.17.0's dist/components/index.js): its own module.
+  const library = isAddon(slug) ? 'material-addons' : optInFactories[slug] ? `material/components/${optInFactories[slug]}` : 'material';
   const addonStyle = isAddon(slug) ? "import 'material-addons/styles';\n" : '';
   return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from '${library}';\n${styles}${addonStyle}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
@@ -603,7 +610,9 @@ function containmentCode(slug: ComponentSlug, state: ComponentState): string {
     if (slug !== 'divider') setup += `document.body.append(${component.variable}.element);\n`;
     if (slug === 'carousel') setup += "\n// Drive it from your own controls: carousel.next(), carousel.prev(), carousel.goTo(index).\n// 'change' reports every move: from the API, a swipe, the keyboard or a trackpad.\ncarousel.on('change', ({ value }) => console.log(`Slide ${value + 1} of ${carousel.slides.getCount()}`));\n";
   }
-  return `import { ${component.factory}${hasTrigger ? ', createButton' : ''} } from 'material';\n${styles}${embedded}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
+  // An opt-in component's factory comes from its own entry (material/components/segmented-button).
+  const factoryImport = optInFactories[slug] ? `import { ${component.factory} } from 'material/components/${optInFactories[slug]}';\n` : `import { ${component.factory}${hasTrigger ? ', createButton' : ''} } from 'material';\n`;
+  return `${factoryImport}${styles}${embedded}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
     `${before}${define}${slug === 'card' && state.media && !art || slug === 'carousel' || slug === 'list' && ['image', 'video'].includes(String(state.leading)) ? '// Replace the demo image paths with your own images.\n' : ''}const ${component.variable} = ${component.factory}(${config});\n${setup}\n// When the view is removed:\n// ${component.variable}.destroy();\n${slug === 'list' && state.trailing === 'control' ? '// list.element.removeEventListener(\'click\', onListAction);\n' : hasTrigger ? '// trigger.destroy();\n' : slug === 'divider' ? '// container.remove();\n' : ''}`;
 }

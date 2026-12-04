@@ -1,4 +1,6 @@
 import { RELEASES } from './releases';
+import { renderElement } from 'material/ssr';
+import { renderStyles } from './element-styles';
 import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookmarks';
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
@@ -17,7 +19,7 @@ export const root = resolve(import.meta.dir, '../..');
 export const docsDir = resolve(root, 'docs/components');
 export const addonDocsDir = resolve(root, 'docs/addons');
 const groups: Record<string, string[]> = {
-  'Actions': ['button', 'icon-button', 'button-group', 'split-button', 'fab', 'extended-fab', 'fab-menu'],
+  'Actions': ['button', 'icon-button', 'button-group', 'split-button', 'segmented-button', 'fab', 'extended-fab', 'fab-menu'],
   'Selection & input': ['checkbox', 'switch', 'radios', 'chips', 'slider', 'text-field', 'select', 'search', 'datepicker', 'timepicker'],
   'Navigation': ['navigation-rail', 'navigation-bar', 'navigation-drawer', 'tabs', 'menu', 'app-bar', 'toolbar', 'navigation'],
   'Containment': ['card', 'list', 'carousel', 'divider', 'dialog', 'bottom-sheet', 'side-sheet'],
@@ -50,9 +52,10 @@ const DEVELOP = [
   { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
   { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
   'bundle-size',
+  'upgrading',
 ] as const;
 const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
-const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -72,7 +75,7 @@ export function docHref(slug: string): string {
 /** The guide at an address. */
 export const guideAt = (path: string): string | undefined => GUIDES.find(slug => docHref(slug) === path);
 const renamedDocs = new Map([
-  ['getting-started', 'installation'], ['components', 'architecture'], ['segmented-button', 'button-group'], ['textfield', 'text-field'],
+  ['getting-started', 'installation'], ['components', 'architecture'], ['textfield', 'text-field'],
   ['top-app-bar', 'app-bar'], ['drawer', 'navigation-drawer'], ['bottom-app-bar', 'toolbar'],
 ]);
 /** Where an address under /docs/ moved to, in one step; null when it never was a page. */
@@ -85,8 +88,6 @@ export function movedDoc(path: string, framework: string | null = null): string 
     : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
   const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);
   const known = section === 'addons' ? isAddon(slug) : isGuide(slug) || section === 'components' && (slug === 'form' || slug === 'colorpicker' || Object.hasOwn(components, slug));
-  // Upgrading to 3.17 waits for 3.17.0 (the owner, 2026-12-02): its file is docs/components/_upgrading.md.
-  if (slug === 'upgrading' && section !== 'components') return '/develop/';
   if (!known) return null;
   return ending === '.md' && !addonDocuments.has(slug) ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
 }
@@ -130,14 +131,17 @@ export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
  */
 export function renderInstall(packages: string): string {
   const names = packages.split(/\s+/).filter(Boolean);
-  const options = PACKAGE_MANAGERS.map(({ id }) =>
-    `<button type="button" class="doc-install__option" data-package-manager="${id}" aria-pressed="${id === 'npm'}">${id}</button>`).join('');
+  // Material's connected button group, its buttons one width (the owner, 2026-12-03). One group per
+  // package manager, each with its own selected: the CSS shows the reader's before paint, as it shows
+  // their command, since a group's selection is drawn inside its shadow root.
+  const items = PACKAGE_MANAGERS.map(({ id }) => `<m-button-group-item value="${id}">${id}</m-button-group-item>`).join('');
+  const options = PACKAGE_MANAGERS.map(({ id }) => renderElement('m-button-group', { kind: 'connected', selection: 'single', required: true, size: 'xs', variant: 'tonal', value: id, 'aria-label': 'Package manager', class: 'doc-install__switch', 'data-package-manager': id }, items, renderStyles)).join('');
   const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
     `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
   const body = names.includes('material')
     ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === defaultRelease() ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
     : commands(names.join(' '));
-  return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switch" role="group" aria-label="Package manager">${options}</div>` +
+  return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switches">${options}</div>` +
     `<button type="button" class="doc-install__copy">Copy</button></div>${body}</div>\n`;
 }
 

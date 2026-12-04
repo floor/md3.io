@@ -7,7 +7,11 @@ const now = (): string => format.formatToParts(new Date()).filter(part => part.t
 
 const update = (root: ParentNode = document): void => {
   const time = now();
-  for (const clock of root.querySelectorAll<HTMLElement>('[data-clock]')) if (clock.textContent !== time) clock.textContent = time;
+  for (const clock of root.querySelectorAll<HTMLElement>('[data-clock]')) {
+    if (clock.textContent !== time) clock.textContent = time;
+    // Shown once it has the visitor's time: no glimpse of the server's 9:30 (styles/site.css).
+    clock.dataset.clockSet = '';
+  }
 };
 
 export function startClocks(): void {

@@ -45,7 +45,7 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
  * their stylesheets have loaded. Any other figure waits for the playground's script (features.ts, withFit).
  */
 export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknown): void {
-  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab)$/.test(node.localName));
+  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(node.localName));
   if (block.dataset.playgroundRenderer || !components.length || components.some(node => !node.shadowRoot)) return;
   const sheets = components.flatMap(node => [...node.shadowRoot!.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]);
   // A sheet that never loads must not hide the figure for ever.
