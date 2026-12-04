@@ -23,23 +23,25 @@ function closeOf(markup: string, tag: string, from: number): [number, number] | 
   return null;
 }
 
-/** The markup with its outermost renderable components drawn. One material refuses stays as it is (once, with a warning). */
-export function serverRender(markup: string): string {
+/** The markup with its outermost renderable components drawn. One material refuses stays as it is (once, with a warning).
+ *  `also`: tags a page draws besides (the specs cards' determinate m-progress: its frame now, its canvas bar with the script). */
+export function serverRender(markup: string, also: readonly string[] = []): string {
+  const drawn = (tag: string) => RENDERED.has(tag) || also.includes(tag);
   const open = /<(m-[a-z-]+)((?:\s+[^\s=">]+(?:="[^"]*")?)*)\s*>/g;
   let out = '', at = 0;
   for (let match = open.exec(markup); match; match = open.exec(markup)) {
     const [whole, tag, attributes] = match as unknown as [string, string, string];
     // A state no attribute carries (an indeterminate checkbox) would be drawn wrong: its figure waits for the script.
-    if (!RENDERED.has(tag) || attributes.includes(' data-indeterminate')) continue;
+    if (!drawn(tag) || attributes.includes(' data-indeterminate')) continue;
     const start = match.index + whole.length, close = closeOf(markup, tag, start);
     if (!close) continue;
     // material draws the elements inside too: one whose drawing is not its first state waits for the script, with
     // what holds it.
     const inside = [...markup.slice(start, close[0]).matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
-    if (inside.some(name => !RENDERED.has(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
+    if (inside.some(name => !drawn(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
     try {
-      const drawn = renderElement(tag, attributesOf(attributes), markup.slice(start, close[0]), renderStyles);
-      out += markup.slice(at, match.index) + drawn;
+      const element = renderElement(tag, attributesOf(attributes), markup.slice(start, close[0]), renderStyles);
+      out += markup.slice(at, match.index) + element;
       at = open.lastIndex = close[1];
     } catch (error) {
       if (!refused.has(tag)) { refused.add(tag); console.warn(`Not drawn on the server: ${(error as Error).message}`); }

@@ -13,6 +13,7 @@ import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 import type { Database } from 'bun:sqlite';
 import { buildIndex, queryRows } from './specs-db';
+import { serverRender } from './server-render';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -248,8 +249,9 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   }).join('');
 
   return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
-    // shown; the script only listens. Without scripts, the noscript style opens every row and hides the controls.
-    html: `<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div></div>` };
+    // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
+    // style opens every row and hides the controls.
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div></div>`, ['m-progress']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
