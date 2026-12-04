@@ -160,6 +160,9 @@ async function checkOverlays(page: Page, captures: string, width: number) {
   await input.press('ArrowDown');
   await capture('focused-search-short');
   await page.setViewportSize({ width, height });
+  // With a query present, the first Escape clears it and the second closes the search.
+  await input.press('Escape');
+  assert.equal(await input.inputValue(), '', `${width}px Escape clears the search query`);
   await input.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   // material's search button: focus returns to its inner button.

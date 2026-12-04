@@ -36,5 +36,6 @@ export function renderSectionDrawer(path: string, label: string, entries: readon
   return markup
     .replaceAll(/ data-(?:nav-index|parent-id)="[^"]*"| tabindex="0"/g, '')
     .replaceAll('<div part="ripple" class="mtrl-ripple"></div>', '')
-    .replaceAll('part="group-items" inert=""', 'part="group-items"');
+    .replaceAll('part="group-items" inert=""', 'part="group-items"')
+    + '<script>if (matchMedia("(width < 600px)").matches) document.currentScript.previousElementSibling.removeAttribute("dense");</script>';
 }
