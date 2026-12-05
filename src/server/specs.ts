@@ -156,10 +156,10 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
   const measured = t.match + t.drift;
   const percent = measured ? Math.round((t.match / measured) * 100) : 100;
   return m('card', { variant: 'filled', class: 'matrix-card' },
-    // The share as a circular indicator beside the counts, no large percentage (the owner, 2026-12-05).
+    // The share as a wavy circular indicator beside the counts, its percentage inside (the owner, 2026-12-05).
     `<div class="matrix-card__body"><div class="matrix-card__text"><p class="matrix-card__browser">vs ${REF[ref]}</p><p class="matrix-card__score"><strong>${t.match} of ${measured}</strong> match</p>`
     + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p></div>`
-    + m('progress', { variant: 'circular', size: 64, value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` }) + '</div>');
+    + m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 64, value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` }) + '</div>');
 }).join('')}</div>`;
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
