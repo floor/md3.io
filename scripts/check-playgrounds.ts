@@ -32,7 +32,8 @@ try {
   // Corners: the column's outside only; the Dividers row side by side.
   const radii = await blocks.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderRadius));
   assert(JSON.stringify(radii) === JSON.stringify(['12px 12px 0px 0px', '0px', '0px 0px 12px 12px']), `Size's corners: ${radii}`);
-  const row = await page.locator('.playground-group--row .playground').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+  // The Dividers section's row only: Opening and closing, below it, is a row of three.
+  const row = await page.locator('[aria-labelledby="property-divider"] .playground-group--row .playground').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
   assert(row.length === 2 && row[0] === row[1], `Dividers side by side: ${row}`);
 
   // The icon buttons show with the pointer in the block, not away from it, and with keyboard focus.
