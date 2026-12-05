@@ -706,6 +706,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-dialog-screen .alarm-bar__back svg, .property-dialog-screen .alarm-list__icon svg { width: 24px; height: 24px; fill: currentColor; }
 .property-dialog-screen .alarm-bar h3, .md .property-dialog-screen .alarm-bar h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
 .property-dialog-screen .alarm-list { list-style: none; margin: 0; padding: 0; }
+.property-dialog-screen .alarm-bar--top { padding: 0 16px; }
+.property-dialog-screen .alarm-fab { position: absolute; inset: auto 16px 16px auto; }
 .md .property-dialog-screen .alarm-list li { margin: 0; }
 .property-dialog-screen .alarm-list li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px 8px 16px; box-sizing: border-box; }
 .property-dialog-screen .alarm-list li:has(> .alarm-list__row) { padding: 0; }

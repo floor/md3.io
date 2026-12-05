@@ -149,6 +149,29 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
   return value.vanilla ? { ...generated, vanilla: value.vanilla } : generated;
 };
 
+// The full-screen variant: a task with fields to fill in, which M3 gives a full-screen dialog on compact windows only;
+// its close icon leaves it and Save keeps it (https://m3.material.io/components/dialogs/guidelines, read 2026-12-05).
+const NEW_ALARM = '<div class="new-alarm">'
+  + '<m-text-field variant="outlined" label="Time" value="6:30 AM"></m-text-field>'
+  + '<m-text-field variant="outlined" label="Label" value="Morning run"></m-text-field>'
+  + '<m-select variant="outlined" label="Repeat" value="weekdays"><m-select-option value="never">Never</m-select-option><m-select-option value="weekdays">Weekdays</m-select-option><m-select-option value="daily">Every day</m-select-option></m-select>'
+  + '</div>';
+const newAlarmDialog = () => ({
+  config: { title: 'New alarm', size: 'fullscreen', open: true, content: NEW_ALARM, buttons: [{ text: 'Save', variant: 'text', closeDialog: true }] },
+  vanilla: `import { createDialog } from 'material';
+
+const dialog = createDialog({
+  title: 'New alarm',
+  size: 'fullscreen',
+  content: \`
+    <m-text-field variant="outlined" label="Time" value="6:30 AM"></m-text-field>
+    <m-text-field variant="outlined" label="Label" value="Morning run"></m-text-field>
+    <m-select variant="outlined" label="Repeat" value="weekdays">…</m-select>\`,
+  buttons: [{ text: 'Save', variant: 'text', closeDialog: true }],
+});
+dialog.open();`,
+});
+
 // The dialog sections' values: the alarm sound dialog with the one option that shows it.
 const alarmDialog = (option: Record<string, unknown>) => {
   const lines = Object.entries(option).map(([key, value]) => `  ${key}: ${JSON.stringify(value).replace(/"/g, "'")},`).join('\n');
@@ -336,6 +359,14 @@ const alarmScreen = (config: Record<string, unknown>) => `<div class="property-d
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
       // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
       + `</ul>${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
+// The full-screen dialog's screen: the clock's alarms, and the FAB that opens a new one.
+const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
+      + '<div class="alarm-bar alarm-bar--top"><h3>Alarms</h3></div>'
+      + '<ul class="alarm-list">'
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>7:00 AM</strong><span>Weekdays</span></span>${m('switch', { checked: true, 'aria-label': '7:00 AM' })}</li>`
+      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>9:30 AM</strong><span>Weekends</span></span>${m('switch', { 'aria-label': '9:30 AM' })}</li>`
+      + `</ul>${m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'alarm-fab property-dialog-screen__open' })}`
+      + `${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
 /** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (components/playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
@@ -571,6 +602,7 @@ document.body.append(screen);
   'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/840/640" alt="Strawberries in a punnet" width="840" height="640">${figureOf(slug, config)}</div>` }; },
   // A clock's alarm settings, the dialog over them.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
+  'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config), ...made }; },
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
   // What to pack: a list to tick.
@@ -1027,7 +1059,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     points: '<ul><li>A short task or a decision that needs an answer before going on: it interrupts on purpose.</li>'
       + '<li>A title, content such as a message or a few choices, and the actions at the end.</li>'
       + '<li>A scrim dims the page behind it; keyboard focus stays inside until it closes.</li>'
-      + '<li>Small, medium or large, or the whole screen on a phone.</li></ul>',
+      + '<li>Two variants: a basic dialog, small or medium, and a full-screen one on a phone.</li></ul>',
     caption: 'An alarm\'s sound, chosen in a dialog: OK keeps the choice, Cancel leaves it.', kind: 'dialog',
   },
   list: {
