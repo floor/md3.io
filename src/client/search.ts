@@ -74,6 +74,9 @@ export async function createSiteSearch(dialog: HTMLDialogElement, place: HTMLEle
 
   root.append(search.element);
   dialog.addEventListener('close', () => {
+    // The close event is queued: a shortcut pressed straight after Escape can open the dialog again before it
+    // arrives. That session has begun, and collapsing the search now would close it (onCollapse).
+    if (dialog.open) return;
     clearTimeout(timer);
     request?.abort();
     search.collapse();
