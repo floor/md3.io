@@ -10,5 +10,7 @@ export const carouselPlaces = [
   { id: 506, title: 'Gullfoss Falls', location: 'Iceland' },
   { id: 122, title: 'Millennium Bridge', location: 'London' },
   { id: 984, title: 'Highland Drama', location: 'Scotland' },
+  // A seventh, for the looping card (the owner, 2026-12-05): Christian Joudrey's photo, granite cliffs over the Merced River.
+  { id: 1043, title: 'Yosemite Valley', location: 'California' },
 ] as const;
 export const picsum = (id: number) => `https://picsum.photos/id/${id}/400/296`;
