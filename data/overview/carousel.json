@@ -1,5 +1,57 @@
 {
   "component": "carousel",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "width": 400,
+      "height": 420
+    },
+    "name": "saved places",
+    "content": {
+      "template": "carousel-lists",
+      "layout": "multi-browse",
+      "gap": 8,
+      "padding": 0,
+      "itemWidth": 200,
+      "photos": [
+        392,
+        685,
+        110,
+        296,
+        588
+      ],
+      "count": 7,
+      "title": "Your lists",
+      "rows": [
+        [
+          "Starred places",
+          "Private · 62 places",
+          "star"
+        ],
+        [
+          "Want to go",
+          "Shared · 18 places",
+          "bookmark"
+        ],
+        [
+          "Favourites",
+          "Private · 9 places",
+          "heart"
+        ]
+      ]
+    },
+    "tools": {
+      "options": [
+        {
+          "attribute": "loop",
+          "icon": "loop",
+          "label": "Loop the carousel"
+        }
+      ]
+    }
+  },
   "glance": {
     "label": "glance",
     "background": "none",
