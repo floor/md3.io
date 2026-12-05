@@ -1225,6 +1225,8 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     'On a window just over 640px wide the sheet keeps 30px on each side, where the M3 website asks for at least 56dp.',
     'Without its drag handle the sheet keeps no space at its top: the headline, or the content, touches the top edge.',
   ] },
+  // https://m3.material.io/components/dialogs/specs (read 2026-12-05): every full-screen figure has Save in the header.
+  dialog: { missing: ['A full-screen dialog\'s Save in its header, after the close icon and the headline, as M3\'s figures show: material puts the actions in a bottom bar. <a href="https://github.com/floor/material/issues/981">#981</a>'] },
   // https://m3.material.io/components/time-pickers/specs and /overview (read 2026-11-30): the expressive update is of
   // Oct 2026; "Baseline time pickers are no longer recommended".
   timepicker: { missing: [
