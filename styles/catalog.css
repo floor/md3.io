@@ -708,6 +708,11 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-dialog-screen .alarm-list { list-style: none; margin: 0; padding: 0; }
 .property-dialog-screen .alarm-bar--top { padding: 0 16px; }
 .property-dialog-screen .alarm-fab { position: absolute; inset: auto 16px 16px auto; }
+/* The full-screen dialog fills the screen: its status bar stays on top, over the dialog's container. */
+.property-device__screen.property-dialog-screen--full > .catalog-frame__status { position: relative; z-index: 11; }
+/* The dialog's overlay has its own z-index: the figure keeps it in one layer, over the screen's switches and FAB
+   and under the status bar. */
+.property-dialog-screen--full > .property-surface { z-index: 10; }
 .md .property-dialog-screen .alarm-list li { margin: 0; }
 .property-dialog-screen .alarm-list li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px 8px 16px; box-sizing: border-box; }
 .property-dialog-screen .alarm-list li:has(> .alarm-list__row) { padding: 0; }

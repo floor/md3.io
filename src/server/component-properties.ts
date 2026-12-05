@@ -360,7 +360,7 @@ const alarmScreen = (config: Record<string, unknown>) => `<div class="property-d
       // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
       + `</ul>${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
 // The full-screen dialog's screen: the clock's alarms, and the FAB that opens a new one.
-const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
+const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen property-dialog-screen--full">${statusBar}`
       + '<div class="alarm-bar alarm-bar--top"><h3>Alarms</h3></div>'
       + '<ul class="alarm-list">'
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>7:00 AM</strong><span>Weekdays</span></span>${m('switch', { checked: true, 'aria-label': '7:00 AM' })}</li>`

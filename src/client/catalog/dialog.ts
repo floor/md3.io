@@ -30,9 +30,10 @@ registerStyles({
     + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
     + '.catalog-dialog--scene .mtrl-dialog__overlay{position:absolute;padding:16px}'
     + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;zoom:0.85}'
-    // The full-screen variant fills the screen under its status bar, with no scrim: nothing is left to dim.
-    + '.catalog-dialog--scene .mtrl-dialog__overlay:has(.mtrl-dialog--fullscreen){padding:30px 0 0;background:none}'
-    + '.catalog-dialog--scene .mtrl-dialog--fullscreen{width:100%;height:100%;zoom:1}'
+    // The full-screen variant fills the whole screen, with no scrim: nothing is left to dim. Its container runs up
+    // under the status bar, which the screen draws over it (styles/catalog.css), as M3's figures show.
+    + '.catalog-dialog--scene .mtrl-dialog__overlay:has(.mtrl-dialog--fullscreen){padding:0;background:none}'
+    + '.catalog-dialog--scene .mtrl-dialog--fullscreen{width:100%;height:100%;zoom:1;padding-top:33px;box-sizing:border-box}'
     + '.new-alarm{display:flex;flex-direction:column;gap:16px}.new-alarm>*{width:100%}'
     + '.catalog-dialog .mtrl-radios,.catalog-dialog m-radios{display:block;padding-block:8px}'
     // A property section's dialog takes material's own width for its size, out of a 760px block: small and
