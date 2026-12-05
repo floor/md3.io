@@ -249,5 +249,6 @@ registerPage('site-content', (content, life) => {
   }
 
   if (content.querySelector('.hero__release')) void import('./home-release').then(() => { if (life.active) mountPage('home-release'); });
+  if (content.querySelector('.hero__framework')) void import('./home-framework').then(() => { if (life.active) mountPage('home-framework'); });
   if (content.querySelector('.docs-frameworks')) void import('./docs-frameworks').then(() => { if (life.active) mountPage('docs-frameworks'); });
 });

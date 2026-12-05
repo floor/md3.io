@@ -44,10 +44,25 @@ import { externalLinksInNewTab } from './src/server/external-links';
 import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, type ArticleDates } from './src/server/seo';
 
 /** The home hero's install block, with material's chips to choose the release. */
+// The home's time picker card: the scroll variant, fields that snap to a value, inline and without the time
+// picker card's phone (the owner, 2026-12-05). The card's own scene shows the dial.
+const scrollTimePickerCard = (): string => {
+  // Inline: in the page, each choice commits at once, with no dialog, title or buttons (the owner, 2026-12-05).
+  const config = { type: 'scroll', format: '12h', orientation: 'vertical', value: 'now', inline: true };
+  return catalogCard('timepicker', playgroundHref('timepicker'), false)
+    .replace('<div class="catalog-frame catalog-frame--picker"><div class="catalog-frame__screen"><md3-catalog-timepicker></md3-catalog-timepicker></div></div>', `<md3-catalog-timepicker-figure config="${escapeHtml(JSON.stringify(config))}"></md3-catalog-timepicker-figure>`)
+    .replace('<p>Time entry on scroll fields, a dial or the keyboard.</p>', '<p>Scroll fields that snap to a value.</p>');
+};
+
 const homeInstall = (): string =>
   renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: defaultRelease(), 'aria-label': 'Release to install' },
-    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${[label, releaseVersion(id)].filter(Boolean).join(' ')}</m-chip>`).join(''), renderStyles)
-  + renderInstall('material');
+    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${[label, id === 'latest' ? releaseVersion(id) : undefined].filter(Boolean).join(' ')}</m-chip>`).join(''), renderStyles)
+  + renderInstall('material')
+  // Latest names its version, Preview does not (the owner, 2026-12-05).
+  // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
+  // as the playgrounds' code view has (the owner, 2026-12-05). One button per framework, the CSS shows the reader's before paint.
+  + `<div class="hero__import-row">${FRAMEWORKS.map(({ id, label }) => `<span class="hero__framework" data-for-framework="${id}">${renderElement('m-icon-button', { variant: 'standard', 'aria-label': `Framework: ${label}`, 'aria-haspopup': 'menu', icon: frameworkLogo(id) }, '', renderStyles)}</span>`).join('')}`
+  + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div>';
 
 const eta = new Eta({ views: resolve(root, 'src/server/shells'), cache: process.env.NODE_ENV === 'production' });
 const commonHeaders = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
@@ -506,7 +521,7 @@ export async function handleRequest(request: Request): Promise<Response> {
   const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
-  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
   else if (path === '/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('/drawer/', '/navigation-drawer/') + url.search } });
   // Bottom app bar left the site for Toolbar; its published URLs keep working.

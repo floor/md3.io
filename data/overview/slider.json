@@ -222,7 +222,7 @@
     {
       "key": "stops",
       "title": "Stops",
-      "text": "With a step, the handle snaps to set values; ticks mark them, and the value can show above the handle while it moves.",
+      "text": "With a step, the handle snaps to set values; ticks mark them.",
       "layout": "stage",
       "set": true,
       "stack": true,
@@ -250,10 +250,32 @@
             "step": 10,
             "ticks": true
           }
+        }
+      ]
+    },
+    {
+      "key": "value",
+      "title": "Value",
+      "text": "The value shows above the handle while it is pressed or dragged; on a range, on one handle at a time. It is optional: leave it out when the value shows elsewhere. Drag a handle.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "continuous",
+          "name": "Continuous",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "showValue": true
+          }
         },
         {
-          "label": "value",
-          "name": "Value shown while it moves: drag it",
+          "label": "steps",
+          "name": "Steps of 10, with ticks",
           "content": {
             "template": "field",
             "min": 0,
@@ -262,6 +284,20 @@
             "ariaLabel": "Text size",
             "step": 10,
             "ticks": true,
+            "showValue": true
+          }
+        },
+        {
+          "label": "range",
+          "name": "Range",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 20,
+            "ariaLabel": "Price",
+            "range": true,
+            "secondValue": 70,
             "showValue": true
           }
         }

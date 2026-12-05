@@ -217,8 +217,8 @@ try {
     if (label === 'Develop') {
       assert.deepEqual(await indexLinks.locator('button[part~="item-toggle"]').evaluateAll(buttons =>
         buttons.map(button => [button.getAttribute('aria-label'), button.getAttribute('aria-expanded')])),
-      // Only the group holding the current page starts open (the owner, 2026-12-04).
-      developParents.map(name => [name, name === 'Frameworks' ? 'true' : 'false']));
+      // Every group starts open (the owner, 2026-12-05; before, only the current page's group).
+      developParents.map(name => [name, 'true']));
       assert.equal(await indexLinks.locator('[part~="section"]').count(), 0, 'Develop has disclosure rows and no section headers');
       const framework = indexLinks.getByRole('button', { name: 'Frameworks', exact: true });
       await framework.click();

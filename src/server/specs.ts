@@ -2,17 +2,18 @@
 // request of 2026-11-26). Laid out as the parity matrix the owner likes, from material's components in
 // md3.io's design: a masthead, a summary card per browser, a caution line, a controls bar (search and
 // filter chips with counts), a sticky column header, a section per component (its meters and its rows,
-// each disclosing its detail), and a tray of what the filters select, with a copy button.
+// each disclosing its detail).
 //
 // The data is material's public matrix file, schema v1 agreed with material on 2026-11-26, vendored at the
 // pinned version by `bun run specs:sync` into data/specs/<version>.json. Until material tags the
 // first real file, the page renders a labelled sample. Scores are derived here. The search, the chips and
-// the tray run in src/client/specs.ts; without scripts every row shows, details open.
+// the count run in src/client/specs.ts; without scripts every row shows, details open.
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 import type { Database } from 'bun:sqlite';
 import { buildIndex, queryRows } from './specs-db';
+import { serverRender } from './server-render';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -155,9 +156,10 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
   const measured = t.match + t.drift;
   const percent = measured ? Math.round((t.match / measured) * 100) : 100;
   return m('card', { variant: 'filled', class: 'matrix-card' },
-    `<p class="matrix-card__browser">vs ${REF[ref]}</p><p class="matrix-card__score"><strong>${t.match} of ${measured}</strong> match</p>`
-    + `<p class="matrix-card__percent">${percent}%</p>${m('progress', { variant: 'linear', value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` })}`
-    + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p>`);
+    // The share as a wavy circular indicator beside the counts, its percentage inside (the owner, 2026-12-05).
+    `<div class="matrix-card__body"><div class="matrix-card__text"><p class="matrix-card__browser">vs ${REF[ref]}</p><p class="matrix-card__score"><strong>${t.match} of ${measured}</strong> match</p>`
+    + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p></div>`
+    + m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 64, value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` }) + '</div>');
 }).join('')}</div>`;
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
@@ -247,10 +249,10 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
 
-  const tray = `<aside class="matrix-tray" aria-label="Selection"><p class="matrix-tray__count" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`
-    + m('button', { variant: 'tonal', icon: symbols.contentCopy, class: 'matrix-copy' }, 'Copy as CSV') + '</aside>';
-
-  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], html: `<div class="matrix" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div>${tray}</div>` };
+  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
+    // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
+    // style opens every row and hides the controls.
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div></div>`, ['m-progress']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -95,7 +95,12 @@
 .catalog-visual--tabs .catalog-frame__screen { padding: 4px 0 0; }
 /* Three two-line rows fit the list preview at this scale. */
 .catalog-visual--list m-list { width: 320px; zoom: 0.8; border-radius: 16px; overflow: hidden; }
-.catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 148px; }
+/* The carousel fills its card's media, edge to edge (the owner, 2026-12-05). */
+.catalog-visual.catalog-visual--carousel:has(> md3-catalog-carousel) { padding: 0; }
+/* material's carousel keeps 8px above and below its items (padding-block); the figure, md3.io's own, takes that
+   much more height on each side, and the card's media clips it, so the photos meet its edges. */
+.catalog-visual.catalog-visual--carousel > md3-catalog-carousel { display: block; width: 100%; height: calc(100% + 16px); margin-block: -8px; }
+.catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 100%; }
 .catalog-visual--card m-card { width: min(100%, 300px); }
 .catalog-visual--card.playground m-card { width: 100%; }
 
@@ -203,6 +208,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   top: calc(var(--frame) * -1); bottom: calc(var(--frame) * -1); background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 22%, var(--mtrl-sys-color-surface)); }
 .catalog-frame--picker .catalog-frame__screen { align-items: flex-start; padding: 16px 0 0; overflow: hidden; }
 .catalog-visual--datepicker md3-catalog-datepicker, .catalog-visual--timepicker md3-catalog-timepicker { width: auto; zoom: 0.62; }
+/* The home's scroll time picker (server.ts): inline, on the card's stage, at full size. */
+.component-card .catalog-visual--timepicker md3-catalog-timepicker-figure { width: auto; zoom: 1; }
 
 /* The toolbar floats above the phone's gesture bar, drawn at phone scale. A transform,
    not zoom: its overflow menu opens in the top layer, placed from the opener's box. */
@@ -245,11 +252,6 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* The radio card: a settings group, its heading over two choices. */
 .catalog-choice { display: flex; flex-direction: column; gap: 4px; color: var(--mtrl-sys-color-on-surface); }
 .catalog-choice__title { font-size: 16px; line-height: 24px; padding-inline-start: 4px; }
-/* The value bubble shows while a slider is dragged (show-value), and under the pointer. */
-@media (hover: hover) {
-  .catalog-visual--slider m-slider[show-value]:hover::part(value) { visibility: visible; opacity: 1; scale: 1; transition: scale 400ms cubic-bezier(0.05, 0.7, 0.1, 1), opacity 400ms cubic-bezier(0.05, 0.7, 0.1, 1), visibility 0s; }
-}
-
 /* On a component page (its bundles carry this sheet for the hero). */
 /* A component's hero art is a stage: the generated waves fill it, and the component's live
    scene from its overview card stands on them, the tile's own size, with no surface of its

@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-19
+updated: 2026-12-04
 status: published
 lead: Built-in themes, generated schemes and contrast.
 ---
@@ -609,8 +609,16 @@ values. For example, `class="mtrl-density--2"` sets `--mtrl-density: -2` on the 
 
 Each negative step reduces participating container heights by **4px**, until the component's
 own floor. Buttons, icon buttons, button groups, lists, drawers, text fields and selects follow
-the scale. Type and icon sizes stay unchanged, and touch targets keep their **48px** floor even
-when the visible container is smaller.
+the scale. Type and icon sizes stay unchanged. Use touch targets of at least 48 × 48 CSS px
+in the default layout.
+
+Interactive list rows and in-page listbox options can have targets below 48 CSS px at
+`-3` through `-5`, down to 36 CSS px for a one-line row. Offer those levels as an opt-in
+and provide an accessible control to return to `0`. Keep that control at least 48 × 48 CSS px.
+A target with a fully actionable 24 × 24 CSS px square meets the
+[WCAG 2.5.8 size requirement](https://www.w3.org/TR/WCAG22/#target-size-minimum).
+The standalone listbox popup keeps its 48 CSS px minimum option height. See the
+[Material 3 density guidance](https://m3.material.io/foundations/layout/grids-spacing/density).
 
 Fixed surfaces pin `--mtrl-density: 0` on their own root: menus, dialogs, snackbars, date and time
 pickers, and bottom and side sheets. A page-wide density therefore does not shrink the controls

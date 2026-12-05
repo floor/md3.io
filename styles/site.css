@@ -112,7 +112,6 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* A guide's small header (the owner, 2026-12-03): the overviews' two tiles at their inset, corners and
    breakpoint, 200px tall; the title and status, and the section's waves. */
 .page-hero--small .page-hero__text { min-height: 0; gap: 16px; padding: 32px 24px; }
-.page-hero--small .page-hero__text .page-hero__eyebrow { margin: 0 0 -12px; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; color: var(--mtrl-sys-color-primary); }
 .page-hero--small .page-hero__text h1 { font-size: clamp(40px, 8cqi, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
 /* A sentence under the title (its front matter's lead), and the status and date at the right (the owner,
    2026-12-03). */
@@ -189,7 +188,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .home .content { container-type: inline-size; }
 .landing, .home .content > .landing { box-sizing: border-box; width: 100%; max-width: calc(1208px + 2 * (8px + clamp(12px, 5cqi, 64px))); margin: auto; padding: 0 calc(8px + clamp(12px, 5cqi, 64px)); }
 /* The home's header: two sentences, each on its line. */
-.home-header .page-hero__text h1 { font-size: clamp(34px, 10.4cqi, 72px); line-height: 1.08; }
+.home-header .page-hero__text h1 { font-size: clamp(38px, 12cqi, 84px); line-height: 1.06; font-weight: 600; }
 .home-header .hero__tagline .text-link { font-size: inherit; }
 /* The icon stays with the link's last word. */
 .hero__external { white-space: nowrap; }
@@ -461,3 +460,13 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 
 /* A phone's clock shows once it has the visitor's time (src/client/clock.ts): no glimpse of the server's 9:30. */
 @media (scripting: enabled) { [data-clock]:not([data-clock-set]) { visibility: hidden; } }
+
+/* The install box's import row (server.ts, homeInstall; home and Get started): the framework's icon button,
+   which opens material's menu of the frameworks (home-framework.ts), and its import (the owner, 2026-12-05). */
+.hero__import-row { display: flex; align-items: center; gap: 4px; padding: 0 8px 8px; }
+.hero__import-row .hero__framework[data-for-framework] { flex: none; }
+.hero__import-row .hero__framework m-icon-button svg { width: 20px; height: 20px; }
+.hero__import { flex: 1; min-width: 0; margin: 0; padding: 0; background: none; font-size: var(--fs-xs); white-space: pre; overflow-x: auto; }
+.hero__framework-menu, .hero__framework-menu * { padding: revert-layer; margin: revert-layer; }
+.hero__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
+.hero__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }

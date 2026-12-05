@@ -2,7 +2,7 @@ import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
 
 type Link = { name: string; href: string; badge?: string };
-type Family = { name: string; id: string; href?: string; items: readonly Link[] };
+type Family = { name: string; id: string; href?: string; items: readonly Link[]; expanded?: boolean };
 type Entry = Link | Family | { name: string };
 
 const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]!);
@@ -16,10 +16,10 @@ export function drawerItems(entries: readonly Entry[], path = ''): string {
     `<m-drawer-item href="${escape(href)}" value="${escape(href)}"${badge ? ` badge="${escape(badge)}"` : ''}>${escape(name)}</m-drawer-item>`;
   return entries.map(entry => {
     if ('items' in entry) {
-      // Groups start closed, but the one holding the current page (the owner, 2026-12-04; open until then).
+      // Groups start closed, but the one holding the current page and a group marked expanded (the owner, 2026-12-04).
       const destination = entry.href ? ` href="${escape(entry.href)}"` : '';
       const current = entry.href === path || entry.items.some(item => item.href === path);
-      return `<m-drawer-item value="${escape(entry.href ?? entry.id)}"${destination}${current ? ' expanded' : ''}>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
+      return `<m-drawer-item value="${escape(entry.href ?? entry.id)}"${destination}${current || entry.expanded ? ' expanded' : ''}>${escape(entry.name)}${entry.items.map(link).join('')}</m-drawer-item>`;
     }
     if ('href' in entry) return link(entry);
     return `<m-drawer-item type="section">${escape(entry.name)}</m-drawer-item>`;

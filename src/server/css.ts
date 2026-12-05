@@ -21,9 +21,9 @@ export const stylesheetBundles = {
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
   // The home's calls to action are material's buttons (links with its button classes).
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
-  home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:card'],
+  home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:card'],
   // Docs, a component playground, and every other page: the shell, without the homepage.
-  'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button'],
+  'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button', 'mtrl:menu'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],
   // The specs matrix (src/server/specs.ts).
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],

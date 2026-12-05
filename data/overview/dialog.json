@@ -108,6 +108,50 @@
           }
         }
       ]
+    },
+    {
+      "key": "transition",
+      "title": "Opening and closing",
+      "text": "A dialog enters and exits within the screen; on Android, M3 has it expand along an axis. By default it expands down from its top; it can also rise as it expands, or fade. Close one and open it again.",
+      "layout": "stage",
+      "row": true,
+      "tools": {
+        "open": "alarm"
+      },
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "alarm-dialog",
+            "option": {
+              "size": "small"
+            }
+          }
+        },
+        {
+          "label": "slide-up",
+          "name": "Slide up",
+          "content": {
+            "template": "alarm-dialog",
+            "option": {
+              "animation": "slide-up",
+              "size": "small"
+            }
+          }
+        },
+        {
+          "label": "fade",
+          "name": "Fade",
+          "content": {
+            "template": "alarm-dialog",
+            "option": {
+              "animation": "fade",
+              "size": "small"
+            }
+          }
+        }
+      ]
     }
   ]
 }

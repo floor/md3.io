@@ -458,9 +458,12 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
  * DOMParser leaves as inert templates, so those elements arrived unstyled and empty.
  */
 function parsePage(html: string): Document {
+  // Parsed without scripting, a <noscript>'s content becomes real elements: its style (the specs matrix's open rows,
+  // its controls hidden) would apply on a page whose scripts run. They do here, so it goes.
+  const withoutNoscript = (page: Document) => { for (const element of page.querySelectorAll('noscript')) element.remove(); return page; };
   const parse = (Document as unknown as { parseHTMLUnsafe?: (html: string) => Document }).parseHTMLUnsafe;
-  if (parse) return parse(html);
-  const page = new DOMParser().parseFromString(html, 'text/html');
+  if (parse) return withoutNoscript(parse(html));
+  const page = withoutNoscript(new DOMParser().parseFromString(html, 'text/html'));
   // A shadow root's own content can hold further templates: attach those first.
   const attach = (scope: ParentNode): void => {
     for (const template of [...scope.querySelectorAll<HTMLTemplateElement>('template[shadowrootmode]')]) {

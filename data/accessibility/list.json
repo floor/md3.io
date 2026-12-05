@@ -341,7 +341,7 @@
     "**Row text is repeated in the tree:** the row's button takes the headline as its name and the supporting text as its description, and those text elements also stay in the tree beside the button in the `listitem`."
   ],
   "targets": {
-    "text": "Rows have 56px targets with one line, 72px with two and 88px with three. The segmented row has a 56px target. The full row can be pressed.",
+    "text": "At default density, rows have 56px targets with one line, 72px with two and 88px with three. The segmented row has a 56px target. The full row can be pressed. Opt-in compact densities from −3 to −5 can bring list row and in-page listbox option targets below 48 CSS px, down to 36 CSS px. A target that contains a fully actionable 24 × 24 CSS px square meets the [WCAG 2.5.8 size requirement](https://www.w3.org/TR/WCAG22/#target-size-minimum). Keep an accessible way to return to the default density.",
     "least": 48,
     "figures": [
       {

@@ -229,6 +229,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await edge(page, nav.getByRole('link', { name: 'Components', exact: true }), 'touch', 'right');
       // The section button can look ready before the catalog's navigation is initialized.
       await arrived('components/');
+      // The section button is material's icon button, defined lazily after the page arrives: its upgrade rebuilds
+      // the inner button, so one measured before it is detached under the check (0×0). As for the theme button.
+      await page.waitForFunction(() => document.querySelector('#site-section-open')?.matches(':defined'));
       const componentList = page.getByRole('navigation', { name: 'Component list', exact: true });
       // On a touchscreen the section list opens from the navigation button at every width.
       const sectionOpener = page.getByRole('button', { name: width < 600 ? 'Open section navigation' : 'Expand navigation', exact: true });
