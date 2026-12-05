@@ -1193,7 +1193,6 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
     'On a window just over 640px wide the sheet keeps 30px on each side, where the M3 website asks for at least 56dp.',
     'Without its drag handle the sheet keeps no space at its top: the headline, or the content, touches the top edge.',
   ] },
-  dialog: { bugs: ['The medium and large dialogs share one maximum width, 560px, so large is no wider than medium.'] },
   // https://m3.material.io/components/time-pickers/specs and /overview (read 2026-11-30): the expressive update is of
   // Oct 2026; "Baseline time pickers are no longer recommended".
   timepicker: { missing: [

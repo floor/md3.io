@@ -34,7 +34,7 @@
     {
       "key": "size",
       "title": "Size",
-      "text": "Its width: small, medium or large (it can also fill the width or the whole screen).",
+      "text": "Its width: small, or medium up to 560dp, the most M3 gives a basic dialog. Full width spans the window, less its margins; for more room still, the dialog fills the screen. Large is deprecated: it is as wide as medium.",
       "layout": "stage",
       "tools": {
         "open": "alarm"
@@ -63,11 +63,11 @@
           }
         },
         {
-          "label": "large",
+          "label": "full width",
           "content": {
             "template": "alarm-dialog",
             "option": {
-              "size": "large",
+              "size": "fullwidth",
               "divider": true
             },
             "sized": true

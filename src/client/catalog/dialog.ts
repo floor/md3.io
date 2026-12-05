@@ -28,14 +28,14 @@ registerStyles({
     + '.catalog-dialog--scene .mtrl-dialog__overlay{position:absolute;padding:16px}'
     + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;zoom:0.85}'
     + '.catalog-dialog .mtrl-radios,.catalog-dialog m-radios{display:block;padding-block:8px}'
-    // A property section's dialog keeps its own width (its size).
-    // A property section's dialog takes material's own width for its size, out of a 600px container.
-    + '.catalog-dialog.catalog-dialog--sized{width:600px}'
+    // A property section's dialog takes material's own width for its size, out of a 760px block: small and
+    // medium stop at their caps, full width spans it less its margins. M3 caps a basic dialog at 560dp, so material's
+    // `large` is deprecated (https://m3.material.io/components/dialogs/specs, read 2026-12-05: "Maximum width 560dp").
+    + '.catalog-dialog.catalog-dialog--sized{width:760px;max-width:100%}'
     + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog--small{width:80%;max-width:360px}'
     // Medium is the default: its dialog has neither size class. The overlay spans the container so the widths resolve.
     + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog__overlay{width:100%!important}'
-    + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog:not(.mtrl-dialog--small):not(.mtrl-dialog--large){width:90%;max-width:560px}'
-    + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog--large{width:95%;max-width:560px}',
+    + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog:not(.mtrl-dialog--small):not(.mtrl-dialog--fullwidth){width:90%;max-width:560px}',
 });
 
 const choices = [{ value: 'none', label: 'None' }, { value: 'bright', label: 'Bright' }, { value: 'chimes', label: 'Chimes' }, { value: 'waves', label: 'Waves' }];
