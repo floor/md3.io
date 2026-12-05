@@ -173,6 +173,7 @@ try {
             expect(hosts.length === 1, at(`${what}: ${check.event} reached ${hosts.length} hosts, expected one${hosts.length ? ` (${hosts.join(', ')})` : ''}`));
           }
           if (check.focus) expect(await hasFocus(part(check.focus)), at(`${what}: the focus is on ${await focused(page)}, not ${check.focus}`));
+          if (check.leaves) expect(!(await part(check.leaves).evaluate(element => element.contains(document.activeElement))), at(`${what}: the focus is still in ${check.leaves}: ${await focused(page)}`));
           if (check.gone) expect(!(await part(check.gone).isVisible().catch(() => false)), at(`${what}: ${check.gone} is still there`));
           for (const state of check.states ?? []) await stateIs(state, what);
         }
