@@ -48,7 +48,7 @@ import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, ty
 // picker card's phone (the owner, 2026-12-05). The card's own scene shows the dial.
 const scrollTimePickerCard = (): string => {
   // Inline: in the page, each choice commits at once, with no dialog, title or buttons (the owner, 2026-12-05).
-  const config = { type: 'scroll', format: '12h', orientation: 'vertical', value: '07:00', inline: true };
+  const config = { type: 'scroll', format: '12h', orientation: 'vertical', value: 'now', inline: true };
   return catalogCard('timepicker', playgroundHref('timepicker'), false)
     .replace('<div class="catalog-frame catalog-frame--picker"><div class="catalog-frame__screen"><md3-catalog-timepicker></md3-catalog-timepicker></div></div>', `<md3-catalog-timepicker-figure config="${escapeHtml(JSON.stringify(config))}"></md3-catalog-timepicker-figure>`)
     .replace('<p>Time entry on scroll fields, a dial or the keyboard.</p>', '<p>Scroll fields that snap to a value.</p>');
