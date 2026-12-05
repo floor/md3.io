@@ -95,7 +95,12 @@
 .catalog-visual--tabs .catalog-frame__screen { padding: 4px 0 0; }
 /* Three two-line rows fit the list preview at this scale. */
 .catalog-visual--list m-list { width: 320px; zoom: 0.8; border-radius: 16px; overflow: hidden; }
-.catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 148px; }
+/* The carousel fills its card's media, edge to edge (the owner, 2026-12-05). */
+.catalog-visual.catalog-visual--carousel:not(.marks) { padding: 0; }
+/* material's carousel keeps 8px above and below its items (padding-block); the figure, md3.io's own, takes that
+   much more height on each side, and the card's media clips it, so the photos meet its edges. */
+.catalog-visual.catalog-visual--carousel:not(.marks) md3-catalog-carousel { display: block; width: 100%; height: calc(100% + 16px); margin-block: -8px; }
+.catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 100%; }
 .catalog-visual--card m-card { width: min(100%, 300px); }
 .catalog-visual--card.playground m-card { width: 100%; }
 
