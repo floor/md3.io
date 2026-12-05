@@ -29,7 +29,9 @@ const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button'
   // 2026-11-28): not in the top layer, where it would spill over the page. It stays in this shadow root with its
   // styles; the card's transform keeps its fixed position within the card.
   overflow: opener => {
-    const menu = createMenu({ opener, position: 'top-end', items: [{ id: 'move', text: 'Move to' }, { id: 'label', text: 'Add label' }, { id: 'mute', text: 'Mute' }] });
+    // Its container is the bar: the menu leaves the page when it closes, and each opening puts it back there,
+    // not in the document's body (which the second opening did, outside the card's scale and styles).
+    const menu = createMenu({ opener, container: opener.parentElement, position: 'top-end', items: [{ id: 'move', text: 'Move to' }, { id: 'label', text: 'Add label' }, { id: 'mute', text: 'Mute' }] });
     opener.after(menu.element);
     // Above its button, its end edge on the button's: placed here, as the card is scaled and material's own
     // placement reads the window's pixels, not the card's.
