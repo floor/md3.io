@@ -7,7 +7,8 @@ import { createExpansionPanel } from 'material-addons/components/expansion-panel
 import { createSkeleton } from 'material-addons/components/skeleton';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
 import 'material/elements/css/button';
-import { defineButton } from 'material/elements';
+import 'material/elements/css/card';
+import { defineButton, defineCard } from 'material/elements';
 import { createStepper } from 'material-addons/components/stepper';
 import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
@@ -77,6 +78,7 @@ import { symbols } from '../shared/icons';
 defineCheckbox();
 defineRadios();
 defineButton();
+defineCard();
 defineIconButton();
 defineChips();
 defineList();
@@ -312,8 +314,68 @@ function create(state: ComponentState) {
     case 'tabs': {
       const control = createTabs(components.tabs.config(state));
       control.element.setAttribute('aria-label', tabsAriaLabel(state));
-      control.on('change', (event: { value: string }) => { sync({ active: event.value }); message(`Selected: ${event.value}`); });
-      return control;
+      const scenes: Record<string, { title: string; subtitle: string; views: Record<string, [string, string?][]> }> = {
+        'trip-planner': { title: 'Your Lisbon weekend', subtitle: '12–15 June · Plan your next stop', views: {
+          flights: [['Morning flight', 'London → Lisbon · 08:40–11:25'], ['Afternoon flight', 'London → Lisbon · 14:10–16:55']],
+          trips: [['Lisbon weekend', '3 nights · Stay near the old town'], ['Sintra day trip', 'Palaces and gardens · Saturday']],
+          explore: [['Ride Tram 28', 'Discover the streets of Alfama'], ['Visit the waterfront', 'An evening walk along the Tagus']],
+        } },
+        'media-gallery': { title: 'Your saved library', subtitle: 'Something for the journey', views: {
+          video: [['A walk along the coast', '8 min · Saved video'], ['A guide to Lisbon', '12 min · Saved video']],
+          photos: [['Day at the lake', '24 photos · Summer memories'], ['Mountain morning', '16 photos · Weekend away']],
+          audio: [['Weekend playlist', '18 tracks · 1 hr 12 min'], ['Field recordings', '6 tracks · Sounds of the coast']],
+        } },
+        'recipe-sections': { title: 'Lemon pasta', subtitle: 'Serves 2 · Ready in 20 minutes', views: {
+          overview: [['A bright weeknight dinner', 'Pasta, lemon and olive oil'], ['Before you start', 'Bring a large pan of water to the boil']],
+          ingredients: [['200 g spaghetti'], ['1 lemon'], ['2 tbsp olive oil']],
+          instructions: [['1. Cook the pasta', 'Keep a cup of the cooking water'], ['2. Toss and serve', 'Mix with lemon, olive oil and a splash of water']],
+        } },
+      };
+      const scene = scenes[String(state.tabSet)];
+      if (!scene) {
+        control.on('change', (event: { value: string }) => { sync({ active: event.value }); message(`Selected: ${event.value}`); });
+        return control;
+      }
+      // Layout belongs to the scene; the card and list keep their own Material styles.
+      const host = document.createElement('section');
+      host.style.cssText = 'width:min(100%,560px);min-width:0';
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', scene.title);
+      card.setAttribute('subhead', scene.subtitle);
+      const panels = document.createElement('div');
+      const views = new Map<string, HTMLElement>();
+      control.getTabs().forEach(tab => {
+        const value = tab.getValue();
+        const panel = document.createElement('section');
+        panel.id = `tabs-scene-panel-${instance}-${value}`;
+        panel.setAttribute('role', 'tabpanel');
+        if (tab.element.id) panel.setAttribute('aria-labelledby', tab.element.id);
+        tab.element.setAttribute('aria-controls', panel.id);
+        const list = document.createElement('m-list');
+        list.setAttribute('selection', 'none');
+        for (const [headline, supporting] of scene.views[value] ?? []) {
+          const row = document.createElement('m-list-item');
+          row.setAttribute('headline', headline);
+          if (supporting) row.setAttribute('supporting-text', supporting);
+          list.append(row);
+        }
+        panel.append(list);
+        panels.append(panel);
+        views.set(value, panel);
+      });
+      const show = (value: string) => {
+        views.forEach((panel, key) => { panel.hidden = key !== value; });
+      };
+      show(control.getValue() ?? String(state.active));
+      control.on('change', (event: { value: string }) => {
+        show(event.value);
+        sync({ active: event.value });
+        message(`Selected: ${event.value}`);
+      });
+      card.append(control.element, panels);
+      host.append(card);
+      return { element: host, destroy: () => { control.destroy(); host.remove(); } };
     }
     case 'menu': {
       const trigger = createButton({ text: String(state.text), variant: 'tonal', ariaLabel: String(state.text).trim() || 'Open menu' });
