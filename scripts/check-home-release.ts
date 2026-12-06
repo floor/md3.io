@@ -1,9 +1,8 @@
-// The home install card: Latest is the selected release for a reader without a saved choice; a saved
-// choice wins. Chromium and WebKit, fresh profiles.
+// The stable home always selects Latest, including profiles with an old saved Preview choice.
+// Chromium and WebKit, fresh profiles.
 import assert from 'node:assert/strict';
 import { chromium, webkit, type Browser } from 'playwright';
 import { handleRequest } from '../server';
-import { offeredReleases } from '../src/server/releases';
 import { checkHomeHeading } from './check-home-heading';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
@@ -18,8 +17,8 @@ try {
       if (saved) await context.addInitScript(value => localStorage.setItem('md3-release', value), saved);
       const page = await context.newPage();
       await page.goto(`${origin}/`);
-      // A saved Preview falls back to Latest while npm's next is not ahead of latest (the owner, 2026-12-04).
-      const expected = saved && offeredReleases().some(({ id }) => id === saved) ? saved : 'latest';
+      // A site selects its own release, even if an old saved choice names the other one.
+      const expected = 'latest';
       const where = `${engine.name()}, saved ${saved ?? 'nothing'}`;
       // The parsed page, before any script upgrades it, and the settled page. A saved choice is checked settled only:
       // the server cannot know it, so its chip moves when the chips upgrade (the install command is right from the first paint).
@@ -39,7 +38,7 @@ try {
       await context.close();
     }
   }
-  console.log('Home release: Latest by default, a saved choice wins, in Chromium and WebKit.');
+  console.log('Home release: the stable site stays on Latest for every saved choice, in Chromium and WebKit.');
 } finally {
   for (const browser of browsers) await browser.close();
   server.stop(true);
