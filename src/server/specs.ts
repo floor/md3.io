@@ -99,7 +99,8 @@ const STATUS: Record<Status, { label: string; icon: string }> = {
   'no-value': { label: 'No value', icon: symbols.remove },
 };
 const REFS: Ref[] = ['spec', 'compose'];
-const REF: Record<Ref, string> = { spec: 'M3 guidelines', compose: 'Compose M3' };
+// The column names (the owner, 2026-12-06): Material Design 3 · Compose Material · material.
+const REF: Record<Ref, string> = { spec: 'Material Design 3', compose: 'Compose Material' };
 const ENGINE: Record<string, string> = { chromium: 'Chromium', webkit: 'WebKit' };
 const ASPECT: Record<string, string> = { size: 'Size', spacing: 'Spacing', shape: 'Shape', colour: 'Colour', typography: 'Typography', elevation: 'Elevation', focus: 'Focus', motion: 'Motion', density: 'Density', other: 'Other' };
 const date = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -165,8 +166,8 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
   return `<dl class="matrix-facts">`
-    + fact('M3 guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">Material Design 3</a>`, `read ${date(matrix.references.spec.read)}`)
-    + fact('Compose M3', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`)
+    + fact('Guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">Material Design 3</a>`, `read ${date(matrix.references.spec.read)}`)
+    + fact('Compose Material', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`)
     + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
     + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
     + `</dl>`;
@@ -174,9 +175,9 @@ const facts = (matrix: Matrix, rows: Row[], components: number) => {
 
 const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per property:</p><ul>${([['match', 'matches the reference'], ['drift', 'drifts from it'], ['no-value', 'the reference gives no value']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
 
-/** A card's coverage: "6 of 63 Compose M3 tokens measured". */
+/** A card's coverage: "6 of 63 Compose Material tokens measured". */
 const cardCoverage = (count: CoverageCount | null) => count && count.coveragePercent !== null
-  ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose M3 tokens measured</p>` : '';
+  ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose Material tokens measured</p>` : '';
 
 /** A card's strip: one mark per property, the matches first, then the drifts, then the properties with no value. */
 const ORDER: Status[] = ['match', 'drift', 'no-value'];
