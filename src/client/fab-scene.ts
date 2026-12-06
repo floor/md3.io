@@ -51,8 +51,13 @@ export function createFabScene(state: ComponentState, clicked: () => void): Dest
   card.element.style.width = 'min(100%, 360px)';
   card.element.style.minHeight = '220px';
   card.element.style.overflow = 'visible';
-  list.element.style.paddingBottom = string(state, 'position').startsWith('top') ? '8px' : '72px';
-  if (string(state, 'position').startsWith('top')) list.element.style.paddingTop = '72px';
+  const place = string(state, 'position');
+  list.element.style.paddingBottom = place.startsWith('top') ? '8px' : '72px';
+  if (place.startsWith('top')) {
+    const header = card.element.querySelector<HTMLElement>('[class*="header"]');
+    if (header) header.style.paddingInlineStart = '104px';
+    list.element.style.paddingTop = '80px';
+  }
   pin(button.element, string(state, 'position'));
   card.element.append(list.element, button.element);
   return {
