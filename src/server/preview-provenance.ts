@@ -24,7 +24,10 @@ export function provenanceIntegrity(document: unknown, version: string, registry
   return integrity;
 }
 export function requireLockIntegrity(lock: string, version: string, integrity: string): void {
-  const document = Bun.JSONC.parse(lock);
+  const document = Bun.JSONC.parse(lock) as {
+    packages?: { material?: unknown[] };
+    workspaces?: Record<string, { dependencies?: { material?: string } }>;
+  } | null;
   const material = document?.packages?.material;
   if (material?.[0] !== `material@${version}` || material?.[3] !== integrity) throw new Error('installed lock integrity differs from provenance');
   if (document?.workspaces?.['']?.dependencies?.material !== version) throw new Error('material is not pinned exactly in the lock');

@@ -72,7 +72,7 @@ describe('opt-in preview responses', () => {
   });
   test('unset mode makes no registry request and preserves production response bytes and headers', async () => {
     let calls = 0;
-    const fetcher = (async () => { calls++; throw new Error('must not fetch'); }) as typeof fetch;
+    const fetcher = Object.assign(async () => { calls++; throw new Error('must not fetch'); }, { preconnect: fetch.preconnect });
     expect(await loadPreviewMetadata(undefined, fetcher)).toBeNull();
     expect(await loadPreviewMetadata('other', fetcher)).toBeNull();
     expect(calls).toBe(0);
@@ -90,7 +90,7 @@ describe('opt-in preview responses', () => {
   test('publish time is read once per metadata load; absent package gitHead stays absent', async () => {
     const pkg = JSON.parse(readFileSync(new URL('../node_modules/material/package.json', import.meta.url), 'utf8'));
     let calls = 0;
-    const fetcher = (async () => { calls++; return Response.json({ time: { [pkg.version]: metadata.published } }); }) as typeof fetch;
+    const fetcher = Object.assign(async () => { calls++; return Response.json({ time: { [pkg.version]: metadata.published } }); }, { preconnect: fetch.preconnect });
     const value = await loadPreviewMetadata('next', fetcher);
     expect(calls).toBe(1);
     expect(value?.version).toBe(pkg.version);
@@ -126,7 +126,7 @@ test('home link follows a refreshed registry without a page cache', async () => 
   const { refreshReleases } = await import('../src/server/releases');
   const originalFetch = globalThis.fetch;
   let next = '3.18.0-next.10';
-  globalThis.fetch = (async () => Response.json({ latest: '3.17.2', next })) as typeof fetch;
+  globalThis.fetch = Object.assign(async () => Response.json({ latest: '3.17.2', next }), { preconnect: originalFetch.preconnect });
   try {
     await refreshReleases();
     expect(await (await handleRequest(request('/'))).text()).toContain('See the site on this version');
