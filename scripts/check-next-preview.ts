@@ -48,27 +48,24 @@ const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: async request 
 } });
 const browser = await chromium.launch();
 try {
-  for (const width of [1024, 390]) for (const mode of ['light', 'dark']) {
-    const context = await browser.newContext({ viewport: { width, height: 900 } });
-    await context.addInitScript(({ mode }) => { localStorage.setItem('md3-theme-mode', mode); localStorage.setItem('md3-release', 'next'); }, { mode });
+  for (const width of [1024, 390]) for (const mode of ['light', 'dark'] as const) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: mode });
+    await context.addInitScript(({ mode }) => { localStorage.setItem('md3-site-mode', mode); localStorage.setItem('md3-release', 'next'); }, { mode });
     const page = await context.newPage();
     for (const [name, path] of [...(base ? [['before', '/_before/']] : []), ['after', '/']]) {
       await page.goto(`${server.url.origin}${path}`);
       await page.waitForLoadState('networkidle');
       await page.evaluate(async () => { await document.fonts.ready; });
-      // Explicitly set the mode as well: capture settings use the site's current storage format.
-      await page.evaluate(mode => document.documentElement.dataset.themeMode = mode, mode);
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode, 'saved mode is applied before capture');
       await page.waitForTimeout(1000);
       const link = page.getByRole('link', { name: 'See the site on this version' });
       assert.equal(await link.count(), name === 'after' ? 1 : 0);
       if (name === 'after') {
         await link.waitFor({ state: 'visible' });
         assert.equal(await link.getAttribute('href'), 'https://next.md3.io/');
-        await page.locator('m-chips.hero__release').evaluate((host: Element & { value?: string }) => {
-          host.value = 'latest'; document.documentElement.dataset.release = 'latest';
-        });
+        await page.locator('m-chips.hero__release [part~="chip"][data-value="latest"]').click();
         assert.equal(await link.isVisible(), false, 'Latest hides the preview-only link');
-        await page.evaluate(() => document.documentElement.dataset.release = 'next');
+        await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
         await link.waitFor({ state: 'visible' });
         await link.focus();
         assert.equal(await link.evaluate(el => el === document.activeElement), true, 'the link is keyboard reachable');
@@ -78,7 +75,7 @@ try {
     }
     await page.goto(`${server.url.origin}/_preview-mode/`);
     await page.waitForLoadState('networkidle');
-    await page.evaluate(mode => document.documentElement.dataset.themeMode = mode, mode);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode, 'preview keeps the saved mode');
     await page.waitForTimeout(1000);
     const banner = page.getByRole('complementary', { name: 'Material next preview' });
     await banner.waitFor({ state: 'visible' });
