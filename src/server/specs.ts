@@ -198,21 +198,21 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
     };
     // Coverage leads (the owner, 2026-12-06): the figure and the ring count the M3 tokens measured or declared, and the
     // match comes second, so "1 of 1 match" never reads as full conformance.
-    const covered = (_id: string, verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string) => {
+    const covered = (verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string) => {
       const share = m3.count ? Math.round((t.valued / m3.count) * 100) : 0;
       const off = verb === 'measured' ? 'drift' : 'differ';
       const matchLine = t.valued && !t.differs ? `all ${t.match} ${verb} match, 0 ${off}` : `${t.match} of ${t.valued} ${verb} match, ${t.differs} ${off}`;
-      const facts: string[] = [matchLine, ...(share < 50 ? [`Most tokens are not ${verb} yet.`] : [])];
+      const facts: string[] = t.valued ? [matchLine, ...(share < 50 ? [`Most tokens are not ${verb} yet.`] : [])] : [`Nothing ${verb} yet.`];
       return [`${t.valued} <span>of ${m3.count}</span>`, `M3 tokens ${verb}`, facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;
     };
-    const ours = covered('material', 'measured', tallyOf('material'), 'material against Material Design 3');
-    const theirs = covered('compose', 'declared', tallyOf('compose'), 'Compose Material 3 against Material Design 3');
+    const ours = covered('measured', tallyOf('material'), 'material against Material Design 3');
+    const theirs = covered('declared', tallyOf('compose'), 'Compose Material 3 against Material Design 3');
     return `<div class="matrix-summary">`
       + card('Material Design 3', `Updated ${date(m3.read)}`, String(m3.count), 'tokens', [])
       + card(`material ${escape(matrix.material)}`, `Measured ${date(matrix.measured)}`, ...ours)
       + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)
-      + (flutter ? card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', ...covered('flutter', 'declared', tallyOf('flutter'), 'Flutter against Material Design 3')) : '')
+      + (flutter ? card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', ...covered('declared', tallyOf('flutter'), 'Flutter against Material Design 3')) : '')
       + `</div>`;
   }
   return `<div class="matrix-summary">`
