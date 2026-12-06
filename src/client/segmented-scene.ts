@@ -19,7 +19,19 @@ export const segmentedSceneId = (state: ComponentState): SceneId => {
   return 'none';
 };
 
-const fit = (card: Destroyable) => { card.element.style.width = 'min(100%, 360px)'; return card; };
+const fit = (card: Destroyable) => {
+  card.element.style.boxSizing = 'border-box';
+  card.element.style.width = 'min(100%, 360px)';
+  card.element.style.maxWidth = '100%';
+  card.element.style.minWidth = '0';
+  return card;
+};
+/** Each segment stays as wide as its label, so a narrow card does not ellipsize it. */
+const contain = (control: HTMLElement) => {
+  control.style.boxSizing = 'border-box';
+  control.style.gridAutoColumns = 'max-content';
+  control.style.maxWidth = '100%';
+};
 
 export function createSegmentedScene(state: ComponentState, message: (text: string) => void): Destroyable {
   const segmented = createSegmentedButton(components['segmented-button'].config(state));
@@ -41,8 +53,14 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
         { id: 'b', headline: 'Harbor grill', supportingText: 'Seafood · 0.4 km' },
       ],
     });
-    const card = createCard({ variant: 'outlined', header: { title: 'Places', subtitle: 'Near you' } });
-    card.element.append(segmented.element, list.element);
+    contain(segmented.element);
+    list.element.style.maxWidth = '100%';
+    list.element.style.minWidth = '0';
+    const card = createCard({
+      variant: 'outlined',
+      header: { title: 'Places', subtitle: 'Near you' },
+      content: { children: [segmented.element, list.element] },
+    });
     segmented.on('change', event => {
       const bars = report(event).includes('bars');
       const headlines = [...list.element.querySelectorAll<HTMLElement>('[class*="headline"]')];
@@ -61,8 +79,12 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
   }
 
   if (scene === 'beverage-size') {
-    const card = createCard({ variant: 'outlined', header: { title: 'Iced tea', subtitle: 'Medium · 16 oz' } });
-    card.element.append(segmented.element);
+    contain(segmented.element);
+    const card = createCard({
+      variant: 'outlined',
+      header: { title: 'Iced tea', subtitle: 'Medium · 16 oz' },
+      content: { children: [segmented.element] },
+    });
     segmented.on('change', event => {
       const value = report(event)[0];
       const subtitle = card.element.querySelector<HTMLElement>('[class*="subtitle"]');
@@ -72,8 +94,12 @@ export function createSegmentedScene(state: ComponentState, message: (text: stri
     return { element: fit(card).element, destroy: () => { card.destroy(); segmented.destroy(); } };
   }
 
-  const card = createCard({ variant: 'outlined', header: { title: 'Restaurants', subtitle: '$$ and $$$' } });
-  card.element.append(segmented.element);
+  contain(segmented.element);
+  const card = createCard({
+    variant: 'outlined',
+    header: { title: 'Restaurants', subtitle: '$$ and $$$' },
+    content: { children: [segmented.element] },
+  });
   segmented.on('change', event => {
     const values = report(event);
     const marks = ['$', '$$', '$$$', '$$$$'];
