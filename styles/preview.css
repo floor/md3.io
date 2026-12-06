@@ -179,3 +179,19 @@ html[data-preview-layout="fill"] #stage > * { width: min(100%, 880px); min-width
 .scene-card__temp { font: 400 28px/36px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scene-card__sample { margin: 0; padding: 0 16px 12px; line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
 .scene-card__note { margin: 0; padding: 0 16px 14px; font: 400 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+
+/* Extended FAB product page scenario scene. */
+html[data-component="extended-fab"] #stage { width: 100%; min-width: 0; }
+#stage > .fab-product-scene { position: relative; width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.fab-product-scene__media-wrap { padding: 12px 12px 0; }
+.fab-product-scene__media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 10px; text-align: center; }
+.fab-product-scene__icon { display: inline-flex; width: 32px; height: 32px; color: var(--mtrl-sys-color-primary); }
+.fab-product-scene__icon svg { width: 32px; height: 32px; fill: currentColor; }
+.fab-product-scene__media-caption { font: 400 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.fab-product-scene__body { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 8px; }
+.fab-product-scene__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fab-product-scene__name { margin: 0; font: 500 18px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.fab-product-scene__price { font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fab-product-scene__label { margin: 2px 0 0; font: 500 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.fab-product-scene__fab { display: flex; justify-content: flex-end; padding: 8px 16px 16px; }
+.fab-product-scene__fab .mtrl-extended-fab { position: static; inset: auto; transform: none; }

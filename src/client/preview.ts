@@ -64,6 +64,7 @@ import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
+import { createExtendedFabScene } from './extended-fab-scene';
 import { componentIcons, components, initialComponentState, isComponent, normalizeComponentState, type ComponentState } from '../shared/components';
 import { checkboxChildChecked, checkboxChildren, currentCheckboxChildren } from '../shared/content/checkbox';
 import { radioAriaLabel } from '../shared/content/radios';
@@ -759,13 +760,7 @@ function create(state: ComponentState) {
       if (state.open === true) setTimeout(() => control.open(), 0);
       return control;
     }
-    case 'extended-fab': {
-      const button = createExtendedFab(components['extended-fab'].config(state));
-      if (state.collapsed) button.collapse();
-      if (state.lowered) button.lower();
-      button.on('click', clicked);
-      return button;
-    }
+    case 'extended-fab': return createExtendedFabScene(state, clicked, message);
   }
 }
 const fingerprint = ({ theme, mode, contrast, ...state }: ComponentState) => JSON.stringify(state);
