@@ -112,7 +112,7 @@ try {
               // Corner FABs are fixed to the iframe viewport. Align that edge of
               // the iframe with the page viewport before a real pointer click.
               const iframe = await item.frame.frameElement();
-              await iframe.evaluate((node, atBottom) => node.scrollIntoView({ block: atBottom ? 'end' : 'start', behavior: 'instant' }), position.startsWith('bottom'));
+              await iframe.evaluate((node, atBottom) => (node as HTMLIFrameElement).scrollIntoView({ block: atBottom ? 'end' : 'start', behavior: 'instant' }), position.startsWith('bottom'));
               await item.root.click();
             };
             await clickStage(left);
