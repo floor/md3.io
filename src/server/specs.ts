@@ -134,10 +134,12 @@ const rowHtml = (row: Row, matrix: Matrix): string => {
   const engines = row.material.engines ? Object.entries(row.material.engines).map(([engine, value]) => `${ENGINE[engine] ?? engine} ${escape(value)}`).join(', ') : `the same in ${matrix.method.browsers.map(b => ENGINE[b] ?? b).join(' and ')}`;
   return `<li class="matrix-row" id="${escape(row.id)}" data-aspect="${escape(row.aspect)}" ${REFS.map(r => `data-${r}="${row.status[r]}"`).join(' ')} data-text="${escape(text)}">`
     + `<div class="matrix-row__main">`
-    + `<div class="matrix-row__name">${m('icon-button', { icon: symbols.expandMore, 'aria-label': `Details: ${row.property}${qualifier ? `, ${qualifier}` : ''}`, 'aria-expanded': 'false', 'aria-controls': detail, class: 'matrix-row__toggle', size: 'xs' })}`
+    + `<div class="matrix-row__name">`
     + `<span><a class="matrix-row__anchor" href="#${escape(row.id)}">${escape(row.property)}</a>${qualifier ? `<span class="matrix-muted">${escape(qualifier)}</span>` : ''}</span></div>`
     + REFS.map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
     + `<div class="matrix-row__cell matrix-row__material" data-col="material"><span class="matrix-value">${escape(row.material.value)}</span></div>`
+    // The row's disclosure, at its end (the owner, 2026-12-06).
+    + m('icon-button', { icon: symbols.expandMore, 'aria-label': `Details: ${row.property}${qualifier ? `, ${qualifier}` : ''}`, 'aria-expanded': 'false', 'aria-controls': detail, class: 'matrix-row__toggle', size: 'xs' })
     + `</div><dl class="matrix-detail" id="${detail}">`
     + REFS.map(r => `<div><dt>${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
     + `<div><dt>material</dt><dd><strong>${escape(row.material.value)}</strong>, ${engines}</dd></div>`
@@ -230,19 +232,19 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     + facts(matrix, rows, 1) + `</header>`;
   const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
   const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
-  // The list's own header (the owner, 2026-12-06, after M3's token tables): its title on the left, the search and a
-  // button that opens or closes every row on the right; the filters under them, in the header too.
-  const filters = `<div class="matrix-filters"><div class="matrix-chip-groups">`
+  // The list's own header (the owner, 2026-12-06, after M3's token tables): its title on the left; on the right the
+  // search, and a toggle that opens or closes the filter bar under them (open at first).
+  const filters = `<div class="matrix-filters" id="matrix-filters"><div class="matrix-filters__inner"><div class="matrix-chip-groups">`
     + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => REFS.some(r => row.status[r] === st)))).join(''))}</div>`
     + `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, REFS.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>`
     + `<div class="matrix-chip-group"><span>Aspect</span>${m('chips', { selection: 'multiple', 'aria-label': 'Aspect', class: 'matrix-chips', 'data-group': 'aspect' }, aspects.map(a => chip('aspect', a, ASPECT[a] ?? a, countBy(row => row.aspect === a))).join(''))}</div>`
-    + `</div></div>`;
+    + `</div></div></div>`;
   const toolbar = (title: string, badge: string) => `<div class="matrix-toolbar">`
     + `<div class="matrix-toolbar__title"><h2 id="${escape(component.id)}-title">${title}</h2>${badge}</div>`
     + m('search', { placeholder: 'Search properties', 'aria-label': 'Search properties', 'no-expand-on-focus': true, class: 'matrix-search' })
-    + m('icon-button', { icon: symbols.expandMore, 'aria-label': 'Open every property', 'aria-pressed': 'false', class: 'matrix-expand-all' })
+    + m('icon-button', { icon: symbols.filterList, 'aria-label': 'Filters', toggle: true, selected: true, 'aria-expanded': 'true', 'aria-controls': 'matrix-filters', class: 'matrix-filters-toggle' })
     + `</div>`;
-  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span></div>`;
+  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span><span></span></div>`;
 
   const extra = id === 'toolbar' ? matrix.components.find(c => c.id === 'bottom-app-bar') : undefined;
   const sections = [component, ...(extra ? [{ ...extra, name: 'Bottom app bar (deprecated)' }] : [])].map((component, index) => {
@@ -258,7 +260,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-expand-all, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}<div class="matrix-panel">${sections}</div></div>`, ['m-progress']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}<div class="matrix-panel">${sections}</div></div>`, ['m-progress']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

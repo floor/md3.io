@@ -78,9 +78,19 @@
 .matrix-toolbar__title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .matrix-toolbar__title h2 { margin: 0; font: 400 22px/28px var(--font-sans); }
 .matrix-toolbar .matrix-search { flex: 0 1 360px; min-width: 200px; max-width: none; }
-.matrix-filters { padding: 0 24px 16px; }
+/* The filter bar opens and closes with M3's emphasized motion: its row grows from nothing (decelerate, 400ms) and
+   shrinks away faster (accelerate, 200ms), its chips fading with it. */
+.matrix-filters { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 400ms cubic-bezier(0.05, 0.7, 0.1, 1), opacity 300ms cubic-bezier(0.05, 0.7, 0.1, 1); }
+.matrix-filters__inner { min-height: 0; overflow: hidden; }
+.matrix-filters .matrix-chip-groups { padding: 0 24px 16px; }
+.matrix-filters--closed { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 200ms cubic-bezier(0.3, 0, 0.8, 0.15), opacity 150ms cubic-bezier(0.3, 0, 0.8, 0.15); }
+@media (prefers-reduced-motion: reduce) { .matrix-filters, .matrix-filters--closed { transition: none; } }
 .matrix-header .matrix-chip-groups { gap: 8px 32px; }
-.matrix-expand-all[aria-pressed="true"] { rotate: 180deg; }
+.matrix-panel .matrix-colhead, .matrix-panel .matrix-row__main { grid-template-columns: var(--matrix-cols) 40px; }
+.matrix-panel .matrix-colhead { padding: 10px 8px 10px 24px; }
+.matrix-panel .matrix-row__main { padding: 8px 8px 8px 24px; }
+.matrix-panel .matrix-row__toggle { justify-self: end; }
+.matrix-panel .matrix-detail { padding-left: 24px; }
 .matrix-row { scroll-margin-top: 120px; }
 .matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .matrix-row:target > .matrix-row__main { background: var(--mtrl-sys-color-secondary-container); }

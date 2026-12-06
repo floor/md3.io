@@ -143,17 +143,16 @@ registerPage('specs', (content, life) => {
     if (count) count.textContent = String(shown);
   };
   life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLInputElement).value ?? ''; apply(); });
-  // The list header's button: every row open or closed.
-  const expandAll = page.querySelector<HTMLElement>('.matrix-expand-all');
-  life.events(expandAll)?.addEventListener('click', () => {
-    const open = expandAll!.getAttribute('aria-pressed') !== 'true';
-    expandAll!.setAttribute('aria-pressed', String(open));
-    expandAll!.setAttribute('aria-label', open ? 'Close every property' : 'Open every property');
-    for (const row of rows) {
-      row.classList.toggle('matrix-row--open', open);
-      row.querySelector('.matrix-row__toggle')?.setAttribute('aria-expanded', String(open));
-    }
+  // The filter bar: its toggle opens and closes it (styles/specs.css moves it); closed, its chips leave the tab order.
+  const filterBar = page.querySelector<HTMLElement>('.matrix-filters');
+  const filtersToggle = page.querySelector<HTMLElement>('.matrix-filters-toggle');
+  life.events(filtersToggle)?.addEventListener('click', () => {
+    const open = filterBar!.classList.toggle('matrix-filters--closed') === false;
+    filterBar!.inert = !open;
+    filtersToggle!.setAttribute('aria-expanded', String(open));
+    filtersToggle!.toggleAttribute('selected', open);
   });
+
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 
   // A row's disclosure: its detail opens below it.
