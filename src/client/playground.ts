@@ -403,11 +403,14 @@ registerPage('playground', (content, life) => {
   });
   life.events(form).addEventListener('submit', event => event.preventDefault());
   life.events(frame).addEventListener('load', () => update());
+  let ready = false;
   life.events(window).addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
     // The unknown-id message belongs to the load that carried it: the flag is cleared here,
-    // so a later preview reload reports ready again.
+    // so a later preview reload reports ready again. A ping reply after startup ready is ignored.
     if (event.data?.type === 'md3:ready') {
+      if (event.data.reply === true && ready) return;
+      ready = true;
       update();
       status.textContent = unknownScenario ? 'Unknown scenario. Showing Default.' : 'Ready to try';
       unknownScenario = false;
@@ -483,4 +486,6 @@ registerPage('playground', (content, life) => {
   const requestedScenario = requested ? scenarioById(requested) : undefined;
   if (requested && !requestedScenario) { unknownScenario = true; setScenarioParam(null); }
   if (requestedScenario) applyScenario(requestedScenario); else update();
+  // Ask the preview to announce ready in case its module finished before this listener attached.
+  frame.contentWindow?.postMessage({ type: 'md3:ping' }, location.origin);
 });

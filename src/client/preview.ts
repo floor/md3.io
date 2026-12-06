@@ -1128,8 +1128,14 @@ function render(state: ComponentState, reset = false) {
   stage.replaceChildren(component.element);
   current = state;
 }
+let ready = false;
 window.addEventListener('message', event => {
-  if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'md3:configure') return;
+  if (event.origin !== location.origin || event.source !== parent) return;
+  if (event.data?.type === 'md3:ping') {
+    if (ready) post({ type: 'md3:ready', reply: true });
+    return;
+  }
+  if (event.data?.type !== 'md3:configure') return;
   try {
     render(normalizeComponentState(slug, event.data.state), event.data.reset === true);
     if (event.data.reset === true) post({ type: 'md3:reset' });
@@ -1147,4 +1153,5 @@ render(normalizeComponentState(slug, {
   mode: document.documentElement.dataset.themeMode,
   contrast: document.documentElement.dataset.themeContrast,
 }));
+ready = true;
 post({ type: 'md3:ready' });
