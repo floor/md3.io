@@ -215,10 +215,77 @@ function create(state: ComponentState) {
     case 'divider': {
       const control = createDivider(components.divider.config(state));
       const container = document.createElement('div');
-      container.style.cssText = `display:flex;align-items:center;width:100%;max-width:400px;flex-direction:${state.orientation === 'vertical' ? 'column' : 'row'};${state.orientation === 'vertical' ? 'height:200px;' : ''}`;
+      const vertical = state.orientation === 'vertical';
+      container.style.cssText = `display:flex;align-items:center;width:100%;max-width:400px;flex-direction:${vertical ? 'column' : 'row'};${vertical ? 'height:200px;' : ''}`;
       control.element.style.flex = '1';
       container.append(control.element);
-      return { element: container, destroy: () => control.destroy() };
+      const { scene } = state;
+      if (scene !== 'settings' && scene !== 'inbox' && scene !== 'card') return { element: container, destroy: () => control.destroy() };
+
+      container.style.cssText = vertical ? 'display:flex;flex-direction:column;min-height:80px' : 'display:flex;width:100%';
+      const layout = document.createElement('div');
+      layout.style.cssText = vertical ? 'display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)' : 'display:grid;grid-template-columns:minmax(0,1fr)';
+      const chrome = 'divider-scene-context';
+      const list = (label: string, rows: { title: string; detail?: string; trailing?: string; icon?: string; avatar?: string }[]) => {
+        const element = document.createElement('m-list');
+        element.className = chrome;
+        element.setAttribute('aria-label', label);
+        element.setAttribute('selection', 'none');
+        element.append(...rows.map(({ title, detail, trailing, icon, avatar }) => {
+          const item = document.createElement('m-list-item');
+          item.setAttribute('headline', title);
+          if (detail) item.setAttribute('supporting-text', detail);
+          if (trailing) item.setAttribute('trailing-text', trailing);
+          if (icon) item.setAttribute('leading-icon', icon);
+          if (avatar) item.setAttribute('leading-avatar', avatar);
+          return item;
+        }));
+        return element;
+      };
+
+      let action: ReturnType<typeof createButton> | undefined;
+      if (scene === 'settings') {
+        const network = list('Network', [
+          { title: 'Wi-Fi', trailing: 'Home network', icon: symbols.wifi },
+          { title: 'Bluetooth', trailing: 'On', icon: symbols.bluetooth },
+        ]);
+        const preferences = list('Preferences', [{ title: 'Notifications', trailing: 'On', icon: symbols.notifications }]);
+        layout.append(network, container, preferences);
+      } else if (scene === 'inbox') {
+        layout.append(
+          list('First message', [{ title: 'Ada Vale', detail: 'Notes for Saturday', avatar: 'A' }]),
+          container,
+          list('Second message', [{ title: 'Sam Holt', detail: 'Photos from the lake', avatar: 'S' }]),
+        );
+      } else {
+        const details = document.createElement('p');
+        details.className = chrome;
+        details.style.cssText = 'margin:0;padding:16px';
+        details.textContent = 'Saturday, 10:00–12:00 · Riverside Library';
+        layout.append(details, container);
+        action = createButton({ text: 'Set reminder', variant: 'tonal' });
+        action.on('click', () => {
+          action?.setText('Reminder set').disable();
+          message('Reminder set');
+        });
+        if (vertical) {
+          const actionArea = document.createElement('div');
+          actionArea.className = chrome;
+          actionArea.style.cssText = 'display:grid;place-items:center;padding:8px;min-width:0';
+          actionArea.append(action.element);
+          layout.append(actionArea);
+        }
+      }
+
+      const card = createCard({
+        variant: 'outlined',
+        header: { title: { settings: 'Settings', inbox: 'Inbox', card: 'Community workshop' }[scene], class: chrome },
+        content: { padding: false, children: [layout] },
+        ...(action && !vertical ? { actions: { actions: [action.element], align: 'end', class: chrome } } : {}),
+      });
+      card.element.classList.add('divider-scene');
+      card.element.style.cssText = 'width:min(380px,100%);min-width:0';
+      return { element: card.element, destroy: () => { action?.destroy(); control.destroy(); card.destroy(); } };
     }
     case 'dialog': {
       const control = createDialog(components.dialog.config(state));
