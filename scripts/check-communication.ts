@@ -51,6 +51,37 @@ try {
       await reset();
       await frame.getByRole('button', { name: 'Inbox' }).click();
       await page.locator('#playground-status').filter({ hasText: 'Inbox clicked' }).waitFor();
+
+      const badgeScenario = (id: string) => page.goto(`${server.url}components/badge/playground/?scenario=${id}`);
+      await badgeScenario('packed-inbox');
+      const folders = frame.getByRole('navigation', { name: 'Mail folders' });
+      const inbox = folders.getByRole('button', { name: 'Inbox', exact: true });
+      const count = folders.getByRole('status').filter({ hasText: /^999\+$/ });
+      await count.waitFor();
+      assert(await inbox.getAttribute('aria-describedby') === await count.getAttribute('id'), 'The mail badge must describe the Inbox destination');
+      await folders.getByRole('button', { name: 'Sent', exact: true }).click();
+      await frame.getByRole('heading', { name: 'Sent', exact: true }).waitFor();
+      await count.waitFor();
+
+      await badgeScenario('ten-unread');
+      const chats = frame.getByRole('list', { name: 'Conversations' });
+      const conversation = chats.getByRole('listitem').filter({ hasText: 'Studio group' });
+      await conversation.getByRole('status').filter({ hasText: /^10$/ }).waitFor();
+      await conversation.getByRole('button', { name: 'Studio group' }).click();
+      await page.getByRole('status').filter({ hasText: 'Selected Studio group' }).waitFor();
+
+      await badgeScenario('new-mail');
+      const bell = frame.getByRole('button', { name: 'Notifications', exact: true });
+      const dot = frame.getByRole('status', { name: 'New notification' });
+      await dot.waitFor();
+      assert(await dot.textContent() === '', 'The app bar badge must show a dot without text');
+      assert(await bell.getAttribute('aria-describedby') === await dot.getAttribute('id'), 'The dot must describe the app bar bell');
+      const notifications = frame.getByRole('list', { name: 'Notifications' });
+      await notifications.waitFor({ state: 'hidden' });
+      await bell.press('Enter');
+      await notifications.getByText('Design review').waitFor();
+      await bell.press('Enter');
+      await notifications.waitFor({ state: 'hidden' });
     } else if (slug === 'progress') {
       await canvasPainted();
       await range('value', '80');
