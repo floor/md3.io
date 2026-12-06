@@ -19,7 +19,8 @@ export async function checkHomeHeading(browser: Browser, origin: string, engine:
     const geometry = () => page.locator('#hero-title').evaluate(heading => {
       const { x, y, width, height } = heading.getBoundingClientRect();
       const phrase = heading.querySelector('.hero__accent')!;
-      return { x, y, width, height, phraseWidth: phrase.getBoundingClientRect().width, phraseLines: phrase.getClientRects().length };
+      const paragraphHeight = document.querySelector('.home-header .hero__tagline')!.getBoundingClientRect().height;
+      return { x, y, width, height, paragraphHeight, phraseWidth: phrase.getBoundingClientRect().width, phraseLines: phrase.getClientRects().length };
     });
     const label = `${engine} ${width}px home heading`;
     try {
@@ -33,7 +34,7 @@ export async function checkHomeHeading(browser: Browser, origin: string, engine:
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(900);
       const settled = await geometry();
-      for (const key of ['x', 'y', 'width', 'height'] as const) {
+      for (const key of ['x', 'y', 'width', 'height', 'paragraphHeight'] as const) {
         assert(Math.abs(cold[key] - settled[key]) <= 1, `${label}: ${key} changed: ${JSON.stringify({ cold, settled })}`);
       }
       assert.equal(cold.phraseLines, settled.phraseLines, `${label}: the second phrase must keep its line count`);
