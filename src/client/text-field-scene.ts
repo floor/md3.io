@@ -97,7 +97,7 @@ export function createTextFieldScene(
     owned.push(send);
     send.on('click', () => message('Transfer continued'));
     actions.append(send.element);
-    card.element.append(header(symbols.shoppingCart, 'Send money', 'Checking ••4218'), fieldWrap, actions);
+    card.element.append(header(symbols.payments, 'Send money', 'Checking ••4218'), fieldWrap, actions);
     return { element: card.element, destroy };
   }
 

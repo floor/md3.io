@@ -29,7 +29,7 @@ const textFieldScenarios: readonly Scenario[] = [
   {
     id: 'amount', name: 'Amount', source: 'https://m3.material.io/components/text-fields/guidelines',
     description: 'An amount with a dollar prefix and a USD suffix.',
-    options: { scene: 'amount', type: 'number', label: 'Amount', prefixText: '$', suffixText: 'USD', placeholder: '', supportingText: '', value: '', icon: 'none' },
+    options: { scene: 'amount', type: 'number', label: 'Amount', prefixText: '$', suffixText: 'USD', placeholder: '', supportingText: '', value: '45.00', icon: 'none' },
   },
   {
     id: 'password', name: 'Password', source: 'https://m3.material.io/components/text-fields/accessibility',

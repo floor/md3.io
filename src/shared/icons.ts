@@ -133,6 +133,7 @@ import playCircle from '../../icons/play_circle.svg' with { type: 'text' };
 import loop from '../../icons/loop.svg' with { type: 'text' };
 import radio from '../../icons/radio.svg' with { type: 'text' };
 import shoppingCart from '../../icons/shopping_cart.svg' with { type: 'text' };
+import payments from '../../icons/payments.svg' with { type: 'text' };
 import stop from '../../icons/stop-fill.svg' with { type: 'text' };
 
 const trim = (svg: string) => svg.trim();
@@ -278,6 +279,7 @@ export const symbols = {
   loop: trim(loop),
   radio: trim(radio),
   shoppingCart: trim(shoppingCart),
+  payments: trim(payments),
   stop: trim(stop),
 };
 
@@ -422,6 +424,7 @@ const files: Record<keyof typeof symbols, string> = {
   loop: 'loop',
   radio: 'radio',
   shoppingCart: 'shopping_cart',
+  payments: 'payments',
   stop: 'stop-fill',
 };
 /** The icons/ file of a symbol's SVG (`edit`), when it is one of ours. */
