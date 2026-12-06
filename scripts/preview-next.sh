@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Run only in the dedicated preview checkout. Never start a PM2 daemon or app.
+# Operator setup, through the guarded systemd-owned PM2 daemon only:
+# pm2 start /bin/bash --name md3.io-next-update --no-autorestart --cron-restart '*/10 * * * *' -- /home/floor/md3.io-next/scripts/preview-next.sh
+# A cron restart can interrupt an update; an unrecorded version is retried next time.
 set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.
