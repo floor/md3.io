@@ -8,7 +8,8 @@ import 'material/elements/css/text-field';
 import 'material/elements/css/icon-button';
 import 'material/elements/css/button';
 import 'material/elements/css/search';
-import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineTextField } from 'material/elements';
+import 'material/elements/css/select';
+import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField } from 'material/elements';
 import { createVList, data, groups } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
@@ -100,12 +101,31 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
 
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
-  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch();
+  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect();
   mountSuccessColor(life);
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;
   if (listHost) { mountList(page, listHost, life); return; }
+  // The M3 token table (local only, behind a flag): the set menu shows one set; the search keeps the tokens it names,
+  // opening every folder while it filters.
+  const tokenTable = page.querySelector<HTMLElement>('.token-table');
+  if (tokenTable) {
+    const sets = [...tokenTable.querySelectorAll<HTMLElement>('.token-set-body')];
+    life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', event => {
+      const value = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
+      for (const set of sets) set.hidden = set.dataset.set !== value;
+    });
+    life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {
+      const query = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').trim().toLowerCase();
+      for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) row.hidden = !!query && !(row.dataset.text ?? '').includes(query);
+      for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')) {
+        const any = [...group.querySelectorAll<HTMLElement>('.token-row')].some(row => !row.hidden);
+        group.hidden = !any;
+        if (query) group.open = true;
+      }
+    });
+  }
   page.classList.add('matrix--scripted');
   const allRefs = (page.dataset.refs ?? 'spec compose').split(' ');
   const rows = [...page.querySelectorAll<HTMLElement>('.matrix-row')];

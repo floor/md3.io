@@ -15,6 +15,7 @@ import type { Database } from 'bun:sqlite';
 import { buildIndex, queryRows } from './specs-db';
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
+import { componentTokens, tokenTable } from './specs-tokens';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -172,7 +173,7 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
 }).join('')}</div>`;
 // A component's cards (the owner, 2026-12-06): Material Design 3 is the reference; material and Compose Material 3 are
 // two of its implementations, each card with its version and its matches.
-const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null) => {
+const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null, m3?: { count: number; read: string }) => {
   // Each card as the components overview's (the owner, 2026-12-06): its media on top (the figure, what it counts, its
   // facts, and the share ring), then its name and date in the card's body.
   const card = (name: string, date: string, figure: string, caption: string, facts: string[], progress = '') => m('card', { variant: 'filled', class: 'component-card matrix-component-card matrix-impl-card' },
@@ -185,7 +186,7 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
   const spec = score('spec'), compose = score('compose');
   const withValue = rows.length - spec.noValue;
   return `<div class="matrix-summary">`
-    + card('Material Design 3', `Updated ${date(matrix.references.spec.read)}`, String(withValue), 'tokens', [])
+    + card('Material Design 3', `Updated ${date(m3?.read ?? matrix.references.spec.read)}`, String(m3?.count ?? withValue), 'tokens', [])
     + card(`material ${escape(matrix.material)}`, `Measured ${date(matrix.measured)}`, `${spec.match} <span>of ${spec.measured}</span>`, 'tokens match', [`${spec.drift} drift`],
       meter(spec.percent, 'material against Material Design 3'))
     + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`,
@@ -286,10 +287,12 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
 
+  // The M3 token tables, local only behind a flag (specs-tokens.ts); the matrix rows otherwise.
+  const m3 = componentTokens(component.id);
   return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id))}${caution(matrix)}<div class="matrix-panel">${sections}</div></div>`, ['m-progress']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: m3.tokens.length, read: m3.read } : undefined)}${caution(matrix)}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, `<h2 id="${escape(component.id)}-title">Tokens</h2><span class="matrix-badge">${m3.tokens.length} M3 tokens</span>`)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
