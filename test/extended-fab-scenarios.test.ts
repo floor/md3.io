@@ -30,6 +30,8 @@ describe('extended fab scenarios', () => {
   test('add to basket is the dark primary pill on the trailing corner, at the small size', () => {
     expect(scenario('add-to-basket').name).toBe('Add to basket');
     expect(scenario('add-to-basket').description).toBe('A record is ready to buy. Add to basket sits on the trailing corner, in the darker primary colour, with a cart.');
+    expect(scenario('add-to-basket').options.scene).toBe('product');
+    expect(components['extended-fab'].previewStyles).toEqual(['card', 'chips']);
     expect(scenario('add-to-basket').options.size).toBeUndefined();
     expect(scenario('add-to-basket').options.width).toBeUndefined();
     expect(scenario('add-to-basket').options.iconPosition).toBeUndefined();
