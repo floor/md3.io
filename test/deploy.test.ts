@@ -1,205 +1,208 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
-import { createDeployFixture, FLOOR_MATERIAL, placeMaterial, revision, runRemote, trashFixture } from './deploy-harness';
+import { createDeployFixture, readStubLog, revision, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
 
 describe('deploy script', () => {
-  // Local bare repositories, under a busy suite. The default five seconds is tight.
   const slow = (name: string, fn: () => void) => test(name, fn, 20_000);
 
-  slow('a dry run prints the steps in order and the refusal, and does not open ssh', () => {
-    const bin = mkdtempSync(join(tmpdir(), 'md3-deploy-dry-'));
-    writeFileSync(join(bin, 'ssh'), '#!/bin/sh\necho SSH_INVOKED\nexit 97\n');
-    chmodSync(join(bin, 'ssh'), 0o755);
-    const env: Record<string, string | undefined> = { ...process.env, DRY_RUN: '1', PATH: `${bin}:${process.env.PATH ?? ''}` };
-    delete env.LIBRARY_REF;
-    delete env.LIBRARY_URL;
-    delete env.DEPLOY_HOST;
-    delete env.DEPLOY_DIR;
-    const result = spawnSync('./scripts/deploy.sh', [], { encoding: 'utf8', env, timeout: 15000 });
-    spawnSync('trash', [bin]);
-    const out = result.stdout ?? '';
-    expect(result.status).toBe(0);
-    expect(out).not.toContain('SSH_INVOKED');
-    expect(out).toContain('host: floor.io');
-    expect(out).toContain('directory: /home/floor');
-    expect(out).toContain('library: https://github.com/floor/material.git');
-    expect(out).toContain('library ref: origin/main');
-    const steps = [
-      "git clone -q 'https://github.com/floor/material.git'",
-      'config --get remote.origin.url',
-      'Refusing to deploy: /home/floor/material origin is $origin, not floor/material.',
-      'git fetch -q origin --tags',
-      'refs/remotes/origin/$ref',
-      'git checkout -q --detach',
-      'bun install --frozen-lockfile',
-      'bun run build',
-      'git fetch -q origin main',
-      'git reset -q --hard origin/main',
-      'bun install --frozen-lockfile',
-      'bun run build',
-      'md3.io is at origin/main but the build did not succeed; the running process is unchanged.',
-      'pm2 reload md3.io',
-      'pm2 start ecosystem.production.config.cjs',
-      "curl -s -o /dev/null -w '%{http_code}'",
-    ];
-    let cursor = -1;
-    for (const step of steps) {
-      const index = out.indexOf(step, cursor + 1);
-      expect(index).toBeGreaterThan(cursor);
-      cursor = index;
-    }
-  });
-
-  slow('LIBRARY_REF=main checks out origin/main when the local branch is behind', () => {
+  slow('dry run targets floor-vps, prints preflight before mutation, and never opens ssh', () => {
     const fixture = createDeployFixture();
     try {
-      const material = placeMaterial(fixture, FLOOR_MATERIAL);
-      const result = runRemote(fixture, { ref: 'main' });
-      expect(revision(material)).toBe(fixture.materialOrigin);
-      expect(result.status).toBe(0);
-      expect(result.stdout).toContain(`remote branch refs/remotes/origin/main ${fixture.materialOrigin}`);
-    } finally {
-      trashFixture(fixture);
-    }
-  });
-
-  slow('an existing library checkout with no origin is refused before the site is touched', () => {
-    const fixture = createDeployFixture();
-    try {
-      const material = placeMaterial(fixture, null);
-      const result = runRemote(fixture, { ref: 'main' });
-      expect(result.stderr).toContain('no origin');
-      expect(result.status).toBe(1);
-      expect(revision(fixture.site)).toBe(fixture.siteLocal);
-      expect(revision(material)).toBe(fixture.materialLocal);
-    } finally {
-      trashFixture(fixture);
-    }
-  });
-
-  slow('a library ref containing a semicolon or a space is refused and nothing is generated', () => {
-    for (const ref of ['main;id', 'main id']) {
-      const env: Record<string, string | undefined> = { ...process.env, DRY_RUN: '1', LIBRARY_REF: ref };
-      const result = spawnSync('./scripts/deploy.sh', [], { encoding: 'utf8', env, timeout: 15000 });
-      expect(result.status).toBe(1);
-      expect(result.stdout ?? '').not.toContain('set -euo pipefail');
-      expect(result.stdout ?? '').not.toContain('git clone');
-      expect(result.stderr ?? '').toContain('Refusing to deploy');
-    }
-  });
-
-  // The first line of each value matches. The check has to see the whole value.
-  const refuseBrokenLine = (name: string, extra: Record<string, string>, sentence: string) => {
-    slow(`a ${name} with a line break is refused and nothing is generated`, () => {
-      const env: Record<string, string | undefined> = { ...process.env, DRY_RUN: '1', ...extra };
-      const result = spawnSync('./scripts/deploy.sh', [], { encoding: 'utf8', env, timeout: 15000 });
-      expect(result.status).toBe(1);
-      expect(result.stdout ?? '').not.toContain('set -euo pipefail');
-      expect(result.stdout ?? '').not.toContain('git clone');
-      expect(result.stderr ?? '').toContain(sentence);
+    const result = spawnSync('bash', ['./scripts/deploy.sh'], {
+      encoding: 'utf8', timeout: 15_000,
+      env: { ...process.env, DRY_RUN: '1', DEPLOY_HOST: '', DEPLOY_DIR: '', PATH: `${fixture.bin}:${process.env.PATH}` },
     });
-  };
-  refuseBrokenLine(
-    'library ref',
-    { LIBRARY_REF: 'origin/main\nx' },
-    'Refusing to deploy: library ref must match [A-Za-z0-9._/-]+ and must not start with -.',
-  );
-  refuseBrokenLine(
-    'library URL',
-    { LIBRARY_URL: 'https://github.com/floor/material.git\nx' },
-    'Refusing to deploy: library URL must be https://, git@host:path, ssh://, file://, or an absolute path, with no .. segment.',
-  );
-  refuseBrokenLine(
-    'directory',
-    { DEPLOY_DIR: '/home/floor\nx' },
-    'Refusing to deploy: directory must be an absolute path of [A-Za-z0-9._/-] with no .. segment.',
-  );
+    expect(result.status).toBe(0);
+    expect(result.stderr).not.toContain('SSH_INVOKED');
+    const out = result.stdout;
+    expect(out).toContain('host: admin@46.226.104.226');
+    expect(out).toContain('directory: /home/floor');
+    expect(out).toContain('/home/admin/.bun/bin/bun');
+    expect(out).toContain('/home/admin/.local/share/fnm/node-versions/v18.17.1/installation/lib/node_modules/pm2/bin/pm2');
+    expect(out).toContain('/home/admin/.pm2');
+    expect(out.indexOf('pm2 pid md3.io')).toBeLessThan(out.indexOf('git fetch -q origin main'));
+    expect(out.indexOf('git fetch -q origin main')).toBeLessThan(out.indexOf('git reset -q --hard origin/main'));
+    expect(out.indexOf('install --frozen-lockfile')).toBeLessThan(out.indexOf('run build'));
+    expect(out.indexOf('run build')).toBeLessThan(out.indexOf('pm2 reload md3.io'));
+    expect(out).not.toMatch(/pm2 start|pm2 resurrect|pm2 restart/);
+    } finally { trashFixture(fixture); }
+  });
 
-  slow('a dirty library checkout is refused, listing the files, before anything changes', () => {
+  slow('SSH receives exactly the dry-run script and the overridden host', () => {
     const fixture = createDeployFixture();
     try {
-      const material = placeMaterial(fixture, FLOOR_MATERIAL);
-      writeFileSync(join(material, 'shared.txt'), 'local edit\n');
-      const result = runRemote(fixture, { ref: 'main' });
+      const captured = join(fixture.root, 'ssh-input');
+      writeFileSync(join(fixture.bin, 'ssh'), '#!/bin/sh\nprintf \'%s\\n\' "$*" > "$DEPLOY_SSH_ARGS"\ncat > "$DEPLOY_SSH_INPUT"\nexit 97\n', { mode: 0o755 });
+      const env = { ...process.env, DRY_RUN: '', DEPLOY_HOST: 'deploy@example.test', DEPLOY_DIR: fixture.dir,
+        PATH: `${fixture.bin}:${process.env.PATH}`, DEPLOY_SSH_ARGS: `${captured}.args`, DEPLOY_SSH_INPUT: captured };
+      const dry = spawnSync('bash', ['./scripts/deploy.sh'], { encoding: 'utf8', env: { ...env, DRY_RUN: '1' } });
+      expect(dry.status).toBe(0);
+      expect(existsSync(captured)).toBe(false);
+      const run = spawnSync('bash', ['./scripts/deploy.sh'], { encoding: 'utf8', env });
+      expect(run.status).toBe(97);
+      const remote = dry.stdout.slice(dry.stdout.indexOf('\nset -euo pipefail\n') + 1);
+      expect(readFileSync(captured, 'utf8').trimEnd()).toBe(remote.trimEnd());
+      expect(readFileSync(`${captured}.args`, 'utf8')).toBe('deploy@example.test bash -s\n');
+      expect(readStubLog(fixture)).toBe('');
+    } finally { trashFixture(fixture); }
+  });
+
+  slow('preserves host and directory overrides without opening ssh in dry run', () => {
+    const result = spawnSync('bash', ['./scripts/deploy.sh'], {
+      encoding: 'utf8', env: { ...process.env, DRY_RUN: '1', DEPLOY_HOST: 'deploy@example.test', DEPLOY_DIR: '/srv/sites' },
+    });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('host: deploy@example.test');
+    expect(result.stdout).toContain("cd '/srv/sites/md3.io'");
+  });
+
+  slow('rejects unsafe directory values before producing or executing a remote script', () => {
+    for (const dir of ['relative', '/srv/../other', '/srv/sites\necho unsafe', '/srv/$(touch nope)']) {
+      const result = spawnSync('bash', ['./scripts/deploy.sh'], { encoding: 'utf8', env: { ...process.env, DRY_RUN: '1', DEPLOY_DIR: dir } });
       expect(result.status).toBe(1);
-      expect(result.stderr).toContain('shared.txt');
-      expect(revision(material)).toBe(fixture.materialLocal);
-      expect(revision(fixture.site)).toBe(fixture.siteLocal);
-      expect(readFileSync(join(material, 'shared.txt'), 'utf8')).toBe('local edit\n');
-    } finally {
-      trashFixture(fixture);
+      expect(result.stdout).not.toContain('set -euo pipefail');
+      expect(result.stderr).toContain('Refusing to deploy: directory must be an absolute path');
     }
   });
 
-  slow('a missing library checkout is cloned', () => {
+  // These first eight cases must refuse before ANY PM2 command, including pid.
+  const failures: [string, DeployOptions, string, ((fixture: ReturnType<typeof createDeployFixture>) => void)?][] = [
+    ['unreadable unit', { failUnit: true }, 'cannot read pm2-admin.'],
+    ['inactive unit', { unitState: 'inactive' }, 'pm2-admin is not active; check the unit, do not start PM2 by hand.'],
+    ['missing MainPID', { unitPid: 0 }, 'pm2-admin has no MainPID.'],
+    ['stale socket with live mismatched daemon pid', { unitPid: process.ppid }, 'pm2.pid does not match pm2-admin MainPID (possible stale socket).'],
+    ['dead daemon pid', { unitPid: 2147483647 }, 'pm2-admin MainPID is not alive.', f => writeFileSync(join(f.pm2Home, 'pm2.pid'), '2147483647')],
+    ['missing RPC socket', {}, 'PM2 RPC socket is missing.', f => f.socket.stop(true)],
+    ['missing Bun runtime', { missingRuntime: true }, 'Bun runtime is not executable:'],
+    ['missing PM2 executable', { missingPM2: true }, 'PM2 executable is missing:'],
+    ['missing app', { pm2Pid: 0 }, 'md3.io is not a known running PM2 process; report it, do not start it.'],
+    ['empty app pid', { pm2Pid: '' }, 'md3.io is not a known running PM2 process; report it, do not start it.'],
+    ['invalid app pid', { pm2Pid: 'not-a-pid' }, 'md3.io is not a known running PM2 process; report it, do not start it.'],
+    ['failed process lookup', { failPid: true }, 'cannot query md3.io in the systemd-owned PM2 daemon.'],
+  ];
+  for (const [index, [name, options, refusal, setup]] of failures.entries()) slow(`preflight: ${name} leaves git untouched and never reloads or starts`, () => {
     const fixture = createDeployFixture();
     try {
-      const result = runRemote(fixture, { ref: 'main', url: fixture.materialBare });
+      setup?.(fixture);
+      const result = runRemote(fixture, options);
+      expect(result.status).not.toBe(0);
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      const log = readStubLog(fixture);
+      expect(log).not.toContain('git ');
+      expect(log).not.toContain('bun install');
+      expect(log).not.toContain('pm2 reload');
+      expect(log).not.toContain('pm2 start');
+      expect(result.stderr).toContain(`Refusing deploy: ${refusal}`);
+      if (index < 8) expect(log).not.toContain('pm2 ');
+    } finally { trashFixture(fixture); }
+  });
+
+  slow('fetches, resets, installs, builds and reloads exactly once through the verified daemon', () => {
+    const fixture = createDeployFixture();
+    try {
+      const result = runRemote(fixture, { pm2Pid: '4242\n4243' });
       expect(result.status).toBe(0);
-      expect(revision(join(fixture.dir, 'material'))).toBe(fixture.materialOrigin);
       expect(revision(fixture.site)).toBe(fixture.siteOrigin);
-    } finally {
-      trashFixture(fixture);
-    }
+      expect(result.stdout).toContain('md3.io answers 200.');
+      const log = readStubLog(fixture);
+      expect(log).toContain('git fetch -q origin main\n');
+      expect(log).toContain('git reset -q --hard origin/main\n');
+      expect(log).toContain('bun install --frozen-lockfile\n');
+      expect(log).toContain('bun run build\n');
+      expect(log.match(/^pm2 reload md3.io$/gm)).toHaveLength(1);
+      expect(log.match(/^pm2 /gm)).toHaveLength(3);
+      expect(log.split('\n').filter(line => line === `pm2-home ${fixture.pm2Home}`)).toHaveLength(3);
+      expect(log.split('\n').filter(line => line === `bun --bun ${fixture.pm2} pid md3.io`)).toHaveLength(2);
+      expect(log).toContain(`bun --bun ${fixture.pm2} reload md3.io\n`);
+      expect(log).not.toContain('pm2 start');
+      expect(log.indexOf('pm2 pid md3.io')).toBeLessThan(log.indexOf('git fetch'));
+      expect(log.lastIndexOf('pm2 pid md3.io')).toBeGreaterThan(log.indexOf('bun run build'));
+      expect(log.lastIndexOf('pm2 pid md3.io')).toBeLessThan(log.indexOf('pm2 reload'));
+      expect(log.lastIndexOf('systemctl')).toBeGreaterThan(log.indexOf('pm2 reload'));
+    } finally { trashFixture(fixture); }
   });
 
-  slow('a library checkout whose origin is not floor/material is refused and the site is untouched', () => {
+  slow('missing checkout reports a specific refusal without touching git or reloading', () => {
     const fixture = createDeployFixture();
     try {
-      const material = placeMaterial(fixture, 'https://github.com/floor/mtrl.git');
-      const result = runRemote(fixture, { ref: 'main' });
-      expect(result.status).toBe(1);
-      expect(result.stderr).toContain('https://github.com/floor/mtrl.git');
-      expect(result.stderr).toContain('not floor/material');
-      expect(revision(material)).toBe(fixture.materialLocal);
+      const result = runRemote(fixture, { missingCheckout: true });
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain(`Refusing deploy: checkout is missing or inaccessible: ${fixture.root}/missing/md3.io`);
+      expect(result.stderr).not.toContain('DEPLOY FAILED AFTER CHECKOUT UPDATE');
+      expect(readStubLog(fixture)).not.toContain('git ');
+      expect(readStubLog(fixture)).not.toContain('pm2 reload');
       expect(revision(fixture.site)).toBe(fixture.siteLocal);
+    } finally { trashFixture(fixture); }
+  });
+
+  for (const pid of [0, '', 'not-a-pid']) slow(`app pid becomes ${JSON.stringify(pid)} after build: refuse without reload`, () => {
+    const fixture = createDeployFixture();
+    try {
+      const result = runRemote(fixture, { pm2Pid: 4242, pm2PidAfterBuild: pid });
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain('Refusing deploy: md3.io is not a known running PM2 process');
+      expect(result.stderr).toContain('DEPLOY FAILED AFTER CHECKOUT UPDATE');
+      expect(result.stderr).toContain(`Previous commit: ${fixture.siteLocal}`);
+      expect(result.stderr).toContain(`git -C '${fixture.site}' reset --hard '${fixture.siteLocal}'`);
+      expect(revision(fixture.site)).toBe(fixture.siteOrigin);
+      const log = readStubLog(fixture);
+      expect(log.match(/^pm2 pid md3.io$/gm)).toHaveLength(2);
+      expect(log).not.toContain('pm2 reload');
+      expect(log).not.toContain('pm2 start');
+    } finally { trashFixture(fixture); }
+  });
+
+  slow('empty health loop reports HTTP failure without an unbound code variable', () => {
+    const fixture = createDeployFixture();
+    try {
+      const result = runRemote(fixture, { failSeq: true });
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain('md3.io did not answer 200 on port 4300 (last: ).');
+      expect(result.stderr).not.toContain('unbound variable');
+      expect(result.stderr).toContain('DEPLOY FAILED AFTER CHECKOUT UPDATE');
+    } finally { trashFixture(fixture); }
+  });
+
+  slow('moves a legacy material symlink aside before installing', () => {
+    const fixture = createDeployFixture();
+    try {
+      const mtrlDir = join(fixture.site, 'node_modules', 'material');
+      mkdirSync(mtrlDir, { recursive: true });
+      const targetPkg = join(fixture.root, 'legacy-material-package.json');
+      writeFileSync(targetPkg, '{"name":"material","version":"3.2.6"}\n');
+      symlinkSync(targetPkg, join(mtrlDir, 'package.json'));
+      expect(runRemote(fixture).status).toBe(0);
+      expect(existsSync(mtrlDir)).toBe(false);
     } finally {
+      for (const entry of readdirSync('/tmp')) if (entry.startsWith('md3io-material-link-')) spawnSync('trash', [join('/tmp', entry)]);
       trashFixture(fixture);
     }
   });
 
-  slow('a tag that is not main is checked out', () => {
+  for (const [name, options] of [
+    ['failed build', { failBuild: true }],
+    ['failed reload', { failReload: true }],
+    ['daemon stopped before reload', { loseDaemon: true }],
+    ['daemon changed before app recheck', { changeDaemonBeforeRecheck: true }],
+    ['daemon changed after reload', { changeDaemon: true }],
+  ] satisfies [string, DeployOptions][]) slow(`${name} reports the moved checkout and exact restoration command without rollback or start`, () => {
     const fixture = createDeployFixture();
     try {
-      const material = placeMaterial(fixture, FLOOR_MATERIAL);
-      const result = runRemote(fixture, { ref: 'v1' });
-      expect(fixture.materialTag).not.toBe(fixture.materialOrigin);
-      expect(result.status).toBe(0);
-      expect(revision(material)).toBe(fixture.materialTag);
-      expect(result.stdout).toContain(`tag refs/tags/v1 ${fixture.materialTag}`);
-    } finally {
-      trashFixture(fixture);
-    }
-  });
-
-  slow('an unknown library ref is refused before the site is touched', () => {
-    const fixture = createDeployFixture();
-    try {
-      const material = placeMaterial(fixture, FLOOR_MATERIAL);
-      const result = runRemote(fixture, { ref: 'no-such-ref' });
-      expect(result.status).toBe(1);
-      expect(result.stderr).toContain('no-such-ref');
-      expect(revision(material)).toBe(fixture.materialLocal);
-      expect(revision(fixture.site)).toBe(fixture.siteLocal);
-    } finally {
-      trashFixture(fixture);
-    }
-  });
-
-  slow('a ref beginning with refs/heads/ is refused', () => {
-    const fixture = createDeployFixture();
-    try {
-      const material = placeMaterial(fixture, FLOOR_MATERIAL);
-      const result = runRemote(fixture, { ref: 'refs/heads/main' });
-      expect(result.status).toBe(1);
-      expect(result.stderr).toContain('refs/heads/');
-      expect(revision(material)).toBe(fixture.materialLocal);
-      expect(revision(fixture.site)).toBe(fixture.siteLocal);
-    } finally {
-      trashFixture(fixture);
-    }
+      const result = runRemote(fixture, options);
+      expect(result.status).not.toBe(0);
+      expect(revision(fixture.site)).toBe(fixture.siteOrigin);
+      expect(result.stderr).toContain('DEPLOY FAILED AFTER CHECKOUT UPDATE');
+      expect(result.stderr).toContain(`Previous commit: ${fixture.siteLocal}`);
+      expect(result.stderr).toContain(`git -C '${fixture.site}' reset --hard '${fixture.siteLocal}'`);
+      expect(result.stderr).toContain('Check pm2-admin');
+      const log = readStubLog(fixture);
+      expect(log).not.toContain('pm2 start');
+      expect(log.match(/^git reset /gm)).toHaveLength(1);
+      expect(log.match(/^pm2 reload /gm) ?? []).toHaveLength(options.failBuild || options.loseDaemon || options.changeDaemonBeforeRecheck ? 0 : 1);
+      if (options.changeDaemon || options.changeDaemonBeforeRecheck) expect(result.stderr).toContain('pm2-admin daemon changed during deploy');
+      if (options.changeDaemonBeforeRecheck) expect(log.match(/^pm2 pid md3.io$/gm)).toHaveLength(1);
+    } finally { trashFixture(fixture); }
   });
 });

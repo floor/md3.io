@@ -1,0 +1,11 @@
+<div class="component-tab-layout">
+<%~ include('component-list', it) %>
+<div class="page-wrap component-tab-page" id="component-content" tabindex="-1" data-component="<%= it.slug %>"><%~ it.componentHeader %>
+<%/* The same layout as the Overview: the sections, then On this page at the right. */%>
+<div class="component-overview"><div class="component-overview__main">
+  <article class="md">
+    <%~ it.frameworksRow %>
+    <%~ it.html %>
+  </article>
+</div><%~ it.onThisPage %></div><% if (it.pager) { %><div class="component-tab-pager"><%~ it.pager %></div><% } %></div>
+</div>

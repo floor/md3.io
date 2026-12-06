@@ -68,7 +68,7 @@ const dialogScenarios: readonly Scenario[] = [
 ];
 
 export const dialogComponent = {
-  group: 'Containment', name: 'Dialog', factory: 'createDialog', variable: 'dialog',
+  group: 'Containment', name: 'Dialogs', factory: 'createDialog', variable: 'dialog',
   description: 'Focus on a decision. Open a dialog to try its content, actions, and dismissal behavior.',
   summary: 'A focused surface for a task or decision.', styles: ['progress', 'button', 'divider', 'dialog'],
   scenarios: dialogScenarios,

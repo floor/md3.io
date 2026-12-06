@@ -1,0 +1,54 @@
+// A playground's figure with its components drawn on the server (declarative shadow DOM), so the page shows them
+// before any script (the owner, 2026-11-29: no glitch on load). material's renderElement renders one element and
+// the elements inside it, so each outermost one is given to it, as written by this server.
+import { renderElement } from 'material/ssr';
+import { renderStyles } from './playground-panel';
+
+/** Those whose server rendering is their first state as it is (an overlay, or one it cannot render, is left out). */
+const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips', 'm-badge', 'm-navigation-bar', 'm-navigation-rail', 'm-drawer', 'm-navigation-drawer', 'm-toolbar',
+  // Tried on 2026-12-04 (the owner: every playground drawn before its script), each checked on its Overview: no figure
+  // changes size on upgrade.
+  'm-text-field', 'm-select', 'm-search', 'm-tabs', 'm-app-bar', 'm-bottom-sheet', 'm-side-sheet', 'm-progress', 'm-loading-indicator']);
+const refused = new Set<string>();
+
+const unescape = (text: string) => text.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, name: string) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[name]!);
+const attributesOf = (source: string): Record<string, string | true> => Object.fromEntries([...source.matchAll(/([^\s=">]+)(?:="([^"]*)")?/g)].map(([, name, value]) => [name!, value === undefined ? true : unescape(value)]));
+
+/** Where the element opened before `from` closes: its content's end, and the closing tag's. */
+function closeOf(markup: string, tag: string, from: number): [number, number] | null {
+  const tags = new RegExp(`<(/?)${tag}(?=[\\s>])[^>]*>`, 'g');
+  tags.lastIndex = from;
+  let depth = 1;
+  for (let match = tags.exec(markup); match; match = tags.exec(markup)) {
+    depth += match[1] ? -1 : 1;
+    if (!depth) return [match.index, match.index + match[0].length];
+  }
+  return null;
+}
+
+/** The markup with its outermost renderable components drawn. One material refuses stays as it is (once, with a warning).
+ *  `also`: tags a page draws besides (the specs cards' determinate m-progress: its frame now, its canvas bar with the script). */
+export function serverRender(markup: string, also: readonly string[] = []): string {
+  const drawn = (tag: string) => RENDERED.has(tag) || also.includes(tag);
+  const open = /<(m-[a-z-]+)((?:\s+[^\s=">]+(?:="[^"]*")?)*)\s*>/g;
+  let out = '', at = 0;
+  for (let match = open.exec(markup); match; match = open.exec(markup)) {
+    const [whole, tag, attributes] = match as unknown as [string, string, string];
+    // A state no attribute carries (an indeterminate checkbox) would be drawn wrong: its figure waits for the script.
+    if (!drawn(tag) || attributes.includes(' data-indeterminate')) continue;
+    const start = match.index + whole.length, close = closeOf(markup, tag, start);
+    if (!close) continue;
+    // material draws the elements inside too: one whose drawing is not its first state waits for the script, with
+    // what holds it.
+    const inside = [...markup.slice(start, close[0]).matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
+    if (inside.some(name => !drawn(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
+    try {
+      const element = renderElement(tag, attributesOf(attributes), markup.slice(start, close[0]), renderStyles);
+      out += markup.slice(at, match.index) + element;
+      at = open.lastIndex = close[1];
+    } catch (error) {
+      if (!refused.has(tag)) { refused.add(tag); console.warn(`Not drawn on the server: ${(error as Error).message}`); }
+    }
+  }
+  return out + markup.slice(at);
+}

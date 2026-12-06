@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-30
 status: published
 ---
 
@@ -94,7 +94,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 |-------|------|-------------|
 | `id` | `string` | Unique identifier |
 | `label` | `string` | Label text |
-| `icon` | `string` | Icon markup |
+| `icon` | `string` | Required: icon markup. The element draws no destination for an item without one; the factory throws |
 | `activeIcon` | `string` | Icon markup while active, for a filled variant |
 | `href` | `string` | Renders the destination as a link |
 | `badge` | `string \| number \| boolean` | A large badge with text, or `true` for a dot |
@@ -123,13 +123,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- A `nav` landmark (a `dialog` in the modal layout) named by `ariaLabel`; the active
-  destination has `aria-current="page"`.
-- A badge is in its destination's name: the label, then `badgeLabel`, the badge's text, or
-  "New activity" for a dot.
-- `Tab` reaches the destinations; `Up`, `Down`, `Home` and `End` move between the enabled ones.
-- The menu button has `aria-expanded`, and is named by `expandLabel` or `collapseLabel`. The
-  modal rail keeps focus inside while it is open.
+<!-- accessibility -->
 
 ## Styling
 

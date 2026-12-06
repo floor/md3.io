@@ -1,3 +1,4 @@
+import { codeWithTheme } from './theme-code';
 // The playground's code in every framework, for components that exist as web components.
 //
 // The code is generated from the same configuration object as the vanilla code
@@ -6,6 +7,9 @@
 // The server serialises that spec (`ElementMeta`) from mtrl/elements, so the
 // browser bundle does not carry the elements themselves.
 
+import { stepperDemoCode } from './content/stepper-demo';
+import { embeddedImports, embeddedIn } from './embedded-elements';
+import type { StepperConfig } from 'material-addons/components/stepper';
 import { createIconNamer, isMarkup } from './icon-code';
 
 export type Framework = 'html' | 'react' | 'vue' | 'svelte' | 'solid' | 'vanilla';
@@ -16,7 +20,7 @@ export const FRAMEWORKS: { id: Framework; label: string; language: 'xml' | 'type
   { id: 'react', label: 'React', language: 'typescript' },
   { id: 'vue', label: 'Vue', language: 'xml' },
   { id: 'svelte', label: 'Svelte', language: 'xml' },
-  { id: 'solid', label: 'SolidJS', language: 'typescript' },
+  { id: 'solid', label: 'Solid', language: 'typescript' },
 ];
 
 type AttributeType = 'string' | 'boolean' | 'number';
@@ -90,7 +94,7 @@ export interface SlottedMeta {
   markupTree?: true;
   /** An item key that, true, makes a click on the child close the parent: the dialog's `closeDialog`. */
   closes?: string;
-  /** In Vanilla, the factory's method that takes each child's element, when its config does not: the top app bar's `addTrailingElement`. */
+  /** In Vanilla, the factory's method that takes each child's element, when its config does not: the app bar's `addTrailingElement`. */
   add?: string;
   /**
    * The config array is this element's own children: one slotted element wraps each item
@@ -137,6 +141,9 @@ export interface OpenMeta {
 /** What the generators need from an element's spec: plain data, no functions. */
 export interface ElementMeta {
   name: string;
+  library?: 'material-addons';
+  /** An opt-in element outside material/elements: its entry, `material/components/<entry>/element` and `material/<framework>/<entry>`. */
+  entry?: string;
   attributes: Record<string, { type: AttributeType; config?: string }>;
   /** Live properties; those with a config key are written when the config differs from `default`. */
   properties: Record<string, { config?: string; default?: unknown }>;
@@ -151,8 +158,8 @@ export interface ElementMeta {
   /** Config keys (`header.title` for a nested one) the spec does not map, or maps otherwise. */
   keys?: Record<string, ConfigKey>;
   slotted?: SlottedMeta[];
-  /** The selection is multiple when this config key is true: the model is an array, or with `children` the children are `selected`. */
-  multiple?: { key: string; children?: boolean };
+  /** The selection is multiple when this config key is true (or `equals`): the model is an array, or with `children` the children are `selected`. */
+  multiple?: { key: string; equals?: string; children?: boolean };
   /** Inline styles the element needs in the page, as the preview gives it: the carousel's height. */
   style?: Record<string, string>;
   /** The button beside the element: its opener, or a tooltip's target. */
@@ -209,23 +216,21 @@ type NestedChild = { element: string; attrs: Attr[]; text: string; native?: bool
 /** A declaration child, with its own children (a submenu). */
 type Child = { attrs: Attr[]; text: string; children: Child[] };
 
-/** Checkbox and radio tags embedded in sheet markup, which a tab must define before it mounts. */
-function embeddedElements(p: Plan): { checkbox: boolean; radios: boolean } {
+/** Material tags embedded in sheet markup, which a tab must define before it mounts. */
+function embeddedTags(p: Plan): Set<string> {
   const tags = new Set<string>();
   const walk = (node: { element: string; children?: { element: string; children?: NestedChild[] }[] }) => {
     tags.add(node.element);
     for (const child of node.children ?? []) walk(child);
   };
   for (const slot of p.slotted) if (slot.native) walk(slot);
-  return { checkbox: tags.has('m-checkbox'), radios: tags.has('m-radios') || tags.has('m-radio') };
+  return tags;
 }
 
 /** Imports and calls that define those elements. The HTML tab's defineAll() already does. */
 function embeddedSetup(p: Plan): string {
-  const { checkbox, radios } = embeddedElements(p);
-  const lines: string[] = [];
-  if (checkbox) lines.push(`import 'material/elements/css/checkbox';`, `import { defineCheckbox } from 'material/elements';`, `defineCheckbox();`);
-  if (radios) lines.push(`import 'material/elements/css/radios';`, `import { defineRadios } from 'material/elements';`, `defineRadios();`);
+  const tags = embeddedTags(p);
+  const lines = embeddedIn(tag => tags.has(tag)).flatMap(entry => [...embeddedImports(entry), `${entry.define}();`]);
   return lines.length ? `${lines.join('\n')}\n` : '';
 }
 
@@ -345,7 +350,7 @@ function parseNativeTree(markup: string): NestedChild | null {
       if (!open || open.children?.length || open.text) return null;
       open.text = run.trim();
     } else if (match[1]) {
-      const attrs: Attr[] = [...(match[2] ?? '').matchAll(/([\w:-]+)="([^"]*)"/g)].map((attribute) => ({ name: attribute[1]!, value: attribute[2]! }));
+      const attrs: Attr[] = [...(match[2] ?? '').matchAll(/([\w:-]+)="([^"]*)"/g)].map((attribute) => ({ name: attribute[1]!, value: decodeEntities(attribute[2]!) }));
       const opened: NestedChild = { element: match[1], attrs, text: '', native: true };
       if (match[3]) {
         if (!place(opened)) return null;
@@ -375,6 +380,11 @@ function plan(meta: ElementMeta, config: Config): Plan {
   if (meta.open && isRecord(triggerItem)) {
     open = firstValue(meta.open);
     for (const state of meta.states ?? []) states.push({ name: state.property, value: firstValue(state), events: state.events, ...(state.opens ? { opens: true as const } : {}) });
+  }
+  // Without one, the open state is the element's own attribute (a figure shown open).
+  else if (meta.open?.config !== undefined && meta.open.config in config && !Object.values(meta.attributes).some(attribute => attribute.config === meta.open!.config)) {
+    if (firstValue(meta.open)) setAttr(openName(meta), true);
+    for (const state of meta.states ?? []) if (firstValue(state)) setAttr(state.property, true);
   }
   const stateNames = new Set(open === undefined ? [] : [openName(meta), ...states.map(state => state.name)]);
   let model: Plan['model'];
@@ -498,7 +508,7 @@ function plan(meta: ElementMeta, config: Config): Plan {
     if (!selection && selectable) selection = chosen;
   }
   if (selection?.length && meta.model) {
-    const many = !!meta.multiple && config[meta.multiple.key] === true;
+    const many = !!meta.multiple && config[meta.multiple.key] === (meta.multiple.equals ?? true);
     if (many && meta.multiple!.children) {
       // A model of one value: each selected child says so itself.
       for (const child of children) {
@@ -752,13 +762,16 @@ const jsxName = (name: string): string => (/^(aria|data)-/.test(name) ? name : c
 
 /** JSX / Svelte props: camelCase, booleans bare, numbers in braces. React takes `style` as an object.
  * A component's props are its adapter's (camelCase); a native node's names are the DOM's own. */
-const jsxAttrs = (attrs: Attr[], react = false, native = false): string =>
+const jsxAttrs = (attrs: Attr[], react = false, native = false, tag = ''): string =>
   attrs.map(a => {
     // A checkbox's initial state, as React writes it: `checked` alone is the controlled
     // spelling, which warns without an onChange handler a static tab does not have.
     if (react && a.name === 'checked') return ' defaultChecked';
-    const name = native ? jsxName(a.name) : camel(a.name);
-    if (react && a.name === 'style') return ` style={{ ${String(a.value).split('; ').map(rule => rule.replace(/^([\w-]+): (.*)$/, (_, p: string, v: string) => `${camel(p)}: ${quoteJs(v).replaceAll('"', "'")}`)).join(', ')} }}`;
+    // Solid sets a raw custom element's camelCase names as properties its declaration does
+    // not read (an <m-list-item>'s supportingText): there it keeps the attribute's own name.
+    const name = native && !react && tag.includes('-') ? a.name : native ? jsxName(a.name) : camel(a.name);
+    // A custom property keeps its name, quoted: React sets it with setProperty.
+    if (react && a.name === 'style') return ` style={{ ${String(a.value).split('; ').map(rule => rule.replace(/^([\w-]+): (.*)$/, (_, p: string, v: string) => `${p.startsWith('--') ? `'${p}'` : camel(p)}: ${quoteJs(v).replaceAll('"', "'")}`)).join(', ')} }}`;
     if (a.ref) return ` ${name}={${a.ref}}`;
     if (a.value === true) return ` ${name}`;
     // A string attribute takes no escapes, and Svelte reads braces in it: such a value is an expression.
@@ -821,7 +834,7 @@ const htmlNode = (nested: NestedChild): string => nested.native
 /** A nested node in React or Solid: an mtrl component, or a native tree recursing. */
 const jsxNode = (nested: NestedChild, react: boolean): string => element(
   nested.native ? nested.element : pascal(nested.element),
-  jsxAttrs(nested.attrs, react, nested.native),
+  jsxAttrs(nested.attrs, react, nested.native, nested.element),
   nested.native && nested.children?.length ? nativeBody(nested.children, child => jsxNode(child, react)) : escapeText(nested.text),
 );
 
@@ -903,6 +916,9 @@ function content(p: Plan, markup: Markup, indent: string, closing: string): stri
 }
 
 /** The framework components a plan renders, host first: `Tabs`, `Tab`, `IconButton`. */
+/** The module a framework's wrappers come from: the package's, or an opt-in element's own entry. */
+const wrappers = (meta: ElementMeta, framework: 'react' | 'solid' | 'vue' | 'svelte'): string =>
+  `${meta.library ?? 'material'}/${framework}${meta.entry ? `/${meta.entry}` : ''}`;
 const componentNames = (meta: ElementMeta, p: Plan, name: (element: string) => string): string[] =>
   [...new Set([meta.name, ...(meta.children && p.children.length ? [meta.children.name] : []),
     ...p.slotted.filter(s => !s.native).flatMap(s => [s.element, ...s.children.map(nested => nested.element)]), ...(p.trigger && !p.trigger.native ? [p.trigger.element] : [])].map(name))];
@@ -912,7 +928,7 @@ const componentNames = (meta: ElementMeta, p: Plan, name: (element: string) => s
  * (styles, theme, registering the elements: the framework guides have it) and adds
  * its handlers and actions.
  */
-export type CodeContext = { theme: string; mode: string; example?: undefined } | { theme?: undefined; mode?: undefined; example: ExampleParts };
+export type CodeContext = { theme: string; mode: string; contrast?: string; example?: undefined } | { theme?: undefined; mode?: undefined; example: ExampleParts };
 
 /**
  * The base stylesheet is all a generated tab imports: the framework adapters (React,
@@ -1002,10 +1018,16 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
     const functions = actions.map(action => `\n  function ${action.name}() {\n${action.steps.map(step => `    ${step.html}\n`).join('')}  }\n`).join('');
     const hosted = iconAttrs + props + opening + closing + startOpen + calls + listeners + functions;
     const script = triggerIcons + (hosted ? hostLine + hosted : '');
-    return `${markup}${script ? `\n<script type="module">\n${script}</script>\n` : ''}`;
+    return `${markup}${script ? `\n<script type="module">\n${icons ? `${icons}\n` : ''}${script}</script>\n` : ''}`;
   }
-  return `<script type="module">\n  ${styleImports(context).trim().replaceAll('\n', '\n  ')}\n  import 'material/elements/css';\n  import { defineAll } from 'material/elements';\n${icons ? `\n${icons}` : ''}\n` +
-    (early ? `${hostLine}${iconAttrs}\n` : '') + `  defineAll();\n` +
+  const define = `define${pascal(meta.name)}`;
+  const imports = meta.library
+    ? `import 'material-addons/elements/css/${meta.name}';\n  import { ${define} } from 'material-addons/elements/${meta.name}';`
+    : meta.entry
+      ? `import 'material/elements/css/ripple';\n  import 'material/elements/css/${meta.entry}';\n  import { ${define} } from 'material/components/${meta.entry}/element';`
+      : "import 'material/elements/css';\n  import { defineAll } from 'material/elements';";
+  return `<script type="module">\n  ${styleImports(context).trim().replaceAll('\n', '\n  ')}\n  ${imports}\n${icons ? `\n${icons}` : ''}\n` +
+    (early ? `${hostLine}${iconAttrs}\n` : '') + `  ${meta.library || meta.entry ? define : 'defineAll'}();\n` +
     `  document.documentElement.dataset.theme = '${context.theme}';\n  document.documentElement.dataset.themeMode = '${context.mode}';\n` +
     (triggerIcons ? `\n${triggerIcons}` : '') +
     host + (early ? '' : iconAttrs) + props + opening + closing + startOpen + calls +
@@ -1118,7 +1140,7 @@ function reactOrSolid(meta: ElementMeta, p: Plan, context: CodeContext, solid: b
   const hook = solid ? 'createSignal' : 'useState';
   const syntax = reactOpen(solid);
   const stateful = p.model || p.open !== undefined || p.example?.states.length;
-  const imports = `${stateful ? `import { ${hook} } from '${solid ? 'solid-js' : 'react'}';\n` : ''}import { ${componentNames(meta, p, pascal).join(', ')} } from 'material/${lib}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}`;
+  const imports = `${stateful ? `import { ${hook} } from '${solid ? 'solid-js' : 'react'}';\n` : ''}import { ${componentNames(meta, p, pascal).join(', ')} } from '${wrappers(meta, lib)}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}`;
   // The model's event sets it; an example's handlers on that event run beside.
   const events = new Map<string, { payload: boolean; calls: string[] }>();
   const on = (name: string, payload: boolean, call: string) => {
@@ -1168,7 +1190,7 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
     ? `  ${element(p.trigger.native ? p.trigger.element : `M${pascal(p.trigger.element)}`, `${vueAttrs(p.trigger.attrs)}${clickOpens(meta, p, vueOpen, true)}`, triggerBody(meta, p, `{{ ${p.model?.name} }}`))}\n` : '';
   const state = p.model || p.open !== undefined || p.example?.states.length;
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state}.value = ${jsValue(step.value)}`), '', false)).join('');
-  return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from 'material/vue';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}` +
+  return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from '${wrappers(meta, 'vue')}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}` +
     (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
     (p.model ? `const ${p.model.name} = ref(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `const ${state.name} = ref(${state.value});\n`).join('') +
@@ -1178,7 +1200,8 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
 }
 
 function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
-  const Child = meta.children ? pascal(meta.children.name) : '';
+  // An opt-in entry exports its one component by default, and its children stay declarations (`<m-segment>`).
+  const Child = meta.children ? (meta.entry ? `m-${meta.children.name}` : pascal(meta.children.name)) : '';
   const constants = hoist(meta, p, '  ');
   const body = content(p, {
     child: { tag: Child, attrs: attrs => jsxAttrs(attrs) },
@@ -1204,7 +1227,7 @@ function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state} = ${jsValue(step.value)}`), '  ', false)).join('');
   const styles = styleImports(context);
   const defined = embeddedSetup(p);
-  return `<script lang="ts">\n  import { ${componentNames(meta, p, pascal).join(', ')} } from 'material/svelte';\n${appImport(p, '  ')}${styles ? `  ${styles.trim().replaceAll('\n', '\n  ')}\n` : ''}${defined ? `  ${defined.trim().replaceAll('\n', '\n  ')}\n` : ''}` +
+  return `<script lang="ts">\n  ${meta.entry ? `import ${pascal(meta.name)} from '${wrappers(meta, 'svelte')}';` : `import { ${componentNames(meta, p, pascal).join(', ')} } from '${wrappers(meta, 'svelte')}';`}\n${appImport(p, '  ')}${styles ? `  ${styles.trim().replaceAll('\n', '\n  ')}\n` : ''}${defined ? `  ${defined.trim().replaceAll('\n', '\n  ')}\n` : ''}` +
     (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
     (p.model ? `  let ${p.model.name} = $state(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `  let ${state.name} = $state(${state.value});\n`).join('') +
@@ -1243,7 +1266,8 @@ export function plannedElement(meta: ElementMeta, config: Config): {
 }
 
 /** The component's code in a framework other than vanilla. */
-export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+function unthemedFrameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+  if (meta.name === 'stepper' && !context.example) return stepperDemoCode(framework, config as StepperConfig, context);
   const p = plan(meta, config);
   if (context.example) {
     p.example = bindExample(meta, p, config, context.example);
@@ -1258,4 +1282,9 @@ export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: El
     case 'vue': return vue(meta, p, context);
     case 'svelte': return svelte(meta, p, context);
   }
+}
+
+export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+  const code = unthemedFrameworkCode(framework, meta, config, context);
+  return context.example ? code : codeWithTheme(framework, code, context);
 }

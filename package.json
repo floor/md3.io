@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sizes:sync": "bun scripts/sync-sizes.ts",
     "dev": "bun scripts/dev.ts",
     "start": "bun server.ts",
     "build": "bun scripts/build.ts",
@@ -14,15 +15,22 @@
     "test": "bun test test/",
     "docs:check": "bun scripts/check-docs.ts",
     "seo:check": "bun scripts/check-seo.ts",
-    "test:browser": "bun scripts/check-browser.ts && bun scripts/check-catalog.ts && bun scripts/check-actions.ts && bun scripts/check-checkbox.ts && bun scripts/check-selection.ts && bun scripts/check-navigation.ts && bun scripts/check-containment.ts && bun scripts/check-communication.ts && bun scripts/check-search.ts && bun scripts/check-devices.ts && bun scripts/check-styles.ts && bun scripts/check-examples.ts && bun scripts/check-docs.ts && bun scripts/check-scenarios.ts && bun scripts/check-tabs.ts && bun scripts/check-stage-elements.ts"
+    "test:browser": "bun scripts/check-colour-lab.ts && bun scripts/check-browser.ts && bun scripts/check-site-navigation.ts && bun scripts/check-catalog.ts && bun scripts/check-playgrounds.ts && bun scripts/check-actions.ts && bun scripts/check-checkbox.ts && bun scripts/check-selection.ts && bun scripts/check-navigation-components.ts && bun scripts/check-navigation.ts && bun scripts/check-containment.ts && bun scripts/check-communication.ts && bun scripts/check-search.ts && bun scripts/check-styles.ts && bun scripts/check-docs.ts && bun scripts/check-accessibility.ts && bun scripts/check-scenarios.ts && bun scripts/check-tabs-batches.ts && bun scripts/check-home-release.ts && bun scripts/check-next-preview.ts && bun scripts/check-stage-elements.ts",
+    "specs:sync": "bun scripts/sync-specs.ts",
+    "material:local": "echo ${MATERIAL:-../material} > .material-local && pm2 restart md3.io",
+    "material:npm": "trash .material-local; pm2 restart md3.io",
+    "test:browser:bump": "bun scripts/check-browser.ts && bun scripts/check-site-navigation.ts && bun scripts/check-catalog.ts && bun scripts/check-styles.ts",
+    "bump:material": "bun scripts/bump-material.ts",
+    "nightly:browser": "bun scripts/nightly-browser.ts"
   },
   "dependencies": {
     "@material/material-color-utilities": "0.4.0",
     "eta": "4.5.1",
     "highlight.js": "11.11.1",
     "marked": "17.0.2",
+    "material": "3.17.2",
     "minisearch": "^7.2.0",
-    "material": "file:../material"
+    "vlist": "3.3.4"
   },
   "devDependencies": {
     "@babel/core": "^7",
@@ -32,7 +40,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-preset-solid": "^1.9",
-    "material-addons": "3.0.0",
+    "material-addons": "3.2.0",
     "playwright": "^1.63.0",
     "react": "^19",
     "react-dom": "^19",

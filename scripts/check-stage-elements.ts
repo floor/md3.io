@@ -38,6 +38,8 @@ async function differ(a: string, b: string): Promise<string> {
   return count;
 }
 
+const scenarioValue = (page: Page) => page.locator('#scenario').evaluate(el => String((el as HTMLElement & { value?: string }).value ?? ''));
+
 async function open(page: Page, slug: string, scenario: string, elements: boolean) {
   const query = new URLSearchParams();
   if (elements) query.set('stage', 'elements');
@@ -46,7 +48,7 @@ async function open(page: Page, slug: string, scenario: string, elements: boolea
   const errors: string[] = [];
   const onError = (error: Error) => errors.push(error.message);
   page.on('pageerror', onError);
-  await page.goto(`${server.url}components/${slug}/${search}`, { waitUntil: 'networkidle' });
+  await page.goto(`${server.url}components/${slug}/playground/${search}`, { waitUntil: 'networkidle' });
   await page.getByRole('status').filter({ hasText: 'Ready to try' }).waitFor();
   page.off('pageerror', onError);
   const frame = page.frame({ url: /\/preview\// });
@@ -54,7 +56,7 @@ async function open(page: Page, slug: string, scenario: string, elements: boolea
   const root = frame.locator('#stage > *');
   await root.waitFor();
   const box = await root.boundingBox();
-  const select = await page.locator('#scenario').count() ? await page.locator('#scenario').inputValue() : 'default';
+  const select = await page.locator('#scenario').count() ? await scenarioValue(page) : 'default';
   return { errors, box, select, root, frame };
 }
 
@@ -114,8 +116,8 @@ try {
           await factory.waitForTimeout(150);
           const factoryStatus = await factory.locator('#playground-status').innerText();
           const elementStatus = await element.locator('#playground-status').innerText();
-          const factorySelect = await factory.locator('#scenario').count() ? await factory.locator('#scenario').inputValue() : '';
-          const elementSelect = await element.locator('#scenario').count() ? await element.locator('#scenario').inputValue() : '';
+          const factorySelect = await factory.locator('#scenario').count() ? await scenarioValue(factory) : '';
+          const elementSelect = await element.locator('#scenario').count() ? await scenarioValue(element) : '';
           if (slug === 'button' && scenario === 'favorite') {
             // The element has no toggle attribute, so this click cannot select it.
             lines.push(`${slug} favorite click factory "${factoryStatus}" / ${factorySelect} element "${elementStatus}" / ${elementSelect}`);

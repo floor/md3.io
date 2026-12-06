@@ -1,3 +1,14 @@
+import './carousel-engine';
+import { applyTheme } from './theme-sheets';
+import { createAvatar } from 'material-addons/components/avatar';
+import { createAutocomplete } from 'material-addons/components/autocomplete';
+import { createColorPicker } from 'material-addons';
+import { createExpansionPanel } from 'material-addons/components/expansion-panel';
+import { createSkeleton } from 'material-addons/components/skeleton';
+import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
+import 'material/elements/css/button';
+import { createStepper } from 'material-addons/components/stepper';
+import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
 import createProgress from 'material/components/progress';
 import createLoadingIndicator from 'material/components/loading-indicator';
@@ -14,11 +25,10 @@ import createBottomSheet from 'material/components/bottom-sheet';
 import createSideSheet from 'material/components/side-sheet';
 import createNavigationRail from 'material/components/navigation-rail';
 import createNavigationBar from 'material/components/navigation-bar';
-import createDrawer from 'material/components/drawer';
+import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
-import createTopAppBar from 'material/components/top-app-bar';
-import createBottomAppBar from 'material/components/bottom-app-bar';
+import { createAppBar } from 'material/components/top-app-bar';
 import createToolbar from 'material/components/toolbar';
 import createSwitch from 'material/components/switch';
 import createRadios from 'material/components/radios';
@@ -30,22 +40,25 @@ import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
 import { createChips, type ChipComponent } from 'material/components/chips';
 import createCheckbox from 'material/components/checkbox';
+import 'material/elements/css/button';
 import 'material/elements/css/checkbox';
+import 'material/elements/css/chips';
+import 'material/elements/css/divider';
+import 'material/elements/css/icon-button';
+import 'material/elements/css/list';
+import 'material/elements/css/progress';
 import 'material/elements/css/radios';
 import 'material/elements/css/slider';
-import 'material/elements/css/button';
-import 'material/elements/css/icon-button';
 import 'material/elements/css/switch';
 import 'material/elements/css/fab';
 import 'material/elements/css/extended-fab';
-import 'material/elements/css/progress';
 import 'material/elements/css/loading-indicator';
-import 'material/elements/css/divider';
-import { defineCheckbox, defineDivider, defineExtendedFab, defineFab, defineIconButton, defineLoadingIndicator, defineProgress, defineRadios, defineSlider, defineSwitch, defineButton } from 'material/elements';
+import { defineButton, defineCheckbox, defineExtendedFab, defineFab, defineLoadingIndicator, defineSwitch, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
+import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
@@ -57,7 +70,7 @@ import { checkboxChildChecked, checkboxChildren, currentCheckboxChildren } from 
 import { radioAriaLabel } from '../shared/content/radios';
 import { trailingBehaviour } from '../shared/content/text-field';
 import { toolbarContent } from '../shared/content/toolbar';
-import { appBarContent } from '../shared/content/top-app-bar';
+import { appBarContent } from '../shared/content/app-bar';
 import { railHeaderForm } from '../shared/content/navigation-rail';
 import { tabsAriaLabel } from '../shared/content/tabs';
 import { menuSelectedId } from '../shared/content/menu';
@@ -69,21 +82,23 @@ import { symbols } from '../shared/icons';
 // Without it, every component keeps today's factory.
 const stageElements = new URLSearchParams(location.search).get('stage') === 'elements';
 
-// Sheet content is markup. Defining the elements here lets a checkbox or a radio
-// group in that markup upgrade on the stage, the same tags the code tabs write.
+// Sheet content is markup. Defining the elements here lets the material components in
+// that markup upgrade on the stage, the same tags the code tabs write.
 defineCheckbox();
 defineRadios();
+defineButton();
+defineIconButton();
+defineChips();
+defineList();
+defineDivider();
 defineSlider();
-// Tier 1 hosts upgrade the server's markup. A factory page never mounts them.
+defineProgress();
+
 if (stageElements) {
-  defineButton();
-  defineIconButton();
   defineSwitch();
   defineFab();
   defineExtendedFab();
-  defineProgress();
   defineLoadingIndicator();
-  defineDivider();
 }
 
 const componentSlug = document.documentElement.dataset.component!;
@@ -206,6 +221,17 @@ function create(state: ComponentState, adopt = false) {
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   if (stageElements && isElementStage(slug)) return mountElement(slug, state, sync, message, adopt);
   switch (slug) {
+    case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
+    case 'avatar': return createAvatar(components.avatar.config(state));
+    case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
+    case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
+    case 'form': return createFormPreview(components.form.config(state), message);
+    case 'skeleton': return createSkeleton(components.skeleton.config(state));
+    case 'stepper': {
+      const control = createStepper({ ...components.stepper.config(state), onChange: ({ value }) => message(`Step: ${value}`) });
+      const dispose = wireStepperDemo(control.element, control);
+      return { element: control.element, destroy: () => { dispose(); control.destroy(); } };
+    }
     case 'badge': {
       const host = document.createElement('div');
       const target = createIconButton({ icon: componentIcons.inbox, ariaLabel: 'Inbox', variant: 'tonal' });
@@ -375,15 +401,15 @@ function create(state: ComponentState, adopt = false) {
       control.on('select', event => { sync({ active: event.id }); message(`Selected: ${event.id}`); });
       return { element: host, destroy: () => control.destroy() };
     }
-    case 'drawer': {
-      const control = createDrawer(components.drawer.config(state));
+    case 'navigation-drawer': {
+      const control = createNavigationDrawer(components['navigation-drawer'].config(state));
       const host = document.createElement('div');
       host.className = 'navigation-demo';
       host.dataset.position = String(state.position);
       host.append(control.element);
       // An open standard drawer is the stage: the opener is there while it is modal or closed.
       const showsTrigger = state.variant === 'modal' || !state.open;
-      const trigger = showsTrigger ? createButton({ text: 'Open drawer', variant: 'tonal' }) : null;
+      const trigger = showsTrigger ? createButton({ text: 'Open navigation drawer', variant: 'tonal' }) : null;
       if (trigger) {
         trigger.element.classList.add('navigation-trigger');
         trigger.element.hidden = control.isOpen();
@@ -391,8 +417,8 @@ function create(state: ComponentState, adopt = false) {
         host.append(trigger.element);
       }
       control.on('select', (event: { id: string; label: string }) => { sync({ active: event.id }); message(`Selected: ${event.label}`); });
-      control.on('open', () => { sync({ open: true }); if (trigger) trigger.element.hidden = true; message('Drawer opened'); });
-      control.on('close', () => { sync({ open: false }); if (trigger) trigger.element.hidden = false; message('Drawer closed'); });
+      control.on('open', () => { sync({ open: true }); if (trigger) trigger.element.hidden = true; message('Navigation drawer opened'); });
+      control.on('close', () => { sync({ open: false }); if (trigger) trigger.element.hidden = false; message('Navigation drawer closed'); });
       return { element: host, destroy: () => { trigger?.destroy(); control.destroy(); } };
     }
     case 'tabs': {
@@ -423,9 +449,9 @@ function create(state: ComponentState, adopt = false) {
       }, 0);
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
-    case 'top-app-bar': {
-      const control = createTopAppBar(components['top-app-bar'].config(state));
-      const content = appBarContent('top-app-bar', state);
+    case 'app-bar': {
+      const control = createAppBar(components['app-bar'].config(state));
+      const content = appBarContent(state);
       const buttons = content.actions.map(config => createIconButton(config));
       buttons.forEach(button => { control.addTrailingElement(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
       const trailing = content.trailingButton ? createButton(content.trailingButton) : null;
@@ -438,16 +464,6 @@ function create(state: ComponentState, adopt = false) {
       }
       control.setScrollState(content.scrolled === true);
       return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); trailing?.destroy(); control.destroy(); } };
-    }
-    case 'bottom-app-bar': {
-      const control = createBottomAppBar(components['bottom-app-bar'].config(state));
-      const content = appBarContent('bottom-app-bar', state);
-      const buttons = content.actions.map(config => createIconButton(config));
-      buttons.forEach(button => { control.addAction(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
-      const fab = content.fab ? createFab(content.fab) : null;
-      if (fab) { control.addFab(fab.element); fab.on('click', () => message(`${String(state.fabLabel) || 'Compose'} clicked`)); }
-      if (!content.visible) control.hide();
-      return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); fab?.destroy(); control.destroy(); } };
     }
     case 'toolbar': {
       const content = toolbarContent(state);
@@ -669,6 +685,11 @@ function create(state: ComponentState, adopt = false) {
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
       return group;
     }
+    case 'segmented-button': {
+      const segmented = createSegmentedButton(components['segmented-button'].config(state));
+      segmented.on('change', event => message(event.value.length ? `Selected: ${event.selected.map(segment => segment.element.textContent?.trim() || segment.value).join(', ')}` : 'Selection cleared'));
+      return segmented;
+    }
     case 'split-button': {
       const button = createSplitButton(components['split-button'].config(state));
       button.on('click', clicked);
@@ -708,10 +729,12 @@ function create(state: ComponentState, adopt = false) {
     }
   }
 }
-const fingerprint = ({ theme, mode, ...state }: ComponentState) => JSON.stringify(state);
+const fingerprint = ({ theme, mode, contrast, ...state }: ComponentState) => JSON.stringify(state);
 function render(state: ComponentState, reset = false) {
-  document.documentElement.dataset.theme = String(state.theme);
+  // The theme's sheets load on first use (theme-sheets.ts); the mode applies at once.
+  applyTheme(document, String(state.theme));
   document.documentElement.dataset.themeMode = String(state.mode);
+  document.documentElement.dataset.themeContrast = String(state.contrast ?? 'standard');
   document.documentElement.style.colorScheme = String(state.mode);
   if (!reset && current && fingerprint(current) === fingerprint(state)) { current = state; return; }
   // The server's markup stays when it is already this state. Replacing it is the
@@ -732,12 +755,13 @@ function render(state: ComponentState, reset = false) {
 }
 /** The first HTML's state: the scenario on this preview's own URL, or the default. */
 function requestedStageState(): ComponentState {
-  const id = stageElements ? new URLSearchParams(location.search).get('scenario') : null;
+  const id = new URLSearchParams(location.search).get('scenario');
   const scenario = id ? components[slug].scenarios.find(item => item.id === id) : undefined;
   return normalizeComponentState(slug, {
     ...stageRequestState(initialComponentState(slug), scenario),
     theme: document.documentElement.dataset.theme,
     mode: document.documentElement.dataset.themeMode,
+    contrast: document.documentElement.dataset.themeContrast,
   });
 }
 function canAdopt(state: ComponentState): boolean {

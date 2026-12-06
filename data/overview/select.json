@@ -1,0 +1,489 @@
+{
+  "component": "select",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "table's choices",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Book a table",
+        "subhead": "Ristorante Lumen, Saturday",
+        "actions": [
+          [
+            "filled",
+            "Book"
+          ]
+        ]
+      },
+      "elements": [
+        {
+          "id": "party",
+          "label": "Party size",
+          "value": "four",
+          "options": [
+            {
+              "id": "two",
+              "text": "2 people"
+            },
+            {
+              "id": "four",
+              "text": "4 people"
+            },
+            {
+              "id": "six",
+              "text": "6 people"
+            },
+            {
+              "id": "eight",
+              "text": "8 people"
+            }
+          ]
+        },
+        {
+          "id": "seat",
+          "label": "Seating",
+          "value": "terrace",
+          "options": [
+            {
+              "id": "inside",
+              "text": "Inside"
+            },
+            {
+              "id": "terrace",
+              "text": "Terrace"
+            },
+            {
+              "id": "bar",
+              "text": "At the bar"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "train's choices",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Geneva to Lisbon",
+        "subhead": "Friday 14 May",
+        "actions": [
+          [
+            "filled",
+            "Continue"
+          ]
+        ]
+      },
+      "elements": [
+        {
+          "id": "time",
+          "label": "Departure",
+          "value": "early",
+          "options": [
+            {
+              "id": "early",
+              "text": "8:05"
+            },
+            {
+              "id": "full",
+              "text": "9:15",
+              "disabled": true
+            },
+            {
+              "id": "noon",
+              "text": "12:30"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Filled or outlined, as a text field.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "filled",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "variant": "filled"
+          }
+        },
+        {
+          "label": "outlined",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "variant": "outlined"
+          }
+        }
+      ]
+    },
+    {
+      "key": "options",
+      "title": "Options",
+      "text": "Each option a label, with an icon before it where one helps.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "text",
+          "name": "Labels",
+          "content": {
+            "template": "field",
+            "label": "Seating",
+            "value": "terrace",
+            "options": [
+              {
+                "id": "inside",
+                "text": "Inside"
+              },
+              {
+                "id": "terrace",
+                "text": "Terrace"
+              },
+              {
+                "id": "bar",
+                "text": "At the bar"
+              }
+            ]
+          }
+        },
+        {
+          "label": "icons",
+          "name": "Icons",
+          "content": {
+            "template": "field",
+            "label": "Contact by",
+            "value": "mail",
+            "options": [
+              {
+                "id": "mail",
+                "text": "Email",
+                "icon": "mail"
+              },
+              {
+                "id": "phone",
+                "text": "Phone",
+                "icon": "callEnd"
+              },
+              {
+                "id": "none",
+                "text": "No contact",
+                "icon": "close"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "supporting",
+      "title": "Supporting text",
+      "text": "A hint under the field, or what is wrong when it is in error.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "hint",
+          "name": "Supporting text",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "supportingText": "Tables seat up to 8"
+          }
+        },
+        {
+          "label": "error",
+          "name": "Error",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "error": true,
+            "required": true,
+            "supportingText": "Choose a party size"
+          }
+        }
+      ]
+    },
+    {
+      "key": "state",
+      "title": "State",
+      "text": "Disabled, it shows its choice and cannot be opened.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "enabled",
+          "name": "Enabled",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ]
+          }
+        },
+        {
+          "label": "disabled",
+          "name": "Disabled",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "disabled": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "density",
+      "title": "Density",
+      "text": "Compact fields are shorter, for dense forms and pointer use.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ]
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "density": "compact"
+          }
+        }
+      ]
+    },
+    {
+      "key": "popup",
+      "title": "List surface",
+      "text": "Open each one: surface container with 4dp corners, or the rounder surface of 3.16.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "baseline",
+          "name": "Baseline",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "popupSurface": "baseline"
+          }
+        },
+        {
+          "label": "expressive",
+          "name": "Expressive",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "popupSurface": "expressive"
+          }
+        }
+      ]
+    }
+  ]
+}

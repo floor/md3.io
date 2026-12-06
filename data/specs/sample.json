@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "sample": true,
+  "material": "3.16.6",
+  "commit": "5f90f4d",
+  "measured": "2026-11-26",
+  "references": {
+    "spec": {
+      "name": "Material 3 specification",
+      "url": "https://m3.material.io",
+      "read": "2026-11-26"
+    },
+    "compose": {
+      "name": "Jetpack Compose Material 3",
+      "version": "1.5.0",
+      "commit": "919e948eaa351c590e7e6fc89d4014fad7a6e78c",
+      "date": "2026-11-18",
+      "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+    }
+  },
+  "method": {
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "engines": {
+      "chromium": "sample",
+      "webkit": "sample"
+    },
+    "note": "Each value is measured in both engines; a row records a per-engine value only when the engines differ."
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "properties": [
+        {
+          "id": "button/container-height/size-s",
+          "property": "Container height",
+          "aspect": "size",
+          "variant": "size s",
+          "spec": {
+            "value": "40dp",
+            "url": "https://m3.material.io/components/buttons/specs",
+            "section": "Small button",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "40dp",
+            "file": "ButtonSmallTokens.kt",
+            "symbol": "ContainerHeight",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ButtonSmallTokens.kt"
+          },
+          "material": {
+            "value": "40px",
+            "engines": null
+          },
+          "status": {
+            "spec": "match",
+            "compose": "match"
+          },
+          "note": "",
+          "issue": null
+        },
+        {
+          "id": "button/container-height/density-3",
+          "property": "Container height, density −3",
+          "aspect": "density",
+          "variant": "size s",
+          "spec": {
+            "value": "28dp",
+            "url": "https://m3.material.io/foundations/layout/understanding-layout/density",
+            "section": "Density",
+            "read": "2026-11-26"
+          },
+          "compose": null,
+          "material": {
+            "value": "32px",
+            "engines": null
+          },
+          "status": {
+            "spec": "drift",
+            "compose": "no-value"
+          },
+          "note": "The spec lowers 4dp per density step; Compose gives no density value.",
+          "issue": null
+        },
+        {
+          "id": "button/corner/selected-square",
+          "property": "Corner, selected, square",
+          "aspect": "shape",
+          "spec": {
+            "value": "12dp",
+            "url": "https://m3.material.io/components/buttons/specs",
+            "section": "Small button",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "12dp",
+            "file": "ButtonSmallTokens.kt",
+            "symbol": "SelectedContainerShapeSquare",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ButtonSmallTokens.kt"
+          },
+          "material": {
+            "value": "20px",
+            "engines": null
+          },
+          "status": {
+            "spec": "drift",
+            "compose": "drift"
+          },
+          "note": "A small selected square toggle keeps a 20px corner.",
+          "issue": null
+        },
+        {
+          "id": "button/focus-ring",
+          "property": "Focus indicator",
+          "aspect": "focus",
+          "spec": {
+            "value": "3dp Secondary ring",
+            "url": "https://m3.material.io/foundations/interaction/states/applying-states",
+            "section": "Focus",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "2dp Secondary + 3dp OnSecondary, opt-in",
+            "file": "FocusIndicatorTokens.kt",
+            "symbol": "FocusIndicatorThickness",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FocusIndicatorTokens.kt"
+          },
+          "material": {
+            "value": "3px Secondary ring",
+            "engines": null
+          },
+          "status": {
+            "spec": "match",
+            "compose": "drift"
+          },
+          "note": "The references disagree: the spec has a 3dp ring; Compose's default is a 10% layer, its opt-in ring 2dp plus 3dp.",
+          "issue": null
+        },
+        {
+          "id": "button/state-layer/hovered",
+          "property": "State layer opacity, hovered",
+          "aspect": "colour",
+          "state": "hovered",
+          "spec": null,
+          "compose": {
+            "value": "8%",
+            "file": "StateTokens.kt",
+            "symbol": "HoverStateLayerOpacity",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StateTokens.kt"
+          },
+          "material": {
+            "value": "8%",
+            "engines": null
+          },
+          "status": {
+            "spec": "no-value",
+            "compose": "match"
+          },
+          "note": "The spec gives no number; Compose does.",
+          "issue": null
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "properties": [
+        {
+          "id": "list/divider/inset-trailing",
+          "property": "Inset divider, trailing inset",
+          "aspect": "spacing",
+          "spec": {
+            "value": "24dp",
+            "url": "https://m3.material.io/components/lists/specs",
+            "section": "Dividers",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "16dp",
+            "file": "ListTokens.kt",
+            "symbol": "DividerTrailingInset",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ListTokens.kt"
+          },
+          "material": {
+            "value": "16px",
+            "engines": null
+          },
+          "status": {
+            "spec": "drift",
+            "compose": "match"
+          },
+          "note": "The references disagree: 24dp in the spec, 16dp in Compose.",
+          "issue": null
+        },
+        {
+          "id": "list/item/vertical-padding",
+          "property": "Item vertical padding",
+          "aspect": "spacing",
+          "spec": {
+            "value": "8dp",
+            "url": "https://m3.material.io/components/lists/specs",
+            "section": "Anatomy",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "10dp",
+            "file": "ListTokens.kt",
+            "symbol": "ListItemTopSpace",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ListTokens.kt"
+          },
+          "material": {
+            "value": "8px",
+            "engines": null
+          },
+          "status": {
+            "spec": "match",
+            "compose": "drift"
+          },
+          "note": "The references disagree: 8dp in the spec diagram, 10dp in Compose 1.5.0.",
+          "issue": null
+        }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "properties": [
+        {
+          "id": "tooltip/exit-delay",
+          "property": "Hide delay after the pointer leaves",
+          "aspect": "motion",
+          "spec": {
+            "value": "1.5s",
+            "url": "https://m3.material.io/components/tooltips/specs",
+            "section": "Behavior",
+            "read": "2026-11-26"
+          },
+          "compose": null,
+          "material": {
+            "value": "0.1s",
+            "engines": null
+          },
+          "status": {
+            "spec": "drift",
+            "compose": "no-value"
+          },
+          "note": "The spec keeps it 1.5s; Compose dismisses it on exit.",
+          "issue": null
+        },
+        {
+          "id": "tooltip/gap",
+          "property": "Gap to the trigger",
+          "aspect": "spacing",
+          "spec": {
+            "value": "4dp",
+            "url": "https://m3.material.io/components/tooltips/specs",
+            "section": "Plain tooltip",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "4dp",
+            "file": "PlainTooltipTokens.kt",
+            "symbol": "ContainerTopSpace",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/PlainTooltipTokens.kt"
+          },
+          "material": {
+            "value": "8px",
+            "engines": null
+          },
+          "status": {
+            "spec": "drift",
+            "compose": "drift"
+          },
+          "note": "",
+          "issue": null
+        }
+      ]
+    },
+    {
+      "id": "bottom-sheet",
+      "name": "Bottom sheet",
+      "properties": [
+        {
+          "id": "bottom-sheet/top-clearance",
+          "property": "Top clearance at full height",
+          "aspect": "spacing",
+          "spec": {
+            "value": "56dp",
+            "url": "https://m3.material.io/components/bottom-sheets/specs",
+            "section": "Bottom sheet",
+            "read": "2026-11-26"
+          },
+          "compose": {
+            "value": "0dp",
+            "file": "SheetBottomTokens.kt",
+            "symbol": "TopClearance",
+            "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SheetBottomTokens.kt"
+          },
+          "material": {
+            "value": "0px",
+            "engines": null
+          },
+          "status": {
+            "spec": "drift",
+            "compose": "match"
+          },
+          "note": "The references disagree: the spec keeps 56dp (72dp on compact windows); Compose reaches the top.",
+          "issue": null
+        },
+        {
+          "id": "bottom-sheet/density",
+          "property": "Density",
+          "aspect": "density",
+          "spec": null,
+          "compose": null,
+          "material": {
+            "value": "—",
+            "engines": null
+          },
+          "status": {
+            "spec": "no-value",
+            "compose": "no-value"
+          },
+          "note": "Neither reference gives a density for the bottom sheet.",
+          "issue": null
+        }
+      ]
+    }
+  ]
+}

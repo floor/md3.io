@@ -22,10 +22,10 @@ describe('slider stage elements', () => {
     expect(attrs.max).toBe('100');
     expect(attrs['show-value']).toBe('');
     expect(attrs.orientation).toBeUndefined();
-    const plain = await (await get('/components/slider/')).text();
+    const plain = await (await get('/components/slider/playground/')).text();
     expect(plain).toContain('src="/preview/slider/"');
     expect(plain).not.toContain('stage=elements');
-    const switched = await (await get('/components/slider/?stage=elements')).text();
+    const switched = await (await get('/components/slider/playground/?stage=elements')).text();
     expect(switched).toContain('src="/preview/slider/?stage=elements"');
   });
 
@@ -68,7 +68,7 @@ const tier = ['button', 'icon-button', 'switch', 'fab', 'extended-fab', 'progres
 describe('tier 1 stage elements', () => {
   test('without the switch the iframe and the stage stay empty of elements', async () => {
     for (const slug of tier) {
-      const page = await (await get(`/components/${slug}/?scenario=save`)).text();
+      const page = await (await get(`/components/${slug}/playground/?scenario=save`)).text();
       expect(page).toContain(`src="/preview/${slug}/"`);
       expect(page).not.toContain('stage=elements');
       const preview = await (await get(`/preview/${slug}/`)).text();
@@ -78,8 +78,8 @@ describe('tier 1 stage elements', () => {
   });
 
   test('the switch points the iframe at the element stage, and a scenario is on that request', async () => {
-    const page = await (await get('/components/button/?stage=elements&scenario=save')).text();
-    expect(page).toContain('src="/preview/button/?stage=elements&scenario=save"');
+    const page = await (await get('/components/button/playground/?stage=elements&scenario=save')).text();
+    expect(page).toContain('src="/preview/button/?stage=elements&amp;scenario=save"');
     const preview = await (await get('/preview/button/?stage=elements&scenario=save')).text();
     expect(preview).toContain('<m-button');
     expect(preview).toContain('>Save<');

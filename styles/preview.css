@@ -1,6 +1,7 @@
 html, body { width: 100%; height: 100%; margin: 0; }
 html, body { background: var(--mtrl-sys-color-surface-container-low); }
-#stage { width: max-content; min-width: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 32px; }
+#stage { width: max-content; min-width: 100%; min-height: 100%; display: flex; align-items: flex-start; justify-content: flex-start; padding: 32px; }
+/* The owner, 2026-11-26: a component sits at the start (left) of the stage by default, at the top. */
 #stage > button { max-width: 100%; }
 #stage .mtrl-button__text { overflow-wrap: anywhere; }
 
@@ -27,14 +28,20 @@ html:is([data-component="switch"], [data-component="slider"], [data-component="t
 .mtrl-datepicker--docked { position: relative; inset: auto; width: 100%; max-width: 100%; max-height: calc(100dvh - 156px); }
 #stage > .mtrl-datepicker { min-width: 0; }
 @media (max-width: 400px) { #stage { padding: 20px; } }
+@media (width < 300px) {
+  html[data-component="datepicker"] #stage { padding-inline: 4px; }
+  .mtrl-datepicker__calendar { --mtrl-datepicker-grid-inset: 2px; max-width: calc(100vw - 8px); scrollbar-width: thin; }
+  .mtrl-datepicker__header { padding-inline: 2px; }
+  .mtrl-datepicker__month-selector { padding-inline: 2px; }
+}
 
 #stage > .mtrl-chips { width: fit-content; }
 
-html:is([data-component="navigation-rail"], [data-component="drawer"], [data-component="tabs"]) #stage { width: 100%; min-width: 0; height: 100%; }
+html:is([data-component="navigation-rail"], [data-component="navigation-drawer"], [data-component="tabs"]) #stage { width: 100%; min-width: 0; height: 100%; }
 html[data-component="navigation-bar"] #stage { width: 100%; min-width: 0; height: 100%; align-items: flex-end; padding: 0; }
 .navigation-demo--bar { align-items: flex-end; }
 .navigation-demo--bar .mtrl-navigation-bar { width: 100%; }
-html:is([data-component="navigation-rail"], [data-component="drawer"]) #stage { padding: 0; }
+html:is([data-component="navigation-rail"], [data-component="navigation-drawer"]) #stage { padding: 0; }
 .navigation-demo { position: relative; display: flex; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 .navigation-demo[data-position="end"] { justify-content: flex-end; }
 .navigation-trigger { position: absolute; right: 20px; bottom: 20px; }
@@ -58,13 +65,31 @@ html[data-component="carousel"] #stage { height: 100%; padding: 24px 0 16px; }
 #stage > .mtrl-carousel { width: min(100%, 560px); height: min(360px, 100%); flex-shrink: 0; }
 #stage > .mtrl-carousel--full-screen { width: auto; max-width: calc(100% - 32px); height: min(600px, 100%); aspect-ratio: 2 / 3; }
 .mtrl-dialog:not(.mtrl-dialog--fullscreen) { max-width: calc(100vw - 32px); max-height: calc(100dvh - 24px); }
+@media (width < 300px) {
+  .mtrl-dialog:not(.mtrl-dialog--fullscreen) { min-width: 0; overflow: auto; }
+  .mtrl-dialog :is(.mtrl-dialog__header, .mtrl-dialog__content, .mtrl-dialog__footer) { padding-inline: 16px; }
+  .mtrl-dialog__footer { flex-wrap: wrap; }
+}
 .mtrl-side-sheet__container { max-width: min(400px, 100vw) !important; }
 
 html:is([data-component="badge"], [data-component="progress"], [data-component="loading-indicator"], [data-component="snackbar"], [data-component="tooltip"]) #stage { width: 100%; min-width: 0; }
 #stage > .mtrl-progress--linear { width: min(100%, 360px); }
 
-/* Top and bottom app bars: pinned to the preview's top or bottom edge. */
-html:is([data-component="top-app-bar"], [data-component="bottom-app-bar"]) #stage { display: block; width: 100%; padding: 0; }
-#stage > :is(.mtrl-top-app-bar, .mtrl-bottom-app-bar) { position: fixed; left: 0; right: 0; width: auto; }
+/* The app bar: pinned to the preview's top edge. */
+html[data-component="app-bar"] #stage { display: block; width: 100%; padding: 0; }
+#stage > .mtrl-top-app-bar { position: fixed; left: 0; right: 0; width: auto; }
 #stage > .mtrl-top-app-bar { top: 0; bottom: auto; }
-#stage > .mtrl-bottom-app-bar { top: auto; bottom: 0; }
+
+html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-component="expansion-panel"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
+  width: 100%;
+  min-width: 0;
+}
+#stage > :is(.mtrl-autocomplete, .mtrl-expansion-panel, .mtrl-form, .mtrl-stepper) {
+  width: min(100%, 460px);
+  min-width: 0;
+}
+#stage > .mtrl-skeleton--text { width: min(100%, 320px); }
+
+/* Layout components fill a bounded block instead of measuring a narrow child. */
+html[data-preview-layout="fill"] #stage { width: 100%; min-width: 0; }
+html[data-preview-layout="fill"] #stage > * { width: min(100%, 880px); min-width: 0; flex-shrink: 0; }

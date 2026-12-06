@@ -1,0 +1,68 @@
+{
+  "component": "badge",
+  "figure": {
+    "label": "keyboard",
+    "name": "badge's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        { "id": "count", "label": "3" },
+        { "id": "dot", "variant": "small", "label": "8" },
+        { "id": "word", "variant": "small", "label": "New" },
+        { "id": "over", "label": "1200", "max": 999 },
+        { "id": "text", "label": "Sale" },
+        { "id": "zero", "label": "0" }
+      ]
+    }
+  },
+  "parts": {
+    "count": { "role": "status", "name": "" },
+    "dot": { "role": "status", "name": "New notification" },
+    "word": { "role": "status", "name": "New" }
+  },
+  "keyboard": {
+    "text": "A badge has no keys. Tab skips it.",
+    "rows": []
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A large badge is a status with no name: its label is the text. Above `max`, that text is shortened. A small badge is a status named New notification when its label is a number, or named by its label when that label is not a number. A label of 0 is not in the tree.",
+    "rows": [
+      { "part": "Large badge", "role": "status", "name": "None. Its label is the text", "state": "" },
+      { "part": "Small badge", "role": "status", "name": "New notification, or its label when that is not a number", "state": "" }
+    ],
+    "trees": [
+      { "name": "tree", "root": "count", "tree": "- status: \"3\"" },
+      { "name": "small tree", "root": "dot", "tree": "- status \"New notification\"" },
+      { "name": "word tree", "root": "word", "tree": "- status \"New\"" }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 6.4,
+      "part": "count",
+      "variants": [
+        { "name": "error", "attributes": { "color": "error" } },
+        { "name": "primary", "attributes": { "color": "primary" } },
+        { "name": "secondary", "attributes": { "color": "secondary" } },
+        { "name": "tertiary", "attributes": { "color": "tertiary" } },
+        { "name": "success", "attributes": { "color": "success" } },
+        { "name": "warning", "attributes": { "color": "warning" } },
+        { "name": "info", "attributes": { "color": "info" } }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the label has at least 6.4:1 in every variant.",
+      "**Text size:** the label is 11px and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it."
+    ]
+  },
+  "app": {
+    "text": "Put the badge on the control it describes.",
+    "example": "badge:\n  label: 3",
+    "points": [
+      "A large badge has no name. Its label is the text, shortened above `max`.",
+      "A small badge whose label is a number is named New notification. A word is its name.",
+      "A label of 0 is not in the tree.",
+      "Tab skips the badge. The control it is on takes the keys."
+    ]
+  }
+}

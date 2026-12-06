@@ -4,6 +4,7 @@
 //   foundation (state, UI from config/layout.ts) → the theme and what paints it →
 //   wiring (UI → handlers; state → UI) → setup.
 // The editor and builder will be more features and layout entries in this pipe.
+import { THEME_COLORS, resolveTheme } from '../../shared/theme-choice';
 import { pipe } from 'material/core/compose';
 import { withState, withUI } from './core/foundation';
 import { layout } from './config/layout';
@@ -32,7 +33,7 @@ export const createThemeApp = (options: ThemeAppOptions) => {
     // Foundation. Theme and mode persist through the Styles store (withThemeSource).
     withState({ theme: null, mode: null, variant: null, contrast: null }),
     // mtrl's variant themes are variants of baseline here, not themes of the select.
-    withUI(layout({ ...options, themes: options.themes.filter(theme => !isVariantTheme(theme.name)), selected: isVariantTheme(options.selected) ? 'baseline' : options.selected }), options.container),
+    withUI(layout({ ...options, themes: options.themes.filter(theme => !isVariantTheme(theme.name)).map(theme => ({ ...theme, label: THEME_COLORS.find(c => c.id === resolveTheme(theme.name).color)?.label ?? theme.label })), selected: resolveTheme({ color: resolveTheme(options.selected).color, style: 'baseline' }).theme }), options.container),
     // The theme, and what paints it
     withThemeSource(options),
     withVariant(),
