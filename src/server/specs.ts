@@ -168,20 +168,23 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
 // A component's cards (the owner, 2026-12-06): Material Design 3 is the reference; material and Compose Material 3 are
 // two of its implementations, each card with its version and its matches.
 const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null) => {
-  const card = (title: string, lines: string, progress = '') => m('card', { variant: 'filled', class: 'matrix-card' },
-    `<div class="matrix-card__body"><div class="matrix-card__text"><p class="matrix-card__browser">${title}</p>${lines}</div>${progress}</div>`);
-  const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 64, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
+  // One layout for the three (the owner, 2026-12-06): its name, with the share ring beside it; the figure and what it
+  // counts; then the facts, one per line, along the card's foot.
+  const card = (title: string, figure: string, caption: string, meta: string[], progress = '') => m('card', { variant: 'filled', class: 'matrix-card matrix-card--impl' },
+    `<div class="matrix-card__body"><div class="matrix-card__head"><p class="matrix-card__browser">${title}</p>${progress}</div>`
+    + `<div class="matrix-card__figure">${figure}</div><div class="matrix-card__caption">${caption}</div>`
+    + `<ul class="matrix-card__meta">${meta.map(line => `<li>${line}</li>`).join('')}</ul></div>`);
+  const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 56, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
   const score = (ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return { ...t, measured, percent: measured ? Math.round((t.match / measured) * 100) : 100 }; };
   const spec = score('spec'), compose = score('compose');
   const withValue = rows.length - spec.noValue;
+  const drift = (n: number) => `${n} drift`;
   return `<div class="matrix-summary">`
-    + card('Material Design 3', `<p class="matrix-card__score"><strong>The reference</strong></p>`
-      + `<p class="matrix-card__rest">${withValue} of ${rows.length} properties with a value · <a class="text-link" href="${escape(matrix.references.spec.url)}">guidelines</a> read ${date(matrix.references.spec.read)}</p>`)
-    + card(`material ${escape(matrix.material)}`, `<p class="matrix-card__score"><strong>${spec.match} of ${spec.measured}</strong> match</p>`
-      + `<p class="matrix-card__rest">${spec.drift} drift · measured ${date(matrix.measured)}</p>`,
+    + card('Material Design 3', String(withValue), 'tokens', [`<a class="text-link" href="${escape(matrix.references.spec.url)}">Guidelines</a> read ${date(matrix.references.spec.read)}`])
+    + card(`material ${escape(matrix.material)}`, `${spec.match} <span>of ${spec.measured}</span>`, 'tokens match', [drift(spec.drift), `Measured ${date(matrix.measured)}`],
       meter(spec.percent, 'material against Material Design 3'))
-    + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `<p class="matrix-card__score"><strong>${compose.match} of ${compose.measured}</strong> match material</p>`
-      + `<p class="matrix-card__rest">${compose.drift} drift · ${compose.noValue} with no value${count && count.coveragePercent !== null ? ` · ${count.measured} of ${count.measured + count.unmeasured} tokens measured` : ''} · <a class="text-link" href="${escape(matrix.references.compose.url)}">released ${date(matrix.references.compose.date)}</a></p>`,
+    + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `${compose.match} <span>of ${compose.measured}</span>`, 'tokens match material',
+      [`${drift(compose.drift)} · ${compose.noValue} with no value`, ...(count && count.coveragePercent !== null ? [`${count.measured} of ${count.measured + count.unmeasured} of its tokens measured`] : []), `<a class="text-link" href="${escape(matrix.references.compose.url)}">Released ${date(matrix.references.compose.date)}</a>`],
       meter(compose.percent, 'material against Compose Material 3'))
     + `</div>`;
 };
@@ -261,10 +264,10 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     + `</div></div></div>`;
   const toolbar = (title: string, badge: string) => `<div class="matrix-toolbar">`
     + `<div class="matrix-toolbar__title"><h2 id="${escape(component.id)}-title">${title}</h2>${badge}</div>`
-    + m('search', { placeholder: 'Search properties', 'aria-label': 'Search properties', 'no-expand-on-focus': true, class: 'matrix-search' })
+    + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'matrix-search' })
     + m('icon-button', { icon: symbols.filterList, 'aria-label': 'Filters', toggle: true, selected: true, 'aria-expanded': 'true', 'aria-controls': 'matrix-filters', class: 'matrix-filters-toggle' })
     + `</div>`;
-  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span><span></span></div>`;
+  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Token</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span><span></span></div>`;
 
   const extra = id === 'toolbar' ? matrix.components.find(c => c.id === 'bottom-app-bar') : undefined;
   const sections = [component, ...(extra ? [{ ...extra, name: 'Bottom app bar (deprecated)' }] : [])].map((component, index) => {
@@ -272,12 +275,12 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     const badge = `<span class="matrix-badge${drifts ? ' matrix-badge--drift' : ''}">${drifts ? `${drifts} drift` : 'All match'}</span>`;
     return `<section class="matrix-section" id="${escape(component.id)}" aria-labelledby="${escape(component.id)}-title">`
       + (index ? `<div class="matrix-section__head"><h2 id="${escape(component.id)}-title">${escape(component.name)}</h2>${badge}</div>`
-        : `<div class="matrix-header" role="search">${toolbar('Properties', badge)}${filters}</div>` + header)
+        : `<div class="matrix-header" role="search">${toolbar('Tokens', badge)}${filters}</div>` + header)
       + `<ul class="matrix-rows">${component.properties.map(row => rowHtml(row, matrix)).join('')}</ul>`
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
 
-  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
+  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
     html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id))}${caution(matrix)}<div class="matrix-panel">${sections}</div></div>`, ['m-progress']) };
