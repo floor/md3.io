@@ -57,6 +57,7 @@ import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
 import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
+import { createFabScene } from './fab-scene';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
 import { componentIcons, components, initialComponentState, isComponent, normalizeComponentState, type ComponentState } from '../shared/components';
@@ -588,12 +589,7 @@ function create(state: ComponentState) {
       button.on('select', event => message(event.item && 'text' in event.item ? `Selected: ${event.item.text}` : 'Menu option selected'));
       return button;
     }
-    case 'fab': {
-      const button = createFab(components.fab.config(state));
-      if (state.lowered) button.lower();
-      button.on('click', clicked);
-      return button;
-    }
+    case 'fab': return createFabScene(state, clicked);
     case 'fab-menu': {
       const control = createFabMenu(components['fab-menu'].config(state));
       // An open the page performs at load is not a visitor's event. Same idea as

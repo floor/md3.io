@@ -47,6 +47,8 @@ export const fabComponent = {
   description: 'Give your primary action a place to stand out. Explore color, size, and floating positions.',
   summary: 'A floating action with a clear purpose.',
   styles: ['fab'],
+  // The named scenarios float the live button over a card.
+  previewStyles: ['card', 'list'],
   scenarios: fabScenarios,
   controls: [
     ...section('Appearance', [toneControl, choose('size', 'Size', ['default', 'medium', 'large'], 'default', 'select'),
