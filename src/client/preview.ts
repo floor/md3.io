@@ -36,7 +36,7 @@ import createRadios from 'material/components/radios';
 import createSlider from 'material/components/slider';
 import { createTextFieldScene } from './text-field-scene';
 import createSelect from 'material/components/select';
-import createSearch from 'material/components/search';
+import { createSearchScene } from './search-scene';
 import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
 import { createChips, type ChipComponent } from 'material/components/chips';
@@ -420,16 +420,7 @@ function create(state: ComponentState) {
       control.on('change', () => { sync({ value: control.getValue() || '' }); message(`Selected: ${control.getText()}`); });
       return control;
     }
-    case 'search': {
-      const control = createSearch(components.search.config(state));
-      control.on('input', () => sync({ value: control.getValue() }));
-      control.on('clear', () => { sync({ value: '' }); message('Search cleared'); });
-      control.on('expand', () => { sync({ initialState: 'view' }); message('Search expanded'); });
-      control.on('collapse', () => { sync({ initialState: 'bar' }); message('Search collapsed'); });
-      control.on('suggestionSelect', () => { sync({ value: control.getValue() }); message(`Selected: ${control.getValue()}`); });
-      control.on('submit', () => message(`Search: ${control.getValue()}`));
-      return control;
-    }
+    case 'search': return createSearchScene(state, sync, message);
     case 'datepicker': {
       const control = createDatePicker(components.datepicker.config(state));
       control.on('change', () => {

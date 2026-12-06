@@ -91,4 +91,6 @@ html:is([data-component="text-field"], [data-component="search"]) #stage { width
 .input-scene__field { padding: 6px 16px 12px; }
 .input-scene__field > * { width: 100%; max-width: none; }
 .input-scene__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px 14px; }
-.input-scene .mtrl-list-item[hidden] { display: none; }
+.input-scene [role="listitem"][hidden], .input-scene li[hidden] { display: none; }
+.input-scene__search { padding: 12px 12px 10px; }
+.input-scene__search .mtrl-search { width: 100%; min-width: 0; --mtrl-search-min-width: 0px; }
