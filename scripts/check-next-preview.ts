@@ -61,11 +61,16 @@ let startup = '';
 let readyResolve!: (origin: string) => void, readyReject!: (error: Error) => void;
 const ready = new Promise<string>((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
 const drain = (async () => {
-  for await (const chunk of child.stdout) {
-    startup += new TextDecoder().decode(chunk);
-    const match = /md3\.io ready at (http:\/\/[^\s]+)/.exec(startup);
-    if (match) readyResolve(new URL(match[1]!).origin);
-  }
+  const reader = child.stdout.getReader();
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      startup += new TextDecoder().decode(value);
+      const match = /md3\.io ready at (http:\/\/[^\s]+)/.exec(startup);
+      if (match) readyResolve(new URL(match[1]!).origin);
+    }
+  } finally { reader.releaseLock(); }
 })();
 const stderr = new Response(child.stderr).text();
 void child.exited.then(code => readyReject(new Error(`preview stopped (${code}): ${startup}`)));
