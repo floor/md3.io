@@ -261,8 +261,7 @@
 .token-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 14px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); list-style: none; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
 .token-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
 /* An implementation's colour: M3's swatch, smaller, its dot beside it. */
-.token-impl--colour .token-swatch { flex: 1 1 auto; min-height: 40px; border-radius: 10px; }
-.token-impl--colour .token-swatch span { padding: 1px 6px; font-size: 11px; line-height: 16px; }
+.token-impl--colour .token-swatch { flex: 1 1 auto; }
 .token-empty { margin: 0; padding: 24px; text-align: center; color: var(--text-muted); }
 .token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .token-colhead > span:not(:first-child) { text-align: center; }
@@ -283,9 +282,9 @@
 .token-row__key { font: 400 12px/16px var(--font-mono, monospace); color: var(--text-muted); overflow-wrap: anywhere; }
 .token-value { display: grid; place-items: center; min-height: 56px; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 12px; font: 400 14px/20px var(--font-sans); text-align: center; overflow-wrap: anywhere; padding: 4px 8px; }
 .token-value--colour { padding: 0; border: 0; }
-.token-swatch { display: grid; place-items: center; width: 100%; min-height: 56px; border-radius: 12px; background: var(--swatch); border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); box-sizing: border-box; }
+.token-swatch { display: grid; place-items: center; width: 100%; min-height: 40px; border-radius: 10px; background: var(--swatch); border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); box-sizing: border-box; }
 /* The role's name in the colour M3 pairs with it, on the swatch itself. */
-.token-swatch span { padding: 2px 8px; font: 500 13px/18px var(--font-sans); color: var(--swatch-on, var(--mtrl-sys-color-on-surface)); }
+.token-swatch span { padding: 1px 6px; font: 500 11px/16px var(--font-sans); color: var(--swatch-on, var(--mtrl-sys-color-on-surface)); }
 .token-role-only { display: grid; place-items: center; gap: 2px; min-height: 40px; padding: 4px 8px; border: 1px dashed var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 10px; font: 500 12px/16px var(--font-sans); color: var(--mtrl-sys-color-on-surface); text-align: center; }
 .token-role-only__note { font-weight: 400; color: var(--text-muted); }
 .token-value--colour .token-role-only { min-height: 56px; }
