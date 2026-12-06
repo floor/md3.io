@@ -61,8 +61,9 @@ import createIconButton from 'material/components/icon-button';
 import { createIconButtonScene } from './icon-button-scene';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
-import createSegmentedButton from 'material/components/segmented-button';
+import { createSegmentedScene } from './segmented-scene';
 import createFab from 'material/components/fab';
+import { createFabScene } from './fab-scene';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
 import { createExtendedFabScene } from './extended-fab-scene';
@@ -964,11 +965,7 @@ function create(state: ComponentState) {
       element.append(card);
       return { element, destroy: () => { order?.destroy(); group.destroy(); } };
     }
-    case 'segmented-button': {
-      const segmented = createSegmentedButton(components['segmented-button'].config(state));
-      segmented.on('change', event => message(event.value.length ? `Selected: ${event.selected.map(segment => segment.element.textContent?.trim() || segment.value).join(', ')}` : 'Selection cleared'));
-      return segmented;
-    }
+    case 'segmented-button': return createSegmentedScene(state, message);
     case 'split-button': {
       const button = createSplitButton(components['split-button'].config(state));
       button.on('click', clicked);
@@ -1088,12 +1085,7 @@ function create(state: ComponentState) {
       card.append(controls);
       return { element, destroy: () => { playback?.cancel(); action?.destroy(); button.destroy(); } };
     }
-    case 'fab': {
-      const button = createFab(components.fab.config(state));
-      if (state.lowered) button.lower();
-      button.on('click', clicked);
-      return button;
-    }
+    case 'fab': return createFabScene(state, clicked);
     case 'fab-menu': {
       const control = createFabMenu(components['fab-menu'].config(state));
       // An open the page performs at load is not a visitor's event. Same idea as

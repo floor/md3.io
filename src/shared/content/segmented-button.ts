@@ -39,6 +39,8 @@ export const segmentedButtonComponent = {
   description: 'Two to five options side by side: choose one, or several.',
   summary: 'Two to five options, one or several chosen.',
   styles: ['segmented-button'],
+  // The named scenarios place the live control on a card.
+  previewStyles: ['card', 'list'],
   scenarios: segmentedButtonScenarios,
   controls: [
     ...section('Appearance', [choose('selection', 'Selection', ['single', 'multi'], 'single'), choose('density', 'Density', ['default', 'comfortable', 'compact'], 'default')]),

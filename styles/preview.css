@@ -34,6 +34,10 @@ html:is([data-component="navigation-rail"], [data-component="navigation-drawer"]
 #stage > .mtrl-tabs { width: min(100%, 560px); min-width: 0; }
 
 html:is([data-component="card"], [data-component="list"], [data-component="carousel"], [data-component="divider"], [data-component="dialog"], [data-component="bottom-sheet"], [data-component="side-sheet"]) #stage { width: 100%; min-width: 0; }
+html[data-component="segmented-button"] #stage { width: 100%; min-width: 0; }
+@media (max-width: 400px) {
+  html[data-component="segmented-button"] #stage { padding-inline: 8px; }
+}
 #stage > .mtrl-card { width: min(100%, 340px); flex-shrink: 0; }
 #stage > .mtrl-list { width: min(100%, 560px); height: auto; min-height: 0; max-height: calc(100dvh - 64px); flex-shrink: 0; }
 html[data-component="carousel"] #stage { height: 100%; padding: 24px 0 16px; }
