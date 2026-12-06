@@ -1,6 +1,7 @@
 import { elementStage, type ElementStageSlug } from '../src/shared/stage-elements';
 
-/** Screenshots disable CSS animations: no changed pixels are allowed. */
+/** Ignore at most 1% color distance from rasterization; no pixels may differ beyond it. */
+export const STAGE_COLOR_FUZZ_PERCENT = 1;
 export const MAX_STAGE_PIXEL_DIFFERENCE = 0;
 
 export function requestedStageElements(requested: string | undefined): ElementStageSlug[] {

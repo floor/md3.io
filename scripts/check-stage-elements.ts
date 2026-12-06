@@ -7,10 +7,10 @@ import { chromium, type Page } from 'playwright';
 import { handleRequest } from '../server';
 import { components } from '../src/shared/components';
 import { elementStage, type ElementStageSlug } from '../src/shared/stage-elements';
-import { MAX_STAGE_PIXEL_DIFFERENCE, requestedStageElements, stageVisualProblems, checkStageScenario } from './stage-element-checks';
+import { MAX_STAGE_PIXEL_DIFFERENCE, STAGE_COLOR_FUZZ_PERCENT, requestedStageElements, stageVisualProblems, checkStageScenario } from './stage-element-checks';
 
 const slugs = requestedStageElements(process.env.STAGE_ELEMENTS);
-console.log(`Stage pixel tolerance: ${MAX_STAGE_PIXEL_DIFFERENCE}; adopted pages must have zero replacements.`);
+console.log(`Stage pixel tolerance: ${MAX_STAGE_PIXEL_DIFFERENCE} beyond ${STAGE_COLOR_FUZZ_PERCENT}% color distance; adopted pages must have zero replacements.`);
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const browser = await chromium.launch({ headless: true });
@@ -21,7 +21,7 @@ let failed = 0;
 const fail = (message: string) => { failed++; lines.push(`FAIL ${message}`); console.error(message); };
 
 async function differ(a: string, b: string): Promise<number> {
-  const proc = Bun.spawn(['magick', 'compare', '-metric', 'AE', a, b, 'null:'], { stderr: 'pipe', stdout: 'ignore' });
+  const proc = Bun.spawn(['magick', 'compare', '-fuzz', `${STAGE_COLOR_FUZZ_PERCENT}%`, '-metric', 'AE', a, b, 'null:'], { stderr: 'pipe', stdout: 'ignore' });
   const err = await new Response(proc.stderr).text();
   const code = await proc.exited;
   const count = Number(err.trim().split(/\s+/)[0]);
@@ -59,6 +59,9 @@ try {
     const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
     await context.addInitScript(appearance => {
       localStorage.setItem('md3-preview-appearance', appearance);
+      // This canvas animates with performance.now/RAF, beyond screenshot's CSS
+      // animation control. Compare the same initial morph frame in both APIs.
+      if (location.pathname === '/preview/loading-indicator/') Object.defineProperty(performance, 'now', { value: () => 0 });
     }, JSON.stringify({ theme: 'baseline', mode }));
     const factory = await context.newPage();
     const element = await context.newPage();
