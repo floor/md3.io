@@ -1,3 +1,4 @@
+export {};
 // Separate processes reset material's SSR ID counters. Identical clock/random
 // inputs make its generated menu IDs identical without ignoring any HTML bytes.
 Date.now = () => Date.parse('2026-12-06T00:00:00Z');
