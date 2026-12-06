@@ -57,7 +57,9 @@ import 'material/elements/css/text-field';
 import { defineTextField } from 'material/elements';
 import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
+import { createButtonScene } from './button-scene';
 import createIconButton from 'material/components/icon-button';
+import { createIconButtonScene } from './icon-button-scene';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
 import createSegmentedButton from 'material/components/segmented-button';
@@ -698,27 +700,16 @@ function create(state: ComponentState) {
       host.append(parentBox.element, list);
       return { element: host, destroy: () => { parentBox.destroy(); children.forEach(child => child.destroy()); } };
     }
-    case 'button': {
-      const button = createButton(components.button.config(state));
-      button.on('click', clicked);
-      // The same path as the icon button: a toggle's change writes the Selected control.
-      button.on('change', ({ selected }) => {
-        if (current) current.selected = selected;
-        post({ type: 'md3:selected', selected });
-        message(selected ? 'Button selected' : 'Button deselected');
-      });
-      return button;
-    }
-    case 'icon-button': {
-      const button = createIconButton(components['icon-button'].config(state));
-      button.on('click', clicked);
-      button.on('change', ({ selected }) => {
-        if (current) current.selected = selected;
-        post({ type: 'md3:selected', selected });
-        message(selected ? 'Icon button selected' : 'Icon button deselected');
-      });
-      return button;
-    }
+    case 'button': return createButtonScene(state, clicked, selected => {
+      if (current) current.selected = selected;
+      post({ type: 'md3:selected', selected });
+      message(selected ? 'Button selected' : 'Button deselected');
+    }, message);
+    case 'icon-button': return createIconButtonScene(state, clicked, selected => {
+      if (current) current.selected = selected;
+      post({ type: 'md3:selected', selected });
+      message(selected ? 'Icon button selected' : 'Icon button deselected');
+    }, message);
     case 'button-group': {
       const group = createButtonGroup(components['button-group'].config(state));
       group.on('click', event => message(`${event.button.element.getAttribute('aria-label') || 'Action'} clicked`));

@@ -55,6 +55,8 @@ export const iconButtonComponent = {
   description: 'A compact action with room for expression. Try its shape, width, and toggle state.',
   summary: 'Compact actions, with a shape for every state.',
   styles: ['icon-button'],
+  // The named scenarios place the live button on a card.
+  previewStyles: ['card'],
   scenarios: iconButtonScenarios,
   controls: [
     ...section('Appearance', [choose('variant', 'Variant', ['standard', 'filled', 'tonal', 'outlined'], 'standard', 'select'), size, square,
