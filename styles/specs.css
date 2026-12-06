@@ -265,7 +265,8 @@
 .token-empty { margin: 0; padding: 24px; text-align: center; color: var(--text-muted); }
 .token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .token-colhead > span:not(:first-child) { text-align: center; }
-.token-set-body[hidden], .token-group[hidden], .token-row[hidden] { display: none; }
+/* Above .token-table .token-row's display: grid, or a filtered row stays drawn. */
+.token-set-body[hidden], .token-group[hidden], .token-table .token-row[hidden], .token-table .token-kind[hidden] { display: none; }
 .token-group { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .token-group summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px 0 24px; cursor: pointer; list-style: none; font: 500 16px/24px var(--font-sans); }
 .token-group summary::-webkit-details-marker { display: none; }

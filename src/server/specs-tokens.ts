@@ -157,7 +157,7 @@ const pairOf = (name: string): string => {
 };
 const swatch = (role: { name: string; light?: string }, label = role.name) => NOT_MATERIAL.has(role.name)
   ? `<span class="token-role-only"><span>${escape(role.name)}</span><span class="token-role-only__note">not yet a material role</span></span>`
-  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''});--swatch-on:var(--${PREFIX}-sys-color-${pairOf(role.name)}, var(--${PREFIX}-sys-color-on-surface))"><span>${escape(label)}</span></span>`;
+  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''});--swatch-on:var(--${PREFIX}-sys-color-${escape(pairOf(role.name))}, var(--${PREFIX}-sys-color-on-surface))"><span>${escape(label)}</span></span>`;
 
 /** M3's value, drawn, with its full value on it (the owner, 2026-12-06: the full value in the swatch, no tooltip):
  *  a colour swatch named by its full role, a corner, a raised tile or "Aa" over the value, or the value as text. */
@@ -217,7 +217,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   const sets = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b));
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)}`))).join('');
   const count = tokens.filter(measured).length;
-  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${title}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
+  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${escape(title)}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
     // Only the tokens material measures: its coverage at a glance (the owner, 2026-12-06).
     + m('button', { variant: 'outlined', toggle: true, icon: symbols.straighten, class: 'token-measured', 'aria-label': `Only the tokens material measures (${count})`, title: `Only the tokens material measures (${count})` }, String(count))
     + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
@@ -238,7 +238,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   }).join('');
   // material's measurements with no M3 token, after the sets: their own short folder.
   const extra = unmapped.length ? `<details class="token-group token-unmapped"><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">Measured by material, with no M3 token</span><span class="token-group__count">${unmapped.length}</span>${symbols.expandMore}</summary>`
-    + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped"><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
+    + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped" data-text="${escape(`${row.property} ${row.row}`.toLowerCase())}" data-measured><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
   return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}`
     // The dots' legend, after the list.
     + `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul></div>`;
