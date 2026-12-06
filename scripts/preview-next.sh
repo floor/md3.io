@@ -96,29 +96,23 @@ pm2() {
   guard_daemon
   "$bun" --bun "$pm2_cli" "$@"
 }
-require_running_app() {
-  local app_pids app_pid
-  app_pids=$(pm2 pid md3.io-next) || fail 'cannot query md3.io-next in the systemd-owned PM2 daemon.'
-  [[ -n "$app_pids" ]] || fail 'md3.io-next is not a known running PM2 process; report it, do not start it.'
-  while IFS= read -r app_pid; do
-    [[ "$app_pid" =~ ^[1-9][0-9]*$ ]] || fail 'md3.io-next is not a known running PM2 process; report it, do not start it.'
-  done <<<"$app_pids"
+require_known_app() {
+  local known
+  known=$(pm2 jlist | "$bun" -e 'const apps=JSON.parse(await Bun.stdin.text());process.stdout.write(apps.some(app=>app.name==="md3.io-next")?"yes":"no")') || fail 'cannot query the managed preview app.'
+  [[ $known = yes ]] || fail 'md3.io-next is not a known managed app; never create it here.'
 }
 
 [[ -x "$bun" ]] || fail "Bun runtime is not executable: $bun"
 [[ -f "$pm2_cli" && -x "$pm2_cli" ]] || fail "PM2 executable is missing: $pm2_cli"
 guard_daemon
 expected_daemon_pid=$daemon_pid
-require_running_app
+require_known_app
 
 
 # A rollback may need to reload the existing app after the candidate has exited.
 # Require that exact managed app to exist; never create a new app or daemon.
 preview_reload_restored() {
-  local known
-  guard_daemon
-  known=$(pm2 jlist | "$bun" -e 'const apps=JSON.parse(await Bun.stdin.text());process.stdout.write(apps.some(app=>app.name==="md3.io-next")?"yes":"no")') || return 1
-  [[ $known = yes ]] || return 1
+  require_known_app
   pm2 reload md3.io-next > /dev/null || return 1
   guard_daemon
 }
@@ -128,11 +122,12 @@ previous_short=$(git rev-parse --short HEAD)
 [[ -d node_modules && ! -L node_modules && -d dist && ! -L dist && ! -L node_modules/material ]] || fail 'a regular last-good dependency and build tree is required.'
 previous_material=$("$bun" -e 'process.stdout.write(JSON.parse(await Bun.file("node_modules/material/package.json").text()).version)')
 previous_marker="<meta name=\"md3-preview\" content=\"material $previous_material; next $previous_short\">"
-previous_page=$(curl -fsS --max-time 5 http://127.0.0.1:4301/) || fail 'last-good preview is not healthy before update.'
-# First marker rollout can restore an older, banner-only build: verify HTTP 200
-# there without interpreting presentation text. Later recoveries verify identity.
-if ! grep -Fq 'name="md3-preview"' <<<"$previous_page"; then previous_marker=; fi
-preview_health http://127.0.0.1:4301/ "$previous_marker" 1 || fail 'live preview does not match the previous checkout.'
+# A down preview can heal from a fixed candidate. Its on-disk snapshot is still
+# preserved; the new candidate must pass the same probe before any promotion.
+if ! grep -Fq 'name="md3-preview"' src/server/next-preview.ts; then previous_marker=; fi
+if ! preview_health http://127.0.0.1:4301/ "$previous_marker" 1; then
+  echo "PREVIEW PRECHECK: current service is down or unhealthy; trying probed candidate next_sha=$next_sha material=$version" >&2
+fi
 changed=$(git diff --name-only)
 while IFS= read -r name; do
   case "$name" in ''|package.json|bun.lock) ;; *) fail "unexpected tracked edit: $name" ;; esac
@@ -152,7 +147,7 @@ finish_preview() {
   if [[ $result != 0 && $complete != 1 ]]; then
     if preview_recover_failure "$result" "$phase" "$built_sha" "$version" "$dir" "$backup" "$previous_commit" "$previous_marker" "$promoted"; then recovered=1; fi
   fi
-  if [[ -n "$stage" && ( $complete = 1 || $recovered = 1 ) ]]; then
+  if [[ -n "$stage" && ( $complete = 1 || $recovered = 1 || $promoted = 0 ) ]]; then
     git -C "$dir" worktree remove --force "$stage" || echo "Candidate cleanup failed; inspect $stage" >&2
   fi
   exit "$result"
@@ -200,7 +195,7 @@ cp "$stage/package.json" "$stage/bun.lock" "$dir/"
 mv "$stage/node_modules" "$dir/node_modules"
 mv "$stage/dist" "$dir/dist"
 phase=reload
-require_running_app
+require_known_app
 pm2 reload md3.io-next > /dev/null
 guard_daemon
 phase=live-health

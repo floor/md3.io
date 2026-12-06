@@ -73,3 +73,30 @@ test('unpromoted candidate failure leaves the last-good service running and logs
     for (const text of ['stage=candidate-build', `next_sha=${attempted}`, 'material=3.18.0-next.99', 'candidate was never promoted', 'still answers 200']) expect(error).toContain(text);
   } finally { f.server.stop(true); }
 });
+
+test('undo continues when the running preview has no identity marker', async () => {
+  const source = readFileSync('ops/next-preview-root-undo.sh', 'utf8');
+  const block = source.slice(source.indexOf('preview_page='), source.indexOf('rm -- "$link"'));
+  expect(block).not.toContain('stop ');
+  const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response('unexpected service, no marker') });
+  try {
+    const child = Bun.spawn(['bash', '-c', 'set -euo pipefail\n' + block.replace('http://127.0.0.1:4301/', server.url.href) + '\necho undo-continues'], { stdout: 'pipe', stderr: 'pipe' });
+    const [code, out, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+    expect(code).toBe(0); expect(out).toContain('undo-continues'); expect(error).toContain('disabling its public route anyway');
+  } finally { server.stop(true); }
+});
+
+test('an unhealthy live service does not block probing a repair candidate', async () => {
+  const source = readFileSync('scripts/preview-next.sh', 'utf8');
+  const start = source.indexOf('if ! grep -Fq \'name="md3-preview"\'');
+  const block = source.slice(start, source.indexOf('changed=$(git diff', start));
+  const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response('crashed preview', { status: 503 }) });
+  try {
+    const child = Bun.spawn(['bash', '-c', 'set -euo pipefail\nsource "$1"\nprevious_marker=expected\nnext_sha=bbbbbbbb\nversion=3.18.0-next.1\n' + block.replace('http://127.0.0.1:4301/', server.url.href) + '\necho candidate-probe-next', 'fixture', helper], { stdout: 'pipe', stderr: 'pipe' });
+    const [code, out, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+    expect(code).toBe(0); expect(out).toContain('candidate-probe-next');
+    expect(error).toContain('down or unhealthy'); expect(error).toContain('next_sha=bbbbbbbb material=3.18.0-next.1');
+    expect(source.indexOf('phase=candidate-health')).toBeLessThan(source.indexOf('promoted=1'));
+    expect(source).not.toContain('require_running_app');
+  } finally { server.stop(true); }
+});

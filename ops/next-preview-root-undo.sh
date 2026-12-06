@@ -12,11 +12,11 @@ stop() { echo "Stopped: $*" >&2; exit 1; }
 [[ $EUID -eq 0 ]] || stop 'run it with sudo.'
 if [[ ! -e $link && ! -L $link ]]; then echo 'No preview link; nothing to undo.'; exit 0; fi
 [[ -L $link && $(readlink "$link") = "$site" ]] || stop 'unexpected preview link; nothing removed.'
-# If a preview is still running, require its stable identity before disabling it.
-preview_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:4301/ || true)
-if [[ $preview_code = 200 ]]; then
-  preview_body=$(curl -fsS --max-time 5 http://127.0.0.1:4301/) || stop 'cannot verify preview identity.'
-  grep -Fq '<meta name="md3-preview" content="material ' <<<"$preview_body" || stop 'unexpected service on the preview port; nothing disabled.'
+# Identity is informational during undo: an unhealthy or unexpected service
+# is a reason to take the public route away, never a reason to keep it enabled.
+preview_page=$(curl -fsS --max-time 5 http://127.0.0.1:4301/ || true)
+if ! grep -Fq '<meta name="md3-preview" content="material ' <<<"$preview_page"; then
+  echo 'Warning: preview identity unavailable; disabling its public route anyway.' >&2
 fi
 rm -- "$link"
 if ! nginx -t || ! systemctl reload nginx; then
