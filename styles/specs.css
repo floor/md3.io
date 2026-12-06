@@ -172,7 +172,11 @@
 .specs-hero .page-hero__text h1 { font-size: clamp(36px, 13.4cqi, 90px); }
 
 /* On a component's page the matrix sits in the article (.md): its own type, not the article's. */
-.md .matrix h2#matrix-summary { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
+.md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
+/* Room between the lede and the cards, and before the token list's own heading (the owner, 2026-12-06). */
+.md .matrix > .matrix-masthead .matrix-lede { margin-bottom: 40px; }
+.matrix > .matrix-masthead--tokens { margin-top: 56px; }
+.md .matrix > .matrix-masthead--tokens .matrix-lede { margin-bottom: 0; }
 .md .matrix .matrix-section__head h2 { margin: 0; padding: 0; border: 0; font: 400 24px/32px var(--font-sans); }
 .md .matrix p { margin-block: 0; }
 .md .matrix .matrix-lede, .md .matrix .matrix-facts { margin-bottom: 12px; }

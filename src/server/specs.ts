@@ -286,6 +286,9 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   const lede = !m3 ? `The ${escape(component.name.toLowerCase())} in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Property by property: each value, and whether it matches.`
     : flutter ? `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in three of its implementations: material, for the web; ${escape(composeFullName)}; and Flutter's Material 3. Token by token: each value, and whether it matches.`
     : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Flutter's Material 3 has no values for it here yet. Token by token: each value, and whether it matches.`;
+  // The token list's own heading after the cards, as M3's "Tokens & specs" (the owner, 2026-12-06).
+  const tokensHeading = `<header class="matrix-masthead matrix-masthead--tokens"><h2 id="${escape(component.id)}-title">Tokens &amp; specs</h2>`
+    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in ${escape(guidelinesFullName)}, and in each implementation.</p></header>`;
   const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">Specs</h2>`
     + `<p class="matrix-lede">${lede} <a class="text-link" href="/specs/">Every component</a></p>`
     + `</header>`;
@@ -316,10 +319,10 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
 
-  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
+  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: m3 ? 'Tokens & specs' : 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: m3.tokens.length, read: m3.read, tokens: m3.tokens } : undefined, flutter)}${caution(matrix)}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, `<h2 id="${escape(component.id)}-title">Tokens</h2>`, m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button', 'm-tooltip']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: m3.tokens.length, read: m3.read, tokens: m3.tokens } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button', 'm-tooltip']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

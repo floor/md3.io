@@ -202,7 +202,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   const sets = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b));
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)}`))).join('');
   const count = tokens.filter(measured).length;
-  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar"><div class="sr-only">${title}</div>${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
+  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${title}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
     // Only the tokens material measures: its coverage at a glance (the owner, 2026-12-06).
     + m('button', { variant: 'outlined', toggle: true, icon: symbols.straighten, class: 'token-measured', 'aria-label': `Only the tokens material measures (${count})`, title: `Only the tokens material measures (${count})` }, String(count))
     + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
