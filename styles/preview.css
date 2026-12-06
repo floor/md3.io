@@ -60,10 +60,21 @@ html[data-component="carousel"] #stage { height: 100%; padding: 24px 0 16px; }
 html:is([data-component="badge"], [data-component="progress"], [data-component="loading-indicator"], [data-component="snackbar"], [data-component="tooltip"]) #stage { width: 100%; min-width: 0; }
 #stage > .mtrl-progress--linear { width: min(100%, 360px); }
 
-/* The app bar: pinned to the preview's top edge. */
-html[data-component="app-bar"] #stage { display: block; width: 100%; padding: 0; }
-#stage > .mtrl-top-app-bar { position: fixed; left: 0; right: 0; width: auto; }
-#stage > .mtrl-top-app-bar { top: 0; bottom: auto; }
+/* The app bar: pinned to the preview's top edge when bare (Default); centered in a card for named scenarios. */
+html[data-component="app-bar"] #stage { display: flex; justify-content: center; align-items: center; width: 100%; padding: 16px; }
+#stage > .mtrl-top-app-bar { position: fixed; left: 0; right: 0; width: auto; top: 0; bottom: auto; }
+
+/* App bar and toolbar scenario scenes: compact Material cards framing the live bar. */
+#stage > .nav-scene { width: min(100%, 400px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.nav-scene--app-bar .mtrl-top-app-bar { position: static; width: 100%; }
+.nav-scene__icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__icon svg { width: 28px; height: 28px; fill: currentColor; }
+.nav-scene__meta { margin: 0; padding: 10px 16px 4px; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__media-wrap { padding: 12px 16px 16px; }
+.nav-scene__media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 152px; padding: 16px; text-align: center; }
+.nav-scene__media-name { margin: 4px 0 0; font: 500 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.nav-scene__article { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 18px; font: 400 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__article p { margin: 0; }
 
 html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-component="expansion-panel"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
   width: 100%;

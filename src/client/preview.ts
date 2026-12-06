@@ -29,7 +29,7 @@ import createNavigationBar from 'material/components/navigation-bar';
 import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
-import { createAppBar } from 'material/components/top-app-bar';
+import { createAppBarScene } from './app-bar-scene';
 import createToolbar from 'material/components/toolbar';
 import createSwitch from 'material/components/switch';
 import createRadios from 'material/components/radios';
@@ -337,22 +337,7 @@ function create(state: ComponentState) {
       }, 0);
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
-    case 'app-bar': {
-      const control = createAppBar(components['app-bar'].config(state));
-      const content = appBarContent(state);
-      const buttons = content.actions.map(config => createIconButton(config));
-      buttons.forEach(button => { control.addTrailingElement(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
-      const trailing = content.trailingButton ? createButton(content.trailingButton) : null;
-      if (trailing) { control.addTrailingElement(trailing.element); trailing.on('click', () => message(`${content.trailingButton!.text} clicked`)); }
-      if (content.leading) {
-        const navigation = createIconButton(content.leading);
-        navigation.on('click', () => message('Navigation clicked'));
-        control.addLeadingElement(navigation.element);
-        buttons.push(navigation);
-      }
-      control.setScrollState(content.scrolled === true);
-      return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); trailing?.destroy(); control.destroy(); } };
-    }
+    case 'app-bar': return createAppBarScene(state, message);
     case 'toolbar': {
       const content = toolbarContent(state);
       const fab = content.fab ? createFab(content.fab) : null;
