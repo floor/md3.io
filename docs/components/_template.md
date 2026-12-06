@@ -63,8 +63,7 @@ Group the methods under `###` headings when there are more than about six.
 
 ## Examples
 
-Two or three that answer a real question. Prefer the examples the showcase
-already demonstrates, so the page and the doc agree.
+Two or three that answer a real question.
 
 ## Accessibility
 

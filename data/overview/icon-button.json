@@ -1,0 +1,302 @@
+{
+  "component": "icon-button",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "post's icon buttons",
+    "content": {
+      "template": "photo-post",
+      "elements": [
+        {
+          "id": "like",
+          "icon": "heart",
+          "selectedIcon": "heartFill",
+          "ariaLabel": "Like",
+          "toggle": true,
+          "selected": true
+        },
+        {
+          "id": "comment",
+          "icon": "chat",
+          "ariaLabel": "Comment"
+        },
+        {
+          "id": "share",
+          "icon": "share",
+          "ariaLabel": "Share"
+        },
+        {
+          "id": "save",
+          "icon": "bookmark",
+          "ariaLabel": "Save",
+          "toggle": true,
+          "selected": false
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "player's icon buttons",
+    "content": {
+      "template": "player",
+      "elements": [
+        {
+          "id": "like",
+          "icon": "heart",
+          "selectedIcon": "heartFill",
+          "ariaLabel": "Like",
+          "toggle": true,
+          "selected": true
+        },
+        {
+          "id": "previous",
+          "icon": "skipPreviousFill",
+          "ariaLabel": "Previous"
+        },
+        {
+          "id": "play",
+          "icon": "playArrowFill",
+          "ariaLabel": "Play",
+          "variant": "filled",
+          "size": "m",
+          "width": "wide"
+        },
+        {
+          "id": "next",
+          "icon": "skipNextFill",
+          "ariaLabel": "Next"
+        },
+        {
+          "id": "add",
+          "icon": "playlistAdd",
+          "ariaLabel": "Add to playlist"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Four, in descending order of emphasis.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "filled",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "filled"
+          }
+        },
+        {
+          "label": "tonal",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "tonal"
+          }
+        },
+        {
+          "label": "outlined",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "outlined"
+          }
+        },
+        {
+          "label": "standard",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "From xs to xl: the size of its container.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "xs",
+          "name": "XS",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "filled",
+            "size": "xs"
+          }
+        },
+        {
+          "label": "s",
+          "name": "S",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "filled",
+            "size": "s"
+          }
+        },
+        {
+          "label": "m",
+          "name": "M",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "filled",
+            "size": "m"
+          }
+        },
+        {
+          "label": "l",
+          "name": "L",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "filled",
+            "size": "l"
+          }
+        },
+        {
+          "label": "xl",
+          "name": "XL",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "filled",
+            "size": "xl"
+          }
+        }
+      ]
+    },
+    {
+      "key": "width",
+      "title": "Width",
+      "text": "Narrow, default or wide, relative to the size's container.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "narrow",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "tonal",
+            "size": "m",
+            "width": "narrow"
+          }
+        },
+        {
+          "label": "default",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "tonal",
+            "size": "m",
+            "width": "default"
+          }
+        },
+        {
+          "label": "wide",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "tonal",
+            "size": "m",
+            "width": "wide"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shape",
+      "title": "Shape",
+      "text": "Round or square.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "round",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "tonal",
+            "size": "m",
+            "shape": "round"
+          }
+        },
+        {
+          "label": "square",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Edit",
+            "variant": "tonal",
+            "size": "m",
+            "shape": "square"
+          }
+        }
+      ]
+    },
+    {
+      "key": "toggle",
+      "title": "Toggle",
+      "text": "A toggle icon button keeps its selected state, and can swap its icon with it.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Toggle, not selected",
+          "content": {
+            "template": "element",
+            "icon": "heart",
+            "selectedIcon": "heartFill",
+            "ariaLabel": "Like",
+            "variant": "tonal",
+            "size": "m",
+            "toggle": true,
+            "selected": false
+          }
+        },
+        {
+          "label": "on",
+          "name": "Toggle, selected",
+          "content": {
+            "template": "element",
+            "icon": "heart",
+            "selectedIcon": "heartFill",
+            "ariaLabel": "Like",
+            "variant": "tonal",
+            "size": "m",
+            "toggle": true,
+            "selected": true
+          }
+        }
+      ]
+    }
+  ]
+}

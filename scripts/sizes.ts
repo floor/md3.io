@@ -16,25 +16,40 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { components } from "../src/shared/components";
+import { components, componentSlugs, optInFactories } from "../src/shared/components";
+import { addonSlugs, isAddon } from "../src/shared/addons";
+import { elementMeta } from "../src/server/elements-meta";
 
 const root = resolve(import.meta.dir, "..");
 const work = resolve(root, "dist/sizes");
 const mtrl = resolve(root, "node_modules/material");
-const slugs = Object.keys(components);
+const measureAddons = process.argv.includes("--addons");
+const slugs = measureAddons ? addonSlugs : componentSlugs;
 
 type Flavour = "factory" | "element";
 const pascal = (slug: string): string => slug.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
 
 // The import a page writes: the factory's creator, or the element's define function.
 function imports(slug: string, flavour: Flavour, id: string): string {
-  if (flavour === "element") {
-    const define = `define${pascal(slug)}`;
-    return `import "material/elements/css/${slug}";\nimport { ${define} as ${id} } from "material/elements";\n${id}();\n`;
+  if (isAddon(slug)) {
+    if (flavour === "element") {
+      const define = `define${pascal(slug)}`;
+      return `import "material-addons/elements/css/${slug}";\nimport { ${define} as ${id} } from "material-addons/elements/${slug}";\n${id}();\n`;
+    }
+    const styles = components[slug].styles.map(style => `import "material/styles/${style}";\n`).join("");
+    return `${styles}import "material-addons/styles";\nimport { ${components[slug].factory} as ${id} } from "material-addons";\nglobalThis.${id} = ${id};\n`;
   }
-  const index = readFileSync(resolve(mtrl, "dist/components", slug, "index.js"), "utf8");
-  const creator = /export default|as default\b|export \{ default(?: \}|,)/.test(index) ? `import ${id} from` : `import { create${pascal(slug)} as ${id} } from`;
-  return `import "material/styles/${slug}";\n${creator} "material/components/${slug}";\nglobalThis.${id} = ${id};\n`;
+  // The library keeps these module paths under the new component names.
+  const moduleSlug = slug === "app-bar" ? "top-app-bar" : slug === "navigation-drawer" ? "drawer" : slug;
+  if (flavour === "element") {
+    const define = `define${pascal(moduleSlug)}`;
+    // An opt-in element (the segmented button) is outside material/elements: its own entry.
+    const from = optInFactories[slug] ? `material/components/${moduleSlug}/element` : "material/elements";
+    return `import "material/elements/css/${moduleSlug}";\nimport { ${define} as ${id} } from "${from}";\n${id}();\n`;
+  }
+  const index = readFileSync(resolve(mtrl, "dist/components", moduleSlug, "index.js"), "utf8");
+  const creator = /export default|as default\b|export \{ default(?: \}|,)/.test(index) ? `import ${id} from` : `import { create${pascal(moduleSlug)} as ${id} } from`;
+  return `import "material/styles/${moduleSlug}";\n${creator} "material/components/${moduleSlug}";\nglobalThis.${id} = ${id};\n`;
 }
 const entry = (list: string[], flavour: Flavour): string =>
   `import "material/styles/base";\n${list.map((slug, i) => imports(slug, flavour, `c${i}`)).join("")}`;
@@ -73,6 +88,7 @@ const shared: Record<Flavour, number> = { factory: 0, element: 0 };
 for (const flavour of ["factory", "element"] as const) {
   shared[flavour] = (await measure(`${flavour}-core`, core(flavour) + entry([], flavour))).initial;
   for (const slug of slugs) {
+    if (measureAddons && flavour === "element" && !elementMeta(slug)) continue;
     const alone = await measure(`${flavour}-${slug}`, entry([slug], flavour));
     const withCore = await measure(`${flavour}-core-${slug}`, core(flavour) + entry([slug], flavour));
     (sizes[slug] ??= {} as never)[flavour] = { alone: alone.initial, lazy: alone.lazy, added: withCore.initial - shared[flavour] };
@@ -82,9 +98,13 @@ for (const flavour of ["factory", "element"] as const) {
 
 const { version } = JSON.parse(await readFile(resolve(mtrl, "package.json"), "utf8")) as { version: string };
 await mkdir(resolve(root, "data"), { recursive: true });
-await writeFile(resolve(root, "data/sizes.json"), `${JSON.stringify({ material: version, measured: new Date().toISOString().slice(0, 10), gzip: 9, core: shared, components: sizes }, null, 2)}\n`);
+const addonsVersion = measureAddons
+  ? (JSON.parse(await readFile(resolve(root, "node_modules/material-addons/package.json"), "utf8")) as { version: string }).version
+  : undefined;
+const filename = measureAddons ? "addon-sizes.json" : "sizes.json";
+await writeFile(resolve(root, "data", filename), `${JSON.stringify({ material: version, ...(addonsVersion ? { addons: addonsVersion } : {}), measured: new Date().toISOString().slice(0, 10), gzip: 9, core: shared, components: sizes }, null, 2)}\n`);
 for (const slug of slugs) {
   const { factory, element } = sizes[slug]!;
   const kb = (n: number): string => `${(n / 1024).toFixed(1)}`;
-  console.log(`${slug.padEnd(18)} factory ${kb(factory.alone)} (+${kb(factory.added)})  element ${kb(element.alone)} (+${kb(element.added)})${factory.lazy ? `  lazy ${kb(factory.lazy)}` : ""}`);
+  console.log(`${slug.padEnd(18)} factory ${kb(factory.alone)} (+${kb(factory.added)})  ${element ? `element ${kb(element.alone)} (+${kb(element.added)})` : "factory only"}${factory.lazy ? `  lazy ${kb(factory.lazy)}` : ""}`);
 }

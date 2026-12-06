@@ -1,13 +1,22 @@
+import { replacePageURL } from '../../page-lifecycle';
 // State → UI and effects, one direction only. A theme, variant or contrast works out
 // the scheme (withVariant), then repaints the card, the palettes, the app's colours,
 // the controls and the address; the site's mode repaints the card and the app.
+import { resolveTheme } from '../../../shared/theme-choice';
+import { VARIANT_OPTIONS } from '../config/layout';
 import type { App } from '../core/foundation';
 import { nameSupportingText } from './withDownload';
 
 export const withReactionWiring = () => (app: App) => {
   const { ui, scheme, palettes, state, variant, source, copy } = app;
+  let specialStyles: boolean | undefined;
   const controls = () => {
     const theme = source.current();
+    const available = !!theme.seed || resolveTheme(theme.name).color === 'purple';
+    if (available !== specialStyles) {
+      specialStyles = available;
+      ui.variant.setOptions(VARIANT_OPTIONS.map(option => ({ ...option, disabled: !available && ['rainbow', 'fruit-salad'].includes(option.id) })));
+    }
     if (ui.theme.getValue() !== theme.name) ui.theme.setValue(theme.name);
     const { variant: current, contrast } = variant.effective();
     // "Original" is a hand-made theme's own colours: hidden for a seeded theme, whose
@@ -18,7 +27,7 @@ export const withReactionWiring = () => (app: App) => {
     const seed = variant.seedOf(theme);
     ui.variant.textField.setSupportingText(!theme.handSeed ? `Seed ${seed}`
       : current === 'original' && contrast ? `Tonal Spot from ${seed}: Original is standard contrast only`
-      : current === 'original' ? `Set by hand; variants generated from ${seed}` : `Generated from ${seed}`);
+      : current === 'original' ? `${theme.origin === 'unknown' ? 'Origin unknown' : 'Set by hand'}; variants generated from ${seed}` : `Generated from ${seed}`);
     if (!ui.contrast.isSelected(String(contrast))) ui.contrast.select(String(contrast));
   };
   const render = () => variant.update(() => {
@@ -28,7 +37,7 @@ export const withReactionWiring = () => (app: App) => {
     controls();
     const url = new URL(location.href);
     url.search = variant.params().toString();
-    if (url.href !== location.href) history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    if (url.href !== location.href) replacePageURL(url.pathname + url.search + url.hash);
   }, () => copy.tell('Could not apply this scheme'));
   state.on('theme', render);
   state.on('variant', render);

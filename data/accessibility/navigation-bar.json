@@ -1,0 +1,295 @@
+{
+  "component": "navigation-bar",
+  "figure": {
+    "label": "keyboard",
+    "name": "navigation bar's keyboard",
+    "content": {
+      "template": "in-screen",
+      "screen": "wide",
+      "ariaLabel": "Mail",
+      "items": [
+        {
+          "id": "inbox",
+          "label": "Inbox",
+          "icon": "inbox",
+          "activeIcon": "inboxFill",
+          "active": true
+        },
+        {
+          "id": "favorites",
+          "label": "Favorites",
+          "icon": "heart",
+          "activeIcon": "heartFill"
+        },
+        {
+          "id": "sent",
+          "label": "Sent",
+          "icon": "send"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "bar": {
+      "role": "navigation",
+      "name": "Mail"
+    },
+    "first": {
+      "role": "button",
+      "name": "Inbox"
+    },
+    "second": {
+      "role": "button",
+      "name": "Favorites"
+    },
+    "last": {
+      "role": "button",
+      "name": "Sent"
+    },
+    "chosen": {
+      "role": "button",
+      "name": "Favorites",
+      "reach": {
+        "from": "second",
+        "press": [
+          "Enter"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches each destination in turn, and the left and right arrows move along the row. Try it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Goes to the first destination, then to each destination in turn.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "second",
+            "press": [
+              "Tab"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Right",
+          "Left"
+        ],
+        "does": "Goes to the next or the previous destination, and around at the ends; reversed in right-to-left.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last destination.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects the destination.",
+        "checks": [
+          {
+            "from": "second",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "second",
+            "states": [
+              {
+                "part": "second",
+                "of": "aria-current",
+                "is": "page"
+              }
+            ]
+          },
+          {
+            "from": "second",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "focus": "second",
+            "states": [
+              {
+                "part": "second",
+                "of": "aria-current",
+                "is": "page"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the destinations in order from start to end; in right-to-left, the row reverses and the first destination is on the right. The ring is 3px, 2px away from the pill. A pointer shows no ring.",
+    "ring": {
+      "part": "first",
+      "on": ".mtrl-navigation-bar__indicator",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 3
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 3
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A destination is a `button`, or a `link` when it has `href`. A badge appends its `badgeLabel` (or its count, or `\"New notification\"` for an unlabeled dot) to the destination's `aria-label` after a comma.",
+    "rows": [
+      {
+        "part": "Bar",
+        "role": "navigation",
+        "name": "`ariaLabel` (`\"Primary navigation\"` by default)",
+        "state": ""
+      },
+      {
+        "part": "Destination",
+        "role": "button",
+        "name": "Its `label`, plus `, <badge>` when badged (`link` with `href`)",
+        "state": "Current page (`aria-current=\"page\"`) when active"
+      }
+    ],
+    "trees": [
+      {
+        "name": "tree",
+        "root": "bar",
+        "tree": "- navigation \"Mail\":\n  - button \"Inbox\"\n  - button \"Favorites\"\n  - button \"Sent\""
+      },
+      {
+        "name": "chosen tree",
+        "root": "bar",
+        "after": "chosen",
+        "tree": "- navigation \"Mail\":\n  - button \"Inbox\"\n  - button \"Favorites\"\n  - button \"Sent\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "Each destination fills its share of the bar's width, is 64px tall, and can be pressed over at least 48 by 48px in both vertical and horizontal layouts.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Vertical",
+        "set": {
+          "itemLayout": "vertical"
+        },
+        "stops": 3
+      },
+      {
+        "name": "Horizontal",
+        "set": {
+          "screen": "wider",
+          "itemLayout": "horizontal"
+        },
+        "stops": 3
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.1,
+      "part": "second",
+      "on": ".mtrl-navigation-bar__label",
+      "variants": [
+        {
+          "name": "vertical",
+          "attributes": {
+            "item-layout": "vertical"
+          }
+        },
+        {
+          "name": "horizontal",
+          "attributes": {
+            "item-layout": "horizontal"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.1:1 in every variant.",
+      "**Reduced motion:** with the system's setting, the active pill, icon color and `hide()` transition happen at once.",
+      "**Text size:** the destination label is 12px and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Right to left:** the row reverses from right to left, and `Left` and `Right` trade directions."
+    ]
+  },
+  "app": {
+    "text": "Give each destination a short `label` and an `icon`, and set `ariaLabel` on the bar when the page has more than one navigation landmark.",
+    "example": "navigation-bar:\n  ariaLabel: Mail navigation\n  items:\n    - { id: inbox, label: Inbox, icon: inboxIcon, badge: 8, active: true }\n    - { id: favorites, label: Favorites, icon: heartOutlineIcon, badge: true }\n    - { id: sent, label: Sent, icon: outboxIcon }",
+    "points": [
+      "Give `badgeLabel` when a count needs context, such as `\"8 unread\"` instead of `\"8\"`.",
+      "Pass `activeIcon` (`selected-icon` on `<m-navigation-bar-item>`) so the selected destination shows a filled icon alongside the pill indicator."
+    ]
+  },
+  "issues": [
+    "**A bar hidden with `hide()` stays in the Tab order**, so Tab still reaches its off-screen destinations (when hidden on scroll, focusing a destination reveals the bar)."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "layers": {
+    "kind": "stack",
+    "label": "material library layers",
+    "flow": [
+      { "name": "core", "text": "pipe, events, lifecycle, DOM, state", "paths": ["material/core"] },
+      { "name": "factories", "text": "createButton, createMenu, …", "paths": ["material"] },
+      { "name": "elements", "text": "<m-button>, <m-menu>, …", "paths": ["material/elements"] },
+      { "name": "adapters", "text": "<Button>, <MButton>, …", "paths": ["material/react", "material/vue", "material/svelte", "material/solid"] }
+    ],
+    "aside": { "name": "styles", "text": "tokens, themes, one stylesheet per component", "paths": ["material/styles", "material/themes"] }
+  }
+}

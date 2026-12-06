@@ -1,0 +1,355 @@
+{
+  "component": "split-button",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "product's split button",
+    "content": {
+      "template": "product-card",
+      "elements": [
+        {
+          "id": "cart",
+          "text": "Add to cart",
+          "icon": "shoppingCart",
+          "size": "m",
+          "trailingLabel": "More cart options",
+          "items": [
+            {
+              "id": "now",
+              "text": "Buy now"
+            },
+            {
+              "id": "monthly",
+              "text": "Send every month"
+            },
+            {
+              "id": "list",
+              "text": "Add to list"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "reply's split button",
+    "content": {
+      "template": "reply-card",
+      "elements": [
+        {
+          "id": "send",
+          "text": "Send",
+          "icon": "send",
+          "variant": "filled",
+          "trailingLabel": "More send options",
+          "items": [
+            {
+              "id": "schedule",
+              "text": "Schedule send"
+            },
+            {
+              "id": "draft",
+              "text": "Save as draft"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Shared by both halves.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "filled",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "variant": "filled"
+          }
+        },
+        {
+          "label": "tonal",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "variant": "tonal"
+          }
+        },
+        {
+          "label": "outlined",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "variant": "outlined"
+          }
+        },
+        {
+          "label": "elevated",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "variant": "elevated"
+          }
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "From xs to xl, for both halves.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "xs",
+          "name": "XS",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "xs"
+          }
+        },
+        {
+          "label": "s",
+          "name": "S",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "s"
+          }
+        },
+        {
+          "label": "m",
+          "name": "M",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "m"
+          }
+        },
+        {
+          "label": "l",
+          "name": "L",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "l"
+          }
+        },
+        {
+          "label": "xl",
+          "name": "XL",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "xl"
+          }
+        }
+      ],
+      "stack": true
+    },
+    {
+      "key": "chevron",
+      "title": "Chevron alignment",
+      "text": "Where the chevron sits in its half while the menu is closed. Center is how 3.16 placed it.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "optical",
+          "name": "Optical",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "l",
+            "chevronAlignment": "optical"
+          }
+        },
+        {
+          "label": "center",
+          "name": "Center",
+          "content": {
+            "template": "element",
+            "text": "Save",
+            "trailingLabel": "More save options",
+            "items": [
+              {
+                "id": "copy",
+                "text": "Save a copy"
+              },
+              {
+                "id": "export",
+                "text": "Export as PDF"
+              },
+              {
+                "id": "template",
+                "text": "Save as template"
+              }
+            ],
+            "size": "l",
+            "chevronAlignment": "center"
+          }
+        }
+      ]
+    }
+  ]
+}

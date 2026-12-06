@@ -4,8 +4,14 @@
 // should reference (`/dist/site.<hash>.js`). The server never invents a hash.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { THEME_STYLES } from '../shared/theme-choice';
 
 const root = resolve(import.meta.dir, '../..');
+
+/** These stock palettes are served exactly as published, including their contrast sheets. */
+const stockThemeSheets = new Set(THEME_STYLES.flatMap(style =>
+  ['', '-contrast'].map(suffix => `/dist/material/themes/${style.id}${suffix}.css`)));
+export const isStockThemeSheet = (urlPath: string): boolean => stockThemeSheets.has(urlPath);
 
 /** A year, and the browser may not revalidate. Only for a URL whose name is the content. */
 export const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable';
@@ -25,9 +31,11 @@ export const CHUNK_HASH = /(?:^|\/)chunk-[0-9a-z]+\.js$/;
  * `/dist/mtrl/…` is the old tree (see server.ts): it always takes the short cache,
  * even when the file it aliases has a hash in its name.
  */
+/** material's element stylesheets, copied into a folder named for their content (scripts/build.ts). */
+export const ELEMENT_CSS = /^\/dist\/element-css\/[a-f0-9]{10}\//;
 export function isImmutableAsset(urlPath: string): boolean {
   if (urlPath.startsWith('/dist/mtrl/')) return false;
-  return urlPath.startsWith('/fonts/') || CONTENT_HASH.test(urlPath) || CHUNK_HASH.test(urlPath);
+  return urlPath.startsWith('/fonts/') || CONTENT_HASH.test(urlPath) || CHUNK_HASH.test(urlPath) || ELEMENT_CSS.test(urlPath);
 }
 
 export function loadAssetManifest(): Record<string, string> {

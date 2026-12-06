@@ -1,10 +1,10 @@
 ---
 created: 2026-09-21
-updated: 2026-09-29
+updated: 2026-11-05
 status: published
 ---
 
-# Slider
+# Sliders
 
 A slider lets people choose a value, or a range of values, along a track: a volume, a
 brightness, a price range. M3 has three: **standard**, **centered** (from a midpoint, for
@@ -68,8 +68,7 @@ slider:
 
 `centered: true` fills the track from its midpoint. `orientation: 'vertical'` stands it up,
 taking its length from its CSS height; `insetIcon` puts an icon inside the track of a standard
-slider at size `M`, `L` or `XL`. Recipes such as a photo filter, an equalizer or a settings
-form are planned for [Examples](/examples/).
+slider at size `M`, `L` or `XL`.
 
 ## API
 
@@ -100,6 +99,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `insetIcon` | `string` | `undefined` | SVG markup for an icon inside the track: standard sliders at M, L and XL |
 | `insetIconAtMin` | `string` | `undefined` | The inset icon shown at the minimum value, such as mute for volume |
 | `label` | `string` | `undefined` | Label text for the slider |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the handle alone, not on the wrapper too |
 | `labelPosition` | `'start' \| 'end'` | `'start'` | Position of the label |
 | `icon` | `string` | `undefined` | Icon to display with the slider |
 | `iconPosition` | `'start' \| 'end'` | `'start'` | Position of the icon |
@@ -187,20 +187,7 @@ preventDefault, defaultPrevented }`. The web component's `input` and `change` ca
 
 ## Accessibility
 
-- Each handle has `role="slider"`, with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`,
-  `aria-orientation`, and `aria-valuetext` when a `valueFormatter` is set.
-- The handles are named by `label`; the web component's `aria-label` names them instead. On a
-  range, each handle's limit is the other handle's value.
-- Disabled, the handles have `aria-disabled` and leave the tab order.
-
-| Keys | Action |
-|------|--------|
-| Arrows along the track | One step in the direction of the track as drawn: `Right` raises, except in right-to-left layouts; `Up` raises on a vertical slider, except with `topToBottom` |
-| Arrows across the track | `Up` / `Right` raise, `Down` / `Left` lower |
-| `Shift` + arrows | Ten steps |
-| `Page Up` / `Page Down` | A tenth of the steps, between one and ten of them |
-| `Home` / `End` | The minimum / maximum, or the other handle on a range slider |
-| `Tab` | Moves between the handles of a range slider |
+<!-- accessibility -->
 
 ## Styling
 
@@ -218,7 +205,7 @@ classes are the factory's, inside the web component's shadow root.
 .mtrl-slider__label, .mtrl-slider__icon, .mtrl-slider__container, .mtrl-slider__track { }
 .mtrl-slider__segment, .mtrl-slider__segment--active, .mtrl-slider__ticks, .mtrl-slider__dot { }
 .mtrl-slider__handle, .mtrl-slider__handle--focused, .mtrl-slider__value, .mtrl-slider__inset-icon { }
-.mtrl-slider--range, .mtrl-slider--vertical, .mtrl-slider--discrete, .mtrl-slider--disabled { }
+.mtrl-slider--range, .mtrl-slider--vertical, .mtrl-slider--disabled { }
 .mtrl-slider--dragging, .mtrl-slider--settling { }
 ```
 

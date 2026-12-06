@@ -1,0 +1,300 @@
+{
+  "component": "radios",
+  "figure": {
+    "label": "keyboard",
+    "content": {
+      "template": "element",
+      "name": "size",
+      "ariaLabel": "Size",
+      "value": "s",
+      "options": [
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium",
+          "disabled": true
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        },
+        {
+          "value": "xl",
+          "label": "Extra large"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "group": {
+      "role": "radiogroup",
+      "name": "Size"
+    },
+    "first": {
+      "role": "radio",
+      "name": "Small"
+    },
+    "next": {
+      "role": "radio",
+      "name": "Large"
+    },
+    "chosenGroup": {
+      "role": "radiogroup",
+      "name": "Size",
+      "reach": {
+        "from": "first",
+        "press": [
+          "ArrowDown"
+        ]
+      }
+    },
+    "last": {
+      "role": "radio",
+      "name": "Extra large"
+    }
+  },
+  "keyboard": {
+    "text": "The browser moves and selects native radio buttons that share a name.",
+    "rows": [
+      {
+        "on": "Radio button",
+        "keys": [
+          "Down",
+          "Up",
+          "Right",
+          "Left"
+        ],
+        "does": "Moves focus and selects an available radio, skipping disabled ones and wrapping at the ends. Left and Right follow the reading direction.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "next",
+            "event": "change",
+            "states": [
+              {
+                "part": "first",
+                "of": "checked",
+                "is": "false"
+              },
+              {
+                "part": "next",
+                "of": "checked",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "last",
+            "event": "change",
+            "states": [
+              {
+                "part": "first",
+                "of": "checked",
+                "is": "false"
+              },
+              {
+                "part": "last",
+                "of": "checked",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "next",
+            "event": "change",
+            "states": [
+              {
+                "part": "first",
+                "of": "checked",
+                "is": "false"
+              },
+              {
+                "part": "next",
+                "of": "checked",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "last",
+            "event": "change",
+            "states": [
+              {
+                "part": "first",
+                "of": "checked",
+                "is": "false"
+              },
+              {
+                "part": "last",
+                "of": "checked",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Focused radio button",
+        "keys": [
+          "Space"
+        ],
+        "does": "Selects the focused radio.",
+        "checks": [
+          {
+            "from": "next",
+            "press": [
+              "Space"
+            ],
+            "focus": "next",
+            "event": "change",
+            "states": [
+              {
+                "part": "first",
+                "of": "checked",
+                "is": "false"
+              },
+              {
+                "part": "next",
+                "of": "checked",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The enabled radios are numbered in order. A row follows the reading direction. The ring is 3px, 2px away from the radio mark. A pointer shows no ring.",
+    "ring": {
+      "part": "first",
+      "on": ".mtrl-radios__ripple",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Column",
+        "set": {
+          "direction": "vertical"
+        },
+        "stops": 3
+      },
+      {
+        "name": "Row, left to right",
+        "dir": "ltr",
+        "set": {
+          "direction": "horizontal"
+        },
+        "stops": 3
+      },
+      {
+        "name": "Row, right to left",
+        "dir": "rtl",
+        "set": {
+          "direction": "horizontal"
+        },
+        "stops": 3
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Group",
+        "role": "radiogroup",
+        "name": "Its label",
+        "state": ""
+      },
+      {
+        "part": "Radio button",
+        "role": "radio",
+        "name": "Its label",
+        "state": "Checked when selected"
+      },
+      {
+        "part": "Unavailable radio button",
+        "role": "radio",
+        "name": "Its label",
+        "state": "Disabled, with `disabled`"
+      }
+    ],
+    "trees": [
+      {
+        "name": "initial radio group tree",
+        "root": "group",
+        "tree": "- radiogroup \"Size\":\n  - radio \"Small\" [checked]\n  - text: Small\n  - radio \"Medium\" [disabled]\n  - text: Medium\n  - radio \"Large\"\n  - text: Large\n  - radio \"Extra large\"\n  - text: Extra large"
+      },
+      {
+        "name": "radio group tree after selection",
+        "root": "group",
+        "after": "chosenGroup",
+        "tree": "- radiogroup \"Size\":\n  - radio \"Small\"\n  - text: Small\n  - radio \"Medium\" [disabled]\n  - text: Medium\n  - radio \"Large\" [checked]\n  - text: Large\n  - radio \"Extra large\"\n  - text: Extra large"
+      }
+    ]
+  },
+  "targets": {
+    "text": "An enabled radio and its label can be pressed over at least 48px of height. The dashed areas are measured on these radios.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Labeled",
+        "set": {},
+        "stops": 3
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "part": "first",
+      "on": "label",
+      "least": 13.1,
+      "variants": [
+        {
+          "name": "column",
+          "attributes": {
+            "direction": "vertical"
+          }
+        },
+        {
+          "name": "row",
+          "attributes": {
+            "direction": "horizontal"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast** in the baseline theme, light and dark, is at least 13.1:1 for the radio label in every layout.",
+      "**Reduced motion:** with the system's setting, the state layer still changes over 0.175s.",
+      "**Text size:** the label is 16px. Doubling the page's root font size leaves it at 16px.",
+      "**Right to left:** in a row, the radios trade places and each keeps its number."
+    ]
+  },
+  "app": {
+    "text": "Name the group and give each choice a label that makes sense within it.",
+    "example": "radios:\n  name: size\n  ariaLabel: Size\n  value: s\n  options:\n    - { value: s, label: Small }\n    - { value: m, label: Medium }\n    - { value: l, label: Large }",
+    "points": [
+      "Use `aria-label` to name the web component. The factory group can also take `aria-labelledby`."
+    ]
+  }
+}

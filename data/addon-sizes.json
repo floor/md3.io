@@ -1,0 +1,86 @@
+{
+  "material": "3.16.2",
+  "addons": "3.2.0",
+  "measured": "2026-11-24",
+  "gzip": 9,
+  "core": {
+    "factory": 15893,
+    "element": 20076
+  },
+  "components": {
+    "autocomplete": {
+      "factory": {
+        "alone": 32559,
+        "lazy": 0,
+        "added": 24181
+      },
+      "element": {
+        "alone": 26654,
+        "lazy": 0,
+        "added": 14168
+      }
+    },
+    "avatar": {
+      "factory": {
+        "alone": 18591,
+        "lazy": 0,
+        "added": 11411
+      },
+      "element": {
+        "alone": 17757,
+        "lazy": 0,
+        "added": 6214
+      }
+    },
+    "colorpicker": {
+      "factory": {
+        "alone": 36261,
+        "lazy": 0,
+        "added": 27357
+      }
+    },
+    "expansion-panel": {
+      "factory": {
+        "alone": 21962,
+        "lazy": 0,
+        "added": 14694
+      },
+      "element": {
+        "alone": 19358,
+        "lazy": 0,
+        "added": 7864
+      }
+    },
+    "form": {
+      "factory": {
+        "alone": 31712,
+        "lazy": 0,
+        "added": 24456
+      }
+    },
+    "skeleton": {
+      "factory": {
+        "alone": 19456,
+        "lazy": 0,
+        "added": 12221
+      },
+      "element": {
+        "alone": 10091,
+        "lazy": 0,
+        "added": 2016
+      }
+    },
+    "stepper": {
+      "factory": {
+        "alone": 25297,
+        "lazy": 0,
+        "added": 17515
+      },
+      "element": {
+        "alone": 28486,
+        "lazy": 0,
+        "added": 16472
+      }
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "component": "tabs",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "height": 400
+    },
+    "name": "trip's tabs",
+    "content": {
+      "template": "places",
+      "frame": "tabs",
+      "title": "Lisbon in May",
+      "ariaLabel": "Trip",
+      "tabs": [
+        {
+          "value": "flights",
+          "text": "Flights",
+          "icon": "flight",
+          "state": "active"
+        },
+        {
+          "value": "stays",
+          "text": "Stays",
+          "icon": "bedtime"
+        },
+        {
+          "value": "places",
+          "text": "Places",
+          "icon": "explore"
+        }
+      ],
+      "lists": {
+        "flights": [
+          [
+            "Geneva to Lisbon",
+            "Fri 14 May, seat 12A",
+            "8:05"
+          ],
+          [
+            "Lisbon to Geneva",
+            "Mon 17 May, seat 9C",
+            "19:40"
+          ]
+        ],
+        "stays": [
+          [
+            "Casa do Rio",
+            "Alfama, three nights",
+            "€420"
+          ],
+          [
+            "Late check-out",
+            "Monday until 14:00",
+            "Free"
+          ]
+        ],
+        "places": [
+          [
+            "Tile museum",
+            "Saturday morning",
+            "10:00"
+          ],
+          [
+            "Tram 28",
+            "From Martim Moniz",
+            "14:30"
+          ],
+          [
+            "Ristorante Lumen",
+            "Dinner for two",
+            "20:00"
+          ]
+        ]
+      }
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "music library's tabs",
+    "content": {
+      "template": "places",
+      "frame": "tabs",
+      "title": "My library",
+      "ariaLabel": "Music",
+      "tabs": [
+        {
+          "value": "albums",
+          "text": "Albums",
+          "state": "active"
+        },
+        {
+          "value": "songs",
+          "text": "Songs",
+          "badge": 4
+        },
+        {
+          "value": "artists",
+          "text": "Artists"
+        }
+      ],
+      "lists": {
+        "albums": [
+          [
+            "Glasshouse",
+            "The Lindens",
+            "2024"
+          ],
+          [
+            "Open water",
+            "Ada Vale",
+            "2025"
+          ],
+          [
+            "Mirror lake",
+            "Waterhouse",
+            "2026"
+          ],
+          [
+            "Northern line",
+            "Ada Vale",
+            "2023"
+          ]
+        ],
+        "songs": [
+          [
+            "Honeydew",
+            "Waterhouse",
+            "3:25"
+          ],
+          [
+            "Paper boats",
+            "The Lindens",
+            "3:58"
+          ],
+          [
+            "Slow river",
+            "Ada Vale",
+            "5:01"
+          ],
+          [
+            "Small hours",
+            "Waterhouse",
+            "3:39"
+          ]
+        ],
+        "artists": [
+          [
+            "Ada Vale",
+            "4 albums"
+          ],
+          [
+            "The Lindens",
+            "3 albums"
+          ],
+          [
+            "Waterhouse",
+            "5 albums"
+          ],
+          [
+            "Harbour lights",
+            "2 albums"
+          ]
+        ]
+      }
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Primary tabs, for a page's main destinations, or secondary tabs, within a section.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "primary",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "variant": "primary",
+            "ariaLabel": "Media",
+            "tabs": [
+              {
+                "value": "video",
+                "text": "Video",
+                "state": "active"
+              },
+              {
+                "value": "photos",
+                "text": "Photos"
+              },
+              {
+                "value": "audio",
+                "text": "Audio"
+              }
+            ]
+          }
+        },
+        {
+          "label": "secondary",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "variant": "secondary",
+            "ariaLabel": "Media",
+            "tabs": [
+              {
+                "value": "video",
+                "text": "Video",
+                "state": "active"
+              },
+              {
+                "value": "photos",
+                "text": "Photos"
+              },
+              {
+                "value": "audio",
+                "text": "Audio"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "icons",
+      "title": "Icons",
+      "text": "A label alone, an icon above the label, or an icon alone, with a name for screen readers.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "label",
+          "name": "Label",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "ariaLabel": "Media",
+            "tabs": [
+              {
+                "value": "video",
+                "text": "Video",
+                "state": "active"
+              },
+              {
+                "value": "photos",
+                "text": "Photos"
+              },
+              {
+                "value": "audio",
+                "text": "Audio"
+              }
+            ]
+          }
+        },
+        {
+          "label": "both",
+          "name": "Icon and label",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "ariaLabel": "Media",
+            "tabs": [
+              {
+                "value": "video",
+                "text": "Video",
+                "icon": "playCircle",
+                "state": "active"
+              },
+              {
+                "value": "photos",
+                "text": "Photos",
+                "icon": "photoLibrary"
+              },
+              {
+                "value": "audio",
+                "text": "Audio",
+                "icon": "libraryMusic"
+              }
+            ]
+          }
+        },
+        {
+          "label": "icon",
+          "name": "Icon",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "ariaLabel": "Media",
+            "tabs": [
+              {
+                "value": "video",
+                "icon": "playCircle",
+                "state": "active",
+                "ariaLabel": "Video"
+              },
+              {
+                "value": "photos",
+                "icon": "photoLibrary",
+                "ariaLabel": "Photos"
+              },
+              {
+                "value": "audio",
+                "icon": "libraryMusic",
+                "ariaLabel": "Audio"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "badge",
+      "title": "Badge",
+      "text": "A tab can carry a badge: a count or a short text.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "badge",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "ariaLabel": "Media",
+            "tabs": [
+              {
+                "value": "video",
+                "text": "Video",
+                "state": "active"
+              },
+              {
+                "value": "photos",
+                "text": "Photos",
+                "badge": 12
+              },
+              {
+                "value": "audio",
+                "text": "Audio"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

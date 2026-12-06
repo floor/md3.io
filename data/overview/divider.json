@@ -1,0 +1,128 @@
+{
+  "component": "divider",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "order's dividers",
+    "content": {
+      "template": "order-summary",
+      "elements": [
+        {
+          "id": "items",
+          "variant": "middle-inset"
+        },
+        {
+          "id": "total",
+          "variant": "full-width"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "settings' dividers",
+    "content": {
+      "template": "divided-settings",
+      "elements": [
+        {
+          "id": "inset",
+          "variant": "inset",
+          "insetStart": 52
+        },
+        {
+          "id": "full",
+          "variant": "full-width"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Full width, to set groups apart; inset, from where the text starts, between items of one group; or middle inset, in from both ends.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "full-width",
+          "name": "Full width",
+          "content": {
+            "template": "between",
+            "variant": "full-width"
+          }
+        },
+        {
+          "label": "inset",
+          "name": "Inset",
+          "content": {
+            "template": "between",
+            "variant": "inset",
+            "insetStart": 52
+          }
+        },
+        {
+          "label": "middle-inset",
+          "name": "Middle inset",
+          "content": {
+            "template": "between",
+            "variant": "middle-inset"
+          }
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "title": "Orientation",
+      "text": "Horizontal, between rows; or vertical, between items in a row.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "horizontal",
+          "name": "Horizontal",
+          "content": {
+            "template": "between",
+            "orientation": "horizontal"
+          }
+        },
+        {
+          "label": "vertical",
+          "name": "Vertical",
+          "content": {
+            "template": "between",
+            "orientation": "vertical"
+          }
+        }
+      ]
+    },
+    {
+      "key": "thickness",
+      "title": "Thickness",
+      "text": "One pixel by default, the outline-variant colour; thicker for a stronger break.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "thin",
+          "name": "1px",
+          "content": {
+            "template": "between",
+            "thickness": 1
+          }
+        },
+        {
+          "label": "thick",
+          "name": "4px",
+          "content": {
+            "template": "between",
+            "thickness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

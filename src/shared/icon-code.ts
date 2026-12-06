@@ -64,7 +64,9 @@ export function nameIcons(code: string, extra: readonly string[] = []): string {
   const icons = createIconNamer();
   for (const svg of extra) icons.name(svg, 'icon');
   let named = code.replace(/^(\s*)(\w+): ("<svg(?:[^"\\]|\\.)*")/gm, (_, indent: string, key: string, literal: string) =>
-    `${indent}${key}: ${icons.name(JSON.parse(literal) as string, key)}`);
+    `${indent}${key}: ${icons.name(JSON.parse(literal) as string, key)}`)
+    // The generated vanilla code's literals are single-quoted, in a line or within one.
+    .replace(/(\w+): '(<svg[^'\\]*)'/g, (_, key: string, svg: string) => `${key}: ${icons.name(svg, key)}`);
   const imports = icons.imports();
   const declarations = icons.declarations();
   if (!imports && !declarations) return code;

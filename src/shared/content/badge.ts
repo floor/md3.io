@@ -4,7 +4,7 @@ import type { BadgeConfig } from 'material/components/badge';
 import { type ComponentState, bool, choose, section, string, text, toggle } from './types';
 
 export const badgeComponent = {
-  group: 'Communication', name: 'Badge', factory: 'createBadge', variable: 'badge',
+  group: 'Communication', name: 'Badges', factory: 'createBadge', variable: 'badge',
   description: 'Draw attention to something new. Try dots, counts, and labels attached to an action.',
   summary: 'A small signal for updates and counts.', styles: ['icon-button', 'badge'],
   scenarios: [],

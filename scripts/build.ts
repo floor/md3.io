@@ -1,17 +1,25 @@
-import { mkdir, cp, writeFile } from 'node:fs/promises';
+import { mkdir, cp, writeFile, readdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { realpathSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { choiceSheet } from './theme-chooser-sheets';
+import { themeChoices } from '../src/shared/theme-choice';
 import { bundleCss, stylesheetBundles } from '../src/server/css';
 
 const root = resolve(import.meta.dir, '..');
 const outdir = resolve(root, 'dist');
 await mkdir(outdir, { recursive: true });
-const options = { outdir, target: 'browser', splitting: true, minify: true, sourcemap: 'external' } as const;
-// The components overview is built on its own: each card's module is a chunk, and the
-// chunks the cards share are split by which cards use them, not also by which of the
-// other pages do.
-for (const names of [['site', 'playground', 'preview', 'examples', 'styles', 'styles-frame', 'theme-app'], ['catalog']]) {
-  const result = await Bun.build({ ...options, entrypoints: names.map(name => resolve(root, `src/client/${name}.ts`)) });
+const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].[ext]' }, target: 'browser', splitting: true, minify: true, sourcemap: 'external' } as const;
+// A single lifecycle registry is shared even by independently bundled page entries.
+// Keeping the catalog and material-panel groups separate avoids pulling their full
+// component tables into other pages' initial chunks.
+for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs'], ['playground-material'], ['catalog']]) {
+  const result = await Bun.build({ ...options,
+    entrypoints: names.map(name => resolve(root, `src/client/${name}.ts`)),
+    plugins: [{ name: 'page-lifecycle', setup(build) {
+      build.onResolve({ filter: /(?:^|\/)page-lifecycle$/ }, () => ({ path: '/dist/page-lifecycle.js', external: true }));
+    } }],
+  });
   if (!result.success) {
     for (const log of result.logs) console.error(log);
     process.exit(1);
@@ -22,8 +30,26 @@ for (const names of [['site', 'playground', 'preview', 'examples', 'styles', 'st
 const mtrlDist = resolve(dirname(realpathSync(resolve(root, 'node_modules/material/package.json'))), 'dist');
 await cp(resolve(mtrlDist, 'styles'), resolve(outdir, 'material/styles'), { recursive: true });
 await cp(resolve(mtrlDist, 'themes'), resolve(outdir, 'material/themes'), { recursive: true });
+for (const choice of themeChoices.filter(c => c.color !== 'purple')) await writeFile(resolve(outdir, 'material/themes', `${choice.theme}.css`), choiceSheet(choice));
+// material-addons' light-DOM styles are that package's one stylesheet; an example frame
+// using an addons component links it (server.ts's addonsStylesheet).
+await mkdir(resolve(outdir, 'material-addons'), { recursive: true });
+await cp(resolve(root, 'node_modules/material-addons/dist/styles.css'), resolve(outdir, 'material-addons/styles.css'));
 // The elements' pre-upgrade rules, for the components overview's cards.
 await cp(resolve(mtrlDist, 'elements/preupgrade.css'), resolve(outdir, 'material/elements/preupgrade.css'));
+// The elements' shadow-root stylesheets, for material/ssr's link mode: one shared,
+// cacheable copy instead of every server-rendered element carrying its own
+// (src/server/playground-panel.ts). The folder is named for its content, so its
+// URLs are cached for a year (isImmutableAsset), and base.json tells the server
+// where it is. Kept out of dist/material and dist/css: the manifest does not
+// re-hash these files one by one.
+const elementCss = resolve(mtrlDist, 'elements/css');
+const elementCssFiles = (await readdir(elementCss, { recursive: true })).filter(name => name.endsWith('.css')).sort();
+const elementCssHash = createHash('sha256');
+for (const name of elementCssFiles) elementCssHash.update(name).update(await readFile(resolve(elementCss, name)));
+const elementCssDir = `element-css/${elementCssHash.digest('hex').slice(0, 10)}`;
+await cp(elementCss, resolve(outdir, elementCssDir), { recursive: true, filter: source => !/\.(js|ts)$/.test(source) });
+await writeFile(resolve(outdir, 'element-css/base.json'), JSON.stringify({ base: `/dist/${elementCssDir}/` }));
 // One minified stylesheet per page type (dist/css/<page>.css), in the link order
 // the pages used to request. See stylesheetBundles.
 const cssDir = resolve(outdir, 'css');
@@ -31,9 +57,6 @@ await mkdir(cssDir, { recursive: true });
 await Promise.all((Object.keys(stylesheetBundles) as (keyof typeof stylesheetBundles)[]).map(async name => {
   await writeFile(resolve(cssDir, `${name}.css`), bundleCss(name));
 }));
-// Every example in every framework, into dist/examples.
-const examples = Bun.spawnSync(['bun', resolve(root, 'scripts/build-examples.ts')], { stdout: 'inherit', stderr: 'inherit' });
-if (examples.exitCode !== 0) process.exit(1);
 // Hashed names for every asset the HTML links, and the manifest the server reads.
 const manifest = Bun.spawnSync(['bun', resolve(root, 'scripts/write-asset-manifest.ts')], { stdout: 'inherit', stderr: 'inherit' });
 if (manifest.exitCode !== 0) process.exit(1);

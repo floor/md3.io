@@ -4,11 +4,11 @@ updated: 2026-09-30
 status: published
 ---
 
-# Extended FAB
+# Extended FABs
 
 An extended FAB is a floating action button with a label: for a screen's primary action where
 an icon alone would be a guess, such as "Compose" or "Add to cart". Where the icon is
-unambiguous, use the [FAB](/docs/components/fab/). See the
+unambiguous, use a [FAB](fab.md). See the
 [M3 extended FAB guidelines](https://m3.material.io/components/extended-fab/overview).
 
 ## Usage
@@ -26,7 +26,7 @@ extended-fab:
 
 ### Color, size and width
 
-`variant` takes the [FAB](/docs/components/fab/)'s color styles. `size` is `small` (56dp, the
+`variant` takes the [FAB](fab.md)'s color styles. `size` is `small` (56dp, the
 default), `medium` or `large`, each with its own icon, spacing and label type. `width: 'fluid'`
 stretches it to its container, as in a bottom sheet; `fixed` sizes it to its content.
 
@@ -65,8 +65,7 @@ extended-fab:
 ```
 
 `position` fixes it to a corner, 16dp from both edges. Elevation works as on the FAB, with
-`lower()` and `raise()`. Driving the collapse from a list's scrolling is planned for
-[Examples](/examples/).
+`lower()` and `raise()`.
 
 ## API
 
@@ -131,11 +130,7 @@ these tables are hand-written: keep them in line with the code, and add no prose
 
 ## Accessibility
 
-- A native `<button>`, named by its label, or by `ariaLabel`. Collapsed, the label is hidden
-  from view and still names the button.
-- `Tab` focuses it; `Space` and `Enter` activate it. Disabled, it leaves the tab order.
-- Focus shows as a 2dp `outline` ring, 2dp from the edge.
-- The label is one line, cut off with an ellipsis past 280dp: keep it to one or two words.
+<!-- accessibility -->
 
 ## Styling
 
