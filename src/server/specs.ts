@@ -288,7 +288,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Flutter's Material 3 has no values for it here yet. Token by token: each value, and whether it matches.`;
   // The token list's own heading after the cards, as M3's "Tokens & specs" (the owner, 2026-12-06).
   const tokensHeading = `<header class="matrix-masthead matrix-masthead--tokens"><h2 id="${escape(component.id)}-title">Tokens &amp; specs</h2>`
-    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in ${escape(guidelinesFullName)}, and in each implementation.</p></header>`;
+    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in each implementation.</p></header>`;
   const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">Specs</h2>`
     + `<p class="matrix-lede">${lede} <a class="text-link" href="/specs/">Every component</a></p>`
     + `</header>`;
