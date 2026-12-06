@@ -130,6 +130,8 @@ registerPage('specs', (content, life) => {
     const filter = tokenTable.querySelector<HTMLElement>('.token-measured');
     let only = false;
     const empty = tokenTable.querySelector<HTMLElement>('.token-empty');
+    // The folders' own state before a filter opened them all, put back when the filter clears.
+    let opened: Map<HTMLDetailsElement, boolean> | null = null;
     const apply = () => {
       for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) {
         row.hidden = (!!query && !(row.dataset.text ?? '').includes(query)) || (only && !row.hasAttribute('data-measured'));
@@ -141,10 +143,14 @@ registerPage('specs', (content, life) => {
         while (next && !next.classList.contains('token-kind')) { shown ||= !next.hidden; next = next.nextElementSibling as HTMLElement | null; }
         kind.hidden = !shown;
       }
-      for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')) {
+      const groups = [...tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')];
+      if ((query || only) && !opened) opened = new Map(groups.map(group => [group, group.open]));
+      for (const group of groups) {
         group.hidden = ![...group.querySelectorAll<HTMLElement>('.token-row')].some(row => !row.hidden);
         if (query || only) group.open = true;
+        else if (opened) group.open = opened.get(group) ?? group.open;
       }
+      if (!query && !only) opened = null;
       if (empty) empty.hidden = sets.some(set => !set.hidden && set.querySelector('.token-group:not([hidden])'));
     };
     life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {
