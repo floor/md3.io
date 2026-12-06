@@ -1,4 +1,4 @@
-// PM2 Ecosystem Configuration — next.md3.io, the preview of md3.io on material's next release.
+// PM2 Ecosystem Configuration — next.md3.io tracks md3.io's next branch on material@next (or latest after a release).
 // Started once, through pm2-admin's daemon as admin (never hand-start PM2):
 //   pm2 start ecosystem.next.config.cjs && pm2 save
 // The site is production's command on its own port, bound to loopback, in preview mode. The updater is one

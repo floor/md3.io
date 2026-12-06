@@ -90,6 +90,7 @@ try {
     await page.waitForTimeout(1000);
     const banner = page.getByRole('complementary', { name: 'Material next preview' });
     await banner.waitFor({ state: 'visible' });
+    assert.match(await banner.innerText(), /md3\.io next [a-f0-9]{7,40}/);
     const box = await banner.boundingBox(); assert(box && box.width > 0);
     assert(box.x >= 0 && box.x + box.width <= width + 1, 'banner fits narrow screens');
     await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-mode.png` });

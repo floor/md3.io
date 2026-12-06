@@ -23,18 +23,13 @@ describe('preview update decision', () => {
       expect(error).toContain('Preview failed:');
     }
   });
-  test('the three stop cases and a new preview', () => {
-    expect(previewDecision('3.18.0', '3.17.2').reason).toBe('next is not a prerelease');
-    expect(previewDecision('3.17.2-next.1', '3.17.2').reason).toBe('next is not newer than latest');
-    expect(previewDecision('3.18.0-next.10', '3.17.2', '3.18.0-next.10\n').reason).toBe('next is already running');
-    expect(previewDecision('3.18.0-next.10', '3.17.2').build).toBe(true);
-  });
-  test('proper SemVer prerelease ordering, numeric identifiers and invalid registry text', () => {
-    expect(previewDecision('3.18.0-next.10', '3.18.0-next.9').build).toBe(true);
-    expect(previewDecision('3.18.0-2', '3.18.0-a').build).toBe(false);
-    expect(previewDecision('3.18.0-a', '3.18.0-2').build).toBe(true);
-    expect(previewDecision('3.18.0-a.1', '3.18.0-a').build).toBe(true);
-    for (const bad of ['3.18.0-next.01', '3.18.0-next.1\nbun run other', '--help', '3.18.0+']) expect(() => previewDecision(bad, '3.17.2')).toThrow();
+  test('proper SemVer prerelease ordering and invalid registry text', () => {
+    const sha = 'b'.repeat(40);
+    expect(previewDecision('3.18.0-next.10', '3.18.0-next.9', sha).tag).toBe('next');
+    expect(previewDecision('3.18.0-2', '3.18.0-a', sha).tag).toBe('latest');
+    expect(previewDecision('3.18.0-a', '3.18.0-2', sha).tag).toBe('next');
+    expect(previewDecision('3.18.0-a.1', '3.18.0-a', sha).tag).toBe('next');
+    for (const bad of ['3.18.0-next.01', '3.18.0-next.1\nbun run other', '--help', '3.18.0+']) expect(() => previewDecision(bad, '3.17.2', sha)).toThrow();
   });
   test('only an ahead release offers the home preview link', () => {
     expect(previewSiteLink('3.18.0-next.1', '3.17.2')).toContain('href="https://next.md3.io/"');
@@ -54,7 +49,7 @@ describe('opt-in preview responses', () => {
       expect(body).toContain('Preview: material 3.18.0-next.10');
       expect(body).toContain('6 Dec 2026');
       expect(body).toContain(`https://github.com/floor/material/commit/${'a'.repeat(40)}`);
-      expect(body).toContain('md3.io main 123abcd');
+      expect(body).toContain('md3.io next 123abcd');
       expect(body).toContain('https://github.com/floor/material/issues/new/choose');
       if (!path.startsWith('/preview/')) expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
     }

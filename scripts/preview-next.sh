@@ -3,7 +3,7 @@
 # Operator setup, through the guarded systemd-owned PM2 daemon only, from the preview checkout:
 #   pm2 start ecosystem.next.config.cjs && pm2 save
 # That file starts the preview app (bun server.ts, as production, on 127.0.0.1:4301 with MD3_PREVIEW=next) and the
-# updater, a loop that runs this script every ten minutes.
+# updater, a loop that tracks md3.io's next branch every ten minutes.
 set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.
@@ -43,17 +43,20 @@ else
 fi
 recorded=
 [[ ! -f .preview-version ]] || recorded=$(cat .preview-version)
-decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" "$next" "$latest" "$recorded") || fail 'version decision failed.'
-echo "$decision"
-[[ "$decision" = build:* ]] || exit 0
+remote_next=$(git ls-remote --exit-code origin refs/heads/next) || fail 'cannot read origin/next.'
+next_sha=${remote_next%%$'\t'*}
+decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" "$next" "$latest" "$next_sha" "$recorded") || fail 'version decision failed.'
+IFS=$'\t' read -r action version tag reason <<<"$decision"
+echo "$action: material@$tag $version; $reason (md3.io next $next_sha)"
+[[ "$action" = build ]] || exit 0
 if [[ "${DRY_RUN:-}" = 1 ]]; then
-  integrity=$(npm view "material@$next" dist.integrity) || fail 'cannot read material integrity.'
+  integrity=$(npm view "material@$version" dist.integrity) || fail 'cannot read material integrity.'
 else
-  integrity=$("$runtime" --bun "$npm_cli" view "material@$next" dist.integrity) || fail 'cannot read material integrity.'
+  integrity=$("$runtime" --bun "$npm_cli" view "material@$version" dist.integrity) || fail 'cannot read material integrity.'
 fi
-expected_integrity=$("$runtime" "$script_dir/../src/server/preview-provenance.ts" verify "$next" "$integrity") || fail 'package provenance rejected; checkout unchanged.'
+expected_integrity=$("$runtime" "$script_dir/../src/server/preview-provenance.ts" verify "$version" "$integrity") || fail 'package provenance rejected; checkout unchanged.'
 if [[ "${DRY_RUN:-}" = 1 ]]; then
-  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin main' 'git reset --hard origin/main' "bun add --ignore-scripts --exact material@$next" 'verify bun.lock integrity against provenance' 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200 and Preview: material $next from http://127.0.0.1:4301/" "write $next to .preview-version only after HTTP 200"
+  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin next' 'git reset --hard origin/next' 'read the fetched full and short md3.io next SHAs' "bun add --ignore-scripts --exact material@$version" 'verify bun.lock integrity against provenance' 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200, Preview: material $version and the fetched md3.io next SHA from http://127.0.0.1:4301/" "write two lines (material $version, fetched md3.io next SHA) to .preview-version only after HTTP 200"
   exit 0
 fi
 bun='/home/admin/.bun/bin/bun'
@@ -101,12 +104,14 @@ expected_daemon_pid=$daemon_pid
 require_running_app
 
 
-git fetch origin main
-git reset --hard origin/main
+git fetch origin next
+git reset --hard origin/next
+built_sha=$(git rev-parse HEAD)
+built_short=$(git rev-parse --short HEAD)
 # Never let a linked dependency turn the install into a write outside this clone.
 [[ ! -L node_modules && ! -L node_modules/material ]] || fail 'linked dependency directory; refusing install.'
-"$bun" add --ignore-scripts --exact "material@$next"
-"$bun" "$script_dir/../src/server/preview-provenance.ts" lock "$next" "$expected_integrity" bun.lock
+"$bun" add --ignore-scripts --exact "material@$version"
+"$bun" "$script_dir/../src/server/preview-provenance.ts" lock "$version" "$expected_integrity" bun.lock
 "$bun" run build
 require_running_app
 pm2 reload md3.io-next
@@ -116,14 +121,14 @@ for ((attempt=0; attempt<30; attempt++)); do
   health=$(curl --max-time 5 -s -w $'\n%{http_code}' http://127.0.0.1:4301/ || true)
   code=${health##*$'\n'}
   body=${health%$'\n'*}
-  if [[ "$code" = 200 ]] && grep -Fq "Preview: material $next</strong>" <<<"$body"; then
+  if [[ "$code" = 200 ]] && grep -Fq "Preview: material $version</strong>" <<<"$body" && grep -Fq "md3.io next $built_short</span>" <<<"$body"; then
     version_file=$(mktemp "$dir/.preview-version.XXXXXX")
-    printf '%s\n' "$next" > "$version_file"
+    printf '%s\n' "$version" "$built_sha" > "$version_file"
     mv -f "$version_file" .preview-version
-    echo "Preview material@$next answers 200; version recorded."
+    echo "Preview material@$tag $version and md3.io next $built_sha answer 200; both recorded."
     exit 0
   fi
   sleep 1
 done
-fail "preview did not answer 200 with material@$next (last status: $code); version was not recorded."
+fail "preview did not answer 200 with material@$version and md3.io next $built_sha (last status: $code); versions were not recorded."
 }
