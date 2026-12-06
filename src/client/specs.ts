@@ -9,8 +9,7 @@ import 'material/elements/css/icon-button';
 import 'material/elements/css/button';
 import 'material/elements/css/search';
 import 'material/elements/css/select';
-import 'material/elements/css/tooltip';
-import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField, defineTooltip } from 'material/elements';
+import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField } from 'material/elements';
 import { createVList, data, groups } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
@@ -102,7 +101,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
 
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
-  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect(); defineTooltip();
+  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect();
   mountSuccessColor(life);
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
@@ -151,30 +150,6 @@ registerPage('specs', (content, life) => {
       only = typeof detail?.selected === 'boolean' ? detail.selected : filter!.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') === 'true';
       apply();
     });
-    // The value's chain in the table's one tooltip; a colour adds the hex the current theme draws its role in.
-    const tip = tokenTable.querySelector<HTMLElement & { target?: HTMLElement | null; show?: () => void; hide?: () => void }>('.token-tip');
-    let shown: HTMLElement | null = null;
-    const show = (event: Event) => {
-      const cell = (event.target as HTMLElement).closest<HTMLElement>('[data-tip]');
-      if (!tip || !cell || cell === shown) return;
-      shown = cell;
-      const swatch = cell.querySelector<HTMLElement>('.token-swatch');
-      const [r, g, b] = swatch ? (getComputedStyle(swatch).backgroundColor.match(/[\d.]+/g) ?? []).map(Number) : [];
-      const hex = r === undefined ? '' : ` · #${[r, g, b].map(n => Math.round(n ?? 0).toString(16).padStart(2, '0')).join('').toUpperCase()} in the current theme`;
-      tip.target = cell;
-      tip.setAttribute('text', `${cell.dataset.tip}${hex}`);
-      tip.show?.();
-    };
-    const hide = (event: Event) => {
-      const next = (event as PointerEvent | FocusEvent).relatedTarget as Node | null;
-      if (!shown || (next && shown.contains(next))) return;
-      shown = null;
-      tip?.hide?.();
-    };
-    for (const [on, off] of [['pointerover', 'pointerout'], ['focusin', 'focusout']] as const) {
-      life.events(tokenTable)?.addEventListener(on, show);
-      life.events(tokenTable)?.addEventListener(off, hide);
-    }
     life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', apply);
   }
   page.classList.add('matrix--scripted');

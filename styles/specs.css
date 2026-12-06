@@ -294,7 +294,11 @@
 .token-value--shape, .token-value--elevation { background: var(--mtrl-sys-color-surface-container); }
 .token-shape { width: 88px; height: 36px; border: 2px solid var(--mtrl-sys-color-primary); border-radius: var(--corner); background: var(--mtrl-sys-color-primary-container); }
 .token-tile { width: 48px; height: 40px; border-radius: 8px; background: var(--mtrl-sys-color-surface-container-lowest); box-shadow: 0 1px 3px 1px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent); }
-.token-value--type { font: 500 22px/28px var(--font-sans); background: var(--mtrl-sys-color-surface-container); }
+.token-value--type { background: var(--mtrl-sys-color-surface-container); }
+.token-value--type > span:first-child { font: 500 22px/28px var(--font-sans); }
+/* M3's full value on the cell itself (the owner, 2026-12-06), small, in the mono face of the token keys. */
+.token-value:has(.token-value__ref) { gap: 4px; padding-block: 8px; }
+.token-value__ref { font: 400 11px/14px var(--font-mono, ui-monospace, monospace); color: var(--text-muted); overflow-wrap: normal; }
 .token-impl { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
 .token-impl__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (width < 840px) {

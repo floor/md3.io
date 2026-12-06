@@ -144,30 +144,26 @@ const pairOf = (name: string): string => {
   if (name.startsWith('surface') || name === 'outline-variant') return 'on-surface';
   return `on-${name.replace(/-fixed-dim$/, '-fixed')}`;
 };
-const swatch = (role: { name: string; light?: string }) => NOT_MATERIAL.has(role.name)
+const swatch = (role: { name: string; light?: string }, label = role.name) => NOT_MATERIAL.has(role.name)
   ? `<span class="token-role-only"><span>${escape(role.name)}</span><span class="token-role-only__note">not yet a material role</span></span>`
-  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''});--swatch-on:var(--${PREFIX}-sys-color-${pairOf(role.name)}, var(--${PREFIX}-sys-color-on-surface))"><span>${escape(role.name)}</span></span>`;
+  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''});--swatch-on:var(--${PREFIX}-sys-color-${pairOf(role.name)}, var(--${PREFIX}-sys-color-on-surface))"><span>${escape(label)}</span></span>`;
 
-/** M3's value as a chain, as m3.material.io's value popover shows it: the system token, then what it comes to. */
-const chainOf = (token: Token): string => {
-  const steps = [token.value, token.resolved, token.kind === 'shape' ? token.shape?.corner : undefined]
-    .filter((step): step is string | number => step !== null && step !== undefined && step !== '').map(String);
-  return [...new Set(steps)].join(' → ');
-};
-
-/** M3's value, drawn: a swatch per scheme, a corner, a raised tile, "Aa", or the value as text. Its chain shows in the
- *  table's tooltip, on hover or focus. */
+/** M3's value, drawn, with its full value on it (the owner, 2026-12-06: the full value in the swatch, no tooltip):
+ *  a colour swatch named by its full role, a corner, a raised tile or "Aa" over the value, or the value as text. */
 const visual = (token: Token): string => {
-  const text = escape(short(token.resolved ?? token.value));
-  const chain = chainOf(token);
-  const tip = chain && chain !== String(token.value ?? '').replace(/^md\.(sys|ref)\./, '') || /^md\./.test(String(token.value ?? '')) ? ` tabindex="0" data-tip="${escape(chain)}"` : '';
+  const value = token.value === null || token.value === undefined ? '' : String(token.value);
+  const reference = /^md\./.test(value);
+  // The system token without md.sys. (the column is M3's), breaking only after a dot.
+  const ref = reference ? `<span class="token-value__ref">${escape(value.replace(/^md\.(sys|ref)\./, '')).split('.').join('.<wbr>')}</span>` : '';
   if (token.kind === 'colour' && token.colour?.role?.startsWith('md.sys.color.')) {
-    return `<span class="token-value token-value--colour"${tip}>${swatch({ name: token.colour.role.replace(/^md\.sys\.color\./, ''), light: token.colour.light })}</span>`;
+    return `<span class="token-value token-value--colour">${swatch({ name: token.colour.role.replace(/^md\.sys\.color\./, ''), light: token.colour.light })}</span>`;
   }
-  if (token.kind === 'shape') return `<span class="token-value token-value--shape"${tip}><span class="token-shape" style="--corner:${CORNER[token.shape?.corner ?? ''] ?? '12px'}"></span></span>`;
-  if (token.kind === 'elevation') return `<span class="token-value token-value--elevation"${tip}><span class="token-tile"></span></span>`;
-  if (token.kind === 'typography') return `<span class="token-value token-value--type"${tip}>Aa</span>`;
-  return `<span class="token-value"${tip}>${text}</span>`;
+  if (token.kind === 'shape') return `<span class="token-value token-value--shape"><span class="token-shape" style="--corner:${CORNER[token.shape?.corner ?? ''] ?? '12px'}"></span>${ref}</span>`;
+  if (token.kind === 'elevation') return `<span class="token-value token-value--elevation"><span class="token-tile"></span>${ref}</span>`;
+  if (token.kind === 'typography') return `<span class="token-value token-value--type"><span>Aa</span>${ref}</span>`;
+  const resolved = token.resolved === null || token.resolved === undefined ? '' : String(token.resolved);
+  if (reference) return `<span class="token-value">${resolved ? `<span>${escape(short(resolved))}</span>` : ''}${ref}</span>`;
+  return `<span class="token-value">${escape(short(token.resolved ?? token.value))}</span>`;
 };
 
 // Flutter's column stays out of the list for now (the owner, 2026-12-06); its card above still counts it.
@@ -225,8 +221,6 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   const extra = unmapped.length ? `<details class="token-group token-unmapped"><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">Measured by material, with no M3 token</span><span class="token-group__count">${unmapped.length}</span>${symbols.expandMore}</summary>`
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped"><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
   return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}`
-    // One tooltip for the whole table, moved to the value the pointer or focus reaches.
-    + m('tooltip', { class: 'token-tip', position: 'top', 'no-show-on-hover': true, 'no-show-on-focus': true, text: ' ' }, '')
     // The dots' legend, after the list.
     + `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul></div>`;
 }
