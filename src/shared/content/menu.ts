@@ -15,8 +15,9 @@ interface MenuSet {
  * Named menus from m3.material.io/components/menus/guidelines (read 6 October
  * 2026). `default` is not here: today's Save, Share and Download stay exactly
  * as they were. Dietary marks only Nut-free: `setSelected` takes one id
- * (material/.../menu/features/controller.ts). Share and Download carry a
- * submenu arrow and no children, as the file figure shows them.
+ * (material/.../menu/features/controller.ts). Share and Download open real
+ * submenus on the stage (Copy link and Email; PDF and Plain text): an arrow
+ * that opens nothing is a false affordance, whatever the file figure shows.
  */
 const menuSets: Record<string, MenuSet> = {
   'link-context': {
@@ -51,8 +52,14 @@ const menuSets: Record<string, MenuSet> = {
         { id: 'slides', text: 'Slides' },
       ] },
       { id: 'offline', text: 'Offline mode', icon: symbols.check },
-      { id: 'share', text: 'Share', icon: symbols.share, hasSubmenu: true },
-      { id: 'download', text: 'Download', icon: symbols.download, hasSubmenu: true },
+      { id: 'share', text: 'Share', icon: symbols.share, hasSubmenu: true, submenu: [
+        { id: 'link', text: 'Copy link' },
+        { id: 'email', text: 'Email' },
+      ] },
+      { id: 'download', text: 'Download', icon: symbols.download, hasSubmenu: true, submenu: [
+        { id: 'pdf', text: 'PDF' },
+        { id: 'plain-text', text: 'Plain text' },
+      ] },
     ],
   },
   'dietary-filter': {
@@ -95,8 +102,9 @@ const menuSetControl: Control = {
 
 /**
  * The menu's scenarios, from m3.material.io (read 6 October 2026). Options name
- * playground controls only. Each one opens. Create's children are in the file
- * menu; the panel opens on hover or ArrowRight and is not open on the stage.
+ * playground controls only. Each one opens. Create's, Share's and Download's
+ * children are in the file menu; a panel opens on hover or ArrowRight and is
+ * not open on the stage.
  * Dietary marks Nut-free; the figure's second check is a gap.
  */
 const menuScenarios: readonly Scenario[] = [
