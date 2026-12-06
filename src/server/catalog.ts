@@ -5,6 +5,7 @@
 // The overlay cards build theirs from the same factory in a live host
 // (src/client/catalog/<slug>.ts): a trigger inside the card, and the real
 // overlay, which opens in the top layer or as a modal and closes normally.
+import 'material/components/scaffold/server';
 import { symbols } from '../shared/icons';
 import { addonSlugs } from '../shared/addons';
 import { components, componentSlugs, type ComponentSlug } from '../shared/components';
@@ -125,6 +126,11 @@ const visuals: Record<ComponentSlug, string> = {
   'loading-indicator': m('loading-indicator', { size: 72, 'aria-label': 'Loading your content' }) + m('loading-indicator', { size: 72, contained: true, 'aria-label': 'Loading your content' }),
   snackbar: `<${SURFACES.snackbar}></${SURFACES.snackbar}>`,
   tooltip: `<${SURFACES.tooltip}></${SURFACES.tooltip}>`,
+  // Layout
+  // Panes beside a rail, as M3's scaffold overview draws it (m3.material.io/foundations/layout/scaffold/overview, read 2026-12-06).
+  // The card's render draws it (material/components/scaffold/server, imported for that).
+  scaffold: div('catalog-scaffold', m('scaffold', { layout: 'list-detail', 'two-pane-min-width': 200, 'fixed-pane-width': 96, 'list-label': 'Inbox', 'detail-label': 'Message' },
+    '<div slot="list" class="catalog-scaffold__pane"></div><div slot="detail" class="catalog-scaffold__pane"></div>')),
 };
 
 /** Which part of a device each scene shows: components that live in a screen sit in one. */

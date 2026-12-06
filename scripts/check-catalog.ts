@@ -10,6 +10,9 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { addonDocGroup, docGroups } from '../src/server/content';
 import { componentSlugs, components } from '../src/shared/components';
+import { isHiddenComponent } from '../src/shared/visibility';
+// The checks see the published site: a component not published yet (scaffold) has no card there.
+const publishedSlugs = componentSlugs.filter(slug => !isHiddenComponent(slug));
 import { addonSlugs, addons, playgroundHref } from '../src/shared/addons';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
@@ -41,7 +44,7 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
   // A hidden Add-ons section (src/shared/visibility.ts) has no docs group.
   const addonDocs: typeof addonDocGroup.items = [];
   if (docs) assert(await pane.locator('[part~="section-label"]').filter({ hasText: /^Components$/ }).count() === 1, 'Docs has a Components section');
-  const inventory = docs ? docGroups.filter(group => group !== addonDocGroup).flatMap(group => group.items) : componentSlugs.map(slug => ({
+  const inventory = docs ? docGroups.filter(group => group !== addonDocGroup).flatMap(group => group.items) : publishedSlugs.map(slug => ({
     slug, name: components[slug].name, href: `/components/${slug}/`,
   }));
   const rows = await pane.locator('[part~="items"]').evaluate(items => [...items.children].flatMap(item => {
@@ -214,7 +217,7 @@ try {
   assert(far.every(card => !card.loaded), `Cards far below the viewport loaded at once: ${far.filter(card => card.loaded).map(card => card.slug).join(', ')}`);
   await loadAll();
   const state = await inspect(page);
-  assert(state.cards.length === componentSlugs.length, `The overview shows ${state.cards.length} cards, not ${componentSlugs.length}`);
+  assert(state.cards.length === publishedSlugs.length, `The overview shows ${state.cards.length} cards, not ${publishedSlugs.length}`);
   // One link a card, its title (the owner's card, d64007c).
   for (const [index, card] of state.cards.entries()) {
     const slug = catalogOrder[index]!;
@@ -419,7 +422,7 @@ try {
   narrow.on('request', request => requests.add(request.url()));
   await narrow.goto(`${base}/components/`);
   const compactGallery = narrow.getByRole('region', { name: 'Component previews' });
-  assert(await compactGallery.locator('.component-card h3 a').count() === componentSlugs.length, 'The compact overview exposes every card title');
+  assert(await compactGallery.locator('.component-card h3 a').count() === publishedSlugs.length, 'The compact overview exposes every card title');
   await narrow.locator('.catalog-visual--button m-button:defined').first().waitFor();
   assert(await compactGallery.locator('.catalog-visual').first().isVisible(), 'The compact overview shows the live preview');
   assert(await narrow.locator('md3-catalog-tooltip').evaluate(element => !element.matches(':defined')), 'The compact overview upgraded a far-off card on load');
@@ -473,7 +476,7 @@ try {
         slugs.map(slug => `/components/${slug}/`), `${width}px: ${name} contains its A–Z card links`);
     }
     const titles = gallery.getByRole('heading', { level: 3 }).and(gallery.locator('.component-card__body > h3'));
-    assert(await titles.count() === componentSlugs.length, `${width}px: every card has an H3 title`);
+    assert(await titles.count() === publishedSlugs.length, `${width}px: every card has an H3 title`);
     assert(await page.getByText('Browse components', { exact: true }).count() === 0, `${width}px: temporary component picker on the overview`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: the index overflows`);
     if (width >= 1600) {

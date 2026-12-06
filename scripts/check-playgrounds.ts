@@ -22,7 +22,8 @@ try {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`${base}/components/dialog/`, { waitUntil: 'networkidle' });
-  const size = page.locator('.property-section .playground-group').first();
+  // Size by its heading: the Expressive section now comes first.
+  const size = page.locator('[aria-labelledby="property-size"] .playground-group').first();
   const blocks = size.locator('.playground');
   assert(await blocks.count() === 3, 'Size has three blocks');
   const medium = blocks.nth(1);

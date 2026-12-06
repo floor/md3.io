@@ -56,6 +56,7 @@ import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
 import createSegmentedButton from 'material/components/segmented-button';
+import { createScaffold } from 'material/components/scaffold';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
@@ -574,6 +575,13 @@ function create(state: ComponentState) {
       group.on('click', event => message(`${event.button.element.getAttribute('aria-label') || 'Action'} clicked`));
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
       return group;
+    }
+    case 'scaffold': {
+      // A frame with its panes named, each a placeholder: the scaffold has no playground of its own yet.
+      const config = components.scaffold.config(state);
+      const names: Record<string, string[]> = { 'list-detail': ['list', 'detail'], 'supporting-pane': ['main', 'supporting'], feed: ['feed'], 'single-pane': ['main'] };
+      const panes = Object.fromEntries((names[config.layout ?? 'list-detail'] ?? []).map(pane => { const box = document.createElement('div'); box.textContent = pane; return [pane, box]; }));
+      return createScaffold({ ...config, panes });
     }
     case 'segmented-button': {
       const segmented = createSegmentedButton(components['segmented-button'].config(state));

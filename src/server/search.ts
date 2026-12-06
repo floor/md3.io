@@ -12,6 +12,7 @@ import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
 import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide } from './content';
 import { elementMeta } from './elements-meta';
+import { isHiddenComponent } from '../shared/visibility';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, playgroundHref } from '../shared/addons';
 import { stylesPublic } from '../shared/visibility';
@@ -85,7 +86,7 @@ function plainText(source: string): string {
 }
 
 function componentDocuments(): IndexDocument[] {
-  return [...componentSlugs, ...(addonsPublic ? addonSlugs : [])].map(slug => {
+  return [...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs : [])].map(slug => {
     const addon = isAddon(slug);
     const href = playgroundHref(slug);
     const component = components[slug];
@@ -235,7 +236,7 @@ export function nameForms(name: string): [string, string] {
 
 /** A query that is exactly one component's singular or plural name opens that page. */
 const exactComponentPage = new Map<string, string>();
-for (const slug of componentSlugs) {
+for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
   const url = `/components/${slug}/`;
   for (const form of nameForms(components[slug].name)) {
     const previous = exactComponentPage.get(form);

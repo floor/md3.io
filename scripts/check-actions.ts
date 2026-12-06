@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { components, componentCode, componentSlugs, initialComponentState } from '../src/shared/components';
+import { isHiddenComponent } from '../src/shared/visibility';
 import * as panel from './panel-driver';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
@@ -179,7 +180,7 @@ try {
   assert(!(await codeText()).includes('placement'), 'fab-menu: none puts placement back in the code panel');
   await panel.showCode(page, false);
   await page.goto(`${server.url}components/`);
-  assert(await page.locator('.component-card').count() === componentSlugs.length, 'Catalog is missing a component');
+  assert(await page.locator('.component-card').count() === componentSlugs.filter(slug => !isHiddenComponent(slug)).length, 'Catalog is missing a component');
   await page.screenshot({ animations: 'disabled', path: `${output}/actions-catalog.png`, fullPage: true });
   assert(errors.length === 0, errors.join('\n'));
   console.log('All Actions browser checks passed.');

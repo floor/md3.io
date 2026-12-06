@@ -4,7 +4,7 @@ import { componentSlugs, components, initialComponentState } from '../src/shared
 import { dialogDefaults, menuDefaults, snackbarDefaults, timepickerDefaults, tooltipDefaults } from '../src/client/catalog/defaults';
 import { catalogTokens, catalogVisuals, SURFACES } from '../src/server/catalog';
 import { baseline, scopedTokens } from '../src/server/tokens';
-import { addonsPublic } from '../src/shared/visibility';
+import { addonsPublic, isHiddenComponent } from '../src/shared/visibility';
 
 
 const get = async (path: string) => (await handleRequest(new Request(`http://md3.test${path}`))).text();
@@ -38,7 +38,7 @@ describe('the components overview', () => {
     expect(html).toContain(catalogTokens);
     expect(html).not.toContain('material/styles/base.css');
     const cards = html.split('class="component-card"').slice(1);
-    expect(cards.length).toBe(componentSlugs.length);
+    expect(cards.length).toBe(componentSlugs.filter(slug => !isHiddenComponent(slug)).length);
     for (const card of cards) expect(card.split('</a>')[0]).not.toContain('↗');
   });
   test("the overlay cards' configs are the playground's initial ones", () => {
