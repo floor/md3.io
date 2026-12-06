@@ -731,10 +731,11 @@ try {
         await waitForOpacity(page);
         const component = components[slug];
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
-        // The named snackbar snippets show the feedback itself. Its actions
-        // in context are exercised by check-communication.
-        const subject = scenario && slug === 'snackbar' ? '.mtrl-snackbar' : undefined;
-        const isComparedRoot = (className: string) => isRootClass(className) && (!subject || `.${className}` === subject);
+        // The named snippets show the component. The communication and selection
+        // checks exercise it in the surrounding scene.
+        const subject = scenario && (slug === 'snackbar' || slug === 'chips') ? `.mtrl-${slug}` : undefined;
+        const isComparedRoot = (className: string) => isRootClass(className)
+          && (!subject || `.${className}` === subject || (slug === 'chips' && className === 'mtrl-chip'));
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
           const all = new Set<string>();

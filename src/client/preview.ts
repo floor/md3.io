@@ -52,6 +52,8 @@ import 'material/elements/css/list';
 import 'material/elements/css/progress';
 import 'material/elements/css/radios';
 import 'material/elements/css/slider';
+import 'material/elements/css/text-field';
+import { defineTextField } from 'material/elements';
 import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
@@ -485,7 +487,71 @@ function create(state: ComponentState) {
       control.on('remove', event => {
         message(`Removed: ${event.chip.getLabel()}`);
       });
-      return control;
+      const cardTitle = {
+        'email-recipients': 'New message',
+        'experience-actions': 'Juniper Kitchen',
+        'quick-replies': 'Design team',
+        'category-filters': 'Filter catalog',
+      }[String(state.chipSet)];
+      if (!cardTitle) return control;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', cardTitle);
+      const body = document.createElement('div');
+      body.style.cssText = 'display:grid;min-width:0;gap:12px';
+      const context = (text: string) => {
+        const paragraph = document.createElement('p');
+        paragraph.style.margin = '0';
+        paragraph.textContent = text;
+        return paragraph;
+      };
+      let apply: ReturnType<typeof createButton> | undefined;
+      if (state.chipSet === 'email-recipients') {
+        defineTextField();
+        const to = document.createElement('m-text-field');
+        to.setAttribute('label', 'To');
+        to.setAttribute('type', 'email');
+        to.setAttribute('placeholder', 'Add an email address');
+        card.setAttribute('subhead', 'Design review on Friday');
+        body.append(to);
+      } else if (state.chipSet === 'experience-actions') {
+        card.setAttribute('subhead', 'Your restaurant review');
+        body.append(context('The grilled halloumi and lemon potatoes were excellent.'));
+        control.getChips().forEach(chip => chip.on('click', () => message(chip.getLabel())));
+      } else if (state.chipSet === 'quick-replies') {
+        const incoming = document.createElement('m-card');
+        incoming.setAttribute('variant', 'filled');
+        incoming.setAttribute('headline', 'Maya Patel');
+        incoming.append(context('Here’s the updated layout. Can we send it to the client?'));
+        const reply = context('');
+        reply.hidden = true;
+        control.getChips().forEach(chip => chip.on('click', () => {
+          reply.hidden = false;
+          reply.textContent = `You: ${chip.getLabel()}`;
+          message(`Replied: ${chip.getLabel()}`);
+        }));
+        body.append(incoming, reply);
+      } else {
+        const results = context('Choose categories to narrow your results.');
+        body.append(results);
+        apply = createButton({ text: 'Apply filters', variant: 'tonal' });
+        apply.element.slot = 'actions';
+        card.append(apply.element);
+        apply.on('click', () => {
+          const labels = control.getSelectedChips().map(chip => chip.getLabel());
+          results.textContent = labels.length ? `Showing: ${labels.join(', ')}` : 'Showing all categories';
+          message(results.textContent);
+        });
+      }
+      body.append(control.element);
+      card.append(body);
+      const element = document.createElement('section');
+      element.className = 'chips-scene';
+      element.style.cssText = 'width:min(100%,410px);min-width:0';
+      element.append(card);
+      return { element, destroy: () => { apply?.destroy(); control.destroy(); } };
     }
     case 'slider': {
       const control = createSlider(components.slider.config(state));
