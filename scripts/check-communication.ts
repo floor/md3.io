@@ -97,6 +97,33 @@ try {
       await frame.getByRole('button', { name: 'Show snackbar' }).click();
       await frame.getByRole('button', { name: 'Undo', exact: true }).press('Escape');
       await page.locator('#playground-status').filter({ hasText: 'Snackbar closed: escape' }).waitFor();
+
+      for (const [id, action, result, restored] of [
+        ['email-archived-undo', 'Archive email', 'No messages in Inbox', 'Maya Patel · Today'],
+        ['saved-to-album', 'Save photo', 'Saved to Vacation', null],
+        ['all-changes-saved', 'Save changes', 'Draft up to date', null],
+        ['photo-added', 'Add photo', 'Added to Natural Light', 'Photo library'],
+      ] as const) {
+        await panel.chooseScenario(page, id);
+        const scene = frame.locator('.snackbar-scene');
+        const snackbar = frame.locator('.mtrl-snackbar--visible');
+        await scene.getByText(result, { exact: true }).waitFor();
+        await snackbar.waitFor();
+        assert(await panel.scenarioValue(page) === id, `${id}: initially showing the scene changed the scenario`);
+        if (restored) {
+          await snackbar.getByRole('button', { name: 'Undo', exact: true }).click();
+          await scene.getByText(restored, { exact: true }).waitFor();
+        } else {
+          assert(await snackbar.getByRole('button', { name: 'Undo', exact: true }).count() === 0, `${id}: unexpected Undo`);
+          await toggle('visible');
+        }
+        await snackbar.waitFor({ state: 'hidden' });
+        await scene.getByRole('button', { name: action, exact: true }).click();
+        await snackbar.waitFor();
+        await scene.getByText(result, { exact: true }).waitFor();
+      }
+      await reset();
+      await frame.getByRole('button', { name: 'Show snackbar', exact: true }).waitFor();
     } else if (slug === 'tooltip') {
       // Hover and focus show the tooltip. They must not check Visible, leave
       // the scenario, or rewrite the code. That failed on eb6b7ad, where the

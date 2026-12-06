@@ -14,6 +14,8 @@ import createBadge from 'material/components/badge';
 import createProgress from 'material/components/progress';
 import createLoadingIndicator from 'material/components/loading-indicator';
 import createSnackbar from 'material/components/snackbar';
+import 'material/elements/css/card';
+import { defineCard } from 'material/elements';
 import createTooltip from 'material/components/tooltip';
 import createCard from 'material/components/card';
 import type { CardConfig } from 'material/components/card';
@@ -68,7 +70,7 @@ import { appBarContent } from '../shared/content/app-bar';
 import { railHeaderForm } from '../shared/content/navigation-rail';
 import { tabsAriaLabel } from '../shared/content/tabs';
 import { menuSelectedId } from '../shared/content/menu';
-import { artElement } from '../shared/content/types';
+import { artElement, landscape } from '../shared/content/types';
 import { tooltipTarget } from '../shared/content/tooltip';
 import { symbols } from '../shared/icons';
 
@@ -104,6 +106,44 @@ const syncValues = (values: ComponentState) => {
   post({ type: 'md3:values', values });
 };
 const dateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+const snackbarScenes = {
+  'email-archived-undo': {
+    title: 'Inbox', detail: 'Project notes', action: 'Archive email',
+    before: 'Maya Patel · Today', after: 'No messages in Inbox', inbox: true,
+  },
+  'saved-to-album': {
+    title: 'Vacation album', detail: 'Lakeside trail', action: 'Save photo',
+    before: 'Photo library', after: 'Saved to Vacation', photo: landscape(1),
+  },
+  'all-changes-saved': {
+    title: 'Project notes', detail: 'Review the revised layout on Friday.', action: 'Save changes',
+    before: 'Unsaved changes', after: 'Draft up to date',
+  },
+  'photo-added': {
+    title: 'Natural Light album', detail: 'Morning in the hills', action: 'Add photo',
+    before: 'Photo library', after: 'Added to Natural Light', photo: landscape(0),
+  },
+} as const;
+let lastSnackbarScene: string | null = null;
+function currentSnackbarScene() {
+  const requested = new URLSearchParams(location.search).get('scenario');
+  // The frame URL carries the scenario in embedded figures. In the full
+  // playground the parent owns the selector and can change it without a reload.
+  const selection = window.frameElement?.id === 'preview'
+    ? parent.document.querySelector<HTMLElement & { value?: string }>('#scenario')
+    : null;
+  const selected = selection
+    ? new URLSearchParams(parent.location.search).get('scenario') ?? selection.value
+    : requested;
+  // Keep the context when an edit marks the scenario Custom. Default returns
+  // to the standalone demo.
+  if (selected !== 'custom') lastSnackbarScene = selected ?? null;
+  return lastSnackbarScene && Object.hasOwn(snackbarScenes, lastSnackbarScene)
+    ? snackbarScenes[lastSnackbarScene as keyof typeof snackbarScenes]
+    : undefined;
+}
+
 function create(state: ComponentState) {
   const instance = generation;
   const message = (value: string) => { if (instance === generation) report(value); };
@@ -132,7 +172,55 @@ function create(state: ComponentState) {
     case 'loading-indicator': return createLoadingIndicator(components['loading-indicator'].config(state));
     case 'snackbar': {
       const control = createSnackbar(components.snackbar.config(state));
-      const trigger = createButton({ text: 'Show snackbar', variant: 'tonal' });
+      const scene = currentSnackbarScene();
+      const trigger = createButton({ text: scene?.action ?? 'Show snackbar', variant: 'tonal' });
+      let element: HTMLElement = trigger.element;
+      if (scene) {
+        defineCard();
+        const card = document.createElement('m-card');
+        card.setAttribute('variant', 'outlined');
+        card.setAttribute('headline', scene.title);
+        const body = document.createElement('div');
+        let apply: (done: boolean) => void;
+        if ('inbox' in scene) {
+          const list = document.createElement('m-list');
+          list.setAttribute('selection', 'none');
+          const item = document.createElement('m-list-item');
+          list.append(item);
+          body.append(list);
+          apply = done => {
+            item.setAttribute('headline', done ? scene.after : scene.detail);
+            item.setAttribute('supporting-text', done ? '' : scene.before);
+          };
+        } else {
+          const caption = document.createElement('div');
+          const detail = document.createElement('p');
+          detail.style.margin = '0';
+          detail.textContent = scene.detail;
+          const status = document.createElement('p');
+          status.style.cssText = 'margin:4px 0 0;color:var(--mtrl-sys-color-on-surface-variant);font-size:14px';
+          caption.append(detail, status);
+          if ('photo' in scene) {
+            const image = document.createElement('img');
+            image.src = scene.photo;
+            image.alt = scene.detail;
+            image.style.cssText = 'display:block;width:64px;height:56px;object-fit:cover;border-radius:8px';
+            body.style.cssText = 'display:flex;align-items:center;gap:12px';
+            body.append(image);
+          }
+          body.append(caption);
+          apply = done => { status.textContent = done ? scene.after : scene.before; };
+        }
+        apply(state.visible === true);
+        trigger.element.slot = 'actions';
+        card.append(body, trigger.element);
+        element = document.createElement('section');
+        element.className = 'snackbar-scene';
+        element.style.cssText = 'width:min(100%,380px);min-width:0';
+        element.append(card);
+        trigger.on('click', () => apply(true));
+        if (state.hasAction) control.on('action', () => apply(false));
+      }
       trigger.on('click', () => control.show());
       // An open the page performs at load is not a visitor's event, the same way the
       // menu's first open is not. It is not reported, and it does not write Visible
@@ -145,7 +233,7 @@ function create(state: ComponentState) {
       });
       control.on('close', event => { sync({ visible: false }); message(`Snackbar closed: ${event.reason}`); });
       if (state.visible) control.show();
-      return { element: trigger.element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
+      return { element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
     }
     case 'tooltip': {
       const described = tooltipTarget(state);
