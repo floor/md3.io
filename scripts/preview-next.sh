@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Run only in the dedicated preview checkout. Never start a PM2 daemon or app.
-# Operator setup, through the guarded systemd-owned PM2 daemon only:
-# pm2 start /bin/bash --name md3.io-next-update -- -c 'while :; do /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh; sleep 600; done'
-# The preview app uses HOST=127.0.0.1 PORT=4301 MD3_PREVIEW=next. Copy its script
-# and interpreter from the existing production definition, never guess them.
+# Operator setup, through the guarded systemd-owned PM2 daemon only, from the preview checkout:
+#   pm2 start ecosystem.next.config.cjs && pm2 save
+# That file starts the preview app (bun server.ts, as production, on 127.0.0.1:4301 with MD3_PREVIEW=next) and the
+# updater, a loop that runs this script every ten minutes.
 set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.

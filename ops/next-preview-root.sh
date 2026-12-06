@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Owner-run setup, from the reviewed merge commit. The PR's run notes give this line with <merge-sha> and <sha256> filled in:
-# f=$(mktemp) && curl -fsSL -o "$f" https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/next-preview-root.sh && echo "<sha256>  $f" | sha256sum -c - && sudo bash "$f"; rm -f "$f"
+# Owner-run setup, from the reviewed merge commit. The PR's run notes give this line with <merge-sha> and <sha256> filled in.
+# Root downloads it to its own temporary file, checks the hash, runs that file, and keeps the script's exit status:
+# sudo bash -c 'set -euo pipefail; f=$(mktemp); trap "rm -f -- $f" EXIT; curl -fsSL -o "$f" https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/next-preview-root.sh; echo "<sha256>  $f" | sha256sum -c -; bash "$f"'
 # Nothing runs unless the whole file arrived: the body is one function, called on the last line.
 # Undo uses the same commit's ops/next-preview-root-undo.sh, fetched the same way.
 # The proxied next CNAME already exists. Production's site and certificate stay intact.
