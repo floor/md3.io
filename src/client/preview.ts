@@ -38,9 +38,9 @@ import { createToolbarScene } from './toolbar-scene';
 import { createSwitchScene } from './switch-scene';
 import createRadios from 'material/components/radios';
 import { createSliderScene } from './slider-scene';
-import createTextField from 'material/components/text-field';
+import { createTextFieldScene } from './text-field-scene';
 import createSelect from 'material/components/select';
-import createSearch from 'material/components/search';
+import { createSearchScene } from './search-scene';
 import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
 import { createChips, type ChipComponent } from 'material/components/chips';
@@ -680,56 +680,14 @@ function create(state: ComponentState) {
       return { element, destroy: () => { apply?.destroy(); control.destroy(); } };
     }
     case 'slider': return createSliderScene(state, sync, message);
-    case 'text-field': {
-      const config = components['text-field'].config(state);
-      const control = createTextField(config);
-      if (!String(state.label).trim()) control.input.setAttribute('aria-label', 'Text field');
-      control.input.addEventListener('input', () => { sync({ value: control.getValue() }); message('Text updated'); });
-      // The trailing button's behaviour is shared and keyed by the icon choice
-      // (`trailingBehaviour`); the label is only the accessible name, so typing one cannot
-      // change what the button does. The label's presence is what makes the icon a button:
-      // a clear button empties the field and shows while there is a value (m3.material.io
-      // text field guidelines); a password button swaps the type, the icon and its own
-      // label (text field accessibility).
-      const behaviour = config.trailingIconLabel ? trailingBehaviour(state) : undefined;
-      if (behaviour === 'clear') {
-        // A component stylesheet sets `display: flex` on this element, which outranks the
-        // `hidden` attribute; an inline display wins over both, and `''` hands the button
-        // back to the component's own rule.
-        const reflect = () => { if (control.trailingIcon) control.trailingIcon.style.display = control.getValue() ? '' : 'none'; };
-        control.input.addEventListener('input', reflect);
-        reflect();
-        control.on('trailing', () => { control.setValue(''); reflect(); sync({ value: '' }); message('Text cleared'); });
-      }
-      if (behaviour === 'show-password') {
-        control.on('trailing', () => {
-          // A single-line field: the factory types the input as input-or-textarea.
-          const input = control.input;
-          if (!(input instanceof HTMLInputElement)) return;
-          const shown = input.type === 'text';
-          input.type = shown ? 'password' : 'text';
-          control.setTrailingIcon(shown ? symbols.visibility : symbols.visibilityOff, shown ? 'Show password' : 'Hide password');
-          message(shown ? 'Password hidden' : 'Password shown');
-        });
-      }
-      return control;
-    }
+    case 'text-field': return createTextFieldScene(state, sync, message);
     case 'select': {
       const control = createSelect(components.select.config(state));
       if (!String(state.label).trim()) control.textField.input.setAttribute('aria-label', 'Select an option');
       control.on('change', () => { sync({ value: control.getValue() || '' }); message(`Selected: ${control.getText()}`); });
       return control;
     }
-    case 'search': {
-      const control = createSearch(components.search.config(state));
-      control.on('input', () => sync({ value: control.getValue() }));
-      control.on('clear', () => { sync({ value: '' }); message('Search cleared'); });
-      control.on('expand', () => { sync({ initialState: 'view' }); message('Search expanded'); });
-      control.on('collapse', () => { sync({ initialState: 'bar' }); message('Search collapsed'); });
-      control.on('suggestionSelect', () => { sync({ value: control.getValue() }); message(`Selected: ${control.getValue()}`); });
-      control.on('submit', () => message(`Search: ${control.getValue()}`));
-      return control;
-    }
+    case 'search': return createSearchScene(state, sync, message);
     case 'datepicker': {
       const control = createDatePicker(components.datepicker.config(state));
       control.on('change', () => {
