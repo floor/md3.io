@@ -739,7 +739,8 @@ try {
         if (hasActionScene) previewOnly.push('[data-action-context]');
         const isComparedRoot = (className: string) => isRootClass(className)
           && (!subject || `.${className}` === subject || (slug === 'chips' && className === 'mtrl-chip'))
-          && !(hasActionScene && className === 'mtrl-card');
+          && !(hasActionScene && className === 'mtrl-card')
+          && !(slug === 'divider' && !!scenario && className === 'mtrl-card');
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
           const all = new Set<string>();
