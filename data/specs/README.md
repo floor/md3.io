@@ -37,6 +37,6 @@ carries its set, state group, kind, M3 value (a role for colours), and material'
 values with a status (match, differs, no-value, not-applicable) and a method (measured, declared).
 `measuredUnmappedRows` lists material's measurements that have no M3 token.
 
-The token tables they feed show on next.md3.io only (`MD3_PREVIEW=next`). md3.io keeps the matrix rows above until
-the re-keyed data lands in material. On the dev server, a `.specs-tokens` file at the root may name another folder of
+They feed each component's token table, on md3.io's next branch (next.md3.io) until it is released. A component with
+no export keeps the matrix rows above. On the dev server, a `.specs-tokens` file at the root may name another folder of
 exports. `src/server/specs-tokens.ts` reads them; a token in two files counts once.

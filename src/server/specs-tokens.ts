@@ -2,9 +2,8 @@
 // each set's tokens in folders by state, each value drawn (a colour's swatch, a shape's corner, an elevation's tile, a
 // type style's "Aa"), with material's, Compose Material 3's and Flutter's values beside M3's.
 //
-// Behind a flag until the re-keyed data lands in material: on next.md3.io (MD3_PREVIEW=next) from the exports kept in
-// data/specs/m3-tokens/; on the dev server (MD3_LIVE_RELOAD_PORT) from the folder a .specs-tokens file at the root names,
-// or the same kept exports. md3.io itself (neither) keeps its matrix rows.
+// The exports come from data/specs/m3-tokens/; on the dev server (MD3_LIVE_RELOAD_PORT) a .specs-tokens file at the
+// root may name another folder of them. This work lives on md3.io's next branch (next.md3.io) until it is released.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
@@ -25,13 +24,11 @@ interface Export { schema: number; source?: string; family?: string; tokens: Tok
 const root = resolve(import.meta.dir, '../..');
 const kept = resolve(root, 'data/specs/m3-tokens');
 
-/** The export folder the flag names, or null: md3.io itself, or no such folder. Read per call, so tests can set it. */
+/** The export folder: the kept exports, or on the dev server the folder a .specs-tokens file names; null when absent. */
 const folder = (): string | null => {
   const env = typeof process !== 'undefined' ? process.env ?? {} : {};
-  if (env.MD3_PREVIEW === 'next') return existsSync(kept) ? kept : null;
-  if (!env.MD3_LIVE_RELOAD_PORT) return null;
   const file = resolve(root, '.specs-tokens');
-  const named = existsSync(file) ? readFileSync(file, 'utf8').trim().replace(/^~(?=\/)/, env.HOME ?? '~') : '';
+  const named = env.MD3_LIVE_RELOAD_PORT && existsSync(file) ? readFileSync(file, 'utf8').trim().replace(/^~(?=\/)/, env.HOME ?? '~') : '';
   return named && existsSync(named) ? named : existsSync(kept) ? kept : null;
 };
 
