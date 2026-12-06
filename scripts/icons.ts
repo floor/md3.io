@@ -147,6 +147,7 @@ const names = [
   'play_circle',
   'radio',
   'shopping_cart',
+  'payments',
   'stop',
   // The tooltip's present-now scenario (src/shared/content/tooltip.ts).
   'present_to_all',

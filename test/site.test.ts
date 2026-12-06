@@ -396,7 +396,7 @@ describe('extended fab scenarios', () => {
     expect(config.variant).toBe('primary-container');
   });
   test('each figure is the pill, and Save draft has no icon', () => {
-    expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual(['compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft']);
+    expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual(['compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft', 'add-to-basket']);
     expect(apply('compose').variant).toBe('tertiary-container');
     expect(apply('compose').icon).toBe(symbols.edit);
     expect(apply('check-out').text).toBe('Check out');

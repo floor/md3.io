@@ -55,7 +55,7 @@ import { chipsComponent } from './content/chips';
 import { datepickerComponent } from './content/datepicker';
 import { radiosComponent, radioAriaLabel } from './content/radios';
 import { searchComponent } from './content/search';
-import { selectComponent } from './content/select';
+import { selectComponent, normalizeSelectValue } from './content/select';
 import { sliderComponent } from './content/slider';
 import { switchComponent } from './content/switch';
 import { textFieldComponent, trailingBehaviour, type TrailingBehaviour } from './content/text-field';
@@ -185,7 +185,10 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     const allowed = tabActiveOptions(state);
     if (!allowed.some(option => option.value === state.active)) state.active = allowed[0]?.value ?? 'inbox';
   }
-  if (slug === 'badge') state.hasLabel = state.variant === 'large';
+  if (slug === 'badge') {
+    state.hasLabel = state.variant === 'large';
+    state.badgeHasTarget = state.scene !== 'chat';
+  }
   if (slug === 'progress' || slug === 'loading-indicator') state.determinate = !state.indeterminate;
   if (slug === 'progress') {
     state.circular = state.variant === 'circular';
@@ -272,8 +275,9 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     if (state.disableExpress && state.value === 'express') state.value = 'standard';
   }
   if (slug === 'select') {
-    // A named field fixes its label, value and options: those controls are for the fruit field.
+    // A named field fixes its label and options, while a live pick keeps its value.
     state.selectContentDefault = !state.selectSet || state.selectSet === 'default';
+    state.value = normalizeSelectValue(state);
     if (state.disableBanana && state.value === 'banana') state.value = 'apple';
   }
   if (slug === 'search') state.searchContentDefault = !state.searchSet || state.searchSet === 'default';

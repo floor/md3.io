@@ -98,8 +98,8 @@ export const appBarComponent = {
   group: 'Navigation', name: 'App bars', factory: 'createAppBar', variable: 'topBar',
   description: 'Give a view its title and actions. Explore bar sizes and the scrolled appearance.',
   summary: 'A title, navigation, and contextual actions.', styles: ['top-app-bar', 'icon-button'],
-  // The Send button's styles: the preview only. Vanilla imports them when a bar has that button.
-  previewStyles: ['button'],
+  // The Send button and scenario scene surfaces: the preview only.
+  previewStyles: ['button', 'card', 'list', 'divider'],
   scenarios: appBarScenarios,
   controls: [
     ...section('Appearance', [choose('type', 'Type', ['small', 'center', 'medium', 'large'], 'small', 'select'), toggle('scrolled', 'Scrolled state'), toggle('compressible', 'Compressible', true)]),

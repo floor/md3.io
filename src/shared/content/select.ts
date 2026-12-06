@@ -39,6 +39,19 @@ const selectSets: Record<string, SelectSet> = {
   },
 };
 
+/** Values the current field can show, shared by validation and the Selected control. */
+export function selectValueOptions(state: ComponentState): { value: string; label: string }[] {
+  const named = selectSets[string(state, 'selectSet')];
+  return named ? named.options.map(option => ({ value: option.id, label: option.text }))
+    : [{ value: '', label: 'None' }, { value: 'apple', label: 'Apple' }, { value: 'banana', label: 'Banana' }, { value: 'cherry', label: 'Cherry' }];
+}
+
+export function normalizeSelectValue(state: ComponentState): string {
+  const value = string(state, 'value');
+  return selectValueOptions(state).some(option => option.value === value)
+    ? value : selectSets[string(state, 'selectSet')]?.value ?? 'apple';
+}
+
 const selectSetControl = {
   ...choose('selectSet', 'Select', ['default', 'state', 'diet'], 'default', 'select'),
   labels: { default: 'Default', state: 'State', diet: 'Diet' },
@@ -67,23 +80,23 @@ export const selectComponent = {
   scenarios: selectScenarios,
   controls: [
     ...section('Appearance', [choose('variant', 'Variant', ['filled', 'outlined'], 'outlined'), choose('density', 'Density', ['default', 'compact'], 'default')]),
-    ...section('Content', [selectSetControl, { ...text('label', 'Label', 'Fruit'), ...gated }, { ...choose('value', 'Selected', ['', 'apple', 'banana', 'cherry'], 'apple', 'select'), ...gated }, { ...text('supportingText', 'Supporting text', 'Choose a favorite'), ...gated }]),
+    ...section('Content', [selectSetControl, { ...text('label', 'Label', 'Fruit'), ...gated }, { ...choose('value', 'Selected', ['', 'apple', 'banana', 'cherry', ...Object.values(selectSets).flatMap(set => set.options.map(option => option.id))], 'apple', 'select'), ...gated }, { ...text('supportingText', 'Supporting text', 'Choose a favorite'), ...gated }]),
     ...section('Behavior', [{ ...toggle('disableBanana', 'Disable banana'), ...gated }, toggle('error', 'Error'), toggle('required', 'Required'), disabled]),
   ],
   config: (state: ComponentState): SelectConfig => {
     const key = string(state, 'selectSet');
     const named = selectSets[key];
-    // A named field carries the figure's own label, value and options, and its
+    // A named field carries the figure's label, initial value and options, and its
     // form name is the set's key. The default stays today's fruit list, its
     // label and selected controls driving it.
     if (named) {
       return {
         variant: pick(state, 'variant', ['filled', 'outlined'], 'outlined'), density: string(state, 'density'),
-        label: named.label, value: named.value, error: bool(state, 'error'), required: bool(state, 'required'),
+        label: named.label, value: normalizeSelectValue(state), error: bool(state, 'error'), required: bool(state, 'required'),
         disabled: bool(state, 'disabled'), name: key, options: named.options,
       };
     }
-    return { variant: string(state, 'variant'), density: string(state, 'density'), label: string(state, 'label'), value: string(state, 'value'),
+    return { variant: string(state, 'variant'), density: string(state, 'density'), label: string(state, 'label'), value: normalizeSelectValue(state),
       supportingText: string(state, 'supportingText'), error: bool(state, 'error'), required: bool(state, 'required'), disabled: bool(state, 'disabled'), name: 'fruit',
       options: [{ id: 'apple', text: 'Apple' }, { id: 'banana', text: 'Banana', disabled: bool(state, 'disableBanana') }, { id: 'cherry', text: 'Cherry' }] };
   },
