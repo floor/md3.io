@@ -141,7 +141,7 @@ export const jsonForScript = (value: unknown): string =>
  */
 export function documentTitle(path: string, name: string): string {
   // No site name in titles (the owner, 2026-12-06): search results show it already, from og:site_name and WebSite.
-  if (path === '/') return 'Material 3 Expressive components for the web';
+  if (path === '/') return 'The Material Component Library';
   if (path === '/components/') return 'All Material 3 Expressive components for the web';
   if (path === '/develop/') return 'Material Design 3 for the web: guides';
   const tab = /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.exec(path)?.[1];
