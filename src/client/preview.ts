@@ -223,13 +223,14 @@ function create(state: ComponentState) {
           const caption = document.createElement('div');
           const status = document.createElement('p');
           status.style.cssText = 'margin:4px 0 0;color:var(--mtrl-sys-color-on-surface-variant);font-size:14px';
-          status.textContent = scene.before;
+          status.textContent = 'draft' in scene ? scene.after : scene.before;
           if ('draft' in scene) {
             defineTextField();
             caption.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr)';
             const draft = document.createElement('m-text-field');
             draft.setAttribute('label', 'Draft');
             draft.setAttribute('value', scene.detail);
+            trigger.disable();
             draft.addEventListener('input', () => {
               status.textContent = scene.before;
               trigger.enable();

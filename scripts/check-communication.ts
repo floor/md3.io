@@ -101,7 +101,7 @@ try {
       for (const [id, action, before, result, undo] of [
         ['email-archived-undo', 'Archive email', 'Project notes', 'No messages in Inbox', true],
         ['saved-to-album', 'Save photo', 'Lakeside trail', 'Saved to Vacation', false],
-        ['all-changes-saved', 'Save changes', 'Unsaved changes', 'Draft up to date', false],
+        ['all-changes-saved', 'Save changes', 'Draft up to date', 'Draft up to date', false],
         ['photo-added', 'Add photo', 'Photo library', 'Added to Natural Light', true],
       ] as const) {
         await panel.chooseScenario(page, id);
@@ -113,6 +113,10 @@ try {
         assert(await panel.scenarioValue(page) === id, `${id}: initially showing the scene changed the scenario`);
         await toggle('visible');
         await snackbar.waitFor({ state: 'hidden' });
+        if (id === 'all-changes-saved') {
+          await scene.getByRole('textbox', { name: 'Draft' }).fill('Review the layout on Monday.');
+          await scene.getByText('Unsaved changes', { exact: true }).waitFor();
+        }
         await trigger.click();
         await snackbar.waitFor();
         await scene.getByText(result, { exact: true }).waitFor();
@@ -127,7 +131,7 @@ try {
           assert(await snackbar.getByRole('button', { name: 'Undo', exact: true }).count() === 0, `${id}: unexpected Undo`);
         }
         if (id === 'all-changes-saved') {
-          await scene.getByRole('textbox', { name: 'Draft' }).fill('Review the layout on Monday.');
+          await scene.getByRole('textbox', { name: 'Draft' }).fill('Review the layout on Tuesday.');
           await scene.getByText('Unsaved changes', { exact: true }).waitFor();
           await trigger.click();
           await scene.getByText(result, { exact: true }).waitFor();
