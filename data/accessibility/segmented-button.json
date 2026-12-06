@@ -1,0 +1,459 @@
+{
+  "component": "segmented-button",
+  "figure": {
+    "label": "keyboard",
+    "name": "segmented button's keyboard",
+    "content": {
+      "template": "element-column",
+      "elements": [
+        {
+          "id": "places",
+          "ariaLabel": "Places",
+          "segments": [
+            {
+              "text": "Restaurants",
+              "value": "restaurants",
+              "selected": true
+            },
+            {
+              "text": "Bars",
+              "value": "bars"
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "mode": "multi",
+          "ariaLabel": "Price range",
+          "segments": [
+            {
+              "text": "$",
+              "value": "1"
+            },
+            {
+              "text": "$$",
+              "value": "2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "places": {
+      "role": "group",
+      "name": "Places"
+    },
+    "price": {
+      "role": "group",
+      "name": "Price range"
+    },
+    "restaurants": {
+      "role": "button",
+      "name": "Restaurants"
+    },
+    "bars": {
+      "role": "button",
+      "name": "Bars"
+    },
+    "one": {
+      "role": "button",
+      "name": "$"
+    },
+    "two": {
+      "role": "button",
+      "name": "$$"
+    },
+    "selectedBars": {
+      "role": "button",
+      "name": "Bars",
+      "reach": {
+        "from": "bars",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "both": {
+      "role": "button",
+      "name": "$$",
+      "reach": {
+        "from": "one",
+        "press": [
+          "Space",
+          "Tab",
+          "Space"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches every segment. Try a single choice, and a price filter where several can stay selected.",
+    "rows": [
+      {
+        "on": "Segments",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to the next or the previous segment, including across segmented buttons.",
+        "checks": [
+          {
+            "from": "restaurants",
+            "press": [
+              "Tab"
+            ],
+            "focus": "bars"
+          },
+          {
+            "from": "bars",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "restaurants"
+          },
+          {
+            "from": "bars",
+            "press": [
+              "Tab"
+            ],
+            "focus": "one"
+          }
+        ]
+      },
+      {
+        "on": "Segments",
+        "keys": [
+          "Left",
+          "Right",
+          "Up",
+          "Down"
+        ],
+        "does": "Leaves the focus on the same segment: the arrow keys do not move between segments, as M3 asks.",
+        "checks": [
+          {
+            "from": "restaurants",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "restaurants"
+          },
+          {
+            "from": "restaurants",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "restaurants"
+          },
+          {
+            "from": "restaurants",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "restaurants"
+          },
+          {
+            "from": "restaurants",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "restaurants"
+          }
+        ]
+      },
+      {
+        "on": "Single-select segment",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects it and clears the other choice.",
+        "checks": [
+          {
+            "from": "bars",
+            "press": [
+              "Enter"
+            ],
+            "focus": "bars",
+            "event": "change",
+            "states": [
+              {
+                "part": "bars",
+                "of": "aria-pressed",
+                "is": "true"
+              },
+              {
+                "part": "restaurants",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "bars",
+            "press": [
+              "Space"
+            ],
+            "focus": "bars",
+            "event": "change",
+            "states": [
+              {
+                "part": "bars",
+                "of": "aria-pressed",
+                "is": "true"
+              },
+              {
+                "part": "restaurants",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Multi-select segment",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects it, or clears it when it is selected; the others keep their state.",
+        "checks": [
+          {
+            "from": "one",
+            "press": [
+              "Enter"
+            ],
+            "focus": "one",
+            "event": "change",
+            "states": [
+              {
+                "part": "one",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "one",
+            "press": [
+              "Space",
+              "Space"
+            ],
+            "focus": "one",
+            "event": "change",
+            "states": [
+              {
+                "part": "one",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Focus follows the segments’ order in both reading directions. Tab does not reach the segmented button itself.",
+    "ring": {
+      "part": "restaurants",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {
+          "elements": [
+            {
+              "id": "places",
+              "ariaLabel": "Places",
+              "segments": [
+                {
+                  "text": "Restaurants",
+                  "value": "restaurants",
+                  "selected": true
+                },
+                {
+                  "text": "Bars",
+                  "value": "bars"
+                }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {
+          "elements": [
+            {
+              "id": "places",
+              "ariaLabel": "Places",
+              "segments": [
+                {
+                  "text": "Restaurants",
+                  "value": "restaurants",
+                  "selected": true
+                },
+                {
+                  "text": "Bars",
+                  "value": "bars"
+                }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Segmented button",
+        "role": "group",
+        "name": "`ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Segment",
+        "role": "button",
+        "name": "Its text, or `ariaLabel`",
+        "state": "Pressed or not pressed"
+      }
+    ],
+    "trees": [
+      {
+        "name": "single-select tree",
+        "root": "places",
+        "tree": "- group \"Places\":\n  - button \"Restaurants\" [pressed]\n  - button \"Bars\""
+      },
+      {
+        "name": "changed choice tree",
+        "root": "places",
+        "after": "selectedBars",
+        "tree": "- group \"Places\":\n  - button \"Restaurants\"\n  - button \"Bars\" [pressed]"
+      },
+      {
+        "name": "multi-select tree",
+        "root": "price",
+        "tree": "- group \"Price range\":\n  - button \"$\"\n  - button \"$$\""
+      },
+      {
+        "name": "two selected tree",
+        "root": "price",
+        "after": "both",
+        "tree": "- group \"Price range\":\n  - button \"$\" [pressed]\n  - button \"$$\" [pressed]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "Each segment can be pressed over its own box only: 40px tall at the default density, 36 and 32px at comfortable and compact, under the 48px M3 asks for.",
+    "least": 40,
+    "figures": [
+      {
+        "name": "Default",
+        "set": {
+          "elements": [
+            {
+              "id": "places",
+              "ariaLabel": "Places",
+              "segments": [
+                {
+                  "text": "Restaurants",
+                  "value": "restaurants",
+                  "selected": true
+                },
+                {
+                  "text": "Bars",
+                  "value": "bars"
+                }
+              ]
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Comfortable",
+        "set": {
+          "elements": [
+            {
+              "id": "places",
+              "ariaLabel": "Places",
+              "segments": [
+                {
+                  "text": "Restaurants",
+                  "value": "restaurants",
+                  "selected": true
+                },
+                {
+                  "text": "Bars",
+                  "value": "bars"
+                }
+              ],
+              "density": "comfortable"
+            }
+          ]
+        },
+        "stops": 2,
+        "least": 36
+      },
+      {
+        "name": "Compact",
+        "set": {
+          "elements": [
+            {
+              "id": "places",
+              "ariaLabel": "Places",
+              "segments": [
+                {
+                  "text": "Restaurants",
+                  "value": "restaurants",
+                  "selected": true
+                },
+                {
+                  "text": "Bars",
+                  "value": "bars"
+                }
+              ],
+              "density": "compact"
+            }
+          ]
+        },
+        "stops": 2,
+        "least": 32
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "part": "bars",
+      "least": 4.5
+    },
+    "points": [
+      "A selected segment shows a check mark as well as its color, so color is not the only sign of selection."
+    ]
+  },
+  "app": {
+    "text": "Name the segmented button for the choice it holds, and keep each segment’s text short.",
+    "example": "segmented-button:\n  ariaLabel: Places\n  segments:\n    - { text: Restaurants, value: restaurants, selected: true }\n    - { text: Bars, value: bars }",
+    "points": [
+      "Give the segmented button `ariaLabel`: its group is otherwise named Segmented button.",
+      "Give an icon-only segment `ariaLabel` in the factory; the web component cannot name one yet.",
+      "For a new design, prefer the connected button group, which M3 Expressive recommends in its place."
+    ]
+  },
+  "issues": [
+    "Every segment is a Tab stop and the arrow keys do nothing; M3 asks for one stop and the arrows between segments. [#834](https://github.com/floor/material/issues/834)",
+    "Segments are pressed buttons; M3 asks for radios in a single-select segmented button and checkboxes in a multi-select one. [#835](https://github.com/floor/material/issues/835)",
+    "Segments have no 48px touch target. [#836](https://github.com/floor/material/issues/836)",
+    "`<m-segment>` has no `aria-label`, so an icon-only segment of the web component has no name. [#832](https://github.com/floor/material/issues/832)"
+  ]
+}

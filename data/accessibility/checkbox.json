@@ -1,0 +1,165 @@
+{
+  "component": "checkbox",
+  "figure": {
+    "label": "keyboard",
+    "name": "checkbox's keyboard",
+    "content": {
+      "template": "element",
+      "label": "All photos",
+      "checked": false
+    }
+  },
+  "parts": {
+    "box": {
+      "role": "checkbox",
+      "name": "All photos"
+    }
+  },
+  "keyboard": {
+    "text": "One stop for Tab, and Space to change it.",
+    "rows": [
+      {
+        "on": "Checkbox",
+        "keys": [
+          "Space"
+        ],
+        "does": "Checks or unchecks it.",
+        "checks": [
+          {
+            "from": "box",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "focus": "box",
+            "states": [
+              {
+                "part": "box",
+                "of": "checked",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "box",
+            "press": [
+              "Space",
+              "Space"
+            ],
+            "states": [
+              {
+                "part": "box",
+                "of": "checked",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Checkbox",
+        "keys": [
+          "Enter"
+        ],
+        "does": "Does not change it. In a form, it submits the form.",
+        "checks": [
+          {
+            "from": "box",
+            "press": [
+              "Enter"
+            ],
+            "states": [
+              {
+                "part": "box",
+                "of": "checked",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The ring is 3px, 2px away from the box. A pointer shows no ring.",
+    "ring": {
+      "part": "box",
+      "on": ".mtrl-checkbox__icon",
+      "pseudo": "::before",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 1
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Checkbox",
+        "role": "checkbox",
+        "name": "Its label, or `ariaLabel`",
+        "state": "Checked, not checked or mixed; invalid, with `error`; disabled"
+      }
+    ],
+    "trees": [
+      {
+        "name": "tree",
+        "root": "box",
+        "tree": "- checkbox \"All photos\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "The label is part of the target, and without one it is still 48 by 48px. The outlines are measured on these checkboxes.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "With a label",
+        "set": {},
+        "stops": 1
+      },
+      {
+        "name": "Without",
+        "set": {
+          "label": null,
+          "ariaLabel": "All photos"
+        },
+        "stops": 1
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 13.1,
+      "part": "box",
+      "on": ".mtrl-checkbox__label"
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the label has at least 13.1:1.",
+      "**Reduced motion:** the box’s color changes without a transition.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the box moves to the right of its label."
+    ]
+  },
+  "app": {
+    "text": "Label each checkbox, and say what it turns on.",
+    "example": "checkbox:\n  label: Send me the newsletter\n  on change: setNewsletter(checked)",
+    "points": [
+      "Give `ariaLabel` where there is no label, such as in a table's row.",
+      "With `error`, say what is wrong in text beside it: the state alone does not tell."
+    ]
+  }
+}

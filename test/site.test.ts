@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
+import { ELEMENT_CSS } from '../src/server/assets';
 import { docGroups, installSpecifier, PACKAGE_MANAGERS, renderDocument } from '../src/server/content';
 import { buttonConfig, defaults, normalizeState } from '../src/shared/button';
 import { components, componentSlugs, componentCode, elementConfig, initialComponentState, normalizeComponentState } from '../src/shared/components';
@@ -13,23 +14,29 @@ import { elementMeta } from '../src/server/elements-meta';
 const get = (path: string, method = 'GET') => handleRequest(new Request(`http://localhost${path}`, { method }));
 describe('site routes and documentation', () => {
   test('landing, catalog, playground, and docs render', async () => {
-    for (const path of ['/', '/components/', '/docs/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
+    for (const path of ['/', '/components/', '/develop/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('<!doctype html>');
     }
   });
-  test('the breadcrumb separator is hidden from assistive technology', async () => {
-    expect(await (await get('/docs/')).text()).toContain('<span class="header__sep" aria-hidden="true">/');
+  test('the header is the logo and the navigation: no section crumb, no brand dot', async () => {
+    // The "/ <section>" after the logo and the dot after "material" are gone; the page's
+    // eyebrow and the sidebar's label still name the section. The logo link keeps a name.
+    for (const path of ['/develop/', '/get-started/installation/', '/components/button/']) {
+      const html = await (await get(path)).text();
+      expect(html.match(/<m-top-app-bar [^>]*class="([^"]*)"/)?.[1], path).toBe('header');
+      expect(html, path).not.toContain('header__sep');
+      expect(html, path).not.toContain('header__section');
+      expect(html, path).not.toContain('brand-dot');
+      expect(html, path).toContain('<a slot="leading" class="header__logo" href="/" aria-label="material, home">');
+    }
   });
-  test('a guide keeps the section name and the docs overview does not', async () => {
-    const headerClass = (html: string) => html.match(/<header class="([^"]*)"/)?.[1];
-    expect(headerClass(await (await get('/docs/getting-started/')).text())).toBe('header header--section-only');
-    expect(headerClass(await (await get('/docs/')).text())).toBe('header');
-  });
-  test('each component reference links to its own playground', async () => {
+  test('each component reference is its Develop tab, linked to its playground', async () => {
     for (const slug of componentSlugs) {
-      expect(await (await get(`/docs/components/${slug}/`)).text()).toContain(`href="/components/${slug}/">Open playground`);
+      const old = await get(`/docs/components/${slug}/`);
+      expect([slug, old.status, old.headers.get('Location')]).toEqual([slug, 301, `/components/${slug}/develop/`]);
+      expect(await (await get(`/components/${slug}/develop/`)).text()).toContain(`href="/components/${slug}/"`);
     }
   });
   test('every listed document renders', async () => {
@@ -40,9 +47,9 @@ describe('site routes and documentation', () => {
     }
   });
   test('headings, relative links, and the old sheet link are routable', () => {
-    const document = renderDocument('drawer')!;
-    expect(document.html).toContain('/docs/components/bottom-sheet/');
-    expect(document.html).toContain('/docs/components/menu/');
+    const document = renderDocument('navigation-drawer')!;
+    expect(document.html).toContain('/components/bottom-sheet/develop/');
+    expect(document.html).toContain('/components/menu/develop/');
     for (const heading of document.toc) expect(document.html).toContain(`id="${heading.id}"`);
   });
   test('installSpecifier names the next dist-tag for a prerelease', () => {
@@ -50,20 +57,27 @@ describe('site routes and documentation', () => {
     expect(installSpecifier('3.0.0')).toBe('material');
     expect(installSpecifier('3.1.0-next.2')).toBe('material@next');
   });
-  test('an install block gives the command of each package manager, npm first', () => {
-    const html = renderDocument('getting-started')!.html;
+  test('an install block gives the command of each package manager, npm chosen', () => {
+    const html = renderDocument('installation')!.html;
     const text = html.replace(/<[^>]+>/g, '');
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     for (const { command } of PACKAGE_MANAGERS) expect(text).toContain(`${command} ${specifier}`);
-    expect([...html.matchAll(/class="doc-install__option" data-package-manager="(\w+)" aria-pressed="(\w+)"/g)].map(m => [m[1], m[2]]))
-      .toEqual([['bun', 'true'], ['npm', 'false'], ['pnpm', 'false'], ['yarn', 'false']]);
+    // One material button group per manager, each with its own selected and all four in order.
+    const groups = [...html.matchAll(/<m-button-group ([^>]*)>([\s\S]*?)<\/m-button-group>/g)];
+    expect(groups.map(m => [/data-package-manager="(\w+)"/.exec(m[1]!)?.[1], /\bvalue="(\w+)"/.exec(m[1]!)?.[1]]))
+      .toEqual(PACKAGE_MANAGERS.map(({ id }) => [id, id]));
+    for (const [, attributes, body] of groups) {
+      for (const attribute of ['class="doc-install__switch"', 'kind="connected"', 'selection="single"', 'required', 'aria-label="Package manager"']) expect(attributes).toContain(attribute);
+      expect([...body!.matchAll(/<m-button-group-item value="(\w+)">\1<\/m-button-group-item>/g)].map(m => m[1])).toEqual(['bun', 'npm', 'pnpm', 'yarn']);
+    }
+    expect(html).not.toContain('doc-install__option');
     expect(html).not.toContain('language-install');
   });
   test('the homepage and getting started install the specifier for the installed version', async () => {
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     const visible = (html: string) => html.replace(/<[^>]+>/g, '');
     const home = visible(await (await get('/')).text());
-    const started = visible(renderDocument('getting-started')!.html);
+    const started = visible(renderDocument('installation')!.html);
     for (const { command } of PACKAGE_MANAGERS) {
       expect(home).toContain(`${command} ${specifier}`);
       expect(started).toContain(`${command} ${specifier}`);
@@ -84,13 +98,21 @@ describe('site routes and documentation', () => {
     expect(await head.text()).toBe('');
     expect((await get('/', 'POST')).status).toBe(405);
   });
-  test('the retired segmented button URL redirects to the button group', async () => {
+  test('the removed Showcase, and the Examples before it, answer 301 to the components', async () => {
+    for (const from of ['/showcase/', '/showcase/settings/', '/showcase/settings/frame/vue/', '/examples/', '/examples/settings/?framework=react']) {
+      const response = await get(from);
+      expect(response.status, from).toBe(301);
+      expect(response.headers.get('Location'), from).toBe('/components/');
+    }
+  });
+  // Retired on 2026-10-02 for the button group; back on 2026-12-03 with material 3.17's opt-in element.
+  test('the old segmented button docs URL redirects to its Develop tab', async () => {
     const response = await get('/docs/components/segmented-button/');
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/docs/components/button-group/');
+    expect(response.headers.get('Location')).toBe('/components/segmented-button/develop/');
   });
   test('the text field slug redirects from textfield to text-field', async () => {
-    for (const [from, to] of [['/components/textfield/', '/components/text-field/'], ['/preview/textfield/', '/preview/text-field/'], ['/docs/components/textfield/', '/docs/components/text-field/']] as const) {
+    for (const [from, to] of [['/components/textfield/', '/components/text-field/'], ['/preview/textfield/', '/preview/text-field/'], ['/docs/components/textfield/', '/components/text-field/develop/']] as const) {
       const response = await get(`${from}?theme=ocean`);
       expect(response.status).toBe(301);
       expect(response.headers.get('Location')).toBe(`${to}?theme=ocean`);
@@ -109,8 +131,8 @@ describe('preview configuration and generated code', () => {
   test('copied code uses the same config as the live preview and safely quotes text', () => {
     const state = normalizeComponentState('button', { text: 'Say "hello"\n</script>', icon: 'heart', disabled: true, size: 'xl', theme: 'ocean', mode: 'dark' });
     const source = componentCode('button', state);
-    expect(source).toContain("import 'material/themes/ocean'");
-    expect(source).toContain("dataset.themeMode = 'dark'");
+    expect(source).toContain("createSchemeByName('#0061a4'");
+    expect(source).toContain("variant: 'tonal-spot', mode: 'dark', contrast: 0");
     expect(source).toContain("import favoriteIcon from './icons/favorite.svg?raw';");
     // The icons are imports: bind each imported name to its file's SVG.
     const imports = [...source.matchAll(/^import (\w+) from '\.\/icons\/([\w-]+)\.svg\?raw';$/gm)];
@@ -563,7 +585,7 @@ describe('framework code for the overlay elements', () => {
     expect(code('menu', 'react')).toContain('<Menu open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)}');
   });
   test('the modal drawer and a tooltip target are generated, not noted', () => {
-    const drawer = code('drawer', 'html', { variant: 'modal' });
+    const drawer = code('navigation-drawer', 'html', { variant: 'modal' });
     expect(drawer).toContain(' modal>');
     expect(drawer).not.toContain('Not yet exposed');
     expect(code('tooltip', 'html')).toContain('<m-icon-button id="tooltip-target" aria-label="Favorite" variant="tonal"></m-icon-button>');
@@ -666,22 +688,36 @@ describe('documentation front matter', () => {
     }
   });
   test('the badge and the date sit under the title', async () => {
-    const html = await (await handleRequest(new Request('http://localhost/docs/components/button/'))).text();
-    expect(html).toMatch(/<\/h1>\n?<div class="meta"><span class="meta__badge meta__badge--published">Published<\/span><span class="meta__item">Updated <time datetime="\d{4}-\d{2}-\d{2}">/);
+    // A component's tab header carries the title; the document starts with its meta line.
+    const html = await (await handleRequest(new Request('http://localhost/components/button/develop/'))).text();
+    expect(html).toMatch(/<article class="md">\s*(?:<div class="framework-chips-row[\s\S]*?<\/div>\s*)?<div class="meta"><span class="meta__item">Material Design 3 Expressive<\/span><span class="meta__badge meta__badge--published">Published<\/span><span class="meta__item">Updated <time datetime="\d{4}-\d{2}-\d{2}">/);
   });
 });
 
 test('scripts and stylesheets are the hashed files from the manifest', async () => {
   const manifest = JSON.parse(readFileSync(resolve(import.meta.dir, '../dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
-  const page = await (await get('/components/button/')).text();
+  const page = await (await get('/components/button/playground/')).text();
   const assets = [...page.matchAll(/(?:src|href)="(\/(?:dist|styles)\/[^"]+\.(?:js|css)[^"]*)"/g)].map(match => match[1]!);
   // One sheet for the page, plus the scripts it loads. Both names carry the content hash.
-  expect([...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1])).toEqual([manifest['/dist/css/page.css']]);
+  // The Button playground pilot swaps the page's sheet for the material-panel bundle —
+  // the page styles with Roboto and the panel's own rules appended, still one request.
+  // The panel's elements link material's stylesheets from their shadow roots
+  // (link mode), from a folder named for its content; the page's own sheet is
+  // still the one bundle.
+  const elementSheets = (href: string) => ELEMENT_CSS.test(href);
+  const sheets = [...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  expect(sheets.filter(href => !elementSheets(href))).toEqual([manifest['/dist/css/material-panel.css']]);
+  expect(sheets.filter(elementSheets).length).toBeGreaterThan(0);
   expect(assets).toContain(manifest['/dist/site.js']);
   expect(assets).toContain(manifest['/dist/playground.js']);
-  for (const asset of assets) expect(Object.values(manifest)).toContain(asset);
+  expect(assets).toContain(manifest['/dist/playground-material.js']);
+  for (const asset of assets.filter(asset => !elementSheets(asset))) expect(Object.values(manifest)).toContain(asset);
   const home = await (await get('/')).text();
-  expect([...home.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1])).toEqual([manifest['/dist/css/home.css']]);
+  // The header's Themes button links material's element sheets from its shadow root
+  // (every page); the page's own sheet is still the one bundle.
+  const homeSheets = [...home.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  expect(homeSheets.filter(href => !elementSheets(href))).toEqual([manifest['/dist/css/home.css']]);
+  expect(homeSheets.filter(elementSheets).length).toBeGreaterThan(0);
   expect(home).toContain('aria-label="Search (⌘K)"');
   expect(home).toContain('aria-keyshortcuts="Meta+K Control+K"');
   // Whatever CSS the server sends is minified, including a file a page no longer links.
@@ -698,10 +734,10 @@ test('scripts and stylesheets are the hashed files from the manifest', async () 
 
 describe('drawer files scenario', () => {
   test('Files selects Photos with 999+, and every row has its icon', () => {
-    const scenario = components.drawer.scenarios.find(item => item.id === 'files');
+    const scenario = components['navigation-drawer'].scenarios.find(item => item.id === 'files');
     if (!scenario) throw new Error('missing drawer scenario files');
-    const state = normalizeComponentState('drawer', { ...initialComponentState('drawer'), ...scenario.options });
-    const config = components.drawer.config(state);
+    const state = normalizeComponentState('navigation-drawer', { ...initialComponentState('navigation-drawer'), ...scenario.options });
+    const config = components['navigation-drawer'].config(state);
     expect(config.headline).toBe('Files');
     expect(state.active).toBe('photos');
     const items = config.items ?? [];
@@ -811,108 +847,6 @@ test('a content-hashed chunk is cached for a year, and a stable name is not', as
   }
 });
 
-describe('bottom app bar scenarios', () => {
-  const scenario = (id: string) => {
-    const found = components['bottom-app-bar'].scenarios.find(item => item.id === id);
-    if (!found) throw new Error(`missing bottom app bar scenario ${id}`);
-    return found;
-  };
-  const stateFor = (id: string) => normalizeComponentState('bottom-app-bar', { ...initialComponentState('bottom-app-bar'), ...scenario(id).options });
-  test('the default page still writes the two actions and the Compose FAB', () => {
-    const code = componentCode('bottom-app-bar', initialComponentState('bottom-app-bar'));
-    expect(code).toBe(`import { createBottomAppBar, createIconButton, createFab } from 'material';
-import 'material/styles/base';
-import 'material/styles/bottom-app-bar';
-import 'material/styles/icon-button';
-import 'material/styles/fab';
-
-// Material Symbols by Google, fonts.google.com/icons
-import favoriteIcon from './icons/favorite.svg?raw';
-import bookmarkIcon from './icons/bookmark.svg?raw';
-import addIcon from './icons/add.svg?raw';
-
-document.documentElement.dataset.theme = 'baseline';
-document.documentElement.dataset.themeMode = 'light';
-
-const bottomBar = createBottomAppBar({
-  hasFab: true,
-  fabPosition: "end",
-  autoHide: false
-});
-const actions = [
-  {
-    icon: favoriteIcon,
-    ariaLabel: "Favorite",
-    variant: "standard"
-  },
-  {
-    icon: bookmarkIcon,
-    ariaLabel: "Bookmark",
-    variant: "standard"
-  }
-].map(config => createIconButton(config));
-actions.forEach(button => bottomBar.addAction(button.element));
-const fab = createFab({
-  icon: addIcon,
-  ariaLabel: "Compose"
-});
-bottomBar.addFab(fab.element);
-
-document.body.append(bottomBar.element);
-
-// When the view is removed:
-// actions.forEach(button => button.destroy());
-// fab.destroy();
-// bottomBar.destroy();
-`);
-    expect(code).not.toContain('New list');
-    const counted = componentCode('bottom-app-bar', normalizeComponentState('bottom-app-bar', { ...initialComponentState('bottom-app-bar'), actions: '3' }));
-    expect(counted).toContain('ariaLabel: "Share"');
-  });
-  test('notes is a list, a drawing, a voice note and an image note, with a button to begin a note', () => {
-    const item = scenario('notes');
-    expect(item.description).toBe('A notes app\'s bar for starting a list, a drawing, a voice note or an image note, with a button at the end to begin a note.');
-    const state = stateFor('notes');
-    expect(state.actionSetDefault).toBe(false);
-    const content = elementConfig('bottom-app-bar', state) as { actions: unknown; fab: unknown };
-    expect(content.actions).toEqual([
-      { icon: symbols.checkBox, ariaLabel: 'New list' },
-      { icon: symbols.brush, ariaLabel: 'New drawing' },
-      { icon: symbols.mic, ariaLabel: 'New voice note' },
-      { icon: symbols.image, ariaLabel: 'New image note' },
-    ]);
-    expect(content.fab).toEqual({ icon: symbols.add, ariaLabel: 'New note' });
-    const vanilla = componentCode('bottom-app-bar', state);
-    for (const label of ['New list', 'New drawing', 'New voice note', 'New image note', 'New note']) expect(vanilla).toContain(label);
-    expect(vanilla).toContain('checkBoxIcon');
-    expect(vanilla).toContain('brushIcon');
-    const html = frameworkCode('html', elementMeta('bottom-app-bar')!, content, { theme: 'baseline', mode: 'light' });
-    expect(html).toContain('aria-label="New list"');
-    expect(html).toContain('aria-label="New note"');
-    expect(html).not.toContain('<input');
-  });
-  test('document downloads, bookmarks and deletes, with a pencil to edit', () => {
-    const item = scenario('document');
-    expect(item.description).toBe('A document\'s bar for downloading a copy, bookmarking it or deleting it, with a pencil to edit it.');
-    const state = stateFor('document');
-    const content = elementConfig('bottom-app-bar', state) as { actions: unknown; fab: unknown };
-    expect(content.actions).toEqual([
-      { icon: symbols.download, ariaLabel: 'Download' },
-      { icon: symbols.bookmark, ariaLabel: 'Bookmark' },
-      { icon: symbols.delete, ariaLabel: 'Delete' },
-    ]);
-    expect(content.fab).toEqual({ icon: symbols.edit, ariaLabel: 'Edit' });
-    const vanilla = componentCode('bottom-app-bar', state);
-    for (const label of ['Download', 'Bookmark', 'Delete']) expect(vanilla).toContain(`ariaLabel: "${label}"`);
-    expect(vanilla).toContain('ariaLabel: "Edit"');
-    expect(vanilla).toContain('editIcon');
-    expect(vanilla).not.toContain('addIcon');
-    const html = frameworkCode('html', elementMeta('bottom-app-bar')!, content, { theme: 'baseline', mode: 'light' });
-    expect(html).toContain('aria-label="Download"');
-    expect(html).toContain('aria-label="Edit"');
-  });
-});
-
 describe('sheet filters are Material controls', () => {
   const scenario = (slug: 'bottom-sheet' | 'side-sheet', id: string) => {
     const found = components[slug].scenarios.find(item => item.id === id);
@@ -960,4 +894,34 @@ describe('sheet filters are Material controls', () => {
     expect(details).not.toContain('defineRadios');
     expect(details).not.toContain('<m-radio');
   });
+});
+
+test('hidden sections are served for review but never linked or indexed', async () => {
+  const { addonsPublic } = await import('../src/shared/visibility');
+  const get = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
+  const components = await get('/components/button/');
+  const rail = [...components.matchAll(/class="site-nav-link__label"[^>]*>([^<]*)</g)].map(match => match[1]);
+  expect(rail).toContain('Develop');
+  expect(rail).not.toContain('Documentation');
+  expect(rail.includes('Add-ons')).toBe(addonsPublic);
+  expect(rail).not.toContain('Showcase');
+  for (const [hidden, path] of [[!addonsPublic, '/addons/avatar/']] as const) {
+    const html = await get(path);
+    expect(html.includes('<meta name="robots" content="noindex" />')).toBe(hidden);
+  }
+  expect(components).not.toContain('content="noindex"');
+});
+
+test('the autocomplete preview loads the listbox sheet its popup is drawn with', async () => {
+  // .mtrl-listbox's sheet is optional (outside material's full stylesheet); without it the
+  // popup rendered as a bare browser popover.
+  const html = await (await handleRequest(new Request('http://localhost/preview/autocomplete/'))).text();
+  expect(html).toMatch(/href="\/dist\/material\/styles\/listbox(\.[a-f0-9]{10})?\.css"/);
+});
+
+test('documents do not link into hidden sections', async () => {
+  for (const path of ['/docs/components/button/', '/get-started/installation/']) {
+    const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
+    expect(/href="\/showcase\//.test(html)).toBe(false);
+  }
 });

@@ -2,14 +2,16 @@
   const theme = 'baseline', mode = 'light';
   const scheme = it.themeTokens[theme][mode];
   const label = role => role.charAt(0).toUpperCase() + role.slice(1).replaceAll('-', ' ');
-  const title = name => (name.charAt(0).toUpperCase() + name.slice(1)).replaceAll('-', ' ');
+  const title = it.themeLabel;
   // Compact JSON for the client: role → value, or [value, source] when inherited.
-  const data = Object.fromEntries(Object.entries(it.themeTokens).map(([name, modes]) => [name, Object.fromEntries(['light', 'dark'].map(m => [m, Object.fromEntries(Object.entries(modes[m]).map(([role, c]) => [role, c.inherited ? [c.value, c.from] : c.value]))]))]));
+  const pack = tokens => Object.fromEntries(Object.entries(tokens).map(([name, modes]) => [name, Object.fromEntries(['light', 'dark'].map(m => [m, Object.fromEntries(Object.entries(modes[m]).map(([role, c]) => [role, c.inherited ? [c.value, c.from] : c.value]))]))]));
+  const data = pack(it.themeTokens);
+  const contrasts = Object.fromEntries(Object.entries(it.contrastThemeTokens).map(([level, tokens]) => [level, pack(tokens)]));
 %>
 <div class="styles-layout">
 <div class="page-wrap styles-page styles-color" data-styles-page="color">
   <header class="page-heading"><span class="eyebrow">STYLES / COLOR</span><h1>Color</h1><p>The color roles <code>material</code>'s components are painted with, in each theme and mode.</p></header>
-  <p class="styles-source">Values read from <code>material</code>'s compiled theme CSS · <code>material</code> <%= it.mtrlVersion %></p>
+  <p class="styles-source">Values read from generated theme sheets · <code>material</code> <%= it.mtrlVersion %></p>
   <div class="styles-toolbar" role="group" aria-label="Color scheme">
     <label for="color-theme">Theme</label>
     <select id="color-theme" class="ui-select"><% it.themes.forEach(name => { %><option value="<%= name %>" <%= name === theme ? 'selected' : '' %>><%= title(name) %></option><% }); %></select>
@@ -45,7 +47,7 @@
   </section>
   <% }); %>
   <% if (it.missingGroups.length) { %><p class="styles-note">Not in <code>material</code> yet: the M3 <%= it.missingGroups.join(', ').toLowerCase() %> roles. This page shows only the roles its CSS declares.</p><% } %>
-  <script type="application/json" id="color-tokens"><%~ JSON.stringify({ themes: data, aa: it.AA_TEXT }).replaceAll('<', '\\u003c') %></script>
+  <script type="application/json" id="color-tokens"><%~ JSON.stringify({ themes: data, contrasts, aa: it.AA_TEXT }).replaceAll('<', '\\u003c') %></script>
 </div>
 <%~ include('styles-preview', { ...it, appearance: false }) %>
 </div>

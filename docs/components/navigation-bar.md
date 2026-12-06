@@ -1,6 +1,6 @@
 ---
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-11-30
 status: published
 ---
 
@@ -10,7 +10,7 @@ A navigation bar holds destinations in a row along the bottom of the window. Eac
 
 ## Usage
 
-Each destination has an `id`, a `label` and an `icon`. `active` marks the current one. A badge is a count, a short text, or `true` for a dot with no text. `badgeLabel` names the badge; a dot with none is announced as "New activity".
+Each destination has an `id`, a `label` and an `icon`. `active` marks the current one. A badge is a count, a short text, or `true` for a dot with no text. `badgeLabel` names the badge; a dot with none is announced as "New notification", as described in the [M3 badge accessibility guidance](https://m3.material.io/components/badges/accessibility).
 
 ```example
 navigation-bar:
@@ -73,7 +73,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 |--------|------|-------------|
 | `id` | `string` | Unique among the bar's destinations |
 | `label` | `string` | The text under or beside the icon |
-| `icon` | `string` | SVG markup. The element takes it as `icon` |
+| `icon` | `string` | Required: SVG markup. The element takes it as `icon`, and draws no destination for an item without one; the factory throws |
 | `activeIcon` | `string` | SVG markup shown while this destination is active. The element takes it as `selected-icon` |
 | `href` | `string` | Renders the destination as a link and keeps the browser's navigation |
 | `badge` | `string \| number \| boolean` | A count, a short text, or `true` for the dot |
@@ -102,3 +102,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 `<m-navigation-bar>` takes `value` (the selected destination's id), `item-layout`, `hide-on-scroll`, `no-ripple` and `aria-label`. `value` is also the live property. It dispatches `change` with `{ value }` and `visibility` with `{ hidden }`. `hide()` and `show()` are methods.
 
 `<m-navigation-bar-item>` takes `value`, `icon`, `selected-icon`, `href`, `badge`, `badge-label` and `disabled`. Its text is the label. An empty `badge` attribute is the dot.
+
+## Accessibility
+
+<!-- accessibility -->

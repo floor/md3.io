@@ -1,0 +1,178 @@
+{
+  "component": "search",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "width": 400,
+      "height": 400
+    },
+    "name": "mail app's search",
+    "content": {
+      "template": "search-app",
+      "leadingIcon": "search",
+      "avatar": true,
+      "fullWidth": true,
+      "rows": [
+        [
+          "Ali Connors",
+          "Brunch this weekend?",
+          "10:12"
+        ],
+        [
+          "Sandra Adams",
+          "Summer barbecue",
+          "9:41"
+        ],
+        [
+          "Trevor Hansen",
+          "The train tickets",
+          "Thu"
+        ],
+        [
+          "Britta Holt",
+          "Birthday gift",
+          "Wed"
+        ]
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "recipes' search",
+    "content": {
+      "template": "search-app",
+      "leadingIcon": "search",
+      "placeholder": "Search recipes",
+      "ariaLabel": "Search recipes",
+      "trailingIcon": "mic",
+      "trailingLabel": "Search by voice",
+      "fullWidth": true,
+      "suggestions": [
+        {
+          "text": "Raspberry jam",
+          "icon": "schedule",
+          "group": "Recent"
+        },
+        {
+          "text": "Lemon pasta",
+          "icon": "schedule",
+          "group": "Recent"
+        },
+        {
+          "text": "Flat bread",
+          "icon": "schedule",
+          "group": "Recent"
+        }
+      ],
+      "rows": [
+        [
+          "Raspberry jam",
+          "Four jars",
+          "40 min"
+        ],
+        [
+          "Lemon pasta",
+          "Two people",
+          "20 min"
+        ]
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "bar",
+      "title": "Search bar",
+      "text": "A leading icon, then the field; at its end an action, such as voice, or the account's avatar.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "plain",
+          "name": "Leading icon only",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "search"
+          }
+        },
+        {
+          "label": "action",
+          "name": "With an action",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "search",
+            "trailingIcon": "mic",
+            "trailingLabel": "Search by voice"
+          }
+        },
+        {
+          "label": "avatar",
+          "name": "With an avatar",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "search",
+            "avatar": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "view",
+      "title": "Search view",
+      "text": "Focused, the bar opens into a view of suggestions: contained in one surface, or divided from the field by a line.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "contained",
+          "content": {
+            "template": "search-view",
+            "leadingIcon": "search",
+            "variant": "contained",
+            "viewMode": "docked"
+          }
+        },
+        {
+          "label": "divided",
+          "content": {
+            "template": "search-view",
+            "leadingIcon": "search",
+            "variant": "divided",
+            "viewMode": "docked"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "title": "Disabled",
+      "text": "Disabled, the bar shows and takes no input.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "enabled",
+          "name": "Enabled",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "search"
+          }
+        },
+        {
+          "label": "disabled",
+          "name": "Disabled",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "search",
+            "disabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

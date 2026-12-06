@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-navigation-shell="site-v1">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <%~ it.frameworkBoot %>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title><%= it.title %></title>
   <meta name="description" content="<%= it.description %>" />
   <link rel="canonical" href="https://md3.io<%= it.path %>" />
+  <% if (it.markdown) { %><link rel="alternate" type="text/markdown" href="<%= it.markdown %>" /><% } %>
+  <% if (it.noindex) { %><meta name="robots" content="noindex" /><% } %>
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -27,62 +30,65 @@
   <meta name="twitter:image" content="https://md3.io/og-image.png" />
   <% (it.jsonLd || []).forEach(json => { %><script type="application/ld+json"><%~ json %></script>
   <% }); %>
-  <link rel="preload" href="/fonts/DIN-Alternate-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/DIN-Alternate-Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/IoskeleyMono-Regular.latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GoogleSans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/IoskeleyMono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/dist/css/<%= it.css %>.css" />
-  <% if (it.isCatalog) { %><style><%~ it.catalogTokens %></style><script type="module" src="/dist/catalog.js"></script><% } %>
-  <% if (it.section === 'Examples') { %><script type="module" src="/dist/examples.js"></script><% } %>
-  <% if (it.section === 'Styles') { %><script type="module" src="/dist/<%= it.script || 'styles' %>.js"></script><% } %>
-  <script>
-    (() => { let mode; try { mode = localStorage.getItem('md3-site-mode'); } catch {} document.documentElement.dataset.themeMode = mode === 'light' || mode === 'dark' ? mode : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; })();
-  </script>
+  <% if (it.isCatalog || it.heroScene) { %><style data-page-head><%~ it.catalogTokens %></style><% } %><% if (it.isCatalog || it.heroScene || it.docFigures) { %><script type="module" src="/dist/catalog.js"></script><% } %><% if (it.docFigures) { %><link rel="stylesheet" href="/dist/css/docs-figures.css"><% } %><% (it.panelStylesheets || []).forEach(href => { %><link rel="preload" as="style" href="<%= href %>"><% }); %>
+  <% if (it.isExamples) { %><script type="module" src="/dist/examples.js"></script><% } %>
+  <% if (it.path.startsWith('/styles/') && it.path !== '/styles/') { %><script type="module" src="/dist/<%= it.script || 'styles' %>.js"></script><% } else if (it.script === 'specs') { %><script type="module" src="/dist/specs.js"></script><% } %>
+  <%~ it.firstFit %>
+  <script><%~ it.appearanceBoot %></script>
+  <%/* The material scopes (the header's Themes control, a component page's panel) take the
+       site theme: its main sheet is written here so their first paint is themed
+       (parser-inserted, render-blocking); its contrast variant follows from theme-sheets.ts.
+       No contrast.css on a site page. */%>
+  <%~ include('theme-sheets-template', { themeSheets: it.themeSheets }) %>
+  <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = (JSON.parse(document.getElementById('theme-sheets').textContent) || {})[t]; if (h) { const url = ['/dist/material/themes/', t, '', h[0] ? '.' + h[0] : '', '.css'].join(''); document.write('<link rel="stylesheet" data-theme-sheet="' + t + '" data-part="theme" href="' + url + '">'); } })();</script>
+  <script>(() => { const t = document.documentElement.dataset.siteTheme; const h = JSON.parse(document.getElementById('theme-sheets').textContent)[t]; if (h && h[1] !== null) { const url = ['/dist/material/themes/', t, '-contrast', h[1] ? '.' + h[1] : '', '.css'].join(''); document.write('<link rel="stylesheet" data-theme-sheet="' + t + '" data-part="contrast" href="' + url + '">'); } })();</script>
   <script>
     (() => {
-      let mode = 'light';
-      try { mode = JSON.parse(localStorage.getItem('md3-preview-appearance') || '{}')?.mode; } catch {}
-      document.documentElement.dataset.previewMode = mode === 'dark' ? 'dark' : 'light';
+      const ids = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
+      let framework; try { framework = localStorage.getItem('md3-example-framework'); } catch {}
+      // Dedicated framework guides render their own framework and leave the saved choice alone.
+      const path = location.pathname;
+      const asked = /^\/(get-started\/[a-z-]+\/|develop\/|styles\/theming\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(path) && !/^\/develop\/(frameworks|factory|web-components)\//.test(path) ? new URLSearchParams(location.search).get('framework') : null;
+      if (ids.includes(asked)) { framework = asked; try { localStorage.setItem('md3-example-framework', asked); } catch {} }
+      if (ids.includes(framework)) document.documentElement.dataset.framework = framework;
     })();
-  </script>
-  <script>
-    (() => { let framework; try { framework = localStorage.getItem('md3-example-framework'); } catch {} if (['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'].includes(framework)) document.documentElement.dataset.framework = framework; })();
     (() => { let manager; try { manager = localStorage.getItem('md3-package-manager'); } catch {} if (['npm', 'pnpm', 'yarn', 'bun'].includes(manager)) document.documentElement.dataset.packageManager = manager; })();
+    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (<%~ it.releases %>.includes(release)) document.documentElement.dataset.release = release; })();
   </script>
   <script type="module" src="/dist/site.js"></script>
 </head>
-<body class="<%= it.isHome ? 'home' : it.noSidebar ? 'no-sidebar' : '' %>">
-  <a class="skip-link" href="#content">Skip to content</a>
-  <header class="header<%= it.section && !it.sectionNamed ? ' header--section-only' : '' %>"><div class="header__inner">
-    <a class="header__logo" href="/"><img class="header__mark" src="/assets/brand/mark.svg" width="20" height="20" alt="" aria-hidden="true">material<span class="brand-dot">.</span></a>
-    <% if (it.section) { %><span class="header__sep" aria-hidden="true">/</span><span class="header__section"><%= it.section %></span><% } %>
-    <nav class="header__nav" aria-label="Main navigation">
-      <a href="/components/" class="<%= it.section === 'Components' ? 'active' : '' %>">Components</a>
-      <a href="/styles/" class="<%= it.section === 'Styles' ? 'active' : '' %>">Styles</a>
-      <a href="/examples/" class="<%= it.section === 'Examples' ? 'active' : '' %>">Examples</a>
-      <a href="/docs/" class="<%= it.section === 'Documentation' ? 'active' : '' %>">Documentation</a>
-      <a href="https://github.com/floor/material" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </nav>
-    <button type="button" class="header__search" id="search-trigger" aria-label="Search (⌘K)" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
-      <svg class="header__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span class="header__search-kbd" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
-    </button>
-    <button type="button" class="header__theme" id="theme-toggle" aria-label="Toggle site theme">
-      <svg class="header__theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      <svg class="header__theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
-    </button>
-    <button type="button" class="header__hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
-  </div></header>
-  <button id="overlay" class="overlay" type="button" aria-label="Close navigation" hidden></button>
-  <div class="layout">
-    <nav class="sidebar <%= it.isHome ? 'sidebar--home' : '' %>" id="sidebar" aria-label="<%= it.section || 'Site' %> navigation">
-      <div class="sidebar__group mobile-navigation"><a class="sidebar__link" href="/components/">Components</a><a class="sidebar__link" href="/styles/">Styles</a><a class="sidebar__link" href="/docs/">Documentation</a><a class="sidebar__link" href="https://github.com/floor/material">GitHub ↗</a></div>
-      <% it.sidebarGroups.forEach(group => { %><div class="sidebar__group"><div class="sidebar__label"><%= group.label %></div><% group.items.forEach(item => { %>
-        <a class="sidebar__link <%= it.path === item.href ? 'sidebar__link--active' : '' %>" href="<%= item.href %>" <% if (it.path === item.href) { %>aria-current="page"<% } %>><%= item.name %></a>
-      <% }); %></div><% }); %>
-      <div class="sidebar__foot">material · Material Design 3<br><a href="https://github.com/floor/material/blob/main/LICENSE">MIT license</a><br>Icons: <a href="https://fonts.google.com/icons">Material Symbols</a> by Google, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a><br>Type: <a href="https://fonts.google.com/specimen/Roboto">Roboto</a> by Google, <a href="https://openfontlicense.org">OFL 1.1</a></div>
-    </nav>
-    <main class="content" id="content" tabindex="-1"><%~ it.content %></main>
+<body class="<%= it.isHome ? 'home' : '' %>">
+  <a class="skip-link" href="#<%= it.skipTarget %>">Skip to content</a>
+  <%~ it.appBar %>
+  <div class="site-primary-bar" id="site-primary-bar">
+    <%~ include('primary-links', it) %>
   </div>
-  <footer class="site-footer"><span>material · Built by <a href="https://floor.io">Floor IO</a></span><span class="site-footer__links"><a href="https://github.com/floor/material">Source on GitHub ↗</a><a href="/privacy/">Privacy</a></span></footer>
-  <%~ include('search') %>
+  <div class="layout">
+    <div class="site-primary-rail" id="site-primary-rail">
+      <%~ it.primaryRail %>
+      <script type="application/json" id="site-rail-sections"><%~ it.railSections %></script>
+      <div class="header__themes <%= it.headerScope %>"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; s.dataset.themeContrast = r.dataset.themeContrast; })(document.currentScript.parentElement);</script><%~ it.colorButton %><%~ it.colorMenu %><%~ it.themeButton %><%~ it.themeMenu %><%~ it.modeButton %></div>
+      <script>if (matchMedia('(width < 600px)').matches) document.querySelector('.header__actions').append(document.querySelector('.header__themes'));</script>
+    </div>
+    <div class="layout-main">
+      <% if (it.sectionDrawer) { %>
+        <details class="section-index" id="section-index">
+          <summary class="section-index__toggle"><%= it.section + ' index' %></summary>
+          <div class="section-index__links" id="sidebar">
+            <%~ it.sectionDrawer %>
+            <div class="sidebar__foot">material · Material Design 3<br><a href="https://github.com/floor/material/blob/main/LICENSE">MIT license</a><br>Icons: <a href="https://fonts.google.com/icons">Material Symbols</a> by Google, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a><br>Type: <a href="https://fonts.google.com/specimen/Roboto">Roboto</a> by Google, <a href="https://openfontlicense.org">OFL 1.1</a></div>
+          </div>
+        </details>
+      <% } %>
+      <main class="content" id="content" tabindex="-1"><%~ it.content %><% if (!it.isHome) { %><%~ include('footer', it) %><% } %></main>
+    </div>
+  </div>
+  <dialog class="site-nav-dialog" id="site-nav-dialog" aria-label="Navigation">
+    <button type="button" class="site-icon-button site-nav-button" id="site-nav-close" aria-label="Close navigation" autofocus><%~ it.icon('close') %></button>
+    <%~ include('primary-links', { ...it, withHome: true }) %>
+  </dialog>
+  <%~ include('search', { icon: it.icon }) %>
 </body></html>

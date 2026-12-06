@@ -58,7 +58,7 @@ const targetControl = {
 };
 
 export const tooltipComponent = {
-  group: 'Communication', name: 'Tooltip', factory: 'createTooltip', variable: 'tooltip',
+  group: 'Communication', name: 'Tooltips', factory: 'createTooltip', variable: 'tooltip',
   description: 'Add a little context. Hover or focus the action to explore tooltip styles, placement, and timing.',
   summary: 'Extra context on hover or focus.', styles: ['icon-button', 'tooltip'],
   // The upload scenario's target is a FAB. The preview shell's styles are the

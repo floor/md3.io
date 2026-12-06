@@ -1,0 +1,217 @@
+{
+  "component": "dialog",
+  "figure": {
+    "label": "keyboard",
+    "name": "dialog's keyboard",
+    "content": {
+      "template": "opener",
+      "opener": "Delete album",
+      "title": "Delete the album?",
+      "content": "Its 24 photos stay in your library.",
+      "buttons": [
+        {
+          "text": "Keep",
+          "variant": "text"
+        },
+        {
+          "text": "Delete",
+          "variant": "text"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "opener": {
+      "role": "button",
+      "name": "Delete album"
+    },
+    "dialog": {
+      "role": "alertdialog",
+      "name": "Delete the album?",
+      "in": "page",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "first": {
+      "role": "button",
+      "name": "Keep",
+      "in": "page",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "last": {
+      "role": "button",
+      "name": "Delete",
+      "in": "page",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "The focus goes into the dialog, stays in it, and comes back. Open it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Enter"
+        ],
+        "does": "Opens the dialog, from its button; the first control has the focus.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Dialog",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Goes to the next control, and around at the end.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "first",
+            "press": [
+              "Tab",
+              "Tab"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Dialog",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Closes it; its button has the focus again.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Escape"
+            ],
+            "focus": "opener",
+            "gone": "dialog"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Opening the dialog focuses its first button. Tab reaches the second and returns to the first. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "set": {
+          "template": "open-dialog"
+        },
+        "stops": 2,
+        "dir": "ltr",
+        "passive": true
+      },
+      {
+        "name": "Right to left",
+        "set": {
+          "template": "open-dialog"
+        },
+        "stops": 2,
+        "dir": "rtl",
+        "passive": true
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Dialog",
+        "role": "alertdialog",
+        "name": "Its title, or `ariaLabel`",
+        "state": "Modal; its content is its description"
+      },
+      {
+        "part": "Full-screen dialog",
+        "role": "dialog",
+        "name": "Its title, or `ariaLabel`",
+        "state": "Modal"
+      }
+    ],
+    "trees": [
+      {
+        "name": "open tree",
+        "root": "dialog",
+        "after": "first",
+        "tree": "- alertdialog \"Delete the album?\":\n  - heading \"Delete the album?\" [level=2]\n  - paragraph: Its 24 photos stay in your library.\n  - button \"Keep\"\n  - button \"Delete\""
+      }
+    ]
+  },
+  "display": {
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the text of its buttons has at least 4.5:1, with the focus on it.",
+      "**Reduced motion:** the dialog fades in place.",
+      "**Text size:** raising the page’s base font to 24px leaves the heading at 24px.",
+      "**Right to left:** the two buttons trade sides."
+    ],
+    "contrast": {
+      "least": 4.5,
+      "part": "first",
+      "focused": true
+    }
+  },
+  "app": {
+    "text": "Give the dialog a title that says what is asked, and buttons that say what they do.",
+    "example": "dialog:\n  title: Delete the album?\n  content: Its 24 photos stay in your library.\n  buttons:\n    - { text: Keep, variant: text }\n    - { text: Delete, variant: text }",
+    "points": [
+      "Give `ariaLabel` when there is no title.",
+      "A click outside the dialog closes it too. `closeOnOverlayClick` and `closeOnEscape` turn each off."
+    ]
+  },
+  "targets": {
+    "text": "Its buttons are 40px tall and can be pressed over at least 48 by 48px. The dashed areas are measured in the figure.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Dialog buttons",
+        "set": {
+          "template": "open-dialog"
+        },
+        "stops": 2,
+        "passive": true
+      }
+    ],
+    "parts": [
+      "first",
+      "last"
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "component": "loading-indicator",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "booking's wait",
+    "content": {
+      "template": "in-card",
+      "card": {
+        "headline": "Finding a table",
+        "subhead": "Ristorante Lumen, four people",
+        "actions": [
+          [
+            "text",
+            "Cancel"
+          ]
+        ]
+      },
+      "size": 96,
+      "ariaLabel": "Finding a table"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "refreshing list",
+    "content": {
+      "template": "refresh",
+      "contained": true,
+      "size": 48,
+      "ariaLabel": "Refreshing"
+    }
+  },
+  "groups": [
+    {
+      "key": "contained",
+      "title": "Contained",
+      "text": "Bare, or on a primary-container circle for contrast over content.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "false",
+          "name": "Uncontained",
+          "content": {
+            "template": "element",
+            "size": 72,
+            "ariaLabel": "Loading"
+          }
+        },
+        {
+          "label": "true",
+          "name": "Contained",
+          "content": {
+            "template": "element",
+            "size": 72,
+            "ariaLabel": "Loading",
+            "contained": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "value",
+      "title": "Type",
+      "text": "It loops while the wait is open-ended, or shows a value from 0 to 1.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "null",
+          "name": "Indeterminate",
+          "content": {
+            "template": "element",
+            "size": 72,
+            "ariaLabel": "Loading"
+          }
+        },
+        {
+          "label": "fixed",
+          "name": "Determinate, at 0.6",
+          "content": {
+            "template": "element",
+            "size": 72,
+            "ariaLabel": "Loading",
+            "value": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "Its width and height, from 24 to 240 pixels: 48 by default.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "small",
+          "name": "24px",
+          "content": {
+            "template": "element",
+            "size": 24,
+            "ariaLabel": "Loading"
+          }
+        },
+        {
+          "label": "medium",
+          "name": "48px",
+          "content": {
+            "template": "element",
+            "size": 48,
+            "ariaLabel": "Loading"
+          }
+        },
+        {
+          "label": "large",
+          "name": "96px",
+          "content": {
+            "template": "element",
+            "size": 96,
+            "ariaLabel": "Loading"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,14 +1,16 @@
 ---
 created: 2026-09-30
-updated: 2026-09-30
+updated: 2026-11-29
 status: published
+lead: Imports, rendering and events in Solid.
+description: Material Design 3 Expressive components for Solid 1.8 or later: props, events, signals, refs and SolidStart server rendering, from the material library.
 ---
 
-# SolidJS
+# Solid
 
-`material/solid` has a SolidJS component for every `material` web component, for Solid 1.8 or later and
-SolidStart. Each one renders its `<m-*>` element, so it looks and behaves exactly as the element
-does. This page covers only what is particular to Solid; [Getting started](../getting-started/)
+`material/solid` has a Solid component for every `material` web component, for Solid 1 (1.8 or later) and
+SolidStart. Solid 2 is not supported yet. Each one renders its `<m-*>` element, so it looks and behaves exactly as the element
+does. This page covers only what is particular to Solid; [Installation](installation.md)
 has the install and the base stylesheet, and each component page has its options and events.
 
 ## Components and props
@@ -142,6 +144,12 @@ export function DeleteDraft() {
 }
 ```
 
+## Names in forms before 3.16.16
+
+Fixed in 3.16.16 and 3.17.0-next.4. In earlier releases from 3.0.0, a control mounted in the browser leaves its
+`name` out of its form's data and is not tied to a form by `form`. Upgrade, or pass them as attributes:
+`{...{ 'attr:name': 'email' }}`, and `'attr:form'` with the form's id.
+
 ## Refs
 
 `ref` gives the `<m-*>` element itself, with its properties and methods, once it is created.
@@ -227,5 +235,5 @@ the script arrives. Import it once in `src/app.tsx`:
 import 'material/elements/preupgrade.css';
 ```
 
-[Server rendering](../server-rendering/) explains what the server sends and how the upgrade
+[Server rendering](server-rendering.md) explains what the server sends and how the upgrade
 happens, for every framework.

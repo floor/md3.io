@@ -1,0 +1,466 @@
+{
+  "component": "navigation-drawer",
+  "figure": {
+    "label": "keyboard",
+    "name": "navigation drawer's keyboard",
+    "content": {
+      "template": "in-screen",
+      "screen": "drawer",
+      "open": true,
+      "headline": "Workspace",
+      "width": 240,
+      "items": [
+        {
+          "id": "home",
+          "label": "Home",
+          "icon": "home",
+          "active": true
+        },
+        {
+          "id": "projects",
+          "label": "Projects",
+          "icon": "folder",
+          "expanded": true,
+          "items": [
+            {
+              "id": "current",
+              "label": "Current"
+            },
+            {
+              "id": "archived",
+              "label": "Archived"
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "label": "Settings",
+          "icon": "settings"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "drawer": {
+      "role": "navigation",
+      "name": "Workspace"
+    },
+    "first": {
+      "role": "button",
+      "name": "Home"
+    },
+    "section": {
+      "role": "button",
+      "name": "Projects"
+    },
+    "collapsed": {
+      "role": "button",
+      "name": "Projects",
+      "reach": {
+        "from": "section",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "child": {
+      "role": "button",
+      "name": "Current"
+    },
+    "secondChild": {
+      "role": "button",
+      "name": "Archived"
+    },
+    "last": {
+      "role": "button",
+      "name": "Settings"
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches each visible destination and section chevron in turn, and the arrow keys move along the list and into sections. Try it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Goes to each visible destination and section chevron in turn.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "section"
+          },
+          {
+            "from": "section",
+            "press": [
+              "Tab"
+            ],
+            "focus": "child"
+          },
+          {
+            "from": "secondChild",
+            "press": [
+              "Tab"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "List",
+        "keys": [
+          "Down",
+          "Up"
+        ],
+        "does": "Goes to the next or the previous visible control, and around at the ends.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "section"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "List",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last visible control.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Section chevron",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens or closes the section.",
+        "checks": [
+          {
+            "from": "section",
+            "press": [
+              "Enter"
+            ],
+            "event": "collapse",
+            "focus": "section",
+            "states": [
+              {
+                "part": "section",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "section",
+            "press": [
+              "Space"
+            ],
+            "event": "collapse",
+            "focus": "section",
+            "states": [
+              {
+                "part": "section",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "section",
+            "press": [
+              "Enter",
+              "Enter"
+            ],
+            "event": "expand",
+            "focus": "section",
+            "states": [
+              {
+                "part": "section",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Section and children",
+        "keys": [
+          "Right",
+          "Left"
+        ],
+        "does": "Right opens a closed section, or moves into an open section's first child; Left closes an open section, or moves from a child back to its section chevron (reversed in right-to-left).",
+        "checks": [
+          {
+            "from": "section",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "child"
+          },
+          {
+            "from": "child",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "section"
+          },
+          {
+            "from": "section",
+            "press": [
+              "ArrowLeft"
+            ],
+            "event": "collapse",
+            "states": [
+              {
+                "part": "section",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "section",
+            "press": [
+              "ArrowLeft",
+              "ArrowRight"
+            ],
+            "event": "expand",
+            "states": [
+              {
+                "part": "section",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects the destination.",
+        "checks": [
+          {
+            "from": "last",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "last",
+            "states": [
+              {
+                "part": "last",
+                "of": "aria-current",
+                "is": "page"
+              }
+            ]
+          },
+          {
+            "from": "last",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "focus": "last",
+            "states": [
+              {
+                "part": "last",
+                "of": "aria-current",
+                "is": "page"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches each visible destination and section chevron from top to bottom; a closed section's children are inert and skipped. A modal drawer keeps focus inside until it closes. The ring is 3px, 2px away from the pill or chevron button. A pointer shows no ring.",
+    "ring": {
+      "part": "first",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 5
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 5
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. A standard drawer is a `navigation` landmark; a modal drawer is a `dialog` with `aria-modal=\"true\"`. Both take their name from `ariaLabel`, or `headline`, or `\"Navigation\"`. A destination with `href` is a native `link` instead of a `button`, and a divider is a `separator`. A section opens by itself when one of its destinations becomes active.",
+    "rows": [
+      {
+        "part": "Drawer",
+        "role": "navigation",
+        "name": "`ariaLabel`, or `headline`, or `\"Navigation\"`",
+        "state": ""
+      },
+      {
+        "part": "Destination",
+        "role": "button",
+        "name": "Its `label` (`link` with `href`)",
+        "state": "Current page (`aria-current=\"page\"`) when active"
+      },
+      {
+        "part": "Section chevron",
+        "role": "button",
+        "name": "The section's `label`",
+        "state": "Expanded (`aria-expanded=\"true\"`) or collapsed (`\"false\"`)"
+      },
+      {
+        "part": "Section children",
+        "role": "group",
+        "name": "The section's `label` (`aria-labelledby`)",
+        "state": "`inert` while collapsed"
+      }
+    ],
+    "trees": [
+      {
+        "name": "open section tree",
+        "root": "drawer",
+        "tree": "- navigation \"Workspace\":\n  - text: Workspace\n  - button \"Home\"\n  - text: Projects\n  - button \"Projects\" [expanded]\n  - group \"Projects\":\n    - button \"Current\"\n    - button \"Archived\"\n  - button \"Settings\""
+      },
+      {
+        "name": "closed section tree",
+        "root": "drawer",
+        "after": "collapsed",
+        "tree": "- navigation \"Workspace\":\n  - text: Workspace\n  - button \"Home\"\n  - text: Projects\n  - button \"Projects\"\n  - button \"Settings\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "Standard rows are 56px tall and can be pressed over at least 48 by 48px. Dense rows (`dense: true`) are 36px tall to the eye and extend a 48px centered target; where dense rows stack without a gap, the next row's 48px target extends 6px into the row above it, leaving 36px of pressable height on an upper row.",
+    "least": 36,
+    "figures": [
+      {
+        "name": "Default",
+        "set": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home",
+              "icon": "home",
+              "active": true
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "icon": "settings"
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Dense",
+        "set": {
+          "dense": true,
+          "items": [
+            {
+              "id": "home",
+              "label": "Home",
+              "icon": "home",
+              "active": true
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "icon": "settings"
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.8,
+      "part": "last",
+      "on": ".mtrl-drawer__item-label",
+      "variants": [
+        {
+          "name": "default",
+          "attributes": {
+            "dense": null
+          }
+        },
+        {
+          "name": "dense",
+          "attributes": {
+            "dense": ""
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.8:1 in every variant.",
+      "**Reduced motion:** with the system's setting, opening and closing the drawer or a section and switching the active pill happen at once.",
+      "**Text size:** the destination label is 14px and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Right to left:** the sheet anchors to the right edge at `position: 'start'`, the icon and label mirror, and `Left` and `Right` trade directions on sections."
+    ]
+  },
+  "app": {
+    "text": "Give the drawer a `headline` or `ariaLabel` when the page has more than one navigation landmark, and give each destination a clear `label`.",
+    "example": "navigation-drawer:\n  headline: Mail\n  open: true\n  items:\n    - { id: inbox, label: Inbox, icon: inboxIcon, badge: '24', active: true }\n    - { id: outbox, label: Outbox, icon: outboxIcon }\n    - { type: divider }\n    - { type: section, label: Labels }\n    - { id: family, label: Family, icon: labelIcon }",
+    "points": [
+      "Use `href` on destinations that navigate between pages so they render as native `<a>` links.",
+      "Pass `activeIcon` (`selected-icon` on `<m-navigation-drawer-item>`) so the current destination is distinguished by icon fill as well as color."
+    ]
+  },
+  "issues": [
+    "**Stacked dense rows have a 36px pressable height** on an upper row because the next row's 48px target extends 6px into the row above it.",
+    "**Expandable section headers repeat their label in the tree**, exposing a plain text node beside the chevron button of the same name."
+  ]
+}

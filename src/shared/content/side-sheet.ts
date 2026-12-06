@@ -92,7 +92,7 @@ const sideSheetScenarios: readonly Scenario[] = [
 ];
 
 export const sideSheetComponent = {
-  group: 'Containment', name: 'Side sheet', factory: 'createSideSheet', variable: 'sheet',
+  group: 'Containment', name: 'Side sheets', factory: 'createSideSheet', variable: 'sheet',
   description: 'Keep supporting details close by. Explore standard and modal sheets on either edge.',
   summary: 'Supporting details beside the main content.', styles: ['progress', 'button', 'side-sheet'],
   scenarios: sideSheetScenarios,
