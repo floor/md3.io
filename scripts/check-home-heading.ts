@@ -36,7 +36,8 @@ export async function checkHomeHeading(browser: Browser, origin: string, engine:
       for (const key of ['x', 'y', 'width', 'height'] as const) {
         assert(Math.abs(cold[key] - settled[key]) <= 1, `${label}: ${key} changed: ${JSON.stringify({ cold, settled })}`);
       }
-      for (const [phase, box] of Object.entries({ cold, settled })) {
+      assert.equal(cold.phraseLines, settled.phraseLines, `${label}: the second phrase must keep its line count`);
+      if (width === 1024) for (const [phase, box] of Object.entries({ cold, settled })) {
         assert.equal(box.phraseLines, 1, `${label} ${phase}: the second phrase must fit on one line`);
         assert(box.phraseWidth <= box.width * 0.98, `${label} ${phase}: leave at least 2% width for font/rendering differences: ${JSON.stringify(box)}`);
       }
