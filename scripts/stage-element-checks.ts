@@ -21,3 +21,12 @@ export function stageVisualProblems(pixels: number, replaced: number): string[] 
   if (replaced !== 0) problems.push(`adopted stage replaced ${replaced} times (expected 0)`);
   return problems;
 }
+
+/** A failed gesture or load belongs to its scenario, not the rest of the sweep. */
+export async function checkStageScenario(label: string, check: () => Promise<void>, fail: (message: string) => void): Promise<void> {
+  try { await check(); }
+  catch (error) {
+    const message = error instanceof Error ? error.message.split('\n')[0] : String(error);
+    fail(`${label}: ${message}`);
+  }
+}

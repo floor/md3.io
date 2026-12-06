@@ -4,7 +4,7 @@ import { elementMeta } from '../src/server/elements-meta';
 import { elementConfig, initialComponentState, type ComponentState } from '../src/shared/components';
 import { plannedElement } from '../src/shared/frameworks';
 import { dividerFrame, elementStage, type ElementStageSlug } from '../src/shared/stage-elements';
-import { MAX_STAGE_PIXEL_DIFFERENCE, requestedStageElements, stageVisualProblems } from '../scripts/stage-element-checks';
+import { MAX_STAGE_PIXEL_DIFFERENCE, requestedStageElements, stageVisualProblems, checkStageScenario } from '../scripts/stage-element-checks';
 
 type Mounted = { element: HTMLElement; ready(): void; destroy(): void };
 type Mount = (slug: ElementStageSlug, state: ComponentState, sync: (values: ComponentState) => void, message: (value: string) => void, adopt: boolean) => Mounted;
@@ -62,6 +62,17 @@ describe('adopted stage lifetime', () => {
 });
 
 describe('explicit stage comparison gate', () => {
+  test('a timed-out scenario is counted and later scenarios still run', async () => {
+    const failures: string[] = [], visited: string[] = [];
+    for (const scenario of ['fab compose', 'progress', 'divider dark']) {
+      await checkStageScenario(scenario, async () => {
+        visited.push(scenario);
+        if (scenario === 'fab compose') throw new Error('TimeoutError: click timed out\ncall log');
+      }, message => failures.push(message));
+    }
+    expect(visited).toEqual(['fab compose', 'progress', 'divider dark']);
+    expect(failures).toEqual(['fab compose: TimeoutError: click timed out']);
+  });
   test('an absent or invalid selection cannot silently pass', () => {
     for (const value of [undefined, '', ' ', 'not-a-component', 'progress,', 'progress,dialog']) expect(() => requestedStageElements(value)).toThrow();
     expect(requestedStageElements('1')).toContain('progress');
