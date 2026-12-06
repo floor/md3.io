@@ -40,6 +40,12 @@ describe('preview update decision', () => {
 });
 
 describe('opt-in preview responses', () => {
+  test('the running version is escaped in the hero chip label', async () => {
+    const handler = createRequestHandler({ ...metadata, version: '3.18.0-next.1<img src=x onerror=alert(1)>' });
+    const body = await (await handler(request('/'))).text();
+    expect(body).toContain('Preview 3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
+    expect(body).not.toContain('<img src=x onerror=alert(1)>');
+  });
   test('preview pages have a stable identity but no banner; shell pages have a rail label and footer link', async () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
       const body = await (await preview(request(path))).text();

@@ -64,7 +64,7 @@ const homeInstall = (): string => {
   const preview = previewContext.getStore();
   const release = preview ? 'next' : 'latest';
   return renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: release, 'data-site-release': release, 'aria-label': 'Release site' },
-    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${[label, id === 'latest' ? releaseVersion(id) : preview?.version].filter(Boolean).join(' ')}</m-chip>`).join(''), renderStyles)
+    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, id === 'latest' ? releaseVersion(id) : preview?.version].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
   + renderInstall('material', release)
   // The current site's segment is selected; Preview names the running package.
   // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
@@ -376,6 +376,7 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
 const railMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) document.currentScript.parentElement.append(document.querySelector('#search-trigger'));</script>";
+const previewRailMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) { const rail = document.currentScript.parentElement; rail.insertBefore(document.querySelector('#search-trigger'), rail.querySelector('[data-preview-label]')); }</script>";
 const railCache = new Map<string, string>();
 const primaryRail = (current: string): string => {
   const preview = !!previewContext.getStore();
@@ -387,7 +388,7 @@ const primaryRail = (current: string): string => {
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
-      .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch + (preview ? previewLabel : ''));
+      .replace('RAIL_HEADER', () => headerScopeScript + opener + (preview ? previewLabel + previewRailMoveSearch : railMoveSearch));
     railCache.set(cacheKey, markup);
   }
   return markup;
