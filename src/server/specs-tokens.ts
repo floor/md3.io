@@ -36,14 +36,28 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   const tokens: Token[] = [];
   let source = '';
   for (const name of readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample'))) {
-    const data = JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Export;
-    const mine = (data.tokens ?? []).filter(t => t.components?.includes(id));
+    const data = JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Export & { read?: string };
+    const mine = (data.tokens ?? []).map(raw => normalise(raw, data.read)).filter(t => t.components.includes(id));
     if (mine.length) { tokens.push(...mine); source ||= data.source ?? ''; }
   }
   if (!tokens.length) return null;
   const read = tokens.map(t => t.read).sort().at(-1) ?? '';
   return { tokens, read, source };
 }
+
+// The export's later shape (schema 3): one component, the set as an object, an order, a resolved value, a corner named
+// as Compose names it (CornerLarge). Both shapes read as one.
+type Raw = Omit<Token, 'components' | 'set'> & { components?: string[]; component?: string; set: string | { group: string; name: string | null };
+  position?: { orderInSet?: number; stateOrder?: number }; resolvedValue?: unknown };
+const normalise = (raw: Raw, read = ''): Token => ({
+  ...raw,
+  components: raw.components ?? (raw.component ? [raw.component] : []),
+  set: typeof raw.set === 'string' ? raw.set : raw.set.name ? `${raw.set.group}:${raw.set.name}` : raw.set.group,
+  order: raw.order ?? raw.position?.orderInSet,
+  resolved: raw.resolved ?? raw.resolvedValue ?? undefined,
+  read: raw.read ?? read,
+  shape: raw.shape?.corner ? { corner: raw.shape.corner.replace(/^Corner/, '').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase() } : undefined,
+});
 
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -76,7 +90,7 @@ const short = (value: unknown): string => {
 /** M3's value, drawn: a swatch per scheme, a corner, a raised tile, "Aa", or the value as text. */
 const visual = (token: Token): string => {
   const text = escape(short(token.resolved ?? token.value));
-  if (token.kind === 'colour' && token.colour) {
+  if (token.kind === 'colour' && token.colour?.light && token.colour.dark) {
     const swatch = (scheme: string, hex: string) => `<span class="token-swatch token-swatch--${scheme}" style="--swatch:${escape(hex)}"><span>${escape(hex.toUpperCase())}</span></span>`;
     return `<span class="token-value token-value--colour" title="${escape(short(token.colour.role))}">${swatch('light', token.colour.light)}${swatch('dark', token.colour.dark)}</span>`;
   }
@@ -89,7 +103,7 @@ const visual = (token: Token): string => {
 const IMPLEMENTATIONS = [['material', 'material'], ['compose', 'Compose Material 3'], ['flutter', 'Flutter']] as const;
 const statusOf = (status: string) => status === 'match' || status === 'measured' || status === 'has-value' ? 'match'
   : status === 'differs' || status === 'has-value-different' ? 'differs' : status === 'not-applicable' ? 'not-applicable' : 'no-value';
-const STATUS_LABEL: Record<string, string> = { match: 'Has a value', differs: 'Differs from M3', 'no-value': 'No value', 'not-applicable': 'Not applicable' };
+const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', 'no-value': 'No value', 'not-applicable': 'Not applicable' };
 
 const cell = (token: Token, id: string, label: string) => {
   const impl = token.implementations?.[id] ?? { value: null, status: 'no-value' };
@@ -103,7 +117,8 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   const sets = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b));
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)} (${tokens.filter(t => t.set === set).length})`))).join('');
   const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar"><div class="sr-only">${title}</div>${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
-    + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' }) + `</div></div>`;
+    + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
+    + m('icon-button', { icon: symbols.unfoldMore, 'aria-label': 'Open every group', 'aria-pressed': 'false', class: 'token-unfold', 'data-icon-open': symbols.unfoldLess, 'data-icon-closed': symbols.unfoldMore }) + `</div></div>`;
   const colhead = `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
   const body = sets.map((set, index) => {
     const mine = tokens.filter(t => t.set === set);

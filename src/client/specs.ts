@@ -116,6 +116,15 @@ registerPage('specs', (content, life) => {
       const value = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
       for (const set of sets) set.hidden = set.dataset.set !== value;
     });
+    // Open or close every folder of the set shown (the owner, 2026-12-06).
+    const unfold = tokenTable.querySelector<HTMLElement>('.token-unfold');
+    life.events(unfold)?.addEventListener('click', () => {
+      const open = unfold!.getAttribute('aria-pressed') !== 'true';
+      unfold!.setAttribute('aria-pressed', String(open));
+      unfold!.setAttribute('aria-label', open ? 'Close every group' : 'Open every group');
+      unfold!.setAttribute('icon', (open ? unfold!.dataset.iconOpen : unfold!.dataset.iconClosed) ?? '');
+      for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-set-body:not([hidden]) .token-group')) group.open = open;
+    });
     life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {
       const query = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').trim().toLowerCase();
       for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) row.hidden = !!query && !(row.dataset.text ?? '').includes(query);

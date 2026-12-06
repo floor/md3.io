@@ -17,6 +17,8 @@ import check from '../../icons/check.svg' with { type: 'text' };
 import checkBox from '../../icons/check_box.svg' with { type: 'text' };
 import remove from '../../icons/remove.svg' with { type: 'text' };
 import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
+import unfoldMore from '../../icons/unfold_more.svg' with { type: 'text' };
+import unfoldLess from '../../icons/unfold_less.svg' with { type: 'text' };
 import notifications from '../../icons/notifications.svg' with { type: 'text' };
 import lightMode from '../../icons/light_mode.svg' with { type: 'text' };
 import formatClear from '../../icons/format_clear.svg' with { type: 'text' };
@@ -137,6 +139,8 @@ import stop from '../../icons/stop-fill.svg' with { type: 'text' };
 
 const trim = (svg: string) => svg.trim();
 export const symbols = {
+  unfoldMore,
+  unfoldLess,
   accountCircle: trim(accountCircle),
   accessibilityNew: trim(accessibilityNew),
   language: trim(language),
@@ -283,6 +287,8 @@ export const symbols = {
 
 /** Each symbol's file in icons/, named as fonts.google.com/icons names the symbol (`-fill` when filled). */
 const files: Record<keyof typeof symbols, string> = {
+  unfoldMore: 'unfold_more',
+  unfoldLess: 'unfold_less',
   accountCircle: 'account_circle-fill',
   accessibilityNew: 'accessibility_new',
   language: 'language',

@@ -20,6 +20,9 @@ const names = [
   'more_vert',
   'notifications',
   'expand_more',
+  // The Specs token table's open/close-all button.
+  'unfold_more',
+  'unfold_less',
   'remove',
   'format_bold',
   'format_indent_increase',
