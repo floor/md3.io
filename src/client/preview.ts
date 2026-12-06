@@ -111,16 +111,15 @@ const dateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth(
 
 const snackbarScenes = {
   'email-archived-undo': {
-    title: 'Inbox', detail: 'Project notes', action: 'Archive email',
-    before: 'Maya Patel · Today', after: 'No messages in Inbox', inbox: true,
+    title: 'Inbox', action: 'Archive email', inbox: true,
   },
   'saved-to-album': {
     title: 'Vacation album', detail: 'Lakeside trail', action: 'Save photo',
     before: 'Photo library', after: 'Saved to Vacation', photo: landscape(1),
   },
   'all-changes-saved': {
-    title: 'Project notes', detail: 'Review the revised layout on Friday.', action: 'Save changes',
-    before: 'Unsaved changes', after: 'Draft up to date',
+    title: 'Project notes', detail: 'Review the layout on Friday.', action: 'Save changes',
+    before: 'Unsaved changes', after: 'Draft up to date', draft: true,
   },
   'photo-added': {
     title: 'Natural Light album', detail: 'Morning in the hills', action: 'Add photo',
@@ -183,25 +182,66 @@ function create(state: ComponentState) {
         card.setAttribute('variant', 'outlined');
         card.setAttribute('headline', scene.title);
         const body = document.createElement('div');
-        let apply: (done: boolean) => void;
         if ('inbox' in scene) {
           const list = document.createElement('m-list');
           list.setAttribute('selection', 'none');
-          const item = document.createElement('m-list-item');
-          list.append(item);
-          body.append(list);
-          apply = done => {
-            item.setAttribute('headline', done ? scene.after : scene.detail);
-            item.setAttribute('supporting-text', done ? '' : scene.before);
+          list.setAttribute('aria-label', 'Inbox messages');
+          const emails = [
+            { subject: 'Project notes', sender: 'Maya Patel · Today' },
+            { subject: 'Travel receipt', sender: 'Luca Bianchi · Yesterday' },
+          ];
+          // The preset starts after an archive. The first message is still
+          // available for the visitor to archive.
+          const inbox = [0];
+          let archived: number | undefined = 1;
+          const empty = document.createElement('p');
+          empty.textContent = 'No messages in Inbox';
+          const updateInbox = () => {
+            list.replaceChildren(...inbox.map(index => {
+              const { subject, sender } = emails[index]!;
+              const item = document.createElement('m-list-item');
+              item.setAttribute('headline', subject);
+              item.setAttribute('supporting-text', sender);
+              return item;
+            }));
+            body.replaceChildren(inbox.length ? list : empty);
+            if (inbox.length) trigger.enable(); else trigger.disable();
           };
+          updateInbox();
+          trigger.on('click', () => {
+            archived = inbox.shift();
+            updateInbox();
+            control.show();
+          });
+          control.on('action', () => {
+            if (archived === undefined) return;
+            inbox.unshift(archived);
+            archived = undefined;
+            updateInbox();
+          });
         } else {
           const caption = document.createElement('div');
-          const detail = document.createElement('p');
-          detail.style.margin = '0';
-          detail.textContent = scene.detail;
           const status = document.createElement('p');
           status.style.cssText = 'margin:4px 0 0;color:var(--mtrl-sys-color-on-surface-variant);font-size:14px';
-          caption.append(detail, status);
+          status.textContent = scene.before;
+          if ('draft' in scene) {
+            defineTextField();
+            caption.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr)';
+            const draft = document.createElement('m-text-field');
+            draft.setAttribute('label', 'Draft');
+            draft.setAttribute('value', scene.detail);
+            draft.addEventListener('input', () => {
+              status.textContent = scene.before;
+              trigger.enable();
+            });
+            caption.append(draft);
+          } else {
+            const detail = document.createElement('p');
+            detail.style.margin = '0';
+            detail.textContent = scene.detail;
+            caption.append(detail);
+          }
+          caption.append(status);
           if ('photo' in scene) {
             const image = document.createElement('img');
             image.src = scene.photo;
@@ -211,19 +251,23 @@ function create(state: ComponentState) {
             body.append(image);
           }
           body.append(caption);
-          apply = done => { status.textContent = done ? scene.after : scene.before; };
+          trigger.on('click', () => {
+            status.textContent = scene.after;
+            trigger.disable();
+            control.show();
+          });
+          control.on('action', () => {
+            status.textContent = scene.before;
+            trigger.enable();
+          });
         }
-        apply(state.visible === true);
         trigger.element.slot = 'actions';
         card.append(body, trigger.element);
         element = document.createElement('section');
         element.className = 'snackbar-scene';
         element.style.cssText = 'width:min(100%,380px);min-width:0';
         element.append(card);
-        trigger.on('click', () => apply(true));
-        if (state.hasAction) control.on('action', () => apply(false));
-      }
-      trigger.on('click', () => control.show());
+      } else trigger.on('click', () => control.show());
       // An open the page performs at load is not a visitor's event, the same way the
       // menu's first open is not. It is not reported, and it does not write Visible
       // back (that write would mark the scenario custom). A later open still reports.

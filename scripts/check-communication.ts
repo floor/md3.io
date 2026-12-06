@@ -98,29 +98,40 @@ try {
       await frame.getByRole('button', { name: 'Undo', exact: true }).press('Escape');
       await page.locator('#playground-status').filter({ hasText: 'Snackbar closed: escape' }).waitFor();
 
-      for (const [id, action, result, restored] of [
-        ['email-archived-undo', 'Archive email', 'No messages in Inbox', 'Maya Patel · Today'],
-        ['saved-to-album', 'Save photo', 'Saved to Vacation', null],
-        ['all-changes-saved', 'Save changes', 'Draft up to date', null],
-        ['photo-added', 'Add photo', 'Added to Natural Light', 'Photo library'],
+      for (const [id, action, before, result, undo] of [
+        ['email-archived-undo', 'Archive email', 'Project notes', 'No messages in Inbox', true],
+        ['saved-to-album', 'Save photo', 'Lakeside trail', 'Saved to Vacation', false],
+        ['all-changes-saved', 'Save changes', 'Unsaved changes', 'Draft up to date', false],
+        ['photo-added', 'Add photo', 'Photo library', 'Added to Natural Light', true],
       ] as const) {
         await panel.chooseScenario(page, id);
         const scene = frame.locator('.snackbar-scene');
         const snackbar = frame.locator('.mtrl-snackbar--visible');
-        await scene.getByText(result, { exact: true }).waitFor();
+        const trigger = scene.getByRole('button', { name: action, exact: true });
+        await scene.getByText(before, { exact: true }).waitFor();
         await snackbar.waitFor();
         assert(await panel.scenarioValue(page) === id, `${id}: initially showing the scene changed the scenario`);
-        if (restored) {
-          await snackbar.getByRole('button', { name: 'Undo', exact: true }).click();
-          await scene.getByText(restored, { exact: true }).waitFor();
-        } else {
-          assert(await snackbar.getByRole('button', { name: 'Undo', exact: true }).count() === 0, `${id}: unexpected Undo`);
-          await toggle('visible');
-        }
+        await toggle('visible');
         await snackbar.waitFor({ state: 'hidden' });
-        await scene.getByRole('button', { name: action, exact: true }).click();
+        await trigger.click();
         await snackbar.waitFor();
         await scene.getByText(result, { exact: true }).waitFor();
+        assert(await trigger.isDisabled(), `${id}: still offers an action after its target was handled`);
+        if (id === 'email-archived-undo') await scene.getByText(before, { exact: true }).waitFor({ state: 'detached' });
+        if (undo) {
+          await snackbar.getByRole('button', { name: 'Undo', exact: true }).click();
+          await scene.getByText(before, { exact: true }).waitFor();
+          await snackbar.waitFor({ state: 'hidden' });
+          assert(await trigger.isEnabled(), `${id}: Undo did not restore the action`);
+        } else {
+          assert(await snackbar.getByRole('button', { name: 'Undo', exact: true }).count() === 0, `${id}: unexpected Undo`);
+        }
+        if (id === 'all-changes-saved') {
+          await scene.getByRole('textbox', { name: 'Draft' }).fill('Review the layout on Monday.');
+          await scene.getByText('Unsaved changes', { exact: true }).waitFor();
+          await trigger.click();
+          await scene.getByText(result, { exact: true }).waitFor();
+        }
       }
       await reset();
       await frame.getByRole('button', { name: 'Show snackbar', exact: true }).waitFor();
