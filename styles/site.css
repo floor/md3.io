@@ -188,7 +188,10 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .home .content { container-type: inline-size; }
 .landing, .home .content > .landing { box-sizing: border-box; width: 100%; max-width: calc(1208px + 2 * (8px + clamp(12px, 5cqi, 64px))); margin: auto; padding: 0 calc(8px + clamp(12px, 5cqi, 64px)); }
 /* The home's header: two sentences, each on its line. */
-.home-header .page-hero__text h1 { font-size: clamp(38px, 12cqi, 84px); line-height: 1.06; font-weight: 600; }
+/* Leave room for both the fallback and Google Sans: at 12cqi the second line
+   exceeded its tile by a fraction of a pixel after the font loaded. Keep the
+   small-screen floor below the same fit boundary. */
+.home-header .page-hero__text h1 { font-size: clamp(28px, 11.5cqi, 84px); line-height: 1.06; font-weight: 600; }
 .home-header .hero__tagline .text-link { font-size: inherit; }
 /* The icon stays with the link's last word. */
 .hero__external { white-space: nowrap; }
