@@ -66,7 +66,7 @@ export function createLoadingIndicatorScene(state: ComponentState, message: (tex
   }
 
   // loading-the-page: a small app bar, the 24px indicator on the title row.
-  const bar = createAppBar({ type: 'small', title: 'Material' });
+  const bar = createAppBar({ type: 'small', title: 'Trail guide' });
   owned.push(bar);
   const menu = createIconButton({ icon: symbols.menu, ariaLabel: 'Open navigation', variant: 'standard' });
   owned.push(menu);
