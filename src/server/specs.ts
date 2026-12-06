@@ -14,6 +14,7 @@ import { symbols } from '../shared/icons';
 import type { Database } from 'bun:sqlite';
 import { buildIndex, queryRows } from './specs-db';
 import { serverRender } from './server-render';
+import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -98,7 +99,7 @@ const STATUS: Record<Status, { label: string; icon: string }> = {
   'no-value': { label: 'No value', icon: symbols.remove },
 };
 const REFS: Ref[] = ['spec', 'compose'];
-const REF: Record<Ref, string> = { spec: 'm3.material.io', compose: 'Compose' };
+const REF: Record<Ref, string> = { spec: 'M3 guidelines', compose: 'Compose M3' };
 const ENGINE: Record<string, string> = { chromium: 'Chromium', webkit: 'WebKit' };
 const ASPECT: Record<string, string> = { size: 'Size', spacing: 'Spacing', shape: 'Shape', colour: 'Colour', typography: 'Typography', elevation: 'Elevation', focus: 'Focus', motion: 'Motion', density: 'Density', other: 'Other' };
 const date = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -113,13 +114,13 @@ const refValue = (row: Row, ref: Ref): string | null => row[ref]?.value ?? null;
 const refSource = (row: Row, ref: Ref, matrix: Matrix): string => {
   if (ref === 'spec') {
     const spec = row.spec;
-    if (!spec?.value) return 'The specification gives no value.';
-    return `<a class="text-link" href="${escape(spec.url ?? matrix.references.spec.url)}">m3.material.io${spec.section ? `, ${escape(spec.section)}` : ''}</a>, read ${date(spec.read ?? matrix.references.spec.read)}`;
+    if (!spec?.value) return 'The Material 3 guidelines give no value.';
+    return `<a class="text-link" href="${escape(spec.url ?? matrix.references.spec.url)}">Material 3 guidelines${spec.section ? `, ${escape(spec.section)}` : ''}</a>, read ${date(spec.read ?? matrix.references.spec.read)}`;
   }
   const compose = row.compose;
-  if (!compose?.value) return 'Compose gives no value.';
+  if (!compose?.value) return 'Compose Material 3 gives no value.';
   const name = `${compose.file?.replace(/\.kt$/, '')}.${compose.symbol}`;
-  return `${escape(matrix.references.compose.name)} ${escape(matrix.references.compose.version)}, ${compose.url ? `<a class="text-link" href="${escape(compose.url)}${compose.line ? `#L${compose.line}` : ''}">${escape(name)}</a>` : escape(name)}`;
+  return `Compose Material 3 ${escape(matrix.references.compose.version)}, ${compose.url ? `<a class="text-link" href="${escape(compose.url)}${compose.line ? `#L${compose.line}` : ''}">${escape(name)}</a>` : escape(name)}`;
 };
 
 const glyph = (status: Status, ref: Ref) =>
@@ -140,7 +141,7 @@ const rowHtml = (row: Row, matrix: Matrix): string => {
     + REFS.map(r => `<div><dt>${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
     + `<div><dt>material</dt><dd><strong>${escape(row.material.value)}</strong>, ${engines}</dd></div>`
     + `<div><dt>Aspect</dt><dd>${escape(ASPECT[row.aspect] ?? row.aspect)}</dd></div>`
-    + (row.note || row.issue ? `<div><dt>Note</dt><dd>${row.note ? escape(row.note) : ''}${row.issue ? ` <a class="text-link" href="${escape(row.issue)}">Issue</a>` : ''}</dd></div>` : '')
+    + (row.note || row.issue ? `<div><dt>Note</dt><dd>${row.note ? escape(referenceProse(row.note)) : ''}${row.issue ? ` <a class="text-link" href="${escape(row.issue)}">Issue</a>` : ''}</dd></div>` : '')
     + '</dl></li>';
 };
 
@@ -158,14 +159,14 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
   return m('card', { variant: 'filled', class: 'matrix-card' },
     // The share as a wavy circular indicator beside the counts, its percentage inside (the owner, 2026-12-05).
     `<div class="matrix-card__body"><div class="matrix-card__text"><p class="matrix-card__browser">vs ${REF[ref]}</p><p class="matrix-card__score"><strong>${t.match} of ${measured}</strong> match</p>`
-    + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'specification' : 'Compose'} value</p></div>`
+    + `<p class="matrix-card__rest">${t.drift} drift · ${t.noValue} with no ${ref === 'spec' ? 'guidelines' : 'Compose Material 3'} value</p></div>`
     + m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 64, value: percent, max: 100, 'aria-label': `Against ${REF[ref]}: ${percent}% match` }) + '</div>');
 }).join('')}</div>`;
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
   return `<dl class="matrix-facts">`
-    + fact('Specification', `<a class="text-link" href="${escape(matrix.references.spec.url)}">m3.material.io</a>`, `read ${date(matrix.references.spec.read)}`)
-    + fact('Compose', `<a class="text-link" href="${escape(matrix.references.compose.url)}">Material 3 ${escape(matrix.references.compose.version)}</a>`, date(matrix.references.compose.date))
+    + fact('M3 guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">${escape(guidelinesFullName)}</a>`, `read ${date(matrix.references.spec.read)}`)
+    + fact('Compose M3', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`)
     + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
     + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
     + `</dl>`;
@@ -173,9 +174,9 @@ const facts = (matrix: Matrix, rows: Row[], components: number) => {
 
 const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per property:</p><ul>${([['match', 'matches the reference'], ['drift', 'drifts from it'], ['no-value', 'the reference gives no value']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
 
-/** A card's coverage: "6 of 63 Compose tokens measured". */
+/** A card's coverage: "6 of 63 Compose M3 tokens measured". */
 const cardCoverage = (count: CoverageCount | null) => count && count.coveragePercent !== null
-  ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose tokens measured</p>` : '';
+  ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose M3 tokens measured</p>` : '';
 
 /** A card's strip: one mark per property, the matches first, then the drifts, then the properties with no value. */
 const ORDER: Status[] = ['match', 'drift', 'no-value'];
@@ -224,7 +225,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   const aspects = [...new Set(rows.map(row => row.aspect))];
 
   const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">Specs</h2>`
-    + `<p class="matrix-lede">The ${escape(component.name.toLowerCase())} against Material 3's two references, property by property: the specification's value, Compose's, material's, and whether they match. <a class="text-link" href="/specs/">Every component</a></p>`
+    + `<p class="matrix-lede">The ${escape(component.name.toLowerCase())} against ${escape(guidelinesFullName)} and ${escape(composeFullName)}, property by property: each reference’s value, material’s, and whether they match. <a class="text-link" href="/specs/">Every component</a></p>`
     + facts(matrix, rows, 1) + `</header>`;
   const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
   const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
@@ -361,7 +362,7 @@ const tokenLine = (entry: CoverageEntry): string => {
   const value = entry.value === null || entry.value === undefined ? '—' : String(entry.value);
   const name = `<span class="coverage-row__token">${escape(entry.token)}</span><span class="matrix-muted">${escape(entry.file.replace(/\.kt$/, ''))}</span>`;
   const detail = entry.status === 'measured' && entry.rowId ? `<a class="text-link" href="/components/${escape(entry.rowId.split('/')[0]!)}/specs/#${escape(entry.rowId)}">In the matrix</a>`
-    : entry.reason ? `<span class="matrix-muted">${escape(entry.reason)}</span>` : '';
+    : entry.reason ? `<span class="matrix-muted">${escape(referenceProse(entry.reason))}</span>` : '';
   return `<div class="coverage-row__name">${name}</div><div class="coverage-row__cell" data-col="kind">${escape(KIND[entry.kind] ?? entry.kind)}</div>`
     + `<div class="coverage-row__cell" data-col="value"><span class="matrix-value">${escape(value)}</span></div>`
     + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="status-dot status-dot--${entry.status === 'measured' ? 'match' : entry.status === 'unmeasured' ? 'no-value' : 'not-applicable'}" aria-hidden="true"></span>${status.label}</div>`
@@ -407,7 +408,8 @@ export function specsCoverage(): { html: string } {
   // count never reads as a mismatch with the totals.
   const distinct = (t.measured + t.unmeasured).toLocaleString('en');
   const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${coverage.entries.length.toLocaleString('en')}</strong> of ${coverage.entries.length.toLocaleString('en')} entries · ${distinct} distinct tokens</p>`;
-  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p></header>`;
+  const matrix = load();
+  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every Compose Material 3 token</h2><p class="matrix-facts">Compose Material 3 ${escape(coverage.compose.version)}'s component tokens, and whether the matrix measures each one. Not-applicable tokens are left out of the percentage. A token several components share is listed under each, and counted once in the totals.</p>${facts(matrix, matrix.components.flatMap(component => component.properties), matrix.components.length)}</header>`;
   return { html: `<div class="matrix matrix--list matrix--coverage">${head}${coverageLine(coverage, t, 'matrix-coverage')}${cards}${controls}${colhead}`
-    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-rev="${LIST_REV}" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
+    + `<div class="matrix-list" data-endpoint="/api/specs/coverage/" data-rev="${LIST_REV}" data-csv="component,file,token,kind,value,status,row or reason" aria-label="Compose M3 tokens"></div><p class="matrix-empty" hidden>No token matches the search and filters.</p>${footer}</div>` };
 }
