@@ -120,3 +120,23 @@ html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-c
 /* Layout components fill a bounded block instead of measuring a narrow child. */
 html[data-preview-layout="fill"] #stage { width: 100%; min-width: 0; }
 html[data-preview-layout="fill"] #stage > * { width: min(100%, 880px); min-width: 0; flex-shrink: 0; }
+
+/* Scenario scenes wrapping a live switch or slider in a compact Material card. */
+#stage > .scene-card { width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.scene-card__head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.scene-card__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.scene-card__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.scene-card__titles { flex: 1; min-width: 0; }
+.scene-card__title { margin: 0; font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.scene-card__subtitle { margin: 0; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.scene-card__control { padding: 12px 16px; }
+.scene-card__control .mtrl-switch { width: 100%; }
+.scene-card__field { padding: 4px 16px 4px; }
+.scene-card__field > * { width: 100%; max-width: none; }
+.scene-card__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 16px 14px; }
+.scene-card__slider { padding: 8px 16px 16px; }
+.scene-card__slider .mtrl-slider { width: 100%; }
+.scene-card__readout { font: 500 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene-card__temp { font: 400 28px/36px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene-card__sample { margin: 0; padding: 0 16px 12px; line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
+.scene-card__note { margin: 0; padding: 0 16px 14px; font: 400 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
