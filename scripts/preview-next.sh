@@ -1,12 +1,19 @@
 #!/usr/bin/env bash
 # Run only in the dedicated preview checkout. Never start a PM2 daemon or app.
 # Operator setup, through the guarded systemd-owned PM2 daemon only:
-# pm2 start /bin/bash --name md3.io-next-update --no-autorestart --cron-restart '*/10 * * * *' -- /home/floor/md3.io-next/scripts/preview-next.sh
-# A cron restart can interrupt an update; an unrecorded version is retried next time.
+# pm2 start /bin/bash --name md3.io-next-update -- -c 'while :; do /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh; sleep 600; done'
+# The preview app uses HOST=127.0.0.1 PORT=4301 MD3_PREVIEW=next. Copy its script
+# and interpreter from the existing production definition, never guess them.
 set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.
 {
+# Keep this lock outside the checkout so reset cannot replace its inode.
+# Dry runs only read state and must not create even a lock file.
+if [[ "${DRY_RUN:-}" != 1 ]]; then
+  exec 9>/home/floor/.md3io-next-preview.lock
+  flock -n 9 || { echo 'skip: another preview update is running'; exit 0; }
+fi
 fail() { echo "Preview failed: $*" >&2; exit 1; }
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 dir="${PREVIEW_DIR:-/home/floor/md3.io-next}"
@@ -40,7 +47,13 @@ decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" "$next" "$l
 echo "$decision"
 [[ "$decision" = build:* ]] || exit 0
 if [[ "${DRY_RUN:-}" = 1 ]]; then
-  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin main' 'git reset --hard origin/main' "bun add material@$next" 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200 and Preview: material $next from http://127.0.0.1:4301/" "write $next to .preview-version only after HTTP 200"
+  integrity=$(npm view "material@$next" dist.integrity) || fail 'cannot read material integrity.'
+else
+  integrity=$("$runtime" --bun "$npm_cli" view "material@$next" dist.integrity) || fail 'cannot read material integrity.'
+fi
+expected_integrity=$("$runtime" "$script_dir/../src/server/preview-provenance.ts" verify "$next" "$integrity") || fail 'package provenance rejected; checkout unchanged.'
+if [[ "${DRY_RUN:-}" = 1 ]]; then
+  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin main' 'git reset --hard origin/main' "bun add --ignore-scripts --exact material@$next" 'verify bun.lock integrity against provenance' 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200 and Preview: material $next from http://127.0.0.1:4301/" "write $next to .preview-version only after HTTP 200"
   exit 0
 fi
 bun='/home/admin/.bun/bin/bun'
@@ -92,7 +105,8 @@ git fetch origin main
 git reset --hard origin/main
 # Never let a linked dependency turn the install into a write outside this clone.
 [[ ! -L node_modules && ! -L node_modules/material ]] || fail 'linked dependency directory; refusing install.'
-"$bun" add --exact "material@$next"
+"$bun" add --ignore-scripts --exact "material@$next"
+"$bun" "$script_dir/../src/server/preview-provenance.ts" lock "$next" "$expected_integrity" bun.lock
 "$bun" run build
 require_running_app
 pm2 reload md3.io-next
