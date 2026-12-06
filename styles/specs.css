@@ -16,7 +16,7 @@
 .matrix-facts .matrix-muted { line-height: 16px; }
 
 /* Summary cards, one per browser */
-.matrix-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.matrix-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .matrix-card { display: block; }
 .matrix-card :is(p) { margin: 0; }
 .matrix-card__browser { font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
@@ -24,7 +24,7 @@
 .matrix-card__score strong { font-weight: 500; }
 .matrix-card__body { display: flex; align-items: center; gap: 16px; }
 .matrix-card__text { flex: 1; min-width: 0; }
-.matrix-card m-progress { flex: none; }
+.matrix-card m-progress, .matrix-impl-media m-progress { flex: none; }
 .matrix-card__rest { margin-top: 12px !important; font-size: 13px; color: var(--text-muted); }
 .matrix-card::part(card), .matrix-card .mtrl-card { padding: 8px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
 /* The cards in a row share its height. */
@@ -242,13 +242,26 @@
 
 /* The M3 token table (local only, behind a flag; src/server/specs-tokens.ts): M3's token tables, with material's,
    Compose Material 3's and Flutter's values beside M3's. */
-.token-table { --token-cols: minmax(220px, 1fr) 168px repeat(3, minmax(88px, 128px)); }
+.token-table { --token-cols: minmax(220px, 1fr) 168px repeat(2, minmax(120px, 168px)); }
 /* The set menu on the left, compact and outlined; a small search on the right (the owner, 2026-12-06). */
-.token-toolbar { padding: 12px 16px; }
-.token-toolbar .token-set { flex: 0 1 300px; min-width: 220px; }
-.token-toolbar .token-search { flex: none; width: 340px; max-width: 100%; margin-left: auto; zoom: 0.8; }
-.token-toolbar { padding: 16px 20px 16px 16px; }
-.token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
+.token-toolbar { flex-wrap: nowrap; gap: 16px; padding: 16px 16px 8px; }
+.token-toolbar .token-set { flex: 0 1 300px; min-width: 0; }
+/* The search's own minimum width (360px by default) would run it under the button: its token lets it shrink. */
+.token-toolbar .token-search { flex: 0 1 340px; min-width: 0; margin-left: auto; zoom: 0.8; --mtrl-search-min-width: 0px; }
+.token-toolbar .token-unfold { flex: none; }
+@media (max-width: 600px) {
+  .token-toolbar { flex-wrap: wrap; }
+  .token-toolbar .token-set { flex: 1 1 100%; }
+  .token-toolbar .token-search { flex: 1 1 0; margin-left: 0; }
+}
+.token-subbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 16px 12px; }
+.token-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 0 auto; padding: 0; list-style: none; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
+.token-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
+/* An implementation's colour: M3's swatch, smaller, its dot beside it. */
+.token-impl--colour .token-swatch { flex: 1 1 auto; min-height: 40px; border-radius: 10px; }
+.token-impl--colour .token-swatch span { padding: 1px 6px; font-size: 11px; line-height: 16px; }
+.token-empty { margin: 0; padding: 24px; text-align: center; color: var(--text-muted); }
+.token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .token-colhead > span:not(:first-child) { text-align: center; }
 .token-set-body[hidden], .token-group[hidden], .token-row[hidden] { display: none; }
 .token-group { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
@@ -270,7 +283,9 @@
 .token-swatch { display: grid; place-items: center; width: 100%; min-height: 56px; border-radius: 12px; background: var(--swatch); border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); box-sizing: border-box; }
 .token-swatch span { padding: 2px 8px; border-radius: 8px; background: color-mix(in srgb, var(--mtrl-sys-color-surface) 80%, transparent); font: 500 13px/18px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
 /* The swatch follows the site's scheme. */
-:root:not([data-theme-mode="dark"]) .token-swatch--dark, :root[data-theme-mode="dark"] .token-swatch--light { display: none; }
+.token-table:not([data-scheme="dark"]) .token-swatch--dark, .token-table[data-scheme="dark"] .token-swatch--light { display: none; }
+.token-colhead .token-scheme { min-width: 0; }
+.token-unmapped { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .token-value--shape, .token-value--elevation { background: var(--mtrl-sys-color-surface-container); }
 .token-shape { width: 88px; height: 36px; border: 2px solid var(--mtrl-sys-color-primary); border-radius: var(--corner); background: var(--mtrl-sys-color-primary-container); }
 .token-tile { width: 48px; height: 40px; border-radius: 8px; background: var(--mtrl-sys-color-surface-container-lowest); box-shadow: 0 1px 3px 1px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent); }

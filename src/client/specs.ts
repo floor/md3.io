@@ -125,15 +125,31 @@ registerPage('specs', (content, life) => {
       unfold!.setAttribute('icon', (open ? unfold!.dataset.iconOpen : unfold!.dataset.iconClosed) ?? '');
       for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-set-body:not([hidden]) .token-group')) group.open = open;
     });
-    life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {
-      const query = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').trim().toLowerCase();
-      for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) row.hidden = !!query && !(row.dataset.text ?? '').includes(query);
-      for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')) {
-        const any = [...group.querySelectorAll<HTMLElement>('.token-row')].some(row => !row.hidden);
-        group.hidden = !any;
-        if (query) group.open = true;
+    // The search and the filter for the tokens material measures, together; either opens every folder while it filters.
+    let query = '';
+    const filter = tokenTable.querySelector<HTMLElement & { value?: string | string[] }>('.token-filter');
+    const empty = tokenTable.querySelector<HTMLElement>('.token-empty');
+    const apply = () => {
+      const only = [filter?.value ?? []].flat().includes('measured');
+      for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) {
+        row.hidden = (!!query && !(row.dataset.text ?? '').includes(query)) || (only && !row.hasAttribute('data-measured'));
       }
+      for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')) {
+        group.hidden = ![...group.querySelectorAll<HTMLElement>('.token-row')].some(row => !row.hidden);
+        if (query || only) group.open = true;
+      }
+      if (empty) empty.hidden = sets.some(set => !set.hidden && set.querySelector('.token-group:not([hidden])'));
+    };
+    life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {
+      query = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').trim().toLowerCase();
+      apply();
     });
+    life.events(filter)?.addEventListener('change', apply);
+    // The scheme menu: every swatch shows the scheme it names.
+    life.events(tokenTable.querySelector('.token-scheme'))?.addEventListener('change', event => {
+      tokenTable.dataset.scheme = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLElement & { value?: string }).value ?? 'light';
+    });
+    life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', apply);
   }
   page.classList.add('matrix--scripted');
   const allRefs = (page.dataset.refs ?? 'spec compose').split(' ');
