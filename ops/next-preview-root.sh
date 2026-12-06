@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Owner-run setup, from the reviewed merge commit (replace <merge-sha>):
-# sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/next-preview-root.sh)"
+# Owner-run setup, from the reviewed merge commit. The PR's run notes give this line with <merge-sha> and <sha256> filled in:
+# f=$(mktemp) && curl -fsSL -o "$f" https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/next-preview-root.sh && echo "<sha256>  $f" | sha256sum -c - && sudo bash "$f"; rm -f "$f"
+# Nothing runs unless the whole file arrived: the body is one function, called on the last line.
 # Undo uses the same commit's ops/next-preview-root-undo.sh, fetched the same way.
 # The proxied next CNAME already exists. Production's site and certificate stay intact.
 set -euo pipefail
+main() {
 umask 022
 site=/etc/nginx/sites-available/next.md3.io.conf
 link=/etc/nginx/sites-enabled/next.md3.io.conf
@@ -111,8 +113,14 @@ preview_http
 preview_https
 production
 done=1
-for url in https://next.md3.io/ https://md3.io/; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$url" || true)
-  echo "Public $url: $code"
-done
-echo 'Done: https://next.md3.io/ is the preview.'
+public_next=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://next.md3.io/ || true)
+public_production=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://md3.io/ || true)
+echo "Public https://next.md3.io/: $public_next. Public https://md3.io/: $public_production."
+if [[ $public_next = 200 && $public_production = 200 ]]; then
+  echo 'Done: https://next.md3.io/ is the preview.'
+else
+  echo 'The origin is set up and kept, but the public check is not 200 for both: check Cloudflare before announcing the preview.' >&2
+  exit 2
+fi
+}
+main "$@"

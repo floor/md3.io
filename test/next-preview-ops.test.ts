@@ -24,3 +24,23 @@ test('preview nginx block follows the existing proxy conventions', () => {
   expect(undo).toContain('link=/etc/nginx/sites-enabled/next.md3.io.conf');
   expect(undo).not.toMatch(/^certbot delete/m);
 });
+for (const name of ['next-preview-root.sh', 'next-preview-root-undo.sh']) test(`${name}: a cut download runs nothing, and the run line checks the file first`, async () => {
+  const script = readFileSync(`ops/${name}`, 'utf8');
+  // The whole body is one function, called only on the file's last line.
+  expect(script.trimEnd().endsWith('}\nmain "$@"')).toBe(true);
+  expect(script).toContain('set -euo pipefail\nmain() {');
+  // The owner's line downloads to a file, checks its hash and only then runs it under sudo.
+  expect(script).toContain(`curl -fsSL -o "$f" https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/${name} && echo "<sha256>  $f" | sha256sum -c - && sudo bash "$f"`);
+  expect(script).not.toContain('sudo bash -c');
+  // Any cut point before the last line defines main and never calls it.
+  const cut = script.slice(0, script.lastIndexOf('main "$@"'));
+  const child = Bun.spawn(['bash', '-c', `${cut}\necho ran-nothing`], { stdout: 'pipe', stderr: 'pipe' });
+  const [code, out] = await Promise.all([child.exited, new Response(child.stdout).text()]);
+  expect(code).toBe(0);
+  expect(out.trim()).toBe('ran-nothing');
+});
+test('setup ends with a public gate that fails when either site is not 200', () => {
+  const script = readFileSync('ops/next-preview-root.sh', 'utf8');
+  expect(script).toContain('if [[ $public_next = 200 && $public_production = 200 ]]; then');
+  expect(script).toMatch(/check Cloudflare before announcing the preview\.' >&2\n  exit 2/);
+});
