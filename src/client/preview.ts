@@ -441,8 +441,59 @@ function create(state: ComponentState) {
     case 'radios': {
       const control = createRadios(components.radios.config(state));
       control.element.setAttribute('aria-label', radioAriaLabel(state));
-      control.on('change', () => { sync({ value: control.getValue() ?? '' }); message(`Selected: ${control.getSelected()?.label}`); });
-      return control;
+      const scenes: Record<string, { title: string; subtitle: string; action: string; confirmation: string }> = {
+        'express-delivery': { title: 'Delivery for your order', subtitle: 'A new pair of walking shoes', action: 'Confirm delivery', confirmation: 'Delivery confirmed' },
+        'catalog-sort': { title: 'Sort hiking gear', subtitle: '24 items in your search results', action: 'Apply sort', confirmation: 'Results sorted' },
+        'phone-ringtone': { title: 'Incoming calls', subtitle: 'Choose the ringtone for this phone', action: 'Save ringtone', confirmation: 'Ringtone saved' },
+        'app-language': { title: 'App language', subtitle: 'Choose the language used in this app', action: 'Apply language', confirmation: 'Language applied' },
+        notifications: { title: 'Notifications', subtitle: 'Updates from your travel planner', action: 'Save preference', confirmation: 'Preference saved' },
+      };
+      const scene = scenes[String(state.optionSet)];
+      if (!scene) {
+        control.on('change', () => { sync({ value: control.getValue() ?? '' }); message(`Selected: ${control.getSelected()?.label}`); });
+        return control;
+      }
+      const host = document.createElement('section');
+      host.style.cssText = 'width:min(100%,420px);min-width:0';
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', scene.title);
+      card.setAttribute('subhead', scene.subtitle);
+      const choices = document.createElement('div');
+      choices.style.overflow = 'auto';
+      // Keep whole 48px options visible while reserving the card header and actions.
+      const fitChoices = () => { choices.style.maxHeight = `${Math.max(96, Math.floor((window.innerHeight - 200) / 48) * 48)}px`; };
+      fitChoices();
+      window.addEventListener('resize', fitChoices);
+      choices.setAttribute('role', 'region');
+      choices.setAttribute('aria-label', `${scene.title} options`);
+      const confirmation = document.createElement('div');
+      confirmation.setAttribute('role', 'status');
+      confirmation.hidden = true;
+      const divider = document.createElement('m-divider');
+      const apply = document.createElement('m-button');
+      apply.setAttribute('slot', 'actions');
+      apply.setAttribute('variant', 'filled');
+      apply.toggleAttribute('disabled', state.disabled === true);
+      apply.textContent = scene.action;
+      const confirm = () => {
+        if (state.disabled) return;
+        confirmation.textContent = `${scene.confirmation}: ${control.getSelected()?.label}`;
+        confirmation.hidden = false;
+        confirmation.scrollIntoView({ block: 'nearest' });
+        message(confirmation.textContent);
+      };
+      apply.addEventListener('click', confirm);
+      control.on('change', () => {
+        confirmation.textContent = '';
+        confirmation.hidden = true;
+        sync({ value: control.getValue() ?? '' });
+        message(`Selected: ${control.getSelected()?.label}`);
+      });
+      choices.append(control.element, confirmation);
+      card.append(choices, divider, apply);
+      host.append(card);
+      return { element: host, destroy: () => { window.removeEventListener('resize', fitChoices); apply.removeEventListener('click', confirm); control.destroy(); host.remove(); } };
     }
     case 'chips': {
       const config = components.chips.config(state);
