@@ -8,8 +8,9 @@ import type { PlaygroundValueSpec } from '../client/components/playground/schema
 
 /** A part's state after the keys: an attribute (`aria-checked`), a property (`value`), or its `description`, as text. */
 export interface AccessibilityState { part: string; of: string; is: string }
-/** Keys pressed from a part, and what is then true: the focus, an event of the component, states, a part gone. */
-export interface AccessibilityCheck { from: string; press: string[]; focus?: string; event?: string; states?: AccessibilityState[]; gone?: string }
+/** Keys pressed from a part, and what is then true: the focus, an event of the component, states, a part gone.
+ *  `leaves`: after the keys, the focus is no longer inside that part. */
+export interface AccessibilityCheck { from: string; press: string[]; focus?: string; event?: string; states?: AccessibilityState[]; gone?: string; leaves?: string }
 /** A part as assistive technology knows it; `in: "page"` for one in the top layer, `reach` for one that keys open. */
 /** `hidden`: on screen, but not in the tree (a tooltip, whose words its trigger has as a description). */
 export interface AccessibilityPart { role: string; name?: string; in?: 'page'; hidden?: true; reach?: { from: string; press: string[] } }
@@ -57,9 +58,9 @@ export function accessibilityProblems(spec: AccessibilitySpec): string[] {
     const at = `keyboard.rows[${index}]`;
     if (row.checks.length < row.keys.length) problems.push(`${at}: ${row.keys.length} keys, ${row.checks.length} checks`);
     for (const check of row.checks) {
-      known(check.from, at); known(check.focus, at); known(check.gone, at);
+      known(check.from, at); known(check.focus, at); known(check.gone, at); known(check.leaves, at);
       for (const state of check.states ?? []) known(state.part, at);
-      if (!check.focus && !check.event && !check.gone && !check.states?.length) problems.push(`${at}: a check of nothing`);
+      if (!check.focus && !check.event && !check.gone && !check.leaves && !check.states?.length) problems.push(`${at}: a check of nothing`);
     }
   });
   for (const [name, part] of Object.entries(spec.parts)) known(part.reach?.from, `parts.${name}`);

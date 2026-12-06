@@ -1,3 +1,4 @@
+import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
 import { withDocsFigures } from './src/server/docs-figures';
 import { themeBootScript, THEME_COLORS, isMoreColor, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
@@ -310,7 +311,7 @@ const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] =
 ];
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Specs pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
-  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Specs</h1><p>How material follows Material 3's two official references, the specification on m3.material.io and Jetpack Compose Material 3, component by component and property by property.</p></div>`
+  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Specs</h1><p>How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.</p></div>`
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="specs"></div></div></header>`
     + tabs;
 }
@@ -570,9 +571,9 @@ export async function handleRequest(request: Request): Promise<Response> {
   // on the Components page's layout, and each component's matrix on the component pages' layout.
   // Conformance was renamed Specs (the owner, 2026-11-26): the old addresses answer 301 to the new ones.
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
-  else if (path === '/specs/') response = page(path, 'Specs — material', 'How closely the material library follows Material 3\'s specification and Jetpack Compose Material 3, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
+  else if (path === '/specs/') response = page(path, 'Specs — material', 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
   else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
-  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Every property of the material library against Material 3\'s specification and Jetpack Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
+  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Every property of the material library against the Material 3 guidelines and Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.
@@ -595,7 +596,7 @@ export async function handleRequest(request: Request): Promise<Response> {
     const slug = path.split('/')[2]!;
     const detail = specsComponent(slug)!;
     const name = componentName(slug);
-    response = page(path, `${name}: specs — material`, `${name}: how the material library follows Material 3's specification and Jetpack Compose Material 3, property by property.`, 'component-tab', {
+    response = page(path, `${name}: specs — material`, `${name}: how the material library follows the Material 3 guidelines and Compose Material 3, property by property.`, 'component-tab', {
       slug, componentHeader: componentHeader(slug, 'specs'), frameworksRow: '', html: detail.html, toc: detail.toc, specs: true,
     });
   }

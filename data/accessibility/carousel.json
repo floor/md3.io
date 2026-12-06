@@ -52,19 +52,19 @@
       {
         "on": "Items",
         "keys": ["Up", "Down"],
-        "does": "Leaves the focus on the same item; M3 asks them to leave the carousel for the next element.",
+        "does": "Leaves the carousel, as M3 asks: Up goes to the element before it, Down to the element after it.",
         "checks": [
-          { "from": "first", "press": ["ArrowDown"], "focus": "first" },
-          { "from": "first", "press": ["ArrowUp"], "focus": "first" }
+          { "from": "first", "press": ["ArrowDown"], "leaves": "carousel" },
+          { "from": "first", "press": ["ArrowUp"], "leaves": "carousel" }
         ]
       },
       {
         "on": "Items",
         "keys": ["Enter", "Space"],
-        "does": "Leaves the focus on the item and activates nothing; M3 asks them to activate it.",
+        "does": "Activates the item, as M3 asks: it is clicked, and the focus stays on it.",
         "checks": [
-          { "from": "first", "press": ["Enter"], "focus": "first" },
-          { "from": "first", "press": ["Space"], "focus": "first" }
+          { "from": "first", "press": ["Enter"], "event": "click", "focus": "first" },
+          { "from": "first", "press": ["Space"], "event": "click", "focus": "first" }
         ]
       }
     ]
@@ -105,9 +105,5 @@
       "Place such buttons above or below the carousel, never inside it or beside it.",
       "A full-screen carousel scrolls down already and needs no Show all."
     ]
-  },
-  "issues": [
-    "Up and Down stay on the item; M3 asks them to leave the carousel for the next element, such as its Show all button. [#843](https://github.com/floor/material/issues/843)",
-    "Enter and Space activate nothing, and the carousel has no event for an activated item. [#844](https://github.com/floor/material/issues/844)"
-  ]
+  }
 }
