@@ -88,6 +88,24 @@ try {
       await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('.mtrl-button-group')?.getAttribute('data-orientation') === 'vertical');
       await choose('content', 'icons');
       assert(await frame.getByRole('button', { name: 'Bold', exact: true }).count() === 1, 'Icon-only group lost accessible name');
+
+      const scene = frame.locator('.button-group-scene');
+      await panel.chooseScenario(page, 'select-size');
+      await scene.getByText('8oz · $3.50', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '12oz', exact: true }).click();
+      await scene.getByText('12oz · $4.25', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Add to order', exact: true }).click();
+      await scene.getByText('12oz oat latte added · $4.25', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'price');
+      const restaurants = scene.getByRole('list', { name: 'Matching restaurants' });
+      await restaurants.getByText('Cedar Falafel', { exact: true }).waitFor();
+      await restaurants.getByText('Juniper Kitchen', { exact: true }).waitFor();
+      await restaurants.getByText('Otto House', { exact: true }).waitFor({ state: 'detached' });
+      await scene.getByRole('button', { name: '$$$', exact: true }).click();
+      await restaurants.getByText('Otto House', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '$', exact: true }).click();
+      await restaurants.getByText('Cedar Falafel', { exact: true }).waitFor({ state: 'detached' });
     } else if (slug === 'segmented-button') {
       // Single selection moves the one pressed segment; multi keeps the others pressed.
       const pressed = () => frame.locator('#stage button[aria-pressed="true"]').evaluateAll(buttons => buttons.map(button => button.textContent!.trim()));
@@ -108,6 +126,34 @@ try {
       await panel.fill(page, 'text', 'Publish');
       await frame.getByRole('button', { name: 'Publish', exact: true }).waitFor();
       assert(await frame.locator('[role="menu"]:visible').count() === 0, 'Reconfiguration left an old menu open');
+
+      const scene = frame.locator('.split-button-scene');
+      await panel.chooseScenario(page, 'playback-speed');
+      await scene.getByRole('button', { name: 'Play preview' }).click();
+      await scene.getByText('Playing at 1×', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '1.5x', exact: true }).click();
+      await scene.getByText('Playing at 1.5×', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Playback speeds' }).click();
+      await frame.getByRole('menuitem', { name: '2x', exact: true }).click();
+      await scene.getByText('Playing at 2×', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Pause preview' }).click();
+      await scene.getByText('Paused at 2×', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'slideshow');
+      await scene.getByRole('button', { name: 'Slideshow', exact: true }).click();
+      await scene.getByText('Presenting slide 1 of 3 · Trail entrance', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Next slide', exact: true }).click();
+      await scene.getByText('Presenting slide 2 of 3 · Viewpoint', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Slideshow options' }).click();
+      await frame.getByRole('menuitem', { name: 'Open presenter view', exact: true }).click();
+      await scene.getByText('Speaker note: introduce the viewpoint.', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'enamel-mugs');
+      await scene.getByRole('button', { name: 'Choose a color' }).click();
+      await frame.getByRole('menuitem', { name: 'Forest', exact: true }).click();
+      await scene.getByText('Forest · 12 fl oz', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '$7.49', exact: true }).click();
+      await scene.getByText('Forest · 1 in cart', { exact: true }).waitFor();
     } else {
       await choose('position', 'bottom-right');
       await page.waitForFunction(slug => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector(`#stage > .mtrl-${slug}`)?.classList.contains(`mtrl-${slug}--bottom-right`), slug);

@@ -732,11 +732,14 @@ try {
         const component = components[slug];
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
         // The named snippets show the component; the preview places it in its
-        // surrounding scene (badge always; snackbar and chips on named scenarios).
+        // surrounding scene (badge always; snackbar, chips, split-button and button-group on named scenarios).
         const subject = slug === 'badge' ? '.mtrl-badge'
           : scenario && (slug === 'snackbar' || slug === 'chips') ? `.mtrl-${slug}` : undefined;
+        const hasActionScene = !!scenario && (slug === 'split-button' || slug === 'button-group');
+        if (hasActionScene) previewOnly.push('[data-action-context]');
         const isComparedRoot = (className: string) => isRootClass(className)
-          && (!subject || `.${className}` === subject || (slug === 'chips' && className === 'mtrl-chip'));
+          && (!subject || `.${className}` === subject || (slug === 'chips' && className === 'mtrl-chip'))
+          && !(hasActionScene && className === 'mtrl-card');
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
           const all = new Set<string>();

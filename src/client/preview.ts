@@ -63,6 +63,8 @@ import createIconButton from 'material/components/icon-button';
 import { createIconButtonScene } from './icon-button-scene';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
+import 'material/elements/css/card';
+import { defineCard } from 'material/elements';
 import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
@@ -827,7 +829,77 @@ function create(state: ComponentState) {
       const group = createButtonGroup(components['button-group'].config(state));
       group.on('click', event => message(`${event.button.element.getAttribute('aria-label') || 'Action'} clicked`));
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
-      return group;
+      const { groupSet } = state;
+      if (groupSet !== 'select-size' && groupSet !== 'price') return group;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      const title = document.createElement('h2');
+      title.slot = 'headline';
+      title.dataset.actionContext = '';
+      title.style.cssText = 'margin:0;font:inherit';
+      const body = document.createElement('div');
+      body.style.cssText = 'display:grid;min-width:0;gap:12px';
+      const choices = document.createElement('div');
+      choices.style.overflowX = 'auto';
+      choices.append(group.element);
+      body.append(choices);
+      let order: ReturnType<typeof createButton> | undefined;
+      if (groupSet === 'select-size') {
+        title.textContent = 'Oat latte';
+        const detail = document.createElement('p');
+        detail.dataset.actionContext = '';
+        detail.style.margin = '0';
+        const prices: Record<string, string> = { '8oz': '$3.50', '12oz': '$4.25', '16oz': '$5.00' };
+        const size = () => group.getSelected()[0];
+        const update = () => {
+          const value = size();
+          detail.textContent = value ? `${value} · ${prices[value]}` : 'Choose a cup size';
+          if (value) order?.enable(); else order?.disable();
+        };
+        order = createButton({ text: 'Add to order', variant: 'tonal' });
+        order.element.slot = 'actions';
+        order.element.dataset.actionContext = '';
+        order.on('click', () => {
+          const value = size();
+          if (value) detail.textContent = `${value} oat latte added · ${prices[value]}`;
+        });
+        group.on('change', update);
+        update();
+        body.append(detail);
+        card.append(order.element);
+      } else {
+        title.textContent = 'Restaurants nearby';
+        const results = document.createElement('m-list');
+        results.dataset.actionContext = '';
+        results.setAttribute('aria-label', 'Matching restaurants');
+        results.setAttribute('selection', 'none');
+        const restaurants = [
+          ['Cedar Falafel', '$'],
+          ['Juniper Kitchen', '$$'],
+          ['Otto House', '$$$'],
+          ['The Glasshouse', '$$$$'],
+        ] as const;
+        const update = () => {
+          const selected = group.getSelected();
+          results.replaceChildren(...restaurants.filter(([, price]) => !selected.length || selected.includes(price)).map(([name, price]) => {
+            const item = document.createElement('m-list-item');
+            item.setAttribute('headline', name);
+            item.setAttribute('trailing-text', price);
+            return item;
+          }));
+        };
+        group.on('change', update);
+        update();
+        body.append(results);
+      }
+      card.append(title, body);
+      const element = document.createElement('section');
+      element.className = 'button-group-scene';
+      element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
+      element.append(card);
+      return { element, destroy: () => { order?.destroy(); group.destroy(); } };
     }
     case 'segmented-button': {
       const segmented = createSegmentedButton(components['segmented-button'].config(state));
@@ -840,7 +912,118 @@ function create(state: ComponentState) {
       button.on('expand', () => message('Menu opened'));
       button.on('collapse', () => message('Menu closed'));
       button.on('select', event => message(event.item && 'text' in event.item ? `Selected: ${event.item.text}` : 'Menu option selected'));
-      return button;
+      const { menu } = state;
+      if (menu !== 'playback-speed' && menu !== 'slideshow' && menu !== 'enamel') return button;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      const title = document.createElement('h2');
+      title.slot = 'headline';
+      title.dataset.actionContext = '';
+      title.style.cssText = 'margin:0;font:inherit';
+      title.textContent = { 'playback-speed': 'Coastal trail', slideshow: 'New trail proposal', enamel: 'Camp enamel mug' }[menu];
+      const context = document.createElement('div');
+      context.dataset.actionContext = '';
+      context.style.cssText = 'display:grid;min-width:0;gap:8px;margin-bottom:12px';
+      const detail = document.createElement('p');
+      detail.style.margin = '0';
+      const controls = document.createElement('div');
+      controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow-x:auto';
+      let action: ReturnType<typeof createButton> | undefined;
+      let playback: Animation | undefined;
+      if (menu === 'enamel') {
+        const colors: Record<string, string> = { Navy: '#23395b', Black: '#252525', White: '#fff', Forest: '#315643', Cherry: '#982e3c' };
+        const swatch = document.createElement('span');
+        swatch.setAttribute('aria-hidden', 'true');
+        swatch.style.cssText = 'display:inline-block;width:12px;height:12px;margin-inline-end:8px;border:1px solid var(--mtrl-sys-color-outline);border-radius:50%';
+        const description = document.createTextNode('');
+        detail.append(swatch, description);
+        let color = 'Navy';
+        let quantity = 0;
+        const update = () => {
+          swatch.style.backgroundColor = colors[color]!;
+          description.textContent = quantity ? `${color} · ${quantity} in cart` : `${color} · 12 fl oz`;
+        };
+        button.on('select', event => {
+          if (!event.item || !('text' in event.item) || !Object.hasOwn(colors, event.item.text)) return;
+          color = event.item.text;
+          update();
+        });
+        button.on('click', () => { quantity++; update(); });
+        update();
+      } else {
+        const media = document.createElement('div');
+        media.style.cssText = 'overflow:hidden;border-radius:12px';
+        const image = document.createElement('img');
+        image.style.cssText = 'display:block;width:100%;height:clamp(72px,23vw,104px);object-fit:cover';
+        media.append(image);
+        context.append(media);
+        if (menu === 'playback-speed') {
+          image.src = landscape(1);
+          image.alt = 'Illustrated coastal hills';
+          let speed = 1;
+          let playing = false;
+          const update = () => {
+            detail.textContent = `${playing ? 'Playing' : 'Paused'} at ${speed}×`;
+            if (playback) playback.playbackRate = speed;
+          };
+          const setSpeed = (label: string) => {
+            const rate = Number(label.replace(/[x×]$/, ''));
+            if (Number.isFinite(rate) && rate > 0) { speed = rate; update(); }
+          };
+          action = createButton({ text: 'Play preview', icon: symbols.playArrow, variant: 'tonal' });
+          action.element.dataset.actionContext = '';
+          action.on('click', () => {
+            playing = !playing;
+            if (playing && !playback && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              playback = image.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }], { duration: 8000, iterations: Infinity, direction: 'alternate' });
+            }
+            if (playing) playback?.play(); else playback?.pause();
+            action?.setText(playing ? 'Pause preview' : 'Play preview').setIcon(playing ? symbols.pause : symbols.playArrow);
+            update();
+          });
+          button.on('click', () => setSpeed(String(state.text)));
+          button.on('select', event => { if (event.item && 'text' in event.item) setSpeed(event.item.text); });
+          update();
+        } else {
+          const slides = ['Trail entrance', 'Viewpoint', 'Route through the hills'];
+          let index = 0;
+          let presenting = false;
+          const showSlide = (presenter = false) => {
+            const name = slides[index]!;
+            image.src = landscape(index);
+            image.alt = name;
+            detail.textContent = presenter ? `Speaker note: introduce the ${name.toLowerCase()}.` : `${presenting ? 'Presenting slide' : 'Slide'} ${index + 1} of ${slides.length} · ${name}`;
+          };
+          action = createButton({ text: 'Next slide', variant: 'tonal' });
+          action.element.dataset.actionContext = '';
+          action.on('click', () => { index = (index + 1) % slides.length; showSlide(); });
+          button.on('click', () => { presenting = true; showSlide(); });
+          button.on('select', event => {
+            if (event.item && 'id' in event.item && event.item.id === 'presenter') showSlide(true);
+            else { presenting = true; index = 0; showSlide(); }
+          });
+          showSlide();
+        }
+      }
+      context.append(detail);
+      if (action) controls.append(action.element);
+      controls.append(button.element);
+      card.append(title, context);
+      const element = document.createElement('section');
+      element.className = 'split-button-scene';
+      element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
+      element.append(card);
+      if (menu === 'enamel') {
+        element.style.cssText = 'width:min(400px,calc(100vw - 24px));min-width:0;margin-inline:-8px';
+        card.setAttribute('actions-align', 'end');
+        controls.slot = 'actions';
+        // Give the large preset nearly the full card width on phones.
+        controls.style.cssText = 'display:block;width:max-content;max-width:calc(100% + 26px);margin-inline:-13px;padding:4px 2px;box-sizing:border-box;overflow-x:auto';
+      }
+      card.append(controls);
+      return { element, destroy: () => { playback?.cancel(); action?.destroy(); button.destroy(); } };
     }
     case 'fab': {
       const button = createFab(components.fab.config(state));
