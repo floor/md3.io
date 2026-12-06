@@ -1,5 +1,5 @@
 // The carousel playground's photos: Lorem Picsum, curated with titles and places for
-// vlist.io's carousel demo (vlist.io src/data/carousel.js), twenty-four per layout.
+// vlist.io's carousel demo (vlist.io src/data/carousel.js): twenty-four per layout, and more after them.
 // Lorem Picsum (https://picsum.photos, read 2026-10-02) says "Images from Unsplash" and states no licence of its own.
 // Unsplash publishes its licence at https://unsplash.com/license (read 2026-10-02): "Unsplash grants you an irrevocable, nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform, and use images from Unsplash for free, including for commercial purposes, without permission from or attributing the photographer or Unsplash."
 // Neither page says which terms cover a given photo. The images are loaded from that service at view time, not stored in this repository.
@@ -139,7 +139,73 @@ const sets: Record<CarouselVariant, [number, string, string][]> = {
   ],
 };
 
-export const carouselPhotos = (variant: CarouselVariant): CarouselPhoto[] => sets[variant].map(([id, title, location]) => ({ id, title, location }));
+/** More of vlist.io's captioned photos (its full, full-h, multi and multi-aspect sets), in no layout's own list. */
+const more: [number, string, string][] = [
+  [0, 'Laptop & Desk', 'Studio'],
+  [35, 'Cactus Spines', 'Desert'],
+  [48, 'Café Laptop', 'Brooklyn'],
+  [53, 'Wispy Cloud', 'Sky'],
+  [54, 'Mountain Summit', 'Alps'],
+  [57, 'SoHo Fire Escapes', 'New York'],
+  [70, 'Foggy Road', 'Normandy'],
+  [90, 'Glass Bottles', 'Bali'],
+  [95, 'Bare Trees', 'Central Park'],
+  [123, 'Water Droplets', 'Macro'],
+  [172, 'Dock in Fog', 'Lake'],
+  [216, 'Mossy Trail', 'Forest'],
+  [265, 'Highway Sunset', 'Desert'],
+  [310, 'Smoke Portrait', 'Night'],
+  [312, 'Honey Dipper', 'Kitchen'],
+  [353, 'Misty Hillside', 'Tropics'],
+  [386, 'Above the Clouds', 'Summit'],
+  [428, 'Yellow Wall', 'Vietnam'],
+  [467, 'Ocean Horizon', 'Atlantic'],
+  [479, 'Coastal Trail', 'Big Sur'],
+  [505, 'Sunset Silhouette', 'Beach'],
+  [548, 'Bonfire Sparks', 'Campsite'],
+  [583, 'Cloud Tops', 'Sky'],
+  [594, 'Boathouse Glow', 'Lake District'],
+  [607, 'Wading Out', 'Pacific'],
+  [634, 'Misty Pines', 'Pacific Northwest'],
+  [672, 'Bus Commute', 'City'],
+  [690, 'London Bus', 'London'],
+  [726, 'Red in Snow', 'Winter'],
+  [783, 'Snow Monkey', 'Japan'],
+  [825, 'Star Trails', 'Desert'],
+  [831, 'Desert Stars', 'Arizona'],
+  [840, 'Garden Lawn', 'Château'],
+  [842, 'Steps Into Fog', 'Forest'],
+  [871, 'Sea Cave', 'Mediterranean'],
+  [873, 'Mountain Reflection', 'Dolomites'],
+  [898, 'Tower at Dusk', 'Manhattan'],
+  [919, 'Pine Forest', 'Scandinavia'],
+  [940, 'Succulent Garden', 'Greenhouse'],
+  [947, 'Windmill Sunset', 'Santorini'],
+  [962, 'Sunset Waves', 'Pacific'],
+  [969, 'Rocky Shore', 'Atlantic'],
+  [977, 'Forest Mushroom', 'Black Forest'],
+  [1004, 'Rain Silhouette', 'Night'],
+  [1026, 'Railway Sunset', 'Hamburg'],
+  [1050, 'Sea Stacks', 'Oregon'],
+  [1051, 'Lake Pier', 'Slovenia'],
+  [1071, 'Lincoln Continental', 'San Francisco'],
+];
+
+/** A layout's own twenty-four first, then every other captioned photo: a collection long enough to browse. */
+export const carouselPhotos = (variant: CarouselVariant): CarouselPhoto[] => [
+  ...sets[variant],
+  ...(Object.keys(sets) as CarouselVariant[]).filter(other => other !== variant).flatMap(other => sets[other]),
+  ...more,
+].map(([id, title, location]) => ({ id, title, location }));
+
+/** One photo's catalog entry; every id sits in exactly one list. */
+export const carouselPhoto = (id: number): CarouselPhoto => {
+  for (const photos of [...Object.values(sets), more]) {
+    const found = photos.find(([photoId]) => photoId === id);
+    if (found) return { id: found[0], title: found[1], location: found[2] };
+  }
+  throw new Error(`No carousel photo ${id}`);
+};
 
 // About twice the rendered slide: a browse item is up to 280 px wide by default and a hero
 // slide about 400 to 700 px, at 3:2; a full-screen slide fills a portrait frame up to

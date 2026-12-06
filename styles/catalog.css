@@ -1,11 +1,15 @@
-/* The components overview's card visuals: mtrl's own elements (src/server/catalog.ts).
-   mtrl's tokens are set on .catalog-visual by the page (catalogTokens), light or dark
-   with the site; the elements' styles are in their shadow roots. The visual is a
-   containing block for fixed descendants, so a sheet or a bar pinned to the viewport
-   is pinned to the card. */
+/* The components overview's card visuals: mtrl's own live elements
+   (src/server/catalog.ts). Their colours inherit the page's chosen theme
+   from <html data-theme> (catalogTokens carries mtrl's non-colour tokens on
+   the scope); the elements' styles are in their shadow roots. The visual is
+   a containing block for fixed descendants, so a sheet or a bar pinned to
+   the viewport is pinned to the card. */
 .catalog-visual {
   position: relative;
-  height: 180px;
+  flex: none;
+  height: 200px;
+  box-sizing: border-box;
+  border-radius: 28px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -13,51 +17,961 @@
   padding: 16px;
   overflow: hidden;
   contain: layout paint;
-  background: var(--mtrl-sys-color-surface);
+  --catalog-stage: color-mix(in srgb, var(--mtrl-sys-color-primary) 14%, var(--mtrl-sys-color-surface));
+  background: var(--catalog-stage);
   color: var(--mtrl-sys-color-on-surface);
   font-family: "Roboto", sans-serif;
 }
-/* Still a link: the card, not what it shows, is what a pointer targets. */
-.catalog-visual * { pointer-events: none; }
+/* Tonal controls standing on a catalog card's stage need a step more colour than it. A playground has the theme's own
+   colors: its preview is what its code gives (the owner, 2026-11-30). */
+.catalog-visual:not(.playground, .property-stage, :has(> .catalog-frame)) {
+  --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-secondary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+  /* The ink of these mixes: some themes' own is made for a container of the opposite tone. */
+  --mtrl-sys-color-on-primary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-tertiary-container: var(--mtrl-sys-color-on-surface);
+}
+.catalog-visual--loading-indicator, .catalog-visual--progress { --catalog-stage: var(--mtrl-sys-color-surface-container-low); }
+/* The default theme's cards have the colors of https://m3.material.io/components, read in the owner's capture of
+   2026-11-30. M3 draws no other theme there: the others, and dark, keep the mixes above. */
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card {
+  --m3-strong: #c8b3fd;
+  --m3-soft: #e2e0f9;
+  --m3-pink: #fbaffe;
+}
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card { --card: #f8f1f6; }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.playground, .property-stage) {
+  --mtrl-sys-color-primary: #675496;
+  --mtrl-sys-color-primary-container: var(--m3-strong);
+  --mtrl-sys-color-tertiary-container: var(--m3-pink);
+  --mtrl-sys-color-secondary-container: var(--m3-soft);
+}
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.catalog-visual--loading-indicator, .catalog-visual--progress) { --catalog-stage: var(--m3-soft); }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-frame--picker { --mtrl-sys-color-primary-container: var(--m3-strong); --mtrl-sys-color-tertiary-container: var(--m3-pink); }
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual--button-group { --mtrl-sys-color-secondary: #675496; }
+/* A tonal control on the stage itself, not in a screen, is M3's stronger one; the small FAB is the soft one. */
+:root:is([data-theme="baseline"], :not([data-theme]))[data-theme-mode="light"]:not([data-theme-contrast="medium"], [data-theme-contrast="high"]) .component-card .catalog-visual:not(.playground, .property-stage, .catalog-visual--fab, :has(> .catalog-frame)) { --mtrl-sys-color-secondary-container: var(--m3-strong); }
 
+/* A device around the components that live in a screen; each kind shows one part of it. */
+.catalog-frame {
+  --frame: 6px;
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  contain: layout paint;
+  border: var(--frame) solid color-mix(in srgb, var(--mtrl-sys-color-outline) 62%, var(--catalog-stage));
+  background: var(--mtrl-sys-color-surface);
+  inset-inline: calc(50% - min(38%, 150px));
+}
+.catalog-frame__screen { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; contain: layout; }
+.catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 2px; font-size: 12px; font-weight: 500; }
+.catalog-frame__status svg { fill: currentColor; }
+.catalog-frame__status .status-icons { height: 12px; width: auto; }
+.catalog-frame--top { top: 24px; bottom: calc(var(--frame) * -1); border-bottom: 0; border-radius: 24px 24px 0 0; }
+.catalog-frame--top .catalog-frame__screen { align-items: flex-start; }
+.catalog-frame--bottom { top: calc(var(--frame) * -1); bottom: 24px; border-top: 0; border-radius: 0 0 24px 24px; }
+.catalog-frame--bottom .catalog-frame__screen { align-items: flex-end; padding: 0; }
+.catalog-frame--middle { top: calc(var(--frame) * -1); bottom: calc(var(--frame) * -1); }
+.catalog-frame--left { inset: calc(var(--frame) * -1) calc(var(--frame) * -1) calc(var(--frame) * -1) 20%; border-inline-end: 0; }
+.catalog-frame--left .catalog-frame__screen { justify-content: flex-start; padding-inline: 24px; }
+.catalog-frame--right { inset: calc(var(--frame) * -1) 20% calc(var(--frame) * -1) calc(var(--frame) * -1); border-inline-start: 0; }
+.catalog-frame--right .catalog-frame__screen { justify-content: flex-end; padding-inline: 24px; }
+.catalog-frame--drawer { inset: 28px calc(var(--frame) * -1) calc(var(--frame) * -1) 14%; border-inline-end: 0; border-bottom: 0; border-start-start-radius: 24px; }
+.catalog-frame--drawer .catalog-frame__screen { padding: 0; justify-content: flex-start; align-items: stretch; background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 32%, var(--mtrl-sys-color-surface)); }
+.catalog-frame--side { inset: 28px 14% calc(var(--frame) * -1) calc(var(--frame) * -1); border-inline-start: 0; border-bottom: 0; border-start-end-radius: 24px; }
 .catalog-stack { display: flex; flex-direction: column; align-items: flex-start; }
 .catalog-stack--inset { padding-inline-start: 24px; }
 .catalog-stack--progress { flex-direction: row; align-items: center; gap: 32px; width: 100%; justify-content: center; }
 .catalog-stack--progress m-progress:first-child { flex: 0 1 200px; }
 
-.catalog-visual--slider m-slider, .catalog-visual--tabs md3-catalog-tabs { width: min(100%, 320px); }
+.catalog-visual--tabs md3-catalog-tabs { width: min(100%, 320px); }
 .catalog-visual--text-field m-text-field, .catalog-visual--select m-select, .catalog-visual--datepicker m-datepicker { width: min(100%, 280px); }
-.catalog-visual--search m-search { width: min(100%, 320px); }
-/* Three two-line rows and a dialog are taller than the card: shown at a scale that
-   leaves room around them, as the time picker is. */
-.catalog-visual--list m-list { width: 320px; zoom: 0.65; }
-.catalog-visual--dialog md3-catalog-dialog { zoom: 0.6; }
-.catalog-visual--carousel m-carousel { display: block; width: 100%; height: 148px; }
+.catalog-visual--search m-search { flex: 1; width: 100%; min-width: 0; max-width: 100%; }
+.catalog-visual--search m-search::part(search) { min-width: 0; width: 100%; }
+.catalog-visual--tabs .catalog-frame__screen { padding: 4px 0 0; }
+/* Three two-line rows fit the list preview at this scale. */
+.catalog-visual--list m-list { width: 320px; zoom: 0.8; border-radius: 16px; overflow: hidden; }
+/* The carousel fills its card's media, edge to edge (the owner, 2026-12-05). */
+.catalog-visual.catalog-visual--carousel:has(> md3-catalog-carousel) { padding: 0; }
+/* material's carousel keeps 8px above and below its items (padding-block); the figure, md3.io's own, takes that
+   much more height on each side, and the card's media clips it, so the photos meet its edges. */
+.catalog-visual.catalog-visual--carousel > md3-catalog-carousel { display: block; width: 100%; height: calc(100% + 16px); margin-block: -8px; }
+.catalog-visual--carousel md3-catalog-carousel { display: block; width: 100%; height: 100%; }
 .catalog-visual--card m-card { width: min(100%, 300px); }
+.catalog-visual--card.playground m-card { width: 100%; }
 
 /* Pinned to the card's edges, as they are to the window's. */
-.catalog-visual--navigation-rail, .catalog-visual--drawer { justify-content: flex-start; align-items: stretch; padding: 0; }
+.catalog-visual--navigation-rail, .catalog-visual--navigation-drawer { justify-content: flex-start; align-items: stretch; padding: 0; }
+md3-catalog-drawer:not(:defined) { visibility: hidden; }
+.catalog-visual--navigation-bar { align-items: flex-end; padding: 0; }
+.catalog-visual--navigation-bar m-navigation-bar, .catalog-visual--badge m-navigation-bar { width: 100%; }
 /* The rail's three destinations are taller than the card: scaled as the list and dialog are. */
-.catalog-visual--navigation-rail m-navigation-rail { zoom: 0.6; }
-.catalog-visual--top-app-bar { align-items: flex-start; padding: 0; }
-.catalog-visual--top-app-bar m-top-app-bar { width: 100%; }
-.catalog-visual--bottom-app-bar, .catalog-visual--bottom-sheet, .catalog-visual--side-sheet { padding: 0; }
+.catalog-visual--navigation-rail .catalog-frame__screen { padding: 0; align-items: stretch; }
+.catalog-visual--navigation-rail m-navigation-rail { zoom: 0.72; height: auto; }
+.catalog-visual--app-bar { align-items: flex-start; padding: 0; }
+.catalog-visual--app-bar m-app-bar { width: 100%; }
+.catalog-visual--bottom-sheet, .catalog-visual--side-sheet { padding: 0; }
 
-.catalog-visual--badge { gap: 32px; }
 .catalog-badge { position: relative; display: inline-flex; }
 .catalog-badge m-badge { position: absolute; top: 4px; inset-inline-end: 4px; transform: translate(40%, -40%); }
 
 .catalog-divider { width: min(100%, 280px); display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
-.catalog-divider p { margin: 0; }
+.catalog-divider p { margin: 0; display: flex; align-items: center; gap: 12px; }
+.catalog-divider i { width: 56px; height: 32px; border-radius: 8px; background: var(--mtrl-sys-color-surface-container-highest); }
 .catalog-divider m-divider { display: block; }
 
 /* The overlays' surfaces keep their box until they upgrade. */
-md3-catalog-dialog:not(:defined) { width: 320px; height: 176px; }
+md3-catalog-dialog:not(:defined) { width: 140px; height: 48px; }
 md3-catalog-menu:not(:defined) { width: 112px; height: 160px; }
 md3-catalog-snackbar:not(:defined) { width: 320px; height: 48px; }
 md3-catalog-tooltip:not(:defined) { width: 120px; height: 72px; }
 md3-catalog-tabs:not(:defined) { height: 64px; }
 
-/* The time picker is a dialog-sized surface: shown at a scale that fits the card. */
-md3-catalog-timepicker { zoom: 0.34; }
-md3-catalog-timepicker:not(:defined) { width: 580px; height: 380px; }
+md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { width: 240px; height: 200px; }
+/* The hero and its body come from site.css (.page-hero). */
+.component-catalog { padding: 8px 8px 64px; container-type: inline-size; }
+.component-catalog__section + .component-catalog__section { margin-block-start: 36px; }
+.component-catalog__section h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
+.component-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.component-card { height: 100%; min-height: 336px; }
+.component-card { --card: var(--mtrl-sys-color-surface-container-low); }
+.component-card::part(card) { height: 100%; border-radius: 28px; background: var(--card); transition: background-color 250ms cubic-bezier(0.2, 0, 0, 1); }
+/* Hovering the link tints the whole card, behind its stage's corners too: material's hover state layer, as a mix. */
+.component-card:has(> .component-card__body h3 a:hover)::part(card) { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) calc(var(--mtrl-sys-state-hover-state-layer-opacity, 0.08) * 100%), var(--card)); }
+@media (prefers-reduced-motion: reduce) { .component-card::part(card) { transition: none; } }
+.component-card::part(content) { flex: 1; padding: 0; }
+.component-card__body { position: relative; height: 100%; box-sizing: border-box; padding: 20px 24px 16px; }
+.component-card__body h3 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 0 0 8px; }
+/* The hidden Specs list keeps a row of actions. */
+.component-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 16px; }
+.component-card__actions .mtrl-button { margin-right: 4px; padding: 0 16px; font-family: var(--font-sans); text-decoration: none; }
+.component-card__actions .mtrl-icon-button { color: var(--mtrl-sys-color-on-surface-variant); }
+.component-card__actions .mtrl-icon-button svg { width: 24px; height: 24px; }
+/* The part under the stage is the link: the title's link covers it, and the stage above stays live to try. */
+.component-card__body h3 a { color: inherit; text-decoration: none; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 0 0 28px 28px; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
+.component-card__body p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
+
+@media (min-width: 840px) {
+  .component-catalog { grid-column: 2; grid-row: 1; }
+}
+@container (min-width: 580px) {
+  .component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 900px) {
+  .component-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Three 394.66px cards and their two 8px gaps. */
+@container (min-width: 1200px) {
+  .component-grid { grid-template-columns: repeat(3, 394.66px); }
+}
+
+.catalog-visual--form { flex-direction: column; }
+.catalog-visual--form > .mtrl-form { width: min(100%, 280px); }
+.catalog-visual--autocomplete > m-autocomplete,
+.catalog-visual--expansion-panel > m-expansion-panel,
+.catalog-visual--skeleton > m-skeleton,
+.catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
+.catalog-visual--autocomplete:focus-within { contain: layout; overflow: visible; z-index: 1; }
+.component-card:has(.catalog-visual--autocomplete:focus-within) { position: relative; z-index: 1; }
+.component-card:has(.catalog-visual--autocomplete:focus-within)::part(card), .component-card:has(.catalog-visual--autocomplete:focus-within)::part(media) { overflow: visible; }
+
+.catalog-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.catalog-row--tight { gap: 6px; }
+.catalog-column { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: min(100%, 290px); }
+.catalog-column m-button-group { display: block; width: 100%; }
+.catalog-column m-button-group::part(button-group) { display: flex; width: 100%; }
+.catalog-column m-button-group::part(button) { flex: 1; min-width: 0; }
+.catalog-column .catalog-row m-button { flex: 1; }
+.catalog-column .catalog-row m-button::part(button) { width: 100%; }
+.catalog-frame--floor { inset: calc(var(--frame) * -1) calc(var(--frame) * -1) 40px; border-inline: 0; border-top: 0; }
+.catalog-gesture { position: absolute; left: 50%; bottom: 8px; width: 42%; height: 3px; translate: -50%; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+.catalog-visual--icon-button .catalog-frame__screen { justify-content: flex-end; align-items: flex-start; padding: 24px 20px; }
+.catalog-visual--fab .catalog-row { gap: 20px; }
+/* The open menu grows up from its FAB, so the FAB sits low and the list fits the stage. */
+.catalog-visual--fab-menu { align-items: flex-end; padding-block-end: 12px; }
+.catalog-visual--fab-menu m-fab-menu { zoom: 0.7; }
+.catalog-visual--navigation-drawer md3-catalog-drawer { zoom: 0.78; }
+/* The pickers: a dimmed screen, the real dialog open on it and cropped by the stage. */
+.catalog-frame--picker {
+  --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 38%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
+  --mtrl-sys-color-on-primary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface);
+  --mtrl-sys-color-on-tertiary-container: var(--mtrl-sys-color-on-surface);
+  top: calc(var(--frame) * -1); bottom: calc(var(--frame) * -1); background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 22%, var(--mtrl-sys-color-surface)); }
+.catalog-frame--picker .catalog-frame__screen { align-items: flex-start; padding: 16px 0 0; overflow: hidden; }
+.catalog-visual--datepicker md3-catalog-datepicker, .catalog-visual--timepicker md3-catalog-timepicker { width: auto; zoom: 0.62; }
+/* The home's scroll time picker (server.ts): inline, on the card's stage, at full size. */
+.component-card .catalog-visual--timepicker md3-catalog-timepicker-figure { width: auto; zoom: 1; }
+
+/* The toolbar floats above the phone's gesture bar, drawn at phone scale. A transform,
+   not zoom: its overflow menu opens in the top layer, placed from the opener's box. */
+.catalog-visual--toolbar .catalog-frame__screen { padding-bottom: 22px; container-type: inline-size; }
+.catalog-visual--toolbar md3-catalog-toolbar { flex: none; scale: 0.7; transform-origin: 50% 100%; }
+@container (width < 260px) { .catalog-visual--toolbar md3-catalog-toolbar { scale: 0.6; } }
+.catalog-visual:is(.catalog-visual--toolbar, .catalog-visual--snackbar) .catalog-frame__screen::after {
+  content: ""; position: absolute; bottom: 10px; left: 50%; translate: -50% 0;
+  width: 96px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface);
+}
+
+/* The snackbar over a photo grid, drawn at phone scale above the gesture bar: three
+   thumbnails in a row, then two tall photos, on the surface's gaps. */
+.catalog-visual--snackbar .catalog-frame__screen {
+  padding: 0 0 26px;
+  --tile: var(--mtrl-sys-color-surface-container-highest);
+  --gap: var(--mtrl-sys-color-surface);
+  background:
+    linear-gradient(90deg, transparent calc(33.3% - 2px), var(--gap) 0 calc(33.3% + 2px), transparent 0 calc(66.6% - 2px), var(--gap) 0 calc(66.6% + 2px), transparent 0) 0 0 / 100% 34px no-repeat,
+    linear-gradient(transparent 34px, var(--gap) 0 38px, transparent 0),
+    linear-gradient(90deg, transparent calc(50% - 2px), var(--gap) 0 calc(50% + 2px), transparent 0) 0 38px / 100% 100% no-repeat,
+    var(--tile);
+}
+.catalog-visual--snackbar md3-catalog-snackbar { width: 100%; zoom: 0.7; }
+
+/* The dialog open in its card, drawn small. Zoom is safe here: it is not in the top layer. */
+.catalog-visual--dialog md3-catalog-dialog { zoom: 0.46; }
+
+/* The slider card: a Sound settings screen, its bar on top and a slider per volume. */
+.catalog-visual--slider .catalog-frame__screen { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; gap: 0; }
+.catalog-sound { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.catalog-sound__bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; font-size: 18px; color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface-container); }
+.catalog-sound__bar svg, .catalog-sound__icon svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.catalog-sound__row { display: flex; align-items: flex-end; gap: 14px; padding: 10px 16px 0; color: var(--mtrl-sys-color-on-surface); }
+.catalog-sound__icon { display: flex; padding-bottom: 12px; }
+.catalog-sound__control { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.catalog-sound__label { font-size: 14px; line-height: 20px; }
+.catalog-sound__control m-slider { width: 100%; }
+
+/* The radio card: a settings group, its heading over two choices. */
+.catalog-choice { display: flex; flex-direction: column; gap: 4px; color: var(--mtrl-sys-color-on-surface); }
+.catalog-choice__title { font-size: 16px; line-height: 24px; padding-inline-start: 4px; }
+/* On a component page (its bundles carry this sheet for the hero). */
+/* A component's hero art is a stage: the generated waves fill it, and the component's live
+   scene from its overview card stands on them, the tile's own size, with no surface of its
+   own: the waves are its background. */
+.component-hero__visual { position: relative; display: grid; min-height: 280px; border-radius: 28px; overflow: hidden; }
+.component-hero__visual > .page-hero__art { position: absolute; inset: 0; min-height: 0; border-radius: 0; }
+/* The scene keeps the card's layout and is scaled whole to the tile (site-content.ts sets
+   the sizes; without it, the card's size, centred). Scaled, not zoomed: zoom misplaces the
+   search view and the menus that open from a scene. */
+.component-hero__visual { place-items: center; }
+.component-hero__scene {
+  position: relative; display: grid;
+  width: var(--scene-width, min(100%, 420px)); height: var(--scene-height, 240px);
+  scale: var(--scene-scale, 1); transform-origin: center;
+}
+.component-hero__scene > .catalog-visual { height: 100%; border-radius: 0; --catalog-stage: transparent; background: transparent; box-shadow: none; }
+/* A header whose figure is a playground (data/overview/<slug>.json): it fills the visual, over the waves. */
+/* A playground fits itself (withFit): the scene fills the tile, unscaled, rather than being scaled to it. */
+.component-hero__scene.component-hero__scene--playground { position: absolute; inset: 0; width: auto; height: auto; scale: 1; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.component-hero__scene--playground > .playground-group { height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.component-hero__scene--playground .catalog-visual.property-stage.playground { height: 100%; min-height: 0; box-sizing: border-box; padding-bottom: 40px; border-radius: 0; overflow: hidden; }
+/* Centred on a phone too, where a stage starts its values at the left to scroll. */
+.component-hero__scene--playground .catalog-visual.property-stage.playground { justify-content: center; }
+.component-hero__scene--playground .catalog-visual.property-stage.playground:has(> [data-playground-set]) { align-items: center; }
+/* A device with no bottom (the app bar's, the rail's, the tabs') runs off the tile's bottom edge (the owner, 2026-11-29). */
+.component-hero__scene--playground .catalog-visual.property-stage.playground:has(.property-top, .property-device--dialog, .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
+.component-hero__scene--playground .property-top { height: 360px; }
+/* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
+   points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
+@media (min-width: 900px) {
+  .property-note__body:has(> .property-note__figure > .playground-group) { align-items: stretch; padding-bottom: 40px; }
+  .property-note__figure:has(> .playground-group) { position: relative; height: 0; min-height: 100%; }
+  .property-note__figure > .playground-group { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .property-note__figure > .playground-group > .playground { height: 100%; box-sizing: border-box; overflow: hidden; padding-bottom: 24px; }
+  /* The FAB menu's is taller than its points (the owner, 2026-11-29): its menu opens whole inside it. */
+  .property-note__body:has(> .property-note__figure > .playground-group > .catalog-visual--fab-menu) { grid-auto-rows: minmax(304px, auto); }
+  /* The segmented button's data usage: its amount and the apps below the period's choice. */
+  .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
+  /* The carousel's: its photos and the button under them. */
+  .property-note__body:has(> .property-note__figure .property-app--carousel) { grid-auto-rows: minmax(360px, auto); }
+  .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+}
+/* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
+.property-note__figure > .playground-group > .catalog-visual.playground--no-background { border-radius: 28px; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
+/* The card's "floor" (a full-width screen with its edge, under Button's scene) is a surface
+   drawn for the card: on the hero's waves the buttons stand on the art itself. */
+.component-hero__scene .catalog-frame--floor { inset: 0; border: 0; background: transparent; }
+.component-hero__scene .catalog-frame--floor .catalog-gesture { display: none; }
+
+/* A component's Overview: one section per scenario, live (component-overview.ts). */
+.scenarios { display: grid; gap: 48px; margin-top: 8px; }
+.scenario { scroll-margin-top: 96px; }
+.scenario__heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.scenario__heading h2, .md .scenario__heading h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
+.md .scenarios:first-child, .md .scenarios { margin-top: 0; }
+.scenario__heading p { margin: 0; color: var(--text-muted); max-width: 60ch; }
+.scenario-actions { display: flex; align-items: center; gap: 4px; }
+.scenario-actions a { text-decoration: none; font-family: var(--font-sans); }
+.scenario-actions .mtrl-button--s { padding: 0 16px 0 12px; gap: 8px; }
+.scenario-actions svg { width: 20px; height: 20px; }
+.scenario-actions .mtrl-icon-button svg { width: 24px; height: 24px; }
+.scenario__stage { border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-low); }
+.scenario__stage iframe { display: block; width: 100%; height: 320px; border: 0; }
+@media (max-width: 600px) { .scenario__stage iframe { height: 300px; } }
+/* The Playground tab: no intro and no On this page, so the playground takes the width. */
+.component-overview--playground { display: block; }
+.component-overview--playground .component-lede { justify-content: flex-end; }
+.component-intro--overview { margin-bottom: 40px; font-size: var(--fs-lg, 18px); max-width: 70ch; }
+/* A card's title link is a 48dp target (M3's minimum) though its text is shorter. */
+.component-card__body h3 a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; margin: -10px 0; }
+
+/* A component's Overview by property: the values side by side in one stage, in the page (component-properties.ts). */
+.property-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 48px; padding: 40px 24px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
+.property-stage--stack { flex-direction: column; gap: 20px; }
+.property-value { display: grid; justify-items: center; gap: 12px; margin: 0; }
+.property-value figcaption code { font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); background: none; padding: 0; }
+.property-stage--stack .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
+.property-stage--stack .property-value figcaption { grid-column: 1; grid-row: 1; justify-self: end; }
+/* The property stages take their content's height (a catalog visual is a fixed 200px card stage). */
+.catalog-visual.property-stage { height: auto; min-height: 160px; overflow: visible; contain: none; padding: 40px 24px; gap: 32px 48px; flex-wrap: wrap; }
+.catalog-visual.property-stage--stack { flex-direction: column; flex-wrap: nowrap; gap: 20px; }
+/* On a narrow screen a wide value (an xl group) scrolls inside its stage, not the page. */
+@media (max-width: 839px) { .catalog-visual.property-stage { overflow-x: auto; justify-content: flex-start; align-items: flex-start; } .catalog-visual.property-stage--stack { align-items: flex-start; } .property-stage--stack .property-value { grid-template-columns: 4.5em auto; } }
+/* A section may be narrower than its widest value: that value scrolls in its stage. */
+.scenarios { grid-template-columns: minmax(0, 1fr); }
+.scenarios > .scenario { min-width: 0; }
+.property-column { display: grid; justify-items: center; gap: 20px; }
+/* Numbers under the values and a legend below the stage, as M3's figures. */
+.property-number { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: var(--mtrl-sys-color-inverse-surface); color: var(--mtrl-sys-color-inverse-on-surface); font-size: 13px; font-weight: 500; line-height: 1; }
+.property-legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.property-legend li { display: flex; align-items: center; gap: 12px; color: var(--text-muted); }
+.property-legend code { font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); background: none; padding: 0; }
+/* Open menus rise above their FAB: room above, and apart. */
+.catalog-visual.property-stage--menus { padding-top: 176px; gap: 32px 120px; }
+@media (max-width: 839px) { .catalog-visual.property-stage--menus { flex-wrap: nowrap; gap: 32px 72px; } }
+.property-stage--menus .property-value { flex-shrink: 0; }
+@media (max-width: 839px) { .catalog-visual.property-stage--menus { gap: 32px 120px; padding-left: 96px; padding-right: 24px; } }
+/* A dotted grid behind the values, as m3.material.io's figures: dots of the outline colour every 8px, the first
+   row and column one spacing from the edge (a layer inset by half a spacing, dots at the middle of each cell). */
+.catalog-visual.property-stage { background-color: var(--mtrl-sys-color-surface-container-low); background-image: none; isolation: isolate; }
+.catalog-visual.property-stage::before {
+  content: ""; position: absolute; inset: 4px; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--mtrl-sys-color-outline) 30%, transparent) 0.75px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: 0 0;
+}
+/* A small corner, as m3.material.io's figures: M3's medium corner (12px). */
+.catalog-visual.property-stage { border-radius: var(--mtrl-sys-shape-corner-medium, 12px); }
+/* A figure's picker is built in a shadow root of ours, where material's @property rules register nothing: here, for the
+   page, so its dial's hand moves. An <m-timepicker> registers its own. */
+@property --mtrl-time-picker-angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --mtrl-time-picker-radius { syntax: "<length>"; inherits: true; initial-value: 101px; }
+/* A picker shown open in a property stage keeps its own width: in a flex row it would shrink below its calendar or its fields. */
+.property-picker { display: block; width: max-content; flex-shrink: 0; }
+.property-value:has(.property-picker) { flex-shrink: 0; }
+/* A component's Overview by property (component-properties.ts): its sections, named for what they are. */
+.property-sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 0; }
+.property-section { scroll-margin-top: 96px; min-width: 0; }
+.property-section__heading { margin-bottom: 16px; }
+.property-section__heading h2, .md .property-section__heading h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
+/* The sentence takes the section's width: no buttons sit beside it. */
+.property-section__heading p { margin: 0; color: var(--text-muted); }
+/* A line beside a circle: the line its usual length, the circle its own size. */
+.playground__set--row:has(> m-progress) { gap: 48px; }
+.playground__set--row > m-progress { flex: none; width: 240px; }
+.playground__set--row > m-progress[variant="circular"] { width: auto; }
+/* A horizontal divider has no intrinsic length in a max-content row. */
+.playground__set--row > m-divider:not([orientation="vertical"]) { flex: none; width: 240px; }
+.property-progress { width: 240px; display: grid; place-items: center; min-height: 48px; }
+/* Navigation shown in a phone-sized box, so a bar or a rail has its own width or height. */
+.property-screen { position: relative; overflow: hidden; border-radius: 12px; background: var(--mtrl-sys-color-surface); box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
+.property-screen--wide { width: 360px; }
+.property-screen--tall { height: 320px; display: flex; }
+.property-screen--drawer { width: 280px; height: 260px; }
+.property-surface { display: block; }
+.property-screen--wider { width: 600px; }
+.property-screen--appbar { width: 360px; height: 160px; }
+.property-screen--appbar m-app-bar { position: relative; display: block; height: 100%; }
+/* A component's M3 Expressive note: the points beside the component in a phone screen (component-properties.ts). */
+.property-note__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; align-items: start; }
+@media (min-width: 900px) { .property-note__body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.property-note__points p { margin: 0 0 8px; }
+.property-note__points ul { margin: 0 0 16px; padding-left: 22px; }
+.property-note__points li { margin: 6px 0; }
+.property-note__points li::marker { content: "✦  "; font-size: 0.8em; }
+.property-note__source { font-size: 13px; }
+.property-note__figure { margin: 0; }
+.property-note__figure figcaption { margin-top: 12px; color: var(--text-muted); font-size: 14px; }
+.catalog-visual.property-note__stage { height: 300px; padding: 0; align-items: flex-end; border-radius: 28px; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
+.property-phone { width: min(360px, 86%); height: 100%; box-sizing: border-box; border: 8px solid var(--mtrl-sys-color-outline); border-bottom: 0; border-radius: 0 0 36px 36px; }
+.property-phone { border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-top: 0; border-radius: 0 0 40px 40px; overflow: hidden; }
+.property-phone__screen { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; background: var(--mtrl-sys-color-surface); }
+.property-phone__list { list-style: none; margin: 0; padding: 0 20px; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+.property-phone__list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant); color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
+.property-phone__list li > span:first-child { display: grid; }
+.property-phone__list strong { color: var(--mtrl-sys-color-on-surface); font-weight: 400; font-size: 16px; }
+.property-phone__handle { display: block; width: 108px; height: 4px; margin: 4px auto 8px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+.property-phone m-navigation-bar { flex: none; }
+/* At a glance: room below the phone, and the bar's colour carried to the bottom of its screen, behind the home handle. */
+.catalog-visual.property-note__stage { padding-bottom: 32px; height: 332px; }
+.property-phone { border-bottom: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); }
+.property-phone__screen { background: var(--mtrl-sys-color-surface-container); }
+.property-phone__list { background: var(--mtrl-sys-color-surface); }
+.property-phone__home { display: grid; place-items: center; height: 20px; }
+.property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+.property-note__points ul { padding-left: 22px; }
+.property-note__points li { margin: 0 0 12px; }
+/* At a glance, closer to M3's figure: the home handle in its own strip under the bar's labels, and more room under the phone. */
+.catalog-visual.property-note__stage { height: 400px; padding-bottom: 56px; }
+.property-phone__home { height: 32px; }
+.property-phone__home span { width: 108px; height: 4px; }
+/* The inbox: a list of its own (the article's list margin dropped), from the top, scrolling under the bar. */
+.md .property-phone__list, .property-phone__list { margin: 0; padding: 0 20px; justify-content: flex-start; overflow-y: auto; min-height: 0; overscroll-behavior: contain; scrollbar-width: none; }
+.md .property-phone__list li { margin: 0; }
+.property-phone__list li { flex: none; }
+.property-phone__list li:last-child { border-bottom: 0; }
+.property-phone__list:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
+.property-phone__list[hidden] { display: none; }
+/* At a glance: the stage no taller than the points beside it. */
+.catalog-visual.property-note__stage { height: 300px; padding-bottom: 28px; }
+/* A wider phone, as in M3's figure (about 60% of the stage). */
+.property-phone { width: min(440px, 92%); }
+/* At a glance on a tablet: the rail or the drawer at the side of the lists. */
+.catalog-visual.property-note__stage:has(.property-phone--tablet) { padding: 28px; align-items: center; }
+.property-phone--tablet { width: 100%; height: 100%; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: 28px; }
+.property-phone__screen--side { flex-direction: row; justify-content: flex-start; align-items: stretch; background: var(--mtrl-sys-color-surface); }
+.property-phone__screen--side > m-navigation-rail, .property-phone__screen--side > m-navigation-drawer { flex: none; height: 100%; }
+.property-phone__content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.property-phone__content .property-phone__list { height: 100%; }
+/* The drawer's At a glance, as its card: the screen runs off the stage's right and bottom edges, on the plain stage colour. */
+.catalog-visual.property-note__stage:has(.property-phone--bleed) { padding: 32px 0 0 32px; align-items: stretch; justify-content: flex-start; background: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, var(--mtrl-sys-color-surface)); }
+.property-phone--bleed { width: calc(100% + 8px); height: calc(100% + 8px); border-right: 0; border-bottom: 0; border-radius: 28px 0 0 0; }
+.property-phone--bleed m-navigation-drawer { border-inline-end: 1px solid var(--mtrl-sys-color-outline-variant); }
+/* The drawer's property boxes: the box is the drawer's width and the drawer fills its height; the box's edge is its divider. */
+.property-screen--drawer { width: 240px; height: 460px; }
+.property-screen--drawer m-navigation-drawer { display: block; height: 100%; }
+.property-screen--drawer m-navigation-drawer::part(drawer), .property-screen--drawer m-navigation-drawer::part(container) { height: 100%; border-inline-end: 0; }
+.catalog-visual.property-note__stage:has(.property-phone--bleed) { height: 360px; }
+/* A note before At a glance, such as a component M3 no longer recommends. */
+.property-advice { margin: 0 0 8px; padding: 16px 20px; border-radius: 12px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
+.property-advice a { font-size: inherit; }
+/* Unread messages: the sender and subject in bold, a dot by the time. */
+.property-phone__list li.is-unread strong { font-weight: 600; }
+.property-phone__list li.is-unread > span:first-child > span { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
+.property-phone__list li > span:last-child { display: flex; align-items: center; gap: 8px; }
+.property-phone__unread { width: 8px; height: 8px; border-radius: 50%; background: var(--mtrl-sys-color-primary); }
+/* Containment's property stages. */
+.property-card { width: 300px; }
+.property-screen--sheet { width: 420px; height: 280px; }
+.property-sheet-page { padding: 16px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 13px; }
+.property-sheet__text { margin: 0; font-size: 14px; }
+/* A sheet docks to its box, not the window: the transform makes the box the reference of its fixed position. */
+.property-screen--sheet { transform: translateZ(0); contain: layout paint; }
+.property-card img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+/* The card's At a glance and Anatomy. */
+.property-card--concert { width: 400px; }
+.property-card--concert .property-scene__actions { margin-top: 12px; }
+.property-card--concert img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card--order { width: 400px; }
+.property-card--order m-button-group:last-child { margin-bottom: 8px; }
+/* Zoomed to fit rather than narrowed. */
+.playground > .property-welcome { max-width: none; flex-shrink: 0; }
+.property-card--order img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-card--post { width: 400px; }
+.property-card--post img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
+.property-card__row > :last-child { margin-inline-start: auto; }
+.property-player { width: 480px; max-width: 100%; }
+.property-player__body { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; }
+.property-player__body > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-player__side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.property-player__track { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.property-player__track > div { display: grid; min-width: 0; }
+.property-player__track strong { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-player__track span, .property-player__times { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-player__seek m-slider { display: block; width: 100%; }
+.property-player__times { display: flex; justify-content: space-between; margin-top: -8px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.property-player__controls { display: flex; align-items: center; justify-content: center; gap: 8px; }
+@media (max-width: 599px) { .property-player { width: 288px; } .property-player__body { grid-template-columns: 1fr; gap: 12px; } .property-player__body > img { aspect-ratio: 2 / 1; } .property-player__side { gap: 8px; } }
+.property-card--form { width: 400px; }
+.property-card--form img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card--form .property-scene__actions { margin-top: 16px; }
+.property-message, .md .property-message { margin: 16px 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-card--editor { width: 520px; max-width: 100%; }
+.property-editor { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; }
+.property-editor img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-editor m-slider { display: block; width: 100%; }
+@media (max-width: 599px) { .property-card--editor { width: 320px; } .property-editor { grid-template-columns: 1fr; gap: 12px; } .property-editor img { aspect-ratio: 2 / 1; } }
+.property-scene--chips m-list { margin: 0 -16px; }
+/* A panel at a glance is wide and low, as its tile. */
+@media (min-width: 900px) {
+  .property-note__figure .property-scene:is(.property-scene--settings, .property-scene--checks, .property-scene--chips) { width: 480px; }
+  .property-note__figure .property-scene--settings { gap: 4px; }
+  .property-note__figure .property-scene--settings .property-scene__actions { position: absolute; right: 24px; bottom: 24px; }
+  .property-note__figure .property-scene--checks > p { margin-bottom: 8px; }
+  .property-note__figure .property-checks__group { grid-template-columns: 1fr 1fr; }
+}
+/* Beside their numbers, at their own width. */
+.playground__set :is(.property-switch, .property-radios) { width: auto; }
+@media (max-width: 839px) { .playground__set .property-slider:not(.property-slider--vertical) { width: 220px; } }
+/* A playground's lists are their own size, as its cards (the overview's card shrinks its list). */
+.catalog-visual--list.property-stage.playground m-list { width: 100%; zoom: 1; }
+.playground__set :is(.property-list, .property-divider:not(.property-divider--row)) { width: 300px; }
+.playground__set:has(> .property-value > :is(.property-card, .property-list, .property-divider)) { gap: 32px 24px; }
+@media (min-width: 900px) {
+  .property-note__figure .playground > .property-card { width: 440px; }
+  .property-note__figure .playground > .property-card img[slot="media"] { aspect-ratio: 4 / 1; }
+  .property-note__figure .property-scene--divided { width: 420px; }
+}
+.playground .property-scene--divided { padding: 8px 0; overflow: hidden; }
+.property-form { display: grid; gap: 16px; padding-block: 8px; }
+.property-form > * { display: block; width: 100%; }
+.property-form--loading-indicator { justify-items: center; }
+.property-form--loading-indicator > * { width: auto; }
+.property-text-field, .property-select { width: 280px; max-width: 100%; }
+.playground :is(.property-text-field, .property-select, .property-search, .property-form) > :is(m-text-field, m-select, m-search) { display: block; width: 100%; }
+.property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
+.property-app--refresh > m-list { width: 100%; }
+.playground > .property-app--refresh { height: 216px; }
+.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 0; box-sizing: border-box; }
+.property-app--search > m-search { flex: none; }
+.property-app--search > m-list { margin-inline: -12px; }
+.property-app--snack > m-list { display: block; }
+.property-app--snack > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
+.catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
+.catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
+/* The header's scroll time picker, larger: it is small in the stage at its own size. */
+.component-hero__visual .catalog-visual--timepicker.playground .property-picker { zoom: 1.5; }
+.property-summary { margin: 0 -16px; }
+.property-summary m-list { display: block; }
+.property-divider m-list, .property-scene--divided m-list { display: block; }
+.property-app [data-for][hidden] { display: none; }
+/* An app without a device around it. */
+.playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
+/* Short enough to stand at its size in At a glance, as tall as its points. */
+.playground > .property-app--search { width: 360px; height: 184px; }
+.property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.property-app__lists > m-list { display: block; }
+.property-app--side, .property-app--tabs { display: flex; }
+.property-app--tabs { flex-direction: column; }
+.property-app.property-app--downloads { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.property-app.property-app--downloads > h3 { margin: 16px 16px 0; font: 400 28px/36px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-app.property-app--downloads > m-segmented-button { display: grid; margin: 0 16px; }
+.property-app.property-app--downloads > m-list { margin: 0 16px; }
+.property-app.property-app--carousel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
+/* Its height is the screen's setting, on the element (carouselScreen). */
+.property-app.property-app--carousel > m-carousel { flex: none; margin: 0 16px; }
+.property-app.property-app--carousel > .property-app__actions { display: flex; justify-content: flex-end; margin: 0 16px; }
+.property-app.property-app--carousel > h3 { margin: 16px 16px 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-app.property-app--usage { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 16px 0; }
+.property-app.property-app--usage > m-icon-button { align-self: flex-start; margin-inline-start: -8px; }
+.property-usage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.property-usage__head > m-segmented-button { flex: none; }
+.property-usage__head > h3 { margin: 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+.property-usage { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.property-usage[hidden] { display: none; }
+.property-usage__amount { display: flex; align-items: baseline; gap: 4px; margin: 0; font: 400 16px/24px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.property-usage__amount > strong { font: 400 45px/52px var(--font-sans); }
+.property-usage__amount > span { margin-inline-start: 8px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
+.property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
+.property-app--tabs > m-tabs { flex: none; }
+.property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }
+.property-app--mail { padding: 8px 8px 0; box-sizing: border-box; height: calc(100% - 16px); }
+/* A playground's rail is its own size, as its lists (the overview's card shrinks its rail). */
+.catalog-visual--navigation-rail.playground m-navigation-rail { zoom: 1; height: 100%; }
+/* Its drawers show all their destinations. */
+.playground .property-screen--drawer { height: 480px; }
+.playground .property-screen--tall { height: 360px; }
+.property-app--mail > :is(h3, p), .property-memo > :is(h3, p) { margin: 0; padding: 8px 16px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-app--mail > h3, .property-memo > h3 { font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+.property-memo { width: 400px; max-width: 100%; box-sizing: border-box; padding-top: 12px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-memo > m-toolbar { display: block; margin-top: 16px; }
+/* A scene in material's scaffold: its list goes edge to edge. */
+.property-app--scaffold > m-scaffold { display: block; height: 100%; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-app--scaffold m-list { display: block; }
+.property-app--bar { display: flex; flex-direction: column; }
+.property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
+.property-app--bar > m-navigation-bar { flex: none; }
+.property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-app > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; right: 20px; bottom: 36px; }
+.property-album { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.property-album img { display: block; width: 100%; height: 190px; object-fit: cover; }
+/* FAB menus open upwards: room above them. */
+.catalog-visual--fab-menu .playground__set { padding-top: 232px; gap: 256px 120px; }
+/* Closed ones (Size) keep no room on a wide page: opened, they show over what is above; a narrow stage clips. */
+@media (min-width: 840px) { section[aria-labelledby="property-size"] .catalog-visual--fab-menu .playground__set { padding-top: 0; } }
+@media (max-width: 839px) { .catalog-visual--fab-menu .playground__set { flex-direction: column; padding-left: 64px; } }
+.catalog-visual--fab-menu.property-stage.playground m-fab-menu { zoom: 1; }
+.catalog-visual--extended-fab .playground__set { max-width: 640px; }
+.property-card--glance { width: 320px; }
+.property-card--glance img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.property-anatomy { position: relative; width: 360px; padding: 8px 80px; }
+.property-anatomy__media { height: 160px; background: var(--mtrl-sys-color-primary-container); }
+.property-anatomy p { margin: 0; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
+.property-anatomy__callouts { position: absolute; inset: 0; pointer-events: none; }
+.property-anatomy__line { position: absolute; height: 1px; background: var(--mtrl-sys-color-on-surface); }
+.property-anatomy__dot { position: absolute; width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--mtrl-sys-color-on-surface); border-radius: 50%; background: var(--mtrl-sys-color-surface); }
+.property-anatomy__number { position: absolute; }
+.catalog-visual.property-note__stage:has(.property-card--glance) { height: auto; padding: 32px; align-items: center; }
+.property-anatomy { width: 520px; box-sizing: border-box; }
+@media (max-width: 599px) { .property-anatomy { width: 340px; padding: 8px 48px; } }
+/* The carousel's stages: a phone-wide strip per layout, and a wider one at a glance. */
+.property-carousel { width: 560px; max-width: 100%; height: 220px; }
+.property-carousel > * { display: block; height: 100%; }
+/* Uncontained runs off both edges of its block (the owner, 2026-12-02): no side padding, no width cap. */
+.property-stage:has(.property-carousel--bleed) { padding-inline: 0; }
+.property-carousel.property-carousel--bleed { width: 100%; max-width: none; }
+.property-carousel--glance { width: 100%; height: 240px; }
+.catalog-visual.property-note__stage:has(.property-carousel--glance) { height: auto; padding: 28px; }
+.property-stage--stack .property-value:has(.property-carousel) { grid-template-columns: 7em minmax(0, 560px); }
+/* One layout per section: the strip takes the stage's width. */
+.property-carousel { width: min(100%, 880px); height: 240px; }
+/* A phone in portrait, for the full-screen carousel. */
+.property-device { width: 280px; height: 520px; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: 40px; overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-device__screen { height: 100%; }
+.property-device__screen > * { display: block; height: 100%; }
+/* The top of a phone, for the app bar: the frame runs off the stage's bottom edge; the list scrolls under the bar. */
+.property-top { width: 360px; height: 300px; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; }
+.property-top__screen { position: relative; height: 100%; background: var(--mtrl-sys-color-surface); }
+.property-top__screen m-app-bar { position: absolute; inset: 0 0 auto; z-index: 1; display: block; }
+.property-top__list { position: absolute; inset: 0; overflow-y: auto; padding-top: var(--bar, 64px) !important; }
+.property-top--medium .property-top__list { --bar: 112px; }
+.property-top--large .property-top__list { --bar: 152px; }
+.catalog-visual.property-note__stage:has(.property-top) { height: 300px; padding: 0; align-items: flex-end; }
+.catalog-visual.property-stage:has(.property-top) { padding-bottom: 0; align-items: flex-end; }
+/* The top of the phone, as M3's figure: room above the frame, a status bar, the bar and the list below it. */
+.catalog-visual.property-note__stage:has(.property-top), .catalog-visual.property-stage:has(.property-top) { padding-top: 40px; }
+.property-top { height: 320px; }
+.property-top__screen { display: flex; flex-direction: column; }
+.property-top__screen > .catalog-frame__status { position: relative; flex: none; z-index: 2; padding: 14px 24px 6px; background: var(--mtrl-sys-color-surface); }
+.property-top__screen m-app-bar { position: relative; inset: auto; flex: none; height: var(--bar, 64px); }
+.property-top--center .property-top__screen, .property-top--small .property-top__screen { --bar: 64px; }
+.property-top--medium .property-top__screen { --bar: 112px; }
+.property-top--large .property-top__screen { --bar: 152px; }
+.property-top__list { position: static; flex: 1; min-height: 0; padding-top: 0 !important; }
+/* Below the status bar, the bar lies over the list, which scrolls under it: compressed, the bar leaves no gap. */
+.property-top__body { position: relative; flex: 1; min-height: 0; }
+.property-top__body m-app-bar { position: absolute; inset: 0 0 auto; height: auto; z-index: 1; }
+.property-top__body .property-top__list { position: absolute; inset: 0; padding-top: var(--bar, 64px) !important; }
+.catalog-visual.property-note__stage:has(.property-top) { height: auto; padding-top: 40px; }
+/* The app bar's variants: each bar alone at its own height (laid out absolutely inside its element). */
+.property-bar { width: 380px; max-width: 100%; position: relative; background: var(--mtrl-sys-color-surface); }
+.property-bar m-app-bar { position: relative; display: block; height: 100%; }
+.property-bar--small, .property-bar--center { height: 64px; }
+.property-bar--medium { height: 112px; }
+.property-bar--large { height: 152px; }
+.property-stage--stack .property-value:has(.property-bar) { grid-template-columns: 3em auto; }
+.catalog-visual.property-stage--stack:has(.property-bar) { gap: 32px; padding: 48px 24px; }
+.property-anatomy--bar { width: 540px; padding: 8px 80px; }
+.property-anatomy--bar .property-bar { width: 100%; }
+.property-anatomy__line--v { width: 1px; height: auto; }
+.property-anatomy--bar { padding: 64px 80px; }
+/* Known issues, at the end of the Overview. */
+.property-issues h3, .md .property-issues h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 500; }
+.property-issues ul { margin: 0; padding-left: 22px; }
+.property-issues li { margin: 6px 0; color: var(--text-muted); }
+.property-anatomy__line--dotted { height: 0; background: none; border-top: 1px dotted currentColor; }
+.property-anatomy__callouts { z-index: 2; pointer-events: none; }
+.property-anatomy .property-bar { isolation: isolate; }
+/* Badges: a single destination per value; the glance bar alone, centred. */
+.property-badge-item .property-screen--wide { width: 112px; }
+.property-badge-glance { display: grid; place-items: center; padding: 48px 16px; }
+/* Lists: each list at a phone's width; the glance, a task list on its own surface. */
+.property-list { width: 360px; max-width: 100%; }
+.property-tasks { width: 380px; max-width: 100%; box-sizing: border-box; padding: 24px 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface); }
+.property-tasks h3, .md .property-tasks h3 { margin: 0 0 12px 16px; font-size: 28px; font-weight: 400; }
+.catalog-visual--list.property-note__stage { height: auto; min-height: 0; padding: 32px 16px; display: grid; place-items: center; }
+.property-tasks { width: 420px; }
+.property-tasks m-list { width: 100%; }
+.property-top__screen .catalog-frame__status { transition: background-color 200ms; }
+.property-top__screen.is-scrolled .catalog-frame__status { background: var(--mtrl-sys-color-surface-container); }
+/* The dialog sections: drawn at 70%, so the three sizes read side by side with the page. */
+.catalog-visual--dialog.property-stage .property-surface { zoom: 0.7; }
+/* The dialog's glance: a phone with a clock's alarm settings, dimmed, the dialog over them. */
+.property-device--dialog { width: 320px; height: 560px; }
+.property-dialog-screen { position: relative; background: var(--mtrl-sys-color-surface); }
+.property-device__screen.property-dialog-screen > * { height: auto; }
+.property-dialog-screen h3, .md .property-dialog-screen h3 { margin: 16px 24px 8px; font-size: 28px; font-weight: 400; }
+.property-dialog-screen .property-phone__list { margin: 0; padding: 0 24px; }
+.property-dialog-screen__scrim { position: absolute !important; inset: 0; height: auto !important; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
+.property-dialog-screen > .property-surface { position: absolute !important; inset: 0; display: grid !important; place-items: center; height: auto !important; zoom: 0.85; }
+.catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
+.catalog-visual--dialog.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 480px; }
+.property-dialog-screen > .property-surface { display: grid !important; place-items: center; zoom: 0.8; top: 80px !important; }
+/* The glance's alarm screen, after M3's layout (component-properties.ts cites the pages): a small top app bar,
+   two-line list items with leading icons and no dividers, and a switch. */
+.property-dialog-screen .alarm-bar { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 4px; flex: none; }
+.property-dialog-screen .alarm-bar__back { display: grid; place-items: center; width: 48px; height: 48px; color: var(--mtrl-sys-color-on-surface); }
+.property-dialog-screen .alarm-bar__back svg, .property-dialog-screen .alarm-list__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.property-dialog-screen .alarm-bar h3, .md .property-dialog-screen .alarm-bar h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+.property-dialog-screen .alarm-list { list-style: none; margin: 0; padding: 0; }
+.md .property-dialog-screen .alarm-list li { margin: 0; }
+.property-dialog-screen .alarm-list li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px 8px 16px; box-sizing: border-box; }
+.property-dialog-screen .alarm-list li:has(> .alarm-list__row) { padding: 0; }
+.property-dialog-screen .alarm-list__row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 8px 24px 8px 16px; cursor: pointer; }
+.property-dialog-screen .alarm-list__icon { display: grid; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-dialog-screen .alarm-list__text { display: grid; flex: 1; min-width: 0; }
+.property-dialog-screen .alarm-list__text strong { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+.property-dialog-screen .alarm-list__text > span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-dialog-screen .alarm-list m-switch { flex: none; }
+.property-dialog-screen > md3-catalog-dialog-figure.property-surface { top: 0 !important; zoom: 1; display: block !important; }
+/* Closed, the dialog's overlay has faded out: the screen under it takes the pointer again. */
+.property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
+.alarm-list__row:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
+.alarm-list__row:active { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 10%, transparent); }
+.alarm-list__row:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
+.property-device__screen.property-dialog-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 0; }
+/* A list in a flex row shrinks to its content (material, being fixed): fill the box. */
+.property-list m-list { width: 100%; }
+/* The button family's glance scenes: a card on the stage, its context and the component. */
+.catalog-visual.property-note__stage:has(.property-scene) { height: auto; padding: 40px 16px; display: grid; place-items: center; }
+.property-scene { position: relative; width: 360px; max-width: 100%; box-sizing: border-box; padding: 24px; border-radius: 28px; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); }
+.property-scene h3, .md .property-scene h3 { margin: 0 0 8px; font-size: 22px; font-weight: 400; }
+.property-scene p, .md .property-scene p { margin: 0 0 20px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
+.property-scene__actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.property-scene__row { display: flex; justify-content: center; align-items: center; gap: 4px; }
+.property-scene--player { text-align: center; }
+.property-scene--screen { height: 380px; overflow: hidden; padding: 24px 0 0; }
+.property-scene--screen h3 { padding: 0 24px; }
+.property-scene--screen .property-phone__list { margin: 0; height: calc(100% - 48px); overflow-y: auto; }
+.property-scene--screen > m-fab, .property-scene--screen > m-extended-fab, .property-scene--screen > m-fab-menu { position: absolute; right: 16px; bottom: 16px; }
+.property-scene--lists .property-phone__list { margin: 8px -24px -24px; max-height: 260px; overflow-y: auto; }
+.property-scene__row--start { justify-content: flex-start; margin-top: 4px; }
+.property-scene--lists { overflow: hidden; }
+/* The button group's welcome screen, and the call controls at two window widths. */
+.property-scene--welcome { padding: 32px 16px 40px; text-align: center; }
+.property-scene__hello, .md .property-scene__hello { margin: 0 0 24px; font-size: 56px; line-height: 1; font-weight: 700; color: var(--mtrl-sys-color-primary); }
+.property-call { box-sizing: border-box; padding: 16px; border-radius: 24px; background: var(--mtrl-sys-color-surface); display: flex; justify-content: center; }
+.property-call--s { width: 300px; }
+.property-call--l { width: 560px; max-width: 100%; }
+.property-scene.property-scene--welcome { width: 440px; }
+.md .property-scene p.property-scene__hello, .property-scene p.property-scene__hello { margin: 0 0 24px; font-size: 56px; line-height: 1.1; font-weight: 700; color: var(--mtrl-sys-color-primary); }
+/* The welcome title in M3's display face, Google Sans (self-hosted), not the components' Roboto. */
+.property-scene p.property-scene__hello, .md .property-scene p.property-scene__hello { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.5px; }
+/* The button group's welcome, as M3's figure: the bottom of a phone, its title, and the group with
+   narrow tertiary-container icon buttons beside a wide filled tertiary action. The per-button colours
+   and widths are set through the group's CSS parts until material gives items their own (FLO-1593). */
+.catalog-visual.property-note__stage:has(.property-welcome) { height: auto; padding: 0 16px 48px; display: grid; place-items: start center; }
+.property-welcome { width: 420px; max-width: 100%; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-top: 0; border-radius: 0 0 32px 32px; overflow: hidden; }
+.property-welcome__screen { padding: 16px 16px 12px; text-align: center; background: var(--mtrl-sys-color-surface-container); }
+.property-welcome .property-scene__hello, .md .property-welcome p.property-scene__hello { margin: 0 0 16px; font-family: var(--font-sans); font-size: 72px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--mtrl-sys-color-primary); }
+.property-welcome .property-scene__row { gap: 0; }
+/* The group at its own widths (a press moves them); the phone is as wide as they need. */
+.property-welcome:has(m-button-group) { width: 480px; }
+.property-welcome m-button-group { --mtrl-button-group-gap: 8px; }
+.property-welcome m-button-group::part(button) { background: var(--mtrl-sys-color-tertiary); color: var(--mtrl-sys-color-on-tertiary); font-size: 24px; }
+.property-welcome m-button-group::part(icon-button) { background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
+.property-welcome m-button-group::part(button) { --mtrl-button-label-size: 22px; }
+
+.property-welcome .property-phone__home { display: flex; justify-content: center; padding-top: 24px; }
+.property-welcome .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+/* Google Sans Flex (SIL OFL 1.1, fonts/GoogleSansFlex-OFL.txt), one Latin instance from Google Fonts
+   (weight 700, optical size 144, fully rounded), self-hosted: M3's rounded display face, for the button group's Welcome title. */
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("/fonts/GoogleSansFlex-latin-700-rounded.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.property-welcome .property-scene__hello, .md .property-welcome p.property-scene__hello { font-family: "Google Sans Flex", var(--font-sans); letter-spacing: 0; }
+.property-tasks__check { pointer-events: none; }
+/* Menus open in place: each under its button, the stage tall enough for it. */
+.property-menu { min-height: 260px; }
+.property-scene--photo { padding: 0; overflow: visible; }
+.property-scene--photo img { display: block; width: 100%; height: auto; border-radius: 28px 28px 0 0; }
+.property-scene__bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 12px 20px; }
+.property-scene__bar > span { display: grid; }
+.property-scene__bar span span { font-size: 13px; color: var(--mtrl-sys-color-on-surface-variant); }
+.catalog-visual.property-note__stage:has(.property-scene--photo) { padding-bottom: 180px; }
+.catalog-visual--menu.property-note__stage { height: auto; padding: 32px 16px; display: grid; place-items: center; }
+.catalog-visual--menu.property-stage .property-value { align-self: start; }
+/* The welcome screen's top is cut: it sticks to the block's top. */
+.property-note__figure > .playground-group > .playground:has(> .property-welcome) { padding-top: 0; align-items: flex-start; }
+/* The menu's glance is a screen's corner, cut at its top and left: it sticks to the block's. */
+.property-note__figure > .playground-group > .catalog-visual--menu.property-stage.playground { padding: 0 24px 40px 0; justify-content: flex-start; align-items: flex-start; }
+/* The checkbox's glance: a parent over its group, indented as M3 nests them. */
+.property-checks { display: grid; gap: 4px; }
+.property-checks__group { display: grid; gap: 4px; padding-left: 32px; }
+/* Fields: a field's width as M3's figures; the booking form's fields one under the other. */
+.property-field { width: 280px; max-width: 100%; }
+.property-field > * { display: block; width: 100%; }
+.property-scene--form { display: grid; gap: 16px; }
+.property-scene--form > m-text-field, .property-scene--form > m-select { display: block; width: 100%; }
+.property-scene--form p { margin-bottom: 4px; }
+/* The switch: a label beside it, as wide as a settings row; the glance's rows one under the other. */
+.property-switch { width: 280px; max-width: 100%; }
+.property-scene--settings { display: grid; gap: 20px; }
+.property-scene--settings h3 { margin-bottom: 0; }
+/* Sliders at a phone's width; a vertical one as tall. */
+.property-slider { width: 320px; max-width: 100%; }
+.property-slider > * { display: block; width: 100%; }
+.property-slider--vertical { width: auto; height: 240px; }
+.property-slider--vertical > * { height: 100%; width: auto; }
+.property-scene--settings > m-slider { display: block; width: 100%; }
+/* Radios and chips: a group at a phone's width; the glances' groups across the card. */
+.property-radios { width: 280px; max-width: 100%; }
+.property-radios--row { width: auto; }
+.property-chips { max-width: 100%; }
+.property-scene--chips { display: grid; gap: 12px; }
+.property-scene--chips .property-phone__list { margin: 0 -24px; }
+/* Search: a bar at a phone's width; an open view's stage tall enough for its suggestions. */
+.property-search { width: 360px; max-width: 100%; }
+.property-search > * { display: block; width: 100%; }
+.property-search--open { min-height: 300px; }
+.property-device--search { width: 340px; height: 520px; }
+.property-search-screen { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; background: var(--mtrl-sys-color-surface); }
+.property-device__screen.property-search-screen > * { height: auto; }
+.property-search-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 12px 0; }
+.property-search-screen .property-phone__list { margin: 0 -12px; flex: 1; overflow-y: auto; }
+.catalog-visual--search.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
+.catalog-visual--search.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 460px; }
+.property-search-screen > m-search { height: 56px; flex: none; }
+.property-search--open > m-search { position: relative; }
+/* Material leaves the avatar button with the browser's border and background (reported): reset here. */
+m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius: 50%; cursor: pointer; }
+/* Sheets: a modal figure's scrim in its screen; the side sheet's shop and the bottom sheet's map. */
+.property-sheet-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
+.property-shop { padding: 16px 24px; }
+.property-shop h3, .md .property-shop h3 { margin: 0 0 8px; font-size: 20px; font-weight: 400; }
+.property-shop > m-list { margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
+/* Beside a standard sheet (220px), the page keeps clear of it. */
+.property-shop--beside-end { margin-inline-end: 220px; }
+.property-shop--beside-start { margin-inline-start: 220px; }
+.property-shop__filters { display: grid; gap: 4px; }
+.property-device--map { width: 300px; height: 540px; }
+.property-map { position: relative; transform: translateZ(0); overflow: hidden; }
+.property-map img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.property-map__actions { display: flex; gap: 8px; margin-top: 16px; }
+.catalog-visual--bottom-sheet.property-note__stage, .catalog-visual--side-sheet.property-note__stage { height: auto; padding: 32px 16px; display: grid; place-items: center; }
+.property-screen--glance { width: 520px; max-width: 100%; height: 300px; }
+.property-screen--bottom { height: 340px; }
+.property-map__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-sheet__more { margin-top: 16px; }
+/* The side sheet's glance, as M3's figure: a tablet's top-end corner, its screen running off the stage. */
+.catalog-visual--side-sheet.property-note__stage:has(.property-corner) { padding: 40px 32px 0 0; place-items: start end; overflow: hidden; }
+.property-corner { width: 560px; max-width: 100%; height: 320px; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-left: 0; border-bottom: 0; border-radius: 0 40px 0 0; overflow: hidden; }
+.property-corner__screen { position: relative; height: 100%; transform: translateZ(0); background: var(--mtrl-sys-color-surface); overflow: hidden; }
+/* A modal side sheet's 16dp corners at its free edge, as M3 shows it over the scrim. */
+.property-corner m-side-sheet::part(sheet), .property-corner m-side-sheet { border-radius: 16px 0 0 16px; overflow: hidden; }
+.property-sheet-scrim { background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 40%, transparent); }
+/* The bottom sheet's glance: a phone's bottom half, a photo, the sheet over it, the home handle. */
+.catalog-visual--bottom-sheet.property-note__stage:has(.property-welcome) { padding: 0 16px 48px; place-items: start center; }
+.property-welcome--sheet { width: 420px; }
+.property-bottom { position: relative; height: 420px; transform: translateZ(0); overflow: hidden; background: var(--mtrl-sys-color-surface); }
+.property-bottom > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-bottom m-list { width: 100%; }
+.property-bottom .property-phone__home { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; z-index: 100; }
+.property-bottom .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+/* Bottom sheet content: rows (56dp, an icon then the label), a grid of icon-over-label actions, people. */
+/* A list in a sheet stands on the sheet's surface: its items' container token (material's own) is transparent. */
+.property-bottom m-list.property-sheet-list { width: auto; margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
+.property-sheet-divider { margin: 12px 0; }
+/* Action tiles and people, as clickable cards (FLO-1740): icon or photo over its label, in a grid. */
+.property-sheet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.property-sheet-people { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.property-sheet-tile { display: grid; justify-items: center; gap: 8px; padding: 12px 4px; text-align: center; font: 400 13px/18px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-sheet-tile svg { width: 24px; height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-sheet-person img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.property-sheet-person { min-width: 0; padding-inline: 2px; font-size: 12px; }
+.property-sheet-person > span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-welcome--sheet .property-bottom { height: 480px; }
+/* Snackbar: a phone's width per figure; the glance, a mail app's bottom with its navigation bar. */
+.property-snackbar { width: 360px; max-width: 100%; }
+.catalog-visual--snackbar.property-note__stage:has(.property-welcome) { height: auto; padding: 0 16px 48px; display: grid; place-items: start center; }
+.property-welcome--snack { width: 400px; }
+.property-snack-screen { display: flex; flex-direction: column; height: 400px; background: var(--mtrl-sys-color-surface); }
+.property-snack-screen .property-phone__list { flex: 1; overflow-y: auto; margin: 0; }
+.property-snack-screen > md3-catalog-snackbar-figure { display: block; margin: 0 0 8px; }
+.property-snack-screen .property-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; background: var(--mtrl-sys-color-surface-container); }
+.property-snack-screen .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
+/* Tooltip: a figure's room above or below its target; the glance, a phone's top corner. */
+.playground__tooltip { min-height: 140px; display: grid; align-items: end; }
+.catalog-visual--tooltip.property-note__stage:has(.property-corner) { height: auto; padding: 40px 32px 0 0; place-items: start end; overflow: hidden; }
+.property-corner--tooltip { width: 420px; height: 240px; }
+.playground__tooltip-screen { padding: 0 16px; }
+.playground__tooltip-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px 8px; }
+/* Divider: two rows of a list each, a phone's width; a row of actions for the vertical one. */
+.property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }
+.property-divider--row { display: flex; align-items: center; gap: 4px; width: auto; padding: 8px 12px; }
+.property-divider--row > m-divider { align-self: stretch; margin: 8px 4px; }
+.property-divider-row { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 0 16px; color: var(--mtrl-sys-color-on-surface); }
+.property-divider-row svg { width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-divider-row > span { display: grid; font: 400 16px/24px Roboto, sans-serif; }
+.property-divider-row > span span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-scene--divided { padding: 24px 0 8px; }
+.property-scene--divided h3 { padding: 0 16px; }
+.property-divider-label, .md .property-divider-label { margin: 8px 16px 0; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-primary); }
+.property-scene p.property-divider-label, .md .property-scene p.property-divider-label { margin: 12px 16px 4px; }
+/* The tooltip's glance, as M3's figure: the phone's corner runs off the stage's left edge. */
+.catalog-visual--tooltip.property-note__stage:has(.property-corner) { padding: 40px 40px 0 0; place-items: start stretch; }
+.property-corner--tooltip { width: 100%; max-width: none; height: 260px; justify-self: stretch; }
+/* Add-ons' property stages (src/server/addon-properties.ts): a stepper and an autocomplete take a working
+   width, so their labels do not break; the glance's people stand in a column. */
+.catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }
+.catalog-visual--stepper :is(.property-value, .property-note__stage) > m-stepper, .catalog-visual--stepper.property-note__stage > m-stepper { display: block; width: 100%; }
+/* A skeleton's lines and block fill their value's width; a circle keeps its own size. */
+.catalog-visual--skeleton.property-stage .property-value:has(> m-skeleton:not([variant="circle"])) { width: min(100%, 240px); }
+.catalog-visual--skeleton :is(.property-value, .property-scene) > m-skeleton:not([variant="circle"]) { display: block; width: 100%; }
+.catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
+.catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
+.catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
+/* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
+.property-sheet-scrim { transition: opacity 200ms linear; }
+:is(.property-screen, .playground__screen):has([data-playground-surface="attribute"]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
+
+/* The playgrounds' success colour is the site's (src/client/success-color.ts). */
+.playground { --playground-success: var(--md3-success, #1b873f); }
+/* A layout's frame (components/playground) holds the Overview's contents: they fill its screen. */
+.playground__screen > .property-bottom { height: 100%; }
+.playground__screen > .property-map__photo { position: absolute; inset: 0; }
+/* The layers view (components/playground): a card's device frame is decoration, not a component; it goes, and
+   only the components' side views stay on the card. */
+.playground--scene.is-layers .catalog-frame { border-color: transparent; background: transparent; }
+.playground--scene.is-layers .catalog-frame__screen::after, .playground--scene.is-layers .catalog-frame__status { visibility: hidden; }
+
+/* An Accessibility page's figures have the theme's own colors: what is measured there is material's, not a card's. */
+.catalog-visual:is([data-accessibility-figure] *, .marks) { --mtrl-sys-color-primary-container: inherit; --mtrl-sys-color-secondary-container: inherit; --mtrl-sys-color-tertiary-container: inherit; }
+/* An Accessibility page's figures (catalog/marks.ts): what Tab stops at, numbered, and what can be pressed, outlined. */
+.catalog-visual.property-stage.marks { gap: 48px 72px; padding-block: 56px 32px; align-items: flex-end; justify-content: center; }
+[data-marks="focus"] .marks__value { row-gap: calc(20px + var(--focus-below, 0px)); }
+.marks__value[data-marks-focus-side] {
+  flex-shrink: 0; min-inline-size: var(--focus-side-width); padding-inline-start: 36px;
+}
+.catalog-visual.property-stage[data-marks="focus"]:has([data-marks-focus-side]) { justify-content: safe center; }
+.catalog-visual.property-stage.marks:has(.property-picker, .property-snackbar) { column-gap: 32px; }
+[data-accessibility-figure], .marks { margin-bottom: 24px; }
+/* A toolbar in an accessibility figure takes the figure's width: shrunk to fit, its
+   icon buttons' 48px targets overlap and the bar clips them to 44 (measured). */
+[data-accessibility-figure] m-toolbar { width: 100%; }
+/* At their own size: a catalog card's zoom is the card's. */
+.catalog-visual.marks .marks__value * { zoom: 1; }
+/* Tall enough for the rail's last destination. */
+.catalog-visual--navigation-rail.marks .marks__value .property-screen--tall { height: 336px; }
+/* A carousel has no width of its own: the focus figures give it one, two side by side on a wide screen. */
+.catalog-visual--carousel.marks .property-carousel { width: min(400px, 80vw); }
+.marks__value { grid-template-columns: auto; justify-items: center; gap: 20px; }
+.marks__sheet {
+  width: 360px;
+  max-width: 100%;
+  height: 224px;
+  transform: translateZ(0);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--mtrl-sys-color-surface-container-low);
+}
+.marks__value figcaption { grid-row: auto; justify-self: center; font-size: 14px; color: var(--text-muted); }
+.marks__layer { position: absolute; inset: 0; pointer-events: none; }
+.marks__number { position: absolute; translate: -50% -100%; }
+.marks__leaders { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marks__leaders line { fill: none; stroke: var(--mtrl-sys-color-outline); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.marks__target { position: absolute; box-sizing: border-box; border: 1px dashed var(--mtrl-sys-color-tertiary); border-radius: 4px; }
+.marks__size { position: absolute; translate: -50% -100%; font-size: 11px; line-height: 16px; white-space: nowrap; color: var(--text-muted); }
+/* Beside its target, where the place above is another's. */
+.marks__size--right { translate: 0 -50%; }
+.marks__size:is(.marks__size--left, .marks__size--inside) { translate: -100% -50%; }
+
+/* A segmented button in an Overview figure keeps its labels whole: wider than a phone's block, the figure zooms
+   (fit.ts) instead of the segments cutting their text. */
+.catalog-visual--segmented-button .property-value > m-segmented-button { flex: none; min-width: max-content; }

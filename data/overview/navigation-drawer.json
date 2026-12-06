@@ -1,0 +1,563 @@
+{
+  "component": "navigation-drawer",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "tablet-side",
+      "width": 600,
+      "height": 420
+    },
+    "name": "files app's drawer",
+    "content": {
+      "template": "places",
+      "frame": "side",
+      "open": true,
+      "headline": "Files",
+      "width": 240,
+      "items": [
+        {
+          "id": "mine",
+          "label": "My files",
+          "icon": "folder",
+          "active": true
+        },
+        {
+          "id": "shared",
+          "label": "Shared",
+          "icon": "folderShared",
+          "badge": "2"
+        },
+        {
+          "id": "recent",
+          "label": "Recent",
+          "icon": "schedule"
+        },
+        {
+          "id": "starred",
+          "label": "Starred",
+          "icon": "star"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "id": "bin",
+          "label": "Bin",
+          "icon": "delete"
+        }
+      ],
+      "lists": {
+        "mine": [
+          [
+            "Garden plan",
+            "Edited by you",
+            "9:24"
+          ],
+          [
+            "Budget 2027",
+            "Edited by Sam Holt",
+            "Thu"
+          ],
+          [
+            "Travel notes",
+            "Edited by you",
+            "Nov 22"
+          ],
+          [
+            "Recipes",
+            "14 files",
+            "Nov 15"
+          ]
+        ],
+        "shared": [
+          [
+            "Photos from the lake",
+            "From Sam Holt",
+            "New"
+          ],
+          [
+            "Meeting notes",
+            "From Dana Kim",
+            "New"
+          ],
+          [
+            "Team calendar",
+            "From Omar Said",
+            "Nov 20"
+          ]
+        ],
+        "recent": [
+          [
+            "Garden plan",
+            "Opened today",
+            "9:24"
+          ],
+          [
+            "Travel notes",
+            "Opened yesterday",
+            "18:02"
+          ]
+        ],
+        "starred": [
+          [
+            "Garden plan",
+            "Edited by you",
+            "9:24"
+          ]
+        ],
+        "bin": [
+          [
+            "Old draft",
+            "Deleted in 12 days"
+          ]
+        ]
+      }
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "tablet-side",
+      "width": 640,
+      "height": 420
+    },
+    "name": "mail app's drawer",
+    "content": {
+      "template": "places",
+      "frame": "side",
+      "open": true,
+      "headline": "Mail",
+      "width": 240,
+      "items": [
+        {
+          "id": "inbox",
+          "label": "Inbox",
+          "icon": "inbox",
+          "activeIcon": "inboxFill",
+          "active": true,
+          "badge": "3"
+        },
+        {
+          "id": "outbox",
+          "label": "Outbox",
+          "icon": "send"
+        },
+        {
+          "id": "favorites",
+          "label": "Favorites",
+          "icon": "heart",
+          "activeIcon": "heartFill"
+        },
+        {
+          "id": "trash",
+          "label": "Trash",
+          "icon": "delete"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "id": "work",
+          "label": "Work",
+          "icon": "folder"
+        }
+      ],
+      "lists": {
+        "inbox": [
+          [
+            "Ali Connors",
+            "Brunch this weekend?",
+            "10:12"
+          ],
+          [
+            "Sandra Adams",
+            "Summer barbecue",
+            "9:41"
+          ],
+          [
+            "Trevor Hansen",
+            "The train tickets",
+            "Thu"
+          ],
+          [
+            "Britta Holt",
+            "Birthday gift",
+            "Wed"
+          ],
+          [
+            "Lee Chen",
+            "Recipe to try",
+            "Mon"
+          ]
+        ],
+        "outbox": [
+          [
+            "To Ali Connors",
+            "Re: Brunch this weekend?",
+            "Sending"
+          ],
+          [
+            "To the team",
+            "Notes from Friday",
+            "Sending"
+          ]
+        ],
+        "favorites": [
+          [
+            "Sandra Adams",
+            "Summer barbecue",
+            "9:41"
+          ],
+          [
+            "Mia Torres",
+            "Holiday photos",
+            "Oct 28"
+          ]
+        ],
+        "trash": [
+          [
+            "Newsletter",
+            "This week in gardening",
+            "Tue"
+          ],
+          [
+            "Store",
+            "Your receipt",
+            "Oct 27"
+          ]
+        ],
+        "work": [
+          [
+            "Dana Kim",
+            "Quarterly plan",
+            "11:02"
+          ],
+          [
+            "Omar Said",
+            "Design review notes",
+            "Mon"
+          ]
+        ]
+      }
+    }
+  },
+  "groups": [
+    {
+      "key": "dense",
+      "title": "Density",
+      "text": "Dense items are 36dp high, with a 48dp hit target; the type and the icons stay the same.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "false",
+          "name": "Default",
+          "content": {
+            "template": "in-screen",
+            "screen": "drawer",
+            "open": true,
+            "headline": "Mail",
+            "width": 240,
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true,
+                "badge": "3"
+              },
+              {
+                "id": "outbox",
+                "label": "Outbox",
+                "icon": "send"
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "trash",
+                "label": "Trash",
+                "icon": "delete"
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "section",
+                "label": "Personal folders"
+              },
+              {
+                "id": "work",
+                "label": "Work",
+                "icon": "folder"
+              },
+              {
+                "id": "travel",
+                "label": "Travel",
+                "icon": "folder"
+              }
+            ]
+          }
+        },
+        {
+          "label": "true",
+          "name": "Dense",
+          "content": {
+            "template": "in-screen",
+            "screen": "drawer",
+            "open": true,
+            "headline": "Mail",
+            "width": 240,
+            "dense": true,
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true,
+                "badge": "3"
+              },
+              {
+                "id": "outbox",
+                "label": "Outbox",
+                "icon": "send"
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "trash",
+                "label": "Trash",
+                "icon": "delete"
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "section",
+                "label": "Personal folders"
+              },
+              {
+                "id": "work",
+                "label": "Work",
+                "icon": "folder"
+              },
+              {
+                "id": "travel",
+                "label": "Travel",
+                "icon": "folder"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "icons",
+      "title": "Icons",
+      "text": "A destination can show an icon before its label.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "on",
+          "name": "With icons",
+          "content": {
+            "template": "in-screen",
+            "screen": "drawer",
+            "open": true,
+            "headline": "Mail",
+            "width": 240,
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true,
+                "badge": "3"
+              },
+              {
+                "id": "outbox",
+                "label": "Outbox",
+                "icon": "send"
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "trash",
+                "label": "Trash",
+                "icon": "delete"
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "section",
+                "label": "Personal folders"
+              },
+              {
+                "id": "work",
+                "label": "Work",
+                "icon": "folder"
+              },
+              {
+                "id": "travel",
+                "label": "Travel",
+                "icon": "folder"
+              }
+            ]
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without icons",
+          "content": {
+            "template": "in-screen",
+            "screen": "drawer",
+            "open": true,
+            "headline": "Mail",
+            "width": 240,
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "active": true,
+                "badge": "3"
+              },
+              {
+                "id": "outbox",
+                "label": "Outbox"
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites"
+              },
+              {
+                "id": "trash",
+                "label": "Trash"
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "section",
+                "label": "Personal folders"
+              },
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "travel",
+                "label": "Travel"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "sections",
+      "title": "Sections",
+      "text": "A destination with destinations of its own is a section that opens and closes.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "open",
+          "name": "Open",
+          "content": {
+            "template": "in-screen",
+            "screen": "drawer",
+            "open": true,
+            "headline": "Workspace",
+            "width": 240,
+            "items": [
+              {
+                "id": "home",
+                "label": "Home",
+                "icon": "home",
+                "active": true
+              },
+              {
+                "id": "projects",
+                "label": "Projects",
+                "icon": "folder",
+                "expanded": true,
+                "items": [
+                  {
+                    "id": "current",
+                    "label": "Current"
+                  },
+                  {
+                    "id": "archived",
+                    "label": "Archived"
+                  }
+                ]
+              },
+              {
+                "id": "settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          }
+        },
+        {
+          "label": "closed",
+          "name": "Closed",
+          "content": {
+            "template": "in-screen",
+            "screen": "drawer",
+            "open": true,
+            "headline": "Workspace",
+            "width": 240,
+            "items": [
+              {
+                "id": "home",
+                "label": "Home",
+                "icon": "home",
+                "active": true
+              },
+              {
+                "id": "projects",
+                "label": "Projects",
+                "icon": "folder",
+                "items": [
+                  {
+                    "id": "current",
+                    "label": "Current"
+                  },
+                  {
+                    "id": "archived",
+                    "label": "Archived"
+                  }
+                ]
+              },
+              {
+                "id": "settings",
+                "label": "Settings",
+                "icon": "settings"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

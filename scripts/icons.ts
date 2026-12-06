@@ -8,9 +8,34 @@ import { resolve } from 'node:path';
 // Symbol names exactly as fonts.google.com/icons spells them.
 const names = [
   'account_circle',
+  // The Buttons scenes on the components overview.
+  'accessibility_new',
+  'language',
+  'settings',
   'add',
   'bookmark',
   'check',
+  'check_box_outline_blank',
+  'play_arrow',
+  'more_vert',
+  'notifications',
+  'expand_more',
+  'remove',
+  'format_bold',
+  'format_indent_increase',
+  'format_line_spacing',
+  'table',
+  'border_style',
+  'format_paint',
+  'format_clear',
+  'skip_previous',
+  // Added by hand before they were listed here; a run deletes what is not listed.
+  'bluetooth',
+  'code',
+  'link',
+  'podcasts',
+  'stars',
+  'wifi',
   'close',
   'download',
   'edit',
@@ -28,7 +53,9 @@ const names = [
   'chevron_right',
   'first_page',
   'last_page',
-  // The device chooser (src/client/device-frame.ts).
+  // The carousel playgrounds' loop button.
+  'loop',
+  // Devices.
   'desktop_windows',
   'screen_rotation',
   'smartphone',
@@ -86,6 +113,62 @@ const names = [
   'schedule',
   'timer',
   'videocam',
+  // The navigation bar's figures (src/shared/content/navigation-bar.ts).
+  'chat_bubble',
+  'groups',
+  'home',
+  'video_camera_front',
+  // The bottom sheet playground's named sets (src/shared/content/bottom-sheet.ts).
+  'album',
+  'cloud',
+  'near_me',
+  'pause',
+  'person_search',
+  'playlist_add',
+  'playlist_play',
+  'skip_next',
+  // The actions playground (icon button, split button, extended FAB, FAB menu).
+  'arrow_upward',
+  'calendar_today',
+  'chat',
+  'folder_shared',
+  'forest',
+  'landscape',
+  'library_music',
+  'person',
+  'pets',
+  'play_circle',
+  'radio',
+  'shopping_cart',
+  'stop',
+  // The tooltip's present-now scenario (src/shared/content/tooltip.ts).
+  'present_to_all',
+  // The Files drawer (src/shared/content/navigation-drawer.ts): A in a square, and a page of lines.
+  'font_download',
+  'article',
+  // A checkbox and a brush, for note-taking actions.
+  'check_box',
+  'brush',
+  // The site header's Themes and mode buttons (src/server/shells/base.eta).
+  'palette',
+  'tune',
+  'light_mode',
+  'dark_mode',
+  // The site's links to a related page (component heading, doc toolbar, Colour Lab): ↗ as an icon.
+  'arrow_outward',
+  // The search dialog's key hints (src/server/shells/search.eta): ↓ and ↵ as icons.
+  'arrow_downward',
+  'keyboard_return',
+  // A mail app's figures: reply on a message, the Drafts destination.
+  'reply',
+  'drafts',
+  // The bottom sheet's open button, to expand it full.
+  'keyboard_double_arrow_up',
+  // The home hero's releases: Latest and Next.
+  'verified',
+  'science',
+  'apps',
+  'add_circle',
 ];
 // Rounded, weight 400, grade 0, optical size 24: the Google Fonts defaults for the
 // Rounded style. Each symbol comes outlined (`name.svg`) and filled (`name-fill.svg`),

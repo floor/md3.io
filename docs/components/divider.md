@@ -88,10 +88,7 @@ The web component's attributes are `orientation`, `variant`, `inset-start`, `ins
 
 ## Accessibility
 
-- An `<hr>`, which is a separator to assistive tech; a vertical one has
-  `aria-orientation="vertical"`.
-- A divider is not focusable and has no name. Keep the spacing or headings that show the groups,
-  so the line is not the only cue.
+<!-- accessibility -->
 
 ## Styling
 

@@ -1,9 +1,22 @@
+import './carousel-engine';
+import { applyTheme } from './theme-sheets';
+import { createAvatar } from 'material-addons/components/avatar';
+import { createAutocomplete } from 'material-addons/components/autocomplete';
+import { createColorPicker } from 'material-addons';
+import { createExpansionPanel } from 'material-addons/components/expansion-panel';
+import { createSkeleton } from 'material-addons/components/skeleton';
+import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
+import 'material/elements/css/button';
+import { defineButton } from 'material/elements';
+import { createStepper } from 'material-addons/components/stepper';
+import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
 import createProgress from 'material/components/progress';
 import createLoadingIndicator from 'material/components/loading-indicator';
 import createSnackbar from 'material/components/snackbar';
 import createTooltip from 'material/components/tooltip';
 import createCard from 'material/components/card';
+import type { CardConfig } from 'material/components/card';
 import createList from 'material/components/list';
 import createCarousel from 'material/components/carousel';
 import { createCarouselRemote } from './carousel-remote';
@@ -12,11 +25,11 @@ import createDialog from 'material/components/dialog';
 import createBottomSheet from 'material/components/bottom-sheet';
 import createSideSheet from 'material/components/side-sheet';
 import createNavigationRail from 'material/components/navigation-rail';
-import createDrawer from 'material/components/drawer';
+import createNavigationBar from 'material/components/navigation-bar';
+import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
-import createTopAppBar from 'material/components/top-app-bar';
-import createBottomAppBar from 'material/components/bottom-app-bar';
+import { createAppBar } from 'material/components/top-app-bar';
 import createToolbar from 'material/components/toolbar';
 import createSwitch from 'material/components/switch';
 import createRadios from 'material/components/radios';
@@ -28,10 +41,21 @@ import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
 import { createChips, type ChipComponent } from 'material/components/chips';
 import createCheckbox from 'material/components/checkbox';
+import 'material/elements/css/button';
+import 'material/elements/css/checkbox';
+import 'material/elements/css/chips';
+import 'material/elements/css/divider';
+import 'material/elements/css/icon-button';
+import 'material/elements/css/list';
+import 'material/elements/css/progress';
+import 'material/elements/css/radios';
+import 'material/elements/css/slider';
+import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
+import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
@@ -40,11 +64,25 @@ import { checkboxChildChecked, checkboxChildren, currentCheckboxChildren } from 
 import { radioAriaLabel } from '../shared/content/radios';
 import { trailingBehaviour } from '../shared/content/text-field';
 import { toolbarContent } from '../shared/content/toolbar';
-import { appBarContent } from '../shared/content/top-app-bar';
-import { railHeader } from '../shared/content/navigation-rail';
+import { appBarContent } from '../shared/content/app-bar';
+import { railHeaderForm } from '../shared/content/navigation-rail';
 import { tabsAriaLabel } from '../shared/content/tabs';
 import { menuSelectedId } from '../shared/content/menu';
+import { artElement } from '../shared/content/types';
+import { tooltipTarget } from '../shared/content/tooltip';
 import { symbols } from '../shared/icons';
+
+// Sheet content is markup. Defining the elements here lets the material components in
+// that markup upgrade on the stage, the same tags the code tabs write.
+defineCheckbox();
+defineRadios();
+defineButton();
+defineIconButton();
+defineChips();
+defineList();
+defineDivider();
+defineSlider();
+defineProgress();
 
 const componentSlug = document.documentElement.dataset.component!;
 if (!isComponent(componentSlug)) throw new Error('Unknown component');
@@ -71,6 +109,17 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
+    case 'avatar': return createAvatar(components.avatar.config(state));
+    case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
+    case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
+    case 'form': return createFormPreview(components.form.config(state), message);
+    case 'skeleton': return createSkeleton(components.skeleton.config(state));
+    case 'stepper': {
+      const control = createStepper({ ...components.stepper.config(state), onChange: ({ value }) => message(`Step: ${value}`) });
+      const dispose = wireStepperDemo(control.element, control);
+      return { element: control.element, destroy: () => { dispose(); control.destroy(); } };
+    }
     case 'badge': {
       const host = document.createElement('div');
       const target = createIconButton({ icon: componentIcons.inbox, ariaLabel: 'Inbox', variant: 'tonal' });
@@ -85,26 +134,46 @@ function create(state: ComponentState) {
       const control = createSnackbar(components.snackbar.config(state));
       const trigger = createButton({ text: 'Show snackbar', variant: 'tonal' });
       trigger.on('click', () => control.show());
-      control.on('open', () => { sync({ visible: true }); message('Snackbar opened'); });
+      // An open the page performs at load is not a visitor's event, the same way the
+      // menu's first open is not. It is not reported, and it does not write Visible
+      // back (that write would mark the scenario custom). A later open still reports.
+      let openedByPage = state.visible === true;
+      control.on('open', () => {
+        if (openedByPage) { openedByPage = false; return; }
+        sync({ visible: true });
+        message('Snackbar opened');
+      });
       control.on('close', event => { sync({ visible: false }); message(`Snackbar closed: ${event.reason}`); });
       if (state.visible) control.show();
       return { element: trigger.element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
     }
     case 'tooltip': {
-      const target = createIconButton({ icon: componentIcons.heart, ariaLabel: 'Favorite', variant: 'tonal' });
+      const described = tooltipTarget(state);
+      const target = described.component === 'fab'
+        ? createFab({ icon: described.icon, ariaLabel: described.ariaLabel })
+        : createIconButton({ icon: described.icon, ariaLabel: described.ariaLabel, variant: described.variant ?? 'tonal' });
       // Positioning needs the target in the document before an initially visible tooltip is created.
       stage.append(target.element);
       const control = createTooltip({ ...components.tooltip.config(state), target: target.element });
+      // Hover and focus show the tooltip. That is not a configuration change:
+      // writing it back would check Visible, mark the scenario Custom, and
+      // rewrite the code. The Visible control is the configuration.
       const observer = new MutationObserver(() => {
-        sync({ visible: control.isVisible() });
         message(control.isVisible() ? 'Tooltip shown' : 'Tooltip hidden');
       });
       observer.observe(control.element, { attributes: true, attributeFilter: ['aria-hidden'] });
-      target.on('click', () => message('Favorite clicked'));
+      // `target` is a fab or an icon button. Each `on` is its own generic, so the
+      // union is not callable; the click is registered on the concrete control.
+      const clicked = () => message(`${described.ariaLabel} clicked`);
+      if (described.component === 'fab') (target as ReturnType<typeof createFab>).on('click', clicked);
+      else (target as ReturnType<typeof createIconButton>).on('click', clicked);
       return { element: target.element, destroy: () => { observer.disconnect(); control.destroy(); target.destroy(); } };
     }
     case 'card': {
-      const control = createCard(components.card.config(state));
+      const config = components.card.config(state) as CardConfig & { media?: { markup?: string } & CardConfig['media'] };
+      // Inline art: the library's media API takes an element, so the shared markup is resolved into one.
+      if (config.media?.markup) config.media = { aspectRatio: config.media.aspectRatio, position: config.media.position, element: artElement(config.media.markup) };
+      const control = createCard(config);
       control.element.addEventListener('click', event => {
         const button = (event.target as Element).closest('button');
         if (button) message(`${button.textContent?.trim()} clicked`);
@@ -131,12 +200,17 @@ function create(state: ComponentState) {
       const control = createCarousel(components.carousel.config(state));
       const count = control.slides.getCount();
       control.on('change', event => { sync({ initialSlide: String(event.value) }); message(`Slide ${event.value + 1} of ${count}`); });
-      // The remote under the carousel goes with it: a new carousel gets a new remote.
-      const remote = createCarouselRemote(control);
-      const host = document.createElement('div');
-      host.className = 'carousel-demo';
-      host.append(control.element, remote.element);
-      return { element: host, destroy: () => { remote.destroy(); control.destroy(); } };
+      // The default keeps the remote under it, as on main; a named collection stands
+      // as a page shows it — the copied code builds no remote, so the preview carries none.
+      if (state.slidesDefault) {
+        // The remote under the carousel goes with it: a new carousel gets a new remote.
+        const remote = createCarouselRemote(control);
+        const host = document.createElement('div');
+        host.className = 'carousel-demo';
+        host.append(control.element, remote.element);
+        return { element: host, destroy: () => { remote.destroy(); control.destroy(); } };
+      }
+      return control;
     }
     case 'divider': {
       const control = createDivider(components.divider.config(state));
@@ -171,13 +245,25 @@ function create(state: ComponentState) {
     }
 
     case 'navigation-rail': {
-      const headerSpec = railHeader(state);
-      const header = headerSpec
-        ? headerSpec.text
-          ? createExtendedFab({ icon: headerSpec.icon, text: headerSpec.text, ariaLabel: headerSpec.ariaLabel })
-          : createFab({ icon: headerSpec.icon, ariaLabel: headerSpec.ariaLabel })
-        : null;
+      // `expanded` is an argument: a later configure with the same values rebinds the
+      // preview's state object and leaves this rail closed over the previous one.
+      const buildHeader = (expanded: boolean) => {
+        const form = railHeaderForm({ ...state, expanded });
+        return form
+          ? form.kind === 'extended'
+            ? createExtendedFab({ icon: form.icon, text: form.text, ariaLabel: form.ariaLabel })
+            : createFab({ icon: form.icon, ariaLabel: form.ariaLabel })
+          : null;
+      };
+      let header = buildHeader(state.expanded === true);
       const control = createNavigationRail({ ...components['navigation-rail'].config(state), ...(header ? { header: header.element } : {}) });
+      // The menu button keeps this rail. Swap only the FAB: a rebuild would throw away the switch it just started.
+      const swapHeader = (expanded: boolean) => {
+        const parent = header?.element.parentElement ?? null;
+        header?.destroy();
+        header = buildHeader(expanded);
+        if (header && parent) parent.append(header.element);
+      };
       const host = document.createElement('div');
       host.className = 'navigation-demo';
       host.append(control.element);
@@ -191,19 +277,27 @@ function create(state: ComponentState) {
         host.append(trigger.element);
       }
       control.on('select', event => { sync({ active: event.id }); message(`Selected: ${event.id}`); });
-      control.on('expand', () => { sync({ expanded: true }); if (trigger) trigger.element.hidden = true; message('Navigation expanded'); });
-      control.on('collapse', () => { sync({ expanded: false }); if (trigger) trigger.element.hidden = false; message('Navigation collapsed'); });
+      control.on('expand', () => { sync({ expanded: true }); swapHeader(true); if (trigger) trigger.element.hidden = true; message('Navigation expanded'); });
+      control.on('collapse', () => { sync({ expanded: false }); swapHeader(false); if (trigger) trigger.element.hidden = false; message('Navigation collapsed'); });
       return { element: host, destroy: () => { trigger?.destroy(); header?.destroy(); control.destroy(); } };
     }
-    case 'drawer': {
-      const control = createDrawer(components.drawer.config(state));
+    case 'navigation-bar': {
+      const control = createNavigationBar(components['navigation-bar'].config(state));
+      const host = document.createElement('div');
+      host.className = 'navigation-demo navigation-demo--bar';
+      host.append(control.element);
+      control.on('select', event => { sync({ active: event.id }); message(`Selected: ${event.id}`); });
+      return { element: host, destroy: () => control.destroy() };
+    }
+    case 'navigation-drawer': {
+      const control = createNavigationDrawer(components['navigation-drawer'].config(state));
       const host = document.createElement('div');
       host.className = 'navigation-demo';
       host.dataset.position = String(state.position);
       host.append(control.element);
       // An open standard drawer is the stage: the opener is there while it is modal or closed.
       const showsTrigger = state.variant === 'modal' || !state.open;
-      const trigger = showsTrigger ? createButton({ text: 'Open drawer', variant: 'tonal' }) : null;
+      const trigger = showsTrigger ? createButton({ text: 'Open navigation drawer', variant: 'tonal' }) : null;
       if (trigger) {
         trigger.element.classList.add('navigation-trigger');
         trigger.element.hidden = control.isOpen();
@@ -211,8 +305,8 @@ function create(state: ComponentState) {
         host.append(trigger.element);
       }
       control.on('select', (event: { id: string; label: string }) => { sync({ active: event.id }); message(`Selected: ${event.label}`); });
-      control.on('open', () => { sync({ open: true }); if (trigger) trigger.element.hidden = true; message('Drawer opened'); });
-      control.on('close', () => { sync({ open: false }); if (trigger) trigger.element.hidden = false; message('Drawer closed'); });
+      control.on('open', () => { sync({ open: true }); if (trigger) trigger.element.hidden = true; message('Navigation drawer opened'); });
+      control.on('close', () => { sync({ open: false }); if (trigger) trigger.element.hidden = false; message('Navigation drawer closed'); });
       return { element: host, destroy: () => { trigger?.destroy(); control.destroy(); } };
     }
     case 'tabs': {
@@ -243,9 +337,9 @@ function create(state: ComponentState) {
       }, 0);
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
-    case 'top-app-bar': {
-      const control = createTopAppBar(components['top-app-bar'].config(state));
-      const content = appBarContent('top-app-bar', state);
+    case 'app-bar': {
+      const control = createAppBar(components['app-bar'].config(state));
+      const content = appBarContent(state);
       const buttons = content.actions.map(config => createIconButton(config));
       buttons.forEach(button => { control.addTrailingElement(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
       const trailing = content.trailingButton ? createButton(content.trailingButton) : null;
@@ -258,16 +352,6 @@ function create(state: ComponentState) {
       }
       control.setScrollState(content.scrolled === true);
       return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); trailing?.destroy(); control.destroy(); } };
-    }
-    case 'bottom-app-bar': {
-      const control = createBottomAppBar(components['bottom-app-bar'].config(state));
-      const content = appBarContent('bottom-app-bar', state);
-      const buttons = content.actions.map(config => createIconButton(config));
-      buttons.forEach(button => { control.addAction(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
-      const fab = content.fab ? createFab(content.fab) : null;
-      if (fab) { control.addFab(fab.element); fab.on('click', () => message(`${String(state.fabLabel) || 'Compose'} clicked`)); }
-      if (!content.visible) control.hide();
-      return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); fab?.destroy(); control.destroy(); } };
     }
     case 'toolbar': {
       const content = toolbarContent(state);
@@ -386,8 +470,13 @@ function create(state: ComponentState) {
         sync(value ? Array.isArray(value) ? { value: dateValue(value[0]), endDate: dateValue(value[1]) } : { value: dateValue(value), ...(state.range ? { endDate: '' } : {}) } : { value: '', endDate: '' });
         message(value ? `Selected: ${control.getFormattedValue()}` : 'Selection cleared');
       });
-      control.on('open', () => message('Calendar opened'));
+      // The first open is the scenario's own, like a named menu: it does not
+      // replace "Ready to try". A later open, after a close, still reports.
+      let announced = state.dateOpen !== true;
+      control.on('open', () => { if (!announced) { announced = true; return; } message('Calendar opened'); });
       control.on('close', () => message('Calendar closed'));
+      // After render appends the field: a modal dialog opens only once it is connected.
+      if (state.dateOpen === true) queueMicrotask(() => control.open());
       return control;
     }
     case 'timepicker': {
@@ -426,7 +515,8 @@ function create(state: ComponentState) {
       // checking the parent checks every child, unchecking it unchecks them, and a mix
       // makes it indeterminate; checking an indeterminate parent checks them all.
       const { label, value: _value, checked: _checked, indeterminate: _indeterminate, name, ...common } = components.checkbox.config(state);
-      const children = currentCheckboxChildren(state).map(child => createCheckbox({ ...common, name: name || 'additions', label: child.label, value: child.value, checked: checkboxChildChecked(state, child.value) }));
+      const specs = currentCheckboxChildren(state);
+      const children = specs.map(child => createCheckbox({ ...common, name: name || 'additions', label: child.label, value: child.value, checked: checkboxChildChecked(state, child.value) }));
       const parentBox = createCheckbox({ ...common, label: label || 'Additions', checked: state.state === 'checked', indeterminate: state.state === 'indeterminate' });
       parentBox.input.setAttribute('aria-controls', children.map(child => child.input.id).join(' '));
       const reflect = () => {
@@ -436,6 +526,9 @@ function create(state: ComponentState) {
         else if (on === 0) parentBox.uncheck();
         else { parentBox.uncheck(); parentBox.setIndeterminate(true); }
         const nextState = on === children.length ? 'checked' : on === 0 ? 'unchecked' : 'indeterminate';
+        const checkedChildren = children.flatMap((child, index) => child.isChecked() ? [specs[index]!.value] : []).join(',') || '__none__';
+        // The page applies md3:values with update(false), so this report does not rebuild the preview.
+        sync({ state: nextState, checkedChildren });
         report(nextState);
         message(on === 0 ? `No ${label ? label.toLowerCase() : 'additions'}` : `${on} of ${children.length} ${label ? label.toLowerCase() : 'additions'}`);
       };
@@ -482,6 +575,11 @@ function create(state: ComponentState) {
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
       return group;
     }
+    case 'segmented-button': {
+      const segmented = createSegmentedButton(components['segmented-button'].config(state));
+      segmented.on('change', event => message(event.value.length ? `Selected: ${event.selected.map(segment => segment.element.textContent?.trim() || segment.value).join(', ')}` : 'Selection cleared'));
+      return segmented;
+    }
     case 'split-button': {
       const button = createSplitButton(components['split-button'].config(state));
       button.on('click', clicked);
@@ -498,7 +596,18 @@ function create(state: ComponentState) {
     }
     case 'fab-menu': {
       const control = createFabMenu(components['fab-menu'].config(state));
+      // An open the page performs at load is not a visitor's event. Same idea as
+      // the snackbar's openedByPage on the communication branch, written here;
+      // the two meet on main. It is not reported. The call waits until the FAB
+      // is in the stage: render appends the element after create returns.
+      let openedByPage = state.open === true;
+      control.on('open', () => {
+        if (openedByPage) { openedByPage = false; return; }
+        message('Menu opened');
+      });
+      control.on('close', () => message('Menu closed'));
       control.on('select', ({ id }) => message(`${id} chosen`));
+      if (state.open === true) setTimeout(() => control.open(), 0);
       return control;
     }
     case 'extended-fab': {
@@ -510,10 +619,12 @@ function create(state: ComponentState) {
     }
   }
 }
-const fingerprint = ({ theme, mode, ...state }: ComponentState) => JSON.stringify(state);
+const fingerprint = ({ theme, mode, contrast, ...state }: ComponentState) => JSON.stringify(state);
 function render(state: ComponentState, reset = false) {
-  document.documentElement.dataset.theme = String(state.theme);
+  // The theme's sheets load on first use (theme-sheets.ts); the mode applies at once.
+  applyTheme(document, String(state.theme));
   document.documentElement.dataset.themeMode = String(state.mode);
+  document.documentElement.dataset.themeContrast = String(state.contrast ?? 'standard');
   document.documentElement.style.colorScheme = String(state.mode);
   if (!reset && current && fingerprint(current) === fingerprint(state)) { current = state; return; }
   generation++;
@@ -533,9 +644,13 @@ window.addEventListener('message', event => {
 });
 window.addEventListener('pagehide', () => component?.destroy());
 // Preserve the appearance applied before paint instead of briefly rendering the light defaults.
+// `?scenario=` opens on a scenario's options (the Overview's sections, component-overview.ts).
+const scenarioOptions = components[slug].scenarios.find(scenario => scenario.id === new URLSearchParams(location.search).get('scenario'))?.options ?? {};
 render(normalizeComponentState(slug, {
   ...initialComponentState(slug),
+  ...scenarioOptions,
   theme: document.documentElement.dataset.theme,
   mode: document.documentElement.dataset.themeMode,
+  contrast: document.documentElement.dataset.themeContrast,
 }));
 post({ type: 'md3:ready' });

@@ -1,3 +1,4 @@
+import { codeWithTheme } from './theme-code';
 // The playground's code in every framework, for components that exist as web components.
 //
 // The code is generated from the same configuration object as the vanilla code
@@ -6,6 +7,9 @@
 // The server serialises that spec (`ElementMeta`) from mtrl/elements, so the
 // browser bundle does not carry the elements themselves.
 
+import { stepperDemoCode } from './content/stepper-demo';
+import { embeddedImports, embeddedIn } from './embedded-elements';
+import type { StepperConfig } from 'material-addons/components/stepper';
 import { createIconNamer, isMarkup } from './icon-code';
 
 export type Framework = 'html' | 'react' | 'vue' | 'svelte' | 'solid' | 'vanilla';
@@ -16,7 +20,7 @@ export const FRAMEWORKS: { id: Framework; label: string; language: 'xml' | 'type
   { id: 'react', label: 'React', language: 'typescript' },
   { id: 'vue', label: 'Vue', language: 'xml' },
   { id: 'svelte', label: 'Svelte', language: 'xml' },
-  { id: 'solid', label: 'SolidJS', language: 'typescript' },
+  { id: 'solid', label: 'Solid', language: 'typescript' },
 ];
 
 type AttributeType = 'string' | 'boolean' | 'number';
@@ -86,9 +90,11 @@ export interface SlottedMeta {
   after?: boolean;
   /** The config value is markup of this native element, whose text is the child's: the dialog's `<p>` content. */
   markup?: boolean;
+  /** The item's `markup` key is a native element's markup, slotted whole as a tree: the card's inline `<svg>` art. */
+  markupTree?: true;
   /** An item key that, true, makes a click on the child close the parent: the dialog's `closeDialog`. */
   closes?: string;
-  /** In Vanilla, the factory's method that takes each child's element, when its config does not: the top app bar's `addTrailingElement`. */
+  /** In Vanilla, the factory's method that takes each child's element, when its config does not: the app bar's `addTrailingElement`. */
   add?: string;
   /**
    * The config array is this element's own children: one slotted element wraps each item
@@ -135,6 +141,9 @@ export interface OpenMeta {
 /** What the generators need from an element's spec: plain data, no functions. */
 export interface ElementMeta {
   name: string;
+  library?: 'material-addons';
+  /** An opt-in element outside material/elements: its entry, `material/components/<entry>/element` and `material/<framework>/<entry>`. */
+  entry?: string;
   attributes: Record<string, { type: AttributeType; config?: string }>;
   /** Live properties; those with a config key are written when the config differs from `default`. */
   properties: Record<string, { config?: string; default?: unknown }>;
@@ -149,8 +158,8 @@ export interface ElementMeta {
   /** Config keys (`header.title` for a nested one) the spec does not map, or maps otherwise. */
   keys?: Record<string, ConfigKey>;
   slotted?: SlottedMeta[];
-  /** The selection is multiple when this config key is true: the model is an array, or with `children` the children are `selected`. */
-  multiple?: { key: string; children?: boolean };
+  /** The selection is multiple when this config key is true (or `equals`): the model is an array, or with `children` the children are `selected`. */
+  multiple?: { key: string; equals?: string; children?: boolean };
   /** Inline styles the element needs in the page, as the preview gives it: the carousel's height. */
   style?: Record<string, string>;
   /** The button beside the element: its opener, or a tooltip's target. */
@@ -202,10 +211,28 @@ type Attr = { name: string; value: string | number | true; ref?: string; state?:
 type Prop = { name: string; value: string | number | boolean; state?: string; ref?: string };
 /** A child element in one of the parent's slots; `closes` when a click on it closes the parent. */
 type Slotted = { element: string; native: boolean; attrs: Attr[]; text: string; after: boolean; closes: boolean; children: NestedChild[] };
-/** A child inside a slotted element: the overflow menu's items. */
-type NestedChild = { element: string; attrs: Attr[]; text: string };
+/** A child inside a slotted element: the overflow menu's items, or a native tree's nodes. */
+type NestedChild = { element: string; attrs: Attr[]; text: string; native?: boolean; children?: NestedChild[] };
 /** A declaration child, with its own children (a submenu). */
 type Child = { attrs: Attr[]; text: string; children: Child[] };
+
+/** Material tags embedded in sheet markup, which a tab must define before it mounts. */
+function embeddedTags(p: Plan): Set<string> {
+  const tags = new Set<string>();
+  const walk = (node: { element: string; children?: { element: string; children?: NestedChild[] }[] }) => {
+    tags.add(node.element);
+    for (const child of node.children ?? []) walk(child);
+  };
+  for (const slot of p.slotted) if (slot.native) walk(slot);
+  return tags;
+}
+
+/** Imports and calls that define those elements. The HTML tab's defineAll() already does. */
+function embeddedSetup(p: Plan): string {
+  const tags = embeddedTags(p);
+  const lines = embeddedIn(tag => tags.has(tag)).flatMap(entry => [...embeddedImports(entry), `${entry.define}();`]);
+  return lines.length ? `${lines.join('\n')}\n` : '';
+}
 
 const camel = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 const pascal = (name: string): string => camel(name).replace(/^./, c => c.toUpperCase());
@@ -259,7 +286,9 @@ const valueOf = (type: AttributeType, raw: unknown): string | number | true | un
   if (raw === undefined || raw === null || raw === '' || raw === false) return undefined;
   if (type === 'boolean') return raw ? true : undefined;
   if (type === 'number') return typeof raw === 'number' ? raw : Number(raw);
-  return String(raw);
+  // `true` on a string attribute is the attribute present and empty: a badge's dot.
+  // A count is not `true`, so it still stringifies. A boolean attribute is handled above.
+  return raw === true ? '' : String(raw);
 };
 
 /** A value written as it is: its type says how. */
@@ -278,11 +307,58 @@ const read = (config: Config, path: string): unknown =>
 const imageSource = (value: unknown): unknown =>
   typeof value === 'string' ? (/^<img\b[^>]*\bsrc="([^"]*)"/.exec(value)?.[1] ?? value) : value;
 
+/** A markup value's entities, decoded: the characters `paragraph` escapes, back again. */
+const decodeEntities = (value: string): string =>
+  value.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+
 /** The text of an element's markup (`<p>Text</p>`), its entities decoded. */
 const markupText = (element: string, value: string): string => {
   const inner = new RegExp(`^\\s*<${element}\\b[^>]*>([\\s\\S]*)</${element}>\\s*$`).exec(value)?.[1] ?? value;
-  return inner.replace(/<[^>]*>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+  return decodeEntities(inner.replace(/<[^>]*>/g, ''));
 };
+
+/**
+ * A native element's markup, parsed into the tree the slotted printers write: the
+ * playground's own art and the sheet's content, which is elements, double-quoted
+ * attributes and one text run per element — no mixed content. Anything else
+ * parses to nothing.
+ */
+function parseNativeTree(markup: string): NestedChild | null {
+  const tags = /<([a-z][\w-]*)((?:\s+[\w:-]+="[^"]*")*)(\s*\/?)>|<\/([a-z][\w-]*)>|([^<]+)/g;
+  let match: RegExpExecArray | null;
+  const root: NestedChild[] = [];
+  const stack: NestedChild[] = [];
+  const place = (done: NestedChild): boolean => {
+    const parent = stack.at(-1);
+    if (!parent) {
+      root.push(done);
+      return true;
+    }
+    // An element beside text is mixed content, which the printers cannot write.
+    if (parent.text) return false;
+    (parent.children ??= []).push(done);
+    return true;
+  };
+  while ((match = tags.exec(markup))) {
+    if (match[4]) {
+      if (!stack.length || !place(stack.pop()!)) return null;
+    } else if (match[5] !== undefined) {
+      // A run between tags: the open element's whole text, or whitespace that is layout.
+      const run = decodeEntities(match[5]);
+      if (!run.trim()) continue;
+      const open = stack.at(-1);
+      if (!open || open.children?.length || open.text) return null;
+      open.text = run.trim();
+    } else if (match[1]) {
+      const attrs: Attr[] = [...(match[2] ?? '').matchAll(/([\w:-]+)="([^"]*)"/g)].map((attribute) => ({ name: attribute[1]!, value: decodeEntities(attribute[2]!) }));
+      const opened: NestedChild = { element: match[1], attrs, text: '', native: true };
+      if (match[3]) {
+        if (!place(opened)) return null;
+      } else stack.push(opened);
+    }
+  }
+  return stack.length === 0 && root.length === 1 ? root[0]! : null;
+}
 
 function plan(meta: ElementMeta, config: Config): Plan {
   const used = new Set<string>();
@@ -304,6 +380,11 @@ function plan(meta: ElementMeta, config: Config): Plan {
   if (meta.open && isRecord(triggerItem)) {
     open = firstValue(meta.open);
     for (const state of meta.states ?? []) states.push({ name: state.property, value: firstValue(state), events: state.events, ...(state.opens ? { opens: true as const } : {}) });
+  }
+  // Without one, the open state is the element's own attribute (a figure shown open).
+  else if (meta.open?.config !== undefined && meta.open.config in config && !Object.values(meta.attributes).some(attribute => attribute.config === meta.open!.config)) {
+    if (firstValue(meta.open)) setAttr(openName(meta), true);
+    for (const state of meta.states ?? []) if (firstValue(state)) setAttr(state.property, true);
   }
   const stateNames = new Set(open === undefined ? [] : [openName(meta), ...states.map(state => state.name)]);
   let model: Plan['model'];
@@ -399,7 +480,10 @@ function plan(meta: ElementMeta, config: Config): Plan {
         const slot = item[key];
         if (!isRecord(slot)) continue;
         const name = types[String(slot.type)];
-        const value = name ? valueOf('string', imageSource(slot.content)) : undefined;
+        // An image or video slot takes a URL (its content's src); the other slot
+        // types take their markup or text whole, as the element's spec says.
+        const takesUrl = slot.type === 'image' || slot.type === 'video';
+        const value = name ? valueOf('string', takesUrl ? imageSource(slot.content) : slot.content) : undefined;
         if (name && value !== undefined) childAttrs.push({ name, value });
         else omit(`${path}[].${key} (${String(slot.type)})`);
       }
@@ -424,7 +508,7 @@ function plan(meta: ElementMeta, config: Config): Plan {
     if (!selection && selectable) selection = chosen;
   }
   if (selection?.length && meta.model) {
-    const many = !!meta.multiple && config[meta.multiple.key] === true;
+    const many = !!meta.multiple && config[meta.multiple.key] === (meta.multiple.equals ?? true);
     if (many && meta.multiple!.children) {
       // A model of one value: each selected child says so itself.
       for (const child of children) {
@@ -488,13 +572,33 @@ function plan(meta: ElementMeta, config: Config): Plan {
       if (entry.markup && typeof item === 'string') {
         const markupValue = markupText(entry.element, item);
         if (markupValue) slotted.push({ element: entry.element, native: !!entry.native, attrs: childAttrs, text: markupValue, after: !!entry.after, closes: false, children: [] });
+      } else if (entry.markupTree) {
+        // A tree given whole (the card's `markup` key) or a content string that is one (the sheet's sets).
+        const markup = typeof item === 'string' ? item : isRecord(item) && isMarkup(item.markup) ? item.markup : undefined;
+        const tree = markup !== undefined ? parseNativeTree(markup) : null;
+        if (tree) {
+          // The tree stands in for the child; every other key of the item stays the element's gap to name.
+          if (isRecord(item)) for (const [key, value] of Object.entries(item)) {
+            if (key !== 'markup' && isSet(value) && !(entry.ignore?.[key] as unknown[] | undefined)?.includes(value)) omit(`${path}.${key}`);
+          }
+          slotted.push({ element: tree.element, native: true, attrs: [...childAttrs, ...tree.attrs], text: tree.text, after: !!entry.after, closes: false, children: tree.children ?? [] });
+        } else if (typeof item === 'string') {
+          // Content the parser cannot read falls back to the plain text the markup path writes.
+          const markupValue = markupText(entry.element, item);
+          if (markupValue) slotted.push({ element: entry.element, native: !!entry.native, attrs: childAttrs, text: markupValue, after: !!entry.after, closes: false, children: [] });
+        } else if (isRecord(item)) slotted.push(slottedChild(entry, item, path, childAttrs));
       } else if (isRecord(item)) slotted.push(slottedChild(entry, item, path, childAttrs));
     }
   }
   let trigger: Plan['trigger'];
   if (meta.trigger && isRecord(triggerItem)) {
     used.add(meta.trigger.from);
-    trigger = { ...slottedChild(meta.trigger, triggerItem, meta.trigger.from, [{ name: 'id', value: meta.trigger.id }]), id: meta.trigger.id };
+    // The tooltip names the component it describes (`fab`). Every other trigger
+    // stays the element declared for that component. `component` is not an attribute.
+    const declared = typeof triggerItem.component === 'string' ? triggerItem.component : '';
+    const entry = declared ? { ...meta.trigger, element: declared } : meta.trigger;
+    const item = declared ? Object.fromEntries(Object.entries(triggerItem).filter(([key]) => key !== 'component')) : triggerItem;
+    trigger = { ...slottedChild(entry, item, meta.trigger.from, [{ name: 'id', value: meta.trigger.id }]), id: meta.trigger.id };
     if (meta.trigger.for) setAttr(meta.trigger.for, meta.trigger.id);
   }
   const omitted: string[] = [];
@@ -502,7 +606,10 @@ function plan(meta: ElementMeta, config: Config): Plan {
     // A key the element does not take is reported whatever its value, false too (the rail's `ripple`).
     if (used.has(key) || ['prefix', 'class', 'ariaLabel'].includes(key) || !(isSet(value) || (key in (meta.keys ?? {}) && value !== undefined))) continue;
     // A nested object some of whose keys are mapped: the others by their path.
-    const nested = [...used].some(path => path.startsWith(`${key}.`));
+    // A path the element's meta names (`actions.align`) counts, so a value it does
+    // not take is reported as that path rather than as the parent object.
+    const namedHere = Object.keys(meta.keys ?? {}).some(path => path.startsWith(`${key}.`) && read(config, path) !== undefined);
+    const nested = namedHere || [...used].some(path => path.startsWith(`${key}.`));
     if (nested && isRecord(value)) {
       for (const [inner, innerValue] of Object.entries(value)) {
         if (!used.has(`${key}.${inner}`) && isSet(innerValue)) omitted.push(`${key}.${inner}`);
@@ -650,11 +757,21 @@ const callsNote = (meta: ElementMeta, p: Plan, comment: (text: string) => string
 const htmlAttrs = (attrs: Attr[]): string =>
   attrs.filter(a => !a.ref && !a.unset).map(a => (a.value === true ? ` ${a.name}` : ` ${a.name}="${escapeAttr(String(a.value))}"`)).join('');
 
-/** JSX / Svelte props: camelCase, booleans bare, numbers in braces. React takes `style` as an object. */
-const jsxAttrs = (attrs: Attr[], react = false): string =>
+/** A native node's JSX attribute names: verbatim `aria-*` and `data-*` (the DOM takes them dashed), the rest camelCase. */
+const jsxName = (name: string): string => (/^(aria|data)-/.test(name) ? name : camel(name));
+
+/** JSX / Svelte props: camelCase, booleans bare, numbers in braces. React takes `style` as an object.
+ * A component's props are its adapter's (camelCase); a native node's names are the DOM's own. */
+const jsxAttrs = (attrs: Attr[], react = false, native = false, tag = ''): string =>
   attrs.map(a => {
-    const name = camel(a.name);
-    if (react && a.name === 'style') return ` style={{ ${String(a.value).split('; ').map(rule => rule.replace(/^([\w-]+): (.*)$/, (_, p: string, v: string) => `${camel(p)}: ${quoteJs(v).replaceAll('"', "'")}`)).join(', ')} }}`;
+    // A checkbox's initial state, as React writes it: `checked` alone is the controlled
+    // spelling, which warns without an onChange handler a static tab does not have.
+    if (react && a.name === 'checked') return ' defaultChecked';
+    // Solid sets a raw custom element's camelCase names as properties its declaration does
+    // not read (an <m-list-item>'s supportingText): there it keeps the attribute's own name.
+    const name = native && !react && tag.includes('-') ? a.name : native ? jsxName(a.name) : camel(a.name);
+    // A custom property keeps its name, quoted: React sets it with setProperty.
+    if (react && a.name === 'style') return ` style={{ ${String(a.value).split('; ').map(rule => rule.replace(/^([\w-]+): (.*)$/, (_, p: string, v: string) => `${p.startsWith('--') ? `'${p}'` : camel(p)}: ${quoteJs(v).replaceAll('"', "'")}`)).join(', ')} }}`;
     if (a.ref) return ` ${name}={${a.ref}}`;
     if (a.value === true) return ` ${name}`;
     // A string attribute takes no escapes, and Svelte reads braces in it: such a value is an expression.
@@ -667,10 +784,15 @@ const jsxAttrs = (attrs: Attr[], react = false): string =>
  * slot: spread, it reaches the element as an attribute. Only a slot the element
  * does not declare is written so; a declared one is a snippet (`region`).
  */
-const svelteAttrs = (attrs: Attr[]): string => {
+const svelteAttrs = (attrs: Attr[], native = false): string => {
   const slot = attrs.find(a => a.name === 'slot');
-  return `${slot ? ` {...{ slot: ${quoteJs(String(slot.value)).replaceAll('"', "'")} }}` : ''}${jsxAttrs(attrs.filter(a => a !== slot))}`;
+  const rest = native ? svelteNativeAttrs(attrs.filter(a => a !== slot)) : jsxAttrs(attrs.filter(a => a !== slot));
+  return `${slot ? ` {...{ slot: ${quoteJs(String(slot.value)).replaceAll('"', "'")} }}` : ''}${rest}`;
 };
+
+/** Svelte native-element attributes: names verbatim (svg's `aria-label`), values as JSX quotes them. */
+const svelteNativeAttrs = (attrs: Attr[]): string =>
+  attrs.map(a => (a.value === true ? ` ${a.name}` : typeof a.value === 'number' || /["\\{}]/.test(a.value) ? ` ${a.name}={${typeof a.value === 'number' ? a.value : quoteJs(a.value)}}` : ` ${a.name}=${quoteJs(a.value)}`)).join('');
 
 /** Vue props: kebab-case attributes, numbers bound. */
 const vueAttrs = (attrs: Attr[]): string =>
@@ -694,6 +816,41 @@ const element = (name: string, attributes: string, body: string): string =>
 /** A slotted child's body: its text, or its own children (a menu's items) each on a line. */
 const slottedBody = (child: Slotted, item: (nested: NestedChild) => string): string =>
   child.children.length ? `${child.children.map(nested => `\n  ${item(nested).replaceAll('\n', '\n  ')}`).join('')}\n` : escapeText(child.text);
+
+/** A native tree's body: each node written by its writer, one indent deeper — the writer recurses. */
+const nativeBody = (children: NestedChild[], node: (nested: NestedChild) => string): string =>
+  `${children.map(child => `\n  ${node(child).replaceAll('\n', '\n  ')}`).join('')}\n`;
+
+/** Native elements HTML closes by themselves: their tree node prints self-closed, never `</img>`. */
+const voidTag = (element: string): boolean => ['img', 'input', 'br', 'hr', 'source', 'wbr'].includes(element);
+
+/** A nested node in the HTML tab: an mtrl element with its text, or a native tree recursing. */
+const htmlNode = (nested: NestedChild): string => nested.native
+  ? (nested.children?.length || nested.text || !voidTag(nested.element)
+    ? `<${nested.element}${htmlAttrs(nested.attrs)}>${nested.children?.length ? nativeBody(nested.children, htmlNode) : escapeText(nested.text)}</${nested.element}>`
+    : `<${nested.element}${htmlAttrs(nested.attrs)} />`)
+  : `<m-${nested.element}${htmlAttrs(nested.attrs)}>${escapeText(nested.text)}</m-${nested.element}>`;
+
+/** A nested node in React or Solid: an mtrl component, or a native tree recursing. */
+const jsxNode = (nested: NestedChild, react: boolean): string => element(
+  nested.native ? nested.element : pascal(nested.element),
+  jsxAttrs(nested.attrs, react, nested.native, nested.element),
+  nested.native && nested.children?.length ? nativeBody(nested.children, child => jsxNode(child, react)) : escapeText(nested.text),
+);
+
+/** A nested node in Vue: an mtrl component, or a native tree recursing. */
+const vueNode = (nested: NestedChild): string => element(
+  nested.native ? nested.element : `M${pascal(nested.element)}`,
+  vueAttrs(nested.attrs),
+  nested.native && nested.children?.length ? nativeBody(nested.children, vueNode) : escapeText(nested.text),
+);
+
+/** A nested node in Svelte: an mtrl component, or a native tree recursing with verbatim attribute names. */
+const svelteNode = (nested: NestedChild): string => element(
+  nested.native ? nested.element : pascal(nested.element),
+  svelteAttrs(nested.attrs, nested.native),
+  nested.native && nested.children?.length ? nativeBody(nested.children, svelteNode) : escapeText(nested.text),
+);
 
 /**
  * The element's content, as each framework writes it: the declaration children,
@@ -759,6 +916,9 @@ function content(p: Plan, markup: Markup, indent: string, closing: string): stri
 }
 
 /** The framework components a plan renders, host first: `Tabs`, `Tab`, `IconButton`. */
+/** The module a framework's wrappers come from: the package's, or an opt-in element's own entry. */
+const wrappers = (meta: ElementMeta, framework: 'react' | 'solid' | 'vue' | 'svelte'): string =>
+  `${meta.library ?? 'material'}/${framework}${meta.entry ? `/${meta.entry}` : ''}`;
 const componentNames = (meta: ElementMeta, p: Plan, name: (element: string) => string): string[] =>
   [...new Set([meta.name, ...(meta.children && p.children.length ? [meta.children.name] : []),
     ...p.slotted.filter(s => !s.native).flatMap(s => [s.element, ...s.children.map(nested => nested.element)]), ...(p.trigger && !p.trigger.native ? [p.trigger.element] : [])].map(name))];
@@ -768,7 +928,7 @@ const componentNames = (meta: ElementMeta, p: Plan, name: (element: string) => s
  * (styles, theme, registering the elements: the framework guides have it) and adds
  * its handlers and actions.
  */
-export type CodeContext = { theme: string; mode: string; example?: undefined } | { theme?: undefined; mode?: undefined; example: ExampleParts };
+export type CodeContext = { theme: string; mode: string; contrast?: string; example?: undefined } | { theme?: undefined; mode?: undefined; example: ExampleParts };
 
 /**
  * The base stylesheet is all a generated tab imports: the framework adapters (React,
@@ -796,15 +956,28 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const childName = meta.children ? `m-${meta.children.name}` : '';
   const body = content(p, {
     child: { tag: childName, attrs: htmlAttrs, html: true },
-    slotted: child => (child.native ? (child.text ? `<${child.element}${htmlAttrs(child.attrs)}>${escapeText(child.text)}</${child.element}>` : `<${child.element}${htmlAttrs(child.attrs)}>`)
-      : `<m-${child.element}${htmlAttrs(child.attrs)}>${slottedBody(child, nested => `<m-${nested.element}${htmlAttrs(nested.attrs)}>${escapeText(nested.text)}</m-${nested.element}>`)}</m-${child.element}>`),
+    slotted: child => (child.native
+      ? (child.children.length
+        ? `<${child.element}${htmlAttrs(child.attrs)}>${nativeBody(child.children, htmlNode)}</${child.element}>`
+        : child.text ? `<${child.element}${htmlAttrs(child.attrs)}>${escapeText(child.text)}</${child.element}>` : `<${child.element}${htmlAttrs(child.attrs)}>`)
+      : `<m-${child.element}${htmlAttrs(child.attrs)}>${slottedBody(child, htmlNode)}</m-${child.element}>`),
   }, '  ', '');
   const variable = hostVariable(meta);
   const event = logEvent(meta);
+  // A repeated selector (several suggestions, none with its own value) would set every
+  // icon on the first match. Those children are addressed in order instead.
+  const iconChildren = everyChild(p.children);
+  const iconBase = (child: Child) => {
+    const value = child.attrs.find(v => v.name === 'value')?.value;
+    return `${childName}${value === undefined ? '' : `[value="${String(value)}"]`}`;
+  };
+  const iconBases = iconChildren.map(iconBase);
+  const iconTallies = new Map<string, number>();
+  for (const base of iconBases) iconTallies.set(base, (iconTallies.get(base) ?? 0) + 1);
   const iconAttrs = p.attrs.filter(a => a.ref).map(a => `  ${variable}.setAttribute('${a.name}', ${a.ref});\n`).join('') +
-    everyChild(p.children).flatMap(c => c.attrs.filter(a => a.ref).map(a => {
-      const value = c.attrs.find(v => v.name === 'value')?.value;
-      const selector = `${childName}${value === undefined ? '' : `[value="${String(value)}"]`}`;
+    iconChildren.flatMap((c, index) => c.attrs.filter(a => a.ref).map(a => {
+      const base = iconBases[index]!;
+      const selector = (iconTallies.get(base) ?? 0) > 1 ? `${childName}:nth-of-type(${index + 1})` : base;
       return `  ${variable}.querySelector('${selector}').setAttribute('${a.name}', ${a.ref});\n`;
     })).join('') +
     p.slotted.flatMap(c => c.attrs.filter(a => a.ref).map(a => `  ${variable}.querySelector('${slottedSelector(c)}').setAttribute('${a.name}', ${a.ref});\n`)).join('');
@@ -845,10 +1018,16 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
     const functions = actions.map(action => `\n  function ${action.name}() {\n${action.steps.map(step => `    ${step.html}\n`).join('')}  }\n`).join('');
     const hosted = iconAttrs + props + opening + closing + startOpen + calls + listeners + functions;
     const script = triggerIcons + (hosted ? hostLine + hosted : '');
-    return `${markup}${script ? `\n<script type="module">\n${script}</script>\n` : ''}`;
+    return `${markup}${script ? `\n<script type="module">\n${icons ? `${icons}\n` : ''}${script}</script>\n` : ''}`;
   }
-  return `<script type="module">\n  ${styleImports(context).trim().replaceAll('\n', '\n  ')}\n  import 'material/elements/css';\n  import { defineAll } from 'material/elements';\n${icons ? `\n${icons}` : ''}\n` +
-    (early ? `${hostLine}${iconAttrs}\n` : '') + `  defineAll();\n` +
+  const define = `define${pascal(meta.name)}`;
+  const imports = meta.library
+    ? `import 'material-addons/elements/css/${meta.name}';\n  import { ${define} } from 'material-addons/elements/${meta.name}';`
+    : meta.entry
+      ? `import 'material/elements/css/ripple';\n  import 'material/elements/css/${meta.entry}';\n  import { ${define} } from 'material/components/${meta.entry}/element';`
+      : "import 'material/elements/css';\n  import { defineAll } from 'material/elements';";
+  return `<script type="module">\n  ${styleImports(context).trim().replaceAll('\n', '\n  ')}\n  ${imports}\n${icons ? `\n${icons}` : ''}\n` +
+    (early ? `${hostLine}${iconAttrs}\n` : '') + `  ${meta.library || meta.entry ? define : 'defineAll'}();\n` +
     `  document.documentElement.dataset.theme = '${context.theme}';\n  document.documentElement.dataset.themeMode = '${context.mode}';\n` +
     (triggerIcons ? `\n${triggerIcons}` : '') +
     host + (early ? '' : iconAttrs) + props + opening + closing + startOpen + calls +
@@ -961,7 +1140,7 @@ function reactOrSolid(meta: ElementMeta, p: Plan, context: CodeContext, solid: b
   const hook = solid ? 'createSignal' : 'useState';
   const syntax = reactOpen(solid);
   const stateful = p.model || p.open !== undefined || p.example?.states.length;
-  const imports = `${stateful ? `import { ${hook} } from '${solid ? 'solid-js' : 'react'}';\n` : ''}import { ${componentNames(meta, p, pascal).join(', ')} } from 'material/${lib}';\n${appImport(p)}${styleImports(context)}`;
+  const imports = `${stateful ? `import { ${hook} } from '${solid ? 'solid-js' : 'react'}';\n` : ''}import { ${componentNames(meta, p, pascal).join(', ')} } from '${wrappers(meta, lib)}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}`;
   // The model's event sets it; an example's handlers on that event run beside.
   const events = new Map<string, { payload: boolean; calls: string[] }>();
   const on = (name: string, payload: boolean, call: string) => {
@@ -977,13 +1156,13 @@ function reactOrSolid(meta: ElementMeta, p: Plan, context: CodeContext, solid: b
   const depth = p.trigger ? '  ' : '';
   const body = content(p, {
     child: { tag: Child, attrs: attrs => jsxAttrs(attrs) },
-    slotted: child => element(child.native ? child.element : pascal(child.element), `${jsxAttrs(child.attrs, !solid)}${child.closes ? clickOpens(meta, p, syntax, false) : ''}`,
-      slottedBody(child, nested => element(pascal(nested.element), jsxAttrs(nested.attrs, !solid), escapeText(nested.text)))),
+    slotted: child => element(child.native ? child.element : pascal(child.element), `${jsxAttrs(child.attrs, !solid, child.native)}${child.closes ? clickOpens(meta, p, syntax, false) : ''}`,
+      slottedBody(child, nested => jsxNode(nested, !solid))),
     text: name => `{${reads(name)}}`,
   }, `      ${depth}`, `    ${depth}`);
   const host = element(Name, `${modelProps}${openProps(meta, p, syntax)}${jsxAttrs(bindState(p.attrs, reads), !solid)}${jsxProps(bindState(p.props, reads))}`, body);
   const trigger = p.trigger
-    ? element(p.trigger.native ? p.trigger.element : pascal(p.trigger.element), `${jsxAttrs(p.trigger.attrs, !solid)}${clickOpens(meta, p, syntax, true)}`, triggerBody(meta, p, `{${read}}`)) : '';
+    ? element(p.trigger.native ? p.trigger.element : pascal(p.trigger.element), `${jsxAttrs(p.trigger.attrs, !solid, p.trigger.native)}${clickOpens(meta, p, syntax, true)}`, triggerBody(meta, p, `{${read}}`)) : '';
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `set${pascal(step.state)}(${jsValue(step.value)})`), '  ', true)).join('');
   return `${imports}\n${constants ? `${constants}\n` : ''}${omittedNote(p, t => `// ${t}`)}${callsNote(meta, p, t => `// ${t}`)}export function Example() {\n` +
     (p.model ? `  const [${state}, ${setter}] = ${hook}(${literal(p.model.value)});\n` : '') +
@@ -1000,7 +1179,7 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const body = content(p, {
     child: { tag: Child, attrs: vueAttrs },
     slotted: child => element(child.native ? child.element : `M${pascal(child.element)}`, `${vueAttrs(child.attrs)}${child.closes ? clickOpens(meta, p, vueOpen, false) : ''}`,
-      slottedBody(child, nested => element(`M${pascal(nested.element)}`, vueAttrs(nested.attrs), escapeText(nested.text)))),
+      slottedBody(child, vueNode)),
     text: name => `{{ ${name} }}`,
     region: { slots: meta.slots ?? [], wrap: (slot, lines) => block(`<template #${slot}>`, lines, '</template>') },
   }, '    ', '  ');
@@ -1011,7 +1190,7 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
     ? `  ${element(p.trigger.native ? p.trigger.element : `M${pascal(p.trigger.element)}`, `${vueAttrs(p.trigger.attrs)}${clickOpens(meta, p, vueOpen, true)}`, triggerBody(meta, p, `{{ ${p.model?.name} }}`))}\n` : '';
   const state = p.model || p.open !== undefined || p.example?.states.length;
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state}.value = ${jsValue(step.value)}`), '', false)).join('');
-  return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from 'material/vue';\n${appImport(p)}${styleImports(context)}` +
+  return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from '${wrappers(meta, 'vue')}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}` +
     (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
     (p.model ? `const ${p.model.name} = ref(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `const ${state.name} = ref(${state.value});\n`).join('') +
@@ -1021,12 +1200,13 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
 }
 
 function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
-  const Child = meta.children ? pascal(meta.children.name) : '';
+  // An opt-in entry exports its one component by default, and its children stay declarations (`<m-segment>`).
+  const Child = meta.children ? (meta.entry ? `m-${meta.children.name}` : pascal(meta.children.name)) : '';
   const constants = hoist(meta, p, '  ');
   const body = content(p, {
     child: { tag: Child, attrs: attrs => jsxAttrs(attrs) },
-    slotted: child => element(child.native ? child.element : pascal(child.element), `${svelteAttrs(child.attrs)}${child.closes ? clickOpens(meta, p, svelteOpen, false) : ''}`,
-      slottedBody(child, nested => element(pascal(nested.element), svelteAttrs(nested.attrs), escapeText(nested.text)))),
+    slotted: child => element(child.native ? child.element : pascal(child.element), `${svelteAttrs(child.attrs, child.native)}${child.closes ? clickOpens(meta, p, svelteOpen, false) : ''}`,
+      slottedBody(child, svelteNode)),
     text: name => `{${name}}`,
     // A dashed slot is a camelCase snippet (`header-action` → `headerAction`), but the
     // wrapper's runtime wraps a snippet's content in a span that takes the slot: a
@@ -1046,7 +1226,8 @@ function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const state = p.model || p.open !== undefined || p.example?.states.length;
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state} = ${jsValue(step.value)}`), '  ', false)).join('');
   const styles = styleImports(context);
-  return `<script lang="ts">\n  import { ${componentNames(meta, p, pascal).join(', ')} } from 'material/svelte';\n${appImport(p, '  ')}${styles ? `  ${styles.trim().replaceAll('\n', '\n  ')}\n` : ''}` +
+  const defined = embeddedSetup(p);
+  return `<script lang="ts">\n  ${meta.entry ? `import ${pascal(meta.name)} from '${wrappers(meta, 'svelte')}';` : `import { ${componentNames(meta, p, pascal).join(', ')} } from '${wrappers(meta, 'svelte')}';`}\n${appImport(p, '  ')}${styles ? `  ${styles.trim().replaceAll('\n', '\n  ')}\n` : ''}${defined ? `  ${defined.trim().replaceAll('\n', '\n  ')}\n` : ''}` +
     (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
     (p.model ? `  let ${p.model.name} = $state(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `  let ${state.name} = $state(${state.value});\n`).join('') +
@@ -1056,7 +1237,8 @@ function svelte(meta: ElementMeta, p: Plan, context: CodeContext): string {
 }
 
 /** The component's code in a framework other than vanilla. */
-export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+function unthemedFrameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+  if (meta.name === 'stepper' && !context.example) return stepperDemoCode(framework, config as StepperConfig, context);
   const p = plan(meta, config);
   if (context.example) {
     p.example = bindExample(meta, p, config, context.example);
@@ -1071,4 +1253,9 @@ export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: El
     case 'vue': return vue(meta, p, context);
     case 'svelte': return svelte(meta, p, context);
   }
+}
+
+export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+  const code = unthemedFrameworkCode(framework, meta, config, context);
+  return context.example ? code : codeWithTheme(framework, code, context);
 }

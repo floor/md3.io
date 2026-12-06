@@ -1,20 +1,21 @@
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, test } from 'bun:test';
+import { LEGACY_THEME_COLORS } from '../src/shared/theme-choice';
 import { themes } from '../src/shared/button';
 import * as themeState from '../src/shared/theme-state';
 import { cornerRadius, defaultState, downloadName, normalize, parse, serialize, toCss, toTokens, type ThemeBase } from '../src/shared/theme-state';
 import { themeBase } from '../src/server/tokens';
 
 // A small base keeps the expectations readable; the last test runs against mtrl's own.
-const base: ThemeBase = { themes: ['baseline', 'ocean'], shape: { none: 0, small: 8, medium: 12, 'extra-large': 28, full: 9999, pill: 100 } };
+const base: ThemeBase = { themes: ['baseline', 'blue-baseline'], shape: { none: 0, small: 8, medium: 12, 'extra-large': 28, full: 9999, pill: 100 } };
 // Every theme the linked mtrl ships (what a download writes over), and every name it refuses.
 const shippedThemes = readdirSync(resolve(import.meta.dir, '../node_modules/material/dist/themes')).filter(file => file.endsWith('.css') && !file.endsWith('-contrast.css')).map(file => file.slice(0, -4));
-const refusedThemes: string[] = [...themes];
+const refusedThemes: string[] = [...themes, ...Object.keys(LEGACY_THEME_COLORS)];
 
 describe('theme state', () => {
   test('round trip: serialize then parse gives the same state', () => {
-    const state = normalize({ v: 1, base: 'ocean', mode: 'dark', shape: { corners: { small: 3, medium: 20 } } }, base);
+    const state = normalize({ v: 1, base: 'blue-baseline', mode: 'dark', shape: { corners: { small: 3, medium: 20 } } }, base);
     const text = serialize(state);
     expect(text).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(parse(text, base)).toEqual(state);
@@ -30,7 +31,7 @@ describe('theme state', () => {
   });
   test('an old link with the global roundness still opens, without it', () => {
     const old = serialize({ v: 1, base: 'ocean', mode: 'light', shape: { roundness: 150, corners: { small: 3 } } } as never);
-    expect(parse(old, base)).toEqual({ v: 1, base: 'ocean', mode: 'light', shape: { corners: { small: 3 } } });
+    expect(parse(old, base)).toEqual({ v: 1, base: 'blue-baseline', mode: 'light', shape: { corners: { small: 3 } } });
     expect(parse(serialize({ v: 1, base: 'baseline', mode: 'dark', shape: { roundness: 200 } } as never), base)).toEqual({ v: 1, base: 'baseline', mode: 'dark' });
   });
   test('toTokens gives only what differs from the base theme', () => {
@@ -42,10 +43,10 @@ describe('theme state', () => {
     expect([cornerRadius(shape, base, 'none'), cornerRadius(shape, base, 'full'), cornerRadius(shape, base, 'pill')]).toEqual([0, 9999, 100]);
   });
   test('the CSS loads the base theme and overrides by section', () => {
-    const css = toCss(normalize({ base: 'ocean', mode: 'dark', shape: { corners: { small: 4 } } }, base), base);
+    const css = toCss(normalize({ base: 'blue-baseline', mode: 'dark', shape: { corners: { small: 4 } } }, base), base);
     expect(css).toContain("import 'material/styles/base';");
-    expect(css).toContain("import 'material/themes/ocean';");
-    expect(css).toContain('<html data-theme="ocean" data-theme-mode="dark">');
+    expect(css).toContain("createSchemeByName('#0061a4', { variant: 'tonal-spot', mode: 'dark', contrast: 0 })");
+    expect(css).toContain('<html data-theme="blue-baseline" data-theme-mode="dark" data-theme-contrast="standard">');
     expect(css).toContain('  /* Shape */\n  --mtrl-sys-shape-corner-small: 4px;');
     expect(toCss(defaultState(), base)).not.toContain('material/themes/');
   });

@@ -1,14 +1,15 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-12-03
 status: published
 ---
 
-# Time picker
+# Time pickers
 
-A time picker asks for a time of day, on a clock dial or by typing it, in a modal dialog: a
-meeting, an alarm, a delivery window. It renders no field of its own; the app opens it from
-its own button or field, and shows the time where it likes. See the
+A time picker asks for a time of day, on scroll fields, on a clock dial or by typing it: a
+meeting, an alarm, a delivery window. It opens in a modal dialog, or sits in the page with
+`inline`. It renders no field of its own; the app opens it from its own button or field, and
+shows the time where it likes. See the
 [M3 time picker guidelines](https://m3.material.io/components/time-pickers/overview).
 
 ## Usage
@@ -25,6 +26,20 @@ timepicker:
 ```
 
 ## Examples
+
+### Scroll and inline
+
+`type: 'scroll'` shows scroll fields that snap to a value, the M3 Expressive picker.
+`inline: true` puts the picker in the page instead of a dialog: there is no Cancel and OK, and
+each choice commits, with `input` then `change`. An inline picker has no dial: `'dial'` shows
+the scroll fields, and its toggle switches between them and keyboard entry.
+
+```example
+timepicker:
+  type: scroll
+  inline: true
+  value: '07:00'
+```
 
 ### Seconds
 
@@ -57,7 +72,7 @@ timepicker:
 
 `format: '24h'` shows a dial with two rings, 00–11 outside and 12–23 inside, and no AM/PM; the
 value is 24-hour either way. `type: 'input'` starts on keyboard entry; the toggle in the
-dialog switches between the two. `orientation: 'horizontal'` puts the dial beside the time.
+picker switches back to the dial or the scroll fields. `orientation: 'horizontal'` puts the dial beside the time.
 The factory takes these as the `TIME_FORMAT`, `TIME_PICKER_TYPE` and
 `TIME_PICKER_ORIENTATION` enums from `material/components/timepicker`; the web component takes
 the strings. With `name`, the time is submitted with the form the picker's element is in.
@@ -72,18 +87,20 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `value` | `string` | the current time | Initial time, 24-hour `HH:MM` or `HH:MM:SS` |
-| `type` | `TIME_PICKER_TYPE` (`'dial' \| 'input'`) | `'dial'` | Clock dial or keyboard entry. People can switch with the toggle in the dialog |
+| `type` | `TIME_PICKER_TYPE` (`'dial' \| 'input' \| 'scroll'`) | `'dial'` | Clock dial, keyboard entry or scroll fields. People switch to keyboard entry and back with the toggle |
+| `inline` | `boolean` | `false` | In the page instead of a dialog: no Cancel and OK, and each choice commits. An inline `'dial'` shows the scroll fields. `inline` on the web component. From 3.17 |
 | `format` | `TIME_FORMAT` (`'12h' \| '24h'`) | `'12h'` | How the time is shown. The value is 24-hour either way |
 | `orientation` | `TIME_PICKER_ORIENTATION` (`'vertical' \| 'horizontal'`) | `'vertical'` | The dialog's layout; horizontal puts the dial beside the time |
 | `title` | `string` | — | The dialog's heading, and its accessible name |
 | `showSeconds` | `boolean` | `false` | Adds seconds to the time and the value |
 | `minTime` / `maxTime` | `string` | — | The earliest and latest selectable times, 24-hour `HH:MM` or `HH:MM:SS` |
 | `minuteStep` / `secondStep` | `number` | `1` | The minute and second steps |
+| `dialSpring` | `'fast-spatial' \| 'default-spatial'` | `'fast-spatial'` | The spring the dial moves with; `default-spatial` as in 3.16. `dial-spring` on the web component. From 3.17 |
 | `name` | `string` | — | Submits the value with a form the picker's element is in |
 | `open` | `boolean` | `false` | Whether the dialog opens as soon as it is created |
 | `disabled` | `boolean` | `false` | A disabled picker does not open |
 | `cancelText` / `confirmText` | `string` | `'Cancel'` / `'OK'` | The action buttons |
-| `clockIcon` / `keyboardIcon` | `string` | built-in | SVG for the mode toggle |
+| `clockIcon` / `keyboardIcon` / `scrollIcon` | `string` | built-in | SVG for the mode toggle |
 | `container` | `string \| HTMLElement` | the component's element | Where the dialog is appended. By default it stays in `picker.element`; `open()` puts that element in the page if you never did |
 | `class` | `string` | — | Extra classes on the component's element |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
@@ -97,14 +114,14 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | Member | Returns | Description |
 |--------|---------|-------------|
 | `element` | `HTMLElement` | The component's element; holds the form value when `name` is set |
-| `dialogElement` | `HTMLElement` | The native `<dialog>`. `modalElement` is the same element |
-| `isOpen()` | `boolean` | Whether the dialog is open |
+| `dialogElement` | `HTMLElement` | The native `<dialog>`, or the inline picker's surface. `modalElement` is the same element |
+| `isOpen()` | `boolean` | Whether the dialog is open; always `true` inline |
 | `open()` / `close()` / `toggle()` | `TimePickerComponent` | Shows or hides the dialog |
 | `getValue()` | `string` | The committed time, 24-hour `HH:MM` (or `HH:MM:SS`) |
 | `setValue(time)` | `TimePickerComponent` | Sets the time from a 24-hour string; an invalid one is logged and ignored. Not held to `minTime` and `maxTime` |
 | `getTimeObject()` | `TimeValue` | The committed time as `{ hours, minutes, seconds, period }`, `hours` 0–23 |
 | `enable()` / `disable()` / `isDisabled()` | `TimePickerComponent` / `boolean` | Disabled state; `disable()` cancels an open picker |
-| `setType(type)` / `getType()` | `TimePickerComponent` / `TIME_PICKER_TYPE` | Dial or keyboard entry |
+| `setType(type)` / `getType()` | `TimePickerComponent` / `TIME_PICKER_TYPE` | Dial, keyboard entry or scroll fields |
 | `setFormat(format)` / `getFormat()` | `TimePickerComponent` / `TIME_FORMAT` | 12- or 24-hour display |
 | `setOrientation(o)` / `getOrientation()` | `TimePickerComponent` / `TIME_PICKER_ORIENTATION` | The layout |
 | `setTitle(title)` / `getTitle()` | `TimePickerComponent` / `string` | The heading |
@@ -128,25 +145,35 @@ the same `{ value }`; its value is `''` until a time is set or confirmed, and th
 
 ## Accessibility
 
-- A native modal `<dialog>`, named by its `title`: the page behind is inert, focus moves in
-  when it opens and returns to the opener when it closes, and `Escape` or the scrim cancels.
-- The dial is a listbox named Hour, Minute or Second, its numbers options named as times
-  ("9 o'clock", "15 minutes"). The arrows move and wrap, `Home` and `End` go to the ends,
-  `Enter` or `Space` selects; numbers outside the limits or off the step are `aria-disabled`.
-- On the dial, the hour and minute boxes are a radiogroup with one Tab stop, and so are AM and
-  PM. In keyboard entry, the fields are number inputs named Hour, Minute and Second.
-- The mode toggle is a button named "Toggle input picker" or "Toggle dial picker".
+<!-- accessibility -->
 
 ## Styling
 
-The dial is drawn in CSS from the theme's colors. Its hand, handle and the number under the
-handle move together on `--mtrl-time-picker-angle` and `--mtrl-time-picker-radius`, which
-spring the short way round; reduced motion turns the spring off.
+The dial is drawn in CSS from the theme's colors. On dial picks, initial dial setup and
+`setValue()`, its hand, handle and the number under the handle spring together on
+`--mtrl-time-picker-angle` and `--mtrl-time-picker-radius` along the shortest arc. Mid-flight
+selections retarget from the currently rendered `--mtrl-time-picker-angle`. Typing in the hour,
+minute or second field updates the dial immediately with `transition: none`. Pointer movement
+within 4px during a click keeps the spring; larger movement enters
+`.mtrl-time-picker__dial-face--dragging`. Auto-advance from hour to minute waits for the dial's
+computed `transitionDuration`.
+
+Switching hour, minute or second faces adds `.mtrl-time-picker__dial-face--swap`. The outgoing
+`.mtrl-time-picker__dial-numbers` is cloned as an inert
+`.mtrl-time-picker__dial-numbers--leaving` layer. Both rings scale with `spring-fast-spatial`
+and fade with `spring-fast-effects`: advancing to minutes or seconds scales outgoing digits
+`1 → 1.2` and incoming digits `0.8 → 1`, using `--mtrl-time-picker-digits-out` and
+`--mtrl-time-picker-digits-in`. Returning to hours (`[aria-label="Hour"]`) reverses the direction:
+outgoing `1 → 0.8`, incoming `1.2 → 1`.
+
+Under `prefers-reduced-motion: reduce`, the dialog appear animation, hand spring and digit-ring
+swap are disabled, and no `--leaving` clone is created.
 
 ```css
 .mtrl-time-picker { }                              /* the component's element */
 .mtrl-time-picker__dialog { }                      /* the native dialog */
-.mtrl-time-picker__dialog--dial, .mtrl-time-picker__dialog--input { }
+.mtrl-time-picker--inline, .mtrl-time-picker__inline { } /* an inline picker and its surface */
+.mtrl-time-picker__dialog--dial, .mtrl-time-picker__dialog--input, .mtrl-time-picker__dialog--scroll { }
 .mtrl-time-picker__dialog--vertical, .mtrl-time-picker__dialog--horizontal { }
 .mtrl-time-picker__dialog--12h, .mtrl-time-picker__dialog--24h { }
 .mtrl-time-picker__title, .mtrl-time-picker__content { }
@@ -155,8 +182,22 @@ spring the short way round; reduced motion turns the spring off.
 .mtrl-time-picker__separator, .mtrl-time-picker__input-label { }
 .mtrl-time-picker__period, .mtrl-time-picker__period-am, .mtrl-time-picker__period-pm, .mtrl-time-picker__period--selected { }
 .mtrl-time-picker__dial, .mtrl-time-picker__dial-face, .mtrl-time-picker__dial-number { }
+.mtrl-time-picker__dial-face--dragging, .mtrl-time-picker__dial-face--swap { }
+.mtrl-time-picker__dial-numbers, .mtrl-time-picker__dial-numbers--selected,
+.mtrl-time-picker__dial-numbers--leaving { }
 .mtrl-time-picker__dial-track, .mtrl-time-picker__dial-centre, .mtrl-time-picker__dial-handle { }
 .mtrl-time-picker__actions, .mtrl-time-picker__toggle-type, .mtrl-time-picker__cancel, .mtrl-time-picker__confirm { }
+
+.mtrl-time-picker__dial-face {
+  --mtrl-time-picker-angle: 90deg;       /* hand angle; selections update this */
+  --mtrl-time-picker-radius: 101px;      /* hand radius; 69px on the inner ring */
+  --mtrl-time-picker-digits-in: 0.8;     /* incoming scale, ending at 1 */
+  --mtrl-time-picker-digits-out: 1.2;    /* outgoing scale, starting at 1 */
+}
+.mtrl-time-picker__dial-face--swap[aria-label="Hour"] {
+  --mtrl-time-picker-digits-in: 1.2;
+  --mtrl-time-picker-digits-out: 0.8;
+}
 ```
 
 ## Measurements
@@ -176,4 +217,4 @@ From the M3 time picker specs and their tokens:
 | AM/PM | 52 × 80dp beside the time (52 × 72 in keyboard entry, 216 × 38 in the horizontal layout), 12dp away; a 1dp `outline` with a divider; selected `tertiary-container` and `on-tertiary-container`, unselected transparent and `on-surface-variant` |
 | Disabled | Dial numbers and AM/PM at 38% |
 | Focus | A 3dp `secondary` ring |
-| Motion | The dial springs to each value; the dialog fades in |
+| Motion | Hand springs along the shortest arc on dial picks, initial setup and `setValue()`, retargeting from the rendered angle; field edits update immediately. Face changes scale and fade digit rings directionally. The dialog fades in; reduced motion disables all three |

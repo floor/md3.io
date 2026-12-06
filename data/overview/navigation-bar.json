@@ -1,0 +1,336 @@
+{
+  "component": "navigation-bar",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 400,
+      "homeBar": false
+    },
+    "name": "recipe app's bar",
+    "content": {
+      "template": "places",
+      "frame": "bar",
+      "ariaLabel": "Recipes",
+      "items": [
+        {
+          "id": "recipes",
+          "label": "Recipes",
+          "icon": "restaurant",
+          "active": true
+        },
+        {
+          "id": "saved",
+          "label": "Saved",
+          "icon": "bookmark"
+        },
+        {
+          "id": "shopping",
+          "label": "Shopping",
+          "icon": "shoppingCart",
+          "badge": "4",
+          "badgeLabel": "4 to buy"
+        }
+      ],
+      "lists": {
+        "recipes": [
+          [
+            "Raspberry jam",
+            "Four jars",
+            "40 min"
+          ],
+          [
+            "Lemon pasta",
+            "Two people",
+            "20 min"
+          ],
+          [
+            "Lentil soup",
+            "Six bowls",
+            "50 min"
+          ],
+          [
+            "Flat bread",
+            "Eight pieces",
+            "90 min"
+          ]
+        ],
+        "saved": [
+          [
+            "Lemon pasta",
+            "Saved on Monday",
+            "20 min"
+          ],
+          [
+            "Flat bread",
+            "Saved last week",
+            "90 min"
+          ]
+        ],
+        "shopping": [
+          [
+            "Raspberries",
+            "For the jam",
+            "1 kg"
+          ],
+          [
+            "Lemons",
+            "For the jam and the pasta",
+            "4"
+          ],
+          [
+            "Red lentils",
+            "For the soup",
+            "500 g"
+          ],
+          [
+            "Flour",
+            "For the bread",
+            "1 kg"
+          ]
+        ]
+      }
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "width": 420,
+      "height": 400,
+      "homeBar": false
+    },
+    "name": "music app's bar",
+    "content": {
+      "template": "places",
+      "frame": "bar",
+      "ariaLabel": "Music app",
+      "items": [
+        {
+          "id": "home",
+          "label": "Home",
+          "icon": "home",
+          "activeIcon": "homeFilled",
+          "active": true
+        },
+        {
+          "id": "music",
+          "label": "Music",
+          "icon": "libraryMusic"
+        },
+        {
+          "id": "podcasts",
+          "label": "Podcasts",
+          "icon": "podcasts"
+        }
+      ],
+      "lists": {
+        "home": [
+          [
+            "Morning mix",
+            "Made for you",
+            "25 songs"
+          ],
+          [
+            "Focus",
+            "Instrumental, calm",
+            "40 songs"
+          ],
+          [
+            "Road trip",
+            "Your playlist",
+            "58 songs"
+          ],
+          [
+            "Late night",
+            "Slow and low",
+            "31 songs"
+          ]
+        ],
+        "music": [
+          [
+            "Honeydew",
+            "Waterhouse",
+            "3:25"
+          ],
+          [
+            "Paper boats",
+            "The Lindens",
+            "3:58"
+          ],
+          [
+            "Slow river",
+            "Ada Vale",
+            "5:01"
+          ],
+          [
+            "Small hours",
+            "Waterhouse",
+            "3:39"
+          ]
+        ],
+        "podcasts": [
+          [
+            "How cities grow",
+            "Urban Notes, episode 42",
+            "38 min"
+          ],
+          [
+            "Night sky in winter",
+            "Look Up, episode 9",
+            "27 min"
+          ],
+          [
+            "Small engines",
+            "Workshop, episode 71",
+            "33 min"
+          ]
+        ]
+      }
+    }
+  },
+  "groups": [
+    {
+      "key": "item-layout",
+      "title": "Item layout",
+      "text": "The icon above the label, or beside it.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "vertical",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "itemLayout": "vertical",
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        },
+        {
+          "label": "horizontal",
+          "content": {
+            "template": "in-screen",
+            "screen": "wider",
+            "itemLayout": "horizontal",
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "badges",
+      "title": "Badges",
+      "text": "A destination can carry a badge, a count or a dot.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Without badges",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        },
+        {
+          "label": "on",
+          "name": "With badges",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "ariaLabel": "Mail",
+            "items": [
+              {
+                "id": "inbox",
+                "label": "Inbox",
+                "icon": "inbox",
+                "activeIcon": "inboxFill",
+                "active": true,
+                "badge": "8",
+                "badgeLabel": "8 new"
+              },
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "heart",
+                "activeIcon": "heartFill",
+                "badge": true,
+                "badgeLabel": "New"
+              },
+              {
+                "id": "sent",
+                "label": "Sent",
+                "icon": "send"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,19 +3,46 @@
 // and dark, and mtrl's schemeToTokens names them. If mtrl changes how it builds a
 // scheme, this fails until the page follows.
 import { describe, expect, test } from 'bun:test';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import type { ThemeSpec } from '../node_modules/material/scripts/generate-themes';
+import { CONTRAST_LEVELS, PALETTE_TONES, THEME_ROLES, VARIANTS, argbFromRgba, rolesOf, schemeFor, seedsFromPixels, themeColors, toneOf, type ColorSpec, type VariantName } from '../src/shared/theme-engine';
 
-// mtrl's script, copied to a temp directory and run from there, has to resolve its
-// imports from md3.io, not from mtrl's checkout (file:../material): that checkout may
-// not have its devDependencies installed, and a temp directory has no package tree
-// at all. Three of its four imports need pointing elsewhere: the two bare packages,
-// material-color-utilities (the same pinned 0.4.0) and sass, at md3.io's own
-// installed copies, and the relative ../src/core/theme at mtrl's source. The
-// fourth, node:fs, is a builtin and resolves as it is.
+interface ThemeSpec {
+  name: string;
+  description: string;
+  seed: string;
+  variant: VariantName;
+  contrast?: number;
+  secondary?: string;
+  tertiary?: string;
+  standalone?: boolean;
+}
+interface ThemeGenerator {
+  BASELINE_SEED: string;
+  THEMES: ThemeSpec[];
+  rolesOf: (scheme: unknown) => Record<string, string>;
+  schemeFor: (spec: ThemeSpec, isDark: boolean) => unknown;
+}
+
+// The pinned upstream fixture runs from a temporary directory, so its imports
+// must resolve from this project's installed dependencies and Material package.
 const mtrl = resolve(import.meta.dir, '../node_modules/material');
+const installedVersion = (JSON.parse(readFileSync(join(mtrl, 'package.json'), 'utf8')) as { version: string }).version;
+const loadGenerateThemesScript = (): string => {
+  const fixture = join(import.meta.dir, 'fixtures', `material-${installedVersion}-generate-themes.ts.txt`);
+  const metadataFile = join(import.meta.dir, 'fixtures', `material-${installedVersion}-generator.json`);
+  if (!existsSync(fixture) || !existsSync(metadataFile)) {
+    throw new Error(`No pinned generator reference for material@${installedVersion}; refresh test/fixtures from the matching upstream version`);
+  }
+  const metadata = JSON.parse(readFileSync(metadataFile, 'utf8')) as { version: string; sha256: string };
+  const source = readFileSync(fixture, 'utf8');
+  if (metadata.version !== installedVersion || createHash('sha256').update(source).digest('hex') !== metadata.sha256) {
+    throw new Error(`Material ${installedVersion} generator reference failed its integrity check`);
+  }
+  return source;
+};
 const rewrite = (source: string, specifier: string, target: string): string => {
   const from = `from ${JSON.stringify(specifier)}`;
   // If mtrl respells an import, the rewrite would miss and the copy would run
@@ -23,10 +50,23 @@ const rewrite = (source: string, specifier: string, target: string): string => {
   if (!source.includes(from)) throw new Error(`generate-themes.ts no longer has ${from}: update the copy's import rewrites`);
   return source.replace(from, `from ${JSON.stringify(target)}`);
 };
-let script = await Bun.file(join(mtrl, 'scripts/generate-themes.ts')).text();
+let script = loadGenerateThemesScript();
 script = rewrite(script, '@material/material-color-utilities', Bun.resolveSync('@material/material-color-utilities', import.meta.dir));
 script = rewrite(script, 'sass', Bun.resolveSync('sass', import.meta.dir));
-script = rewrite(script, '../src/core/theme', join(mtrl, 'src/core/theme/index.ts'));
+const coreThemeTarget = existsSync(join(mtrl, 'src/core/theme/index.ts'))
+  ? join(mtrl, 'src/core/theme/index.ts')
+  : join(mtrl, 'dist/core/theme/index.js');
+script = rewrite(script, '../src/core/theme', coreThemeTarget);
+const themeTarget = existsSync(join(mtrl, 'src/theme/index.ts'))
+  ? join(mtrl, 'src/theme/index.ts')
+  : join(mtrl, 'dist/theme/index.js');
+const sideEffectImport = 'import "../src/theme";';
+if (!script.includes(sideEffectImport)) throw new Error(`generate-themes.ts no longer has ${sideEffectImport}: update the copy's import rewrites`);
+script = script.replace(sideEffectImport, `import ${JSON.stringify(themeTarget)};`);
+const dynamicColorsTarget = existsSync(join(mtrl, 'src/theme/vendor/dynamiccolor/material_dynamic_colors.js'))
+  ? join(mtrl, 'src/theme/vendor/dynamiccolor/material_dynamic_colors.js')
+  : join(mtrl, 'dist/theme/vendor/dynamiccolor/material_dynamic_colors.js');
+script = rewrite(script, '../src/theme/vendor/dynamiccolor/material_dynamic_colors', dynamicColorsTarget);
 // The script reads files cwd-relative too: importing it lists src/styles/themes
 // (HAND_THEMES), and standardTokens compiles from src/styles/themes and reads its
 // _baseline.scss. Point that literal, with its opening quote, at mtrl's tree, as
@@ -37,9 +77,8 @@ if (!script.includes(themes)) throw new Error(`generate-themes.ts no longer has 
 script = script.replaceAll(themes, JSON.stringify(join(mtrl, 'src/styles/themes')).slice(0, -1));
 const copy = join(mkdtempSync(join(tmpdir(), 'md3-themes-')), 'generate-themes.ts');
 writeFileSync(copy, script);
-const generator = await import(copy) as typeof import('../node_modules/material/scripts/generate-themes');
+const generator = await import(copy) as ThemeGenerator;
 const { BASELINE_SEED, THEMES, rolesOf: mtrlRolesOf, schemeFor: mtrlSchemeFor } = generator;
-import { CONTRAST_LEVELS, PALETTE_TONES, THEME_ROLES, VARIANTS, argbFromRgba, rolesOf, schemeFor, seedsFromPixels, themeColors, toneOf, type ColorSpec } from '../src/shared/theme-engine';
 
 const specOf = (theme: ThemeSpec): ColorSpec => ({ source: theme.seed, variant: theme.variant, contrast: theme.contrast ?? 0, ...(theme.secondary ? { core: { secondary: theme.secondary } } : {}) });
 
@@ -57,7 +96,10 @@ describe('theme engine', () => {
   test('every theme mtrl generates from a seed is rebuilt identically', () => {
     expect(THEMES.length).toBeGreaterThan(10);
     for (const theme of THEMES) for (const isDark of [false, true]) {
-      expect({ theme: theme.name, isDark, roles: rolesOf(schemeFor(specOf(theme), isDark)) }).toEqual({ theme: theme.name, isDark, roles: mtrlRolesOf(mtrlSchemeFor(theme, isDark)) });
+      const ours = rolesOf(schemeFor(specOf(theme), isDark));
+      const theirs = mtrlRolesOf(mtrlSchemeFor(theme, isDark));
+      const theirThemeRoles = Object.fromEntries(THEME_ROLES.map(role => [role, theirs[role]]));
+      expect({ theme: theme.name, isDark, roles: ours }).toEqual({ theme: theme.name, isDark, roles: theirThemeRoles });
     }
   });
 

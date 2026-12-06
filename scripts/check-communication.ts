@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { components, componentSlugs } from '../src/shared/components';
+import * as panel from './panel-driver';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const output = resolve(import.meta.dir, '../analysis/browser');
@@ -18,20 +19,13 @@ try {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   const frame = page.frameLocator('#preview');
-  const choose = async (key: string, value: string) => {
-    const select = page.locator(`#configuration select[name="${key}"]`);
-    if (await select.count()) await select.selectOption(value);
-    else await page.locator(`#configuration label.choice:has(input[name="${key}"][value="${value}"])`).click();
-  };
-  const toggle = (key: string) => page.locator(`#configuration label:has(input[type="checkbox"][name="${key}"])`).click();
-  const range = async (key: string, value: string) => {
-    await page.locator(`#configuration input[name="${key}"]`).fill(value);
-  };
-  const checked = (key: string, expected: boolean) => page.waitForFunction(({ key, expected }) => document.querySelector<HTMLInputElement>(`#configuration [name="${key}"]`)?.checked === expected, { key, expected });
-  const reset = async () => {
-    await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await page.locator('#playground-status').filter({ hasText: 'Configuration reset' }).waitFor();
-  };
+  // The panel's controls, by name (scripts/panel-driver.ts). The material panel has no
+  // Reset: the Scenario select's Default is the way back.
+  const choose = (key: string, value: string) => panel.choose(page, key, value);
+  const toggle = (key: string) => panel.toggle(page, key);
+  const range = (key: string, value: string) => panel.slide(page, key, value);
+  const checked = (key: string, expected: boolean) => panel.waitForSwitch(page, key, expected);
+  const reset = () => panel.backToDefault(page);
   const canvasPainted = async () => {
     await page.waitForFunction(() => {
       const canvas = document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('canvas');
@@ -40,16 +34,16 @@ try {
   };
   for (const slug of componentSlugs.filter(slug => components[slug].group === 'Communication' && (!process.argv[2] || slug === process.argv[2]))) {
     console.log(`Checking ${slug}`);
-    await page.goto(`${server.url}components/${slug}/`);
+    await page.goto(`${server.url}components/${slug}/playground/`);
     await frame.locator('#stage > *').first().waitFor();
     if (slug === 'badge') {
       await frame.getByRole('status').filter({ hasText: '8' }).waitFor();
-      await page.locator('#configuration [name="label"]').fill('125');
+      await panel.fill(page, 'label', '125');
       await frame.getByRole('status').filter({ hasText: '99+' }).waitFor();
       await choose('variant', 'small');
       await frame.locator('.mtrl-badge--small').waitFor();
       assert(await frame.locator('.mtrl-badge').textContent() === '', 'Small badge must be a dot');
-      assert(await page.locator('#configuration [name="max"]').first().isDisabled(), 'Dot badge count controls should be inactive');
+      assert(await panel.isDisabled(page, 'max'), 'Dot badge count controls should be inactive');
       await choose('variant', 'large');
       await frame.getByRole('status').filter({ hasText: '99+' }).waitFor();
       await toggle('visible');
@@ -65,7 +59,7 @@ try {
       await frame.getByText('80%', { exact: true }).waitFor();
       await toggle('indeterminate');
       await frame.locator('[role="progressbar"]:not([aria-valuenow])').waitFor();
-      assert(await page.locator('#configuration [name="value"]').isDisabled(), 'Indeterminate value should be inactive');
+      assert(await panel.isDisabled(page, 'value'), 'Indeterminate value should be inactive');
       await toggle('disabled');
       await frame.locator('[role="progressbar"][aria-disabled="true"]').waitFor();
       await reset();
@@ -81,7 +75,7 @@ try {
       await canvasPainted();
       await reset();
     } else if (slug === 'snackbar') {
-      await page.locator('#configuration [name="message"]').fill('');
+      await panel.fill(page, 'message', '');
       await frame.getByRole('button', { name: 'Show snackbar' }).click();
       await frame.getByText('Your changes have been saved.', { exact: true }).waitFor();
       await checked('visible', true);
@@ -104,15 +98,43 @@ try {
       await frame.getByRole('button', { name: 'Undo', exact: true }).press('Escape');
       await page.locator('#playground-status').filter({ hasText: 'Snackbar closed: escape' }).waitFor();
     } else if (slug === 'tooltip') {
+      // Hover and focus show the tooltip. They must not check Visible, leave
+      // the scenario, or rewrite the code. That failed on eb6b7ad, where the
+      // stage wrote `visible` back.
+      const hoverKeeps = async (id: string | null, name: string) => {
+        await page.goto(`${server.url}components/tooltip/playground/${id ? `?scenario=${id}` : ''}`);
+        await frame.locator('#stage > *').first().waitFor();
+        const expected = id ?? 'default';
+        assert(await panel.scenarioValue(page) === expected, `${name}: the scenario did not load`);
+        const code = await page.locator('#generated-code').innerText();
+        const button = frame.getByRole('button', { name, exact: true });
+        await button.hover();
+        await frame.getByRole('tooltip').waitFor();
+        await page.locator('#playground-status').filter({ hasText: 'Tooltip shown' }).waitFor();
+        await checked('visible', false);
+        assert(await panel.scenarioValue(page) === expected, `${name}: hover changed the scenario`);
+        assert(await page.locator('#generated-code').innerText() === code, `${name}: hover changed the code`);
+        await button.focus();
+        await frame.getByRole('tooltip').waitFor();
+        assert(await panel.scenarioValue(page) === expected, `${name}: focus changed the scenario`);
+        assert(await page.locator('#generated-code').innerText() === code, `${name}: focus changed the code`);
+      };
+      await hoverKeeps(null, 'Favorite');
+      await hoverKeeps('upload', 'Upload');
+      await hoverKeeps('present-now', 'Present now');
+      await page.goto(`${server.url}components/tooltip/playground/`);
+      await frame.locator('#stage > *').first().waitFor();
       const target = frame.getByRole('button', { name: 'Favorite', exact: true });
       await target.hover();
       await frame.getByRole('tooltip').waitFor();
-      await checked('visible', true);
+      await checked('visible', false);
       await target.press('Escape');
       await frame.getByRole('tooltip').waitFor({ state: 'hidden' });
       await checked('visible', false);
-      await page.getByRole('heading', { name: 'Tooltip', exact: true }).hover();
-      await page.getByRole('button', { name: 'Reset', exact: true }).focus();
+      await page.getByRole('heading', { name: 'Tooltips', exact: true }).hover();
+      // Focus leaves the preview for a parent page control first (the panel has no
+      // Reset now; the page's Develop tab stands in).
+      await page.locator('.navigation-tabs').getByRole('link', { name: 'Develop', exact: true }).focus();
       await target.focus();
       await frame.getByRole('tooltip').waitFor();
       assert(await target.getAttribute('aria-describedby') === await frame.getByRole('tooltip').getAttribute('id'), 'Tooltip is not associated with its target');
@@ -140,7 +162,10 @@ try {
           await frame.getByRole('tooltip').waitFor();
           const bounds = await frame.getByRole('tooltip').boundingBox();
           assert(bounds && bounds.width > 0 && bounds.height > 0, 'Tooltip has no visible size');
+          // Escape hides the stage tooltip. It does not clear the Visible control.
           await frame.getByRole('button', { name: 'Favorite', exact: true }).press('Escape');
+          await checked('visible', true);
+          await toggle('visible');
           await checked('visible', false);
         }
         if (slug === 'snackbar') {
@@ -158,27 +183,33 @@ try {
     if (slug === 'progress' || slug === 'loading-indicator') await canvasPainted();
     // Appearance changes should repaint the current component without replacing it.
     await frame.locator('#stage > *').first().evaluate(element => element.setAttribute('data-appearance-check', 'retained'));
-    await page.selectOption('#preview-theme', 'ocean');
-    await page.locator('label.choice:has(input[name="mode"][value="dark"])').click();
-    await frame.locator('html[data-theme="ocean"][data-theme-mode="dark"]').waitFor();
+    await panel.chooseTheme(page, 'Blue');
+    await panel.chooseMode(page, 'dark');
+    await frame.locator('html[data-theme="blue-baseline"][data-theme-mode="dark"]').waitFor();
     assert(await frame.locator('#stage > [data-appearance-check="retained"]').count() === 1, `${slug}: appearance recreated the component`);
     if (slug === 'progress' || slug === 'loading-indicator') await canvasPainted();
     await page.screenshot({ path: `${output}/${slug}-desktop.png`, fullPage: true, animations: 'disabled' });
-    await page.getByRole('tab', { name: 'View code', exact: true }).click();
+    // The playground's tabs sit under the page's sticky tab bar once it scrolls: back to the top first.
+    await page.evaluate(() => scrollTo(0, 0));
+    await panel.leaveRail(page);
+    if (await page.locator('.site-rail-drawer[data-open]').count()) await page.screenshot({ path: `${output}/${slug}-rail-drawer-open.png` });
+    await panel.showCode(page, true);
     await page.getByRole('button', { name: 'Copy code', exact: true }).click();
-    await page.locator('#playground-status').filter({ hasText: 'Code copied' }).waitFor();
+    await page.getByRole('status').filter({ hasText: 'Code copied' }).waitFor();
     const source = await page.evaluate(() => navigator.clipboard.readText());
     assert(source.includes(components[slug].factory) && source === await page.locator('#generated-code').textContent(), `${slug}: copied code is stale`);
     new Bun.Transpiler({ loader: 'js' }).transformSync(source);
     assert(await page.locator('#generated-code .hljs-keyword').count() > 0, `${slug}: no syntax highlighting`);
-    await page.getByRole('tab', { name: 'Live preview' }).click();
+    await panel.showCode(page, false);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await panel.checkPlaygroundScroll(page, slug, 'fit');
     await page.setViewportSize({ width: 1280, height: 640 });
-    assert(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `${slug}: desktop page overflows vertically`);
+    await panel.checkPlaygroundScroll(page, slug, 'page');
     await page.setViewportSize({ width: 390, height: 844 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}: mobile page overflows horizontally`);
     await page.screenshot({ path: `${output}/${slug}-mobile.png`, fullPage: true, animations: 'disabled' });
     await reset();
-    assert(await page.locator('#preview-theme').inputValue() === 'ocean', 'Reset discarded the selected theme');
+    assert(await page.evaluate(() => document.documentElement.dataset.siteTheme) === 'blue-baseline', 'Reset discarded the selected theme');
     await page.setViewportSize({ width: 1440, height: 900 });
     assert(errors.length === 0, errors.join('\n'));
   }

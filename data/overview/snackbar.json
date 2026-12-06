@@ -1,0 +1,122 @@
+{
+  "component": "snackbar",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 380,
+      "homeBar": false
+    },
+    "name": "saved photo's snackbar",
+    "tools": {
+      "open": "notifications"
+    },
+    "content": {
+      "template": "photo-snackbar",
+      "message": "Photo saved to your album",
+      "action": "View"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 300,
+      "homeBar": false
+    },
+    "name": "archived message's snackbar",
+    "tools": {
+      "open": "notifications"
+    },
+    "content": {
+      "template": "mail-snackbar",
+      "message": "Email archived",
+      "action": "Undo"
+    }
+  },
+  "groups": [
+    {
+      "key": "content",
+      "title": "Content",
+      "text": "A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.",
+      "layout": "stage",
+      "tools": {
+        "open": "notifications"
+      },
+      "values": [
+        {
+          "label": "message",
+          "name": "A message",
+          "content": {
+            "template": "snackbar",
+            "message": "Photo saved"
+          },
+          "tools": {
+            "open": ""
+          }
+        },
+        {
+          "label": "action",
+          "name": "With an action",
+          "content": {
+            "template": "snackbar",
+            "message": "Email archived",
+            "action": "Undo"
+          }
+        },
+        {
+          "label": "close",
+          "name": "With a close button",
+          "content": {
+            "template": "snackbar",
+            "message": "Connected to Wi-Fi",
+            "dismissible": true,
+            "closeLabel": "Dismiss"
+          }
+        },
+        {
+          "label": "long",
+          "name": "Two lines, an action and a close button",
+          "content": {
+            "template": "snackbar",
+            "message": "Couldn’t send the photo. It will be sent when you’re back online.",
+            "action": "Retry",
+            "dismissible": true,
+            "closeLabel": "Dismiss"
+          }
+        }
+      ]
+    },
+    {
+      "key": "close",
+      "title": "Close button",
+      "text": "A 48dp target, or the 40dp one of 3.16.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "snackbar",
+            "message": "Connected to Wi-Fi",
+            "dismissible": true,
+            "closeLabel": "Dismiss"
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "snackbar",
+            "message": "Connected to Wi-Fi",
+            "dismissible": true,
+            "closeLabel": "Dismiss",
+            "compactClose": true
+          }
+        }
+      ]
+    }
+  ]
+}

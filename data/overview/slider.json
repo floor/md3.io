@@ -1,0 +1,374 @@
+{
+  "component": "slider",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "photo's adjustments",
+    "content": {
+      "template": "photo-editor",
+      "elements": [
+        {
+          "id": "light",
+          "label": "Light",
+          "min": -100,
+          "max": 100,
+          "value": 20,
+          "centered": true
+        },
+        {
+          "id": "contrast",
+          "label": "Contrast",
+          "min": -100,
+          "max": 100,
+          "value": 0,
+          "centered": true
+        },
+        {
+          "id": "warmth",
+          "label": "Warmth",
+          "min": 0,
+          "max": 100,
+          "value": 30
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "phone's sound and display",
+    "content": {
+      "template": "panel",
+      "scene": "Sound & display",
+      "elements": [
+        {
+          "id": "volume",
+          "label": "Media volume",
+          "size": "M",
+          "min": 0,
+          "max": 100,
+          "value": 60,
+          "insetIcon": "volumeUp",
+          "insetIconAtMin": "volumeOff"
+        },
+        {
+          "id": "brightness",
+          "label": "Brightness",
+          "size": "M",
+          "min": 0,
+          "max": 100,
+          "value": 75,
+          "insetIcon": "lightMode"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "configuration",
+      "title": "Configuration",
+      "text": "Standard, from the start; centred, from the middle, for a value either side of zero; or a range, between two handles.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "standard",
+          "name": "Standard",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume"
+          }
+        },
+        {
+          "label": "centered",
+          "name": "Centred",
+          "content": {
+            "template": "field",
+            "min": -50,
+            "max": 50,
+            "value": 20,
+            "ariaLabel": "Balance",
+            "centered": true
+          }
+        },
+        {
+          "label": "range",
+          "name": "Range",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 20,
+            "ariaLabel": "Price",
+            "range": true,
+            "secondValue": 70
+          }
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "From XS to XL: the track's thickness, for more presence on screen.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "xs",
+          "name": "XS",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "XS"
+          }
+        },
+        {
+          "label": "s",
+          "name": "S",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "S"
+          }
+        },
+        {
+          "label": "m",
+          "name": "M",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "M"
+          }
+        },
+        {
+          "label": "l",
+          "name": "L",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "L"
+          }
+        },
+        {
+          "label": "xl",
+          "name": "XL",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "XL"
+          }
+        }
+      ]
+    },
+    {
+      "key": "icon",
+      "title": "Inset icon",
+      "text": "From size M, an icon inside the track says what it sets, and can change at the minimum.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "m",
+          "name": "Size M, volume",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 60,
+            "ariaLabel": "Volume",
+            "size": "M",
+            "insetIcon": "volumeUp",
+            "insetIconAtMin": "volumeOff"
+          }
+        },
+        {
+          "label": "l",
+          "name": "Size L, brightness",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 70,
+            "ariaLabel": "Brightness",
+            "size": "L",
+            "insetIcon": "lightMode"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stops",
+      "title": "Stops",
+      "text": "With a step, the handle snaps to set values; ticks mark them.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "continuous",
+          "name": "Continuous",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume"
+          }
+        },
+        {
+          "label": "ticks",
+          "name": "Steps of 10, with ticks",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Text size",
+            "step": 10,
+            "ticks": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "value",
+      "title": "Value",
+      "text": "The value shows above the handle while it is pressed or dragged; on a range, on one handle at a time. It is optional: leave it out when the value shows elsewhere. Drag a handle.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "continuous",
+          "name": "Continuous",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "showValue": true
+          }
+        },
+        {
+          "label": "steps",
+          "name": "Steps of 10, with ticks",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Text size",
+            "step": 10,
+            "ticks": true,
+            "showValue": true
+          }
+        },
+        {
+          "label": "range",
+          "name": "Range",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 20,
+            "ariaLabel": "Price",
+            "range": true,
+            "secondValue": 70,
+            "showValue": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "title": "Orientation",
+      "text": "Horizontal, or vertical, from bottom to top.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "horizontal",
+          "name": "Horizontal",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "M"
+          }
+        },
+        {
+          "label": "vertical",
+          "name": "Vertical",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "size": "M",
+            "orientation": "vertical"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "title": "Disabled",
+      "text": "Disabled, it shows its value and takes no input.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "enabled",
+          "name": "Enabled",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume"
+          }
+        },
+        {
+          "label": "disabled",
+          "name": "Disabled",
+          "content": {
+            "template": "field",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "ariaLabel": "Volume",
+            "disabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

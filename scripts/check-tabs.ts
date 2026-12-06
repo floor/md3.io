@@ -1,6 +1,9 @@
-// Every component with scenarios: for each scenario (including default), every framework tab
+// Every component and add-on with scenarios: for each scenario (including default), every offered framework tab
 // (vanilla, html/web-components, react, vue, svelte, solid) is generated, bundled, mounted in
 // a headless page, and checked against the preview frame's mtrl-* root classes and visible text.
+// CHECK_TABS unset runs every such component. A comma list runs those slugs.
+// CHECK_TABS_RECYCLE is how many components share the tab page and the preview page:
+// a whole number from 1, otherwise 6.
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,10 +13,14 @@ import { compile } from 'svelte/compiler';
 import { parse, compileScript, compileTemplate } from 'vue/compiler-sfc';
 import { chromium } from 'playwright';
 import { handleRequest } from '../server';
-import { componentSlugs, components, componentCode, initialComponentState, normalizeComponentState, elementConfig } from '../src/shared/components';
+import { components, componentCode, initialComponentState, normalizeComponentState, elementConfig } from '../src/shared/components';
+import { componentPlaygroundHref } from '../src/shared/addons';
 import { frameworkCode } from '../src/shared/frameworks';
 import { elementMeta } from '../src/server/elements-meta';
-import { currentCheckboxChildren } from '../src/shared/content/checkbox';
+import { checkStepperWorkflow } from './stepper-driver';
+import { eligibleTabComponents } from './check-tabs-eligible';
+import { checkTabsRecycle, checkTabsSlugs } from './check-tabs-options';
+import { assertComponentRoot, isRootClass } from './check-tabs-roots';
 
 const root = resolve(import.meta.dir, '..');
 const scratch = resolve(root, 'node_modules/.scratch-check-tabs');
@@ -51,7 +58,7 @@ const vueSfc: BunPlugin = {
       const id = 'tab';
       const script = compileScript(descriptor, { id, genDefaultAs: '__sfc__' });
       const template = compileTemplate({ id, filename: path, source: descriptor.template!.content, compilerOptions: { bindingMetadata: script.bindings } });
-      return { contents: `${script.content}\n${template.code}\n__sfc__.render = render;\nexport default __sfc__;\n`, loader: 'js' };
+      return { contents: `${script.content}\n${template.code}\n__sfc__.render = render;\nexport default __sfc__;\n`, loader: 'ts' };
     });
   },
 };
@@ -114,81 +121,59 @@ const fileName = (tab: Tab): string => ({
   solid: 'solid.tsx',
 })[tab];
 
-const ROOT_NAMES = new Set([
-  'badge',
-  'bottom-app-bar',
-  'bottom-sheet',
-  'button',
-  'button-group',
-  'card',
-  'carousel',
-  'checkbox',
-  'chip',
-  'chips',
-  'datepicker',
-  'dialog',
-  'divider',
-  'drawer',
-  'extended-fab',
-  'fab',
-  'fab-menu',
-  'icon-button',
-  'list',
-  'loading-indicator',
-  'menu',
-  'navigation-bar',
-  'navigation-rail',
-  'progress',
-  'radio',
-  'radios',
-  'search',
-  'select',
-  'side-sheet',
-  'slider',
-  'snackbar',
-  'split-button',
-  'switch',
-  'tab',
-  'tabs',
-  'text-field',
-  'timepicker',
-  'toolbar',
-  'tooltip',
-  'top-app-bar',
-]);
-
-function isRootClass(className: string): boolean {
-  if (!className.startsWith('mtrl-')) return false;
-  if (className.includes('--') || className.includes('__')) return false;
-  const name = className.slice(5);
-  return ROOT_NAMES.has(name);
-}
 
 function getStatedGaps(code: string): string[] {
-  const match = /Not yet exposed by the element:\s*([^.\n]+)/.exec(code);
+  const match = /Not yet exposed by the element:\s*([^\n]+)/.exec(code);
   if (!match) return [];
-  return match[1].split(',').map(s => s.trim().toLowerCase());
+  // Paths contain dots (`media.aspectRatio`). The sentence ends at the last period.
+  const body = match[1].replace(/\s*-->.*/, '').replace(/\.\s*$/, '').trim();
+  return body.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 }
 
 function matchesStatedGap(missingClass: string, statedGaps: string[]): boolean {
   const stripped = missingClass.replace(/^mtrl-/, '').replace(/-/g, '').toLowerCase();
   return statedGaps.some(gap => {
-    const norm = gap.replace(/-/g, '').toLowerCase();
-    return norm === stripped;
+    const names = new Set<string>([gap.replace(/-/g, '').toLowerCase()]);
+    // A dotted path used to be read only up to its first dot, which is what let
+    // `media.aspectRatio` excuse `mtrl-media`. Each segment keeps that.
+    for (const part of gap.split('.')) names.add(part.replace(/\[\]/g, '').replace(/-/g, '').toLowerCase());
+    return names.has(stripped);
   });
 }
 
-// Text carried by element options which framework tabs can explicitly say they do not expose.
-// `undefined` means that the option affects no visible text, and therefore excuses nothing.
-const STATED_GAP_TEXT: Record<string, (slug: string, state: Parameters<typeof currentCheckboxChildren>[0]) => string[] | undefined> = {
-  // A checkbox family renders one child label for every child option.
-  children: (slug, state) => slug === 'checkbox'
-    ? currentCheckboxChildren(state).map(child => child.label)
-    : undefined,
-};
+/** String leaves of a config value: the words a preview can show for that value. */
+function stringsIn(value: unknown): string[] {
+  if (typeof value === 'string') return value.trim() ? [value.trim()] : [];
+  if (typeof value === 'number') return [String(value)];
+  if (Array.isArray(value)) return value.flatMap(stringsIn);
+  if (value && typeof value === 'object') return Object.values(value).flatMap(stringsIn);
+  return [];
+}
 
-function textAllowedByStatedGaps(slug: string, state: Parameters<typeof currentCheckboxChildren>[0], statedGaps: string[]): string[] {
-  return statedGaps.flatMap(gap => STATED_GAP_TEXT[gap]?.(slug, state) ?? []);
+/** Config strings at a stated path (`children`, `media.aspectRatio`, `suggestions[].supportingText`). */
+function stringsAtPath(config: unknown, path: string): string[] {
+  const segments = path.split('.').map(part => part.trim()).filter(Boolean);
+  const step = (value: unknown, index: number): string[] => {
+    if (index >= segments.length) return stringsIn(value);
+    const segment = segments[index]!;
+    const array = segment.endsWith('[]');
+    const key = (array ? segment.slice(0, -2) : segment).toLowerCase();
+    if (Array.isArray(value)) return value.flatMap(item => step(item, index));
+    if (!value || typeof value !== 'object') return [];
+    return Object.entries(value).flatMap(([name, child]) => {
+      if (name.toLowerCase() !== key) return [];
+      if (!array) return step(child, index + 1);
+      const items = Array.isArray(child) ? child : [child];
+      return items.flatMap(item => step(item, index + 1));
+    });
+  };
+  return step(config, 0);
+}
+
+// A tab's `Not yet exposed by the element: <path>.` excuses only the preview text
+// that comes from the config values at that path.
+function textAllowedByStatedGaps(config: unknown, statedGaps: string[]): string[] {
+  return statedGaps.flatMap(gap => stringsAtPath(config, gap));
 }
 
 function multisetDifference(left: string[], right: string[]): string[] {
@@ -202,13 +187,30 @@ function multisetDifference(left: string[], right: string[]): string[] {
   });
 }
 
-const collectVisibleText = () => {
+// One unit is one element's own words: its direct text nodes and the words inside
+// inline emphasis (`strong`, `em`, `b`, `i`, `mark`, …) joined into a single string.
+// A child that is not emphasis — another suggestion, a supporting line, a second
+// control — stays its own unit. The two units are compared as a multiset: two words
+// in two elements stay two entries, so one missing is still a difference. Document
+// order is not compared; the side sheet's opener and title already disagree on it.
+const collectVisibleText = (selectors: string[]) => {
   const normalise = (value: string) => value.replace(/\s+/g, ' ').trim();
+  const emphasis = new Set(['strong', 'em', 'b', 'i', 'mark', 'small', 'abbr', 'sub', 'sup', 'u', 's', 'code']);
+  const isPreviewOnly = (element: Element) => selectors.some(selector => element.matches(selector));
+  const opacityResting = (element: Element) => !element.getAnimations().some(animation => {
+    if (animation.playState !== 'running') return false;
+    const effect = animation.effect;
+    if (!(effect instanceof KeyframeEffect)) return false;
+    return effect.getKeyframes().some(frame => Object.prototype.hasOwnProperty.call(frame, 'opacity'));
+  });
   const isVisible = (start: Element) => {
     let element: Element | null = start;
     while (element) {
       const style = getComputedStyle(element);
       if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+      // Opacity 0 is hidden, on this element or an ancestor. A transition that
+      // is still running is not that rest state: the check waits it out first.
+      if (Number(style.opacity) === 0 && opacityResting(element)) return false;
       // A contents element has no box of its own, but it does not hide its children.
       if (style.display !== 'contents' && element.getClientRects().length === 0) return false;
       const root = element.getRootNode();
@@ -221,18 +223,18 @@ const collectVisibleText = () => {
     range.selectNode(node);
     return range.getClientRects().length > 0;
   };
+  const ownWords = (element: Element): Text[] => {
+    const nodes: Text[] = [];
+    const take = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) { nodes.push(node as Text); return; }
+      if (node instanceof Element && emphasis.has(node.localName)) node.childNodes.forEach(take);
+    };
+    element.childNodes.forEach(take);
+    return nodes;
+  };
   const text: string[] = [];
   const visit = (node: Node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const textNode = node as Text;
-      const parent = textNode.parentElement;
-      // Split buttons render their light-DOM primary label through a shadow-tree label.
-      if (!parent || (parent.localName === 'm-split-button' && parent.shadowRoot) || parent.closest('script, style') || !isVisible(parent) || !textHasRect(textNode)) return;
-      const value = normalise(node.textContent ?? '');
-      if (value) text.push(value);
-      return;
-    }
-    if (!(node instanceof Element) || node.matches('script, style')) return;
+    if (!(node instanceof Element) || node.matches('script, style') || isPreviewOnly(node)) return;
     if ((node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) && isVisible(node)) {
       if (node instanceof HTMLInputElement) {
         const ariaLabel = normalise(node.getAttribute('aria-label') ?? '');
@@ -246,8 +248,15 @@ const collectVisibleText = () => {
       // Textarea fallback content is its default value, not a second visible label.
       return;
     }
-    node.childNodes.forEach(visit);
-    node.shadowRoot?.childNodes.forEach(visit);
+    // Split buttons render their light-DOM primary label through a shadow-tree label.
+    const skipOwn = node.localName === 'm-split-button' && !!node.shadowRoot;
+    if (!skipOwn && isVisible(node)) {
+      const nodes = ownWords(node);
+      const value = normalise(nodes.map(part => part.textContent ?? '').join(''));
+      if (value && nodes.some(textHasRect)) text.push(value);
+    }
+    for (const child of node.children) if (!emphasis.has(child.localName)) visit(child);
+    node.shadowRoot && [...node.shadowRoot.children].forEach(visit);
   };
   visit(document.body);
   return text;
@@ -278,6 +287,15 @@ const hasVisibleMenu = () => {
   return visit(document.body);
 };
 
+const hasOpenDialog = () => {
+  const visit = (node: Element): boolean => {
+    if (node instanceof HTMLDialogElement && node.open) return true;
+    if (node.shadowRoot && [...node.shadowRoot.children].some(visit)) return true;
+    return [...node.children].some(visit);
+  };
+  return visit(document.body);
+};
+
 const hasMenuSurfaceThatCouldOpen = () => {
   const visit = (node: Element): boolean => {
     if (node.classList.contains('mtrl-menu')) {
@@ -291,24 +309,138 @@ const hasMenuSurfaceThatCouldOpen = () => {
   return visit(document.body);
 };
 
-// Give a newly mounted page the same chance to finish its initial render on
-// either side, then treat a menu as open only once its painted surface shows.
+// True when some opener already shows the popup it controls. A menu that is
+// still settling is not yet shown; the caller waits for that surface. The
+// read stays inside this function: the page evaluates the function alone.
+const hasShownControlledPopup = () => {
+  const read = (opener: Element): boolean | null => {
+    const isVisible = (element: Element) => {
+      let current: Element | null = element;
+      while (current) {
+        const style = getComputedStyle(current);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+        if (style.display !== 'contents' && current.getClientRects().length === 0) return false;
+        const root = current.getRootNode();
+        current = current.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+      }
+      return true;
+    };
+    const menuSettled = (element: Element) => {
+      if (!element.classList.contains('mtrl-menu') || !isVisible(element)) return false;
+      const rect = element.getBoundingClientRect();
+      return rect.height > 0 && element.getAnimations().every(animation => animation.playState !== 'running');
+    };
+    const id = opener.getAttribute('aria-controls');
+    const root = opener.getRootNode();
+    const named = id
+      ? ((root instanceof Document || root instanceof ShadowRoot) ? root.getElementById(id) : null) ?? opener.ownerDocument.getElementById(id)
+      : null;
+    if (named?.classList.contains('mtrl-menu')) return menuSettled(named);
+    if (named) return isVisible(named);
+    const visit = (node: Element): boolean => {
+      if (menuSettled(node)) return true;
+      if (node.shadowRoot) for (const child of node.shadowRoot.children) if (visit(child)) return true;
+      for (const child of node.children) if (visit(child)) return true;
+      return false;
+    };
+    return visit(opener.ownerDocument.body) ? true : null;
+  };
+  let open = false;
+  const walk = (node: Element) => {
+    if (node.getAttribute('aria-haspopup') && node.getAttribute('aria-haspopup') !== 'dialog' && read(node) === true) open = true;
+    if (node.shadowRoot) [...node.shadowRoot.children].forEach(walk);
+    [...node.children].forEach(walk);
+  };
+  walk(document.body);
+  return open;
+};
+
+// The open state once the frame has painted. A named popup that is already
+// shown counts, including one that is not a menu. A menu surface that can
+// still open is given time to finish. Otherwise the page loaded closed.
 const settledMenuState = async (target: import('playwright').Page | import('playwright').Frame): Promise<boolean> => {
   await target.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  if (await target.evaluate(hasShownControlledPopup)) return true;
   if (!await target.evaluate(hasMenuSurfaceThatCouldOpen)) return false;
   return target.waitForFunction(hasVisibleMenu, undefined, { timeout: 2000 })
     .then(() => true)
     .catch(() => false);
 };
 
-// After a trigger click the surface may not be in the page yet: wait for it.
-const menuShownAfterClick = (target: import('playwright').Page | import('playwright').Frame): Promise<boolean> =>
-  target.waitForFunction(hasVisibleMenu, undefined, { timeout: 2000 })
-    .then(() => true)
-    .catch(() => false);
+// An entrance that starts at opacity 0 has to finish before text and roots
+// are read. A resting opacity of 0 has no running animation, so it stays hidden.
+const opacityMotionSettled = () => {
+  const fading = (animation: Animation) => {
+    if (animation.playState !== 'running') return false;
+    const effect = animation.effect;
+    if (!(effect instanceof KeyframeEffect)) return false;
+    return effect.getKeyframes().some(frame => Object.prototype.hasOwnProperty.call(frame, 'opacity'));
+  };
+  const visit = (node: Element): boolean => {
+    if (node.getAnimations().some(fading)) return false;
+    if (node.shadowRoot) for (const child of node.shadowRoot.children) if (!visit(child)) return false;
+    for (const child of node.children) if (!visit(child)) return false;
+    return true;
+  };
+  return visit(document.body);
+};
+
+const waitForOpacity = (target: import('playwright').Page | import('playwright').Frame) =>
+  target.waitForFunction(opacityMotionSettled, undefined, { timeout: 2000 }).catch(() => {});
+
+// After a click, the popup is the one that opener controls.
+const popupShownAfterClick = (opener: import('playwright').Locator): Promise<boolean> =>
+  opener.evaluate(button => new Promise<boolean>(resolve => {
+    const read = (opener: Element): boolean | null => {
+      const isVisible = (element: Element) => {
+        let current: Element | null = element;
+        while (current) {
+          const style = getComputedStyle(current);
+          if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+          if (style.display !== 'contents' && current.getClientRects().length === 0) return false;
+          const root = current.getRootNode();
+          current = current.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+        }
+        return true;
+      };
+      const menuSettled = (element: Element) => {
+        if (!element.classList.contains('mtrl-menu') || !isVisible(element)) return false;
+        const rect = element.getBoundingClientRect();
+        return rect.height > 0 && element.getAnimations().every(animation => animation.playState !== 'running');
+      };
+      const id = opener.getAttribute('aria-controls');
+      const root = opener.getRootNode();
+      const named = id
+        ? ((root instanceof Document || root instanceof ShadowRoot) ? root.getElementById(id) : null) ?? opener.ownerDocument.getElementById(id)
+        : null;
+      if (named?.classList.contains('mtrl-menu')) return menuSettled(named);
+      if (named) return isVisible(named);
+      const visit = (node: Element): boolean => {
+        if (menuSettled(node)) return true;
+        if (node.shadowRoot) for (const child of node.shadowRoot.children) if (visit(child)) return true;
+        for (const child of node.children) if (visit(child)) return true;
+        return false;
+      };
+      return visit(opener.ownerDocument.body) ? true : null;
+    };
+    const start = performance.now();
+    const tick = () => {
+      if (read(button) === true) return resolve(true);
+      if (performance.now() - start > 2000) return resolve(false);
+      requestAnimationFrame(tick);
+    };
+    tick();
+  })).catch(() => false);
 
 // --- Generate and bundle every tab ---
-const targetSlugs = componentSlugs.filter(slug => components[slug].scenarios && components[slug].scenarios.length > 0);
+const eligibleSlugs = eligibleTabComponents();
+const selected = checkTabsSlugs(process.env.CHECK_TABS, eligibleSlugs);
+if (!selected.ok) {
+  console.error(selected.error);
+  await rm(scratch, { recursive: true, force: true });
+  process.exit(1);
+}
+const targetSlugs = selected.slugs;
 
 interface TabInfo {
   slug: string;
@@ -323,10 +455,12 @@ interface TabInfo {
 }
 
 const tabBundles: Record<string, TabInfo> = {};
+const startedAt = performance.now();
+const secondsSinceStart = () => ((performance.now() - startedAt) / 1000).toFixed(1);
 
 for (const slug of targetSlugs) {
   const meta = elementMeta(slug);
-  if (!meta) continue;
+  const tabs: Tab[] = meta ? TABS : ['vanilla'];
   const scenarios = [null, ...components[slug].scenarios];
   for (const scenario of scenarios) {
     const scenarioId = scenario?.id ?? 'default';
@@ -334,8 +468,8 @@ for (const slug of targetSlugs) {
     const config = elementConfig(slug, state);
     const context = { theme: String(state.theme), mode: String(state.mode) };
 
-    for (const tab of TABS) {
-      const code = tab === 'vanilla' ? componentCode(slug, state) : frameworkCode(tab, meta, config, context);
+    for (const tab of tabs) {
+      const code = meta && tab !== 'vanilla' ? frameworkCode(tab, meta, config, context) : componentCode(slug, state);
       let scriptCode = code;
       let markup = '';
       if (tab === 'html') {
@@ -381,26 +515,31 @@ for (const slug of targetSlugs) {
         js,
         css,
         statedGaps: getStatedGaps(code),
-        allowedMissingText: textAllowedByStatedGaps(slug, state, getStatedGaps(code)),
+        allowedMissingText: textAllowedByStatedGaps(config, getStatedGaps(code)),
       };
     }
   }
 }
 
+console.log(`builds: ${Object.keys(tabBundles).length} in ${secondsSinceStart()}s`);
+
 // --- Serve bundled tabs ---
 let currentTabKey = '';
-const harnessHtml = (key: string): string => {
+// `width` is the preview stage measured for this run. The tab mounts in a box
+// of that width, so a component is read at the same width on both sides.
+const harnessHtml = (key: string, width: number): string => {
   const info = tabBundles[key];
   if (!info) return '<!doctype html><html><body>Not found</body></html>';
+  const box = width > 0 ? `width:${width}px;max-width:${width}px;` : '';
   return `<!doctype html>
 <html>
 <head>
   <meta charset="utf-8">
   ${info.css ? '<link rel="stylesheet" href="/tab.css">' : ''}
 </head>
-<body style="margin:0">
+<body style="margin:0;${box}">
   ${info.markup ? `${info.markup}\n` : ''}
-  <div id="app" style="padding:16px"></div>
+  <div id="app" style="${width > 0 ? 'width:100%' : 'padding:16px'}"></div>
   <script type="module" src="/tab.js"></script>
 </body>
 </html>`;
@@ -414,7 +553,8 @@ const tabServer = Bun.serve({
     currentTabKey = url.searchParams.get('tab') ?? currentTabKey;
     const path = url.pathname.replace(/\/+$/, '') || '/';
     if (path === '/') {
-      return new Response(harnessHtml(currentTabKey), { headers: { 'content-type': 'text/html' } });
+      const width = Number(url.searchParams.get('width'));
+      return new Response(harnessHtml(currentTabKey, Number.isFinite(width) ? width : 0), { headers: { 'content-type': 'text/html' } });
     }
     if (path === '/tab.js' && tabBundles[currentTabKey]) {
       return new Response(tabBundles[currentTabKey].js, { headers: { 'content-type': 'text/javascript' } });
@@ -422,7 +562,9 @@ const tabServer = Bun.serve({
     if (path === '/tab.css' && tabBundles[currentTabKey]?.css) {
       return new Response(tabBundles[currentTabKey].css!, { headers: { 'content-type': 'text/css' } });
     }
-    return new Response('Not found', { status: 404 });
+    // The tab page is this origin, so a snippet's `/assets/...` image asks here.
+    // The site server answers the files it has; a path that does not exist still 404s.
+    return handleRequest(req);
   },
 });
 
@@ -430,47 +572,68 @@ const siteServer = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequ
 
 // --- Browser check ---
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-const previewPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-page.setDefaultTimeout(10000);
-previewPage.setDefaultTimeout(10000);
-
 const pageErrors: string[] = [];
-page.on('pageerror', err => pageErrors.push(err.message));
-page.on('console', msg => {
-  if (msg.type() === 'error') pageErrors.push(msg.text());
-});
+const recycleEvery = checkTabsRecycle(process.env.CHECK_TABS_RECYCLE);
+
+const openPages = async () => {
+  const tab = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const preview = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  tab.setDefaultTimeout(10000);
+  preview.setDefaultTimeout(10000);
+  tab.on('pageerror', err => pageErrors.push(err.message));
+  tab.on('console', msg => {
+    if (msg.type() === 'error') pageErrors.push(msg.text());
+  });
+  return { page: tab, previewPage: preview };
+};
+
+let { page, previewPage } = await openPages();
 
 const differences: string[] = [];
 let totalMounts = 0;
 let totalScenarios = 0;
+let componentIndex = 0;
 
 try {
   for (const slug of targetSlugs) {
+    componentIndex++;
+    const tabs: Tab[] = elementMeta(slug) ? TABS : ['vanilla'];
     const scenarios = [null, ...components[slug].scenarios];
+    let componentScenarios = 0;
+    let componentMounts = 0;
     for (const scenario of scenarios) {
       const scenarioId = scenario?.id ?? 'default';
       totalScenarios++;
+      componentScenarios++;
 
       // 1. Load the preview frame for this scenario
       const scenarioParam = scenario ? `?scenario=${scenario.id}` : '';
-      await previewPage.goto(`${siteServer.url}components/${slug}/${scenarioParam}`);
+      await previewPage.goto(new URL(`${componentPlaygroundHref(slug)}${scenarioParam}`, siteServer.url).href);
       await previewPage.frameLocator('#preview').locator('#stage > *').first().waitFor();
 
       const previewFrame = previewPage.frames().find(f => f !== previewPage.mainFrame() && f.url().includes('preview')) ?? previewPage.frames()[1]!;
+      // The stage's width on this run, not a width written into the check.
+      // Every tab of this scenario mounts in a box that wide.
+      const stageWidth = Math.round(await previewFrame.evaluate(() => document.querySelector('#stage')?.getBoundingClientRect().width ?? 0));
+      if (!(stageWidth > 0)) {
+        differences.push(`${slug} ${scenarioId}: the preview stage has no width`);
+        continue;
+      }
+      await page.setViewportSize({ width: stageWidth, height: 900 });
       // This is deliberately read once: opening a menu for one tab must not
       // turn into evidence that it was open on load for later tabs.
       const previewMenuOnLoad = await settledMenuState(previewFrame);
 
       // 2. Mount each tab and compare
-      for (const tab of TABS) {
+      for (const tab of tabs) {
         const key = `${slug}/${scenarioId}/${tab}`;
         const tabInfo = tabBundles[key];
         totalMounts++;
+        componentMounts++;
         pageErrors.length = 0;
 
         try {
-          await page.goto(`${tabServer.url}/?tab=${encodeURIComponent(key)}`);
+          await page.goto(`${tabServer.url}/?tab=${encodeURIComponent(key)}&width=${stageWidth}`);
           // Wait for element upgrade / mount
           await page.waitForFunction(() => {
             const visit = (node: Element): boolean => {
@@ -502,18 +665,55 @@ try {
           continue;
         }
 
+        // A dialog popup is not a menu. Compare the dialog's own open state and
+        // leave its words to the text comparison below. Only a trigger that says
+        // its popup is a dialog: a side sheet's own dialog is not that trigger.
+        const dialogPopup = '[aria-haspopup="dialog"]';
+        if ((await previewFrame.locator(dialogPopup).count()) > 0 || (await page.locator(dialogPopup).count()) > 0) {
+          const previewDialogOpen = await previewFrame.evaluate(hasOpenDialog);
+          const tabDialogOpen = await page.evaluate(hasOpenDialog);
+          if (previewDialogOpen !== tabDialogOpen) {
+            differences.push(`${slug} ${scenarioId} ${tab}: dialog open state differs (preview ${previewDialogOpen ? 'open' : 'closed'}, tab ${tabDialogOpen ? 'open' : 'closed'})`);
+          }
+        }
+
         if (!previewMenuOnLoad) {
-          const previewMore = previewFrame.locator('button[aria-haspopup]');
+          const menuPopup = 'button[aria-haspopup="menu"], button[aria-haspopup="true"], button[aria-haspopup="listbox"]';
+          const previewMore = previewFrame.locator(menuPopup);
           if ((await previewMore.count()) > 0) {
             // An element tab's trigger is a host (m-button), not a button: the
             // element that says it opens a popup is the one a user would press.
-            const tabMore = page.locator('[aria-haspopup], [aria-label="More options"]');
+            const tabMore = page.locator('[aria-haspopup="menu"], [aria-haspopup="true"], [aria-haspopup="listbox"], [aria-label="More options"]');
             // The trigger is a toggle and the preview page is shared by the six
-            // tabs: click it only while its menu is closed.
-            if (!await previewFrame.evaluate(hasVisibleMenu)) await previewMore.first().click().catch(() => {});
-            await tabMore.first().click().catch(() => {});
-            const previewMenuOpened = await menuShownAfterClick(previewFrame);
-            const tabMenuOpened = await menuShownAfterClick(page);
+            // tabs. An opener that already says expanded is not clicked, and one
+            // whose popup is already shown is not clicked again.
+            const clickUnlessShown = async (opener: import('playwright').Locator) => {
+              if ((await opener.count()) === 0) return;
+              const first = opener.first();
+              if ((await first.getAttribute('aria-expanded')) === 'true') return;
+              const shown = await first.evaluate(button => {
+                const id = button.getAttribute('aria-controls');
+                const root = button.getRootNode();
+                const named = id
+                  ? ((root instanceof Document || root instanceof ShadowRoot) ? root.getElementById(id) : null) ?? button.ownerDocument.getElementById(id)
+                  : null;
+                if (!named) return false;
+                let current: Element | null = named;
+                while (current) {
+                  const style = getComputedStyle(current);
+                  if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+                  if (style.display !== 'contents' && current.getClientRects().length === 0) return false;
+                  const parent = current.getRootNode();
+                  current = current.parentElement ?? (parent instanceof ShadowRoot ? parent.host : null);
+                }
+                return true;
+              });
+              if (!shown) await first.click().catch(() => {});
+            };
+            await clickUnlessShown(previewMore);
+            await clickUnlessShown(tabMore);
+            const previewMenuOpened = (await previewMore.count()) > 0 && await popupShownAfterClick(previewMore.first());
+            const tabMenuOpened = (await tabMore.count()) > 0 && await popupShownAfterClick(tabMore.first());
             if (!previewMenuOpened || !tabMenuOpened) {
               differences.push(`${slug} ${scenarioId} ${tab}: menu surface after opening differs (preview ${previewMenuOpened ? 'shown' : 'not shown'}, tab ${tabMenuOpened ? 'shown' : 'not shown'})`);
               continue;
@@ -522,32 +722,85 @@ try {
         }
 
         // Collect preview contents after its menu state has been settled.
-        const previewClasses = await previewFrame.evaluate(() => {
+        // Declared preview-only chrome (a component's `previewOnly` selectors)
+        // is the playground's, not the copied code's, so its roots and text do not count.
+        // Opacity 0 hides a root the same way it hides a word, once any opacity
+        // transition has finished. The same rule runs on both sides.
+        await waitForOpacity(previewFrame);
+        await waitForOpacity(page);
+        const component = components[slug];
+        const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
+        const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
+          const all = new Set<string>();
+          const hiddenByOpacity = (start: Element) => {
+            let element: Element | null = start;
+            while (element) {
+              const style = getComputedStyle(element);
+              const fading = element.getAnimations().some(animation => {
+                if (animation.playState !== 'running') return false;
+                const effect = animation.effect;
+                return effect instanceof KeyframeEffect && effect.getKeyframes().some(frame => Object.prototype.hasOwnProperty.call(frame, 'opacity'));
+              });
+              if (Number(style.opacity) === 0 && !fading) return true;
+              const root = element.getRootNode();
+              element = element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+            }
+            return false;
+          };
           const visit = (node: Element) => {
-            for (const cls of node.classList) if (cls.startsWith('mtrl-')) found.add(cls);
+            if (selectors.some(selector => node.matches(selector))) return;
+            const visible = !hiddenByOpacity(node);
+            for (const cls of node.classList) if (cls.startsWith('mtrl-')) {
+              all.add(cls);
+              if (visible) found.add(cls);
+            }
             if (node.shadowRoot) [...node.shadowRoot.children].forEach(visit);
             [...node.children].forEach(visit);
           };
           visit(document.body);
-          return [...found];
-        });
-        const previewRoots = previewClasses.filter(isRootClass);
-        const previewText = await previewFrame.evaluate(collectVisibleText);
+          return { visible: [...found], all: [...all] };
+        }, previewOnly);
+        // material mounts a snackbar when it is shown: a closed one has no root to find.
+        const mountsOnShow = slug === 'snackbar' && (scenario?.options as { visible?: boolean } | undefined)?.visible !== true;
+        if (!mountsOnShow) assertComponentRoot(slug, previewClasses.all, `${slug} ${scenarioId} preview`);
+        const previewRoots = previewClasses.visible.filter(isRootClass);
+        const previewText = await previewFrame.evaluate(collectVisibleText, previewOnly);
 
         // Collect root classes from mounted tab
         const tabClasses = await page.evaluate(() => {
           const found = new Set<string>();
+          const all = new Set<string>();
+          const hiddenByOpacity = (start: Element) => {
+            let element: Element | null = start;
+            while (element) {
+              const style = getComputedStyle(element);
+              const fading = element.getAnimations().some(animation => {
+                if (animation.playState !== 'running') return false;
+                const effect = animation.effect;
+                return effect instanceof KeyframeEffect && effect.getKeyframes().some(frame => Object.prototype.hasOwnProperty.call(frame, 'opacity'));
+              });
+              if (Number(style.opacity) === 0 && !fading) return true;
+              const root = element.getRootNode();
+              element = element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+            }
+            return false;
+          };
           const visit = (node: Element) => {
-            for (const cls of node.classList) if (cls.startsWith('mtrl-')) found.add(cls);
+            const visible = !hiddenByOpacity(node);
+            for (const cls of node.classList) if (cls.startsWith('mtrl-')) {
+              all.add(cls);
+              if (visible) found.add(cls);
+            }
             if (node.shadowRoot) [...node.shadowRoot.children].forEach(visit);
             [...node.children].forEach(visit);
           };
           visit(document.body);
-          return [...found];
+          return { visible: [...found], all: [...all] };
         });
-        const tabRoots = tabClasses.filter(isRootClass);
-        const tabText = await page.evaluate(collectVisibleText);
+        if (!mountsOnShow) assertComponentRoot(slug, tabClasses.all, `${slug} ${scenarioId} ${tab}`);
+        const tabRoots = tabClasses.visible.filter(isRootClass);
+        const tabText = await page.evaluate(collectVisibleText, [] as string[]);
 
         let missing = previewRoots.filter(c => !tabRoots.includes(c));
         let extra = tabRoots.filter(c => !previewRoots.includes(c));
@@ -571,8 +824,22 @@ try {
         if (missingText.length > 0 || extraText.length > 0) {
           differences.push(`${slug} ${scenarioId} ${tab}: text preview-only ${JSON.stringify(missingText)}, tab-only ${JSON.stringify(extraText)}`);
         }
+        if (slug === 'stepper') {
+          try { await checkStepperWorkflow(page, (scenario?.options.workflow ?? initialComponentState(slug).workflow) === 'account'); }
+          catch (error) { throw new Error(`stepper/${scenarioId}/${tab}: workflow failed`, { cause: error }); }
+          console.log(`workflow: stepper/${scenarioId}/${tab} passed`);
+        }
       }
     }
+    // Closing the context releases that renderer's documents. The next component
+    // reads the stage width on the new preview page.
+    const recycled = componentIndex % recycleEvery === 0 && componentIndex < targetSlugs.length;
+    if (recycled) {
+      await page.context().close();
+      await previewPage.context().close();
+      ({ page, previewPage } = await openPages());
+    }
+    console.log(`pace: ${slug} scenarios ${componentScenarios} mounts ${componentMounts} at ${secondsSinceStart()}s${recycled ? ', pages recycled' : ''}`);
   }
 } finally {
   await browser.close();
@@ -588,4 +855,4 @@ if (differences.length > 0) {
   process.exit(1);
 }
 
-console.log(`Tab checks passed: ${totalMounts} mounts over ${totalScenarios} scenarios, roots and text.`);
+console.log(`Tab checks passed: ${totalMounts} mounts over ${totalScenarios} scenarios, ${targetSlugs.length} of ${eligibleSlugs.length} components, roots and text.`);

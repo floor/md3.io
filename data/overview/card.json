@@ -1,0 +1,251 @@
+{
+  "component": "card",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "recipe card",
+    "content": {
+      "template": "field",
+      "variant": "elevated",
+      "header": {
+        "title": "Raspberry jam",
+        "subtitle": "40 min · 4 jars"
+      },
+      "media": {
+        "src": "https://picsum.photos/id/429/720/300",
+        "alt": "A bowl of fresh raspberries"
+      },
+      "content": {
+        "text": "Equal fruit and sugar, a squeeze of lemon, and a rolling boil."
+      },
+      "buttons": [
+        {
+          "text": "Save",
+          "variant": "text"
+        },
+        {
+          "text": "Start cooking",
+          "variant": "filled"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "trip card",
+    "content": {
+      "template": "field",
+      "variant": "elevated",
+      "header": {
+        "title": "Himalayan Peaks",
+        "subtitle": "From your saved places"
+      },
+      "media": {
+        "src": "https://picsum.photos/id/29/600/338",
+        "alt": "Snowy peaks of the Himalaya under a blue sky"
+      },
+      "buttons": [
+        {
+          "text": "Plan a trip",
+          "variant": "filled"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Elevated, with a shadow; filled, on a container colour; or outlined, with a border.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "elevated",
+          "content": {
+            "template": "field",
+            "variant": "elevated",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "buttons": [
+              {
+                "text": "Explore",
+                "variant": "text"
+              },
+              {
+                "text": "Save",
+                "variant": "tonal"
+              }
+            ]
+          }
+        },
+        {
+          "label": "filled",
+          "content": {
+            "template": "field",
+            "variant": "filled",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "buttons": [
+              {
+                "text": "Explore",
+                "variant": "text"
+              },
+              {
+                "text": "Save",
+                "variant": "tonal"
+              }
+            ]
+          }
+        },
+        {
+          "label": "outlined",
+          "content": {
+            "template": "field",
+            "variant": "outlined",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "buttons": [
+              {
+                "text": "Explore",
+                "variant": "text"
+              },
+              {
+                "text": "Save",
+                "variant": "tonal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "media",
+      "title": "Media",
+      "text": "Media at the top of the card, clipped to its shape: a photo here.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "photo",
+          "name": "With a photo",
+          "content": {
+            "template": "field",
+            "variant": "elevated",
+            "header": {
+              "title": "Himalayan Peaks",
+              "subtitle": "Nepal"
+            },
+            "media": {
+              "src": "https://picsum.photos/id/29/600/338",
+              "alt": "Snowy peaks of the Himalaya under a blue sky"
+            },
+            "buttons": [
+              {
+                "text": "Explore",
+                "variant": "text"
+              },
+              {
+                "text": "Save",
+                "variant": "tonal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "actions",
+      "title": "Actions",
+      "text": "A card can end with its actions, or hold content alone.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "on",
+          "name": "With actions",
+          "content": {
+            "template": "field",
+            "variant": "outlined",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "buttons": [
+              {
+                "text": "Explore",
+                "variant": "text"
+              },
+              {
+                "text": "Save",
+                "variant": "tonal"
+              }
+            ]
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without actions",
+          "content": {
+            "template": "field",
+            "variant": "outlined",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "content": {
+              "text": "Open every day from nine until sunset."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "ripple",
+      "title": "Press",
+      "text": "Press each card: a ripple from the pointer, or a still pressed state.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "on",
+          "name": "With a ripple",
+          "content": {
+            "template": "field",
+            "variant": "filled",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "clickable": true,
+            "ripple": true
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without",
+          "content": {
+            "template": "field",
+            "variant": "filled",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "clickable": true,
+            "ripple": false
+          }
+        }
+      ]
+    }
+  ]
+}

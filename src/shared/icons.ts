@@ -1,6 +1,9 @@
 // The official Material Symbols (Rounded) the examples use, from icons/ — see
 // scripts/icons.ts. Keys are the names the playground state already stores; values are
 // the symbol each one shows.
+import accessibilityNew from '../../icons/accessibility_new.svg' with { type: 'text' };
+import language from '../../icons/language.svg' with { type: 'text' };
+import settings from '../../icons/settings.svg' with { type: 'text' };
 import accountCircle from '../../icons/account_circle-fill.svg' with { type: 'text' };
 import add from '../../icons/add.svg' with { type: 'text' };
 import addAPhoto from '../../icons/add_a_photo.svg' with { type: 'text' };
@@ -8,8 +11,24 @@ import archive from '../../icons/archive.svg' with { type: 'text' };
 import arrowBack from '../../icons/arrow_back.svg' with { type: 'text' };
 import arrowForward from '../../icons/arrow_forward.svg' with { type: 'text' };
 import bookmark from '../../icons/bookmark.svg' with { type: 'text' };
+import brush from '../../icons/brush.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
+import checkBox from '../../icons/check_box.svg' with { type: 'text' };
+import remove from '../../icons/remove.svg' with { type: 'text' };
+import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
+import notifications from '../../icons/notifications.svg' with { type: 'text' };
+import lightMode from '../../icons/light_mode.svg' with { type: 'text' };
+import formatClear from '../../icons/format_clear.svg' with { type: 'text' };
+import formatPaint from '../../icons/format_paint.svg' with { type: 'text' };
+import borderStyle from '../../icons/border_style.svg' with { type: 'text' };
+import table from '../../icons/table.svg' with { type: 'text' };
+import formatLineSpacing from '../../icons/format_line_spacing.svg' with { type: 'text' };
+import formatIndentIncrease from '../../icons/format_indent_increase.svg' with { type: 'text' };
+import moreVert from '../../icons/more_vert.svg' with { type: 'text' };
+import skipPrevious from '../../icons/skip_previous.svg' with { type: 'text' };
+import playArrow from '../../icons/play_arrow.svg' with { type: 'text' };
+import checkBoxOutlineBlank from '../../icons/check_box_outline_blank.svg' with { type: 'text' };
 import chevronLeft from '../../icons/chevron_left.svg' with { type: 'text' };
 import chevronRight from '../../icons/chevron_right.svg' with { type: 'text' };
 import close from '../../icons/close.svg' with { type: 'text' };
@@ -18,6 +37,7 @@ import download from '../../icons/download.svg' with { type: 'text' };
 import edit from '../../icons/edit.svg' with { type: 'text' };
 import error from '../../icons/error.svg' with { type: 'text' };
 import favorite from '../../icons/favorite.svg' with { type: 'text' };
+import favoriteFill from '../../icons/favorite-fill.svg' with { type: 'text' };
 import firstPage from '../../icons/first_page.svg' with { type: 'text' };
 import formatBold from '../../icons/format_bold.svg' with { type: 'text' };
 import formatColorFill from '../../icons/format_color_fill.svg' with { type: 'text' };
@@ -36,11 +56,29 @@ import restaurant from '../../icons/restaurant.svg' with { type: 'text' };
 import search from '../../icons/search.svg' with { type: 'text' };
 import send from '../../icons/send.svg' with { type: 'text' };
 import snooze from '../../icons/snooze.svg' with { type: 'text' };
+import reply from '../../icons/reply.svg' with { type: 'text' };
 import star from '../../icons/star.svg' with { type: 'text' };
 import tab from '../../icons/tab.svg' with { type: 'text' };
 import undo from '../../icons/undo.svg' with { type: 'text' };
 import videocamOff from '../../icons/videocam_off.svg' with { type: 'text' };
 import alarm from '../../icons/alarm.svg' with { type: 'text' };
+import code from '../../icons/code.svg' with { type: 'text' };
+import layers from '../../icons/layers.svg' with { type: 'text' };
+import filterList from '../../icons/filter_list.svg' with { type: 'text' };
+import expandLess from '../../icons/expand_less.svg' with { type: 'text' };
+import keyboardDoubleArrowUp from '../../icons/keyboard_double_arrow_up.svg' with { type: 'text' };
+import bluetooth from '../../icons/bluetooth.svg' with { type: 'text' };
+import link from '../../icons/link.svg' with { type: 'text' };
+import wifi from '../../icons/wifi.svg' with { type: 'text' };
+import stars from '../../icons/stars.svg' with { type: 'text' };
+import podcasts from '../../icons/podcasts.svg' with { type: 'text' };
+import inboxFill from '../../icons/inbox-fill.svg' with { type: 'text' };
+import starsFill from '../../icons/stars-fill.svg' with { type: 'text' };
+import playArrowFill from '../../icons/play_arrow-fill.svg' with { type: 'text' };
+import pauseFill from '../../icons/pause-fill.svg' with { type: 'text' };
+import skipPreviousFill from '../../icons/skip_previous-fill.svg' with { type: 'text' };
+import skipNextFill from '../../icons/skip_next-fill.svg' with { type: 'text' };
+import article from '../../icons/article.svg' with { type: 'text' };
 import barChart from '../../icons/bar_chart.svg' with { type: 'text' };
 import bedtime from '../../icons/bedtime.svg' with { type: 'text' };
 import contentCopy from '../../icons/content_copy.svg' with { type: 'text' };
@@ -49,8 +87,10 @@ import contentPaste from '../../icons/content_paste.svg' with { type: 'text' };
 import explore from '../../icons/explore.svg' with { type: 'text' };
 import flight from '../../icons/flight.svg' with { type: 'text' };
 import folder from '../../icons/folder.svg' with { type: 'text' };
+import fontDownload from '../../icons/font_download.svg' with { type: 'text' };
 import folderOpen from '../../icons/folder_open.svg' with { type: 'text' };
 import hourglassBottom from '../../icons/hourglass_bottom.svg' with { type: 'text' };
+import image from '../../icons/image.svg' with { type: 'text' };
 import luggage from '../../icons/luggage.svg' with { type: 'text' };
 import musicNote from '../../icons/music_note.svg' with { type: 'text' };
 import openInNew from '../../icons/open_in_new.svg' with { type: 'text' };
@@ -61,22 +101,71 @@ import schedule from '../../icons/schedule.svg' with { type: 'text' };
 import share from '../../icons/share.svg' with { type: 'text' };
 import timer from '../../icons/timer.svg' with { type: 'text' };
 import videocam from '../../icons/videocam.svg' with { type: 'text' };
+import home from '../../icons/home.svg' with { type: 'text' };
+import homeFilled from '../../icons/home-fill.svg' with { type: 'text' };
+import chatBubble from '../../icons/chat_bubble.svg' with { type: 'text' };
+import groups from '../../icons/groups.svg' with { type: 'text' };
+import videoCameraFront from '../../icons/video_camera_front.svg' with { type: 'text' };
+import mailFilled from '../../icons/mail-fill.svg' with { type: 'text' };
 import visibility from '../../icons/visibility.svg' with { type: 'text' };
 import visibilityOff from '../../icons/visibility_off.svg' with { type: 'text' };
 import volumeOff from '../../icons/volume_off.svg' with { type: 'text' };
 import volumeUp from '../../icons/volume_up.svg' with { type: 'text' };
+import album from '../../icons/album.svg' with { type: 'text' };
+import cloud from '../../icons/cloud.svg' with { type: 'text' };
+import nearMe from '../../icons/near_me.svg' with { type: 'text' };
+import pause from '../../icons/pause.svg' with { type: 'text' };
+import presentToAll from '../../icons/present_to_all.svg' with { type: 'text' };
+import personSearch from '../../icons/person_search.svg' with { type: 'text' };
+import playlistAdd from '../../icons/playlist_add.svg' with { type: 'text' };
+import playlistPlay from '../../icons/playlist_play.svg' with { type: 'text' };
+import skipNext from '../../icons/skip_next.svg' with { type: 'text' };
+import arrowUpward from '../../icons/arrow_upward.svg' with { type: 'text' };
+import calendarToday from '../../icons/calendar_today.svg' with { type: 'text' };
+import chat from '../../icons/chat.svg' with { type: 'text' };
+import folderShared from '../../icons/folder_shared.svg' with { type: 'text' };
+import forest from '../../icons/forest.svg' with { type: 'text' };
+import landscape from '../../icons/landscape.svg' with { type: 'text' };
+import libraryMusic from '../../icons/library_music.svg' with { type: 'text' };
+import person from '../../icons/person.svg' with { type: 'text' };
+import pets from '../../icons/pets.svg' with { type: 'text' };
+import playCircle from '../../icons/play_circle.svg' with { type: 'text' };
+import loop from '../../icons/loop.svg' with { type: 'text' };
+import radio from '../../icons/radio.svg' with { type: 'text' };
+import shoppingCart from '../../icons/shopping_cart.svg' with { type: 'text' };
+import stop from '../../icons/stop-fill.svg' with { type: 'text' };
 
 const trim = (svg: string) => svg.trim();
 export const symbols = {
   accountCircle: trim(accountCircle),
+  accessibilityNew: trim(accessibilityNew),
+  language: trim(language),
+  settings: trim(settings),
   add: trim(add),
   bold: trim(formatBold),
   bookmark: trim(bookmark),
+  brush: trim(brush),
   check: trim(check),
+  checkBox: trim(checkBox),
+  remove: trim(remove),
+  expandMore: trim(expandMore),
+  notifications: trim(notifications),
+  lightMode: trim(lightMode),
+  formatClear: trim(formatClear),
+  formatPaint: trim(formatPaint),
+  borderStyle: trim(borderStyle),
+  table: trim(table),
+  formatLineSpacing: trim(formatLineSpacing),
+  formatIndentIncrease: trim(formatIndentIncrease),
+  moreVert: trim(moreVert),
+  skipPrevious: trim(skipPrevious),
+  playArrow: trim(playArrow),
+  checkBoxOutlineBlank: trim(checkBoxOutlineBlank),
   close: trim(close),
   download: trim(download),
   edit: trim(edit),
   heart: trim(favorite),
+  heartFill: trim(favoriteFill),
   inbox: trim(inbox),
   italic: trim(formatItalic),
   menu: trim(menu),
@@ -111,12 +200,30 @@ export const symbols = {
   mic: trim(mic),
   redo: trim(redo),
   snooze: trim(snooze),
+  reply: trim(reply),
   star: trim(star),
   tab: trim(tab),
   undo: trim(undo),
   videocamOff: trim(videocamOff),
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: trim(alarm),
+  code: trim(code),
+  layers: trim(layers),
+  filterList: trim(filterList),
+  expandLess: trim(expandLess),
+  keyboardDoubleArrowUp: trim(keyboardDoubleArrowUp),
+  bluetooth: trim(bluetooth),
+  link: trim(link),
+  wifi: trim(wifi),
+  stars: trim(stars),
+  podcasts: trim(podcasts),
+  inboxFill: trim(inboxFill),
+  starsFill: trim(starsFill),
+  playArrowFill: trim(playArrowFill),
+  pauseFill: trim(pauseFill),
+  skipPreviousFill: trim(skipPreviousFill),
+  skipNextFill: trim(skipNextFill),
+  article: trim(article),
   barChart: trim(barChart),
   bedtime: trim(bedtime),
   contentCopy: trim(contentCopy),
@@ -126,7 +233,9 @@ export const symbols = {
   flight: trim(flight),
   folder: trim(folder),
   folderOpen: trim(folderOpen),
+  fontDownload: trim(fontDownload),
   hourglassBottom: trim(hourglassBottom),
+  image: trim(image),
   luggage: trim(luggage),
   musicNote: trim(musicNote),
   openInNew: trim(openInNew),
@@ -137,19 +246,72 @@ export const symbols = {
   share: trim(share),
   timer: trim(timer),
   videocam: trim(videocam),
+  // The navigation bar's figures (src/shared/content/navigation-bar.ts).
+  home: trim(home),
+  homeFilled: trim(homeFilled),
+  chatBubble: trim(chatBubble),
+  groups: trim(groups),
+  videoCameraFront: trim(videoCameraFront),
+  mailFilled: trim(mailFilled),
+  // The bottom sheet playground's named sets (src/shared/content/bottom-sheet.ts).
+  album: trim(album),
+  cloud: trim(cloud),
+  nearMe: trim(nearMe),
+  pause: trim(pause),
+  personSearch: trim(personSearch),
+  presentToAll: trim(presentToAll),
+  playlistAdd: trim(playlistAdd),
+  playlistPlay: trim(playlistPlay),
+  skipNext: trim(skipNext),
+  // The actions playground. `stop` is the filled square: the outlined file is a frame,
+  // and the timer figure is a solid square.
+  arrowUpward: trim(arrowUpward),
+  calendarToday: trim(calendarToday),
+  chat: trim(chat),
+  folderShared: trim(folderShared),
+  forest: trim(forest),
+  landscape: trim(landscape),
+  libraryMusic: trim(libraryMusic),
+  person: trim(person),
+  pets: trim(pets),
+  playCircle: trim(playCircle),
+  loop: trim(loop),
+  radio: trim(radio),
+  shoppingCart: trim(shoppingCart),
+  stop: trim(stop),
 };
 
 /** Each symbol's file in icons/, named as fonts.google.com/icons names the symbol (`-fill` when filled). */
 const files: Record<keyof typeof symbols, string> = {
   accountCircle: 'account_circle-fill',
+  accessibilityNew: 'accessibility_new',
+  language: 'language',
+  settings: 'settings',
   add: 'add',
   bold: 'format_bold',
   bookmark: 'bookmark',
+  brush: 'brush',
   check: 'check',
+  checkBox: 'check_box',
+  remove: 'remove',
+  expandMore: 'expand_more',
+  notifications: 'notifications',
+  lightMode: 'light_mode',
+  formatClear: 'format_clear',
+  formatPaint: 'format_paint',
+  borderStyle: 'border_style',
+  table: 'table',
+  formatLineSpacing: 'format_line_spacing',
+  formatIndentIncrease: 'format_indent_increase',
+  moreVert: 'more_vert',
+  skipPrevious: 'skip_previous',
+  playArrow: 'play_arrow',
+  checkBoxOutlineBlank: 'check_box_outline_blank',
   close: 'close',
   download: 'download',
   edit: 'edit',
   heart: 'favorite',
+  heartFill: 'favorite-fill',
   inbox: 'inbox',
   italic: 'format_italic',
   menu: 'menu',
@@ -184,12 +346,30 @@ const files: Record<keyof typeof symbols, string> = {
   mic: 'mic',
   redo: 'redo',
   snooze: 'snooze',
+  reply: 'reply',
   star: 'star',
   tab: 'tab',
   undo: 'undo',
   videocamOff: 'videocam_off',
   // The navigation playground's named sets (src/shared/content/navigation-rail.ts and the drawer, tabs and menu).
   alarm: 'alarm',
+  code: 'code',
+  layers: 'layers',
+  filterList: 'filter_list',
+  expandLess: 'expand_less',
+  keyboardDoubleArrowUp: 'keyboard_double_arrow_up',
+  bluetooth: 'bluetooth',
+  link: 'link',
+  wifi: 'wifi',
+  stars: 'stars',
+  podcasts: 'podcasts',
+  inboxFill: 'inbox-fill',
+  starsFill: 'stars-fill',
+  playArrowFill: 'play_arrow-fill',
+  pauseFill: 'pause-fill',
+  skipPreviousFill: 'skip_previous-fill',
+  skipNextFill: 'skip_next-fill',
+  article: 'article',
   barChart: 'bar_chart',
   bedtime: 'bedtime',
   contentCopy: 'content_copy',
@@ -199,7 +379,9 @@ const files: Record<keyof typeof symbols, string> = {
   flight: 'flight',
   folder: 'folder',
   folderOpen: 'folder_open',
+  fontDownload: 'font_download',
   hourglassBottom: 'hourglass_bottom',
+  image: 'image',
   luggage: 'luggage',
   musicNote: 'music_note',
   openInNew: 'open_in_new',
@@ -210,6 +392,37 @@ const files: Record<keyof typeof symbols, string> = {
   share: 'share',
   timer: 'timer',
   videocam: 'videocam',
+  // The navigation bar's figures (src/shared/content/navigation-bar.ts).
+  home: 'home',
+  homeFilled: 'home-fill',
+  chatBubble: 'chat_bubble',
+  groups: 'groups',
+  videoCameraFront: 'video_camera_front',
+  mailFilled: 'mail-fill',
+  // The bottom sheet playground's named sets (src/shared/content/bottom-sheet.ts).
+  album: 'album',
+  cloud: 'cloud',
+  nearMe: 'near_me',
+  pause: 'pause',
+  personSearch: 'person_search',
+  presentToAll: 'present_to_all',
+  playlistAdd: 'playlist_add',
+  playlistPlay: 'playlist_play',
+  skipNext: 'skip_next',
+  arrowUpward: 'arrow_upward',
+  calendarToday: 'calendar_today',
+  chat: 'chat',
+  folderShared: 'folder_shared',
+  forest: 'forest',
+  landscape: 'landscape',
+  libraryMusic: 'library_music',
+  person: 'person',
+  pets: 'pets',
+  playCircle: 'play_circle',
+  loop: 'loop',
+  radio: 'radio',
+  shoppingCart: 'shopping_cart',
+  stop: 'stop-fill',
 };
 /** The icons/ file of a symbol's SVG (`edit`), when it is one of ours. */
 export const symbolFile = (svg: string): string | undefined => {

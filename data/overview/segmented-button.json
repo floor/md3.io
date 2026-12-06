@@ -1,0 +1,373 @@
+{
+  "component": "segmented-button",
+  "hero": {
+    "label": "hero",
+    "name": "music app's downloads",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "width": 400,
+      "height": 400
+    },
+    "content": {
+      "template": "downloads",
+      "title": "Your downloads",
+      "ariaLabel": "Downloads",
+      "segments": [
+        {
+          "value": "songs",
+          "text": "Songs",
+          "selected": true
+        },
+        {
+          "value": "albums",
+          "text": "Albums"
+        },
+        {
+          "value": "podcasts",
+          "text": "Podcasts"
+        }
+      ],
+      "lists": {
+        "songs": [
+          [
+            "Harbour Lights",
+            "Mara Quinn · 3:42",
+            "https://picsum.photos/id/1025/112/112"
+          ],
+          [
+            "Night Bus",
+            "The Lanterns · 4:15",
+            "https://picsum.photos/id/1062/112/112"
+          ],
+          [
+            "Low Tide",
+            "Elio Park · 2:58",
+            "https://picsum.photos/id/1011/112/112"
+          ],
+          [
+            "Paper Planes",
+            "June Avery · 3:21",
+            "https://picsum.photos/id/1074/112/112"
+          ]
+        ],
+        "albums": [
+          [
+            "Coastlines",
+            "Mara Quinn · 12 songs, 46 min",
+            "https://picsum.photos/id/1043/112/112"
+          ],
+          [
+            "After Hours",
+            "The Lanterns · 9 songs, 38 min",
+            "https://picsum.photos/id/1060/112/112"
+          ],
+          [
+            "Slow Weather",
+            "Elio Park · 11 songs, 42 min",
+            "https://picsum.photos/id/1036/112/112"
+          ]
+        ],
+        "podcasts": [
+          [
+            "The Daily Cut",
+            "Ep. 214 · 28 min",
+            "https://picsum.photos/id/1059/112/112"
+          ],
+          [
+            "Field Notes",
+            "Ep. 37 · 41 min",
+            "https://picsum.photos/id/1018/112/112"
+          ],
+          [
+            "Small Kitchen",
+            "Ep. 102 · 24 min",
+            "https://picsum.photos/id/1080/112/112"
+          ]
+        ]
+      }
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "name": "data usage",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "width": 380,
+      "height": 380
+    },
+    "content": {
+      "template": "data-usage",
+      "title": "Data usage",
+      "ariaLabel": "Period",
+      "segments": [
+        {
+          "value": "overall",
+          "text": "Overall",
+          "selected": true
+        },
+        {
+          "value": "daily",
+          "text": "Daily"
+        }
+      ],
+      "periods": {
+        "overall": {
+          "used": "8.94",
+          "unit": "GB",
+          "of": "of 15 GB this month",
+          "value": 60,
+          "apps": [
+            [
+              "Video",
+              "3.42 GB",
+              "videocam"
+            ],
+            [
+              "Maps",
+              "2.18 GB",
+              "explore"
+            ],
+            [
+              "Music",
+              "1.96 GB",
+              "libraryMusic"
+            ],
+            [
+              "Browser",
+              "1.38 GB",
+              "language"
+            ]
+          ]
+        },
+        "daily": {
+          "used": "412",
+          "unit": "MB",
+          "of": "of 500 MB a day",
+          "value": 82,
+          "apps": [
+            [
+              "Video",
+              "168 MB",
+              "videocam"
+            ],
+            [
+              "Maps",
+              "104 MB",
+              "explore"
+            ],
+            [
+              "Music",
+              "86 MB",
+              "libraryMusic"
+            ],
+            [
+              "Browser",
+              "54 MB",
+              "language"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "groups": [
+    {
+      "key": "mode",
+      "title": "Selection",
+      "text": "Single-select keeps one segment chosen, as radio buttons do; multi-select lets people choose any number, none included, as checkboxes do.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "single",
+          "name": "Single-select",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Places",
+            "segments": [
+              {
+                "value": "restaurants",
+                "text": "Restaurants",
+                "selected": true
+              },
+              {
+                "value": "bars",
+                "text": "Bars"
+              }
+            ]
+          }
+        },
+        {
+          "label": "multi",
+          "name": "Multi-select",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Price range",
+            "segments": [
+              {
+                "value": "1",
+                "text": "$"
+              },
+              {
+                "value": "2",
+                "text": "$$",
+                "selected": true
+              },
+              {
+                "value": "3",
+                "text": "$$$",
+                "selected": true
+              },
+              {
+                "value": "4",
+                "text": "$$$$"
+              }
+            ],
+            "mode": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "key": "icons",
+      "title": "Icons",
+      "text": "Text, or an icon beside the text. A selected segment shows a check mark in place of its icon.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "text",
+          "name": "Text",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Library",
+            "segments": [
+              {
+                "value": "music",
+                "text": "Music",
+                "selected": true
+              },
+              {
+                "value": "albums",
+                "text": "Albums"
+              },
+              {
+                "value": "podcasts",
+                "text": "Podcasts"
+              }
+            ]
+          }
+        },
+        {
+          "label": "icon",
+          "name": "Icon and text",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Library",
+            "segments": [
+              {
+                "value": "music",
+                "text": "Music",
+                "icon": "musicNote",
+                "selected": true
+              },
+              {
+                "value": "albums",
+                "text": "Albums",
+                "icon": "album"
+              },
+              {
+                "value": "podcasts",
+                "text": "Podcasts",
+                "icon": "podcasts"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "density",
+      "title": "Density",
+      "text": "Each step down takes 4px from the height: 40, 36 and 32px. Only the height changes.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "default",
+          "name": "Default",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Calendar view",
+            "segments": [
+              {
+                "value": "day",
+                "text": "Day"
+              },
+              {
+                "value": "week",
+                "text": "Week",
+                "selected": true
+              },
+              {
+                "value": "month",
+                "text": "Month"
+              }
+            ]
+          }
+        },
+        {
+          "label": "comfortable",
+          "name": "Comfortable",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Calendar view",
+            "segments": [
+              {
+                "value": "day",
+                "text": "Day"
+              },
+              {
+                "value": "week",
+                "text": "Week",
+                "selected": true
+              },
+              {
+                "value": "month",
+                "text": "Month"
+              }
+            ],
+            "density": "comfortable"
+          }
+        },
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "element",
+            "ariaLabel": "Calendar view",
+            "segments": [
+              {
+                "value": "day",
+                "text": "Day"
+              },
+              {
+                "value": "week",
+                "text": "Week",
+                "selected": true
+              },
+              {
+                "value": "month",
+                "text": "Month"
+              }
+            ],
+            "density": "compact"
+          }
+        }
+      ],
+      "set": true,
+      "stack": true
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-30
 status: published
 ---
 
-# Tooltip
+# Tooltips
 
-A tooltip is a short label for another element, shown on hover and on focus: it names an icon
-button, or says what a control does, in a few words. It holds nothing to act on. See the
+A tooltip adds a short description to another element, shown on hover and on focus. It says
+what a control does in a few words. It holds nothing to act on. See the
 [M3 tooltips guidelines](https://m3.material.io/components/tooltips/overview).
 
 ## Usage
@@ -52,7 +52,9 @@ tooltip:
 
 `setTarget()` moves a tooltip to another element, so one tooltip can serve a list. `layer:
 'top'` shows it in the browser's top layer, above any clipping or stacking; the web component
-always is.
+always is. When a tooltip's target opens a menu, pressing the target or pressing `Enter` or `Space`
+hides the tooltip at once; it stays hidden while the target's menu is open and returns only on a
+hover or focus after the menu closes.
 
 ## API
 
@@ -67,6 +69,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `target` | `HTMLElement` | `undefined` | The element it describes |
 | `position` | `TooltipPosition` | `'bottom'` | Where it sits against the target |
 | `variant` | `'default' \| 'plain' \| 'rich'` | `'default'` | `default` and `plain` are M3's plain tooltip, on `inverse-surface`; `rich` is M3's rich tooltip, on `surface-container` |
+| `caret` | `boolean` | `false` | A caret toward the target, and the tooltip 8dp from it. From 3.17; 3.16 always had it |
 | `visible` | `boolean` | `false` | Whether it shows at once |
 | `showDelay` / `hideDelay` | `number` | `300` / `100` | How long before it shows or hides, in ms |
 | `showOnHover` / `showOnFocus` | `boolean` | `true` | Whether the pointer, and focus, show it |
@@ -100,19 +103,15 @@ A tooltip has no events.
 
 ## Accessibility
 
-- A `tooltip`, and its target's `aria-describedby` names it: the label is read as the target's
-  description. It does not name the target; an icon button still needs its own `ariaLabel`.
-- Focus shows it as the pointer does, and `Escape` hides it without moving focus.
-- The pointer can move from the target onto the tooltip without it hiding.
-- Hidden, it is `aria-hidden`.
+<!-- accessibility -->
 
 ## Styling
 
 ```css
 .mtrl-tooltip, .mtrl-tooltip--visible { }
 .mtrl-tooltip--default, .mtrl-tooltip--plain, .mtrl-tooltip--rich { }
-.mtrl-tooltip--top, .mtrl-tooltip--right, .mtrl-tooltip--bottom, .mtrl-tooltip--left { }
-.mtrl-tooltip__arrow { }
+.mtrl-tooltip--top, .mtrl-tooltip--bottom { }
+.mtrl-tooltip__arrow { }   /* with caret */
 ```
 
 ## Measurements
@@ -123,4 +122,4 @@ A tooltip has no events.
 | Text | Body Small, `inverse-on-surface` |
 | Padding | 4dp above and below, 8dp at the sides |
 | Rich | `surface-container`, 12dp corners, elevation 2, 320dp wide at most; Body Medium, `on-surface-variant`; 12dp above and below, 16dp at the sides |
-| Distance from the target | 8dp |
+| Distance from the target | 4dp; 8dp with a caret |

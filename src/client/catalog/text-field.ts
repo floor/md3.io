@@ -1,7 +1,11 @@
 // The text-field card: <m-text-field>.
+import { define as defineButtonCard } from './button';
 import 'material/elements/css/text-field';
 import { defineTextField } from 'material/elements';
 
-export const define = (): void => {
+export const define = (visual?: Element): void => {
+  defineButtonCard();
   defineTextField();
+  // A figure's scene may hold one.
+  if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
 };

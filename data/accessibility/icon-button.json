@@ -1,0 +1,435 @@
+{
+  "component": "icon-button",
+  "figure": {
+    "label": "keyboard",
+    "name": "icon button's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        {
+          "id": "edit",
+          "icon": "edit",
+          "ariaLabel": "Edit"
+        },
+        {
+          "id": "delete",
+          "icon": "delete",
+          "ariaLabel": "Delete",
+          "disabled": true
+        },
+        {
+          "id": "like",
+          "icon": "heart",
+          "selectedIcon": "heartFill",
+          "ariaLabel": "Like",
+          "toggle": true
+        }
+      ]
+    }
+  },
+  "parts": {
+    "edit": {
+      "role": "button",
+      "name": "Edit"
+    },
+    "delete": {
+      "role": "button",
+      "name": "Delete"
+    },
+    "like": {
+      "role": "button",
+      "name": "Like"
+    },
+    "pressed": {
+      "role": "button",
+      "name": "Like",
+      "reach": {
+        "from": "like",
+        "press": [
+          "Enter"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Tab skips disabled icon buttons. Try an action and a toggle here.",
+    "rows": [
+      {
+        "on": "Buttons",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Goes to the next or the previous enabled button.",
+        "checks": [
+          {
+            "from": "edit",
+            "press": [
+              "Tab"
+            ],
+            "focus": "like",
+            "states": [
+              {
+                "part": "delete",
+                "of": "disabled",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "like",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "edit"
+          }
+        ]
+      },
+      {
+        "on": "Icon button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Presses the button.",
+        "checks": [
+          {
+            "from": "edit",
+            "press": [
+              "Enter"
+            ],
+            "event": "click",
+            "focus": "edit"
+          },
+          {
+            "from": "edit",
+            "press": [
+              "Space"
+            ],
+            "event": "click",
+            "focus": "edit"
+          }
+        ]
+      },
+      {
+        "on": "Toggle icon button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects or clears the toggle button, keeping the focus on it.",
+        "checks": [
+          {
+            "from": "like",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "like",
+            "states": [
+              {
+                "part": "like",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "like",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "focus": "like",
+            "states": [
+              {
+                "part": "like",
+                "of": "aria-pressed",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "like",
+            "press": [
+              "Enter",
+              "Enter"
+            ],
+            "states": [
+              {
+                "part": "like",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          },
+          {
+            "from": "like",
+            "press": [
+              "Space",
+              "Space"
+            ],
+            "states": [
+              {
+                "part": "like",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Focus follows the buttons' order in both reading directions. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "edit",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {
+          "elements": [
+            {
+              "id": "edit",
+              "icon": "edit",
+              "ariaLabel": "Edit"
+            },
+            {
+              "id": "like",
+              "icon": "heart",
+              "selectedIcon": "heartFill",
+              "ariaLabel": "Like",
+              "toggle": true
+            }
+          ]
+        },
+        "stops": 2
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {
+          "elements": [
+            {
+              "id": "edit",
+              "icon": "edit",
+              "ariaLabel": "Edit"
+            },
+            {
+              "id": "like",
+              "icon": "heart",
+              "selectedIcon": "heartFill",
+              "ariaLabel": "Like",
+              "toggle": true
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Icon button",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Disabled icon button",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": "Disabled, with `disabled`"
+      },
+      {
+        "part": "Toggle icon button",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": "Pressed or not pressed"
+      }
+    ],
+    "trees": [
+      {
+        "name": "action tree",
+        "root": "edit",
+        "tree": "- button \"Edit\""
+      },
+      {
+        "name": "disabled tree",
+        "root": "delete",
+        "tree": "- button \"Delete\" [disabled]"
+      },
+      {
+        "name": "toggle tree",
+        "root": "like",
+        "tree": "- button \"Like\""
+      },
+      {
+        "name": "pressed tree",
+        "root": "like",
+        "after": "pressed",
+        "tree": "- button \"Like\" [pressed]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "The narrow extra-small and small icon buttons can be pressed over at least 48 by 48px, beyond their visible edges. Round and square have the same target. Density keeps that target when it shrinks the container.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Xs round",
+        "set": {
+          "elements": [
+            {
+              "id": "edit",
+              "icon": "edit",
+              "ariaLabel": "Edit",
+              "size": "xs",
+              "shape": "round",
+              "width": "narrow"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Xs square",
+        "set": {
+          "elements": [
+            {
+              "id": "edit",
+              "icon": "edit",
+              "ariaLabel": "Edit",
+              "size": "xs",
+              "shape": "square",
+              "width": "narrow"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "S round",
+        "set": {
+          "elements": [
+            {
+              "id": "edit",
+              "icon": "edit",
+              "ariaLabel": "Edit",
+              "size": "s",
+              "shape": "round",
+              "width": "narrow"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "S square",
+        "set": {
+          "elements": [
+            {
+              "id": "edit",
+              "icon": "edit",
+              "ariaLabel": "Edit",
+              "size": "s",
+              "shape": "square",
+              "width": "narrow"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 5.8,
+      "part": "edit",
+      "on": ".mtrl-icon-button__icon",
+      "variants": [
+        {
+          "name": "filled",
+          "attributes": {
+            "variant": "filled"
+          }
+        },
+        {
+          "name": "tonal",
+          "attributes": {
+            "variant": "tonal"
+          }
+        },
+        {
+          "name": "outlined",
+          "attributes": {
+            "variant": "outlined"
+          }
+        },
+        {
+          "name": "standard",
+          "attributes": {
+            "variant": "standard"
+          }
+        },
+        {
+          "name": "filled selected",
+          "attributes": {
+            "variant": "filled",
+            "toggle": "",
+            "selected": ""
+          }
+        },
+        {
+          "name": "tonal selected",
+          "attributes": {
+            "variant": "tonal",
+            "toggle": "",
+            "selected": ""
+          }
+        },
+        {
+          "name": "outlined selected",
+          "attributes": {
+            "variant": "outlined",
+            "toggle": "",
+            "selected": ""
+          }
+        },
+        {
+          "name": "standard selected",
+          "attributes": {
+            "variant": "standard",
+            "toggle": "",
+            "selected": ""
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 5.8:1 in every variant.",
+      "**Reduced motion:** the selected icon’s color still fades with the system’s setting.",
+      "**Text size:** the icons keep their size when the page’s base text size increases. Zoom enlarges the whole button.",
+      "**Right to left:** the buttons follow the reading direction; their Tab order stays the same."
+    ]
+  },
+  "app": {
+    "text": "Give every icon button a name that describes its action, not its picture.",
+    "example": "icon-button:\n  icon: menuIcon\n  ariaLabel: Open menu\n  on click: openMenu()",
+    "points": [
+      "Hide the icon’s own SVG from assistive technology with `aria-hidden=\"true\"`, so the button has one name.",
+      "Use `toggle` for a selection. Its `aria-pressed` follows the selected state; do not set it yourself.",
+      "Disabled buttons leave the tab order. Leave room for the 48 by 48px target around small buttons."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, filled and tonal icon buttons have no visible edge against the page, selected or not selected. Outlined keeps a 1px border. A fix is planned."
+  ]
+}

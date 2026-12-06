@@ -1,5 +1,11 @@
+import { resolveTheme } from './theme-choice';
+import { codeWithTheme } from './theme-code';
 import type { ToolbarConfig, ToolbarButtonItem } from 'material/components/toolbar';
+import { embeddedImports, embeddedIn } from './embedded-elements';
 import { symbols } from './icons';
+import { addons, isAddon } from './addons';
+import { stepperDemoCode } from './content/stepper-demo';
+import { formSnippet } from './content/form';
 import { nameIcons } from './icon-code';
 import { icons as buttonIcons, themes } from './button';
 
@@ -21,6 +27,14 @@ export const componentIcons: Record<string, string> = {
   error: symbols.error,
   visibility: symbols.visibility,
   visibilityOff: symbols.visibilityOff,
+  calendarToday: symbols.calendarToday,
+  chevronRight: symbols.chevronRight,
+  frontHand: symbols.frontHand,
+  stop: symbols.stop,
+  playCircle: symbols.playCircle,
+  shoppingCart: symbols.shoppingCart,
+  arrowUpward: symbols.arrowUpward,
+  flight: symbols.flight,
 };
 // The types and control helpers live in content/types.ts so the content modules can
 // import them without importing this registry; re-exported here for their consumers.
@@ -34,6 +48,7 @@ import { fabComponent } from './content/fab';
 import { fabMenuComponent } from './content/fab-menu';
 import { iconButtonComponent } from './content/icon-button';
 import { splitButtonComponent } from './content/split-button';
+import { segmentedButtonComponent } from './content/segmented-button';
 import { checkboxChildChecked, checkboxComponent, currentCheckboxChildren } from './content/checkbox';
 import { chipsComponent } from './content/chips';
 import { datepickerComponent } from './content/datepicker';
@@ -44,13 +59,13 @@ import { sliderComponent } from './content/slider';
 import { switchComponent } from './content/switch';
 import { textFieldComponent, trailingBehaviour, type TrailingBehaviour } from './content/text-field';
 import { timePickerComponent } from './content/timepicker';
-import { bottomAppBarComponent } from './content/bottom-app-bar';
-import { drawerActiveOptions, drawerComponent } from './content/drawer';
+import { drawerActiveOptions, navigationDrawerComponent } from './content/navigation-drawer';
 import { menuComponent, menuSelectedId } from './content/menu';
-import { navigationRailComponent, railActiveOptions, railHeader } from './content/navigation-rail';
+import { navigationRailComponent, railActiveOptions, railHeaderForm } from './content/navigation-rail';
+import { barActiveOptions, navigationBarComponent } from './content/navigation-bar';
 import { tabActiveOptions, tabsAriaLabel, tabsComponent } from './content/tabs';
 import { toolbarComponent, toolbarContent } from './content/toolbar';
-import { appBarActions, appBarContent, topAppBarComponent } from './content/top-app-bar';
+import { appBarActions, appBarContent, appBarComponent } from './content/app-bar';
 import { bottomSheetComponent } from './content/bottom-sheet';
 import { cardComponent } from './content/card';
 import { carouselComponent } from './content/carousel';
@@ -62,7 +77,7 @@ import { badgeComponent } from './content/badge';
 import { loadingIndicatorComponent } from './content/loading-indicator';
 import { progressComponent } from './content/progress';
 import { snackbarComponent } from './content/snackbar';
-import { tooltipComponent } from './content/tooltip';
+import { tooltipComponent, tooltipTarget } from './content/tooltip';
 
 /**
  * The toolbar's config as its element takes it: icon buttons in `items`, text buttons in
@@ -80,11 +95,12 @@ export function toolbarElementConfig(state: ComponentState): Record<string, unkn
     ...(content.overflow ? { overflow: content.overflow } : {}), ...(content.overflowPosition ? { overflowPosition: content.overflowPosition } : {}),
   };
 }
-export const components = {
+const materialComponents = {
   button: buttonComponent,
   'icon-button': iconButtonComponent,
   'button-group': buttonGroupComponent,
   'split-button': splitButtonComponent,
+  'segmented-button': segmentedButtonComponent,
   fab: fabComponent,
   'fab-menu': fabMenuComponent,
   'extended-fab': extendedFabComponent,
@@ -99,11 +115,11 @@ export const components = {
   datepicker: datepickerComponent,
   timepicker: timePickerComponent,
   'navigation-rail': navigationRailComponent,
-  drawer: drawerComponent,
+  'navigation-bar': navigationBarComponent,
+  'navigation-drawer': navigationDrawerComponent,
   tabs: tabsComponent,
   menu: menuComponent,
-  'top-app-bar': topAppBarComponent,
-  'bottom-app-bar': bottomAppBarComponent,
+  'app-bar': appBarComponent,
   toolbar: toolbarComponent,
   card: cardComponent,
   list: listComponent,
@@ -118,11 +134,16 @@ export const components = {
   snackbar: snackbarComponent,
   tooltip: tooltipComponent,
 };
+export const components = { ...materialComponents, ...addons };
 export type ComponentSlug = keyof typeof components;
-export const componentSlugs = Object.keys(components) as ComponentSlug[];
-export const playgroundGroups = [...new Set(componentSlugs.map(slug => components[slug].group))].map(label => ({
-  label, slugs: componentSlugs.filter(slug => components[slug].group === label),
-}));
+/** Site status, independent of the installed Material factory/module names. */
+/** Components outside the `material` index, by the entry their factory is imported from. */
+export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button' };
+export const componentDeprecations: Partial<Record<ComponentSlug, { replacement: string; href: string }>> = {
+  // material 3.17 deprecates it: "Use the connected button group" (dist/components/segmented-button/element.d.ts).
+  'segmented-button': { replacement: 'Button groups', href: '/components/button-group/' },
+};
+export const componentSlugs = Object.keys(materialComponents) as (keyof typeof materialComponents)[];
 export const isComponent = (slug: string): slug is ComponentSlug => Object.hasOwn(components, slug);
 export function normalizeComponentState(slug: ComponentSlug, input: unknown): ComponentState {
   const raw = input && typeof input === 'object' ? input as Record<string, unknown> : {};
@@ -145,10 +166,17 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     const allowed = railActiveOptions(state);
     if (!allowed.some(option => option.value === state.active)) state.active = allowed[0]?.value ?? 'inbox';
   }
-  if (slug === 'drawer') {
-    const allowed = drawerActiveOptions(state);
+  if (slug === 'navigation-bar') {
+    const allowed = barActiveOptions(state);
     if (!allowed.some(option => option.value === state.active)) state.active = allowed[0]?.value ?? 'inbox';
   }
+  if (slug === 'navigation-drawer') {
+    const allowed = drawerActiveOptions(state);
+    if (!allowed.some(option => option.value === state.active)) state.active = allowed[0]?.value ?? 'inbox';
+    state.namedDestinations = state.destinations !== 'default';
+  }
+  if (slug === 'button-group') state.groupDefault = !state.groupSet || state.groupSet === 'default';
+  if (slug === 'fab-menu') state.menuSetDefault = !state.menuSet || state.menuSet === 'default';
   if (slug === 'tabs') {
     state.tabsDefault = !state.tabSet || state.tabSet === 'default';
     if (state.tabsDefault && state.count === '3' && ['drafts', 'archive', 'trash'].includes(String(state.active))) state.active = 'inbox';
@@ -163,13 +191,15 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     state.linearDeterminate = state.linear && state.determinate;
   }
   if (slug === 'list') {
-    state.hasSupporting = state.lines !== '1';
-    state.threeLines = state.lines === '3';
-    state.selectable = state.selection !== 'none';
+    // A named list fixes its items: the layout and content controls are for the default's own.
+    state.listContentDefault = !state.listSet || state.listSet === 'default';
+    state.hasSupporting = state.lines !== '1' && state.listContentDefault;
+    state.threeLines = state.lines === '3' && state.listContentDefault;
+    state.selectable = state.selection !== 'none' && state.listContentDefault;
     state.extraSelectable = state.selectable && state.count === '5';
     let selected = false;
     ['first', 'second', 'third', 'fourth', 'fifth'].forEach((key, index) => {
-      const keep = !!state[key] && state.selection !== 'none' && index < Number(state.count) && (state.selection === 'multi' || !selected);
+      const keep = !!state[key] && !!state.listContentDefault && state.selection !== 'none' && index < Number(state.count) && (state.selection === 'multi' || !selected);
       selected ||= keep;
       state[key] = keep;
     });
@@ -202,29 +232,65 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     // The Value control is for the one standalone box; a parent-and-children group's
     // boxes submit their own values, so it disables while the family is on.
     state.standalone = state.family !== true;
+    // The visitor's mix. Checked and unchecked replace it; a set from another option
+    // list, or a standalone box, is dropped. Absent, the family's own mix applies.
+    const stored = typeof raw.checkedChildren === 'string' ? raw.checkedChildren : '';
+    if (state.family === true && state.state === 'checked') state.checkedChildren = currentCheckboxChildren(state).map(child => child.value).join(',');
+    else if (state.family === true && state.state === 'unchecked') state.checkedChildren = '__none__';
+    else if (state.family === true && stored === '__none__') state.checkedChildren = '__none__';
+    else if (state.family === true && stored !== '') {
+      const allowed = new Set(currentCheckboxChildren(state).map(child => child.value));
+      const parts = stored.split(',').filter(Boolean);
+      if (parts.length > 0 && parts.every(part => allowed.has(part))) state.checkedChildren = parts.join(',');
+    }
   }
   // A named toolbar action set fixes the item list: the count and toggle controls are for the default sets.
   if (slug === 'toolbar') state.actionsDefault = state.actions === 'default';
   if (slug === 'menu') state.itemsDefault = !state.menuSet || state.menuSet === 'default';
-  if (slug === 'top-app-bar') state.contextDefault = !state.context || state.context === 'default';
-  if (slug === 'datepicker' && state.value && state.endDate && String(state.endDate) < String(state.value)) state.endDate = state.value!;
+  // A named collection fixes the slides: the captions and the current-slide control are for the default's twenty-four.
+  if (slug === 'carousel') state.slidesDefault = !state.carouselSet || state.carouselSet === 'default';
+  if (slug === 'app-bar') state.contextDefault = !state.context || state.context === 'default';
+  // A named sheet fixes the content: the title and body controls are for the default's own.
+  if (slug === 'bottom-sheet') state.sheetContentDefault = !state.sheetSet || state.sheetSet === 'default';
+  if (slug === 'side-sheet') state.sheetContentDefault = !state.sheetSet || state.sheetSet === 'default';
+  // A named card fixes its words the same way: the title, subtitle and body controls are for the default's own.
+  if (slug === 'card') state.cardContentDefault = !state.cardSet || state.cardSet === 'default';
+  // So does a named dialog: its title, subtitle and body controls are for the default's own.
+  if (slug === 'dialog') state.dialogContentDefault = !state.dialogSet || state.dialogSet === 'default';
+  if (slug === 'datepicker') {
+    // A named picker fixes its label and dates: those controls are for the default's own.
+    state.dateContentDefault = !state.dateSet || state.dateSet === 'default';
+    state.dateOpen = !state.dateContentDefault;
+    state.rangeEndEnabled = !!state.range && !!state.dateContentDefault;
+    if (state.value && state.endDate && String(state.endDate) < String(state.value)) state.endDate = state.value!;
+  }
   if (slug === 'radios') {
     state.isDelivery = !state.optionSet || state.optionSet === 'default' || state.optionSet === 'express-delivery' || state.optionSet === 'delivery';
     state.optionSetDefault = !state.optionSet || state.optionSet === 'default';
     if (state.disableExpress && state.value === 'express') state.value = 'standard';
   }
-  if (slug === 'select' && state.disableBanana && state.value === 'banana') state.value = 'apple';
-  state.theme = themes.find(theme => theme === raw.theme) ?? 'baseline';
+  if (slug === 'select') {
+    // A named field fixes its label, value and options: those controls are for the fruit field.
+    state.selectContentDefault = !state.selectSet || state.selectSet === 'default';
+    if (state.disableBanana && state.value === 'banana') state.value = 'apple';
+  }
+  if (slug === 'search') state.searchContentDefault = !state.searchSet || state.searchSet === 'default';
+  if (slug === 'timepicker') state.timeContentDefault = !state.timeSet || state.timeSet === 'default';
+  const appearance = resolveTheme({ theme: raw.theme, contrast: raw.contrast });
+  state.theme = appearance.theme;
+  if (appearance.contrast !== 'standard') state.contrast = appearance.contrast; else delete state.contrast;
   state.mode = raw.mode === 'dark' ? 'dark' : 'light';
   return state;
 }
 export function initialComponentState(slug: ComponentSlug): ComponentState {
   return normalizeComponentState(slug, Object.fromEntries(components[slug].controls.map(control => [control.key, control.initial])));
 }
+/** The catalog name is plural (Dialogs). The button opens one, so the label stays singular. */
+const openOne = { dialog: 'dialog', 'bottom-sheet': 'bottom sheet', 'side-sheet': 'side sheet' } as const;
 /** The configuration the framework code is generated from: the config, and what the preview adds beside it. */
 export function elementConfig(slug: ComponentSlug, state: ComponentState): Record<string, unknown> {
   const config = components[slug].config(state) as Record<string, unknown>;
-  if (slug === 'top-app-bar' || slug === 'bottom-app-bar') return { ...config, ...appBarContent(slug, state) };
+  if (slug === 'app-bar') return { ...config, ...appBarContent(state) };
   // The button beside an overlay that opens it: the drawer's while it is modal or closed.
   const trigger = (text: string, ariaLabel?: string) => ({ trigger: { text, variant: 'tonal', ...(ariaLabel ? { ariaLabel } : {}) } });
   switch (slug) {
@@ -236,12 +302,12 @@ export function elementConfig(slug: ComponentSlug, state: ComponentState): Recor
         : config.items;
       return { ...config, items, ...trigger(String(state.text), String(state.text).trim() ? undefined : 'Open menu') };
     }
-    case 'dialog': case 'bottom-sheet': case 'side-sheet': return { ...config, ...trigger(`Open ${components[slug].name.toLowerCase()}`) };
-    case 'drawer': return state.variant === 'modal' || !state.open ? { ...config, ...trigger('Open drawer') } : config;
+    case 'dialog': case 'bottom-sheet': case 'side-sheet': return { ...config, ...trigger(`Open ${openOne[slug]}`) };
+    case 'navigation-drawer': return state.variant === 'modal' || !state.open ? { ...config, ...trigger('Open navigation drawer') } : config;
     // The rail's while nothing else expands it, as the preview shows it.
     case 'navigation-rail': {
-      const header = railHeader(state);
-      const headerSlot = header?.text
+      const header = railHeaderForm(state);
+      const headerSlot = header?.kind === 'extended'
         ? { headerExtended: { icon: header.icon, text: header.text, ariaLabel: header.ariaLabel } }
         : header ? { headerFab: { icon: header.icon, ariaLabel: header.ariaLabel } } : {};
       return state.layout === 'modal' || state.hideWhenCollapsed || !state.showToggle
@@ -249,9 +315,27 @@ export function elementConfig(slug: ComponentSlug, state: ComponentState): Recor
         : { ...config, ...headerSlot };
     }
     case 'timepicker': return { ...config, ...trigger('Choose time') };
+    // The factory config has no `open`. The element attribute does
+    // (`material/src/elements/datepicker.ts`, `open`), written when the scenario's calendar is open.
+    case 'datepicker': return state.dateOpen === true ? { ...config, open: true } : config;
     case 'snackbar': return { ...config, open: state.visible === true, ...trigger('Show snackbar') };
-    case 'tooltip': return { ...config, target: { icon: componentIcons.heart, ariaLabel: 'Favorite', variant: 'tonal' } };
+    case 'tooltip': return { ...config, target: tooltipTarget(state) };
     case 'select': return String(state.label).trim() ? config : { ...config, ariaLabel: 'Select an option' };
+    // The factory opens with `open()`. The element tabs declare the same thing
+    // with the `open` attribute, which the generator writes from this key.
+    case 'fab-menu': return { ...config, open: state.open === true };
+    // The factory takes `trailingItems`. The element takes `trailing-icon`
+    // (`material/src/elements/search.ts`, the attribute, mapped into `trailingItems` at create).
+    case 'search': {
+      const items = config.trailingItems;
+      if (!Array.isArray(items) || items.length === 0) return config;
+      const first = items[0];
+      if (!first || typeof first !== 'object' || !('content' in first)) return config;
+      const rest = { ...config };
+      delete rest.trailingItems;
+      const label = 'ariaLabel' in first && typeof first.ariaLabel === 'string' ? first.ariaLabel : undefined;
+      return { ...rest, trailingIcon: first.content, ...(label ? { trailingLabel: label } : {}) };
+    }
     // A parent over its children is not one element: m-checkbox's only slot is its
     // label (material/src/elements/checkbox.ts), so the element tabs render the
     // parent and carry the children as a stated gap (`Not yet exposed by the
@@ -265,7 +349,7 @@ export function elementConfig(slug: ComponentSlug, state: ComponentState): Recor
   }
 }
 /** The vanilla code of a playground, with its icons as named constants (`editIcon`). */
-export function componentCode(slug: ComponentSlug, state: ComponentState): string {
+function unthemedComponentCode(slug: ComponentSlug, state: ComponentState): string {
   return nameIcons(buildComponentCode(slug, state), trailingHandler(slug, state)?.icons ?? []);
 }
 
@@ -295,6 +379,8 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 }
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
+  if (slug === 'form') return formSnippet(components.form.config(state));
+  if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
   if (components[slug].group === 'Navigation') return navigationCode(slug, state);
   if (components[slug].group === 'Containment') return containmentCode(slug, state);
   if (components[slug].group === 'Communication') return communicationCode(slug, state);
@@ -318,12 +404,17 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
     slug === 'radios' ? `radios.element.setAttribute('aria-label', '${radioAriaLabel(state)}');\n` :
     slug === 'text-field' && !string(state, 'label').trim() ? `textField.input.setAttribute('aria-label', 'Text field');\n` :
     slug === 'select' && !string(state, 'label').trim() ? `select.textField.input.setAttribute('aria-label', 'Select an option');\n` :
-    slug === 'timepicker' ? `const openButton = createButton({ text: 'Choose time', variant: 'tonal' });\nopenButton.on('click', () => timePicker.open());\ntimePicker.element.append(openButton.element);\n` : '');
-  const calls = `${state.collapsed === true ? `${component.variable}.collapse();\n` : ''}${state.lowered === true ? `${component.variable}.lower();\n` : ''}`;
+    slug === 'timepicker' ? "const openButton = createButton({ text: `Choose time · ${timePicker.getValue()}`, variant: 'tonal' });\nopenButton.on('click', () => timePicker.open());\ntimePicker.on('change', () => openButton.setText(`Choose time · ${timePicker.getValue()}`));\ntimePicker.on('confirm', () => openButton.setText(`Choose time · ${timePicker.getValue()}`));\ntimePicker.element.append(openButton.element);\n" : '');
+  const calls = `${state.collapsed === true ? `${component.variable}.collapse();\n` : ''}${state.lowered === true ? `${component.variable}.lower();\n` : ''}${slug === 'fab-menu' && state.open === true ? `${component.variable}.open();\n` : ''}`;
+  // After the picker is in the page: a modal's dialog opens only once it is connected.
+  const openAfter = slug === 'datepicker' && state.dateOpen === true ? `${component.variable}.open();\n` : '';
   const styles = component.styles.includes('full') ? "import 'material/styles';\n" : ["base", ...component.styles].map(style => `import 'material/styles/${style}';\n`).join('');
-  return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from 'material';\n${styles}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
+  // An opt-in factory is not on the package entry (material 3.17.0's dist/components/index.js): its own module.
+  const library = isAddon(slug) ? 'material-addons' : optInFactories[slug] ? `material/components/${optInFactories[slug]}` : 'material';
+  const addonStyle = isAddon(slug) ? "import 'material-addons/styles';\n" : '';
+  return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from '${library}';\n${styles}${addonStyle}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
-    `const ${component.variable} = ${component.factory}(${config});\n${calls}${setup}\ndocument.body.append(${component.variable}.element);\n\n// When the view is removed:\n${slug === 'timepicker' ? '// openButton.destroy();\n' : ''}// ${component.variable}.destroy();\n`;
+    `const ${component.variable} = ${component.factory}(${config});\n${calls}${setup}\ndocument.body.append(${component.variable}.element);\n${openAfter}\n// When the view is removed:\n${slug === 'timepicker' ? '// openButton.destroy();\n' : ''}// ${component.variable}.destroy();\n`;
 }
 
 function checkboxFamilyCode(state: ComponentState): string {
@@ -365,34 +456,36 @@ function navigationCode(slug: ComponentSlug, state: ComponentState): string {
     if (selected) after += `menu.setSelected('${selected}');\n`;
     cleanup = '// trigger.destroy();\n';
   }
-  if (slug === 'drawer' || slug === 'navigation-rail') {
+  if (slug === 'navigation-drawer' || slug === 'navigation-rail') {
     // The opener is on the stage only while the rail or drawer does not show itself:
     // a standard open drawer and a rail with its own toggle have none.
-    const showTrigger = slug === 'drawer'
+    const showTrigger = slug === 'navigation-drawer'
       ? state.variant === 'modal' || !state.open
       : state.layout === 'modal' || state.hideWhenCollapsed || !state.showToggle;
-    const method = slug === 'drawer' ? 'open' : 'expand';
+    const method = slug === 'navigation-drawer' ? 'open' : 'expand';
     after = `${component.variable}.on('select', event => console.log(event.id));\n`;
     if (showTrigger) {
       imports.push('createButton');
-      after = `const trigger = createButton({ text: 'Open ${slug === 'drawer' ? 'drawer' : 'navigation'}', variant: 'tonal' });\ntrigger.on('click', () => ${component.variable}.${method}());\ndocument.body.append(trigger.element);\n` + after;
+      after = `const trigger = createButton({ text: 'Open ${slug === 'navigation-drawer' ? 'navigation drawer' : 'navigation'}', variant: 'tonal' });\ntrigger.on('click', () => ${component.variable}.${method}());\ndocument.body.append(trigger.element);\n` + after;
       cleanup = '// trigger.destroy();\n';
     }
   }
+  if (slug === 'navigation-bar') after = `${component.variable}.on('select', event => console.log(event.id));\n`;
   if (slug === 'navigation-rail') {
-    const header = railHeader(state);
+    const header = railHeaderForm(state);
     if (header) {
-      imports.push(header.text ? 'createExtendedFab' : 'createFab');
-      const fabConfig = header.text
+      const extended = header.kind === 'extended';
+      imports.push(extended ? 'createExtendedFab' : 'createFab');
+      const fabConfig = extended
         ? { icon: header.icon, text: header.text, ariaLabel: header.ariaLabel }
         : { icon: header.icon, ariaLabel: header.ariaLabel };
-      before = `const header = ${header.text ? 'createExtendedFab' : 'createFab'}(${literal(fabConfig)});\n\n`;
+      before = `const header = ${extended ? 'createExtendedFab' : 'createFab'}(${literal(fabConfig)});\n\n`;
       cleanup = `// header.destroy();\n${cleanup}`;
     }
   }
   if (slug === 'tabs') after = `tabs.element.setAttribute('aria-label', '${tabsAriaLabel(state)}');\ntabs.on('change', event => console.log(event.value));\n`;
-  if (slug === 'top-app-bar' && state.context && state.context !== 'default') {
-    const content = appBarContent('top-app-bar', state);
+  if (slug === 'app-bar' && state.context && state.context !== 'default') {
+    const content = appBarContent(state);
     if (content.actions.length || content.leading) imports.push('createIconButton');
     if (content.actions.length) {
       after = `const actions = ${literal(content.actions)}.map(config => createIconButton(config));\nactions.forEach(button => topBar.addTrailingElement(button.element));\n`;
@@ -408,24 +501,15 @@ function navigationCode(slug: ComponentSlug, state: ComponentState): string {
       cleanup += '// action.destroy();\n';
     }
     after += `topBar.setScrollState(${state.scrolled});\n`;
-  } else if (slug === 'top-app-bar' || slug === 'bottom-app-bar') {
+  } else if (slug === 'app-bar') {
     imports.push('createIconButton');
-    after = `const actions = ${literal(appBarActions(state))}.map(config => createIconButton(config));\nactions.forEach(button => ${component.variable}.${slug === 'top-app-bar' ? 'addTrailingElement' : 'addAction'}(button.element));\n`;
+    after = `const actions = ${literal(appBarActions(state))}.map(config => createIconButton(config));\nactions.forEach(button => topBar.addTrailingElement(button.element));\n`;
     cleanup = '// actions.forEach(button => button.destroy());\n';
-    if (slug === 'top-app-bar') {
-      if (state.leading) {
-        after += `const navigation = createIconButton(${literal({ icon: componentIcons.menu, ariaLabel: 'Open navigation' })});\ntopBar.addLeadingElement(navigation.element);\n`;
-        cleanup += '// navigation.destroy();\n';
-      }
-      after += `topBar.setScrollState(${state.scrolled});\n`;
-    } else {
-      if (state.hasFab) {
-        imports.push('createFab');
-        after += `const fab = createFab(${literal({ icon: componentIcons.add, ariaLabel: String(state.fabLabel).trim() || 'Compose' })});\nbottomBar.addFab(fab.element);\n`;
-        cleanup += '// fab.destroy();\n';
-      }
-      if (!state.visible) after += 'bottomBar.hide();\n';
+    if (state.leading) {
+      after += `const navigation = createIconButton(${literal({ icon: componentIcons.menu, ariaLabel: 'Open navigation' })});\ntopBar.addLeadingElement(navigation.element);\n`;
+      cleanup += '// navigation.destroy();\n';
     }
+    after += `topBar.setScrollState(${state.scrolled});\n`;
   }
   // A toolbar's named action set pairs a FAB with the bar (passed at creation, as the
   // factory takes it) and opens a menu from the trailing more button it adds itself.
@@ -446,9 +530,10 @@ function navigationCode(slug: ComponentSlug, state: ComponentState): string {
     ];
     if (extras.length) config = config.replace(/\n\}$/, `,\n  ${extras.join(',\n  ')}\n}`);
   }
-  if (slug === 'navigation-rail' && railHeader(state)) config = config.replace(/\n\}$/, ',\n  header: header.element\n}');
-  const headerStyle = slug === 'navigation-rail' && railHeader(state)?.text ? 'extended-fab' : slug === 'navigation-rail' && railHeader(state) ? 'fab' : '';
-  const buttonStyle = slug === 'top-app-bar' && appBarContent('top-app-bar', state).trailingButton ? 'button' : '';
+  const headerForm = slug === 'navigation-rail' ? railHeaderForm(state) : undefined;
+  if (headerForm) config = config.replace(/\n\}$/, ',\n  header: header.element\n}');
+  const headerStyle = headerForm?.kind === 'extended' ? 'extended-fab' : headerForm ? 'fab' : '';
+  const buttonStyle = slug === 'app-bar' && appBarContent(state).trailingButton ? 'button' : '';
   const styles = ['base', ...component.styles, ...(headerStyle ? [headerStyle] : []), ...(buttonStyle ? [buttonStyle] : [])].map(style => `import 'material/styles/${style}';\n`).join('');
   return `import { ${imports.join(', ')} } from 'material';\n${styles}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
@@ -459,12 +544,27 @@ function communicationCode(slug: ComponentSlug, state: ComponentState): string {
   const component = components[slug];
   const literal = (value: unknown) => JSON.stringify(value, null, 2).replace(/^(\s*)"([a-zA-Z]+)":/gm, '$1$2:');
   const hasTarget = slug === 'badge' || slug === 'tooltip';
-  const styles = ['base', ...component.styles].map(style => `import 'material/styles/${style}';\n`).join('');
+  const uploadTarget = slug === 'tooltip' && state.target === 'upload';
+  const presentTarget = slug === 'tooltip' && state.target === 'present';
+  // `fab` is a preview style, not one of `styles`: the default tabs do not import it.
+  const styles = ['base', ...component.styles, ...(uploadTarget ? ['fab'] : [])].map(style => `import 'material/styles/${style}';\n`).join('');
   let before = '';
   let config = literal(component.config(state));
   let after = `document.body.append(${component.variable}.element);\n`;
   let cleanup = '';
-  if (hasTarget) {
+  if (uploadTarget) {
+    const target = tooltipTarget(state);
+    before = `const target = createFab(${literal({ icon: target.icon, ariaLabel: target.ariaLabel })});\ndocument.body.append(target.element);\n\n`;
+    config = config.replace(/\n}$/, ',\n  target: target.element\n}');
+    after = '';
+    cleanup = '// target.destroy();\n';
+  } else if (presentTarget) {
+    const target = tooltipTarget(state);
+    before = `const target = createIconButton(${literal({ icon: target.icon, ariaLabel: target.ariaLabel, variant: target.variant })});\ndocument.body.append(target.element);\n\n`;
+    config = config.replace(/\n}$/, ',\n  target: target.element\n}');
+    after = '';
+    cleanup = '// target.destroy();\n';
+  } else if (hasTarget) {
     before = `const target = createIconButton(${literal({ icon: componentIcons[slug === 'badge' ? 'inbox' : 'heart'], ariaLabel: slug === 'badge' ? 'Inbox' : 'Favorite', variant: 'tonal' })});\ndocument.body.append(target.element);\n\n`;
     config = config.replace(/\n}$/, ',\n  target: target.element\n}');
     after = '';
@@ -475,7 +575,7 @@ function communicationCode(slug: ComponentSlug, state: ComponentState): string {
   } else if (slug === 'progress' && state.variant === 'linear') {
     after = "progress.element.style.width = 'min(100%, 360px)';\n" + after;
   }
-  return `import { ${component.factory}${hasTarget ? ', createIconButton' : slug === 'snackbar' ? ', createButton' : ''} } from 'material';\n${styles}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
+  return `import { ${component.factory}${uploadTarget ? ', createFab' : hasTarget ? ', createIconButton' : slug === 'snackbar' ? ', createButton' : ''} } from 'material';\n${styles}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
     `${before}const ${component.variable} = ${component.factory}(${config});\n${after}\n// When the view is removed:\n${slug === 'snackbar' ? '// snackbar.hide();\n' : ''}// ${component.variable}.destroy();\n${cleanup}`;
 }
@@ -484,21 +584,39 @@ function containmentCode(slug: ComponentSlug, state: ComponentState): string {
   const component = components[slug];
   const hasTrigger = ['dialog', 'bottom-sheet', 'side-sheet'].includes(slug);
   const shown = component.config(state) as Record<string, unknown>;
-  // The preview's twenty-four photos would bury the code: three show the shape.
-  const slides = slug === 'carousel' ? (shown.slides as unknown[]) : [];
-  const config = JSON.stringify(slug === 'carousel' ? { ...shown, slides: slides.slice(0, 3) } : shown, null, 2).replace(/^(\s*)"([a-zA-Z]+)":/gm, '$1$2:')
-    .replace(/(\n  slides: \[)/, slides.length > 3 ? `\n  // The preview shows ${slides.length} photos; three are listed here.$1` : '$1');
+  // Card media that is inline art: the library's media API takes an element, which the
+  // code builds from the shared markup before the card, so the same art shows everywhere.
+  const art = slug === 'card' && !!shown.media && typeof shown.media === 'object' && typeof (shown.media as { markup?: unknown }).markup === 'string'
+    ? (shown.media as { markup: string }).markup : undefined;
+  const elementRef = '"\\u0000media"';
+  const printable = art
+    ? { ...shown, media: { element: '\u0000media', aspectRatio: (shown.media as { aspectRatio?: string }).aspectRatio, position: (shown.media as { position?: string }).position } }
+    : shown;
+  // The Vanilla snippet lists every slide the preview and the other tabs list.
+  const config = JSON.stringify(printable, null, 2).replace(/^(\s*)"([a-zA-Z]+)":/gm, '$1$2:')
+    .replace(elementRef, 'media');
   const styles = ['base', ...component.styles].map(style => `import 'material/styles/${style}';\n`).join('');
+  // A material element in the markup upgrades only once it is defined.
+  const nested = embeddedIn(tag => new RegExp(`<${tag}[\\s>]`).test(config));
+  const embedded = nested.flatMap(embeddedImports).map(line => `${line}\n`).join('');
+  const define = nested.map(entry => `${entry.define}();\n`).join('');
+  const before = art ? `// The demo art is inline SVG, so this snippet needs no image files.\nconst media = document.createElement('div');\nmedia.setHTML(${JSON.stringify(art)});\n` : '';
   let setup = '';
   if (slug === 'list' && state.trailing === 'control') setup += `const onListAction = (event) => {\n  const action = event.target.closest('[data-list-action]');\n  if (action) console.log('Saved:', action.dataset.listAction);\n};\nlist.element.addEventListener('click', onListAction);\n`;
-  if (hasTrigger) setup = `const trigger = createButton({ text: 'Open ${component.name.toLowerCase()}', variant: 'tonal' });\ntrigger.on('click', () => ${component.variable}.${slug === 'bottom-sheet' ? 'expand' : 'open'}());\ndocument.body.append(trigger.element);\n`;
+  if (hasTrigger) setup = `const trigger = createButton({ text: 'Open ${openOne[slug as keyof typeof openOne]}', variant: 'tonal' });\ntrigger.on('click', () => ${component.variable}.${slug === 'bottom-sheet' ? 'expand' : 'open'}());\ndocument.body.append(trigger.element);\n`;
   else {
     if (slug === 'divider') setup += `const container = document.createElement('div');\ncontainer.style.cssText = 'display:flex;align-items:center;width:100%;max-width:400px;flex-direction:${state.orientation === 'vertical' ? 'column' : 'row'};${state.orientation === 'vertical' ? 'height:200px;' : ''}';\ndivider.element.style.flex = '1';\ncontainer.append(divider.element);\ndocument.body.append(container);\n`;
-    if (slug === 'carousel') setup += "// A carousel needs a container with a defined height.\ncarousel.element.style.height = '320px';\n";
+    if (slug === 'carousel') setup += "// A carousel needs a container with a defined height.\ncarousel.element.style.height = '320px';\n" + (state.slidesDefault ? '' : "// Capped as the playground's preview caps it, so the same photos stay in view.\ncarousel.element.style.maxWidth = '560px';\n");
     if (slug !== 'divider') setup += `document.body.append(${component.variable}.element);\n`;
     if (slug === 'carousel') setup += "\n// Drive it from your own controls: carousel.next(), carousel.prev(), carousel.goTo(index).\n// 'change' reports every move: from the API, a swipe, the keyboard or a trackpad.\ncarousel.on('change', ({ value }) => console.log(`Slide ${value + 1} of ${carousel.slides.getCount()}`));\n";
   }
-  return `import { ${component.factory}${hasTrigger ? ', createButton' : ''} } from 'material';\n${styles}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
+  // An opt-in component's factory comes from its own entry (material/components/segmented-button).
+  const factoryImport = optInFactories[slug] ? `import { ${component.factory} } from 'material/components/${optInFactories[slug]}';\n` : `import { ${component.factory}${hasTrigger ? ', createButton' : ''} } from 'material';\n`;
+  return `${factoryImport}${styles}${embedded}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
-    `${slug === 'card' && state.media || slug === 'carousel' || slug === 'list' && ['image', 'video'].includes(String(state.leading)) ? '// Replace the demo image paths with your own images.\n' : ''}const ${component.variable} = ${component.factory}(${config});\n${setup}\n// When the view is removed:\n// ${component.variable}.destroy();\n${slug === 'list' && state.trailing === 'control' ? '// list.element.removeEventListener(\'click\', onListAction);\n' : hasTrigger ? '// trigger.destroy();\n' : slug === 'divider' ? '// container.remove();\n' : ''}`;
+    `${before}${define}${slug === 'card' && state.media && !art || slug === 'carousel' || slug === 'list' && ['image', 'video'].includes(String(state.leading)) ? '// Replace the demo image paths with your own images.\n' : ''}const ${component.variable} = ${component.factory}(${config});\n${setup}\n// When the view is removed:\n// ${component.variable}.destroy();\n${slug === 'list' && state.trailing === 'control' ? '// list.element.removeEventListener(\'click\', onListAction);\n' : hasTrigger ? '// trigger.destroy();\n' : slug === 'divider' ? '// container.remove();\n' : ''}`;
+}
+
+export function componentCode(slug: ComponentSlug, state: ComponentState): string {
+  return codeWithTheme('vanilla', unthemedComponentCode(slug, state), { theme: String(state.theme), mode: String(state.mode), contrast: String(state.contrast ?? 'standard') });
 }
