@@ -4,7 +4,10 @@
 
 - `main` serves production md3.io using released material.
 - `next` serves next.md3.io: work in progress using material@next when it is a prerelease newer than latest, otherwise material@latest.
-- Features merge by pull request into `next`. When material releases, a release pull request merges `next` into `main`.
-- Fixes go to `main` and merge forward into `next` the same day.
+- Features start from `next` and merge by pull request into `next`. Only live-site fixes go to `main`; merge them forward into `next` the same day. Never cherry-pick from `next` into `main`.
+- Use merge commits. Do not rebase or force-push `next` or `main`.
+- `next` requires the same reviews and gates as `main`.
+- `next` uses only published material packages, never a local link. It follows material@next with the fallback described above; `main` uses only released material.
+- At each material release, a release pull request merges `next` into `main`.
 
 `MD3_PREVIEW=next` controls only the preview banner, noindex headers and robots response. It is not a feature flag.
