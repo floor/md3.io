@@ -12,6 +12,9 @@ import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
 import { define as defineSwitch } from './switch';
 import { define as defineRadios } from './radios';
+import { define as defineTextField } from './text-field';
+import { define as defineSelect } from './select';
+import { define as defineFab } from './fab';
 
 // Open in place rather than over the page: the dialog sits in the card, in the flow.
 registerStyles({
@@ -27,15 +30,20 @@ registerStyles({
     + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
     + '.catalog-dialog--scene .mtrl-dialog__overlay{position:absolute;padding:16px}'
     + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;zoom:0.85}'
+    // The full-screen variant fills the whole screen, with no scrim: nothing is left to dim. Its container runs up
+    // under the status bar, which the screen draws over it (styles/catalog.css), as M3's figures show.
+    + '.catalog-dialog--scene .mtrl-dialog__overlay:has(.mtrl-dialog--fullscreen){padding:0;background:none}'
+    + '.catalog-dialog--scene .mtrl-dialog--fullscreen{width:100%;height:100%;zoom:1;padding-top:33px;box-sizing:border-box}'
+    + '.new-alarm{display:flex;flex-direction:column;gap:16px}.new-alarm>*{width:100%}'
     + '.catalog-dialog .mtrl-radios,.catalog-dialog m-radios{display:block;padding-block:8px}'
-    // A property section's dialog keeps its own width (its size).
-    // A property section's dialog takes material's own width for its size, out of a 600px container.
-    + '.catalog-dialog.catalog-dialog--sized{width:600px}'
+    // A property section's dialog takes material's own width for its size, out of a 760px block: small and
+    // medium stop at their caps, full width spans it less its margins. M3 caps a basic dialog at 560dp, so material's
+    // `large` is deprecated (https://m3.material.io/components/dialogs/specs, read 2026-12-05: "Maximum width 560dp").
+    + '.catalog-dialog.catalog-dialog--sized{width:760px;max-width:100%}'
     + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog--small{width:80%;max-width:360px}'
     // Medium is the default: its dialog has neither size class. The overlay spans the container so the widths resolve.
     + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog__overlay{width:100%!important}'
-    + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog:not(.mtrl-dialog--small):not(.mtrl-dialog--large){width:90%;max-width:560px}'
-    + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog--large{width:95%;max-width:560px}',
+    + '.catalog-dialog.catalog-dialog--sized .mtrl-dialog:not(.mtrl-dialog--small):not(.mtrl-dialog--fullwidth){width:90%;max-width:560px}',
 });
 
 const choices = [{ value: 'none', label: 'None' }, { value: 'bright', label: 'Bright' }, { value: 'chimes', label: 'Chimes' }, { value: 'waves', label: 'Waves' }];
@@ -86,6 +94,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
       modal: false, autofocus: false, trapFocus: false, closeOnOverlayClick: false, container: host,
       buttons: buttons.map((button, index) => index < buttons.length - 1 ? button : { ...button, onClick: () => {
+        if (!radios()) return;
         chosen = radios()?.value ?? null;
         const shown = screen()?.querySelector('[data-alarm-sound]');
         if (config.scene && shown) shown.textContent = labelOf(chosen);
@@ -115,11 +124,15 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); current?.destroy(); } };
 };
 
-const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'catalog-dialog', SETTLE_STYLES];
+const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'text-field', 'select', 'catalog-dialog', SETTLE_STYLES];
 export const define = (): void => {
   // The glance's alarm screen has a switch (Snooze); the dialog's content, radios.
   defineSwitch();
   defineRadios();
+  // The full-screen variant: its screen's FAB, its fields.
+  defineFab();
+  defineTextField();
+  defineSelect();
   surface('md3-catalog-dialog', styles, () => dialogSurface());
   figure('md3-catalog-dialog-figure', styles, (options, scene) => dialogSurface({ options, scene: scene.in === 'alarm', section: scene.in !== 'alarm' && scene.in !== 'marks' }, scene.sized === true));
 };

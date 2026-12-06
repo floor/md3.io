@@ -1,0 +1,106 @@
+{
+ "schema": 3,
+ "family": "divider",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/divider/specs",
+ "activeTokens": 2,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.divider.color",
+   "component": "divider",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "divider"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline-variant",
+    "light": "#CAC4D0",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/divider/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "outlineVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.divider.thickness",
+   "component": "divider",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "divider"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "1dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/divider/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "1px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "1.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 1.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [],
+ "check": {
+  "rowsWithMaterialValue": 8,
+  "mappedRows": 8,
+  "unmappedRows": 0,
+  "materialTokens": 2,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ }
+}

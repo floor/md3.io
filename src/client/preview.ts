@@ -62,6 +62,7 @@ import { createIconButtonScene } from './icon-button-scene';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
 import { createSegmentedScene } from './segmented-scene';
+import { createScaffold } from 'material/components/scaffold';
 import createFab from 'material/components/fab';
 import { createFabScene } from './fab-scene';
 import createFabMenu from 'material/components/fab-menu';
@@ -964,6 +965,13 @@ function create(state: ComponentState) {
       element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
       element.append(card);
       return { element, destroy: () => { order?.destroy(); group.destroy(); } };
+    }
+    case 'scaffold': {
+      // A frame with its panes named, each a placeholder: the scaffold has no playground of its own yet.
+      const config = components.scaffold.config(state);
+      const names: Record<string, string[]> = { 'list-detail': ['list', 'detail'], 'supporting-pane': ['main', 'supporting'], feed: ['feed'], 'single-pane': ['main'] };
+      const panes = Object.fromEntries((names[config.layout ?? 'list-detail'] ?? []).map(pane => { const box = document.createElement('div'); box.textContent = pane; return [pane, box]; }));
+      return createScaffold({ ...config, panes });
     }
     case 'segmented-button': return createSegmentedScene(state, message);
     case 'split-button': {

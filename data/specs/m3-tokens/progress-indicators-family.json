@@ -1,0 +1,1599 @@
+{
+ "schema": 3,
+ "family": "progress-indicators",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/progress-indicators/specs",
+ "activeTokens": 38,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.progress-indicator.linear.indeterminate.active-indicator.wave.wavelength",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "20dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.active-indicator.color",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.track.color",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.stop-indicator.color",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.active-indicator.shape",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.track.shape",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.stop-indicator.shape",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.active-indicator.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.track.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.stop-indicator.size",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.active-indicator-track-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.height",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.with-wave.height",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "10dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.active-indicator.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.track.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.stop-indicator.size",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.stop-indicator.trailing-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.TrailingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.active-indicator.wave.amplitude",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "3dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.active-indicator.wave.wavelength",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.track-active-indicator-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.height",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.with-wave.height",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "14dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.active-indicator.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.track.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.stop-indicator.size",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.track-active-indicator-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.linear.thick.stop-indicator.trailing-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "linear",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "linear",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.TrailingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.size",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "40px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "40.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.active-indicator.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.active-indicator.wave.amplitude",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "1.6dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.active-indicator.wave.wavelength",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "15dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.track-active-indicator-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.track.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CircularProgressIndicatorTokens.TrackThickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.with-wave.size",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "48dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "40px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "40.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.thick.size",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "52dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "40px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "40.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.thick.active-indicator.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.thick.track.thickness",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CircularProgressIndicatorTokens.TrackThickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.progress-indicator.circular.thick.track-active-indicator-space",
+   "component": "progress-indicators",
+   "set": {
+    "group": "colour",
+    "name": "circular",
+    "component": "progress-indicators"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "circular",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/progress-indicators/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [],
+ "check": {
+  "rowsWithMaterialValue": 3,
+  "mappedRows": 3,
+  "unmappedRows": 0,
+  "materialTokens": 7,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ }
+}

@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
+import { isHiddenComponent } from '../shared/visibility';
 import { addonSlugs, addonsPublic, isAddonPath, playgroundHref } from '../shared/addons';
 import { playgroundPublic, stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
@@ -55,7 +56,7 @@ export function sitemapPages(): SitemapPage[] {
   const add = (path: string, priority: string, ...files: string[]) => pages.push({ path, priority, lastmod: lastmod(...files) });
   add('/', '1.0', shell('homepage'));
   add('/components/', '0.9', shell('catalog'), 'src/server/catalog.ts');
-  for (const slug of componentSlugs) {
+  for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
     add(`/components/${slug}/`, '0.8', ...componentFiles(slug), shell('component-tab'), 'src/server/component-overview.ts');
     if (playgroundPublic) add(`/components/${slug}/playground/`, '0.7', ...componentFiles(slug), shell('component'));
   }
@@ -139,17 +140,18 @@ export const jsonForScript = (value: unknown): string =>
  * breadcrumb's (structuredData).
  */
 export function documentTitle(path: string, name: string): string {
-  if (path === '/') return 'md3.io – Material 3 Expressive components for the web';
-  if (path === '/components/') return 'Material 3 Expressive components for the web | md3.io';
-  if (path === '/develop/') return 'Material Design 3 for the web: guides | md3.io';
+  // No site name in titles (the owner, 2026-12-06): search results show it already, from og:site_name and WebSite.
+  if (path === '/') return 'The Material Component Library';
+  if (path === '/components/') return 'All Material 3 Expressive components for the web';
+  if (path === '/develop/') return 'Material Design 3 for the web: guides';
   const tab = /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.exec(path)?.[1];
   const component = name.replace(/: (Develop|Accessibility)$/, '');
-  if (tab === 'develop') return `${component} API and examples – Material Design 3 | md3.io`;
-  if (tab === 'accessibility') return `${component} accessibility – Material Design 3 | md3.io`;
-  if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component | md3.io`;
+  if (tab === 'develop') return `${component} API and examples – Material Design 3`;
+  if (tab === 'accessibility') return `${component} accessibility – Material Design 3`;
+  if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component`;
   // A framework guide ties its framework to Material Design 3 Expressive (the owner, 2026-12-03); the other
   // guides, under /develop/, /styles/ and /get-started/, name Material Design 3 for the web.
-  if (/^\/develop\/frameworks\/[a-z]+\/$/.test(path)) return `${name} components for Material Design 3 Expressive | md3.io`;
-  if (/^\/(?:develop|styles|get-started)\/[a-z0-9-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
-  return `${name} | md3.io`;
+  if (/^\/develop\/frameworks\/[a-z]+\/$/.test(path)) return `${name} components for Material Design 3 Expressive`;
+  if (/^\/(?:develop|styles|get-started)\/[a-z0-9-]+\/$/.test(path)) return `${name} – Material Design 3 for the web`;
+  return name;
 }

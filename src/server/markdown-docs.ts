@@ -5,6 +5,7 @@ import { getStartedMarkdown } from './get-started';
 // facts filled in, links made absolute (to the .md twins), and each ```example block turned
 // into the code the page shows, framework by framework.
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
+import { isHiddenComponent } from '../shared/visibility';
 import { components, componentSlugs } from '../shared/components';
 import { docHref, documentSource, frameworkCards, frameworkGuides, guideGroups, isGuide, addonDocSlugs } from './content';
 import { exampleCode, parseExample } from './example-block';
@@ -73,7 +74,7 @@ const INTRO = 'material is an independent Material Design 3 component library fo
 export function llmsTxt(): string {
   const line = (name: string, href: string, note = '') => `- [${name}](${SITE}${href})${note ? `: ${note}` : ''}`;
   const guides = guideGroups.map(group => `## ${group.label}\n\n${group.items.map(item => line(item.name, markdownHref(item.slug), item.summary)).join('\n')}`).join('\n\n');
-  const list = [...componentSlugs].filter(isComponentDoc).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
+  const list = [...componentSlugs].filter(slug => isComponentDoc(slug) && !isHiddenComponent(slug)).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
   // A component's accessibility notes are listed when its document has them.
   const componentLines = list.map(slug => line(`${components[slug].name}`, markdownHref(slug), `${components[slug].description}${componentTabMarkdown(slug, 'accessibility') ? ` Accessibility: ${SITE}${markdownHref(slug, 'accessibility')}` : ''}`));
   return `# md3.io: material, Material 3 Expressive components for the web\n\n> ${INTRO}\n\n${line('Get started', '/get-started.md', 'Installation, frameworks and theming overview')}\n\n${guides}\n\n## Components\n\nEach component's API, usage and examples (and, after it, its accessibility notes).\n\n${componentLines.join('\n')}\n\n## Optional\n\n${line('Everything at once', '/llms-full.txt', 'every guide and component document in one file')}\n`;
@@ -82,7 +83,7 @@ export function llmsTxt(): string {
 /** /llms-full.txt: every guide, then every component, whole. */
 export function llmsFullTxt(): string {
   const guides = guideGroups.flatMap(group => group.items.map(item => item.slug));
-  const list = [...componentSlugs].filter(isComponentDoc).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
+  const list = [...componentSlugs].filter(slug => isComponentDoc(slug) && !isHiddenComponent(slug)).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
   const part = (slug: string) => `<!-- ${SITE}${markdownHref(slug)} -->\n\n${documentMarkdown(slug)}`;
   return `# md3.io: material, Material 3 Expressive components for the web\n\n> ${INTRO}\n\n${getStartedMarkdown()}\n---\n\n${[...guides, ...list].map(part).join('\n---\n\n')}`;
 }

@@ -49,6 +49,7 @@ import { fabMenuComponent } from './content/fab-menu';
 import { iconButtonComponent } from './content/icon-button';
 import { splitButtonComponent } from './content/split-button';
 import { segmentedButtonComponent } from './content/segmented-button';
+import { scaffoldComponent } from './content/scaffold';
 import { checkboxChildChecked, checkboxComponent, currentCheckboxChildren } from './content/checkbox';
 import { chipsComponent } from './content/chips';
 import { datepickerComponent } from './content/datepicker';
@@ -133,12 +134,13 @@ const materialComponents = {
   'loading-indicator': loadingIndicatorComponent,
   snackbar: snackbarComponent,
   tooltip: tooltipComponent,
+  scaffold: scaffoldComponent,
 };
 export const components = { ...materialComponents, ...addons };
 export type ComponentSlug = keyof typeof components;
 /** Site status, independent of the installed Material factory/module names. */
 /** Components outside the `material` index, by the entry their factory is imported from. */
-export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button' };
+export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button', scaffold: 'scaffold' };
 export const componentDeprecations: Partial<Record<ComponentSlug, { replacement: string; href: string }>> = {
   // material 3.17 deprecates it: "Use the connected button group" (dist/components/segmented-button/element.d.ts).
   'segmented-button': { replacement: 'Button groups', href: '/components/button-group/' },

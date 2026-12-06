@@ -16,7 +16,7 @@
 .matrix-facts .matrix-muted { line-height: 16px; }
 
 /* Summary cards, one per browser */
-.matrix-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.matrix-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .matrix-card { display: block; }
 .matrix-card :is(p) { margin: 0; }
 .matrix-card__browser { font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
@@ -24,9 +24,11 @@
 .matrix-card__score strong { font-weight: 500; }
 .matrix-card__body { display: flex; align-items: center; gap: 16px; }
 .matrix-card__text { flex: 1; min-width: 0; }
-.matrix-card m-progress { flex: none; }
+.matrix-card m-progress, .matrix-impl-media m-progress { flex: none; }
 .matrix-card__rest { margin-top: 12px !important; font-size: 13px; color: var(--text-muted); }
 .matrix-card::part(card), .matrix-card .mtrl-card { padding: 8px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
+/* The cards in a row share its height. */
+.matrix-summary > .matrix-card::part(card), .matrix-summary > .matrix-card .mtrl-card { height: 100%; box-sizing: border-box; }
 
 /* Caution line */
 .matrix-caution { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 12px 16px; border-radius: 12px; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); font-size: 14px; line-height: 1.5; }
@@ -40,7 +42,7 @@
 .matrix-chip-group > span { font: 500 12px/16px var(--font-sans); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
 
 /* Sticky column header */
-.matrix-colhead { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: var(--matrix-cols); gap: 0; margin-top: 24px; padding: 10px 16px; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--bg, var(--mtrl-sys-color-surface)); font: 500 12px/16px var(--font-sans); letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
+.matrix-colhead { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: var(--matrix-cols); gap: 0; margin-top: 24px; padding: 10px 16px; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--bg, var(--mtrl-sys-color-surface)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .matrix-colhead > span:not(:first-child) { text-align: right; padding-right: 12px; }
 
 /* Sections */
@@ -51,25 +53,54 @@
 .matrix-section__head h2 a { color: inherit; text-decoration: none; }
 .matrix-section__head h2 a:hover { text-decoration: underline; }
 .matrix-badge { padding: 2px 10px; border-radius: 10px; font: 500 12px/18px var(--font-sans); background: color-mix(in srgb, var(--mtrl-sys-color-primary) 14%, transparent); color: var(--mtrl-sys-color-primary); }
-.matrix-badge--drift { background: var(--mtrl-sys-color-error-container); color: var(--mtrl-sys-color-on-error-container); }
+.matrix-badge--drift { background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
 .matrix-section__ticks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; }
 .matrix-ticks { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--text-muted); }
 .matrix-ticks__label { margin-right: 6px; }
 .matrix-tick { width: 6px; height: 14px; border-radius: 2px; background: var(--mtrl-sys-color-outline-variant); }
-.matrix-tick--match { background: var(--md3-success); }
-.matrix-tick--drift { background: var(--mtrl-sys-color-error); }
+.matrix-tick--match { background: var(--mtrl-sys-color-primary); }
+.matrix-tick--drift { background: var(--mtrl-sys-color-tertiary); }
 .matrix-detail em { font-style: normal; color: var(--text-muted); }
 .matrix-empty { margin: 0; padding: 8px 16px; font-size: 14px; color: var(--text-muted); }
 
 /* Rows */
-.matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 16px; overflow: hidden; }
+/* The list as M3's own token tables draw theirs: one tinted container, roomy rows, an open row's details on the surface. */
+.matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-low); }
+/* A component's page: one panel holds the list's header, its filters, the column names and the rows. clip, not
+   hidden, so the column names stay sticky. */
+.matrix-panel { margin-top: 24px; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: clip; background: var(--mtrl-sys-color-surface-container-low); }
+.matrix-panel .matrix-section { padding-top: 0; }
+.matrix-panel .matrix-section + .matrix-section { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-panel .matrix-section__head { padding: 20px 24px 12px; }
+.matrix-panel .matrix-rows { border: 0; border-radius: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-panel .matrix-colhead { margin-top: 0; background: var(--mtrl-sys-color-surface-container-low); }
+.matrix-panel .matrix-colhead, .matrix-panel .matrix-colhead + .matrix-rows { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-panel .matrix-colhead + .matrix-rows { border-top: 0; }
+.matrix-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 12px 12px 24px; }
+.matrix-toolbar__title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.matrix-toolbar__title h2 { margin: 0; font: 400 22px/28px var(--font-sans); }
+.matrix-toolbar .matrix-search { flex: 0 1 360px; min-width: 200px; max-width: none; }
+/* The filter bar opens and closes with M3's emphasized motion: its row grows from nothing (decelerate, 400ms) and
+   shrinks away faster (accelerate, 200ms), its chips fading with it. */
+.matrix-filters { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 400ms cubic-bezier(0.05, 0.7, 0.1, 1), opacity 300ms cubic-bezier(0.05, 0.7, 0.1, 1); }
+.matrix-filters__inner { min-height: 0; overflow: hidden; }
+.matrix-filters .matrix-chip-groups { padding: 0 24px 16px; }
+.matrix-filters--closed { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 200ms cubic-bezier(0.3, 0, 0.8, 0.15), opacity 150ms cubic-bezier(0.3, 0, 0.8, 0.15); }
+@media (prefers-reduced-motion: reduce) { .matrix-filters, .matrix-filters--closed { transition: none; } }
+.matrix-header .matrix-chip-groups { gap: 8px 32px; }
+.matrix-panel .matrix-colhead, .matrix-panel .matrix-row__main { grid-template-columns: var(--matrix-cols) 40px; }
+.matrix-panel .matrix-colhead { padding: 10px 8px 10px 24px; }
+.matrix-panel .matrix-row__main { padding: 8px 8px 8px 24px; }
+.matrix-panel .matrix-row__toggle { justify-self: end; }
+.matrix-panel .matrix-detail { padding-left: 24px; }
 .matrix-row { scroll-margin-top: 120px; }
 .matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
-.matrix-row:target { background: var(--mtrl-sys-color-secondary-container); }
-.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 52px; padding: 0 16px 0 8px; }
+.matrix-row:target > .matrix-row__main { background: var(--mtrl-sys-color-secondary-container); }
+.matrix-row__main:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 6%, transparent); }
+.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 64px; padding: 8px 16px 8px 12px; }
 .matrix-row__name { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .matrix-row__name > span { display: grid; min-width: 0; }
-.matrix-row__anchor { color: var(--text); text-decoration: none; font-size: 15px; }
+.matrix-row__anchor { color: var(--mtrl-sys-color-on-surface); text-decoration: none; font: 400 16px/24px var(--font-sans); }
 .matrix-row__anchor:hover { text-decoration: underline; }
 .matrix-muted { font-size: 12px; color: var(--text-muted); }
 .matrix-row__cell { min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-right: 12px; }
@@ -80,7 +111,7 @@
 .matrix-row--open .matrix-row__toggle { rotate: 180deg; }
 
 /* A row's detail: open without scripts; with them, behind the row's disclosure. */
-.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding: 4px 16px 16px 52px; font-size: 14px; }
+.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding: 20px 24px 20px 56px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--mtrl-sys-color-surface); font-size: 14px; }
 .matrix--scripted .matrix-row:not(.matrix-row--open) .matrix-detail { display: none; }
 .matrix--scripted .matrix-row:not(.matrix-row--open) :target + .matrix-detail { display: grid; }
 .matrix-detail div { display: grid; gap: 2px; }
@@ -141,7 +172,11 @@
 .specs-hero .page-hero__text h1 { font-size: clamp(36px, 13.4cqi, 90px); }
 
 /* On a component's page the matrix sits in the article (.md): its own type, not the article's. */
-.md .matrix h2#matrix-summary { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
+.md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
+/* Room between the lede and the cards, and before the token list's own heading (the owner, 2026-12-06). */
+.md .matrix > .matrix-masthead .matrix-lede { margin-bottom: 40px; }
+.matrix > .matrix-masthead--tokens { margin-top: 56px; }
+.md .matrix > .matrix-masthead--tokens .matrix-lede { margin-bottom: 0; }
 .md .matrix .matrix-section__head h2 { margin: 0; padding: 0; border: 0; font: 400 24px/32px var(--font-sans); }
 .md .matrix p { margin-block: 0; }
 .md .matrix .matrix-lede, .md .matrix .matrix-facts { margin-bottom: 12px; }
@@ -183,15 +218,15 @@
 }
 /* The list tabs (Matrix, Coverage): no rule under the column header, the count in the list's footer.
    One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
-   green for a match or a measured token, red for a drift only, grey for no value or an unmeasured token, a grey ring
-   for not applicable (the owner, 2026-11-27).
+   the theme's primary for a match or a measured token, its tertiary for a drift, grey for no value or an unmeasured
+   token, a grey ring for not applicable (the owner, 2026-11-27; theme colours, not green and red: the owner, 2026-12-06).
    The green is an M3 custom colour harmonized to the theme (src/client/success-color.ts); a fixed green until then. */
 :root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
 .status-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.status-dot--match { background: var(--md3-success); }
-.status-dot--drift { background: var(--mtrl-sys-color-error); }
+.status-dot--match { background: var(--mtrl-sys-color-primary); }
+.status-dot--drift { background: var(--mtrl-sys-color-tertiary); }
 .status-dot--no-value { background: var(--mtrl-sys-color-outline-variant); }
-/* Not applicable: outside the count, a ring rather than a dot. Red stays for a real defect (a drift). */
+/* Not applicable: outside the count, a ring rather than a dot. */
 .status-dot--not-applicable { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-outline); }
 .matrix--list .matrix-colhead { border-bottom: 0; }
 .coverage-row__status { gap: 8px; }
@@ -199,3 +234,78 @@
 .matrix-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
 .matrix-footer strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
 .matrix--list:not(.matrix--scripted) .matrix-footer { display: none; }
+
+/* A component's three cards (the owner, 2026-12-06): the components overview's card, its media holding the numbers and
+   the ring, its body the name and date. */
+.matrix-impl-card { min-height: 0; }
+.matrix-impl-media { justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px; text-align: start; font-family: var(--font-sans); }
+.matrix-impl-card .matrix-card__figure { font: 400 36px/44px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.matrix-impl-card .matrix-card__figure span { font-size: 22px; color: var(--mtrl-sys-color-on-surface-variant); }
+.matrix-impl-card .matrix-card__caption { font: 400 14px/20px var(--font-sans); color: var(--mtrl-sys-color-on-surface-variant); }
+.matrix-impl-card .matrix-card__meta { display: grid; gap: 2px; margin: 12px 0 0; padding: 0; list-style: none; font: 400 13px/18px var(--font-sans); color: var(--mtrl-sys-color-on-surface-variant); }
+
+/* The M3 token table (local only, behind a flag; src/server/specs-tokens.ts): M3's token tables, with material's,
+   Compose Material 3's and Flutter's values beside M3's. */
+.token-table { --token-cols: minmax(220px, 1fr) 168px repeat(2, minmax(120px, 168px)); }
+/* The set menu on the left, compact and outlined; a small search on the right (the owner, 2026-12-06). */
+.token-toolbar { flex-wrap: nowrap; gap: 16px; padding: 16px 16px 8px; }
+.token-toolbar .token-set { flex: 0 1 300px; min-width: 0; }
+/* The search's own minimum width (360px by default) would run it under the button: its token lets it shrink. */
+.token-toolbar .token-search { flex: 0 1 340px; min-width: 0; margin-left: auto; zoom: 0.8; --mtrl-search-min-width: 0px; }
+.token-toolbar .token-unfold, .token-toolbar .token-measured { flex: none; }
+@media (max-width: 600px) {
+  .token-toolbar { flex-wrap: wrap; }
+  .token-toolbar .token-set { flex: 1 1 100%; }
+  .token-toolbar .token-search { flex: 1 1 0; margin-left: 0; }
+}
+.token-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 14px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); list-style: none; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
+.token-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
+/* An implementation's colour: M3's swatch, smaller, its dot beside it. */
+.token-impl--colour .token-swatch { flex: 1 1 auto; }
+.token-empty { margin: 0; padding: 24px; text-align: center; color: var(--text-muted); }
+.token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
+.token-colhead > span:not(:first-child) { text-align: center; }
+/* Above .token-table .token-row's display: grid, or a filtered row stays drawn. */
+.token-set-body[hidden], .token-group[hidden], .token-table .token-row[hidden], .token-table .token-kind[hidden] { display: none; }
+.token-group { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.token-group summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px 0 24px; cursor: pointer; list-style: none; font: 500 16px/24px var(--font-sans); }
+.token-group summary::-webkit-details-marker { display: none; }
+.token-group summary:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 6%, transparent); }
+.token-group summary:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
+.token-group summary svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
+.token-group summary > svg:last-child { margin-left: auto; transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1); }
+.token-group[open] summary > svg:last-child { rotate: 180deg; }
+.token-group__icon { display: inline-flex; color: var(--mtrl-sys-color-on-surface-variant); }
+.token-group__count { font: 400 14px/20px var(--font-sans); color: var(--text-muted); }
+.token-table .token-rows { margin: 0; padding: 0; list-style: none; background: var(--mtrl-sys-color-surface); }
+/* A kind's subhead inside a state: Colour, Shape, Size, Spacing… */
+.token-table .token-kind { margin: 0; max-width: none; padding: 16px 24px 6px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 12px/16px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--mtrl-sys-color-primary); }
+.token-table .token-kind + .token-row { border-top: 0; }
+.token-table .token-row { display: grid; margin: 0; max-width: none; grid-template-columns: var(--token-cols); gap: 16px; align-items: center; min-height: 72px; padding: 8px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.token-row__name { display: grid; gap: 2px; min-width: 0; font: 400 16px/24px var(--font-sans); }
+.token-row__key { font: 400 12px/16px var(--font-mono, monospace); color: var(--text-muted); overflow-wrap: anywhere; }
+.token-value { display: grid; place-items: center; min-height: 56px; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 12px; font: 400 14px/20px var(--font-sans); text-align: center; overflow-wrap: anywhere; padding: 4px 8px; }
+.token-value--colour { padding: 0; border: 0; }
+.token-swatch { display: grid; place-items: center; width: 100%; min-height: 40px; border-radius: 10px; background: var(--swatch); border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); box-sizing: border-box; }
+/* The role's name in the colour M3 pairs with it, on the swatch itself. */
+.token-swatch span { padding: 1px 6px; font: 500 11px/16px var(--font-sans); color: var(--swatch-on, var(--mtrl-sys-color-on-surface)); }
+.token-role-only { display: grid; place-items: center; gap: 2px; min-height: 40px; padding: 4px 8px; border: 1px dashed var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 10px; font: 500 12px/16px var(--font-sans); color: var(--mtrl-sys-color-on-surface); text-align: center; }
+.token-role-only__note { font-weight: 400; color: var(--text-muted); }
+.token-value--colour .token-role-only { min-height: 56px; }
+.token-impl--colour .token-role-only { flex: 1 1 auto; }
+.token-note { margin: 0; padding: 0 16px 12px; font: 400 13px/18px var(--font-sans); color: var(--text-muted); max-width: none; }
+.token-unmapped { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.token-value--shape, .token-value--elevation { background: var(--mtrl-sys-color-surface-container); }
+.token-shape { display: grid; place-items: center; font: 400 11px/14px var(--font-mono, ui-monospace, monospace); color: var(--mtrl-sys-color-on-primary-container); width: 88px; height: 36px; border: 2px solid var(--mtrl-sys-color-primary); border-radius: var(--corner); background: var(--mtrl-sys-color-primary-container); }
+.token-tile { width: 48px; height: 40px; border-radius: 8px; background: var(--mtrl-sys-color-surface-container-lowest); box-shadow: 0 1px 3px 1px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent); }
+.token-value--type { background: var(--mtrl-sys-color-surface-container); }
+.token-value--type > span:first-child { font: 500 22px/28px var(--font-sans); }
+/* M3's full value on the cell itself (the owner, 2026-12-06), small, in the mono face of the token keys. */
+.token-value:has(.token-value__ref) { gap: 4px; padding-block: 8px; }
+.token-value__ref { font: 400 11px/14px var(--font-mono, ui-monospace, monospace); color: var(--text-muted); overflow-wrap: normal; }
+.token-impl { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
+.token-impl__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (width < 840px) {
+  .token-table { --token-cols: minmax(0, 1fr) 120px; }
+  .token-colhead > [data-col], .token-row > .token-impl { display: none; }
+}

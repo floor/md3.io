@@ -5,13 +5,13 @@ describe('guide SEO', () => {
   it('ties each framework guide to Material Design 3 Expressive', () => {
     for (const name of ['React', 'Vue', 'Svelte', 'Solid']) {
       const title = documentTitle(`/develop/frameworks/${name.toLowerCase()}/`, name);
-      expect(title).toBe(`${name} components for Material Design 3 Expressive | md3.io`);
+      expect(title).toBe(`${name} components for Material Design 3 Expressive`);
       expect(title.length).toBeLessThanOrEqual(65);
     }
   });
   it('names Material Design 3 in the other guides', () => {
-    expect(documentTitle('/develop/stylesheets/', 'Stylesheets')).toBe('Stylesheets – Material Design 3 for the web | md3.io');
-    expect(documentTitle('/styles/theming/', 'Theming')).toBe('Theming – Material Design 3 for the web | md3.io');
+    expect(documentTitle('/develop/stylesheets/', 'Stylesheets')).toBe('Stylesheets – Material Design 3 for the web');
+    expect(documentTitle('/styles/theming/', 'Theming')).toBe('Theming – Material Design 3 for the web');
   });
   it('describes a guide as a TechArticle about Material Design 3 Expressive and its framework', () => {
     const [, article] = structuredData('/develop/frameworks/react/', 'React', 'D', 'Develop', { created: '2026-09-30', updated: '2026-11-30' }) as Record<string, unknown>[];

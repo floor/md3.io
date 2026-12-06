@@ -8,7 +8,9 @@ import { renderStyles } from './playground-panel';
 const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips', 'm-badge', 'm-navigation-bar', 'm-navigation-rail', 'm-drawer', 'm-navigation-drawer', 'm-toolbar',
   // Tried on 2026-12-04 (the owner: every playground drawn before its script), each checked on its Overview: no figure
   // changes size on upgrade.
-  'm-text-field', 'm-select', 'm-search', 'm-tabs', 'm-app-bar', 'm-bottom-sheet', 'm-side-sheet', 'm-progress', 'm-loading-indicator']);
+  'm-text-field', 'm-select', 'm-search', 'm-tabs', 'm-app-bar', 'm-bottom-sheet', 'm-side-sheet', 'm-progress', 'm-loading-indicator',
+  // material 3.17.1 draws these on the server too (2026-12-05), each checked the same way on its Overview.
+  'm-segmented-button', 'm-fab-menu', 'm-carousel']);
 const refused = new Set<string>();
 
 const unescape = (text: string) => text.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, name: string) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[name]!);
@@ -34,8 +36,10 @@ export function serverRender(markup: string, also: readonly string[] = []): stri
   let out = '', at = 0;
   for (let match = open.exec(markup); match; match = open.exec(markup)) {
     const [whole, tag, attributes] = match as unknown as [string, string, string];
-    // A state no attribute carries (an indeterminate checkbox) would be drawn wrong: its figure waits for the script.
-    if (!drawn(tag) || attributes.includes(' data-indeterminate')) continue;
+    // A state no attribute carries would be drawn wrong: its figure waits for the script. A checkbox's mixed state has
+    // been markup since material 3.17.1 (`indeterminate`); the page marks it data-indeterminate for its own script.
+    const mixed = tag === 'm-checkbox' && attributes.includes(' data-indeterminate');
+    if (!drawn(tag) || (attributes.includes(' data-indeterminate') && !mixed)) continue;
     const start = match.index + whole.length, close = closeOf(markup, tag, start);
     if (!close) continue;
     // material draws the elements inside too: one whose drawing is not its first state waits for the script, with
@@ -43,7 +47,7 @@ export function serverRender(markup: string, also: readonly string[] = []): stri
     const inside = [...markup.slice(start, close[0]).matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
     if (inside.some(name => !drawn(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
     try {
-      const element = renderElement(tag, attributesOf(attributes), markup.slice(start, close[0]), renderStyles);
+      const element = renderElement(tag, { ...attributesOf(attributes), ...(mixed ? { indeterminate: true } : {}) }, markup.slice(start, close[0]), renderStyles);
       out += markup.slice(at, match.index) + element;
       at = open.lastIndex = close[1];
     } catch (error) {
