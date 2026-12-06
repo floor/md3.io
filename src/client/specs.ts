@@ -134,6 +134,13 @@ registerPage('specs', (content, life) => {
       for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) {
         row.hidden = (!!query && !(row.dataset.text ?? '').includes(query)) || (only && !row.hasAttribute('data-measured'));
       }
+      // A kind's subhead goes with its rows: hidden when none of them shows.
+      for (const kind of tokenTable.querySelectorAll<HTMLElement>('.token-kind')) {
+        let next = kind.nextElementSibling as HTMLElement | null;
+        let shown = false;
+        while (next && !next.classList.contains('token-kind')) { shown ||= !next.hidden; next = next.nextElementSibling as HTMLElement | null; }
+        kind.hidden = !shown;
+      }
       for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')) {
         group.hidden = ![...group.querySelectorAll<HTMLElement>('.token-row')].some(row => !row.hidden);
         if (query || only) group.open = true;

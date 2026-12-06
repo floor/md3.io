@@ -24,8 +24,11 @@ describe('Specs token tables', () => {
     expect(html).toMatch(/class="token-swatch" data-role="primary" style="--swatch:var\(--mtrl-sys-color-primary, #[0-9A-Fa-f]{6}\);--swatch-on:var\(--mtrl-sys-color-on-primary, /);
     expect(html).toMatch(/data-role="on-primary" style="[^"]*--swatch-on:var\(--mtrl-sys-color-primary, /);
     expect(html).not.toMatch(/data-role="surface-tint"/);
-    // M3's value sits on the cell: the swatch names its role, a shape shows its system token without md.sys.
+    // M3's value sits on the cell: the swatch names its role, a shape names its corner inside it.
     expect(html).toMatch(/data-role="primary"[^>]*><span>primary<\/span>/);
-    expect(html).toMatch(/class="token-value token-value--shape">.*?<span class="token-value__ref">shape\.<wbr>corner\.<wbr>[a-z-]+<\/span>/);
+    expect(html).toMatch(/<span class="token-shape" style="--corner:[^"]+">(full|medium|large|small|extra-small|none)<\/span>/);
+    // Rows group by what they set inside a state, and the key drops the component the page names.
+    expect(html).toContain('<li class="token-kind">Colour</li>');
+    expect(html).toContain('<span class="token-row__key">container.color</span>');
   });
 });

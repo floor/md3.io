@@ -103,7 +103,7 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  *  (the owner, 2026-12-06: "we are in the button"), so the name drops it: "Container color", not "Button container color". */
 export const tokenName = (token: Token, shared = false): string => {
   const path = token.key.replace(/^md\.comp\./, '').split('.');
-  const words = (shared && path.length > 1 ? path.slice(1) : path).join(' ').split('-').join(' ');
+  const words = (shared && path.length > 1 ? path.slice(1) : path).join(' ').split('-').join(' ').replace(/\b(\w+) \1\b/g, '$1');
   const toggle = token.toggle && token.toggle !== 'none' ? ` - toggle (${token.toggle})` : '';
   return capital(words) + toggle;
 };
@@ -115,6 +115,17 @@ export const setLabel = (set: string): string => {
   return name ? `${head} - ${capital(name)}` : head;
 };
 
+/** What a token sets, for the subheads inside a state (the owner, 2026-12-06: group by size, spacing, colour, shape). */
+const KINDS = ['Colour', 'Shape', 'Size', 'Spacing', 'Typography', 'Elevation', 'Opacity', 'Motion', 'Other'] as const;
+export const kindOf = (token: Token): typeof KINDS[number] => {
+  const kinds: Record<string, typeof KINDS[number]> = { colour: 'Colour', shape: 'Shape', typography: 'Typography', elevation: 'Elevation', easing: 'Motion' };
+  if (kinds[token.kind]) return kinds[token.kind]!;
+  const last = token.key.split('.').pop() ?? '';
+  if (/opacity|opcaity/.test(last)) return 'Opacity';
+  if (/space|spacing|gap|padding|margin|leading|trailing|offset|vertical|horizontal|top|bottom/.test(last)) return 'Spacing';
+  if (/size|height|width|thickness|minimum|maximum/.test(last)) return 'Size';
+  return 'Other';
+};
 const STATE_ORDER = ['enabled', 'disabled', 'hovered', 'focused', 'pressed', 'dragged', 'selected'];
 const SET_ORDER = (set: string) => set === 'common' ? 0 : set.startsWith('colour') ? 1 : 2;
 const CORNER: Record<string, string> = { none: '0', 'extra-small': '4px', small: '8px', medium: '12px', large: '16px', 'large-increased': '20px', 'extra-large': '28px', 'extra-large-increased': '32px', 'extra-extra-large': '48px', full: '999px' };
@@ -158,7 +169,12 @@ const visual = (token: Token): string => {
   if (token.kind === 'colour' && token.colour?.role?.startsWith('md.sys.color.')) {
     return `<span class="token-value token-value--colour">${swatch({ name: token.colour.role.replace(/^md\.sys\.color\./, ''), light: token.colour.light })}</span>`;
   }
-  if (token.kind === 'shape') return `<span class="token-value token-value--shape"><span class="token-shape" style="--corner:${CORNER[token.shape?.corner ?? ''] ?? '12px'}"></span>${ref}</span>`;
+  if (token.kind === 'shape') {
+    // The owner, 2026-12-06: the corner's name inside the shape, "full", not shape.corner.full.
+    const corner = (token.shape?.corner ?? (reference ? value.split('.').pop()! : value)).replace(/^value-/, '');
+    const radius = CORNER[corner] ?? (/^\d+(\.\d+)?(dp|px)$/.test(corner) ? `${parseFloat(corner)}px` : /^\d+(\.\d+)?%$/.test(corner) ? corner : '12px');
+    return `<span class="token-value token-value--shape"><span class="token-shape" style="--corner:${radius}">${corner ? escape(corner) : ''}</span></span>`;
+  }
   if (token.kind === 'elevation') return `<span class="token-value token-value--elevation"><span class="token-tile"></span>${ref}</span>`;
   if (token.kind === 'typography') return `<span class="token-value token-value--type"><span>Aa</span>${ref}</span>`;
   const resolved = token.resolved === null || token.resolved === undefined ? '' : String(token.resolved);
@@ -212,9 +228,12 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     const shared = new Set(mine.map(t => t.key.replace(/^md\.comp\./, '').split('.')[0])).size === 1;
     const groups = [...new Set(mine.map(t => t.stateGroup))].sort((a, b) => (STATE_ORDER.indexOf(a) + 99) % 99 - (STATE_ORDER.indexOf(b) + 99) % 99);
     return `<section class="token-set-body" data-set="${escape(set)}"${index ? ' hidden' : ''}>` + groups.map((group, g) => {
-      const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
+      const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => KINDS.indexOf(kindOf(a)) - KINDS.indexOf(kindOf(b)) || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
+      const several = new Set(rows.map(kindOf)).size > 1;
+      const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
+        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}><span class="token-row__name">${escape(tokenName(t, shared))}<span class="token-row__key">${escape(shared ? t.key.replace(/^md\.comp\.[^.]+\./, '') : t.key)}</span></span>${visual(t)}${IMPLEMENTATIONS.map(([id, label]) => cell(t, id, label, roles)).join('')}</li>`;
       return `<details class="token-group"${g === 0 ? ' open' : ''}><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${escape(capital(group))}</span><span class="token-group__count">${rows.length}</span>${symbols.expandMore}</summary>`
-        + `<ul class="token-rows">${rows.map(t => `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}><span class="token-row__name">${escape(tokenName(t, shared))}<span class="token-row__key">${escape(t.key)}</span></span>${visual(t)}${IMPLEMENTATIONS.map(([id, label]) => cell(t, id, label, roles)).join('')}</li>`).join('')}</ul></details>`;
+        + `<ul class="token-rows">${rows.map(row).join('')}</ul></details>`;
     }).join('') + `</section>`;
   }).join('');
   // material's measurements with no M3 token, after the sets: their own short folder.
