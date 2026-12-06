@@ -56,7 +56,9 @@
       if (ids.includes(framework)) document.documentElement.dataset.framework = framework;
     })();
     (() => { let manager; try { manager = localStorage.getItem('md3-package-manager'); } catch {} if (['npm', 'pnpm', 'yarn', 'bun'].includes(manager)) document.documentElement.dataset.packageManager = manager; })();
-    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (<%~ it.releases %>.includes(release)) document.documentElement.dataset.release = release; })();
+    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (<%~ it.releases %>.includes(release)) document.documentElement.dataset.release = release; })();<% if (it.preview && !it.isHome) { %>
+    document.documentElement.dataset.release = '<%= it.preview ? 'next' : 'latest' %>';
+    <% } %>
   </script>
   <script type="module" src="/dist/site.js"></script>
 </head>

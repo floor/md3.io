@@ -129,7 +129,7 @@ export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
  * (base.eta), and site.ts remembers it; npm without it. `material` follows the reader's
  * release the same way (:root[data-release], the home page's chips).
  */
-export function renderInstall(packages: string): string {
+export function renderInstall(packages: string, release: typeof RELEASES[number]['id'] = defaultRelease()): string {
   const names = packages.split(/\s+/).filter(Boolean);
   // Material's connected button group, its buttons one width (the owner, 2026-12-03). One group per
   // package manager, each with its own selected: the CSS shows the reader's before paint, as it shows
@@ -139,7 +139,7 @@ export function renderInstall(packages: string): string {
   const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
     `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
   const body = names.includes('material')
-    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === defaultRelease() ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
+    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === release ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
     : commands(names.join(' '));
   return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switches">${options}</div>` +
     `<button type="button" class="doc-install__copy">Copy</button></div>${body}</div>\n`;
