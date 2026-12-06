@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The root part of the next.md3.io preview: one nginx site and its own certificate. Run once, by the owner, on the
-# server, after the preview app answers on 127.0.0.1:4301 and the DNS record for next.md3.io (DNS only) is in:
+# server, after the preview app answers on 127.0.0.1:4301 (the next.md3.io DNS record is in, proxied):
 #   sudo bash /home/floor/md3.io-next/ops/next-preview-root.sh
 # Undo: sudo bash /home/floor/md3.io-next/ops/next-preview-root-undo.sh
 # md3.io's own site file and certificate are never touched.
@@ -69,4 +69,4 @@ nginx -t
 curl -sI --max-time 10 http://next.md3.io/ | head -5
 curl -sI --max-time 10 https://next.md3.io/ | grep -i -E '^(HTTP|x-robots-tag)'
 echo
-echo 'Done. Next: switch the next.md3.io DNS record to Proxied.'
+echo 'Done: https://next.md3.io/ is the preview.'
