@@ -46,6 +46,8 @@ export const buttonComponent = {
   description: 'One action, many expressions. Find the right fit for yours.',
   summary: 'Five variants. Five sizes. Your next action.',
   styles: ['progress', 'button'],
+  // The named scenarios place the live button on a card or a list row.
+  previewStyles: ['card', 'list'],
   scenarios: buttonScenarios,
   controls: [
     ...section('Appearance', [choose('variant', 'Variant', variants, 'filled', 'select'), size, square]),

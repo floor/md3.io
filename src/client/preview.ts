@@ -52,6 +52,7 @@ import 'material/elements/css/radios';
 import 'material/elements/css/slider';
 import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
+import { createButtonScene } from './button-scene';
 import createIconButton from 'material/components/icon-button';
 import { createIconButtonScene } from './icon-button-scene';
 import createButtonGroup from 'material/components/button-group';
@@ -549,17 +550,11 @@ function create(state: ComponentState) {
       host.append(parentBox.element, list);
       return { element: host, destroy: () => { parentBox.destroy(); children.forEach(child => child.destroy()); } };
     }
-    case 'button': {
-      const button = createButton(components.button.config(state));
-      button.on('click', clicked);
-      // The same path as the icon button: a toggle's change writes the Selected control.
-      button.on('change', ({ selected }) => {
-        if (current) current.selected = selected;
-        post({ type: 'md3:selected', selected });
-        message(selected ? 'Button selected' : 'Button deselected');
-      });
-      return button;
-    }
+    case 'button': return createButtonScene(state, clicked, selected => {
+      if (current) current.selected = selected;
+      post({ type: 'md3:selected', selected });
+      message(selected ? 'Button selected' : 'Button deselected');
+    }, message);
     case 'icon-button': return createIconButtonScene(state, clicked, selected => {
       if (current) current.selected = selected;
       post({ type: 'md3:selected', selected });
