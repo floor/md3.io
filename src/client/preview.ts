@@ -30,8 +30,8 @@ import createNavigationBar from 'material/components/navigation-bar';
 import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
-import { createAppBar } from 'material/components/top-app-bar';
-import createToolbar from 'material/components/toolbar';
+import { createAppBarScene } from './app-bar-scene';
+import { createToolbarScene } from './toolbar-scene';
 import { createSwitchScene } from './switch-scene';
 import createRadios from 'material/components/radios';
 import { createSliderScene } from './slider-scene';
@@ -341,39 +341,8 @@ function create(state: ComponentState) {
       }, 0);
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
-    case 'app-bar': {
-      const control = createAppBar(components['app-bar'].config(state));
-      const content = appBarContent(state);
-      const buttons = content.actions.map(config => createIconButton(config));
-      buttons.forEach(button => { control.addTrailingElement(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
-      const trailing = content.trailingButton ? createButton(content.trailingButton) : null;
-      if (trailing) { control.addTrailingElement(trailing.element); trailing.on('click', () => message(`${content.trailingButton!.text} clicked`)); }
-      if (content.leading) {
-        const navigation = createIconButton(content.leading);
-        navigation.on('click', () => message('Navigation clicked'));
-        control.addLeadingElement(navigation.element);
-        buttons.push(navigation);
-      }
-      control.setScrollState(content.scrolled === true);
-      return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); trailing?.destroy(); control.destroy(); } };
-    }
-    case 'toolbar': {
-      const content = toolbarContent(state);
-      const fab = content.fab ? createFab(content.fab) : null;
-      const overflow = content.overflow;
-      const control = createToolbar({
-        ...components.toolbar.config(state),
-        ...(fab ? { fab, fabPosition: content.fabPosition ?? 'end' } : {}),
-        ...(overflow ? { overflow: opener => createMenu({ opener, ...(content.overflowPosition ? { position: content.overflowPosition } : {}), items: overflow }) } : {}),
-      });
-      fab?.on('click', () => message(`${fab.element.getAttribute('aria-label')} clicked`));
-      control.bar.addEventListener('click', (event) => {
-        const item = (event.target as Element).closest('[aria-label]');
-        if (item && item !== control.bar) message(`${item.getAttribute('aria-label')} clicked`);
-      });
-      // The overflow menu's lifecycle is the toolbar's own: it destroys the menu it was given.
-      return { element: control.element, destroy: () => { fab?.destroy(); control.destroy(); } };
-    }
+    case 'app-bar': return createAppBarScene(state, message);
+    case 'toolbar': return createToolbarScene(state, message);
 
     case 'switch': return createSwitchScene(state, sync, message);
     case 'radios': {
