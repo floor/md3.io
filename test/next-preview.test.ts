@@ -101,3 +101,37 @@ describe('opt-in preview responses', () => {
     expect(calls).toBe(1);
   });
 });
+
+// Exercise the actual parsed block while replacing its operational body with a
+// self-rewrite and continuation. A line-by-line script would read the replacement.
+test('updater continues from its parsed block after its file is replaced', async () => {
+  const { writeFileSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'md3-preview-self-reset-'));
+  const file = join(dir, 'preview-next.sh');
+  const source = readFileSync(new URL('../scripts/preview-next.sh', import.meta.url), 'utf8');
+  const open = source.indexOf('\n{\n');
+  const close = source.lastIndexOf('\n}');
+  expect(open).toBeGreaterThan(0);
+  expect(close).toBeGreaterThan(open);
+  writeFileSync(file, source.slice(0, open + 3) + '\nprintf "broken replacement\\n" > "$1"\nprintf "continued through reload and record\\n"\nexit 0\n' + source.slice(close));
+  const child = Bun.spawn(['bash', file, file], { stdout: 'pipe', stderr: 'pipe' });
+  const [code, out, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+  expect(code).toBe(0);
+  expect(error).toBe('');
+  expect(out).toBe('continued through reload and record\n');
+  expect(readFileSync(file, 'utf8')).toBe('broken replacement\n');
+});
+
+test('home link follows a refreshed registry without a page cache', async () => {
+  const { refreshReleases } = await import('../src/server/releases');
+  const originalFetch = globalThis.fetch;
+  let next = '3.18.0-next.10';
+  globalThis.fetch = (async () => Response.json({ latest: '3.17.2', next })) as typeof fetch;
+  try {
+    await refreshReleases();
+    expect(await (await handleRequest(request('/'))).text()).toContain('See the site on this version');
+    next = '3.17.2';
+    await refreshReleases();
+    expect(await (await handleRequest(request('/'))).text()).not.toContain('See the site on this version');
+  } finally { globalThis.fetch = originalFetch; }
+});

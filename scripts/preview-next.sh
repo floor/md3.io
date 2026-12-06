@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Run only in the dedicated preview checkout. Never start a PM2 daemon or app.
 set -euo pipefail
+
+# Bash parses this entire block before executing it: reset may replace this file.
+{
 fail() { echo "Preview failed: $*" >&2; exit 1; }
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 dir="${PREVIEW_DIR:-/home/floor/md3.io-next}"
@@ -34,7 +37,7 @@ decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" "$next" "$l
 echo "$decision"
 [[ "$decision" = build:* ]] || exit 0
 if [[ "${DRY_RUN:-}" = 1 ]]; then
-  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin main' 'git reset --hard origin/main' "bun add material@$next" 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' 'require HTTP 200 from http://127.0.0.1:4301/' "write $next to .preview-version only after HTTP 200"
+  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin main' 'git reset --hard origin/main' "bun add material@$next" 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200 and Preview: material $next from http://127.0.0.1:4301/" "write $next to .preview-version only after HTTP 200"
   exit 0
 fi
 bun='/home/admin/.bun/bin/bun'
@@ -86,15 +89,17 @@ git fetch origin main
 git reset --hard origin/main
 # Never let a linked dependency turn the install into a write outside this clone.
 [[ ! -L node_modules && ! -L node_modules/material ]] || fail 'linked dependency directory; refusing install.'
-"$bun" add "material@$next"
+"$bun" add --exact "material@$next"
 "$bun" run build
 require_running_app
 pm2 reload md3.io-next
 guard_daemon
 code=
 for ((attempt=0; attempt<30; attempt++)); do
-  code=$(curl --max-time 5 -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4301/ || true)
-  if [[ "$code" = 200 ]]; then
+  health=$(curl --max-time 5 -s -w $'\n%{http_code}' http://127.0.0.1:4301/ || true)
+  code=${health##*$'\n'}
+  body=${health%$'\n'*}
+  if [[ "$code" = 200 ]] && grep -Fq "Preview: material $next</strong>" <<<"$body"; then
     version_file=$(mktemp "$dir/.preview-version.XXXXXX")
     printf '%s\n' "$next" > "$version_file"
     mv -f "$version_file" .preview-version
@@ -103,4 +108,5 @@ for ((attempt=0; attempt<30; attempt++)); do
   fi
   sleep 1
 done
-fail "preview did not answer 200 (last: $code); version was not recorded."
+fail "preview did not answer 200 with material@$next (last status: $code); version was not recorded."
+}
