@@ -23,6 +23,8 @@ const names = [
   // The Specs token table's open/close-all button.
   'unfold_more',
   'unfold_less',
+  // The Specs token table's measured-only button (Material Symbols has no "measure"; straighten is its ruler).
+  'straighten',
   'remove',
   'format_bold',
   'format_indent_increase',

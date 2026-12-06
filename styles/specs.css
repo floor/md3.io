@@ -248,14 +248,13 @@
 .token-toolbar .token-set { flex: 0 1 300px; min-width: 0; }
 /* The search's own minimum width (360px by default) would run it under the button: its token lets it shrink. */
 .token-toolbar .token-search { flex: 0 1 340px; min-width: 0; margin-left: auto; zoom: 0.8; --mtrl-search-min-width: 0px; }
-.token-toolbar .token-unfold { flex: none; }
+.token-toolbar .token-unfold, .token-toolbar .token-measured { flex: none; }
 @media (max-width: 600px) {
   .token-toolbar { flex-wrap: wrap; }
   .token-toolbar .token-set { flex: 1 1 100%; }
   .token-toolbar .token-search { flex: 1 1 0; margin-left: 0; }
 }
-.token-subbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 16px 12px; }
-.token-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 0 auto; padding: 0; list-style: none; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
+.token-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 14px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); list-style: none; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
 .token-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
 /* An implementation's colour: M3's swatch, smaller, its dot beside it. */
 .token-impl--colour .token-swatch { flex: 1 1 auto; min-height: 40px; border-radius: 10px; }

@@ -127,10 +127,10 @@ registerPage('specs', (content, life) => {
     });
     // The search and the filter for the tokens material measures, together; either opens every folder while it filters.
     let query = '';
-    const filter = tokenTable.querySelector<HTMLElement & { value?: string | string[] }>('.token-filter');
+    const filter = tokenTable.querySelector<HTMLElement>('.token-measured');
+    let only = false;
     const empty = tokenTable.querySelector<HTMLElement>('.token-empty');
     const apply = () => {
-      const only = [filter?.value ?? []].flat().includes('measured');
       for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) {
         row.hidden = (!!query && !(row.dataset.text ?? '').includes(query)) || (only && !row.hasAttribute('data-measured'));
       }
@@ -144,7 +144,12 @@ registerPage('specs', (content, life) => {
       query = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').trim().toLowerCase();
       apply();
     });
-    life.events(filter)?.addEventListener('change', apply);
+    // The measured-only button: material's toggle button says whether it is selected.
+    life.events(filter)?.addEventListener('change', event => {
+      const detail = (event as CustomEvent<{ selected?: boolean }>).detail;
+      only = typeof detail?.selected === 'boolean' ? detail.selected : filter!.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') === 'true';
+      apply();
+    });
     // A swatch's hex, read when the pointer reaches it: the role as the current theme draws it.
     life.events(tokenTable)?.addEventListener('pointerover', event => {
       const swatch = (event.target as HTMLElement).closest<HTMLElement>('.token-swatch');
