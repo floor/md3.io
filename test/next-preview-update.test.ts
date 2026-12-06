@@ -83,9 +83,7 @@ test('reset, provenance, lock validation and healthy state recording use the sel
   expect(source).toContain('verify "$version" "$integrity"');
   expect(source).toContain('lock "$version" "$expected_integrity" bun.lock');
   expect(source).toContain('"material@$version"');
-  expect(source).toContain('md3-preview');
-  expect(source).toContain('material $version; next $built_short');
-  expect(source).not.toContain('Preview: material $version</strong>');
+  expect(source).toContain('grep -Fq "md3.io next $built_short</span>"');
   expect(source).toContain('printf \'%s\\n\' "$version" "$built_sha" > "$version_file"');
   expect(source.indexOf('verify "$version"')).toBeLessThan(source.indexOf('\ngit fetch origin next'));
   expect(source.indexOf('printf \'%s\\n\' "$version" "$built_sha"')).toBeGreaterThan(source.indexOf('if [[ "$code" = 200 ]]'));

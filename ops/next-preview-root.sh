@@ -34,7 +34,7 @@ preview_https() {
   headers=${reply%%$'\r\n\r\n'*}
   body=${reply#*$'\r\n\r\n'}
   printf '%s\n' "$headers" | grep -iqE '^x-robots-tag:[[:space:]]*noindex[[:space:]]*$' || stop 'preview noindex header is missing.'
-  grep -Fq '<meta name="md3-preview" content="material ' <<<"$body" || stop 'preview identity marker is missing.'
+  grep -Fq 'Preview: material' <<<"$body" || stop 'preview version banner is missing.'
   echo 'Preview origin: 200, noindex, version banner present.'
 }
 rollback() {

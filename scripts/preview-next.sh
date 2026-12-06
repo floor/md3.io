@@ -56,7 +56,7 @@ else
 fi
 expected_integrity=$("$runtime" "$script_dir/../src/server/preview-provenance.ts" verify "$version" "$integrity") || fail 'package provenance rejected; checkout unchanged.'
 if [[ "${DRY_RUN:-}" = 1 ]]; then
-  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin next' 'git reset --hard origin/next' 'read the fetched full and short md3.io next SHAs' "bun add --ignore-scripts --exact material@$version" 'verify bun.lock integrity against provenance' 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200, the md3-preview marker with material $version and the fetched next SHA from http://127.0.0.1:4301/" "write two lines (material $version, fetched md3.io next SHA) to .preview-version only after HTTP 200"
+  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin next' 'git reset --hard origin/next' 'read the fetched full and short md3.io next SHAs' "bun add --ignore-scripts --exact material@$version" 'verify bun.lock integrity against provenance' 'bun run build' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200, Preview: material $version and the fetched md3.io next SHA from http://127.0.0.1:4301/" "write two lines (material $version, fetched md3.io next SHA) to .preview-version only after HTTP 200"
   exit 0
 fi
 bun='/home/admin/.bun/bin/bun'
@@ -121,7 +121,7 @@ for ((attempt=0; attempt<30; attempt++)); do
   health=$(curl --max-time 5 -s -w $'\n%{http_code}' http://127.0.0.1:4301/ || true)
   code=${health##*$'\n'}
   body=${health%$'\n'*}
-  if [[ "$code" = 200 ]] && grep -Fq "<meta name=\"md3-preview\" content=\"material $version; next $built_short\">" <<<"$body"; then
+  if [[ "$code" = 200 ]] && grep -Fq "Preview: material $version</strong>" <<<"$body" && grep -Fq "md3.io next $built_short</span>" <<<"$body"; then
     version_file=$(mktemp "$dir/.preview-version.XXXXXX")
     printf '%s\n' "$version" "$built_sha" > "$version_file"
     mv -f "$version_file" .preview-version
