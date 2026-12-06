@@ -196,15 +196,23 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
       const match = statuses.filter(s => s === 'match').length, differs = statuses.filter(s => s === 'differs').length;
       return { match, differs, valued: match + differs, percent: match + differs ? Math.round((match / (match + differs)) * 100) : 0 };
     };
-    const ours = tallyOf('material'), theirs = tallyOf('compose');
+    // Coverage leads (the owner, 2026-12-06): the figure and the ring count the M3 tokens measured or declared, and the
+    // match comes second, so "1 of 1 match" never reads as full conformance.
+    const covered = (verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string) => {
+      const share = m3.count ? Math.round((t.valued / m3.count) * 100) : 0;
+      const off = verb === 'measured' ? 'drift' : 'differ';
+      const matchLine = t.valued && !t.differs ? `all ${t.match} ${verb} match, 0 ${off}` : `${t.match} of ${t.valued} ${verb} match, ${t.differs} ${off}`;
+      const facts: string[] = t.valued ? [matchLine, ...(share < 50 ? [`Most tokens are not ${verb} yet.`] : [])] : [`Nothing ${verb} yet.`];
+      return [`${t.valued} <span>of ${m3.count}</span>`, `M3 tokens ${verb}`, facts,
+        m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;
+    };
+    const ours = covered('measured', tallyOf('material'), 'material against Material Design 3');
+    const theirs = covered('declared', tallyOf('compose'), 'Compose Material 3 against Material Design 3');
     return `<div class="matrix-summary">`
       + card('Material Design 3', `Updated ${date(m3.read)}`, String(m3.count), 'tokens', [])
-      + card(`material ${escape(matrix.material)}`, `Measured ${date(matrix.measured)}`, `${ours.match} <span>of ${ours.valued}</span>`, 'measured tokens match M3',
-        [`${ours.differs} drift`, `${ours.valued} of ${m3.count} M3 tokens measured`], meter(ours.percent, 'material against Material Design 3'))
-      + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, `${theirs.match} <span>of ${theirs.valued}</span>`, 'declared tokens match M3',
-        [`${theirs.differs} differ`, `${theirs.valued} of ${m3.count} M3 tokens declared`], meter(theirs.percent, 'Compose Material 3 against Material Design 3'))
-      + (flutter ? ((f) => card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', `${f.match} <span>of ${f.valued}</span>`, 'declared tokens match M3',
-        [`${f.differs} differ`, `${f.valued} of ${m3.count} M3 tokens declared`], meter(f.percent, 'Flutter against Material Design 3')))(tallyOf('flutter')) : '')
+      + card(`material ${escape(matrix.material)}`, `Measured ${date(matrix.measured)}`, ...ours)
+      + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)
+      + (flutter ? card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', ...covered('declared', tallyOf('flutter'), 'Flutter against Material Design 3')) : '')
       + `</div>`;
   }
   return `<div class="matrix-summary">`
