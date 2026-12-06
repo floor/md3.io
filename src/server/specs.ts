@@ -168,23 +168,25 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
 // A component's cards (the owner, 2026-12-06): Material Design 3 is the reference; material and Compose Material 3 are
 // two of its implementations, each card with its version and its matches.
 const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null) => {
-  // One layout for the three (the owner, 2026-12-06): its name, with the share ring beside it; the figure and what it
-  // counts; then the facts, one per line, along the card's foot.
-  const card = (title: string, figure: string, caption: string, meta: string[], progress = '') => m('card', { variant: 'filled', class: 'matrix-card matrix-card--impl' },
-    `<div class="matrix-card__body"><div class="matrix-card__head"><p class="matrix-card__browser">${title}</p>${progress}</div>`
+  // Each card in two parts (the owner, 2026-12-06): its media on top (the figure, what it counts, its facts, and the
+  // share ring), then its name and date below.
+  const card = (name: string, date: string, figure: string, caption: string, facts: string[], progress = '') => m('card', { variant: 'filled', class: 'matrix-card matrix-card--impl' },
+    `<div class="matrix-card__body"><div class="matrix-card__media"><div class="matrix-card__numbers">`
     + `<div class="matrix-card__figure">${figure}</div><div class="matrix-card__caption">${caption}</div>`
-    + `<ul class="matrix-card__meta">${meta.map(line => `<li>${line}</li>`).join('')}</ul></div>`);
-  const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 56, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
+    + (facts.length ? `<ul class="matrix-card__meta">${facts.map(line => `<li>${line}</li>`).join('')}</ul>` : '') + `</div>${progress}</div>`
+    + `<div class="matrix-card__foot"><p class="matrix-card__browser">${name}</p><p class="matrix-card__date">${date}</p></div></div>`);
+  const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 64, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
   const score = (ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return { ...t, measured, percent: measured ? Math.round((t.match / measured) * 100) : 100 }; };
   const spec = score('spec'), compose = score('compose');
   const withValue = rows.length - spec.noValue;
-  const drift = (n: number) => `${n} drift`;
+  const link = (href: string, text: string) => `<a class="text-link" href="${escape(href)}">${text}</a>`;
   return `<div class="matrix-summary">`
-    + card('Material Design 3', String(withValue), 'tokens', [`<a class="text-link" href="${escape(matrix.references.spec.url)}">Guidelines</a> read ${date(matrix.references.spec.read)}`])
-    + card(`material ${escape(matrix.material)}`, `${spec.match} <span>of ${spec.measured}</span>`, 'tokens match', [drift(spec.drift), `Measured ${date(matrix.measured)}`],
+    + card(link(matrix.references.spec.url, 'Material Design 3'), `Updated ${date(matrix.references.spec.read)}`, String(withValue), 'tokens', [])
+    + card(`material ${escape(matrix.material)}`, `Measured ${date(matrix.measured)}`, `${spec.match} <span>of ${spec.measured}</span>`, 'tokens match', [`${spec.drift} drift`],
       meter(spec.percent, 'material against Material Design 3'))
-    + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `${compose.match} <span>of ${compose.measured}</span>`, 'tokens match material',
-      [`${drift(compose.drift)} · ${compose.noValue} with no value`, ...(count && count.coveragePercent !== null ? [`${count.measured} of ${count.measured + count.unmeasured} of its tokens measured`] : []), `<a class="text-link" href="${escape(matrix.references.compose.url)}">Released ${date(matrix.references.compose.date)}</a>`],
+    + card(link(matrix.references.compose.url, `Compose Material 3 ${escape(matrix.references.compose.version)}`), `Released ${date(matrix.references.compose.date)}`,
+      `${compose.match} <span>of ${compose.measured}</span>`, 'tokens match material',
+      [`${compose.drift} drift · ${compose.noValue} with no value`, ...(count && count.coveragePercent !== null ? [`${count.measured} of ${count.measured + count.unmeasured} of its tokens measured`] : [])],
       meter(compose.percent, 'material against Compose Material 3'))
     + `</div>`;
 };
