@@ -188,8 +188,15 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .home .content { container-type: inline-size; }
 .landing, .home .content > .landing { box-sizing: border-box; width: 100%; max-width: calc(1208px + 2 * (8px + clamp(12px, 5cqi, 64px))); margin: auto; padding: 0 calc(8px + clamp(12px, 5cqi, 64px)); }
 /* The home's header: two sentences, each on its line. */
-.home-header .page-hero__text h1 { font-size: clamp(38px, 12cqi, 84px); line-height: 1.06; font-weight: 600; }
+/* Leave room for both the fallback and Google Sans: at 12cqi the second line
+   exceeded its tile by a fraction of a pixel after the font loaded. */
+.home-header .page-hero__text h1 { font-family: "Google Sans", "Home Heading Fallback", Helvetica Neue, Helvetica, Arial, sans-serif; font-size: clamp(38px, 11.8cqi, 84px); line-height: 1.06; font-weight: 600; }
 .home-header .hero__tagline .text-link { font-size: inherit; }
+/* In intermediate text columns Google Sans can need one more paragraph line.
+   Reserve it before the font arrives so the centered group does not move. */
+@container (min-width: 330px) and (max-width: 500px) {
+  .home-header .hero__tagline { min-block-size: 4lh; }
+}
 /* The icon stays with the link's last word. */
 .hero__external { white-space: nowrap; }
 .hero__external .inline-icon { width: 0.8em; height: 0.8em; margin-inline-start: 0.2em; vertical-align: -0.06em; }

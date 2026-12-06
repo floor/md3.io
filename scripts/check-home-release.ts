@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { chromium, webkit, type Browser } from 'playwright';
 import { handleRequest } from '../server';
 import { offeredReleases } from '../src/server/releases';
+import { checkHomeHeading } from './check-home-heading';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const origin = `http://127.0.0.1:${server.port}`;
@@ -11,6 +12,7 @@ const browsers: Browser[] = [];
 try {
   for (const engine of [chromium, webkit]) {
     const browser = await engine.launch(); browsers.push(browser);
+    await checkHomeHeading(browser, origin, engine.name());
     for (const saved of [null, 'next', 'latest'] as const) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       if (saved) await context.addInitScript(value => localStorage.setItem('md3-release', value), saved);
