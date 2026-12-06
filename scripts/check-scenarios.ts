@@ -7,8 +7,10 @@ import { openSettings, showCode } from './panel-driver';
 import { handleRequest } from '../server';
 import { componentCode, componentSlugs, components, initialComponentState, normalizeComponentState } from '../src/shared/components';
 import { addonSlugs, componentPlaygroundHref } from '../src/shared/addons';
+import { isHiddenComponent } from '../src/shared/visibility';
 
-const playgroundSlugs = [...componentSlugs, ...addonSlugs];
+// The published site's components: one not published yet (scaffold) is reviewed under `bun run dev`, not here.
+const playgroundSlugs = [...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...addonSlugs];
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const base = server.url.toString();
