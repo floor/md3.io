@@ -102,5 +102,15 @@
   "unmappedRows": 0,
   "materialTokens": 2,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 2,
+  "mappedDirect": 2,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

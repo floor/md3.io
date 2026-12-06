@@ -79,8 +79,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -120,8 +120,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -247,8 +247,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -333,8 +333,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -378,8 +378,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -417,14 +417,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -462,14 +462,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -509,8 +509,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -550,8 +550,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -591,8 +591,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -673,8 +673,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -718,8 +718,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -763,8 +763,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -802,14 +802,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -849,8 +849,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -931,8 +931,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -972,8 +972,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1016,8 +1016,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1057,8 +1057,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1101,8 +1101,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1142,8 +1142,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1183,8 +1183,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1227,8 +1227,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1271,8 +1271,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1316,8 +1316,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1361,8 +1361,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1488,8 +1488,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1533,8 +1533,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1572,14 +1572,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1617,14 +1617,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1705,8 +1705,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1750,8 +1750,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1778,7 +1778,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -1788,14 +1788,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1833,14 +1833,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2454,8 +2454,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2499,7 +2499,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "TimeInputTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2544,8 +2544,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2589,8 +2589,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2634,7 +2634,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "TimePickerTokens.ClockDialColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2678,7 +2678,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "TimePickerTokens.ClockDialShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -2802,14 +2802,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2843,14 +2843,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2884,14 +2884,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2925,14 +2925,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "256px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": "256.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2966,14 +2966,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "38px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "38.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3007,14 +3007,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "216px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": "216.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3048,14 +3048,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "80px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "80.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3089,14 +3089,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "52px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": "52.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3130,14 +3130,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "80px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "80.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3177,8 +3177,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3212,14 +3212,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "96px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": "96.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3263,7 +3263,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3308,7 +3308,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorSelectedPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3349,8 +3349,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3394,8 +3394,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3439,8 +3439,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3484,7 +3484,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorUnselectedPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3529,7 +3529,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorSelectedPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3570,8 +3570,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3615,8 +3615,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3660,8 +3660,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3705,7 +3705,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3750,7 +3750,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorSelectedFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3791,8 +3791,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3836,8 +3836,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3881,8 +3881,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3926,7 +3926,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorUnselectedFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3971,7 +3971,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorSelectedFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -4012,8 +4012,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4057,8 +4057,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4102,8 +4102,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4147,7 +4147,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -4192,7 +4192,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorSelectedHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -4233,8 +4233,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4278,8 +4278,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4323,8 +4323,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4368,7 +4368,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorUnselectedHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -4413,7 +4413,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorSelectedHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -4454,8 +4454,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4499,8 +4499,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4544,8 +4544,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4583,14 +4583,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorTrackContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4617,7 +4617,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -4627,14 +4627,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorCenterContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4672,14 +4672,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorCenterContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4706,7 +4706,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -4716,14 +4716,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorHandleContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4761,14 +4761,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorHandleContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4849,7 +4849,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "TimePickerTokens.ClockDialLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -4931,8 +4931,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5058,7 +5058,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.ClockDialUnselectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -5103,7 +5103,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.ClockDialSelectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -5185,7 +5185,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "TimePickerTokens.PeriodSelectorLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -5267,8 +5267,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5394,7 +5394,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -5439,7 +5439,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.PeriodSelectorSelectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -5480,7 +5480,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
+     "value": "TimePickerTokens.PeriodSelectorOutlineWidth",
      "status": "has-value",
      "method": "declared"
     },
@@ -5525,7 +5525,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "TimePickerTokens.PeriodSelectorOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -5553,7 +5553,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -5563,14 +5563,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5608,14 +5608,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5696,8 +5696,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "TimePickerTokens.TimeSelectorSeparatorFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5778,8 +5778,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5905,7 +5905,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "TimePickerTokens.TimeSelectorSeparatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -5987,7 +5987,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "TimePickerTokens.TimeSelectorLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -6069,8 +6069,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6196,7 +6196,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorUnselectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -6241,7 +6241,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimePickerTokens.TimeSelectorSelectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -6269,7 +6269,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -6279,14 +6279,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6324,14 +6324,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorUnselectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6369,14 +6369,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6457,7 +6457,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DialogTokens.HeadlineFont",
+     "value": "TimePickerTokens.HeadlineFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -6539,8 +6539,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6666,7 +6666,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "TimePickerTokens.HeadlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -6694,7 +6694,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -6704,14 +6704,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimePickerTokens.ContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6751,7 +6751,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "TimePickerTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -6831,14 +6831,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "72px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "72.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6872,14 +6872,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "52px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": "52.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6919,8 +6919,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6960,8 +6960,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7005,7 +7005,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -7050,7 +7050,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorSelectedPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -7091,8 +7091,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7136,8 +7136,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7181,8 +7181,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7226,7 +7226,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -7271,7 +7271,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorSelectedFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -7312,8 +7312,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7357,8 +7357,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7402,8 +7402,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7447,8 +7447,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7488,8 +7488,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7533,8 +7533,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7572,14 +7572,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7623,7 +7623,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -7668,7 +7668,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorSelectedHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -7709,8 +7709,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7754,8 +7754,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7799,8 +7799,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7844,8 +7844,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7885,8 +7885,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7930,8 +7930,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8012,7 +8012,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "TimeInputTokens.PeriodSelectorLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -8094,8 +8094,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8221,7 +8221,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -8266,7 +8266,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "TimeInputTokens.PeriodSelectorSelectedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -8307,7 +8307,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
+     "value": "TimeInputTokens.PeriodSelectorOutlineWidth",
      "status": "has-value",
      "method": "declared"
     },
@@ -8352,7 +8352,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "TimeInputTokens.PeriodSelectorOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -8380,7 +8380,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -8390,14 +8390,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8435,14 +8435,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8605,8 +8605,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8732,8 +8732,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8896,8 +8896,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9023,8 +9023,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9105,8 +9105,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9187,8 +9187,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9314,8 +9314,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9342,7 +9342,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -9352,14 +9352,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9397,14 +9397,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9485,7 +9485,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DialogTokens.HeadlineFont",
+     "value": "TimeInputTokens.HeadlineFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -9567,8 +9567,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9694,7 +9694,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "TimeInputTokens.HeadlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -9722,7 +9722,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -9732,14 +9732,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "TimeInputTokens.ContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9779,7 +9779,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "TimeInputTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -9818,14 +9818,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimeInputTokens.ContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9838,143 +9838,191 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "timepicker/dial-centre-size",
-   "property": "Dial selector centre diameter",
-   "materialValue": "8px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/dial-diameter",
-   "property": "Dial diameter",
-   "materialValue": "256px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/dial-handle-size",
-   "property": "Dial selector handle diameter",
-   "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/dial-track-width",
-   "property": "Dial selector track width",
-   "materialValue": "2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "timepicker/dialog-bottom-padding/dial-vertical",
    "property": "Dialog actions bottom padding",
    "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/dialog-content-side-padding/input",
    "property": "Dialog content start padding",
    "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-corner/dial",
+   "property": "Dialog corner radius",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-corner/input",
+   "property": "Dialog corner radius",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/dialog-top-padding/dial-vertical",
    "property": "Dialog title top padding",
    "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/focus-indicator/input/period-focus",
    "property": "Period button focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "timepicker/inline-embedding/input/rest",
    "property": "Inline input embedding",
    "materialValue": "Present",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/period-height/dial-horizontal",
-   "property": "Period selector height",
-   "materialValue": "38px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/period-height/dial-vertical",
-   "property": "Period selector height",
-   "materialValue": "80px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/period-height/input",
-   "property": "Period selector height",
-   "materialValue": "72px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/period-tracking/dial",
    "property": "Period label letter spacing",
    "materialValue": "TitleMedium",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/period-width/dial-horizontal",
-   "property": "Period selector width",
-   "materialValue": "216px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/period-width/dial-vertical",
-   "property": "Period selector width",
-   "materialValue": "52px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/period-width/input",
-   "property": "Period selector width",
-   "materialValue": "52px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/scroll-variant/scroll/rest",
    "property": "Scroll variant",
    "materialValue": "Present",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/time-field-height/input",
    "property": "Time input field height",
    "materialValue": "72px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/time-field-width/input",
    "property": "Time input field width",
    "materialValue": "96px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/time-selector-height/dial-vertical",
-   "property": "Time selector height",
-   "materialValue": "80px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "timepicker/time-selector-width/dial-vertical",
-   "property": "Time selector width",
-   "materialValue": "96px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/time-selector-width/dial-vertical-24h",
    "property": "Time selector width",
    "materialValue": "114px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 25,
-  "mappedRows": 3,
-  "unmappedRows": 22,
-  "materialTokens": 26,
+  "mappedRows": 13,
+  "unmappedRows": 12,
+  "materialTokens": 13,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 89,
+  "mappedDirect": 73,
+  "mappedByPointer": 0,
+  "unmapped": 16,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldContainerColor",
+   "generated": "md.comp.time-input.time.field.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldContainerHeight",
+   "generated": "md.comp.time-input.time.field.container.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldContainerShape",
+   "generated": "md.comp.time-input.time.field.container.shape",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldContainerWidth",
+   "generated": "md.comp.time-input.time.field.container.width",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldFocusContainerColor",
+   "generated": "md.comp.time-input.time.field.focus.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldFocusLabelTextColor",
+   "generated": "md.comp.time-input.time.field.focus.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldFocusOutlineColor",
+   "generated": "md.comp.time-input.time.field.focus.outline.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldFocusOutlineWidth",
+   "generated": "md.comp.time-input.time.field.focus.outline.width",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldHoverLabelTextColor",
+   "generated": "md.comp.time-input.time.field.hover.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldLabelTextColor",
+   "generated": "md.comp.time-input.time.field.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldLabelTextFont",
+   "generated": "md.comp.time-input.time.field.label-text.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldSeparatorColor",
+   "generated": "md.comp.time-input.time.field.separator.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldSeparatorFont",
+   "generated": "md.comp.time-input.time.field.separator.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldSupportingTextColor",
+   "generated": "md.comp.time-input.time.field.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimeInputTokens.kt",
+   "symbol": "TimeFieldSupportingTextFont",
+   "generated": "md.comp.time-input.time.field.supporting-text.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "TimePickerTokens.kt",
+   "symbol": "TimeSelector24HVerticalContainerWidth",
+   "generated": "md.comp.time-picker.time.selector24.h.vertical.container.width",
+   "reason": "no such M3 token"
+  }
+ ]
 }

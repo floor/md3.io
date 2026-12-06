@@ -38,7 +38,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
+     "value": "NavigationRailVerticalItemTokens.TrailingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -79,7 +79,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
+     "value": "NavigationRailVerticalItemTokens.LeadingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -124,7 +124,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "NavigationRailExpandedTokens.ModalContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -169,8 +169,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -257,7 +257,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "NavigationRailExpandedTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -298,8 +298,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -384,7 +384,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "NavigationRailCollapsedTokens.ContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -510,7 +510,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
+     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -551,7 +551,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
+     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorLeadingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -592,7 +592,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.IconLabelSpace",
+     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorIconLabelSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -633,7 +633,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
+     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorTrailingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -668,13 +668,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
+     "value": "NavigationRailBaselineItemTokens.ContainerHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -800,7 +800,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "NavigationRailBaselineItemTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -841,8 +841,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -886,8 +886,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -931,8 +931,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -976,8 +976,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1021,8 +1021,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1066,8 +1066,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1111,8 +1111,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1156,8 +1156,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1201,8 +1201,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1246,8 +1246,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1291,8 +1291,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1336,8 +1336,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1459,8 +1459,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1541,7 +1541,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "NavigationRailCollapsedTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1585,7 +1585,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "NavigationRailCollapsedTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -1626,8 +1626,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "NavigationRailCollapsedTokens.TopSpace",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1661,14 +1661,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "96px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "96.0dp",
-     "status": "match",
+     "value": "NavigationRailCollapsedTokens.NarrowContainerWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1790,8 +1790,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "NavigationRailExpandedTokens.TopSpace",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1831,7 +1831,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "NavigationRailExpandedTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1872,7 +1872,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "NavigationRailExpandedTokens.ModalContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1913,7 +1913,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
+     "value": "NavigationRailVerticalItemTokens.ActiveIndicatorHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -1954,7 +1954,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.IconLabelSpace",
+     "value": "NavigationRailVerticalItemTokens.IconLabelSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -1995,7 +1995,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "NavigationRailVerticalItemTokens.LabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -2036,7 +2036,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
+     "value": "NavigationRailVerticalItemTokens.ActiveIndicatorWidth",
      "status": "has-value",
      "method": "declared"
     },
@@ -2077,7 +2077,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "NavigationRailHorizontalItemTokens.LabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -2118,7 +2118,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
+     "value": "NavigationRailHorizontalItemTokens.ActiveIndicatorHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -2159,8 +2159,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2200,8 +2200,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2241,7 +2241,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.IconLabelSpace",
+     "value": "NavigationRailHorizontalItemTokens.IconLabelSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -2286,8 +2286,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2327,8 +2327,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2372,8 +2372,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2417,8 +2417,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2458,8 +2458,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2503,8 +2503,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2548,8 +2548,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2589,8 +2589,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2634,8 +2634,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2675,8 +2675,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2720,8 +2720,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2802,8 +2802,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2884,8 +2884,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3052,8 +3052,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3179,8 +3179,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3265,8 +3265,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3429,8 +3429,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3556,8 +3556,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3597,8 +3597,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3638,8 +3638,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3679,8 +3679,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3720,8 +3720,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3765,8 +3765,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3851,8 +3851,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3896,8 +3896,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3941,8 +3941,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3986,8 +3986,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4027,8 +4027,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4072,8 +4072,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4117,8 +4117,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4162,8 +4162,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4207,8 +4207,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4252,8 +4252,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4297,8 +4297,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4338,8 +4338,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4383,8 +4383,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4428,8 +4428,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4469,8 +4469,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4513,8 +4513,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4557,8 +4557,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4598,8 +4598,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4639,8 +4639,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4684,8 +4684,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4729,8 +4729,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4774,8 +4774,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4815,8 +4815,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4856,8 +4856,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4897,8 +4897,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4941,8 +4941,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4986,8 +4986,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5031,8 +5031,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5076,8 +5076,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5121,8 +5121,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5166,8 +5166,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5207,8 +5207,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5252,8 +5252,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5297,8 +5297,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5311,29 +5311,137 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "navigation-rail/item-height/expanded",
-   "property": "Item height",
-   "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "navigation-rail/item-hit-width/modal-expanded/rest",
    "property": "Item hit width",
    "materialValue": "280px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "navigation-rail/side-padding/modal-expanded/rest",
    "property": "Modal rail item side padding",
    "materialValue": "0px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 6,
-  "mappedRows": 3,
-  "unmappedRows": 3,
+  "mappedRows": 4,
+  "unmappedRows": 2,
   "materialTokens": 4,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 47,
+  "mappedDirect": 30,
+  "mappedByPointer": 0,
+  "unmapped": 17,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "NavigationRailBaselineItemTokens.kt",
+   "symbol": "ContainerVerticalSpace",
+   "generated": "md.comp.nav-rail.item.container.vertical.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailBaselineItemTokens.kt",
+   "symbol": "HeaderSpaceMinimum",
+   "generated": "md.comp.nav-rail.item.header.space.minimum",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailCollapsedTokens.kt",
+   "symbol": "ItemVerticalSpace",
+   "generated": "md.comp.nav-rail.collapsed.item.vertical.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveFocusedStateLayer",
+   "generated": "md.comp.nav-rail.item.active.focused.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveHoveredStateLayer",
+   "generated": "md.comp.nav-rail.item.active.hovered.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveIcon",
+   "generated": "md.comp.nav-rail.item.active.icon",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveIndicator",
+   "generated": "md.comp.nav-rail.item.active-indicator",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveLabelText",
+   "generated": "md.comp.nav-rail.item.active.label-text",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActivePressedStateLayer",
+   "generated": "md.comp.nav-rail.item.active.pressed.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveFocusedStateLayer",
+   "generated": "md.comp.nav-rail.item.inactive.focused.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveHoveredStateLayer",
+   "generated": "md.comp.nav-rail.item.inactive.hovered.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveIcon",
+   "generated": "md.comp.nav-rail.item.inactive.icon",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveLabelText",
+   "generated": "md.comp.nav-rail.item.inactive.label-text",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactivePressedStateLayer",
+   "generated": "md.comp.nav-rail.item.inactive.pressed.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailHorizontalItemTokens.kt",
+   "symbol": "FullWidthLeadingSpace",
+   "generated": "md.comp.nav-rail.item.horizontal.full.width.leading-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailHorizontalItemTokens.kt",
+   "symbol": "FullWidthTrailingSpace",
+   "generated": "md.comp.nav-rail.item.horizontal.full.width.trailing-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailHorizontalItemTokens.kt",
+   "symbol": "LeadingSpace",
+   "generated": "md.comp.nav-rail.item.horizontal.leading-space",
+   "reason": "no such M3 token"
+  }
+ ]
 }

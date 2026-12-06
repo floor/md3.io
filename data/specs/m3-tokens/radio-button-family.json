@@ -42,7 +42,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
+     "value": "RadioButtonTokens.UnselectedFocusIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -83,8 +83,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -128,8 +128,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -173,7 +173,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
+     "value": "RadioButtonTokens.SelectedFocusIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -214,8 +214,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -259,8 +259,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -304,7 +304,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
+     "value": "RadioButtonTokens.UnselectedHoverIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -345,8 +345,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -390,8 +390,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -435,7 +435,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
+     "value": "RadioButtonTokens.SelectedHoverIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -476,8 +476,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -521,8 +521,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -562,7 +562,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
+     "value": "RadioButtonTokens.StateLayerSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -648,7 +648,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "RadioButtonTokens.UnselectedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -738,7 +738,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "RadioButtonTokens.UnselectedPressedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -779,8 +779,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -824,8 +824,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -869,7 +869,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "RadioButtonTokens.SelectedPressedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -910,8 +910,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -955,8 +955,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1041,7 +1041,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "RadioButtonTokens.DisabledUnselectedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1121,14 +1121,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": "RadioButtonTokens.DisabledSelectedIconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1144,20 +1144,30 @@
    "row": "radios/focus/unselected",
    "property": "Focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "radios/target-size",
    "property": "Hit target width",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 4,
   "mappedRows": 2,
   "unmappedRows": 2,
-  "materialTokens": 3,
+  "materialTokens": 2,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 14,
+  "mappedDirect": 14,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

@@ -79,8 +79,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -124,7 +124,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "NavigationDrawerTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -169,8 +169,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -210,7 +210,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "NavigationDrawerTokens.StandardContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -255,7 +255,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "NavigationDrawerTokens.StandardContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -300,8 +300,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -344,7 +344,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "NavigationDrawerTokens.BottomContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -385,7 +385,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "NavigationDrawerTokens.ModalContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -429,7 +429,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "NavigationDrawerTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -470,8 +470,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -556,7 +556,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "NavigationDrawerTokens.ModalContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -761,8 +761,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -888,8 +888,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -970,8 +970,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1052,7 +1052,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DialogTokens.HeadlineFont",
+     "value": "NavigationDrawerTokens.HeadlineFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -1134,8 +1134,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1261,7 +1261,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
+     "value": "NavigationDrawerTokens.InactiveFocusIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1306,7 +1306,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
+     "value": "NavigationDrawerTokens.ActiveFocusIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1351,7 +1351,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "NavigationDrawerTokens.InactiveFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1396,7 +1396,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "NavigationDrawerTokens.ActiveFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1437,8 +1437,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1482,8 +1482,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1527,8 +1527,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1572,7 +1572,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
+     "value": "NavigationDrawerTokens.InactiveHoverIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1617,7 +1617,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
+     "value": "NavigationDrawerTokens.ActiveHoverIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1662,7 +1662,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "NavigationDrawerTokens.InactiveHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1707,7 +1707,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "NavigationDrawerTokens.ActiveHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1748,8 +1748,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1793,8 +1793,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1838,8 +1838,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2002,8 +2002,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2129,8 +2129,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2164,14 +2164,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "336px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": "336dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2214,7 +2214,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "NavigationDrawerTokens.ActiveIndicatorShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -2249,14 +2249,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2294,14 +2294,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2341,7 +2341,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
+     "value": "NavigationDrawerTokens.IconSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -2386,7 +2386,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "NavigationDrawerTokens.InactiveIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2431,7 +2431,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "NavigationDrawerTokens.ActiveIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2476,7 +2476,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "NavigationDrawerTokens.InactiveLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2521,7 +2521,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "NavigationDrawerTokens.ActiveLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2566,7 +2566,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "NavigationDrawerTokens.HeadlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2611,7 +2611,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "NavigationDrawerTokens.InactivePressedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2656,7 +2656,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "NavigationDrawerTokens.ActivePressedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2701,7 +2701,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "NavigationDrawerTokens.InactivePressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2746,7 +2746,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "NavigationDrawerTokens.ActivePressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2787,8 +2787,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2832,8 +2832,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2877,8 +2877,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2894,56 +2894,68 @@
    "row": "navigation-drawer/divider-side-inset/modal/rest",
    "property": "Divider side insets",
    "materialValue": "28px / 28px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "navigation-drawer/divider-side-inset/standard/rest",
    "property": "Divider side insets",
    "materialValue": "28px / 28px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "navigation-drawer/divider-top-space/modal/rest",
    "property": "Gap before divider",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "navigation-drawer/divider-top-space/standard/rest",
    "property": "Gap before divider",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "navigation-drawer/indicator-colour",
-   "property": "Indicator tone",
-   "materialValue": "SecondaryContainer",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "navigation-drawer/indicator-height",
-   "property": "Indicator height",
-   "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "navigation-drawer/indicator-width",
    "property": "Indicator width",
    "materialValue": "336px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "navigation-drawer/indicator-width/standard/selected",
-   "property": "Standard selected pill width",
-   "materialValue": "336px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 10,
-  "mappedRows": 2,
-  "unmappedRows": 8,
-  "materialTokens": 2,
+  "mappedRows": 5,
+  "unmappedRows": 5,
+  "materialTokens": 5,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 35,
+  "mappedDirect": 32,
+  "mappedByPointer": 0,
+  "unmapped": 3,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "NavigationDrawerTokens.kt",
+   "symbol": "ContainerHeightPercent",
+   "generated": "md.comp.navigation-drawer.container.height.percent",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationDrawerTokens.kt",
+   "symbol": "LargeBadgeLabelColor",
+   "generated": "md.comp.navigation-drawer.large.badge.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationDrawerTokens.kt",
+   "symbol": "LargeBadgeLabelFont",
+   "generated": "md.comp.navigation-drawer.large.badge.label-text.font",
+   "reason": "no such M3 token"
+  }
+ ]
 }

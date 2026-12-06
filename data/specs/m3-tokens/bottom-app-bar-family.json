@@ -1,0 +1,11 @@
+{
+ "schema": 3,
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [],
+ "family": "bottom-app-bar",
+ "page": "https://m3.material.io/components/app-bars/specs",
+ "note": "M3 publishes no separate token table for the bottom app bar. Its tokens are part of the App bars table (page read 2026-12-06, carbon 2026-12-01_23-50-07), which is exported as app-bars-family.json. The library's bottom-app-bar component maps to that page."
+}

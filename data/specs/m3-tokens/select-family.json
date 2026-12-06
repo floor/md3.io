@@ -1,0 +1,11 @@
+{
+ "schema": 3,
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [],
+ "family": "select",
+ "page": "https://m3.material.io/components/menus/specs",
+ "note": "M3 publishes no separate token table for select. Select behaviour is specified on the menus page; its tokens are the menu tokens exported as menus-family.json (page read 2026-12-06, carbon 2026-12-01_23-50-07)."
+}
