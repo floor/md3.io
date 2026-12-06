@@ -1,0 +1,5419 @@
+{
+ "schema": 3,
+ "family": "sliders",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/sliders/specs",
+ "activeTokens": 127,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.slider.active.handle.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.icon.padding",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.icon.size",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "32dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.icon.padding",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "6dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.icon.size",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.icon.padding",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "6dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.icon.size",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.active.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "108dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.inactive.track.shape.trailing",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "28dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.inactive.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "96dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.active.track.shape.leading",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "28dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.ActiveTrackShapeLeading",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xlarge.active.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "96dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.active.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "68dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.inactive.track.shape.trailing",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.inactive.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.active.track.shape.leading",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.ActiveTrackShapeLeading",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.large.active.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.active.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "52dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.inactive.track.shape.trailing",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "12dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.inactive.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.active.track.shape.leading",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "12dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.ActiveTrackShapeLeading",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.medium.active.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.small.inactive.track.shape.trailing",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.small.inactive.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.small.active.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "44dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.small.active.track.shape.leading",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.ActiveTrackShapeLeading",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.small.active.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xsmall.inactive.track.shape.trailing",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xsmall.active.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "44dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xsmall.inactive.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xsmall.active.track.shape.leading",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "8dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.ActiveTrackShapeLeading",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.xsmall.active.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.track.outer-corner.corner-size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SplitButtonXSmallTokens.OuterCornerCornerSizePercent",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.track.inner-corner.corner-size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ConnectedButtonGroupSmallTokens.InnerCornerCornerSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.stop-indicator.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.stop-indicator.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.stop-indicator.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.stop-indicator.color-selected",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.inactive.stop-indicator.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.active.stop-indicator.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.inactive.stop-indicator.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 1.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.inactive.stop-indicator.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSecondaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.stop-indicator.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 1.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.stop-indicator.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.stop-indicator.color-selected",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.inactive.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.inactive.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.active.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.active.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.container.height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 11,
+    "stateOrder": 0
+   },
+   "value": "28dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.inactive.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 15,
+    "stateOrder": 0
+   },
+   "value": "1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ScrimTokens.ContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.container.elevation",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.disabled.container.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.disabled.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.stop.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.LabelTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.label.label-text.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.LabelTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.container.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-surface",
+    "light": "#322F35",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.stop.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.inactive.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.active.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.inactive.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.active.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.hover.stop.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.handle.shape",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.stop-indicator.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSecondaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.stop-indicator.shape",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.hover.handle.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.handle.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.DisabledHandleOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.38,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.inactive.track.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 4
+   },
+   "value": "0.12",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.DisabledInactiveTrackOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.12,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.active.track.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.DisabledActiveTrackOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.38,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.label.label-text.size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.label.label-text.line-height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.label.label-text.tracking",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.active.bottom-space",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space150",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 12.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.label.label-text.weight",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.type",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.font",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.LabelTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.weight",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.line-height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.tracking",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.state-layer.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.PressedStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.state-layer.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.state-layer.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.FocusStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.state-layer.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.handle.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.hover.state-layer.opacity",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.HoverStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.hover.state-layer.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.handle.elevation",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DragHandleTokens.Elevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.container.size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-tick-marks.container.shape",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-overlap.handle.outline.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 11,
+    "stateOrder": 0
+   },
+   "value": "1dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DragHandleTokens.Width",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.with-overlap.handle.outline.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.handle.elevation",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DragHandleTokens.Elevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.handle.shadow-color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.state-layer.size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.track.elevation",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.stop-indicator.size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Size",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.handle.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 4
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.focus.handle.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.value-indicator.label.label-text.font",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.LabelTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.handle.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.hover.handle.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.stop-indicator.trailing-space",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.TrailingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 6.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.label.label-text.font-size",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.inactive.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.inactive.track.shape",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.handle.padding",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 15,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space75",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SliderTokens.ActiveHandlePadding",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 6.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.handle.trailing-space",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space75",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.TrailingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 6.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.handle.leading-space",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space75",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "6px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "6.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 6.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.handle.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "44dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 44.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.track.shape",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.handle.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.handle.shape",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Shape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.handle.width",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "4.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.handle.height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "44dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "44px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "44.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 44.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.inactive.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 16.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.active.track.height",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 16.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.inactive.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.active.track.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.pressed.handle.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.slider.disabled.handle.color",
+   "component": "sliders",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "sliders"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/sliders/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "slider/focus/xs",
+   "property": "Handle focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "slider/track-outer-radius/xs",
+   "property": "Inactive track outer corner radius",
+   "materialValue": "CornerSmall",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "slider/value-indicator-hide-duration",
+   "property": "Value indicator transform exit duration",
+   "materialValue": "200ms",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 9,
+  "mappedRows": 6,
+  "unmappedRows": 3,
+  "materialTokens": 30,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ }
+}

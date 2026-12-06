@@ -1,0 +1,624 @@
+{
+ "schema": 3,
+ "family": "bottom-sheets",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/bottom-sheets/specs",
+ "activeTokens": 13,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.sheet.bottom.focus.indicator.outline.offset",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.outer-offset",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.focus.indicator.thickness",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.thickness",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.focus.indicator.color",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.FocusIndicatorColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.drag-handle.opacity",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "0.4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.container.surface-tint-layer.color",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.drag-handle.height",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "4dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "ChipsTokens.Height",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 4.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.drag-handle.width",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "32dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DragHandleTokens.Width",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 32.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.drag-handle.color",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurfaceVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.minimized.container.shape",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerNone",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.none",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.container.shape",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.extra-large.top",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerExtraLargeTop",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraLargeTop",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerExtraLargeTop",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.extra-large.top",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.standard.container.elevation",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.modal.container.elevation",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.bottom.docked.container.color",
+   "component": "bottom-sheets",
+   "set": {
+    "group": "colour",
+    "name": "bottom",
+    "component": "bottom-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bottom",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-low",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/bottom-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerLow",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surfaceContainerLow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "bottom-sheet/focus-ring/handle/focus",
+   "property": "Handle focus indicator",
+   "materialValue": "3px solid Secondary at -3px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/max-width/modal",
+   "property": "Maximum width",
+   "materialValue": "640px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/side-clearance/modal/above-640",
+   "property": "Side clearance at 700px",
+   "materialValue": "30px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/side-clearance/modal/both-references",
+   "property": "Side clearance at 752px",
+   "materialValue": "56px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/side-clearance/standard/above-640",
+   "property": "Side clearance at 700px",
+   "materialValue": "30px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/side-clearance/standard/both-references",
+   "property": "Side clearance at 752px",
+   "materialValue": "56px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/top-clearance/modal/expanded",
+   "property": "Top clearance",
+   "materialValue": "0px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "bottom-sheet/top-clearance/standard/expanded",
+   "property": "Top clearance",
+   "materialValue": "0px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 10,
+  "mappedRows": 2,
+  "unmappedRows": 8,
+  "materialTokens": 2,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ }
+}

@@ -2,9 +2,10 @@
 // each set's tokens in folders by state, each value drawn (a colour's swatch, a shape's corner, an elevation's tile, a
 // type style's "Aa"), with material's, Compose Material 3's and Flutter's values beside M3's.
 //
-// Local only, behind a flag, until the re-keyed data lands in material: the dev server alone (MD3_LIVE_RELOAD_PORT)
-// reads it, and only when a .specs-tokens file at the root names the folder of the conformance export.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+// Behind a flag until the re-keyed data lands in material: on next.md3.io (MD3_PREVIEW=next) from the exports kept in
+// data/specs/m3-tokens/; on the dev server (MD3_LIVE_RELOAD_PORT) from the folder a .specs-tokens file at the root names,
+// or the same kept exports. md3.io itself (neither) keeps its matrix rows.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 
@@ -22,15 +23,27 @@ const roleKey = (role: string) => role.replace(/^md\.sys\.color\./, '').split('.
 interface Export { schema: number; source?: string; family?: string; tokens: Token[] }
 
 const root = resolve(import.meta.dir, '../..');
-const dev = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+const kept = resolve(root, 'data/specs/m3-tokens');
 
-/** The export folder the flag names, or null: no flag, not the dev server, or no such folder. */
+/** The export folder the flag names, or null: md3.io itself, or no such folder. Read per call, so tests can set it. */
 const folder = (): string | null => {
-  if (!dev) return null;
+  const env = typeof process !== 'undefined' ? process.env ?? {} : {};
+  if (env.MD3_PREVIEW === 'next') return existsSync(kept) ? kept : null;
+  if (!env.MD3_LIVE_RELOAD_PORT) return null;
   const file = resolve(root, '.specs-tokens');
-  if (!existsSync(file)) return null;
-  const dir = readFileSync(file, 'utf8').trim().replace(/^~(?=\/)/, process.env.HOME ?? '~');
-  return dir && existsSync(dir) ? dir : null;
+  const named = existsSync(file) ? readFileSync(file, 'utf8').trim().replace(/^~(?=\/)/, env.HOME ?? '~') : '';
+  return named && existsSync(named) ? named : existsSync(kept) ? kept : null;
+};
+
+// Each export parsed once, until its file changes: a page reads them all, and together they weigh megabytes.
+const parsed = new Map<string, { mtime: number; data: Export & { read?: string; measuredUnmappedRows?: Unmapped[] } }>();
+const readExport = (path: string) => {
+  const mtime = statSync(path).mtimeMs;
+  const hit = parsed.get(path);
+  if (hit && hit.mtime === mtime) return hit.data;
+  const data = JSON.parse(readFileSync(path, 'utf8')) as Export & { read?: string; measuredUnmappedRows?: Unmapped[] };
+  parsed.set(path, { mtime, data });
+  return data;
 };
 
 /** Every token whose tables publish it on this component's page; null when the flag is off or none are there. */
@@ -53,7 +66,7 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   const unmapped: Unmapped[] = [];
   let source = '';
   for (const name of readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample')).sort()) {
-    const data = JSON.parse(readFileSync(resolve(dir, name), 'utf8')) as Export & { read?: string; measuredUnmappedRows?: Unmapped[] };
+    const data = readExport(resolve(dir, name));
     const all = (data.tokens ?? []).map(raw => normalise(raw, data.read));
     // A file's unmapped rows belong to its one component (a row's own prefix may be another name: top-app-bar).
     const owners = new Set(all.flatMap(t => t.components));
