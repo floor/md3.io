@@ -1,0 +1,152 @@
+{
+  "component": "tooltip",
+  "figure": {
+    "label": "keyboard",
+    "name": "tooltip's keyboard",
+    "content": {
+      "template": "element",
+      "text": "Add to favorites",
+      "variant": "plain",
+      "showDelay": 0,
+      "hideDelay": 0,
+      "target": {
+        "icon": "heart",
+        "ariaLabel": "Favorite"
+      }
+    }
+  },
+  "parts": {
+    "target": {
+      "role": "button",
+      "name": "Favorite"
+    },
+    "shownTarget": {
+      "role": "button",
+      "name": "Favorite",
+      "reach": {
+        "from": "target",
+        "press": [
+          "Shift"
+        ]
+      }
+    },
+    "tip": {
+      "role": "tooltip",
+      "name": "Add to favorites",
+      "hidden": true,
+      "reach": {
+        "from": "target",
+        "press": [
+          "Shift"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "Focus the button to show its tooltip, then try Escape. This example shows without a delay.",
+    "rows": [
+      {
+        "on": "Target button",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Hides the tooltip without moving focus. The button keeps its description.",
+        "checks": [
+          {
+            "from": "shownTarget",
+            "press": [
+              "Escape"
+            ],
+            "focus": "target",
+            "states": [
+              {
+                "part": "tip",
+                "of": "aria-hidden",
+                "is": "true"
+              },
+              {
+                "part": "target",
+                "of": "description",
+                "is": "Add to favorites"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The tooltip’s words are the button’s description. Its wrapper has aria-hidden, so the popup’s tooltip role is not in the tree.",
+    "rows": [
+      {
+        "part": "Target button",
+        "role": "button",
+        "name": "Its own ariaLabel",
+        "state": "The tooltip text is its description"
+      }
+    ],
+    "trees": [
+      {
+        "name": "target tree",
+        "root": "target",
+        "tree": "- button \"Favorite\""
+      },
+      {
+        "name": "shown popup tree",
+        "root": "tip",
+        "after": "tip",
+        "tree": ""
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.1,
+      "part": "tip",
+      "variants": [
+        "default",
+        "plain",
+        "rich"
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the tooltip text has at least 8.1:1 in every variant.",
+      "**Reduced motion:** the popup still fades for 150ms with the system’s setting.",
+      "**Text size:** plain text stays at 12px when the base text size doubles; rich text is 14px. Page zoom enlarges both."
+    ]
+  },
+  "app": {
+    "text": "Give the target its own label. The tooltip supplies a description.",
+    "example": "tooltip:\n  text: Add to favorites\n  target: { icon: heartOutlineIcon, ariaLabel: Favorite }",
+    "points": [
+      "The tooltip has no control of its own. Keep actions on its target or in a menu.",
+      "Focus and hover show it. Moving the pointer onto the tooltip keeps it visible."
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the trigger once. Its ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "target",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Trigger",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  },
+  "targets": {
+    "text": "The trigger can be pressed over 48 by 48px. The tooltip itself has no control.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Trigger",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  }
+}

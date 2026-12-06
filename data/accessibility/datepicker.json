@@ -1,0 +1,479 @@
+{
+  "component": "datepicker",
+  "figure": {
+    "label": "keyboard",
+    "name": "date picker's keyboard",
+    "content": {
+      "template": "opener",
+      "opener": "Choose departure",
+      "label": "Departure",
+      "variant": "modal",
+      "value": "2026-10-02",
+      "locale": "en-US"
+    }
+  },
+  "parts": {
+    "opener": {
+      "role": "button",
+      "name": "Choose departure"
+    },
+    "field": {
+      "role": "textbox",
+      "name": "Departure"
+    },
+    "day": {
+      "role": "gridcell",
+      "name": "Friday, October 2, 2026",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "dialog": {
+      "role": "dialog",
+      "name": "Departure",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "grid": {
+      "role": "grid",
+      "name": "October 2026",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "cancel": {
+      "role": "button",
+      "name": "Cancel",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab"
+        ]
+      }
+    },
+    "ok": {
+      "role": "button",
+      "name": "OK",
+      "reach": {
+        "from": "opener",
+        "press": [
+          "Enter",
+          "Tab",
+          "Tab"
+        ]
+      }
+    },
+    "ArrowRight": {
+      "role": "gridcell",
+      "name": "Saturday, October 3, 2026"
+    },
+    "ArrowLeft": {
+      "role": "gridcell",
+      "name": "Thursday, October 1, 2026"
+    },
+    "ArrowDown": {
+      "role": "gridcell",
+      "name": "Friday, October 9, 2026"
+    },
+    "ArrowUp": {
+      "role": "gridcell",
+      "name": "Friday, September 25, 2026"
+    },
+    "Home": {
+      "role": "gridcell",
+      "name": "Sunday, September 27, 2026"
+    },
+    "End": {
+      "role": "gridcell",
+      "name": "Saturday, October 3, 2026"
+    },
+    "PageDown": {
+      "role": "gridcell",
+      "name": "Monday, November 2, 2026"
+    },
+    "PageUp": {
+      "role": "gridcell",
+      "name": "Wednesday, September 2, 2026"
+    },
+    "ShiftPageDown": {
+      "role": "gridcell",
+      "name": "Saturday, October 2, 2027"
+    },
+    "ShiftPageUp": {
+      "role": "gridcell",
+      "name": "Thursday, October 2, 2025"
+    }
+  },
+  "keyboard": {
+    "text": "Open the calendar, then move among its dates. The example uses October 2, 2026.",
+    "rows": [
+      {
+        "on": "Opener button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Opens the calendar and focuses the chosen day.",
+        "checks": [
+          {
+            "from": "opener",
+            "press": [
+              "Enter"
+            ],
+            "event": "open",
+            "focus": "day"
+          },
+          {
+            "from": "opener",
+            "press": [
+              "Space"
+            ],
+            "event": "open",
+            "focus": "day"
+          }
+        ]
+      },
+      {
+        "on": "Day",
+        "keys": [
+          "Left",
+          "Right",
+          "Up",
+          "Down"
+        ],
+        "does": "Moves by one day across, or one week up and down.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "ArrowRight"
+          },
+          {
+            "from": "day",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "ArrowLeft"
+          },
+          {
+            "from": "day",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "ArrowDown"
+          },
+          {
+            "from": "day",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "ArrowUp"
+          }
+        ]
+      },
+      {
+        "on": "Day",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or last day of the week.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "Home"
+            ],
+            "focus": "Home"
+          },
+          {
+            "from": "day",
+            "press": [
+              "End"
+            ],
+            "focus": "End"
+          }
+        ]
+      },
+      {
+        "on": "Day",
+        "keys": [
+          "Page Down",
+          "Page Up",
+          "Shift+Page Down",
+          "Shift+Page Up"
+        ],
+        "does": "Moves by a month, or by a year with Shift.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "PageDown"
+            ],
+            "focus": "PageDown"
+          },
+          {
+            "from": "day",
+            "press": [
+              "PageUp"
+            ],
+            "focus": "PageUp"
+          },
+          {
+            "from": "day",
+            "press": [
+              "Shift+PageDown"
+            ],
+            "focus": "ShiftPageDown"
+          },
+          {
+            "from": "day",
+            "press": [
+              "Shift+PageUp"
+            ],
+            "focus": "ShiftPageUp"
+          }
+        ]
+      },
+      {
+        "on": "Day",
+        "keys": [
+          "Space"
+        ],
+        "does": "Selects the day without closing. OK commits the choice.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "ArrowRight",
+              "Space"
+            ],
+            "focus": "ArrowRight",
+            "states": [
+              {
+                "part": "ArrowRight",
+                "of": "aria-selected",
+                "is": "true"
+              },
+              {
+                "part": "field",
+                "of": "value",
+                "is": "10/02/2026"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Day",
+        "keys": [
+          "Enter"
+        ],
+        "does": "Commits the day and closes this single-date picker.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "ArrowRight",
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "opener",
+            "gone": "dialog",
+            "states": [
+              {
+                "part": "field",
+                "of": "value",
+                "is": "10/03/2026"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Calendar",
+        "keys": [
+          "Tab",
+          "Shift+Tab"
+        ],
+        "does": "Moves between controls. Tab reaches only one day in the calendar.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "Tab"
+            ],
+            "focus": "cancel"
+          },
+          {
+            "from": "cancel",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "day"
+          }
+        ]
+      },
+      {
+        "on": "Calendar",
+        "keys": [
+          "Escape"
+        ],
+        "does": "Closes it and returns focus to the opener.",
+        "checks": [
+          {
+            "from": "day",
+            "press": [
+              "Escape"
+            ],
+            "event": "close",
+            "focus": "opener",
+            "gone": "dialog"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Opening the modal focuses the chosen day. Tab reaches the cancel and confirm buttons, the input toggle, the combined month and year button, the previous and next month buttons, then the days again. Closing returns focus to the control that opened it. The ring is 3px, 2px away from the day’s 40px circle. Left and Right reverse in right-to-left text; the Tab order stays the same.",
+    "ring": {
+      "part": "day",
+      "pseudo": "::after",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 7,
+        "dir": "ltr",
+        "start": ".mtrl-datepicker__day[tabindex=\"0\"]",
+        "passive": true
+      },
+      {
+        "name": "Right to left",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 7,
+        "dir": "rtl",
+        "start": ".mtrl-datepicker__day[tabindex=\"0\"]",
+        "passive": true
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Date field",
+        "role": "textbox",
+        "name": "Its label",
+        "state": "The committed date is its value"
+      },
+      {
+        "part": "Calendar",
+        "role": "dialog",
+        "name": "Its label",
+        "state": "Open modal dialog"
+      },
+      {
+        "part": "Month",
+        "role": "grid",
+        "name": "The month and year",
+        "state": ""
+      },
+      {
+        "part": "Weekday",
+        "role": "columnheader",
+        "name": "The full weekday",
+        "state": ""
+      },
+      {
+        "part": "Day",
+        "role": "gridcell",
+        "name": "Its full date",
+        "state": "The chosen day is selected, with aria-selected"
+      }
+    ],
+    "trees": [
+      {
+        "name": "field tree",
+        "root": "field",
+        "tree": "- textbox \"Departure\":\n  - /placeholder: MM/DD/YYYY\n  - text: 10/02/2026"
+      },
+      {
+        "name": "open calendar tree",
+        "root": "dialog",
+        "after": "day",
+        "tree": "- dialog \"Departure\":\n  - text: Departure Oct 2, 2026\n  - button \"Switch to date input\"\n  - button \"October 2026, Select year\": October 2026\n  - button \"Previous month\"\n  - button \"Next month\"\n  - grid \"October 2026\":\n    - row \"Sunday Monday Tuesday Wednesday Thursday Friday Saturday\":\n      - columnheader \"Sunday\": S\n      - columnheader \"Monday\": M\n      - columnheader \"Tuesday\": T\n      - columnheader \"Wednesday\": W\n      - columnheader \"Thursday\": T\n      - columnheader \"Friday\": F\n      - columnheader \"Saturday\": S\n    - row \"Sunday, September 27, 2026 Monday, September 28, 2026 Tuesday, September 29, 2026 Wednesday, September 30, 2026 Thursday, October 1, 2026 Friday, October 2, 2026 Saturday, October 3, 2026\":\n      - gridcell \"Sunday, September 27, 2026\": \"27\"\n      - gridcell \"Monday, September 28, 2026\": \"28\"\n      - gridcell \"Tuesday, September 29, 2026\": \"29\"\n      - gridcell \"Wednesday, September 30, 2026\": \"30\"\n      - gridcell \"Thursday, October 1, 2026\": \"1\"\n      - gridcell \"Friday, October 2, 2026\" [selected]: \"2\"\n      - gridcell \"Saturday, October 3, 2026\": \"3\"\n    - row \"Sunday, October 4, 2026 Monday, October 5, 2026 Tuesday, October 6, 2026 Wednesday, October 7, 2026 Thursday, October 8, 2026 Friday, October 9, 2026 Saturday, October 10, 2026\":\n      - gridcell \"Sunday, October 4, 2026\": \"4\"\n      - gridcell \"Monday, October 5, 2026\": \"5\"\n      - gridcell \"Tuesday, October 6, 2026\": \"6\"\n      - gridcell \"Wednesday, October 7, 2026\": \"7\"\n      - gridcell \"Thursday, October 8, 2026\": \"8\"\n      - gridcell \"Friday, October 9, 2026\": \"9\"\n      - gridcell \"Saturday, October 10, 2026\": \"10\"\n    - row \"Sunday, October 11, 2026 Monday, October 12, 2026 Tuesday, October 13, 2026 Wednesday, October 14, 2026 Thursday, October 15, 2026 Friday, October 16, 2026 Saturday, October 17, 2026\":\n      - gridcell \"Sunday, October 11, 2026\": \"11\"\n      - gridcell \"Monday, October 12, 2026\": \"12\"\n      - gridcell \"Tuesday, October 13, 2026\": \"13\"\n      - gridcell \"Wednesday, October 14, 2026\": \"14\"\n      - gridcell \"Thursday, October 15, 2026\": \"15\"\n      - gridcell \"Friday, October 16, 2026\": \"16\"\n      - gridcell \"Saturday, October 17, 2026\": \"17\"\n    - row \"Sunday, October 18, 2026 Monday, October 19, 2026 Tuesday, October 20, 2026 Wednesday, October 21, 2026 Thursday, October 22, 2026 Friday, October 23, 2026 Saturday, October 24, 2026\":\n      - gridcell \"Sunday, October 18, 2026\": \"18\"\n      - gridcell \"Monday, October 19, 2026\": \"19\"\n      - gridcell \"Tuesday, October 20, 2026\": \"20\"\n      - gridcell \"Wednesday, October 21, 2026\": \"21\"\n      - gridcell \"Thursday, October 22, 2026\": \"22\"\n      - gridcell \"Friday, October 23, 2026\": \"23\"\n      - gridcell \"Saturday, October 24, 2026\": \"24\"\n    - row \"Sunday, October 25, 2026 Monday, October 26, 2026 Tuesday, October 27, 2026 Wednesday, October 28, 2026 Thursday, October 29, 2026 Friday, October 30, 2026 Saturday, October 31, 2026\":\n      - gridcell \"Sunday, October 25, 2026\": \"25\"\n      - gridcell \"Monday, October 26, 2026\": \"26\"\n      - gridcell \"Tuesday, October 27, 2026\": \"27\"\n      - gridcell \"Wednesday, October 28, 2026\": \"28\"\n      - gridcell \"Thursday, October 29, 2026\": \"29\"\n      - gridcell \"Friday, October 30, 2026\": \"30\"\n      - gridcell \"Saturday, October 31, 2026\": \"31\"\n    - row \"Sunday, November 1, 2026 Monday, November 2, 2026 Tuesday, November 3, 2026 Wednesday, November 4, 2026 Thursday, November 5, 2026 Friday, November 6, 2026 Saturday, November 7, 2026\":\n      - gridcell \"Sunday, November 1, 2026\": \"1\"\n      - gridcell \"Monday, November 2, 2026\": \"2\"\n      - gridcell \"Tuesday, November 3, 2026\": \"3\"\n      - gridcell \"Wednesday, November 4, 2026\": \"4\"\n      - gridcell \"Thursday, November 5, 2026\": \"5\"\n      - gridcell \"Friday, November 6, 2026\": \"6\"\n      - gridcell \"Saturday, November 7, 2026\": \"7\"\n  - text: Use arrow keys for days, Home and End for the week, Page Up and Page Down for months, with Shift for years.\n  - button \"Cancel\"\n  - button \"OK\"\n  - text: October 2026"
+      }
+    ]
+  },
+  "targets": {
+    "text": "A day draws a 40px circle. A day and the calendar controls shown here can be pressed over at least 48 by 48px. The dashed areas are measured in the figure.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Calendar controls",
+        "set": {
+          "template": "picker"
+        },
+        "stops": 7,
+        "passive": true,
+        "measure": "button[data-date][tabindex=\"0\"], button:not([data-date]):not([tabindex=\"-1\"])"
+      }
+    ],
+    "parts": [
+      "day",
+      "cancel",
+      "ok"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 11.0,
+      "part": "dialog",
+      "variants": [
+        "modal",
+        "modal-input",
+        "fullscreen",
+        "docked"
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the default calendar and date-entry text has at least 11.0:1 in every variant.",
+      "**Reduced motion:** the calendar appears at once.",
+      "**Text size:** raising the page’s base font to 24px leaves the title at 14px.",
+      "**Right to left:** the calendar columns mirror, and Left and Right swap. The Tab order stays the same."
+    ]
+  },
+  "app": {
+    "text": "Give it a label that says which date is needed.",
+    "example": "datepicker:\n  label: Departure\n  variant: modal\n  value: 2026-10-02\n  minDate: 2026-10-01\n  on change: search(date)",
+    "points": [
+      "Use minDate and maxDate for limits; do not rely on color alone to explain them.",
+      "The docked field accepts typing. In the modal views, the field opens the calendar.",
+      "The docked calendar closes when focus or a click leaves it. Modal views make the page behind them inert."
+    ]
+  },
+  "issues": [
+    "**Other months:** The days of the other months have 2.3:1 contrast in light mode and 2.8:1 in dark mode; they can be chosen. This is the specification's dim value, and we are looking at it."
+  ]
+}

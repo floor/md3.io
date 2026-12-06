@@ -1,0 +1,364 @@
+{
+  "component": "navigation-rail",
+  "figure": {
+    "label": "keyboard",
+    "name": "navigation rail's keyboard",
+    "content": {
+      "template": "in-screen",
+      "screen": "tall",
+      "ariaLabel": "Mail",
+      "items": [
+        {
+          "id": "inbox",
+          "label": "Inbox",
+          "icon": "inbox",
+          "activeIcon": "inboxFill",
+          "active": true
+        },
+        {
+          "id": "favorites",
+          "label": "Favorites",
+          "icon": "heart",
+          "activeIcon": "heartFill"
+        },
+        {
+          "id": "sent",
+          "label": "Sent",
+          "icon": "send"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "rail": {
+      "role": "navigation",
+      "name": "Mail"
+    },
+    "toggle": {
+      "role": "button",
+      "name": "Expand navigation"
+    },
+    "collapse": {
+      "role": "button",
+      "name": "Collapse navigation",
+      "reach": {
+        "from": "toggle",
+        "press": [
+          "Enter"
+        ]
+      }
+    },
+    "first": {
+      "role": "button",
+      "name": "Inbox"
+    },
+    "second": {
+      "role": "button",
+      "name": "Favorites"
+    },
+    "last": {
+      "role": "button",
+      "name": "Sent"
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches the menu button, then each destination in turn; the up and down arrows move along the column. Try it here.",
+    "rows": [
+      {
+        "on": "Page",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Goes to the menu button, then to each destination in turn.",
+        "checks": [
+          {
+            "from": "toggle",
+            "press": [
+              "Tab"
+            ],
+            "focus": "first"
+          },
+          {
+            "from": "first",
+            "press": [
+              "Tab"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "second",
+            "press": [
+              "Tab"
+            ],
+            "focus": "last"
+          }
+        ]
+      },
+      {
+        "on": "Menu button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Expands or collapses the rail.",
+        "checks": [
+          {
+            "from": "toggle",
+            "press": [
+              "Enter"
+            ],
+            "event": "expand",
+            "focus": "collapse",
+            "states": [
+              {
+                "part": "collapse",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "toggle",
+            "press": [
+              "Space"
+            ],
+            "event": "expand",
+            "focus": "collapse",
+            "states": [
+              {
+                "part": "collapse",
+                "of": "aria-expanded",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "toggle",
+            "press": [
+              "Enter",
+              "Enter"
+            ],
+            "event": "collapse",
+            "focus": "toggle",
+            "states": [
+              {
+                "part": "toggle",
+                "of": "aria-expanded",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Down",
+          "Up"
+        ],
+        "does": "Goes to the next or the previous destination, and around at the ends.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "second"
+          },
+          {
+            "from": "first",
+            "press": [
+              "ArrowUp"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "ArrowDown"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last destination.",
+        "checks": [
+          {
+            "from": "first",
+            "press": [
+              "End"
+            ],
+            "focus": "last"
+          },
+          {
+            "from": "last",
+            "press": [
+              "Home"
+            ],
+            "focus": "first"
+          }
+        ]
+      },
+      {
+        "on": "Destination",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Selects the destination.",
+        "checks": [
+          {
+            "from": "second",
+            "press": [
+              "Enter"
+            ],
+            "event": "change",
+            "focus": "second",
+            "states": [
+              {
+                "part": "second",
+                "of": "aria-current",
+                "is": "page"
+              }
+            ]
+          },
+          {
+            "from": "second",
+            "press": [
+              "Space"
+            ],
+            "event": "change",
+            "focus": "second",
+            "states": [
+              {
+                "part": "second",
+                "of": "aria-current",
+                "is": "page"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the menu button first, then any header control, then each destination from top to bottom. The ring is 3px, 2px away from the pill on a destination and drawn inside the menu button. A pointer shows no ring. A modal rail keeps Tab inside while it is open.",
+    "ring": {
+      "part": "first",
+      "on": ".mtrl-navigation-rail__indicator",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Collapsed",
+        "set": {},
+        "stops": 4
+      },
+      {
+        "name": "Expanded",
+        "set": {
+          "expanded": true,
+          "expandedWidth": 220
+        },
+        "stops": 4
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. In the modal layout (`layout: 'modal'`), the rail is a modal `dialog` instead of a `navigation` landmark. A badge appends its `badgeLabel` (or its count, or `\"New notification\"` for an unlabeled dot) to the destination's `aria-label` after a comma.",
+    "rows": [
+      {
+        "part": "Rail",
+        "role": "navigation",
+        "name": "`ariaLabel` (`\"Primary navigation\"` by default)",
+        "state": ""
+      },
+      {
+        "part": "Menu button",
+        "role": "button",
+        "name": "`expandLabel` (`\"Expand navigation\"`) or `collapseLabel` (`\"Collapse navigation\"`)",
+        "state": "Expanded (`aria-expanded=\"true\"`) or collapsed (`\"false\"`)"
+      },
+      {
+        "part": "Destination",
+        "role": "button",
+        "name": "Its `label`, plus `, <badge>` when badged (`link` with `href`)",
+        "state": "Current page (`aria-current=\"page\"`) when active"
+      }
+    ],
+    "trees": [
+      {
+        "name": "collapsed tree",
+        "root": "rail",
+        "tree": "- navigation \"Mail\":\n  - button \"Expand navigation\"\n  - button \"Inbox\"\n  - button \"Favorites\"\n  - button \"Sent\""
+      },
+      {
+        "name": "expanded tree",
+        "root": "rail",
+        "after": "collapse",
+        "tree": "- navigation \"Mail\":\n  - button \"Collapse navigation\" [expanded]\n  - button \"Inbox\"\n  - button \"Favorites\"\n  - button \"Sent\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "The menu button and each destination can be pressed over at least 48 by 48px: the menu button is 48 by 48px, and each destination spans the rail's width at 64px tall when collapsed and 56px tall when expanded.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Collapsed",
+        "set": {},
+        "stops": 4
+      },
+      {
+        "name": "Expanded",
+        "set": {
+          "expanded": true,
+          "expandedWidth": 220
+        },
+        "stops": 4
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 8.8,
+      "part": "second",
+      "on": ".mtrl-navigation-rail__label",
+      "variants": [
+        {
+          "name": "collapsed",
+          "attributes": {
+            "expanded": null
+          }
+        },
+        {
+          "name": "expanded",
+          "attributes": {
+            "expanded": ""
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the destination label has at least 8.8:1 in every variant.",
+      "**Reduced motion:** with the system's setting, expanding and collapsing the rail happen at once.",
+      "**Text size:** the destination label is 12px when collapsed and 14px when expanded, and grows with the page's zoom. It is set in pixels, so the browser's own text size does not change it.",
+      "**Right to left:** in an expanded rail, the icon and label mirror from right to left while the vertical focus order stays top to bottom."
+    ]
+  },
+  "app": {
+    "text": "Give each destination a short `label` and an `icon`, and set `ariaLabel` on the rail when the page has more than one navigation landmark.",
+    "example": "navigation-rail:\n  ariaLabel: Mail\n  items:\n    - { id: inbox, label: Inbox, icon: inboxIcon, activeIcon: heartFilledIcon, badge: 24, badgeLabel: 24 unread, active: true }\n    - { id: outbox, label: Outbox, icon: outboxIcon }\n    - { id: favorites, label: Favorites, icon: starIcon }",
+    "points": [
+      "Give `badgeLabel` when a count needs context, such as `\"24 unread\"` instead of `\"24\"`.",
+      "Pass `activeIcon` (`selected-icon` on `<m-navigation-rail-item>`) so the selected destination shows a filled icon alongside the pill indicator."
+    ]
+  }
+}

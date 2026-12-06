@@ -1,10 +1,10 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-09
 status: published
 ---
 
-# Icon button
+# Icon buttons
 
 An icon button is a button whose whole label is its icon: for an action people recognize
 without words, where space is tight, as in a toolbar, an app bar or media controls. As a
@@ -158,12 +158,7 @@ The web component's `change` carries `{ selected, value }`.
 
 ## Accessibility
 
-- A native `<button>`, named only by `ariaLabel`. Describe the action, not the picture: "Add to
-  favorites", not "Heart".
-- A toggle has `aria-pressed`, kept in step with the selected state; don't set it yourself.
-- Mark the icon's own SVG `aria-hidden="true"`, so the name is announced once.
-- `Tab` focuses it; `Enter` and `Space` activate it. Disabled, it leaves the tab order.
-- The `xs` and `s` sizes keep a 48dp touch target beyond their container.
+<!-- accessibility -->
 
 ## Styling
 

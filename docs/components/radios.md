@@ -4,11 +4,11 @@ updated: 2026-09-30
 status: published
 ---
 
-# Radio buttons
+# Radio button
 
 Radio buttons let people select one option from a set, when every option should be visible at
 once. Keep to five options or fewer, stacked vertically, with one selected by default; for
-more, use a [select](/docs/components/select/). See the
+more, use a [select](select.md). See the
 [M3 radio button guidelines](https://m3.material.io/components/radio-button/overview).
 
 ## Usage
@@ -113,12 +113,7 @@ component's `change` carries `{ value }`.
 
 ## Accessibility
 
-- A `radiogroup` of native radio inputs, each named by its label. Name the group: the factory's
-  element takes `aria-label` or `aria-labelledby`, the web component an `aria-label` attribute.
-- `Tab` lands on the selected radio, or the first; the arrow keys move and select, wrapping, and
-  follow the reading direction in right-to-left layouts; `Space` selects the focused radio. This
-  is the native behavior of radios sharing a `name`.
-- Keyboard focus draws a 0.10 state layer and a 3dp focus ring; a pointer shows no ring.
+<!-- accessibility -->
 
 ## Styling
 

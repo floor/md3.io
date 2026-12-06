@@ -1,0 +1,4 @@
+<div class="component-list">
+  <% if (!it.isCatalog && it.isAddons) { %><h2 class="component-list__heading"><%= it.isAddons ? 'Add-ons' : 'Components' %></h2><% } %>
+  <%~ it.componentDrawer %>
+</div>

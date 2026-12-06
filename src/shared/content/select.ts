@@ -60,6 +60,7 @@ const selectScenarios: readonly Scenario[] = [
 ];
 
 export const selectComponent = {
+  // https://m3.material.io/components lists no Select (read 2026-11-30). One control beside Checkbox, Radio button and Switch, so the name stays singular.
   group: 'Selection & input', name: 'Select', factory: 'createSelect', variable: 'select',
   description: 'Pick an option from a menu. Explore field styles, selection, and validation states.',
   summary: 'A menu of choices in a field.', styles: ['text-field', 'menu', 'select'],

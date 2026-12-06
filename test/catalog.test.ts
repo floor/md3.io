@@ -4,14 +4,18 @@ import { componentSlugs, components, initialComponentState } from '../src/shared
 import { dialogDefaults, menuDefaults, snackbarDefaults, timepickerDefaults, tooltipDefaults } from '../src/client/catalog/defaults';
 import { catalogTokens, catalogVisuals, SURFACES } from '../src/server/catalog';
 import { baseline, scopedTokens } from '../src/server/tokens';
+import { addonsPublic } from '../src/shared/visibility';
+
 
 const get = async (path: string) => (await handleRequest(new Request(`http://md3.test${path}`))).text();
 
 describe('the components overview', () => {
-  test('every card shows an mtrl element, inert and hidden from assistive technology', () => {
+  test('every card shows a live mtrl element, never inert or hidden', () => {
     for (const slug of componentSlugs) {
       const visual = catalogVisuals[slug];
-      expect(visual, slug).toMatch(/^<div class="catalog-visual catalog-visual--[a-z-]+" aria-hidden="true" inert>/);
+      expect(visual, slug).toMatch(/^<div class="catalog-visual catalog-visual--[a-z-]+">/);
+      expect(visual.split('>')[0], slug).not.toContain('inert');
+      expect(visual.split('>')[0], slug).not.toContain('aria-hidden');
       expect(visual, slug).toMatch(/<(m|md3-catalog)-[a-z-]+[ >]/);
     }
   });
@@ -33,7 +37,7 @@ describe('the components overview', () => {
     expect(html).not.toContain('/dist/material/elements/preupgrade.css');
     expect(html).toContain(catalogTokens);
     expect(html).not.toContain('material/styles/base.css');
-    const cards = html.split('class="component-card ').slice(1);
+    const cards = html.split('class="component-card"').slice(1);
     expect(cards.length).toBe(componentSlugs.length);
     for (const card of cards) expect(card.split('</a>')[0]).not.toContain('↗');
   });
@@ -49,13 +53,15 @@ describe('the components overview', () => {
     for (const slug of componentSlugs) {
       expect(entry, slug).toContain(`import('./catalog/${slug}')`);
       // Its elements are defined when the entry calls `define`, after every chunk it needs ran.
-      expect(await Bun.file(new URL(`../src/client/catalog/${slug}.ts`, import.meta.url)).text(), slug).toContain('export const define = (): void =>');
+      expect(await Bun.file(new URL(`../src/client/catalog/${slug}.ts`, import.meta.url)).text(), slug).toMatch(/export const define = \((?:visual\?: Element)?\): void(?: \| \(\(\) => void\))? =>/);
     }
     // Nothing from the playground's table or mtrl's elements is in the entry itself.
-    expect(entry).not.toMatch(/^import (?!type )/m);
+    expect(entry.replace(/^import \{ registerPage \} from [^;]+;/m, '')).not.toMatch(/^import (?!type )/m);
   });
+  // A component's pages load it too, for the live scene in their hero.
   test('the elements bundle stays off the other pages', async () => {
-    for (const path of ['/', '/components/button/', '/docs/', '/styles/']) expect(await get(path), path).not.toContain('/dist/catalog.js');
+    // The home loads it for its Expressive cards; the docs and styles pages do not.
+    for (const path of ['/develop/', '/styles/theming/', '/styles/']) expect(await get(path), path).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]{10})?\.js"/);
   });
 });
 
@@ -72,5 +78,30 @@ describe('scoped tokens', () => {
   test('dark: the dark roles on the dark scope', () => {
     expect(dark).toStartWith('.dark .scope{color-scheme:dark;');
     expect(dark?.toLowerCase()).toContain(`--mtrl-sys-color-primary:${baseline.dark.get('primary')}`);
+  });
+  test('material 3.2’s :where-wrapped blocks give the same scoped css', () => {
+    const asWritten = '@layer mtrl.base{:root{--mtrl-sys-color-primary:#6750a4}.dark-theme{--mtrl-sys-color-primary:#d0bcff}}';
+    const asWrapped = '@layer mtrl.base{:where(:root){--mtrl-sys-color-primary:#6750a4}:where(.dark-theme){--mtrl-sys-color-primary:#d0bcff}}';
+    expect(scopedTokens('.scope', '.dark .scope', asWrapped)).toBe(scopedTokens('.scope', '.dark .scope', asWritten));
+  });
+});
+
+describe('the Add-ons catalog', () => {
+  test('Avatar has a server-rendered card, and the component pages: Overview, Playground and Develop', async () => {
+    const overview = await get('/addons/');
+    expect(overview).toContain('<h1>Add-ons</h1>');
+    expect(overview).toContain('href="/addons/avatar/"');
+    expect(overview).toContain('<m-avatar ');
+    const detail = await get('/addons/avatar/');
+    expect(detail).toContain('<h1>Avatar</h1>');
+    // An add-on's pages are a component's (the owner, 2026-11-27): the header and tabs, the playground on its tab.
+    expect(detail).toContain('class="navigation-tabs"');
+    expect(detail).toContain('href="/addons/avatar/develop/"');
+    expect(await get('/addons/avatar/playground/')).toContain('src="/preview/avatar/"');
+    // A hidden section's pages answer for review and are marked noindex.
+    if (!addonsPublic) expect(detail).toContain('<meta name="robots" content="noindex" />');
+    expect(await get('/addons/avatar/develop/')).toContain('href="/addons/avatar/"');
+    expect((await handleRequest(new Request('http://md3.test/docs/addons/avatar/'))).headers.get('Location')).toBe('/addons/avatar/develop/');
+    expect((await handleRequest(new Request('http://md3.test/components/avatar/'))).status).toBe(404);
   });
 });

@@ -33,13 +33,13 @@ const sliderScenarios: readonly Scenario[] = [
 ];
 
 export const sliderComponent = {
-  group: 'Selection & input', name: 'Slider', factory: 'createSlider', variable: 'slider',
+  group: 'Selection & input', name: 'Sliders', factory: 'createSlider', variable: 'slider',
   description: 'Choose a value or a range. Explore track sizes, steps, colors, and value indicators.',
   summary: 'Values and ranges along a track.', styles: ['slider'],
   scenarios: sliderScenarios,
   controls: [
     ...section('Appearance', [choose('size', 'Size', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'), choose('color', 'Color', ['primary', 'secondary', 'tertiary', 'error'], 'primary', 'select'), toggle('ticks', 'Tick marks'), toggle('showValue', 'Value indicator', true)]),
-    ...section('Content', [text('label', 'Label', 'Volume'), range('value', 'Value', '40'), { ...range('secondValue', 'Range end', '80'), enabledWhen: 'range' }, toggle('insetIcon', 'Inset icon', false, 'insetIconAllowed')]),
+    ...section('Content', [text('label', 'Label', 'Volume'), { ...range('value', 'Value', '40'), stepFrom: 'step' }, { ...range('secondValue', 'Range end', '80'), enabledWhen: 'range', stepFrom: 'step' }, toggle('insetIcon', 'Inset icon', false, 'insetIconAllowed')]),
     ...section('Behavior', [choose('variant', 'Variant', ['standard', 'centered', 'range'], 'standard'), choose('step', 'Step', ['1', '5', '10'], '10'), disabled]),
   ],
   config: (state: ComponentState): SliderConfig => {

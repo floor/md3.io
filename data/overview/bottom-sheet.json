@@ -1,0 +1,307 @@
+{
+  "component": "bottom-sheet",
+  "hero": {
+    "label": "hero",
+    "name": "restaurant's bottom sheet",
+    "background": "none",
+    "content": {
+      "template": "restaurant-bottom-sheet"
+    },
+    "layout": "phone-bottom",
+    "tools": {
+      "open": {
+        "icon": "expandLess",
+        "at": "bottom-end",
+        "steps": [
+          {
+            "to": "open",
+            "icon": "expandLess",
+            "label": "Open the sheet"
+          },
+          {
+            "to": "expanded",
+            "icon": "keyboardDoubleArrowUp",
+            "label": "Expand the sheet"
+          },
+          {
+            "to": "closed",
+            "icon": "expandMore",
+            "label": "Close the sheet"
+          }
+        ]
+      }
+    },
+    "config": {
+      "title": "Ristorante Lumen",
+      "peekHeight": 196,
+      "initialState": "partial"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "name": "photo's actions",
+    "background": "none",
+    "content": {
+      "template": "photo-actions-bottom-sheet"
+    },
+    "layout": {
+      "name": "phone-bottom",
+      "height": 380
+    },
+    "tools": {
+      "open": {
+        "icon": "expandLess",
+        "at": "bottom-end",
+        "steps": [
+          {
+            "to": "expanded",
+            "icon": "expandLess",
+            "label": "Open the sheet"
+          },
+          {
+            "to": "closed",
+            "icon": "expandMore",
+            "label": "Close the sheet"
+          }
+        ]
+      }
+    },
+    "config": {
+      "ariaLabel": "Strawberries in a punnet",
+      "dragHandle": false,
+      "initialState": "expanded"
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.",
+      "layout": "phone-bottom",
+      "row": true,
+      "tools": {
+        "open": {
+          "icon": "expandLess",
+          "at": "bottom-end",
+          "steps": [
+            {
+              "to": "open",
+              "icon": "expandLess",
+              "label": "Open the sheet"
+            },
+            {
+              "to": "expanded",
+              "icon": "keyboardDoubleArrowUp",
+              "label": "Expand the sheet"
+            },
+            {
+              "to": "closed",
+              "icon": "expandMore",
+              "label": "Close the sheet"
+            }
+          ]
+        }
+      },
+      "values": [
+        {
+          "label": "standard",
+          "name": "Standard",
+          "content": {
+            "template": "restaurant-bottom-sheet"
+          },
+          "config": {
+            "title": "Ristorante Lumen",
+            "peekHeight": 196,
+            "initialState": "partial"
+          }
+        },
+        {
+          "label": "modal",
+          "name": "Modal, over a scrim",
+          "content": {
+            "template": "restaurant-bottom-sheet",
+            "modal": true
+          },
+          "config": {
+            "title": "Ristorante Lumen",
+            "peekHeight": 196,
+            "variant": "modal",
+            "initialState": "partial"
+          },
+          "preview": {
+            "set": {
+              "variant": "standard"
+            },
+            "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
+          }
+        }
+      ]
+    },
+    {
+      "key": "state",
+      "title": "Height",
+      "text": "Partly open, at its peek height; or expanded, dragged up or opened from its handle.",
+      "layout": "phone-bottom",
+      "row": true,
+      "tools": {
+        "open": {
+          "icon": "expandLess",
+          "at": "bottom-end",
+          "steps": [
+            {
+              "to": "open",
+              "icon": "expandLess",
+              "label": "Open the sheet"
+            },
+            {
+              "to": "expanded",
+              "icon": "keyboardDoubleArrowUp",
+              "label": "Expand the sheet"
+            },
+            {
+              "to": "closed",
+              "icon": "expandMore",
+              "label": "Close the sheet"
+            }
+          ]
+        }
+      },
+      "values": [
+        {
+          "label": "partial",
+          "name": "Partly open, at its peek height",
+          "content": {
+            "template": "restaurant-bottom-sheet"
+          },
+          "config": {
+            "title": "Ristorante Lumen",
+            "peekHeight": 196,
+            "initialState": "partial"
+          }
+        },
+        {
+          "label": "expanded",
+          "name": "Expanded",
+          "content": {
+            "template": "restaurant-bottom-sheet"
+          },
+          "config": {
+            "title": "Ristorante Lumen",
+            "peekHeight": 196,
+            "initialState": "expanded"
+          }
+        }
+      ]
+    },
+    {
+      "key": "content",
+      "title": "Content",
+      "text": "Actions as a list with icons, or as a grid; a divider sets apart kinds of content.",
+      "layout": {
+        "name": "phone-bottom",
+        "height": 480
+      },
+      "row": true,
+      "tools": {
+        "open": {
+          "icon": "expandLess",
+          "at": "bottom-end",
+          "steps": [
+            {
+              "to": "expanded",
+              "icon": "expandLess",
+              "label": "Open the sheet"
+            },
+            {
+              "to": "closed",
+              "icon": "expandMore",
+              "label": "Close the sheet"
+            }
+          ]
+        }
+      },
+      "values": [
+        {
+          "label": "list",
+          "name": "A list with icons",
+          "content": {
+            "template": "music-bottom-sheet"
+          },
+          "config": {
+            "ariaLabel": "Album art",
+            "dragHandle": false,
+            "initialState": "expanded"
+          }
+        },
+        {
+          "label": "grid",
+          "name": "A grid, and a divider",
+          "content": {
+            "template": "photos-bottom-sheet"
+          },
+          "config": {
+            "ariaLabel": "Photos",
+            "initialState": "expanded"
+          }
+        }
+      ]
+    },
+    {
+      "key": "drag-handle",
+      "title": "Drag handle",
+      "text": "The handle at its top: a button, and the way to drag it taller or shorter.",
+      "layout": "phone-bottom",
+      "row": true,
+      "tools": {
+        "open": {
+          "icon": "expandLess",
+          "at": "bottom-end",
+          "steps": [
+            {
+              "to": "open",
+              "icon": "expandLess",
+              "label": "Open the sheet"
+            },
+            {
+              "to": "expanded",
+              "icon": "keyboardDoubleArrowUp",
+              "label": "Expand the sheet"
+            },
+            {
+              "to": "closed",
+              "icon": "expandMore",
+              "label": "Close the sheet"
+            }
+          ]
+        }
+      },
+      "values": [
+        {
+          "label": "on",
+          "name": "With the handle",
+          "content": {
+            "template": "restaurant-bottom-sheet"
+          },
+          "config": {
+            "title": "Ristorante Lumen",
+            "peekHeight": 196,
+            "initialState": "partial"
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without",
+          "content": {
+            "template": "restaurant-bottom-sheet"
+          },
+          "config": {
+            "title": "Ristorante Lumen",
+            "peekHeight": 172,
+            "dragHandle": false,
+            "initialState": "partial"
+          }
+        }
+      ]
+    }
+  ]
+}

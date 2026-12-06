@@ -1,0 +1,211 @@
+{
+  "component": "timepicker",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "scroll time picker",
+    "content": {
+      "template": "picker",
+      "type": "scroll",
+      "inline": true,
+      "value": "07:00"
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "time entry",
+    "content": {
+      "template": "picker",
+      "title": "Select time",
+      "type": "input",
+      "value": "11:00"
+    }
+  },
+  "groups": [
+    {
+      "key": "type",
+      "title": "Variant",
+      "text": "Scroll fields that snap to a value, a clock dial, or keyboard entry. People switch to keyboard entry with the toggle in the picker.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "scroll",
+          "name": "Scroll",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "07:00",
+            "type": "scroll"
+          }
+        },
+        {
+          "label": "dial",
+          "name": "Dial",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "07:00",
+            "type": "dial"
+          }
+        },
+        {
+          "label": "input",
+          "name": "Input",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "07:00",
+            "type": "input"
+          }
+        }
+      ]
+    },
+    {
+      "key": "inline",
+      "title": "Inline or modal",
+      "text": "In the page, each choice commits at once, with no Cancel and OK; in a dialog, OK commits the time.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "inline",
+          "name": "Inline",
+          "content": {
+            "template": "picker",
+            "value": "07:00",
+            "type": "scroll",
+            "inline": true
+          }
+        },
+        {
+          "label": "modal",
+          "name": "Modal",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "07:00",
+            "type": "scroll"
+          }
+        }
+      ]
+    },
+    {
+      "key": "format",
+      "title": "Clock format",
+      "text": "How the time is shown: 12-hour or 24-hour. The value is 24-hour either way.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "12h",
+          "name": "12-hour",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "format": "12h"
+          }
+        },
+        {
+          "label": "24h",
+          "name": "24-hour",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "format": "24h"
+          }
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "title": "Orientation",
+      "text": "The dialog's layout: horizontal puts the dial beside the time.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "vertical",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "orientation": "vertical"
+          }
+        },
+        {
+          "label": "horizontal",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "orientation": "horizontal"
+          }
+        }
+      ]
+    },
+    {
+      "key": "seconds",
+      "title": "Seconds",
+      "text": "Seconds can be added to the time and the value.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Without seconds",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "showSeconds": false
+          }
+        },
+        {
+          "label": "on",
+          "name": "With seconds",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "showSeconds": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "spring",
+      "title": "Dial motion",
+      "text": "Choose an hour: the hand moves with the fast spatial spring, or the default one of 3.16.",
+      "layout": "stage",
+      "row": true,
+      "values": [
+        {
+          "label": "fast-spatial",
+          "name": "Fast",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "dialSpring": "fast-spatial"
+          }
+        },
+        {
+          "label": "default-spatial",
+          "name": "Default",
+          "content": {
+            "template": "picker",
+            "title": "Select time",
+            "value": "11:00",
+            "dialSpring": "default-spatial"
+          }
+        }
+      ]
+    }
+  ]
+}

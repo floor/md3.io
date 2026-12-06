@@ -1,7 +1,8 @@
 ---
 created: 2026-09-30
-updated: 2026-10-02
+updated: 2026-11-30
 status: published
+lead: What the server sends, layout shift and each framework.
 ---
 
 # Server rendering
@@ -10,7 +11,7 @@ status: published
 shadow root when it upgrades, and a factory needs `document`. So the server sends each component
 as its element, the host tag with its attributes and light DOM, and the browser upgrades it once
 its script defines it. This page covers the first paint and what each framework needs; it holds
-for the plain [web components](../web-components/) in a server template too.
+for the plain [web components](web-components.md) in a server template too.
 
 ## What the server sends
 
@@ -75,6 +76,12 @@ import { preupgradeStyles } from 'material/elements/preupgrade';
 const head = `<style>${preupgradeStyles('md')}</style>`;
 ```
 
+Applications that compile Sass can also build layered pre-upgrade rules (including the
+`[data-mtrl-ssr]` rollback) with `material/src/styles/preupgrade` configured through
+`material/src/styles/config` — for example to set a custom `$tag-prefix` or enable
+`$typescale-tokens: true` (see
+[Web Components](web-components.md#application-compiled-element-styles)).
+
 ### What it does
 
 Every rule is scoped to `:not(:defined)`, so none of them can reach an upgraded element. Until
@@ -107,21 +114,28 @@ first paint and the upgrade.
 - **An open overlay appears at upgrade.** A dialog rendered with `open` shows when its script
   runs, not at first paint. It moves nothing when it does.
 - **Size, not behaviour.** Before upgrade an element looks right but does nothing: it ignores
-  clicks, and a form submitted before then doesn't include its value.
+  clicks.
+- **Some of what a person does first is lost.** On a page drawn with declarative shadow DOM, a
+  text field keeps the text typed before its script, and a checkbox, a switch and radio buttons
+  keep what was chosen. Focus is lost, so the next keys go nowhere, and a password is cleared.
+  Checked on 3.17.0-next.6, in Chromium, Firefox and WebKit. A focused destination of a
+  navigation bar or rail keeps its focus.
+- **A form sent before the script has no values** for `material`'s text fields and checkboxes, not
+  even their defaults.
 
 ## Per framework
 
 Each framework guide has a section on server rendering; in short:
 
-- **[Next.js](../react/#nextjs-and-server-rendering).** `material/react` starts with
+- **[Next.js](react.md#nextjs-and-server-rendering).** `material/react` starts with
   `"use client"`, so Server Components can render its components; handlers and refs need a
   client component of your own. Import both stylesheets in the root layout.
-- **[Nuxt](../vue/#nuxt-and-server-rendering).** The components register in `onMounted`, so
+- **[Nuxt](vue.md#nuxt-and-server-rendering).** The components register in `onMounted`, so
   no `<ClientOnly>` is needed. Load the pre-upgrade stylesheet in `app.vue` or in
   `nuxt.config`'s `css`.
-- **[SvelteKit](../svelte/#sveltekit-and-server-rendering).** Nothing to turn off for the
+- **[SvelteKit](svelte.md#sveltekit-and-server-rendering).** Nothing to turn off for the
   server: import the pre-upgrade stylesheet once in the root `+layout.svelte`.
-- **[SolidStart](../solid/#solidstart-and-server-rendering).** SolidStart adds Solid's
+- **[SolidStart](solid.md#solidstart-and-server-rendering).** SolidStart adds Solid's
   hydration script; a hand-made server render puts `generateHydrationScript()` in the head. No
   `clientOnly` is needed. Import the stylesheet in `src/app.tsx`.
 
@@ -161,6 +175,31 @@ framework in the server bootstrap:
 | Svelte | `material/ssr/svelte` |
 | Solid | `material/ssr/solid` |
 
+Importing a bridge acts on the whole server process, not on the file that imports it: once
+loaded, every route it renders has shadow roots, and a route rendered before has none. Import it
+where every request passes.
+
+In Next.js's App Router that is the root layout, in development and in production:
+
+```tsx react
+import type { ReactNode } from 'react';
+import 'material/ssr/react';
+import 'material/styles/base';
+import 'material/elements/preupgrade.css';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+Not in one page, which changes the others only once it has been requested; and not in
+`instrumentation.js`, which has no effect on pages built by `next build`. Checked on Next.js 16
+with 3.17.0-next.6.
+
 Before upgrade, each toolbar item is its own tab stop; after upgrade, the toolbar is one.
 
 ### Styles: inline or linked
@@ -198,7 +237,11 @@ renderElement(tag, attributes, children, { styles: 'link', cssBase: '/css' });
 The same pages are 15 to 40 KB of HTML, and the stylesheets are fetched once and cached. Its
 caveat: WebKit paints the roots unstyled until the stylesheets arrive (about 470 ms with each
 stylesheet 300 ms away; a preload in the head does not help), where Chromium and Firefox wait
-for them before painting.
+for them before painting. When an application compiles its own element shadow CSS (for example with
+`$typescale-tokens: true` via `material/src/styles/element-styles`), point `cssBase` at the
+app-compiled shadow CSS directory while serving component dependencies and unchanged host sheets
+from `dist/elements/css`, and register the same app-built sheets on the client; default inline SSR
+retains the default prebuilt CSS profile.
 
 Measured on Playwright's engines (Chromium 153, Firefox 155, WebKit 26.6); sizes are of the
 HTML `renderElement` returns, gzip at level 9, brotli at its default.
@@ -224,12 +267,11 @@ selector. So the stylesheet does not style a host the server already rendered, i
 
 ### Runtimes
 
-Node and Bun are supported in `material` 3.0.0. Worker and edge runtimes are unsupported.
-
-Each server entry lists the `browser` condition first. A resolver that tries `workerd` or
-`worker` before `browser` (Cloudflare Workers does) loads the browser stub. There
-`renderElement` throws "material/ssr is server-only", and importing a bridge does nothing, so
-the page renders with no declarative roots and no error.
+Node and Bun are supported in `material` 3.0.0. Since 3.14.0 the five SSR subpath entries also
+resolve to their server builds under the `workerd` and `worker` export conditions, ahead of
+`browser`, so a server rendered in a worker runtime (Cloudflare Workers resolves that way) loads
+the real renderer instead of the browser stub — including the four framework bridges and their
+render rollback behavior. Ordinary Node and browser resolution are unchanged.
 
 ### React: hydration, Suspense
 

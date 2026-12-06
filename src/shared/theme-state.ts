@@ -8,7 +8,8 @@
 //   2. add a `ThemeSection` for it to `sections`: how to validate it, which tokens it
 //      writes (only what differs from mtrl), and a one-line summary.
 // The store, the preview, the export and the share link pick it up from there.
-import { themes as builtInThemeNames } from './button';
+import { themeNames as builtInThemeNames, resolveTheme, LEGACY_THEME_COLORS, type ThemeContrast } from './theme-choice';
+import { themeImports, themeSetup } from './theme-code';
 
 /** mtrl's own values, read from its compiled CSS by the server (src/server/tokens.ts). */
 export interface ThemeBase {
@@ -25,7 +26,7 @@ export interface ShapeState {
 /** The sections a page can change; each is optional. */
 export interface Sections { shape: ShapeState }
 export type SectionKey = keyof Sections;
-export type ThemeState = { v: 1; base: string; mode: Mode } & Partial<Sections>;
+export type ThemeState = { v: 1; base: string; mode: Mode; contrast?: ThemeContrast } & Partial<Sections>;
 
 export interface ThemeSection<S> {
   label: string;
@@ -88,11 +89,13 @@ export const defaultState = (): ThemeState => ({ v: 1, base: 'baseline', mode: '
 /** A valid state from anything: unknown keys dropped, values clamped, sections without a change left out. */
 export function normalize(raw: unknown, base: ThemeBase): ThemeState {
   const input = object(raw);
+  const choice = resolveTheme({ theme: input.base, contrast: input.contrast });
   const state: ThemeState = {
     v: 1,
-    base: typeof input.base === 'string' && base.themes.includes(input.base) ? input.base : 'baseline',
+    base: base.themes.includes(choice.theme) ? choice.theme : 'baseline',
     mode: input.mode === 'dark' ? 'dark' : 'light',
   };
+  if (choice.contrast !== 'standard') state.contrast = choice.contrast;
   for (const key of sectionKeys) {
     const value = sections[key].normalize(input[key], base);
     if (value !== undefined) state[key] = value;
@@ -133,12 +136,12 @@ export function toCss(state: ThemeState, base: ThemeBase): string {
   const lines = [
     '/* material theme, made on md3.io/styles/',
     ' *',
-    ` * Load material's base styles${state.base === 'baseline' ? '' : ` and the ${state.base} theme`}, then this file:`,
-    ' *   import \'material/styles/base\';',
-    ...(state.base === 'baseline' ? [] : [` *   import 'material/themes/${state.base}';`]),
-    ' *   import \'./mtrl-theme.css\';',
-    ' * and name the theme on <html> (or any element):',
-    ` *   <html data-theme="${state.base}" data-theme-mode="${state.mode}">`,
+    ' * Load the base styles, apply the chosen seed, then import this override file:',
+    " *   import 'material/styles/base';",
+    ...themeImports({ theme: state.base }).trimEnd().split('\n').map(line => ' *   ' + line),
+    ...themeSetup({ theme: state.base, mode: state.mode, contrast: state.contrast }).trimEnd().split('\n').map(line => ' *   ' + line),
+    " *   import './mtrl-theme.css';",
+    ` *   <html data-theme="${state.base}" data-theme-mode="${state.mode}" data-theme-contrast="${state.contrast ?? 'standard'}">`,
     ' */',
   ];
   const bySection = tokensBySection(state, base);
@@ -169,7 +172,7 @@ const lines = (tokens: Record<string, string>, indent: string) => Object.entries
 const NAME_MAX = 40;
 
 /** Theme names a download refuses: every theme material ships and the select offers. Contrast files are not themes. */
-const REFUSED_NAMES = new Set<string>(builtInThemeNames);
+const REFUSED_NAMES = new Set<string>([...builtInThemeNames, ...Object.keys(LEGACY_THEME_COLORS)]);
 
 /**
  * The name a downloaded theme takes: trimmed, lower-case letters, digits and single

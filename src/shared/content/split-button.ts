@@ -66,7 +66,7 @@ const splitButtonScenarios: readonly Scenario[] = [
   },
 ];
 export const splitButtonComponent = {
-  group: 'Actions', name: 'Split button', factory: 'createSplitButton', variable: 'splitButton',
+  group: 'Actions', name: 'Split buttons', factory: 'createSplitButton', variable: 'splitButton',
   description: 'A primary action and more possibilities. Open the trailing menu to try the alternatives.',
   summary: 'One primary action, with more options close by.',
   styles: ['menu', 'progress', 'button', 'split-button'],

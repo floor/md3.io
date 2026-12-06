@@ -1,0 +1,225 @@
+{
+  "component": "fab",
+  "figure": {
+    "label": "keyboard",
+    "name": "FAB's keyboard",
+    "content": {
+      "template": "element-row",
+      "elements": [
+        {
+          "id": "compose",
+          "icon": "edit",
+          "ariaLabel": "Compose"
+        },
+        {
+          "id": "delete",
+          "icon": "delete",
+          "ariaLabel": "Delete",
+          "disabled": true
+        }
+      ]
+    }
+  },
+  "parts": {
+    "compose": {
+      "role": "button",
+      "name": "Compose"
+    },
+    "delete": {
+      "role": "button",
+      "name": "Delete"
+    }
+  },
+  "keyboard": {
+    "text": "Tab reaches an enabled FAB and skips a disabled one.",
+    "rows": [
+      {
+        "on": "FAB",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Presses the button, keeping the focus on it.",
+        "checks": [
+          {
+            "from": "compose",
+            "press": [
+              "Enter"
+            ],
+            "focus": "compose",
+            "event": "click"
+          },
+          {
+            "from": "compose",
+            "press": [
+              "Space"
+            ],
+            "focus": "compose",
+            "event": "click"
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The button is the one stop. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "compose",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "FAB",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "default"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "FAB",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": ""
+      },
+      {
+        "part": "Disabled FAB",
+        "role": "button",
+        "name": "`ariaLabel`",
+        "state": "Disabled, with `disabled`"
+      }
+    ],
+    "trees": [
+      {
+        "name": "button tree",
+        "root": "compose",
+        "tree": "- button \"Compose\""
+      },
+      {
+        "name": "disabled tree",
+        "root": "delete",
+        "tree": "- button \"Delete\" [disabled]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "The default button can be pressed over 56 by 56px, the medium over 80 by 80px, and the large over 96 by 96px.",
+    "least": 56,
+    "figures": [
+      {
+        "name": "Default size",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "default"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Medium",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "medium"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Large",
+        "set": {
+          "elements": [
+            {
+              "id": "compose",
+              "icon": "edit",
+              "ariaLabel": "Compose",
+              "size": "large"
+            }
+          ]
+        },
+        "stops": 1
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 6.4,
+      "part": "compose",
+      "on": ".mtrl-fab__icon",
+      "variants": [
+        {
+          "name": "primary-container",
+          "attributes": {
+            "variant": "primary-container"
+          }
+        },
+        {
+          "name": "secondary-container",
+          "attributes": {
+            "variant": "secondary-container"
+          }
+        },
+        {
+          "name": "tertiary-container",
+          "attributes": {
+            "variant": "tertiary-container"
+          }
+        },
+        {
+          "name": "primary",
+          "attributes": {
+            "variant": "primary"
+          }
+        },
+        {
+          "name": "secondary",
+          "attributes": {
+            "variant": "secondary"
+          }
+        },
+        {
+          "name": "tertiary",
+          "attributes": {
+            "variant": "tertiary"
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the enabled icon has at least 6.4:1 in every variant.",
+      "**Reduced motion:** with the system's setting, the color and the shadow still change over 0.1s. The transform does not.",
+      "**Text size:** the icon is drawn in pixels. Doubling the page's root font size leaves the medium icon at 28px."
+    ]
+  },
+  "app": {
+    "text": "Give `ariaLabel` a name that describes the action. Change it when the icon changes.",
+    "example": "fab:\n  icon: addIcon\n  ariaLabel: Create new item\n  on click: createItem()",
+    "points": [
+      "A fixed FAB covers the content beneath it. Leave space at the end of a scrolling view so it does not hide another action."
+    ]
+  },
+  "issues": [
+    "**Forced colors:** in Chromium, all six color variants have no visible edge against the page: their backgrounds match it, their borders are 0px, and their shadows disappear. A fix is planned."
+  ]
+}

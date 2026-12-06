@@ -31,7 +31,7 @@ export const themeFile = (format: Format, theme: ThemeData, roles: string[], raw
   const byRole = (colors: string[]) => Object.fromEntries(roles.map((role, i) => [role, colors[i]!]));
   const data: ColorThemeFile = {
     name, origin: theme.spec ?? undefined, tokens: schemeToTokens({ light: byRole(theme.light), dark: byRole(theme.dark) }),
-    note: theme.spec ? `generated from ${generatedFrom(theme.spec)}` : 'colours as the material library ships them, set by hand',
+    note: theme.spec ? `generated from ${generatedFrom(theme.spec)}` : theme.origin === 'unknown' ? 'colours as the material library ships them, origin unknown' : 'colours as the material library ships them, set by hand',
   };
   return { name: `mtrl-theme-${name}.${format}`, text: FORMATS[format](data) };
 };
@@ -44,7 +44,8 @@ export const withDownload = () => (app: App) => {
     const { name, text } = file(format);
     const url = URL.createObjectURL(new Blob([text], { type: format === 'json' ? 'application/json' : 'text/plain' }));
     Object.assign(document.createElement('a'), { href: url, download: name }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const timer = setTimeout(() => URL.revokeObjectURL(url), 1000);
+    app.teardown.add(() => { clearTimeout(timer); URL.revokeObjectURL(url); });
     copy.tell(`Downloading ${name}`);
   };
   const menu = createMenu({

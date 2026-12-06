@@ -49,7 +49,7 @@ const extendedFabScenarios: readonly Scenario[] = [
   },
 ];
 export const extendedFabComponent = {
-  group: 'Actions', name: 'Extended FAB', factory: 'createExtendedFab', variable: 'extendedFab',
+  group: 'Actions', name: 'Extended FABs', factory: 'createExtendedFab', variable: 'extendedFab',
   description: 'Give your primary action a little more context. Try labels, icon placement, and a collapsed state.',
   summary: 'A floating action, with room for a label.',
   styles: ['extended-fab'],

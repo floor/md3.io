@@ -4,14 +4,19 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { root, docSlugs, docHref, isGuide } from './content';
+import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
-import { examples } from './examples';
+import { addonSlugs, addonsPublic, isAddonPath, playgroundHref } from '../shared/addons';
+import { playgroundPublic, stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
 import { mtrlVersion } from './tokens';
 
 export const SITE = 'https://md3.io';
-/** Routes for the site's own use, never a page to index: robots.txt disallows them. */
+/**
+ * Routes for the site's own use, never a page to index. robots.txt does not block them: a
+ * blocked URL that pages link to (the playground's /preview/ frame) gets indexed unseen, as
+ * "Indexed, though blocked by robots.txt". Crawled, they answer X-Robots-Tag: noindex.
+ */
 export const INTERNAL_PREFIXES = ['/api/', '/preview/'];
 
 const today = new Date().toISOString().slice(0, 10);
@@ -50,14 +55,22 @@ export function sitemapPages(): SitemapPage[] {
   const add = (path: string, priority: string, ...files: string[]) => pages.push({ path, priority, lastmod: lastmod(...files) });
   add('/', '1.0', shell('homepage'));
   add('/components/', '0.9', shell('catalog'), 'src/server/catalog.ts');
-  for (const slug of componentSlugs) add(`/components/${slug}/`, '0.8', ...componentFiles(slug), shell('component'));
-  add('/docs/', '0.9', shell('docs'));
+  for (const slug of componentSlugs) {
+    add(`/components/${slug}/`, '0.8', ...componentFiles(slug), shell('component-tab'), 'src/server/component-overview.ts');
+    if (playgroundPublic) add(`/components/${slug}/playground/`, '0.7', ...componentFiles(slug), shell('component'));
+  }
+  if (addonsPublic) {
+    add('/addons/', '0.9', shell('catalog'), 'src/shared/addons.ts', 'src/server/catalog.ts');
+    for (const slug of addonSlugs) add(playgroundHref(slug), '0.8', `src/shared/content/${slug}.ts`, shell('component'));
+  }
+  add('/get-started/', '0.9', shell('get-started'), 'src/server/get-started.ts');
+  add('/develop/', '0.9', shell('docs'));
+  add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
-  for (const slug of [...docSlugs].sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', `docs/components/${slug}.md`);
-  for (const { href } of stylePages) add(href, href === '/styles/' ? '0.8' : '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
-  add('/examples/', '0.8', shell('examples'), 'examples/index.ts');
-  for (const { slug } of examples) add(`/examples/${slug}/`, '0.6', `examples/${slug}/`);
+  for (const slug of [...docSlugs].filter(slug => addonsPublic || !isAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
+  if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
   add('/privacy/', '0.3', shell('privacy'));
+  add('/credits/', '0.3', shell('credits'));
   return pages;
 }
 
@@ -67,16 +80,18 @@ export function sitemapXml(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 export const robotsTxt = (): string =>
-  `User-agent: *\nAllow: /\n${INTERNAL_PREFIXES.map(prefix => `Disallow: ${prefix}\n`).join('')}\nSitemap: ${SITE}/sitemap.xml\n`;
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
-const SECTIONS: Record<string, string> = { Components: '/components/', Documentation: '/docs/', Styles: '/styles/', Examples: '/examples/' };
+const SECTIONS: Record<string, string> = { 'Get started': '/get-started/', Components: '/components/', 'Add-ons': '/addons/', Develop: '/develop/', Styles: '/styles/' };
 const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.io' };
 /**
  * A page's structured data: on the home page mtrl itself and the site, with the search
  * that /?q= opens; elsewhere the trail Home → section → page. `name` is the page's own
  * name, its title without the site suffix.
  */
-export function structuredData(path: string, name: string, description: string, section: string): object[] {
+/** A guide's dates, from its front matter, for its TechArticle. */
+export type ArticleDates = { created?: string; updated?: string };
+export function structuredData(path: string, name: string, description: string, section: string, article?: ArticleDates): object[] {
   if (path === '/') return [
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'material', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web',
@@ -89,13 +104,52 @@ export function structuredData(path: string, name: string, description: string, 
     },
   ];
   const sectionPath = SECTIONS[section];
-  if (!sectionPath) return [];
-  const trail = [{ name: 'Home', path: '/' }, { name: section, path: sectionPath }, ...path === sectionPath ? [] : [{ name, path }]];
-  return [{
+  // A page outside the sections (Privacy) is one step from home: Home, then the page.
+  const trail = sectionPath
+    ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath },
+      ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: 'Frameworks', path: frameworksPath }] : [],
+      ...['/develop/factory/', '/develop/web-components/'].includes(path) ? [{ name: 'Architecture', path: '/develop/architecture/' }] : [],
+      ...path === sectionPath ? [] : [{ name, path }]]
+    : [{ name: 'Home', path: '/' }, { name, path }];
+  const breadcrumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: trail.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: SITE + item.path })),
+  };
+  if (!article) return [breadcrumbs];
+  // A guide is a TechArticle about Material Design 3 Expressive, and about its framework on a framework guide.
+  const framework = path !== frameworksPath && path.startsWith(frameworksPath) ? name : null;
+  const date = (value?: string) => value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
+  return [breadcrumbs, {
+    '@context': 'https://schema.org', '@type': 'TechArticle', headline: framework ? `${framework} components for Material Design 3 Expressive` : name,
+    description, url: SITE + path, mainEntityOfPage: SITE + path, inLanguage: 'en',
+    datePublished: date(article.created), dateModified: date(article.updated ?? article.created), author, publisher: author,
+    about: [{ '@type': 'Thing', name: 'Material Design 3 Expressive' }, ...framework ? [{ '@type': 'Thing', name: framework }] : []],
+    isPartOf: { '@type': 'WebSite', name: 'md3.io', url: SITE },
   }];
 }
 /** JSON for a <script> element: `<` escaped, so no text in it can close the element. */
 export const jsonForScript = (value: unknown): string =>
   JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
+/**
+ * The title a search result shows: the page's name with the words people search for
+ * ("Material 3 Expressive" where a reader lands, "Material Design 3" on the reference
+ * tabs, "web", "md3"), under 65 characters. Google names the evolution "Material 3
+ * Expressive" / "M3 Expressive" (m3.material.io and its blog, read 2026-11-25). The name alone stays the
+ * breadcrumb's (structuredData).
+ */
+export function documentTitle(path: string, name: string): string {
+  if (path === '/') return 'md3.io – Material 3 Expressive components for the web';
+  if (path === '/components/') return 'Material 3 Expressive components for the web | md3.io';
+  if (path === '/develop/') return 'Material Design 3 for the web: guides | md3.io';
+  const tab = /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.exec(path)?.[1];
+  const component = name.replace(/: (Develop|Accessibility)$/, '');
+  if (tab === 'develop') return `${component} API and examples – Material Design 3 | md3.io`;
+  if (tab === 'accessibility') return `${component} accessibility – Material Design 3 | md3.io`;
+  if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component | md3.io`;
+  // A framework guide ties its framework to Material Design 3 Expressive (the owner, 2026-12-03); the other
+  // guides, under /develop/, /styles/ and /get-started/, name Material Design 3 for the web.
+  if (/^\/develop\/frameworks\/[a-z]+\/$/.test(path)) return `${name} components for Material Design 3 Expressive | md3.io`;
+  if (/^\/(?:develop|styles|get-started)\/[a-z0-9-]+\/$/.test(path)) return `${name} – Material Design 3 for the web | md3.io`;
+  return `${name} | md3.io`;
+}

@@ -1,0 +1,190 @@
+{
+  "component": "switch",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "room's switches",
+    "content": {
+      "template": "panel",
+      "scene": "Study",
+      "subhead": "Desk lamp, heating, blinds",
+      "photo": "534",
+      "alt": "A wooden desk with an orange chair, a notebook and a ruler",
+      "elements": [
+        {
+          "id": "lamp",
+          "label": "Desk lamp",
+          "checked": true
+        },
+        {
+          "id": "heating",
+          "label": "Heating",
+          "checked": true,
+          "supportingText": "21 °C until 22:00"
+        },
+        {
+          "id": "blinds",
+          "label": "Close the blinds at sunset",
+          "checked": false
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "phone's settings",
+    "content": {
+      "template": "panel",
+      "scene": "Connections",
+      "elements": [
+        {
+          "id": "wifi",
+          "label": "Wi-Fi",
+          "checked": true
+        },
+        {
+          "id": "bluetooth",
+          "label": "Bluetooth",
+          "checked": false
+        },
+        {
+          "id": "bedtime",
+          "label": "Bedtime mode",
+          "checked": true,
+          "icon": "bedtime",
+          "supportingText": "Dims the screen and silences calls from 22:00"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "state",
+      "title": "State",
+      "text": "Off or on: the change takes effect at once, without a save.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Off",
+          "content": {
+            "template": "field",
+            "label": "Wi-Fi",
+            "checked": false
+          }
+        },
+        {
+          "label": "on",
+          "name": "On",
+          "content": {
+            "template": "field",
+            "label": "Wi-Fi",
+            "checked": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "icon",
+      "title": "Icon",
+      "text": "On, the handle shows a check; an icon of your own can say what the setting is.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "check",
+          "name": "The default check",
+          "content": {
+            "template": "field",
+            "label": "Location",
+            "checked": true
+          }
+        },
+        {
+          "label": "icon",
+          "name": "An icon of your own",
+          "content": {
+            "template": "field",
+            "label": "Bedtime mode",
+            "checked": true,
+            "icon": "bedtime"
+          }
+        }
+      ]
+    },
+    {
+      "key": "supporting",
+      "title": "Supporting text",
+      "text": "A line under the label says what the setting does.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "supporting",
+          "name": "Supporting text",
+          "content": {
+            "template": "field",
+            "label": "Bedtime mode",
+            "checked": true,
+            "supportingText": "Dims the screen at 22:00"
+          }
+        }
+      ]
+    },
+    {
+      "key": "error",
+      "title": "Error",
+      "text": "An error shows that a required setting is missing.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Error, off",
+          "content": {
+            "template": "field",
+            "label": "Terms of service",
+            "error": true,
+            "required": true,
+            "supportingText": "Accept to continue"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "title": "Disabled",
+      "text": "Disabled, it keeps its state but takes no input.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "off",
+          "name": "Disabled, off",
+          "content": {
+            "template": "field",
+            "label": "Mobile data",
+            "checked": false,
+            "disabled": true
+          }
+        },
+        {
+          "label": "on",
+          "name": "Disabled, on",
+          "content": {
+            "template": "field",
+            "label": "Mobile data",
+            "checked": true,
+            "disabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

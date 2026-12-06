@@ -1,0 +1,180 @@
+{
+  "component": "side-sheet",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "screen",
+      "width": 560,
+      "height": 360
+    },
+    "name": "shop's side sheet",
+    "tools": {
+      "open": "filterList"
+    },
+    "content": {
+      "template": "shop-side-sheet"
+    },
+    "config": {
+      "title": "Filters",
+      "width": 220,
+      "position": "end",
+      "open": true
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "screen",
+      "width": 520,
+      "height": 340
+    },
+    "name": "shop's modal side sheet",
+    "tools": {
+      "open": "filterList"
+    },
+    "content": {
+      "template": "shop-side-sheet",
+      "modal": true
+    },
+    "config": {
+      "title": "Filters",
+      "width": 220,
+      "variant": "modal",
+      "position": "end",
+      "open": true
+    },
+    "preview": {
+      "set": {
+        "variant": "standard"
+      },
+      "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.",
+      "layout": "screen",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
+      "values": [
+        {
+          "label": "standard",
+          "name": "Standard",
+          "content": {
+            "template": "shop-side-sheet"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end",
+            "open": true
+          }
+        },
+        {
+          "label": "modal",
+          "name": "Modal, over a scrim",
+          "content": {
+            "template": "shop-side-sheet",
+            "modal": true
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "variant": "modal",
+            "position": "end",
+            "open": true
+          },
+          "preview": {
+            "set": {
+              "variant": "standard"
+            },
+            "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
+          }
+        }
+      ]
+    },
+    {
+      "key": "position",
+      "title": "Position",
+      "text": "The edge it docks to, in the reading direction: the end, or the start.",
+      "layout": "screen",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
+      "values": [
+        {
+          "label": "end",
+          "name": "End",
+          "content": {
+            "template": "shop-side-sheet"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end",
+            "open": true
+          }
+        },
+        {
+          "label": "start",
+          "name": "Start",
+          "content": {
+            "template": "shop-side-sheet"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "start",
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "close",
+      "title": "Close button",
+      "text": "A close button in its header, or none where the sheet stays open.",
+      "layout": "screen",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
+      "values": [
+        {
+          "label": "on",
+          "name": "With a close button",
+          "content": {
+            "template": "shop-side-sheet"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end",
+            "open": true
+          }
+        },
+        {
+          "label": "off",
+          "name": "Without",
+          "content": {
+            "template": "shop-side-sheet"
+          },
+          "config": {
+            "title": "Filters",
+            "width": 220,
+            "position": "end",
+            "closeButton": false,
+            "open": true
+          }
+        }
+      ]
+    }
+  ]
+}
