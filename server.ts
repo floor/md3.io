@@ -10,7 +10,7 @@ import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
-import { isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
+import { isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
@@ -169,7 +169,7 @@ const withLiveReload = (body: string) => liveReloadScript ? body.replace('</head
 const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(externalLinksInNewTab(body))), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': SHORT_CACHE } });
 // Previews are pages inside pages: never a search result of their own.
 const internalHtml = (body: string) => new Response(versionAssets(externalLinksInNewTab(body)), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
-const playgroundDirectory = componentDirectory(componentSlugs.map(slug => ({
+const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
 })));
 const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
@@ -201,7 +201,7 @@ function page(path: string, title: string, description: string, template: string
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
   const content = eta.render(template, { ...data, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : isComponents ? 'Components' : '';
+  const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
@@ -360,6 +360,8 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
   { label: 'Styles', href: '/styles/', icon: 'palette' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
+  // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed.
+  ...(specsPublic ? [{ label: 'Specs', href: '/specs/', icon: 'verified', selectedIcon: 'verified-fill' }] : []),
 ];
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
@@ -522,6 +524,8 @@ export async function handleRequest(request: Request): Promise<Response> {
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  // The scaffold's guide became its component page (2026-12-06): the guide's addresses answer 301 to its Develop tab.
+  else if (scaffoldPublic && (path === '/develop/scaffold/' || path === '/develop/scaffold.md')) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.endsWith('.md') ? '/components/scaffold/develop.md' : '/components/scaffold/develop/' } });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
   else if (path === '/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('/drawer/', '/navigation-drawer/') + url.search } });
   // Bottom app bar left the site for Toolbar; its published URLs keep working.

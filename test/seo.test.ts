@@ -9,7 +9,7 @@ import { addonSlugs, playgroundHref } from '../src/shared/addons';
 import { stylePages } from '../src/server/styles';
 import { mtrlVersion } from '../src/server/tokens';
 import { gitDates, jsonForScript } from '../src/server/seo';
-import { addonsPublic, playgroundPublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, isHiddenComponent, playgroundPublic, stylesPublic } from '../src/shared/visibility';
 
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
@@ -23,7 +23,7 @@ describe('sitemap and robots', () => {
     const paths = [...xml.matchAll(/<loc>https:\/\/md3\.io([^<]*)<\/loc>/g)].map(match => match[1]!);
     // Hidden sections (src/shared/visibility.ts) are left out of the sitemap.
     const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/develop/', '/styles/', '/privacy/', '/credits/',
-      ...[...componentSlugs, ...(addonsPublic ? addonSlugs : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
+      ...[...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
       ...(stylesPublic ? stylePages.map(page => page.href) : [])];
     expect([...paths].sort()).toEqual([...new Set(expected)].sort());
     expect(paths.filter(path => /^\/(preview|api)\/|\/frame\//.test(path))).toEqual([]);

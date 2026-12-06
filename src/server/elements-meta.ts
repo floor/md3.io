@@ -8,6 +8,7 @@ import { expansionPanelElement } from 'material-addons/elements/expansion-panel'
 import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
 import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
+import { scaffoldSpec } from 'material/components/scaffold/element';
 import { isAddon } from '../shared/addons';
 import type { ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
 
@@ -22,10 +23,10 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>).
-const entries: Record<string, string> = { segmentedButton: 'segmented-button' };
+const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };
 const allDeclarations = { ...declarations, segment: segmentDeclaration };
 const camel = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
@@ -313,7 +314,10 @@ export function elementMeta(slug: string): ElementMeta | null {
   const element = registry[key];
   if (!element) return null;
   const spec = element.spec;
-  const attributes = Object.fromEntries(Object.entries(spec.attributes ?? {}).map(([name, a]) => [name, { type: a.type, ...(a.config ? { config: a.config } : {}) }]));
+  // The scaffold's spec names its attributes only: each is its factory option in camel case (`two-pane-min-width`,
+  // `twoPaneMinWidth`; material/components/scaffold/types.d.ts).
+  const configOf = (name: string, a: { config?: string }) => a.config ?? (slug === 'scaffold' ? camel(name) : undefined);
+  const attributes = Object.fromEntries(Object.entries(spec.attributes ?? {}).map(([name, a]) => [name, { type: a.type, ...(configOf(name, a) ? { config: configOf(name, a) } : {}) }]));
   const addonChildren: ChildrenMeta | undefined = slug === 'autocomplete'
     ? { name: 'autocomplete-option', from: 'options', text: 'text', attributes: Object.fromEntries(Object.entries(autocompleteOptionDeclaration.attributes).map(([name, a]) => [name, a.type])) }
     : slug === 'stepper'

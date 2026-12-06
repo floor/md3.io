@@ -373,6 +373,68 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
 };
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
+// The scaffold's screens. M3's scaffold (https://m3.material.io/foundations/layout/scaffold/overview, read 2026-12-06):
+// "The layout scaffold structures every piece of an adaptive layout into bars, rails, and panes"; its panes
+// (https://m3.material.io/foundations/layout/scaffold/panes, read 2026-12-06) are "Fixed: Width doesn't change based on
+// available space" or "Flexible", and its canonical layouts (https://m3.material.io/foundations/layout/canonical-layouts/overview,
+// read 2026-12-06) are feed, list-detail and supporting pane. As M3's figures draw them, the window is the surface
+// container, the status bar and the rail sit on it, and each pane is a rounded surface of its own. Each screen is
+// material's <m-scaffold>, drawn on the server, in a device as wide as its breakpoint: the scaffold reads its own width,
+// so the phone shows one pane and the tablet two. In list-detail a message chosen opens (src/client/catalog/scaffold.ts).
+type ScaffoldScreen = { device?: 'phone' | 'foldable' | 'tablet'; layout?: 'list-detail' | 'supporting-pane' | 'feed'; top?: boolean; bottom?: boolean; leading?: boolean; pane?: string; near?: boolean; small?: boolean; expanded?: boolean };
+const SCAFFOLD_MAIL = [
+  { from: 'Ali Connors', subject: 'Brunch this weekend?', time: '10:12', body: ['Are you free on Saturday? There is a new place by the river, and they keep a table for us until noon.', 'Sam and Ada are in. Bring the camera: the light on the water is lovely in the morning.'] },
+  { from: 'Trevor Hansen', subject: 'Summer BBQ', time: '9:40', body: ['We are planning the BBQ for the last Sunday of June, in the garden as last year.', 'Could you bring the long table? I will sort out the grill and the drinks.'] },
+  { from: 'Sandra Adams', subject: 'The photos from Lisbon', time: 'Yesterday', body: ['Here they are at last: the trams, the castle and that sunset in Alfama.', 'The album is shared with all four of us, so add yours when you can.'] },
+  { from: 'Britta Holt', subject: 'Recipe to try', time: 'Mon', body: ['The lemon cake from Sunday: two eggs, a cup of yoghurt, and the zest of three lemons.', 'Forty minutes in the oven, and let it cool before the glaze.'] },
+  { from: 'Jennifer Ray', subject: 'Birthday gift', time: 'Sun', body: ['Shall we all chip in for the record player Sam keeps looking at?', 'I can order it this week if everyone is in.'] },
+  { from: 'Ian Rowe', subject: 'The train tickets', time: 'Sat', body: ['Booked: the 8:15 on Friday, coach C, seats 41 to 44.', 'The tickets are in the app, and I printed a copy just in case.'] },
+  { from: 'Lena Park', subject: 'Book club on Thursday', time: 'Fri', body: ['We meet at mine at seven. Finish the last three chapters if you can.', 'I will make soup; bring something sweet.'] },
+];
+const SCAFFOLD_PLACES = [['inbox', 'Mail', symbols.inbox], ['chat', 'Chat', symbols.chatBubble], ['meet', 'Meet', symbols.videocam]] as const;
+const SCAFFOLD_TRAVEL = [['inbox', 'Explore', symbols.explore], ['saved', 'Saved', symbols.bookmark], ['photos', 'Photos', symbols.image], ['albums', 'Albums', symbols.photoLibrary]] as const;
+const SCAFFOLD_FEED = [['City lights', 'The skyline at dusk', 1067], ['The castle', 'On its hill above the forest', 1040], ['The valley', 'Pines along the river', 1043], ['First snow', 'A winter morning', 1036], ['The falls', 'A walk to the waterfall', 1039], ['High ground', 'Above the clouds', 1018], ['The river', 'Through the gorge', 1015]] as const;
+const SCAFFOLD_COMMENTS = [['Lily MacDonald', 'now', 'Thanks for the plan. Could we add Sintra on day two?'], ['Ziad Aouad', '23 minutes ago', 'The castle opens at nine: early is best, before the queues.'], ['Ada Vale', '1 hour ago', 'I booked the fado table for Saturday at eight.']] as const;
+const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], at: number, back: boolean) => `<article class="scaffold-mail" data-message="${at}"${at ? ' hidden' : ''}>`
+  + `<div class="scaffold-mail__bar">${back ? m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back to the inbox', 'data-scaffold-back': '' }) : ''}<span></span>`
+  + `${m('icon-button', { icon: symbols.archive, 'aria-label': 'Archive' })}${m('icon-button', { icon: symbols.delete, 'aria-label': 'Delete' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'More' })}</div>`
+  + `<h3>${escape(message.subject)}</h3><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${message.from.charAt(0)}</span><p><strong>${escape(message.from)}</strong><span>to me · ${escape(message.time)}</span></p></div>`
+  + message.body.map(line => `<p>${escape(line)}</p>`).join('')
+  + `<div class="scaffold-mail__actions">${m('button', { variant: 'tonal', icon: symbols.reply }, 'Reply')}${m('button', { variant: 'outlined', icon: symbols.share }, 'Forward')}</div></article>`;
+const scaffoldPanes = (layout: NonNullable<ScaffoldScreen['layout']>, back: boolean): string => {
+  if (layout === 'feed') return `<div slot="feed" class="scaffold-pane scaffold-feed">${SCAFFOLD_FEED.map(([city, line, photo]) => m('card', { variant: 'filled' },
+    `<img src="https://picsum.photos/id/${photo}/480/300" alt="" width="480" height="300" loading="lazy"><p class="scaffold-feed__name">${escape(city)}</p><p class="scaffold-feed__line">${escape(line)}</p>`)).join('')}</div>`;
+  if (layout === 'supporting-pane') return '<article slot="main" class="scaffold-pane scaffold-doc"><h3>Three days in Lisbon</h3><p class="scaffold-doc__meta">Shared with 3 people · Edited 10 minutes ago</p>'
+    + '<h4>Day one: Baixa and Alfama</h4><p>The 28 tram climbs from Martim Moniz to the castle. Walk down through Alfama in the late afternoon, and stay for fado: the small houses keep a few tables for those who come early.</p>'
+    + '<h4>Day two: Belém</h4><p>The monastery opens at ten. Take the train along the river, and leave the tower and the custard tarts for the afternoon, when the queues are shorter.</p>'
+    + '<h4>Day three: Sintra</h4><p>An early train from Rossio, forty minutes. The palace gardens are best before noon.</p></article>'
+    + `<aside slot="supporting" class="scaffold-pane scaffold-comments"><div class="scaffold-comments__head"><h4>Comments</h4>${m('icon-button', { icon: symbols.close, 'aria-label': 'Close comments' })}</div>`
+    + SCAFFOLD_COMMENTS.map(([who, when, said]) => `<div class="scaffold-comment"><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${who.charAt(0)}</span><p><strong>${escape(who)}</strong><span>${escape(when)}</span></p></div><p>${escape(said)}</p></div>`).join('')
+    + '</aside>';
+  return `<div slot="list" class="scaffold-pane scaffold-inbox">${m('list', { 'aria-label': 'Inbox', selection: 'single', value: '0' }, SCAFFOLD_MAIL.map((message, at) => m('list-item', { value: String(at), headline: message.from, 'supporting-text': message.subject, 'trailing-text': message.time, 'leading-avatar': message.from.charAt(0) })).join(''))}</div>`
+    + `<div slot="detail" class="scaffold-pane scaffold-detail">${SCAFFOLD_MAIL.map((message, at) => scaffoldMessage(message, at, back)).join('')}</div>`;
+};
+const scaffoldScreen = (settings: ScaffoldScreen): Made => {
+  const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, expanded } = settings;
+  // A feed is a travel app's: its own destinations; the bar holds three, an expanded rail all four.
+  const places = layout === 'feed' ? SCAFFOLD_TRAVEL : SCAFFOLD_PLACES;
+  const labels: Record<string, Record<string, string>> = { 'list-detail': { 'list-label': 'Inbox', 'detail-label': 'Message' }, 'supporting-pane': { 'main-label': 'Three days in Lisbon', 'supporting-label': 'Comments' }, feed: { 'feed-label': 'Places' } };
+  const title = layout === 'feed' ? 'Places' : layout === 'supporting-pane' ? 'Trip plans' : 'Inbox';
+  const regions = (top ? m('app-bar', { slot: 'top', headline: title, 'no-scroll': true }, m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })) : '')
+    + (bottom ? m('navigation-bar', { slot: 'bottom', value: 'inbox', 'aria-label': 'Main' }, places.slice(0, 3).map(([value, label, icon]) => m('navigation-bar-item', { value, icon }, label)).join('')) : '')
+    + (leading ? m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', ...(expanded ? { expanded: true, 'expanded-width': 220 } : { 'no-toggle': true }) },
+      (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'feed' ? 'New trip' : 'Compose') : m('fab', { slot: 'header', icon: symbols.edit, 'aria-label': 'Compose', size: 'medium', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
+  const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, regions + scaffoldPanes(layout, device !== 'tablet'));
+  const names = layout === 'feed' ? ['feed'] : layout === 'supporting-pane' ? ['main', 'supporting'] : ['list', 'detail'];
+  const vanilla = "import { createScaffold } from 'material/components/scaffold';\nimport 'material/styles/base';\nimport 'material/styles/scaffold';\n\n"
+    + names.map(name => `const ${name} = document.createElement('div');\n`).join('')
+    + `\nconst scaffold = createScaffold({\n  layout: '${layout}',\n  panes: { ${names.join(', ')} },\n  labels: { ${names.map(name => `${name}: '${labels[layout]![`${name}-label`]}'`).join(', ')} },\n`
+    + (top ? '  top: appBar.element,\n' : '') + (bottom ? '  bottom: navigationBar.element,\n' : '') + (leading ? '  leading: navigationRail.element,\n' : '')
+    + (pane ? `  pane: '${pane}',\n` : '') + '});\ndocument.body.append(scaffold.element);\n'
+    + (layout === 'list-detail' ? "\n// A message chosen opens: beside the list when both fit, in its place when one does.\n// scaffold.show('detail');  ·  Back: scaffold.dismiss();\n" : '');
+  const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
+  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla };
+};
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
@@ -603,6 +665,7 @@ document.body.append(screen);
   // A clock's alarm settings, the dialog over them.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
   'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config), ...made }; },
+  'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
   // What to pack: a list to tick.
@@ -826,7 +889,7 @@ export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: str
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar'] as const;
+export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar', 'scaffold'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {

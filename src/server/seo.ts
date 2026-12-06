@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
+import { isHiddenComponent } from '../shared/visibility';
 import { addonSlugs, addonsPublic, isAddonPath, playgroundHref } from '../shared/addons';
 import { playgroundPublic, stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
@@ -55,7 +56,7 @@ export function sitemapPages(): SitemapPage[] {
   const add = (path: string, priority: string, ...files: string[]) => pages.push({ path, priority, lastmod: lastmod(...files) });
   add('/', '1.0', shell('homepage'));
   add('/components/', '0.9', shell('catalog'), 'src/server/catalog.ts');
-  for (const slug of componentSlugs) {
+  for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
     add(`/components/${slug}/`, '0.8', ...componentFiles(slug), shell('component-tab'), 'src/server/component-overview.ts');
     if (playgroundPublic) add(`/components/${slug}/playground/`, '0.7', ...componentFiles(slug), shell('component'));
   }

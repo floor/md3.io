@@ -1,3 +1,4 @@
+import { isHiddenComponent } from '../src/shared/visibility';
 import { describe, expect, test } from 'bun:test';
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -33,7 +34,8 @@ describe('site routes and documentation', () => {
     }
   });
   test('each component reference is its Develop tab, linked to its playground', async () => {
-    for (const slug of componentSlugs) {
+    // A component not published yet keeps its former address (src/shared/visibility.ts).
+    for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
       const old = await get(`/docs/components/${slug}/`);
       expect([slug, old.status, old.headers.get('Location')]).toEqual([slug, 301, `/components/${slug}/develop/`]);
       expect(await (await get(`/components/${slug}/develop/`)).text()).toContain(`href="/components/${slug}/"`);

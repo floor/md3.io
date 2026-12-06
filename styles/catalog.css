@@ -982,3 +982,56 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* A segmented button in an Overview figure keeps its labels whole: wider than a phone's block, the figure zooms
    (fit.ts) instead of the segments cutting their text. */
 .catalog-visual--segmented-button .property-value > m-segmented-button { flex: none; min-width: max-content; }
+
+/* The scaffold's screens (src/server/component-properties.ts, scaffoldScreen): each device is as wide as its
+   breakpoint in CSS pixels, so the scaffold, which reads its own width, shows that breakpoint's panes; zoom fits it
+   to the stage. A phone is compact (under 600), a foldable medium (600 to 839), a tablet expanded (840 and up). */
+.property-device--scaffold { background: var(--mtrl-sys-color-surface); zoom: 0.55; border-width: 12px; border-radius: 48px; }
+.property-device--scaffold.property-device--phone { width: 360px; height: 720px; }
+.property-device--scaffold.property-device--foldable { width: 700px; height: 680px; }
+.property-device--scaffold.property-device--tablet { width: 1040px; height: 680px; }
+/* At a glance holds one phone: it is shown near, its text read at full size. */
+.property-device--scaffold.property-device--near { zoom: 0.8; }
+.property-device--scaffold m-scaffold { height: 100%; }
+/* As M3's scaffold figures: the window is the surface container, the status bar and the rail sit on it, and each pane
+   is a rounded surface of its own (https://m3.material.io/foundations/layout/scaffold/panes, read 2026-12-06). */
+.property-device__screen.scaffold-screen { display: flex; flex-direction: column; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); }
+.property-device__screen.scaffold-screen > .catalog-frame__status { flex: none; height: auto; padding: 12px 24px 6px; }
+.property-device__screen.scaffold-screen > m-scaffold { flex: 1; min-height: 0; height: auto; padding-block-end: 16px; box-sizing: border-box; }
+.scaffold-screen m-navigation-rail { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); }
+/* The header's tablet fits its half of the page. */
+.property-device--scaffold.property-device--small { zoom: 0.48; }
+.scaffold-pane { box-sizing: border-box; height: 100%; overflow: hidden; border-radius: 24px; background: var(--mtrl-sys-color-surface); }
+.property-device--phone .scaffold-pane { border-radius: 24px 24px 0 0; }
+.scaffold-inbox { padding: 8px 0; }
+.scaffold-detail { padding: 8px 24px 24px; }
+.scaffold-mail[hidden] { display: none; }
+.scaffold-mail__bar { display: flex; align-items: center; gap: 4px; margin: 0 -12px 8px; }
+.scaffold-mail__bar > span { flex: 1; }
+.scaffold-mail h3, .scaffold-doc h3 { margin: 0 0 16px; font-size: 24px; line-height: 32px; font-weight: 400; }
+.scaffold-mail__from { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.scaffold-mail__from p { display: flex; flex-direction: column; margin: 0; font-size: 14px; line-height: 20px; }
+.scaffold-mail__from span { color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; }
+.scaffold-avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mtrl-sys-color-primary-container); color: var(--mtrl-sys-color-on-primary-container); font-size: 16px; font-weight: 500; }
+.scaffold-mail > p, .scaffold-doc p, .scaffold-comment > p { margin: 0 0 12px; font-size: 14px; line-height: 20px; }
+.scaffold-mail__actions { display: flex; gap: 8px; margin-top: 24px; }
+.scaffold-doc { padding: 24px 32px; overflow: hidden; }
+.scaffold-doc__meta { color: var(--mtrl-sys-color-on-surface-variant); }
+.scaffold-doc h4 { margin: 16px 0 4px; font-size: 16px; line-height: 24px; font-weight: 500; }
+.scaffold-comments { padding: 12px 12px 16px; background: var(--mtrl-sys-color-surface-container-high); }
+.scaffold-comments__head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 8px 12px; }
+.scaffold-comments__head h4 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; }
+.scaffold-comment { padding: 16px; margin-bottom: 8px; border-radius: 16px; background: var(--mtrl-sys-color-surface); }
+.scaffold-comment .scaffold-mail__from { margin-bottom: 12px; }
+.scaffold-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-rows: min-content; gap: 12px; padding: 12px; overflow: hidden; }
+.scaffold-feed > :first-child { grid-column: span 2; }
+.scaffold-feed img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+.scaffold-feed > :first-child img { aspect-ratio: 16 / 7; }
+.property-device--phone .scaffold-feed > :first-child { grid-column: auto; }
+.property-device--phone .scaffold-feed > :first-child img { aspect-ratio: 16 / 10; }
+.scaffold-feed__name { margin: 12px 4px 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+.scaffold-feed__line { margin: 0 4px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+/* The components page's card: two panes beside each other, as blocks. */
+.catalog-scaffold { width: 240px; height: 140px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container); }
+.catalog-scaffold m-scaffold { height: 100%; }
+.catalog-scaffold__pane { height: 100%; border-radius: 12px; background: var(--mtrl-sys-color-surface-container-highest); }
