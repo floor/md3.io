@@ -138,15 +138,13 @@ export function createSwitchScene(
     ariaLabel: 'Wireless radios',
     items: [
       { id: 'wifi', headline: 'Wi-Fi', supportingText: control.isChecked() ? 'Off in airplane mode' : 'Studio 5G', leading: { type: 'icon', content: symbols.wifi } },
-      { id: 'bt', headline: 'Bluetooth', supportingText: control.isChecked() ? 'Off in airplane mode' : 'Ready to pair', leading: { type: 'icon', content: symbols.bluetooth } },
     ],
   });
   owned.push(div1, div2, list);
   listeners.push(() => {
     sub.textContent = statusText();
-    const notes = list.element.querySelectorAll('.mtrl-list-item-supporting-text');
-    if (notes[0]) notes[0].textContent = control.isChecked() ? 'Off in airplane mode' : 'Studio 5G';
-    if (notes[1]) notes[1].textContent = control.isChecked() ? 'Off in airplane mode' : 'Ready to pair';
+    const note = list.element.querySelector('.mtrl-list-item-supporting-text');
+    if (note) note.textContent = control.isChecked() ? 'Off in airplane mode' : 'Studio 5G';
   });
 
   card.element.append(row, div1.element, switchRow, div2.element, list.element);
