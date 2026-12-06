@@ -1,5 +1,5 @@
-// The production response remains byte-identical to the base; the only allowed
-// addition is the home link when the registry's Preview is ahead.
+// The production response remains byte-identical to the base, including its
+// existing home link when the registry's Preview is ahead.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, unlinkSync, mkdirSync } from 'node:fs';
@@ -70,7 +70,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode, 'saved mode is applied before capture');
       await page.waitForTimeout(1000);
       const link = page.getByRole('link', { name: 'See the site on this version' });
-      assert.equal(await link.count(), name === 'after' ? 1 : 0);
+      assert.equal(await link.count(), 1, 'the existing home preview link stays present before and after');
       if (name === 'after') {
         await link.waitFor({ state: 'visible' });
         assert.equal(await link.getAttribute('href'), 'https://next.md3.io/');
@@ -90,6 +90,7 @@ try {
     await page.waitForTimeout(1000);
     const banner = page.getByRole('complementary', { name: 'Material next preview' });
     await banner.waitFor({ state: 'visible' });
+    assert.match(await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '', /^material 3\.18\.0-next\.10; next [a-f0-9]{7,40}$/);
     assert.match(await banner.innerText(), /md3\.io next [a-f0-9]{7,40}/);
     const box = await banner.boundingBox(); assert(box && box.width > 0);
     assert(box.x >= 0 && box.x + box.width <= width + 1, 'banner fits narrow screens');
