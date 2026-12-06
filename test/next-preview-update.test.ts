@@ -77,14 +77,19 @@ test('the actual shell decision block observes remote next and the two-line reco
 test('reset, provenance, lock validation and healthy state recording use the selected inputs', () => {
   const source = readFileSync('scripts/preview-next.sh', 'utf8');
   expect(source).toContain('git fetch origin next');
-  expect(source).toContain('git reset --hard origin/next');
+  expect(source).toContain('git worktree add --detach');
+  expect(source).toContain('git reset --hard "$built_sha"');
+  expect(source).toContain('phase=candidate-health');
+  expect(source).toContain('preview_recover_failure');
   expect(source).not.toContain('origin/main');
   expect(source).not.toContain('git fetch origin main');
   expect(source).toContain('verify "$version" "$integrity"');
-  expect(source).toContain('lock "$version" "$expected_integrity" bun.lock');
+  expect(source).toContain('lock "$version" "$expected_integrity" "$stage/bun.lock"');
   expect(source).toContain('"material@$version"');
-  expect(source).toContain('grep -Fq "md3.io next $built_short</span>"');
+  expect(source).toContain('md3-preview');
+  expect(source).toContain('material $version; next $built_short');
+  expect(source).not.toContain('Preview: material $version</strong>');
   expect(source).toContain('printf \'%s\\n\' "$version" "$built_sha" > "$version_file"');
   expect(source.indexOf('verify "$version"')).toBeLessThan(source.indexOf('\ngit fetch origin next'));
-  expect(source.indexOf('printf \'%s\\n\' "$version" "$built_sha"')).toBeGreaterThan(source.indexOf('if [[ "$code" = 200 ]]'));
+  expect(source.indexOf('printf \'%s\\n\' "$version" "$built_sha"')).toBeGreaterThan(source.indexOf('phase=live-health'));
 });
