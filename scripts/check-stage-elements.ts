@@ -1,26 +1,16 @@
-// Element stage against the factory stage. Runs from test:browser only when
-// STAGE_ELEMENTS is set (1, or a comma-separated slug list), so a draft does
-// not change main's gate.
+// Explicit opt-in draft comparison: bun run test:stage-elements, or set
+// STAGE_ELEMENTS to a comma-separated slug list. Never silently skip a check.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium, type Page } from 'playwright';
 import { handleRequest } from '../server';
-import { components, isComponent } from '../src/shared/components';
+import { components } from '../src/shared/components';
 import { elementStage, type ElementStageSlug } from '../src/shared/stage-elements';
+import { MAX_STAGE_PIXEL_DIFFERENCE, requestedStageElements, stageVisualProblems } from './stage-element-checks';
 
-const requested = process.env.STAGE_ELEMENTS ?? '';
-if (!requested) {
-  console.log('Stage elements check skipped (set STAGE_ELEMENTS to run it).');
-  process.exit(0);
-}
-
-const tier = (Object.keys(elementStage) as ElementStageSlug[]).filter(slug => slug !== 'slider'
-  ? true
-  : requested === '1' || requested.split(',').includes('slider'));
-const slugs = (requested === '1' ? tier.filter(slug => slug !== 'slider') : requested.split(',')).filter(isComponent);
-const unknown = slugs.filter(slug => !(slug in elementStage));
-if (unknown.length) throw new Error(`not an element-stage page: ${unknown.join(', ')}`);
+const slugs = requestedStageElements(process.env.STAGE_ELEMENTS);
+console.log(`Stage pixel tolerance: ${MAX_STAGE_PIXEL_DIFFERENCE}; adopted pages must have zero replacements.`);
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const browser = await chromium.launch({ headless: true });
@@ -30,11 +20,12 @@ let failed = 0;
 
 const fail = (message: string) => { failed++; lines.push(`FAIL ${message}`); console.error(message); };
 
-async function differ(a: string, b: string): Promise<string> {
+async function differ(a: string, b: string): Promise<number> {
   const proc = Bun.spawn(['magick', 'compare', '-metric', 'AE', a, b, 'null:'], { stderr: 'pipe', stdout: 'ignore' });
   const err = await new Response(proc.stderr).text();
-  await proc.exited;
-  const count = err.trim().split(/\s+/)[0] ?? 'unknown';
+  const code = await proc.exited;
+  const count = Number(err.trim().split(/\s+/)[0]);
+  if (code > 1 || !err.trim() || !Number.isFinite(count) || count < 0) throw new Error(`pixel comparison failed (${code}): ${err.trim()}`);
   return count;
 }
 
@@ -87,6 +78,7 @@ try {
         await right.root.screenshot({ path: b, animations: 'disabled' });
         const count = await differ(a, b);
         const replaced = await right.frame.evaluate(() => (window as unknown as { __stageReplaced?: number }).__stageReplaced ?? -1);
+        for (const problem of stageVisualProblems(count, replaced)) fail(`${slug} ${scenario} ${mode} ${problem}`);
         const note = Number(count) === 0 ? 'ok' : `${count} pixels`;
         lines.push(`${slug} ${scenario} ${mode} box ${lb} diff ${note} replaced ${replaced}`);
         console.log(lines.at(-1));

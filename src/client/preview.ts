@@ -147,7 +147,6 @@ function mountElement(
   } else {
     host = document.createElement(planned.tag);
     for (const [name, value] of planned.attributes) host.setAttribute(name, value);
-    for (const [name, value] of planned.properties) (host as unknown as Record<string, unknown>)[name] = value;
     if (planned.text) host.textContent = planned.text;
     if (spec.wrap === 'divider') {
       // The factory stage's frame: a divider alone has no length in the centred stage.
@@ -157,12 +156,14 @@ function mountElement(
       element.append(host);
     } else element = host;
   }
+  // Properties have no HTML attribute; adopted SSR hosts need them too.
+  for (const [name, value] of planned.properties) (host as unknown as Record<string, unknown>)[name] = value;
   // The vertical length is the factory stage's own rule. It is not in the plan.
   if (spec.vertical && state.orientation === 'vertical') host.style.height = '240px';
   for (const token of spec.listen) listenToElement(host, token, spec.selectedLabel, state, sync, message, gate);
   return {
     element,
-    destroy: () => undefined,
+    destroy: () => { gate.live = false; },
     ready: () => {
       // lower() and collapse() are methods. Calling them before the element is
       // connected does nothing, so this runs after the host is in the stage.
