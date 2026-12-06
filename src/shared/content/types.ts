@@ -25,6 +25,12 @@ export interface Control {
   min?: number;
   max?: number;
   step?: number;
+  /**
+   * A range whose step is another control's value (the Slider page's Value and Range
+   * end move by its Step option): the panel's slider steps with it, so an arrow key
+   * lands on a value the state keeps instead of one normalize snaps back.
+   */
+  stepFrom?: string;
 }
 export interface Scenario {
   /** `?scenario=` value. Lower case, unique for this component, stable. */
@@ -42,9 +48,10 @@ export interface Scenario {
   source: string;
 }
 /** What a content module exports for its component: one entry of the `components` registry. */
-export interface ComponentDefinition {
+export interface ComponentDefinition<Config = unknown> {
   /** The playground group the component sits under (Actions, Navigation, ...). */
   group: string;
+  /** The name people read, as https://m3.material.io/components lists it (read 2026-11-30). */
   name: string;
   /** The material factory the docs' Vanilla code calls (`createToolbar`). */
   factory: string;
@@ -55,6 +62,8 @@ export interface ComponentDefinition {
   styles: readonly string[];
   /** Styles only the preview adds beside the component's own (the carousel's remote). */
   previewStyles?: readonly string[];
+  /** Full-width layouts fill the preview's available width, capped at 880px. */
+  previewLayout?: 'fill';
   /**
    * Selectors of playground chrome beside the component. The tab check leaves
    * roots and text inside them out of the preview. Anything not named still counts.
@@ -62,7 +71,7 @@ export interface ComponentDefinition {
   previewOnly?: readonly string[];
   scenarios: readonly Scenario[];
   controls: Control[];
-  config: (state: ComponentState) => unknown;
+  config: (state: ComponentState) => Config;
 }
 export const section = (title: NonNullable<Control['section']>, controls: Control[]): Control[] => controls.map(control => ({ ...control, section: title }));
 /** The row is hidden: `replaced` names a state key, and that key is not on. */

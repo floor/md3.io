@@ -2,14 +2,15 @@
 created: 2026-09-30
 updated: 2026-09-30
 status: published
+lead: Imports, rendering and events with JavaScript factories.
 ---
 
-# Vanilla
+# Factory
 
 The factories are `material` itself: one function per component, which builds its DOM and returns an
 object to drive it. There is no framework, no custom element and no shadow root, so the
 component's markup is in your page, styled by one stylesheet you import. The web components
-and the framework components are built on these factories. [Getting started](../getting-started/)
+and the framework components are built on these factories. [Installation](installation.md)
 covers the install and the base stylesheet; this page covers what is specific to the factories.
 
 ## Create a component
@@ -107,8 +108,7 @@ import 'material/styles/select';
 A component's stylesheet brings those it depends on: `material/styles/select` also loads the text
 field's and the menu's. The alternative is `material/styles`, one file with every component and the
 bundled themes. It is simpler, and several times larger than a page with a few components needs.
-Other themes are their own imports (`material/themes/<name>`), as [Getting
-started](../getting-started/#themes-and-dark-mode) shows.
+Other themes are their own imports (`material/themes/<name>`), as [Installation](installation.md#themes-and-dark-mode) shows.
 
 The classes are BEM, with the `mtrl-` prefix (`mtrl-switch__track`), and the colours, type and
 shapes come from `--mtrl-sys-*` custom properties. Each component page's Styling section lists
@@ -127,7 +127,7 @@ import createDialog from 'material/components/dialog';
 The root entry has every factory and its main types. `material/components/<name>` has one component,
 its factory as the default export, with its types and constants. The constants are only
 there: `import { BUTTON_VARIANTS } from 'material/components/button/constants'`. The composition
-utilities are in `material/core`; [Architecture](../architecture/) shows how to build on them.
+utilities are in `material/core`; [Architecture](architecture.md) shows how to build on them.
 
 Some features load on demand: a menu's submenus are a separate chunk, fetched only by a menu that
 has nested items. Your bundler splits them out on its own.
@@ -138,7 +138,7 @@ By default, the overlays live on `document.body` and stack by `z-index`. The `la
 option renders them in place, beside their opener or in their `container`, and shows them in the
 browser's top layer: above every `z-index`, outside any `overflow: hidden` parent, and inside the
 opener's shadow root if it has one. Menus, tooltips and snackbars open as popovers; dialogs,
-modal sheets and the modal drawer with `showModal()`, which makes the rest of the page inert and
+modal sheets and the modal navigation drawer with `showModal()`, which makes the rest of the page inert and
 turns the scrim into the dialog's `::backdrop`.
 
 ```typescript
@@ -157,7 +157,7 @@ menu.on('select', ({ itemId }) => showView(itemId));
 ```
 
 The option exists on the menu, select, split button, tooltip, snackbar, dialog, bottom and side
-sheets, and drawer. It is off by default, and where the browser has no popover or `showModal()`
+sheets, and navigation drawer. It is off by default, and where the browser has no popover or `showModal()`
 support it does nothing. The web components use it for every overlay.
 
 ## When to choose Vanilla
@@ -169,5 +169,5 @@ name, what the component adds to an app, minified and gzipped: with Vanilla sele
 switch at the top, that is the factory's size, and with any other choice, the web component's.
 The difference is the element layer the other flavours share.
 
-Choose the [web components](../web-components/) when your markup is HTML, or
-[React](../react/) and the other adapters when your app is written in one.
+Choose the [web components](web-components.md) when your markup is HTML, or
+[React](react.md) and the other adapters when your app is written in one.

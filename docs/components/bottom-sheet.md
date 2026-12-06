@@ -4,7 +4,7 @@ updated: 2026-09-30
 status: published
 ---
 
-# Bottom sheet
+# Bottom sheets
 
 A bottom sheet holds secondary content anchored to the bottom of the screen: sharing
 options, filters, the details of a place on a map. A **modal** sheet covers the page with a
@@ -114,14 +114,7 @@ The web component dispatches `open`, `close`, `expand` and `collapse`, without a
 
 ## Accessibility
 
-- A modal sheet is a `dialog` with `aria-modal`, a standard one a `region`; the title names
-  either. Without a title, give the web component an `aria-label`.
-- Opening a modal sheet focuses it, and closing it gives focus back. `Tab` stays inside it and
-  the page behind it is inert, in the top layer or not.
-- `Escape` closes a modal sheet from anywhere, and a standard one from inside it; a click on
-  the scrim closes a modal sheet. Each can be turned off.
-- The drag handle is a button, as in Compose: it expands a partially open sheet and closes an
-  expanded one, and its name says which ("Expand sheet", "Close sheet").
+<!-- accessibility -->
 
 ## Styling
 

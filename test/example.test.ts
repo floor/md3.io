@@ -1,3 +1,4 @@
+import { handleRequest } from '../server';
 import { describe, expect, test } from 'bun:test';
 import { resolve } from 'node:path';
 import ts from 'typescript';
@@ -41,19 +42,30 @@ describe('the example fence', () => {
     expect(Object.keys(rendered)).toEqual(['vanilla']);
     const html = renderExample('form:\n  class: signup\n');
     expect(html.match(/class="framework-note"/g)).toHaveLength(5);
-    expect(html).toContain('The form comes from material-addons, which has no web components');
+    expect(html).toContain('The form uses the material-addons factory.');
     expect(rendered.vanilla).toBe("import { createForm } from 'material-addons';\n\nconst form = createForm({ class: 'signup' });\ndocument.body.append(form.element);\n");
     expect(code('colorpicker:\n  value: red\n', 'vanilla')).toContain("import { createColorPicker } from 'material-addons';\n\nconst picker = createColorPicker({ value: 'red' });");
   });
-  test('renders six highlighted panels, and one switch at the top of a page with examples', () => {
+  test('renders six highlighted panels, and the framework chips at the top of a page with examples', async () => {
     const html = renderExample(withEvent);
     expect(html.match(/class="doc-example__panel"/g)).toHaveLength(6);
-    expect(html).toContain('data-framework="solid"><span class="doc-example__label">SolidJS</span><pre><code class="hljs language-typescript">');
+    expect(html).toContain('data-framework="solid"><span class="doc-example__label">Solid</span><pre tabindex="0" role="group" aria-label="TypeScript code"><code class="hljs language-typescript">');
     const document = renderDocument('slider')!;
-    expect(document.html).not.toContain('framework-switch');
-    expect(document.frameworkSwitch.match(/class="framework-tab framework-switch__option"/g)).toHaveLength(6);
-    expect(renderDocument('architecture')!.frameworkSwitch).toBe('');
+    // A page whose content follows the framework gets the chips (server.ts inserts the
+    // row under the title and description); a framework-agnostic page gets none.
+    expect(document.frameworks).toBe(true);
+    expect(renderDocument('architecture')!.frameworks).toBe(false);
     expect(document.html).not.toContain('doc-example__error');
+    const page = await (await handleRequest(new Request('http://localhost/components/slider/develop/'))).text();
+    expect(page.match(/<m-chip value="(?:vanilla|html|react|vue|svelte|solid)"/g)).toHaveLength(6);
+    expect(page).toContain('class="framework-chips-row playground--material docs-frameworks component-frameworks"');
+    expect(page).not.toContain('framework-switch');
+    const architecture = await (await handleRequest(new Request('http://localhost/docs/architecture/'))).text();
+    expect(architecture).not.toMatch(/class="[^"]*\bdocs-frameworks(?=[\s"])/);
+    const guideExample = renderExample(withEvent, 'react');
+    expect(guideExample.match(/class="doc-example__panel doc-example__panel--fixed"/g)).toHaveLength(1);
+    expect(guideExample).toContain('class="doc-example__label">React</span>');
+    expect(guideExample).not.toContain('data-framework=');
   });
 });
 
@@ -144,7 +156,7 @@ describe('Svelte', () => {
   });
 });
 
-describe('SolidJS', () => {
+describe('Solid', () => {
   test('a switch with an event', () => {
     expect(code(withEvent, 'solid')).toContain('<Switch checked={checked()} onChange={(event) => { setChecked(event.detail.checked); setWifi(event.detail.checked); }}>Wi-Fi</Switch>');
   });
@@ -175,18 +187,18 @@ describe('open state and bound text', () => {
 });
 
 describe('slotted children a factory takes through a method', () => {
-  const bar = 'top-app-bar:\n  title: Inbox\n  leading: { icon: backIcon, ariaLabel: Back }\n  actions:\n    - { icon: searchIcon, ariaLabel: Search }\n';
+  const bar = 'app-bar:\n  title: Inbox\n  leading: { icon: backIcon, ariaLabel: Back }\n  actions:\n    - { icon: searchIcon, ariaLabel: Search }\n';
   test('Vanilla creates each one and hands it to the method, not the config', () => {
     const vanilla = code(bar, 'vanilla');
-    expect(vanilla).toContain("import { createTopAppBar, createIconButton } from 'material';");
-    expect(vanilla).toContain("const topBar = createTopAppBar({ title: 'Inbox' });\ntopBar.addLeadingElement(createIconButton({ icon: backIcon, ariaLabel: 'Back' }).element);\ntopBar.addTrailingElement(createIconButton({ icon: searchIcon, ariaLabel: 'Search' }).element);\n");
+    expect(vanilla).toContain("import { createAppBar, createIconButton } from 'material';");
+    expect(vanilla).toContain("const topBar = createAppBar({ title: 'Inbox' });\ntopBar.addLeadingElement(createIconButton({ icon: backIcon, ariaLabel: 'Back' }).element);\ntopBar.addTrailingElement(createIconButton({ icon: searchIcon, ariaLabel: 'Search' }).element);\n");
   });
   test('the web component takes them in its slots', () => {
     expect(code(bar, 'html')).toContain('<m-icon-button slot="leading" aria-label="Back"></m-icon-button>');
   });
   test('Vue and Svelte fill each declared slot with their own syntax; React and Solid keep the attribute', () => {
-    expect(code(bar, 'vue')).toContain('<MTopAppBar headline="Inbox">\n    <template #leading>\n      <MIconButton :icon="backIcon" aria-label="Back" />\n    </template>\n    <template #trailing>\n      <MIconButton :icon="searchIcon" aria-label="Search" />\n    </template>\n  </MTopAppBar>');
-    expect(code(bar, 'svelte')).toContain('<TopAppBar headline="Inbox">\n  {#snippet leading()}\n    <IconButton icon={backIcon} ariaLabel="Back" />\n  {/snippet}\n  {#snippet trailing()}\n    <IconButton icon={searchIcon} ariaLabel="Search" />\n  {/snippet}\n</TopAppBar>');
+    expect(code(bar, 'vue')).toContain('<MAppBar headline="Inbox">\n    <template #leading>\n      <MIconButton :icon="backIcon" aria-label="Back" />\n    </template>\n    <template #trailing>\n      <MIconButton :icon="searchIcon" aria-label="Search" />\n    </template>\n  </MAppBar>');
+    expect(code(bar, 'svelte')).toContain('<AppBar headline="Inbox">\n  {#snippet leading()}\n    <IconButton icon={backIcon} ariaLabel="Back" />\n  {/snippet}\n  {#snippet trailing()}\n    <IconButton icon={searchIcon} ariaLabel="Search" />\n  {/snippet}\n</AppBar>');
     expect(code(bar, 'react')).toContain('<IconButton slot="leading" icon={backIcon} ariaLabel="Back" />');
     expect(code(bar, 'solid')).toContain('<IconButton slot="leading" icon={backIcon} ariaLabel="Back" />');
   });

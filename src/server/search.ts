@@ -1,3 +1,4 @@
+import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-started';
 // Site search: one MiniSearch index over the components, the docs and the
 // examples, built once when the server starts. GET /api/search?q= reads it.
 //
@@ -5,19 +6,20 @@
 //     and its children's, the framework component names, every attribute and event.
 //   - Docs:       every markdown document, one entry per section, so a match in a
 //                 section links to its heading's anchor.
-//   - Examples:   title, description, the components used, and the side panel text.
 //   - Styles:     the Styles pages, with the colour roles and type scale roles they list.
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
-import { componentName, docGroups, docSlugs, documentSource, headingIds, docHref } from './content';
+import { componentFamilyOf } from './component-directory';
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide } from './content';
 import { elementMeta } from './elements-meta';
-import { examples } from './examples';
-import { components, componentSlugs } from '../shared/components';
+import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
+import { addonSlugs, addonsPublic, isAddon, isAddonPath, playgroundHref } from '../shared/addons';
+import { stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Styles', 'Docs', 'Examples'] as const;
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop', 'Get started', 'Why material'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -83,36 +85,42 @@ function plainText(source: string): string {
 }
 
 function componentDocuments(): IndexDocument[] {
-  return componentSlugs.map(slug => {
+  return [...componentSlugs, ...(addonsPublic ? addonSlugs : [])].map(slug => {
+    const addon = isAddon(slug);
+    const href = playgroundHref(slug);
     const component = components[slug];
     const meta = elementMeta(slug);
     const elements = meta ? [meta.name, ...(meta.children ? [meta.children.name] : [])] : [];
     return {
-      id: `components:${slug}`, section: 'Components', title: component.name, heading: '', group: component.group,
+      id: `components:${slug}`, section: addon ? 'Add-ons' : 'Components', title: component.name, heading: '', group: componentDeprecations[slug] ? 'Deprecated' : addon ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component',
       description: component.description,
-      tags: [slug, ...elements.map(name => `m-${name}`)].join(' '),
+      // Both name forms, so "checkboxes" finds Checkbox and "buttons" finds Buttons.
+      tags: [slug, ...nameForms(component.name), ...elements.map(name => `m-${name}`)].join(' '),
       api: [
         component.factory,
+        ...(slug === 'app-bar' ? ['createTopAppBar'] : slug === 'navigation-drawer' ? ['createDrawer'] : []),
         ...elements.flatMap(name => [pascal(name), `M${pascal(name)}`]),
         ...Object.keys(meta?.attributes ?? {}),
         ...(meta?.events ?? []),
       ].join(' '),
-      body: '', url: `/components/${slug}/`, page: `/components/${slug}/`,
+      body: '', url: href, page: href,
     };
   });
 }
 
 /** One entry for a document's introduction, one for each section, with its anchor. */
 function docDocuments(): IndexDocument[] {
-  const groupOf = new Map(docGroups.flatMap(group => group.items.map(item => [item.slug, group.label] as const)));
   const lexer = new Marked();
-  return docSlugs.flatMap(slug => {
-    const title = componentName(slug);
-    const page = docHref(slug);
-    const group = groupOf.get(slug) ?? 'Documentation';
+  const sources = docSlugs.filter(slug => addonsPublic || !isAddonPath(docHref(slug))).map(slug => ({
+    key: slug, title: componentName(slug), page: docHref(slug),
+    group: isComponent(slug) && componentDeprecations[slug] ? 'Deprecated' : isGuide(slug) ? 'Docs' : isAddon(slug) ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component',
+    source: documentSource(slug),
+    url: (id: string) => id ? `${docHref(slug)}#${id}` : docHref(slug),
+  }));
+  return sources.flatMap(({ key: slug, title, page, group, source, url }) => {
     const headingId = headingIds();
     const sections: { heading: string; id: string; text: string[] }[] = [{ heading: '', id: '', text: [] }];
-    for (const token of lexer.lexer(documentSource(slug)) as Token[]) {
+    for (const token of lexer.lexer(source) as Token[]) {
       if (token.type === 'heading') {
         // Every heading takes an id, as the rendered page numbers them.
         const { title: heading, id } = headingId(token.text);
@@ -122,22 +130,11 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: 'Docs', title: index ? '' : title, heading, group,
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : 'Develop', title: index ? '' : title, heading, group,
       description: index ? '' : intro.slice(0, 200), tags: '', api: '',
-      body: plainText(text.join('\n')), url: id ? `${page}#${id}` : page, page,
+      body: plainText(text.join('\n')), url: url(id), page,
     }));
   });
-}
-
-function exampleDocuments(): IndexDocument[] {
-  return examples.map(example => ({
-    id: `examples:${example.slug}`, section: 'Examples', title: example.title, heading: '', group: '',
-    description: example.description,
-    tags: example.components.flatMap(slug => [slug, `m-${slug}`]).join(' '),
-    api: example.components.map(slug => components[slug as keyof typeof components]?.name ?? slug).join(' '),
-    body: plainText([...example.about, ...example.how].join(' ')),
-    url: `/examples/${example.slug}/`, page: `/examples/${example.slug}/`,
-  }));
 }
 
 /** The Styles pages; the colour and typography pages list their roles, spaced and hyphenated. */
@@ -150,12 +147,16 @@ function styleDocuments(): IndexDocument[] {
       body: `Shape, corner radius, border radius, rounded corners, roundness. ${Object.keys(shapeScale).map(roleWords).join(', ')}.`,
     },
     '/styles/themes/': {
-      api: 'material/themes data-theme data-theme-mode',
+      api: 'material/theme/variants createSchemeByName applyScheme data-theme data-theme-mode data-theme-contrast',
       body: `Themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
     },
     '/styles/color/': {
       api: colorGroups.flatMap(group => group.roles.map(role => `--mtrl-sys-color-${role}`)).join(' '),
       body: `Color roles, themes, light and dark, WCAG contrast. ${colorGroups.map(group => `${group.label}: ${group.roles.map(roleWords).join(', ')}.`).join(' ')}`,
+    },
+    '/styles/color-lab/': {
+      api: 'material/theme material/theme/variants material/theme/image createScheme createSchemeByName applyScheme sourceColorFromImage',
+      body: 'Colour lab color lab runtime dynamic colour seed image HCT tonal spot vibrant expressive fidelity content neutral monochrome contrast tokens copy CSS JavaScript.',
     },
     '/styles/typography/': {
       api: typescale.flatMap(style => [`mtrl-${style.role}`, `--mtrl-sys-typescale-${style.role}-font-size`]).join(' '),
@@ -170,7 +171,8 @@ function styleDocuments(): IndexDocument[] {
 }
 
 const started = performance.now();
-const documents = [...componentDocuments(), ...styleDocuments(), ...docDocuments(), ...exampleDocuments()];
+const startDocument: IndexDocument = { id: 'get-started', section: 'Get started', title: 'Get started', heading: '', group: 'Get started', description: 'Install material, choose your framework and theme the components.', tags: 'installation npm bun pnpm yarn', api: '', body: getStartedSections.map(section => `${section.title} ${section.text} ${section.cards.map(card => card.name).join(' ')}`).join(' '), url: GET_STARTED_HREF, page: GET_STARTED_HREF };
+const documents = [startDocument, ...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...docDocuments()];
 const titles = new Map(documents.filter(document => document.title).map(document => [document.page, document.title]));
 
 const index = new MiniSearch<IndexDocument>({
@@ -213,13 +215,63 @@ function textSnippet(body: string, description: string, terms: string[]): string
   return `${start > 0 ? '…' : ''}${body.slice(start, end).trim()}${end < body.length ? '…' : ''}`;
 }
 
-/** Ranked results, the best entry of each page, grouped Components · Styles · Docs · Examples. */
+/**
+ * The name people read, and its other number, so a search for either form can
+ * prefer that component. "Buttons" is already plural; "Checkbox" is singular.
+ */
+export function nameForms(name: string): [string, string] {
+  const lower = name.toLowerCase();
+  const words = lower.split(' ');
+  const last = words.at(-1)!;
+  const irregularSingular: Record<string, string> = { checkboxes: 'checkbox', searches: 'search', switches: 'switch' };
+  const irregularPlural: Record<string, string> = { checkbox: 'checkboxes', search: 'searches', switch: 'switches' };
+  const head = words.slice(0, -1);
+  if (last in irregularSingular || (last.endsWith('s') && !last.endsWith('ss'))) {
+    const singularLast = irregularSingular[last] ?? last.slice(0, -1);
+    return [[...head, singularLast].join(' '), lower];
+  }
+  return [lower, [...head, irregularPlural[last] ?? `${last}s`].join(' ')];
+}
+
+/** A query that is exactly one component's singular or plural name opens that page. */
+const exactComponentPage = new Map<string, string>();
+for (const slug of componentSlugs) {
+  const url = `/components/${slug}/`;
+  for (const form of nameForms(components[slug].name)) {
+    const previous = exactComponentPage.get(form);
+    if (previous && previous !== url) throw new Error(`Search name "${form}" is both ${previous} and ${url}`);
+    exactComponentPage.set(form, url);
+  }
+}
+
+/** Ranked results, the best entry of each page, grouped Components · Styles · Develop. */
 export function searchSite(query: string, limit = DEFAULT_LIMIT): SearchResult[] {
   const q = query.trim();
   if (!q) return [];
+  const ordered = ranked(q, limit);
+  // An exact token inside a longer name outranks the component's own plural:
+  // "button" in "Button groups" beats "Buttons". When the query is that
+  // component's singular or plural name, its own page comes first.
+  const own = exactComponentPage.get(q.toLowerCase());
+  if (!own) return ordered;
+  let index = ordered.findIndex(result => result.url === own);
+  if (index < 0) {
+    const found = ranked(q, 200).find(result => result.url === own);
+    if (!found) return ordered;
+    ordered.unshift(found);
+    return ordered.slice(0, limit);
+  }
+  if (index > 0) {
+    const [hit] = ordered.splice(index, 1);
+    ordered.unshift(hit!);
+  }
+  return ordered;
+}
+
+function ranked(query: string, limit: number): SearchResult[] {
   const seen = new Set<string>();
   const results: SearchResult[] = [];
-  for (const hit of index.search(q)) {
+  for (const hit of index.search(query)) {
     if (seen.has(hit.page as string)) continue;
     seen.add(hit.page as string);
     const terms = [...new Set([...hit.terms, ...hit.queryTerms])];

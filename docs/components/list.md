@@ -1,10 +1,10 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-12-04
 status: published
 ---
 
-# List
+# Lists
 
 A list is a continuous, vertical index of text and images: a headline per row, with an
 overline, supporting text, and leading and trailing content such as an icon, an avatar or a
@@ -24,6 +24,14 @@ list:
     - { id: read, headline: Read a chapter }
     - { id: cook, headline: Try a new recipe }
 ```
+
+### Compact density
+
+Interactive list rows can have touch targets below 48 CSS px at `--mtrl-density` values
+`-3` through `-5`. A compact one-line row can be 36 CSS px tall. That meets the
+[WCAG 2.5.8 size requirement](https://www.w3.org/TR/WCAG22/#target-size-minimum) when its
+actionable area contains a full 24 × 24 CSS px square. Offer these densities as an opt-in with
+an accessible control to return to density `0`. Keep that control at least 48 × 48 CSS px.
 
 ## Examples
 
@@ -62,15 +70,59 @@ list:
     - { id: jp, headline: Japan }
 ```
 
-A choice emits `select` with `{ item, element, originalEvent }` before the selection moves;
+A choice emits `select` with `{ item, value, element, action, originalEvent, component, preventDefault, defaultPrevented }` before the selection moves;
 `preventDefault()` leaves it where it was. Choosing the selected row again deselects it. The
 web component dispatches `activate` with `{ value }`, then `change` with `{ value, values }`
-when the selection moved. A trailing `control` or `custom` slot holds the app's own control,
-which a click on does not select the row. A trailing control is sized by its content; a
+when the selection moved. A trailing `control` or `custom` slot holds the app's own control; a
+component instance — anything with an `element`, such as `createSwitch({})` — contributes its
+element. A control with no accessible name of its own takes the row's headline as its name and
+the supporting text as its description; a name the app gave always wins. With `trackSelection`,
+a checkable control is the row's action too: a click on the row reaches it, and the row's
+selected state follows the control's. A non-checkable trailing control stays independent, and a
+click on it does not select the row. A trailing control is sized by its content; a
 control that fills its container, such as a slider, is not a list-row control and goes
 outside the row. `renderItem(item, index)` renders a row the app's
 way. The list renders every item; for long or remote data, use
 [vlist](https://vlist.io).
+
+### Single-select listbox (`withSingleSelectListbox`)
+
+For a list where the user picks one option with the WAI-ARIA single-select `listbox` pattern
+(rather than action rows or multi-select checkboxes), wrap a `trackSelection: true, multiSelect: false`
+list with `withSingleSelectListbox` from `material/components/list`:
+
+```typescript
+import { createList, withSingleSelectListbox } from 'material/components/list';
+
+const list = withSingleSelectListbox(
+  createList({
+    ariaLabel: 'Billing cycle',
+    trackSelection: true,
+    multiSelect: false,
+    initialSelection: ['annual'],
+    items: [
+      { id: 'monthly', headline: 'Monthly', supportingText: '$12 / month' },
+      { id: 'annual', headline: 'Annual', supportingText: '$10 / month, billed yearly' },
+    ],
+  }),
+  { indicator: 'leading' }, // 'leading' (default) | 'trailing' — places an inert radio indicator
+);
+```
+
+- **Accessibility (`role="listbox"` / `role="option"`):** Sets `role="listbox"` on the list, `role="option"` with `aria-selected="true" | "false"` on each selectable row, and a single roving `tabindex="0"` stop on the selected (or first enabled) option.
+- **Manual activation:** `ArrowDown`, `ArrowRight`, `ArrowUp`, `ArrowLeft`, `Home`, `End`, and printable-character typeahead move focus across enabled options and update the roving `tabindex="0"` while focus is inside the listbox (on `focusout`, `tabindex="0"` syncs back to the selected option); `Space`, `Enter`, or a pointer click activates and selects the option (setting `aria-selected="true"` and firing `select`).
+- **Constraints:** Refuses `multiSelect: true`, rows with interactive secondary actions, and link rows (`href`). Pages that do not import `withSingleSelectListbox` pay `0 B`.
+
+An in-page listbox created with `withSingleSelectListbox` follows the list's
+[compact density](#compact-density) settings. At `-3` through `-5`, its option targets
+can also be below 48 CSS px.
+
+For a lean standalone popup rather than a list in the page, the opt-in
+`material/components/listbox` entry (with `material/styles/listbox`) provides a synchronous
+single-selection popup following the APG select-only combobox pattern: flat text options,
+separate active and committed state, keyboard and typeahead interaction, disabled options and
+top-layer placement. Its option targets stay at least 48 CSS px tall when compact
+density is applied elsewhere on the page. Import is SSR-safe; construction is client-only.
 
 ## API
 
@@ -88,6 +140,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `initialSelection` | `(string \| number)[]` | `undefined` | The ids selected at creation |
 | `ariaLabel` | `string` | `undefined` | The list's accessible name |
 | `animate` | `boolean` | `false` | Whether `scrollToItem()` and `scrollToIndex()` scroll smoothly by default |
+| `rowSpacing` | `'uniform' \| 'lines'` | `'uniform'` | Segmented lists: 10dp above and below every row, or `lines`, by the row's lines as in 3.16. From 3.17 |
+| `tone` | `'surface' \| 'surface-container'` | `'surface'` | Segmented lists: the unselected rows' color. From 3.17 |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 | `componentName` | `string` | `'list'` | Component name used in class generation |
@@ -101,8 +155,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `headline` | `string` | The row's text; `text`, `title` or `name` stand in for it |
 | `overline` / `supportingText` | `string` | The line above and the lines below the headline |
 | `lines` | `1 \| 2 \| 3` | The row's height; inferred from the text without it |
-| `leading` | `ListSlot` | `{ type: 'icon' \| 'avatar' \| 'image' \| 'video' \| 'text' \| 'control' \| 'custom', content }` |
-| `trailing` | `ListSlot` | The same, at the end |
+| `leading` | `ListSlot` | `{ type: 'icon' \| 'avatar' \| 'image' \| 'video' \| 'text' \| 'control' \| 'custom', content }`. A component instance — anything with an `element`, such as `createSwitch({})` — contributes its element |
+| `trailing` | `ListSlot` | The same, at the end. A control with no accessible name of its own takes the row's headline as its name and the supporting text as its description; a name the app gave always wins. With `trackSelection`, a checkable control is the row's action too: a click on the row reaches it, and the row's selected state follows the control's |
 | `selected` / `disabled` | `boolean` | Selected at creation; not selectable |
 | `inset` | `boolean` | A divider lined up with the text |
 
@@ -126,20 +180,16 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 | Event | Payload | Description |
 |-------|---------|-------------|
-| `select` | `{ item, value, element, originalEvent, component, preventDefault, defaultPrevented }` | A row was chosen, before the selection moves |
+| `select` | `{ item, value, element, action, originalEvent, component, preventDefault, defaultPrevented }` | A row was chosen, before the selection moves |
 | `load` | `{ items, loading, hasNext, hasPrev, component }` | The items were rendered, at creation and on `refresh()` |
 | `scroll` | `{ event, element, originalEvent }` | The list scrolled |
 
+`element` is always the row; `action` is the row's primary button, the node that carried the
+activation.
+
 ## Accessibility
 
-- The list is a `list` named by `ariaLabel`, each row a `listitem`, a divider a `separator`.
-- A selectable row holds a button named by the headline and described by the supporting text,
-  with `aria-pressed` for its selection. With `trackSelection`, each row's action is a button
-  with `aria-pressed`: that is this option's contract and it stays. A listbox of options would
-  be a separate opt-in mode. `Up`, `Down`, `Home` and `End` move between
-  the enabled rows; `Enter` or `Space` selects.
-- A disabled row is `aria-disabled` and its button disabled. Leading icons are hidden from
-  assistive tech; a trailing control is the app's to name.
+<!-- accessibility -->
 
 ## Styling
 

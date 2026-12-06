@@ -7,7 +7,7 @@ status: published
 # Switch
 
 A switch turns one setting on or off, with an immediate effect: Wi-Fi, notifications, dark
-theme. When the choice is saved later with a form, use a [checkbox](/docs/components/checkbox/).
+theme. When the choice is saved later with a form, use a [checkbox](checkbox.md).
 Pair every switch with a short label that says what it controls when on. See the
 [M3 switch guidelines](https://m3.material.io/components/switch/overview).
 
@@ -70,6 +70,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `value` | `string` | `'on'` | The value submitted when on |
 | `required` | `boolean` | `false` | Whether the form requires it on |
 | `ariaLabel` | `string` | `undefined` | Accessible name when there is no visible label |
+| `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 
@@ -101,13 +102,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- The input has `role="switch"` and is named by its label; supporting text describes it through
-  `aria-describedby`, and the error state sets `aria-invalid`.
-- `Tab` focuses it; `Space` and `Enter` toggle it, as the M3 switch accessibility guidance has it.
-- Keyboard focus draws a 0.10 state layer on the handle and a 3dp focus ring around the track; a
-  pointer shows no ring.
-- In right-to-left layouts the handle runs from right to left.
-- When the label is ambiguous, set `ariaLabel`: "Photo album access" rather than "Photo album".
+<!-- accessibility -->
 
 ## Styling
 

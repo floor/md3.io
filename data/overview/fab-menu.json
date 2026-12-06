@@ -1,0 +1,305 @@
+{
+  "component": "fab-menu",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 380
+    },
+    "name": "files' FAB menu",
+    "content": {
+      "template": "list-app",
+      "scene": "Files",
+      "rows": [
+        [
+          "Travel",
+          "12 files",
+          "folder"
+        ],
+        [
+          "Receipts",
+          "48 files",
+          "folder"
+        ],
+        [
+          "Plan for the garden",
+          "Edited yesterday",
+          "article"
+        ],
+        [
+          "Lake photos",
+          "31 photos",
+          "photoLibrary"
+        ]
+      ],
+      "elements": [
+        {
+          "id": "new",
+          "icon": "add",
+          "ariaLabel": "New",
+          "presentation": "list",
+          "open": true,
+          "items": [
+            {
+              "id": "folder",
+              "text": "Folder",
+              "icon": "folder"
+            },
+            {
+              "id": "upload",
+              "text": "Upload",
+              "icon": "arrowUpward"
+            },
+            {
+              "id": "scan",
+              "text": "Scan",
+              "icon": "addAPhoto"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 320
+    },
+    "name": "notes' FAB menu",
+    "content": {
+      "template": "list-app",
+      "scene": "Notes",
+      "rows": [
+        [
+          "Shopping list",
+          "Milk, eggs, bread"
+        ],
+        [
+          "Trip",
+          "Book the train"
+        ],
+        [
+          "Ideas",
+          "A garden bench"
+        ],
+        [
+          "Weekend",
+          "Call Anna, water the plants"
+        ]
+      ],
+      "elements": [
+        {
+          "id": "create",
+          "icon": "add",
+          "ariaLabel": "Create",
+          "presentation": "list",
+          "items": [
+            {
+              "id": "note",
+              "text": "Note",
+              "icon": "edit"
+            },
+            {
+              "id": "list",
+              "text": "List",
+              "icon": "check"
+            },
+            {
+              "id": "photo",
+              "text": "Photo",
+              "icon": "image"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "color",
+      "title": "Color",
+      "text": "Its colour set: primary, secondary or tertiary.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "primary",
+          "content": {
+            "template": "element",
+            "icon": "add",
+            "ariaLabel": "Create",
+            "presentation": "list",
+            "items": [
+              {
+                "id": "note",
+                "text": "Note",
+                "icon": "edit"
+              },
+              {
+                "id": "list",
+                "text": "List",
+                "icon": "check"
+              },
+              {
+                "id": "photo",
+                "text": "Photo",
+                "icon": "image"
+              }
+            ],
+            "color": "primary",
+            "open": true
+          }
+        },
+        {
+          "label": "secondary",
+          "content": {
+            "template": "element",
+            "icon": "add",
+            "ariaLabel": "Create",
+            "presentation": "list",
+            "items": [
+              {
+                "id": "note",
+                "text": "Note",
+                "icon": "edit"
+              },
+              {
+                "id": "list",
+                "text": "List",
+                "icon": "check"
+              },
+              {
+                "id": "photo",
+                "text": "Photo",
+                "icon": "image"
+              }
+            ],
+            "color": "secondary",
+            "open": true
+          }
+        },
+        {
+          "label": "tertiary",
+          "content": {
+            "template": "element",
+            "icon": "add",
+            "ariaLabel": "Create",
+            "presentation": "list",
+            "items": [
+              {
+                "id": "note",
+                "text": "Note",
+                "icon": "edit"
+              },
+              {
+                "id": "list",
+                "text": "List",
+                "icon": "check"
+              },
+              {
+                "id": "photo",
+                "text": "Photo",
+                "icon": "image"
+              }
+            ],
+            "color": "tertiary",
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "The FAB's size: default, medium or large.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "default",
+          "content": {
+            "template": "element",
+            "icon": "add",
+            "ariaLabel": "Create",
+            "presentation": "list",
+            "items": [
+              {
+                "id": "note",
+                "text": "Note",
+                "icon": "edit"
+              },
+              {
+                "id": "list",
+                "text": "List",
+                "icon": "check"
+              },
+              {
+                "id": "photo",
+                "text": "Photo",
+                "icon": "image"
+              }
+            ],
+            "size": "default"
+          }
+        },
+        {
+          "label": "medium",
+          "content": {
+            "template": "element",
+            "icon": "add",
+            "ariaLabel": "Create",
+            "presentation": "list",
+            "items": [
+              {
+                "id": "note",
+                "text": "Note",
+                "icon": "edit"
+              },
+              {
+                "id": "list",
+                "text": "List",
+                "icon": "check"
+              },
+              {
+                "id": "photo",
+                "text": "Photo",
+                "icon": "image"
+              }
+            ],
+            "size": "medium"
+          }
+        },
+        {
+          "label": "large",
+          "content": {
+            "template": "element",
+            "icon": "add",
+            "ariaLabel": "Create",
+            "presentation": "list",
+            "items": [
+              {
+                "id": "note",
+                "text": "Note",
+                "icon": "edit"
+              },
+              {
+                "id": "list",
+                "text": "List",
+                "icon": "check"
+              },
+              {
+                "id": "photo",
+                "text": "Photo",
+                "icon": "image"
+              }
+            ],
+            "size": "large"
+          }
+        }
+      ]
+    }
+  ]
+}

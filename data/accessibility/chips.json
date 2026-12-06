@@ -1,0 +1,680 @@
+{
+  "component": "chips",
+  "figure": {
+    "label": "keyboard",
+    "name": "chips' keyboard",
+    "content": {
+      "template": "field",
+      "label": "Trip choices",
+      "multiSelect": true,
+      "chips": [
+        {
+          "label": "Terrace",
+          "value": "terrace",
+          "type": "filter"
+        },
+        {
+          "label": "Sam",
+          "value": "sam",
+          "type": "input",
+          "leadingIcon": "person",
+          "removeLabel": "Remove Sam",
+          "selectable": true
+        },
+        {
+          "label": "Share",
+          "value": "share",
+          "type": "assist",
+          "leadingIcon": "share"
+        },
+        {
+          "label": "Tomorrow",
+          "value": "tomorrow",
+          "type": "suggestion"
+        },
+        {
+          "type": "input",
+          "label": "Alex",
+          "value": "alex",
+          "removeLabel": "Remove Alex"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "grid": {
+      "role": "grid",
+      "name": "Trip choices"
+    },
+    "filter": {
+      "role": "gridcell",
+      "name": "Terrace"
+    },
+    "inputCell": {
+      "role": "gridcell",
+      "name": "Sam Remove Sam"
+    },
+    "input": {
+      "role": "checkbox",
+      "name": "Sam"
+    },
+    "remove": {
+      "role": "button",
+      "name": "Remove Sam"
+    },
+    "assist": {
+      "role": "gridcell",
+      "name": "Share"
+    },
+    "suggestion": {
+      "role": "gridcell",
+      "name": "Tomorrow"
+    },
+    "lastInput": {
+      "role": "checkbox",
+      "name": "Alex"
+    },
+    "lastRemove": {
+      "role": "button",
+      "name": "Remove Alex"
+    },
+    "selected": {
+      "role": "gridcell",
+      "name": "Terrace",
+      "reach": {
+        "from": "filter",
+        "press": [
+          "Space"
+        ]
+      }
+    },
+    "inputSelected": {
+      "role": "checkbox",
+      "name": "Sam",
+      "reach": {
+        "from": "input",
+        "press": [
+          "Space"
+        ]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "The set is reached once by Tab. Inside it, use the arrows to reach each chip’s actions, including its remove button. Try all four kinds here.",
+    "rows": [
+      {
+        "on": "Chip actions",
+        "keys": [
+          "Right",
+          "Left"
+        ],
+        "does": "Goes to the next or the previous action and stops at the ends. The arrows follow the reading direction.",
+        "checks": [
+          {
+            "from": "filter",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "input"
+          },
+          {
+            "from": "input",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "filter"
+          },
+          {
+            "from": "input",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "remove"
+          },
+          {
+            "from": "remove",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "assist"
+          },
+          {
+            "from": "remove",
+            "press": [
+              "ArrowLeft"
+            ],
+            "focus": "input"
+          },
+          {
+            "from": "lastRemove",
+            "press": [
+              "ArrowRight"
+            ],
+            "focus": "lastRemove"
+          }
+        ]
+      },
+      {
+        "on": "Chip actions",
+        "keys": [
+          "Home",
+          "End"
+        ],
+        "does": "Goes to the first or the last action, including a remove button.",
+        "checks": [
+          {
+            "from": "lastInput",
+            "press": [
+              "Home"
+            ],
+            "focus": "filter"
+          },
+          {
+            "from": "filter",
+            "press": [
+              "End"
+            ],
+            "focus": "lastRemove"
+          }
+        ]
+      },
+      {
+        "on": "Filter chip",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Changes its selection and keeps the focus on it.",
+        "checks": [
+          {
+            "from": "filter",
+            "press": [
+              "Enter"
+            ],
+            "focus": "filter",
+            "event": "change",
+            "states": [
+              {
+                "part": "filter",
+                "of": "aria-selected",
+                "is": "true"
+              },
+              {
+                "part": "grid",
+                "of": "aria-multiselectable",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "filter",
+            "press": [
+              "Space"
+            ],
+            "focus": "filter",
+            "event": "change",
+            "states": [
+              {
+                "part": "filter",
+                "of": "aria-selected",
+                "is": "true"
+              },
+              {
+                "part": "grid",
+                "of": "aria-multiselectable",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Selected filter chip",
+        "keys": [
+          "Space"
+        ],
+        "does": "Clears its selection.",
+        "checks": [
+          {
+            "from": "selected",
+            "press": [
+              "Space"
+            ],
+            "focus": "filter",
+            "event": "change",
+            "states": [
+              {
+                "part": "filter",
+                "of": "aria-selected",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Input chip’s primary action",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Changes its selection and keeps the focus on it.",
+        "checks": [
+          {
+            "from": "input",
+            "press": [
+              "Enter"
+            ],
+            "focus": "input",
+            "event": "change",
+            "states": [
+              {
+                "part": "input",
+                "of": "aria-checked",
+                "is": "true"
+              }
+            ]
+          },
+          {
+            "from": "input",
+            "press": [
+              "Space"
+            ],
+            "focus": "input",
+            "event": "change",
+            "states": [
+              {
+                "part": "input",
+                "of": "aria-checked",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Input chip",
+        "keys": [
+          "Delete",
+          "Backspace"
+        ],
+        "does": "Removes the chip. Focus goes to the next chip, or the previous chip when it was last.",
+        "checks": [
+          {
+            "from": "input",
+            "press": [
+              "Delete"
+            ],
+            "focus": "assist",
+            "event": "remove",
+            "gone": "input"
+          },
+          {
+            "from": "input",
+            "press": [
+              "Backspace"
+            ],
+            "focus": "assist",
+            "event": "remove",
+            "gone": "input"
+          },
+          {
+            "from": "lastInput",
+            "press": [
+              "Delete"
+            ],
+            "focus": "suggestion",
+            "event": "remove",
+            "gone": "lastInput"
+          },
+          {
+            "from": "lastInput",
+            "press": [
+              "Backspace"
+            ],
+            "focus": "suggestion",
+            "event": "remove",
+            "gone": "lastInput"
+          }
+        ]
+      },
+      {
+        "on": "Remove button",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Removes the chip and moves focus to the next chip, or the previous chip when it was last.",
+        "checks": [
+          {
+            "from": "remove",
+            "press": [
+              "Enter"
+            ],
+            "focus": "assist",
+            "event": "remove",
+            "gone": "input"
+          },
+          {
+            "from": "remove",
+            "press": [
+              "Space"
+            ],
+            "focus": "assist",
+            "event": "remove",
+            "gone": "input"
+          },
+          {
+            "from": "lastRemove",
+            "press": [
+              "Enter"
+            ],
+            "focus": "suggestion",
+            "event": "remove",
+            "gone": "lastInput"
+          }
+        ]
+      },
+      {
+        "on": "Selected input action",
+        "keys": [
+          "Space"
+        ],
+        "does": "Clears its selection.",
+        "checks": [
+          {
+            "from": "inputSelected",
+            "press": [
+              "Space"
+            ],
+            "focus": "input",
+            "event": "change",
+            "states": [
+              {
+                "part": "input",
+                "of": "aria-checked",
+                "is": "false"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Assist chip",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Presses its action and keeps the focus on it.",
+        "checks": [
+          {
+            "from": "assist",
+            "press": [
+              "Enter"
+            ],
+            "focus": "assist",
+            "event": "click"
+          },
+          {
+            "from": "assist",
+            "press": [
+              "Space"
+            ],
+            "focus": "assist",
+            "event": "click"
+          }
+        ]
+      },
+      {
+        "on": "Suggestion chip",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Presses its action and keeps the focus on it.",
+        "checks": [
+          {
+            "from": "suggestion",
+            "press": [
+              "Enter"
+            ],
+            "focus": "suggestion",
+            "event": "click"
+          },
+          {
+            "from": "suggestion",
+            "press": [
+              "Space"
+            ],
+            "focus": "suggestion",
+            "event": "click"
+          }
+        ]
+      },
+      {
+        "on": "Multi-select set",
+        "keys": [
+          "Space"
+        ],
+        "does": "Keeps other choices selected as another chip is selected.",
+        "checks": [
+          {
+            "from": "filter",
+            "press": [
+              "Space",
+              "ArrowRight",
+              "Space"
+            ],
+            "focus": "input",
+            "event": "change",
+            "states": [
+              {
+                "part": "filter",
+                "of": "aria-selected",
+                "is": "true"
+              },
+              {
+                "part": "input",
+                "of": "aria-checked",
+                "is": "true"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the set once in both reading directions. On a one-action chip, the ring is 3px, 2px away from the chip. Each input action has its own 3px ring, 2px away from that action.",
+    "ring": {
+      "part": "filter",
+      "on": ".mtrl-chip",
+      "pseudo": "::before",
+      "border": true,
+      "width": "3px",
+      "offset": "0px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 1
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice.",
+    "rows": [
+      {
+        "part": "Set",
+        "role": "grid",
+        "name": "Its visible label",
+        "state": ""
+      },
+      {
+        "part": "Row",
+        "role": "row",
+        "name": "Its chips’ names",
+        "state": ""
+      },
+      {
+        "part": "Chip with one action",
+        "role": "gridcell",
+        "name": "Its label",
+        "state": "Selected or unselected, for a filter chip"
+      },
+      {
+        "part": "Chip with two actions",
+        "role": "gridcell",
+        "name": "Its actions’ names",
+        "state": ""
+      },
+      {
+        "part": "Selectable input action",
+        "role": "checkbox",
+        "name": "Its label",
+        "state": "Checked or unchecked"
+      },
+      {
+        "part": "Remove button",
+        "role": "button",
+        "name": "`removeLabel`",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "set tree",
+        "root": "grid",
+        "tree": "- grid \"Trip choices\":\n  - text: Trip choices\n  - row \"Terrace Sam Remove Sam Share Tomorrow Alex Remove Alex\":\n    - gridcell \"Terrace\"\n    - gridcell \"Sam Remove Sam\":\n      - checkbox \"Sam\"\n      - button \"Remove Sam\"\n    - gridcell \"Share\"\n    - gridcell \"Tomorrow\"\n    - gridcell \"Alex Remove Alex\":\n      - checkbox \"Alex\"\n      - button \"Remove Alex\""
+      },
+      {
+        "name": "selected filter tree",
+        "root": "filter",
+        "after": "selected",
+        "tree": "- gridcell \"Terrace\" [selected]"
+      },
+      {
+        "name": "selected input tree",
+        "root": "input",
+        "after": "inputSelected",
+        "tree": "- checkbox \"Sam\" [checked]"
+      }
+    ]
+  },
+  "targets": {
+    "text": "In a single row, one-action chips can be pressed over at least 48 by 48px. An input chip’s remove button is 30px wide, and its short action about 57px. When rows wrap, targets can be only about 40px high.",
+    "least": 30,
+    "figures": [
+      {
+        "name": "One-action chip",
+        "set": {
+          "chips": [
+            {
+              "label": "Terrace",
+              "value": "terrace",
+              "type": "filter"
+            }
+          ]
+        },
+        "stops": 1
+      },
+      {
+        "name": "Short input, two actions",
+        "set": {
+          "chips": [
+            {
+              "type": "input",
+              "label": "Alex",
+              "value": "alex",
+              "removeLabel": "Remove Alex"
+            }
+          ]
+        },
+        "stops": 2
+      }
+    ],
+    "parts": [
+      "input",
+      "remove",
+      "assist",
+      "suggestion",
+      "lastRemove",
+      "lastInput"
+    ]
+  },
+  "display": {
+    "contrast": {
+      "least": 7.1,
+      "part": "filter",
+      "on": ".mtrl-chip__label",
+      "variants": [
+        {
+          "name": "Filter",
+          "part": "filter",
+          "attributes": {
+            "value": null
+          }
+        },
+        {
+          "name": "Selected filter",
+          "part": "filter",
+          "attributes": {
+            "value": "terrace"
+          }
+        },
+        {
+          "name": "Input",
+          "part": "input",
+          "attributes": {
+            "value": null
+          }
+        },
+        {
+          "name": "Selected input",
+          "part": "input",
+          "attributes": {
+            "value": "sam"
+          }
+        },
+        {
+          "name": "Assist",
+          "part": "assist",
+          "attributes": {}
+        },
+        {
+          "name": "Suggestion",
+          "part": "suggestion",
+          "attributes": {}
+        }
+      ]
+    },
+    "points": [
+      "**Contrast:** in the baseline theme, light and dark, the text of flat filter, input, assist and suggestion chips has at least 7.1:1 in every variant.",
+      "**Forced colors:** in Chromium, flat and elevated chips keep a 1px edge, including selected filter and input chips.",
+      "**Reduced motion:** selection colors and the check icon still fade with the system’s setting.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** leading icons and remove buttons trade sides."
+    ]
+  },
+  "app": {
+    "text": "Give the set a visible label. Let `multiSelect` say whether more than one choice can stay selected.",
+    "example": "chips:\n  label: Categories\n  multiSelect: true\n  chips:\n    - { type: filter, label: JavaScript, value: js }\n    - { type: filter, label: TypeScript, value: ts }",
+    "points": [
+      "Give an input chip’s remove button a clear `removeLabel`.",
+      "A standalone filter chip has the checkbox role and a checked state. So does an input chip’s selectable primary action. Assist and suggestion chips are buttons.",
+      "Within a set, a one-action chip becomes a gridcell with a selected state; a two-action chip keeps its native actions inside its cell."
+    ]
+  },
+  "issues": [
+    "**Remove targets:** in Chromium, an input chip’s remove button answers over 30px in width, below 48px, so that a press on the label does not remove the chip.",
+    "**Wrapped targets:** expanded touch areas can overlap between rows. In Chromium, this leaves only 39px of target height, and a press below one chip can activate a chip in the next row."
+  ]
+}
