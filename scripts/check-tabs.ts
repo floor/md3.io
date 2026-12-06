@@ -731,10 +731,12 @@ try {
         await waitForOpacity(page);
         const component = components[slug];
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
-        // Badge snippets show the badge API. The preview places it in an app, and
-        // only the Vanilla snippet needs an icon button to illustrate attachment.
-        const subject = slug === 'badge' ? '.mtrl-badge' : undefined;
-        const isComparedRoot = (className: string) => isRootClass(className) && (!subject || `.${className}` === subject);
+        // The named snippets show the component; the preview places it in its
+        // surrounding scene (badge always; snackbar and chips on named scenarios).
+        const subject = slug === 'badge' ? '.mtrl-badge'
+          : scenario && (slug === 'snackbar' || slug === 'chips') ? `.mtrl-${slug}` : undefined;
+        const isComparedRoot = (className: string) => isRootClass(className)
+          && (!subject || `.${className}` === subject || (slug === 'chips' && className === 'mtrl-chip'));
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
           const all = new Set<string>();

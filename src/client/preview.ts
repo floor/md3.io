@@ -15,6 +15,8 @@ import { createBadgeScene } from './badge-scenes';
 import { createProgressScene } from './progress-scene';
 import { createLoadingIndicatorScene } from './loading-indicator-scene';
 import createSnackbar from 'material/components/snackbar';
+import 'material/elements/css/card';
+import { defineCard } from 'material/elements';
 import createTooltip from 'material/components/tooltip';
 import createCard from 'material/components/card';
 import type { CardConfig } from 'material/components/card';
@@ -51,6 +53,8 @@ import 'material/elements/css/list';
 import 'material/elements/css/progress';
 import 'material/elements/css/radios';
 import 'material/elements/css/slider';
+import 'material/elements/css/text-field';
+import { defineTextField } from 'material/elements';
 import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
@@ -69,7 +73,7 @@ import { appBarContent } from '../shared/content/app-bar';
 import { railHeaderForm } from '../shared/content/navigation-rail';
 import { tabsAriaLabel } from '../shared/content/tabs';
 import { menuSelectedId } from '../shared/content/menu';
-import { artElement } from '../shared/content/types';
+import { artElement, landscape } from '../shared/content/types';
 import { tooltipTarget } from '../shared/content/tooltip';
 import { symbols } from '../shared/icons';
 
@@ -105,6 +109,43 @@ const syncValues = (values: ComponentState) => {
   post({ type: 'md3:values', values });
 };
 const dateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+const snackbarScenes = {
+  'email-archived-undo': {
+    title: 'Inbox', action: 'Archive email', inbox: true,
+  },
+  'saved-to-album': {
+    title: 'Vacation album', detail: 'Lakeside trail', action: 'Save photo',
+    before: 'Photo library', after: 'Saved to Vacation', photo: landscape(1),
+  },
+  'all-changes-saved': {
+    title: 'Project notes', detail: 'Review the layout on Friday.', action: 'Save changes',
+    before: 'Unsaved changes', after: 'Draft up to date', draft: true,
+  },
+  'photo-added': {
+    title: 'Natural Light album', detail: 'Morning in the hills', action: 'Add photo',
+    before: 'Photo library', after: 'Added to Natural Light', photo: landscape(0),
+  },
+} as const;
+let lastSnackbarScene: string | null = null;
+function currentSnackbarScene() {
+  const requested = new URLSearchParams(location.search).get('scenario');
+  // The frame URL carries the scenario in embedded figures. In the full
+  // playground the parent owns the selector and can change it without a reload.
+  const selection = window.frameElement?.id === 'preview'
+    ? parent.document.querySelector<HTMLElement & { value?: string }>('#scenario')
+    : null;
+  const selected = selection
+    ? new URLSearchParams(parent.location.search).get('scenario') ?? selection.value
+    : requested;
+  // Keep the context when an edit marks the scenario Custom. Default returns
+  // to the standalone demo.
+  if (selected !== 'custom') lastSnackbarScene = selected ?? null;
+  return lastSnackbarScene && Object.hasOwn(snackbarScenes, lastSnackbarScene)
+    ? snackbarScenes[lastSnackbarScene as keyof typeof snackbarScenes]
+    : undefined;
+}
+
 function create(state: ComponentState) {
   const instance = generation;
   const message = (value: string) => { if (instance === generation) report(value); };
@@ -136,8 +177,102 @@ function create(state: ComponentState) {
     case 'loading-indicator': return createLoadingIndicatorScene(state, message);
     case 'snackbar': {
       const control = createSnackbar(components.snackbar.config(state));
-      const trigger = createButton({ text: 'Show snackbar', variant: 'tonal' });
-      trigger.on('click', () => control.show());
+      const scene = currentSnackbarScene();
+      const trigger = createButton({ text: scene?.action ?? 'Show snackbar', variant: 'tonal' });
+      let element: HTMLElement = trigger.element;
+      if (scene) {
+        defineCard();
+        const card = document.createElement('m-card');
+        card.setAttribute('variant', 'outlined');
+        card.setAttribute('headline', scene.title);
+        const body = document.createElement('div');
+        if ('inbox' in scene) {
+          const list = document.createElement('m-list');
+          list.setAttribute('selection', 'none');
+          list.setAttribute('aria-label', 'Inbox messages');
+          const emails = [
+            { subject: 'Project notes', sender: 'Maya Patel · Today' },
+            { subject: 'Travel receipt', sender: 'Luca Bianchi · Yesterday' },
+          ];
+          // The preset starts after an archive. The first message is still
+          // available for the visitor to archive.
+          const inbox = [0];
+          let archived: number | undefined = 1;
+          const empty = document.createElement('p');
+          empty.textContent = 'No messages in Inbox';
+          const updateInbox = () => {
+            list.replaceChildren(...inbox.map(index => {
+              const { subject, sender } = emails[index]!;
+              const item = document.createElement('m-list-item');
+              item.setAttribute('headline', subject);
+              item.setAttribute('supporting-text', sender);
+              return item;
+            }));
+            body.replaceChildren(inbox.length ? list : empty);
+            if (inbox.length) trigger.enable(); else trigger.disable();
+          };
+          updateInbox();
+          trigger.on('click', () => {
+            archived = inbox.shift();
+            updateInbox();
+            control.show();
+          });
+          control.on('action', () => {
+            if (archived === undefined) return;
+            inbox.unshift(archived);
+            archived = undefined;
+            updateInbox();
+          });
+        } else {
+          const caption = document.createElement('div');
+          const status = document.createElement('p');
+          status.style.cssText = 'margin:4px 0 0;color:var(--mtrl-sys-color-on-surface-variant);font-size:14px';
+          status.textContent = 'draft' in scene ? scene.after : scene.before;
+          if ('draft' in scene) {
+            defineTextField();
+            caption.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr)';
+            const draft = document.createElement('m-text-field');
+            draft.setAttribute('label', 'Draft');
+            draft.setAttribute('value', scene.detail);
+            trigger.disable();
+            draft.addEventListener('input', () => {
+              status.textContent = scene.before;
+              trigger.enable();
+            });
+            caption.append(draft);
+          } else {
+            const detail = document.createElement('p');
+            detail.style.margin = '0';
+            detail.textContent = scene.detail;
+            caption.append(detail);
+          }
+          caption.append(status);
+          if ('photo' in scene) {
+            const image = document.createElement('img');
+            image.src = scene.photo;
+            image.alt = scene.detail;
+            image.style.cssText = 'display:block;width:64px;height:56px;object-fit:cover;border-radius:8px';
+            body.style.cssText = 'display:flex;align-items:center;gap:12px';
+            body.append(image);
+          }
+          body.append(caption);
+          trigger.on('click', () => {
+            status.textContent = scene.after;
+            trigger.disable();
+            control.show();
+          });
+          control.on('action', () => {
+            status.textContent = scene.before;
+            trigger.enable();
+          });
+        }
+        trigger.element.slot = 'actions';
+        card.append(body, trigger.element);
+        element = document.createElement('section');
+        element.className = 'snackbar-scene';
+        element.style.cssText = 'width:min(100%,380px);min-width:0';
+        element.append(card);
+      } else trigger.on('click', () => control.show());
       // An open the page performs at load is not a visitor's event, the same way the
       // menu's first open is not. It is not reported, and it does not write Visible
       // back (that write would mark the scenario custom). A later open still reports.
@@ -149,7 +284,7 @@ function create(state: ComponentState) {
       });
       control.on('close', event => { sync({ visible: false }); message(`Snackbar closed: ${event.reason}`); });
       if (state.visible) control.show();
-      return { element: trigger.element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
+      return { element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
     }
     case 'tooltip': {
       const described = tooltipTarget(state);
@@ -366,7 +501,65 @@ function create(state: ComponentState) {
       control.on('remove', event => {
         message(`Removed: ${event.chip.getLabel()}`);
       });
-      return control;
+      const cardTitle = {
+        'email-recipients': 'New message',
+        'experience-actions': 'Juniper Kitchen',
+        'quick-replies': 'Design team',
+        'category-filters': 'Filter catalog',
+      }[String(state.chipSet)];
+      if (!cardTitle) return control;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', cardTitle);
+      const body = document.createElement('div');
+      body.style.cssText = 'display:grid;min-width:0;gap:12px';
+      const context = (text: string) => {
+        const paragraph = document.createElement('p');
+        paragraph.style.margin = '0';
+        paragraph.textContent = text;
+        return paragraph;
+      };
+      let apply: ReturnType<typeof createButton> | undefined;
+      if (state.chipSet === 'email-recipients') {
+        card.setAttribute('subhead', 'Design review on Friday');
+      } else if (state.chipSet === 'experience-actions') {
+        card.setAttribute('subhead', 'Your restaurant review');
+        body.append(context('The grilled halloumi and lemon potatoes were excellent.'));
+        control.getChips().forEach(chip => chip.on('click', () => message(chip.getLabel())));
+      } else if (state.chipSet === 'quick-replies') {
+        const incoming = document.createElement('m-card');
+        incoming.setAttribute('variant', 'filled');
+        incoming.setAttribute('headline', 'Maya Patel');
+        incoming.append(context('Here’s the updated layout. Can we send it to the client?'));
+        const reply = context('');
+        reply.hidden = true;
+        control.getChips().forEach(chip => chip.on('click', () => {
+          reply.hidden = false;
+          reply.textContent = `You: ${chip.getLabel()}`;
+          message(`Replied: ${chip.getLabel()}`);
+        }));
+        body.append(incoming, reply);
+      } else {
+        const results = context('Choose categories to narrow your results.');
+        body.append(results);
+        apply = createButton({ text: 'Apply filters', variant: 'tonal' });
+        apply.element.slot = 'actions';
+        card.append(apply.element);
+        apply.on('click', () => {
+          const labels = control.getSelectedChips().map(chip => chip.getLabel());
+          results.textContent = labels.length ? `Showing: ${labels.join(', ')}` : 'Showing all categories';
+          message(results.textContent);
+        });
+      }
+      body.append(control.element);
+      card.append(body);
+      const element = document.createElement('section');
+      element.className = 'chips-scene';
+      element.style.cssText = 'width:min(100%,410px);min-width:0';
+      element.append(card);
+      return { element, destroy: () => { apply?.destroy(); control.destroy(); } };
     }
     case 'slider': return createSliderScene(state, sync, message);
     case 'text-field': {
