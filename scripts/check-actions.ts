@@ -88,6 +88,24 @@ try {
       await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('.mtrl-button-group')?.getAttribute('data-orientation') === 'vertical');
       await choose('content', 'icons');
       assert(await frame.getByRole('button', { name: 'Bold', exact: true }).count() === 1, 'Icon-only group lost accessible name');
+
+      const scene = frame.locator('.button-group-scene');
+      await panel.chooseScenario(page, 'select-size');
+      await scene.getByText('8oz · $3.50', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '12oz', exact: true }).click();
+      await scene.getByText('12oz · $4.25', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Add to order', exact: true }).click();
+      await scene.getByText('12oz oat latte added · $4.25', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'price');
+      const restaurants = scene.getByRole('list', { name: 'Matching restaurants' });
+      await restaurants.getByText('Cedar Falafel', { exact: true }).waitFor();
+      await restaurants.getByText('Juniper Kitchen', { exact: true }).waitFor();
+      await restaurants.getByText('Otto House', { exact: true }).waitFor({ state: 'detached' });
+      await scene.getByRole('button', { name: '$$$', exact: true }).click();
+      await restaurants.getByText('Otto House', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '$', exact: true }).click();
+      await restaurants.getByText('Cedar Falafel', { exact: true }).waitFor({ state: 'detached' });
     } else if (slug === 'segmented-button') {
       // Single selection moves the one pressed segment; multi keeps the others pressed.
       const pressed = () => frame.locator('#stage button[aria-pressed="true"]').evaluateAll(buttons => buttons.map(button => button.textContent!.trim()));

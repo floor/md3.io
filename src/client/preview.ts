@@ -575,7 +575,77 @@ function create(state: ComponentState) {
       const group = createButtonGroup(components['button-group'].config(state));
       group.on('click', event => message(`${event.button.element.getAttribute('aria-label') || 'Action'} clicked`));
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
-      return group;
+      const { groupSet } = state;
+      if (groupSet !== 'select-size' && groupSet !== 'price') return group;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      const title = document.createElement('h2');
+      title.slot = 'headline';
+      title.dataset.actionContext = '';
+      title.style.cssText = 'margin:0;font:inherit';
+      const body = document.createElement('div');
+      body.style.cssText = 'display:grid;min-width:0;gap:12px';
+      const choices = document.createElement('div');
+      choices.style.overflowX = 'auto';
+      choices.append(group.element);
+      body.append(choices);
+      let order: ReturnType<typeof createButton> | undefined;
+      if (groupSet === 'select-size') {
+        title.textContent = 'Oat latte';
+        const detail = document.createElement('p');
+        detail.dataset.actionContext = '';
+        detail.style.margin = '0';
+        const prices: Record<string, string> = { '8oz': '$3.50', '12oz': '$4.25', '16oz': '$5.00' };
+        const size = () => group.getSelected()[0];
+        const update = () => {
+          const value = size();
+          detail.textContent = value ? `${value} · ${prices[value]}` : 'Choose a cup size';
+          if (value) order?.enable(); else order?.disable();
+        };
+        order = createButton({ text: 'Add to order', variant: 'tonal' });
+        order.element.slot = 'actions';
+        order.element.dataset.actionContext = '';
+        order.on('click', () => {
+          const value = size();
+          if (value) detail.textContent = `${value} oat latte added · ${prices[value]}`;
+        });
+        group.on('change', update);
+        update();
+        body.append(detail);
+        card.append(order.element);
+      } else {
+        title.textContent = 'Restaurants nearby';
+        const results = document.createElement('m-list');
+        results.dataset.actionContext = '';
+        results.setAttribute('aria-label', 'Matching restaurants');
+        results.setAttribute('selection', 'none');
+        const restaurants = [
+          ['Cedar Falafel', '$'],
+          ['Juniper Kitchen', '$$'],
+          ['Otto House', '$$$'],
+          ['The Glasshouse', '$$$$'],
+        ] as const;
+        const update = () => {
+          const selected = group.getSelected();
+          results.replaceChildren(...restaurants.filter(([, price]) => !selected.length || selected.includes(price)).map(([name, price]) => {
+            const item = document.createElement('m-list-item');
+            item.setAttribute('headline', name);
+            item.setAttribute('trailing-text', price);
+            return item;
+          }));
+        };
+        group.on('change', update);
+        update();
+        body.append(results);
+      }
+      card.append(title, body);
+      const element = document.createElement('section');
+      element.className = 'button-group-scene';
+      element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
+      element.append(card);
+      return { element, destroy: () => { order?.destroy(); group.destroy(); } };
     }
     case 'segmented-button': {
       const segmented = createSegmentedButton(components['segmented-button'].config(state));

@@ -730,7 +730,7 @@ try {
         await waitForOpacity(page);
         const component = components[slug];
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
-        const hasActionScene = !!scenario && slug === 'split-button';
+        const hasActionScene = !!scenario && (slug === 'split-button' || slug === 'button-group');
         if (hasActionScene) previewOnly.push('[data-action-context]');
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
