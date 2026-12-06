@@ -4,17 +4,17 @@
 
 /* All design tokens are now in tokens.css — homepage overrides only */
 
-/* The heading uses a local bold fallback while Google Sans downloads. Its 1%
+/* The heading uses a local bold fallback while Google Sans downloads. Its 2%
    wider advance keeps the same narrow-phone wrap; its vertical metrics match
    Google Sans (966 / 286 units per 1000), divided by the size adjustment. */
 @font-face {
     font-family: "Home Heading Fallback";
-    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+    src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
     font-style: normal;
     font-weight: 600;
-    size-adjust: 101%;
-    ascent-override: 95.64%;
-    descent-override: 28.32%;
+    size-adjust: 102%;
+    ascent-override: 94.71%;
+    descent-override: 28.04%;
     line-gap-override: 0%;
 }
 
