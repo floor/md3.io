@@ -55,7 +55,7 @@ import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
-import createSegmentedButton from 'material/components/segmented-button';
+import { createSegmentedScene } from './segmented-scene';
 import createFab from 'material/components/fab';
 import { createFabScene } from './fab-scene';
 import createFabMenu from 'material/components/fab-menu';
@@ -576,11 +576,7 @@ function create(state: ComponentState) {
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
       return group;
     }
-    case 'segmented-button': {
-      const segmented = createSegmentedButton(components['segmented-button'].config(state));
-      segmented.on('change', event => message(event.value.length ? `Selected: ${event.selected.map(segment => segment.element.textContent?.trim() || segment.value).join(', ')}` : 'Selection cleared'));
-      return segmented;
-    }
+    case 'segmented-button': return createSegmentedScene(state, message);
     case 'split-button': {
       const button = createSplitButton(components['split-button'].config(state));
       button.on('click', clicked);
