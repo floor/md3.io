@@ -62,14 +62,16 @@
 .matrix-empty { margin: 0; padding: 8px 16px; font-size: 14px; color: var(--text-muted); }
 
 /* Rows */
-.matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 16px; overflow: hidden; }
+/* The list as M3's own token tables draw theirs: one tinted container, roomy rows, an open row's details on the surface. */
+.matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-low); }
 .matrix-row { scroll-margin-top: 120px; }
 .matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
-.matrix-row:target { background: var(--mtrl-sys-color-secondary-container); }
-.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 52px; padding: 0 16px 0 8px; }
+.matrix-row:target > .matrix-row__main { background: var(--mtrl-sys-color-secondary-container); }
+.matrix-row__main:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 6%, transparent); }
+.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 64px; padding: 8px 16px 8px 12px; }
 .matrix-row__name { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .matrix-row__name > span { display: grid; min-width: 0; }
-.matrix-row__anchor { color: var(--text); text-decoration: none; font-size: 15px; }
+.matrix-row__anchor { color: var(--mtrl-sys-color-on-surface); text-decoration: none; font: 400 16px/24px var(--font-sans); }
 .matrix-row__anchor:hover { text-decoration: underline; }
 .matrix-muted { font-size: 12px; color: var(--text-muted); }
 .matrix-row__cell { min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-right: 12px; }
@@ -80,7 +82,7 @@
 .matrix-row--open .matrix-row__toggle { rotate: 180deg; }
 
 /* A row's detail: open without scripts; with them, behind the row's disclosure. */
-.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding: 4px 16px 16px 52px; font-size: 14px; }
+.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding: 20px 24px 20px 56px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--mtrl-sys-color-surface); font-size: 14px; }
 .matrix--scripted .matrix-row:not(.matrix-row--open) .matrix-detail { display: none; }
 .matrix--scripted .matrix-row:not(.matrix-row--open) :target + .matrix-detail { display: grid; }
 .matrix-detail div { display: grid; gap: 2px; }
