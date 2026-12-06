@@ -56,8 +56,11 @@ try {
 
       const scene = frame.locator('.chips-scene');
       await panel.chooseScenario(page, 'email-recipients');
-      await scene.getByRole('textbox', { name: 'To', exact: true }).waitFor();
-      await scene.getByRole('button', { name: 'Remove Ziad Aouad', exact: true }).click();
+      const recipients = scene.getByRole('grid', { name: 'To', exact: true });
+      await recipients.getByText('Ziad Aouad', { exact: true }).waitFor();
+      assert(await scene.getByText('To', { exact: true }).count() === 1, 'The recipient field shows more than one To label');
+      assert(await scene.getByRole('textbox', { name: 'To', exact: true }).count() === 0, 'An empty textbox duplicates the recipient field');
+      await recipients.getByRole('button', { name: 'Remove Ziad Aouad', exact: true }).click();
       await scene.getByText('Ziad Aouad', { exact: true }).waitFor({ state: 'detached' });
       await page.getByRole('status').filter({ hasText: 'Removed: Ziad Aouad' }).waitFor();
 

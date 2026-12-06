@@ -553,13 +553,7 @@ function create(state: ComponentState) {
       };
       let apply: ReturnType<typeof createButton> | undefined;
       if (state.chipSet === 'email-recipients') {
-        defineTextField();
-        const to = document.createElement('m-text-field');
-        to.setAttribute('label', 'To');
-        to.setAttribute('type', 'email');
-        to.setAttribute('placeholder', 'Add an email address');
         card.setAttribute('subhead', 'Design review on Friday');
-        body.append(to);
       } else if (state.chipSet === 'experience-actions') {
         card.setAttribute('subhead', 'Your restaurant review');
         body.append(context('The grilled halloumi and lemon potatoes were excellent.'));
