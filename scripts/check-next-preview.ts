@@ -106,7 +106,7 @@ try {
     await page.goto(previewOrigin + '/components/button/');
     await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
     const label = page.locator('#site-primary-rail [data-preview-label]');
-    assert.equal(await label.getAttribute('label'), 'Preview');
+    assert.equal(await label.textContent(), 'Preview');
     if (width >= 600) {
       const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
       const labelBox = await label.boundingBox(); assert(searchBox && labelBox && labelBox.y >= searchBox.y + searchBox.height, 'rail Preview label follows search');

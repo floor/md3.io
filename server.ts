@@ -387,7 +387,7 @@ const primaryRail = (current: string): string => {
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
-      .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch + (preview ? renderElement('m-badge', { label: 'Preview', color: 'secondary', 'data-preview-label': '' }, '', renderStyles) : ''));
+      .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch + (preview ? '<span class="mtrl-label-small" data-preview-label>Preview</span>' : ''));
     railCache.set(cacheKey, markup);
   }
   return markup;
