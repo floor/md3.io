@@ -2,8 +2,9 @@
 // intercept only cross-site navigation so this check never visits the live sites.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { writeFileSync, unlinkSync, mkdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdirSync, readFileSync, mkdtempSync, symlinkSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { chromium, type Browser } from 'playwright';
 import { handleRequest } from '../server';
 import { refreshReleases } from '../src/server/releases';
@@ -14,11 +15,11 @@ mkdirSync(artifacts, { recursive: true });
 const baseline = process.env.MD3_PREVIEW_BASELINE;
 if (baseline) {
   assert.match(baseline, /^[a-f0-9]{7,40}$/);
-  const baseFile = resolve(root, '.next-preview-baseline.ts');
-  const releasesFile = resolve(root, 'src/server/.next-preview-releases-baseline.ts');
-  // The retired home-link helper is part of the old source, not a production export.
-  writeFileSync(releasesFile, execFileSync('git', ['show', `${baseline}:src/server/releases.ts`], { cwd: root }));
-  writeFileSync(baseFile, execFileSync('git', ['show', `${baseline}:server.ts`], { cwd: root }).toString().replace("from './src/server/releases'", "from './src/server/.next-preview-releases-baseline'"));
+  const baselineRoot = mkdtempSync(join(tmpdir(), 'md3-preview-baseline-'));
+  // Compare the complete committed source, including templates and shared modules.
+  execFileSync('git', ['worktree', 'add', '--detach', baselineRoot, baseline], { cwd: root, stdio: 'pipe' });
+  symlinkSync(resolve(root, 'node_modules'), resolve(baselineRoot, 'node_modules'), 'dir');
+  symlinkSync(resolve(root, 'dist'), resolve(baselineRoot, 'dist'), 'dir');
   try {
     const snapshot = async (entry: string) => {
       const env = { ...process.env }; delete env.MD3_PREVIEW;
@@ -27,20 +28,29 @@ if (baseline) {
       assert.equal(code, 0, `production snapshot: ${error}`);
       return JSON.parse(output) as { path: string; status: number; headers: string[][]; body: string }[];
     };
-    const [before, after] = await Promise.all([snapshot(baseFile), snapshot(resolve(root, 'server.ts'))]);
+    const [before, after] = await Promise.all([snapshot(resolve(baselineRoot, 'server.ts')), snapshot(resolve(root, 'server.ts'))]);
     const outsideHeroChoice = (body: string) => {
       const start = body.indexOf('<div class="hero__install">'), end = body.indexOf('<div class="hero__notes">', start);
       assert(start > 0 && end > start, 'home release-choice boundaries exist');
       return body.slice(0, start) + '<!-- release site choice -->' + body.slice(end);
     };
+    const previousReleaseBoot = `    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (["latest","next"].includes(release)) document.documentElement.dataset.release = release; })();\n`;
+    const withSiteRelease = (body: string) => {
+      if (!body.startsWith('<!doctype html>')) return body;
+      assert(body.includes(previousReleaseBoot), 'baseline has exactly the retired saved-release bootstrap');
+      assert.equal(body.split(previousReleaseBoot).length, 2);
+      assert(body.includes('<html lang="en" data-navigation-shell="site-v1">'));
+      return body.replace(previousReleaseBoot, '').replace('<html lang="en" data-navigation-shell="site-v1">', '<html lang="en" data-navigation-shell="site-v1" data-release="latest">');
+    };
     assert.equal(before.length, 8); assert.equal(after.length, before.length);
     for (let i = 0; i < before.length; i++) {
       const a = before[i]!, b = after[i]!;
       assert.equal(a.path, b.path); assert.equal(a.status, b.status, a.path); assert.deepEqual(a.headers, b.headers, a.path);
-      assert.ok(a.path === '/' ? outsideHeroChoice(a.body) === outsideHeroChoice(b.body) : a.body === b.body, `${a.path}: production bytes unchanged outside the intentional hero choice`);
+      const expected = withSiteRelease(a.body);
+      assert.ok(a.path === '/' ? outsideHeroChoice(expected) === outsideHeroChoice(b.body) : expected === b.body, `${a.path}: production bytes unchanged outside the site release and hero choice`);
     }
-    console.log('Production baseline: seven complete routes and the home outside its release choice are byte-identical.');
-  } finally { unlinkSync(baseFile); unlinkSync(releasesFile); }
+    console.log('Production baseline: eight routes byte-identical outside the explicit site-release bootstrap and home release choice.');
+  } finally { execFileSync('git', ['worktree', 'remove', '--force', baselineRoot], { cwd: root, stdio: 'pipe' }); }
 }
 
 await refreshReleases();
@@ -105,13 +115,21 @@ try {
     }
     await page.goto(previewOrigin + '/components/button/');
     await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'next', 'preview deep links ignore a saved Latest choice');
     const label = page.locator('#site-primary-rail [data-preview-label]');
     assert.equal(await label.textContent(), 'Preview');
     if (width >= 600) {
       const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
       const labelBox = await label.boundingBox(); assert(searchBox && labelBox && labelBox.y >= searchBox.y + searchBox.height, 'rail Preview label follows search');
+    } else {
+      assert.equal(await page.locator('.header [data-preview-label]').isVisible(), true, 'the phone header identifies a preview deep link');
     }
     await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-deep.png` });
+    await page.locator('.site-footer').scrollIntoViewIfNeeded();
+    await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).waitFor({ state: 'visible' });
+    await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-footer.png` });
+    await page.goto(stable.url.origin + '/components/button/'); await page.waitForLoadState('networkidle');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'latest', 'production deep links ignore a saved Preview choice');
     await page.goto(stable.url.origin + '/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
     await page.waitForURL('https://next.md3.io/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');

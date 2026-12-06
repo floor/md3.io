@@ -48,6 +48,8 @@ describe('opt-in preview responses', () => {
       expect(body).not.toContain('next-preview-banner');
       expect(body).not.toContain('data-next-preview');
       if (!path.startsWith('/preview/')) {
+        expect(body).toContain('data-navigation-shell="site-v1" data-release="next"');
+        expect(body).not.toContain("localStorage.getItem('md3-release')");
         expect(body).toContain('data-preview-label');
         expect(body).toContain('https://github.com/floor/material/issues/new/choose');
         expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
@@ -70,6 +72,8 @@ describe('opt-in preview responses', () => {
       expect(stableBody).not.toContain('data-preview-label');
       expect(stableBody).not.toContain('name="md3-preview"');
       expect(stableBody).not.toContain('Report an issue');
+      expect(stableBody).toContain('data-navigation-shell="site-v1" data-release="latest"');
+      expect(stableBody).not.toContain("localStorage.getItem('md3-release')");
     }
   });
   test('robots denies crawling and the sitemap is absent, including HEAD', async () => {

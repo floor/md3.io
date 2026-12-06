@@ -12,7 +12,6 @@ registerPage('home-release', (content, life) => {
   const current = chips.dataset.siteRelease === 'next' ? 'next' : 'latest';
   chips.value = current;
   root.dataset.release = current;
-  try { localStorage.setItem('md3-release', current); } catch { /* The site choice works without storage. */ }
   life.events(chips).addEventListener('change', event => {
     const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? chips.value;
     const release = String(Array.isArray(value) ? value[0] ?? '' : value ?? '');
