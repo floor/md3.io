@@ -186,7 +186,7 @@ mkdir "$backup"
 cp package.json bun.lock "$backup/"
 [[ ! -f .preview-version ]] || cp .preview-version "$backup/.preview-version"
 # Retain previous content-addressed assets for already open pages during reload.
-cp -an dist/. "$stage/dist/"
+"$bun" "$script_dir/preview-retain-assets.ts" "$dir/dist" "$stage/dist"
 promoted=1
 mv node_modules "$backup/node_modules"
 mv dist "$backup/dist"
