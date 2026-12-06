@@ -282,9 +282,7 @@
 .token-value--colour { padding: 0; border: 0; }
 .token-swatch { display: grid; place-items: center; width: 100%; min-height: 56px; border-radius: 12px; background: var(--swatch); border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); box-sizing: border-box; }
 .token-swatch span { padding: 2px 8px; border-radius: 8px; background: color-mix(in srgb, var(--mtrl-sys-color-surface) 80%, transparent); font: 500 13px/18px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
-/* The swatch follows the site's scheme. */
-.token-table:not([data-scheme="dark"]) .token-swatch--dark, .token-table[data-scheme="dark"] .token-swatch--light { display: none; }
-.token-colhead .token-scheme { min-width: 0; }
+.token-note { margin: 0; padding: 0 16px 12px; font: 400 13px/18px var(--font-sans); color: var(--text-muted); max-width: none; }
 .token-unmapped { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .token-value--shape, .token-value--elevation { background: var(--mtrl-sys-color-surface-container); }
 .token-shape { width: 88px; height: 36px; border: 2px solid var(--mtrl-sys-color-primary); border-radius: var(--corner); background: var(--mtrl-sys-color-primary-container); }

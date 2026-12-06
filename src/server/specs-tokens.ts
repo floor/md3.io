@@ -15,7 +15,8 @@ export interface Token {
   resolved?: unknown; order?: number;
   implementations: Record<string, Implementation>;
 }
-export type Roles = Map<string, { light: string; dark: string }>;
+/** Every M3 colour role the exports name, by key → its M3 name (surface-container-low) and baseline light hex (the fallback). */
+export type Roles = Map<string, { name: string; light: string }>;
 /** A colour role as a key, however it is spelled: md.sys.color.surface-container-low, SurfaceContainerLow, ColorSchemeKeyTokens.Primary. */
 const roleKey = (role: string) => role.replace(/^md\.sys\.color\./, '').split('.').at(-1)!.replace(/[-_]/g, '').toLowerCase();
 interface Export { schema: number; source?: string; family?: string; tokens: Token[] }
@@ -60,7 +61,7 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
       if ((row.row?.split('/')[0] === id || (owners.size === 1 && owners.has(id))) && !seen.has(`row:${row.row}`)) { seen.add(`row:${row.row}`); unmapped.push(row); }
     }
     // Every M3 colour role the exports resolve, so an implementation's role draws as the same swatch.
-    for (const t of all) if (t.colour?.role && t.colour.light && t.colour.dark) roles.set(roleKey(t.colour.role), { light: t.colour.light, dark: t.colour.dark });
+    for (const t of all) if (t.colour?.role) roles.set(roleKey(t.colour.role), { name: t.colour.role.replace(/^md\.sys\.color\./, ''), light: t.colour.light });
     // The same token may sit in two files (buttons-family-all.json and button-groups-family.json): kept once.
     const mine = all.filter(t => t.components.includes(id) && !seen.has(t.key) && seen.add(t.key));
     if (mine.length) { tokens.push(...mine); source ||= data.source ?? ''; }
@@ -112,13 +113,21 @@ const short = (value: unknown): string => {
   return JSON.stringify(value);
 };
 
-const swatch = (scheme: string, hex: string) => `<span class="token-swatch token-swatch--${scheme}" style="--swatch:${escape(hex)}"><span>${escape(hex.toUpperCase())}</span></span>`;
+// A role's swatch: the role as the site's theme draws it now (the theme picker, light or dark), its name on it; the
+// hex shows on hover, read live (specs client). The baseline light hex stands in for a role the theme does not define.
+// material's prefix for its colour variables (a Sass setting; md3.io builds with "mtrl"), and the M3 roles material does
+// not define, drawn from M3's baseline hex (material, 2026-12-06).
+const PREFIX = 'mtrl';
+const NOT_MATERIAL = new Set(['surface-tint', 'background', 'on-background']);
+const swatch = (role: { name: string; light?: string }) => NOT_MATERIAL.has(role.name) && role.light
+  ? `<span class="token-swatch" data-role="${escape(role.name)}" data-baseline style="--swatch:${escape(role.light)}"><span>${escape(role.name)}</span></span>`
+  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''})"><span>${escape(role.name)}</span></span>`;
 
 /** M3's value, drawn: a swatch per scheme, a corner, a raised tile, "Aa", or the value as text. */
 const visual = (token: Token): string => {
   const text = escape(short(token.resolved ?? token.value));
-  if (token.kind === 'colour' && token.colour?.light && token.colour.dark) {
-    return `<span class="token-value token-value--colour" title="${escape(short(token.colour.role))}">${swatch('light', token.colour.light)}${swatch('dark', token.colour.dark)}</span>`;
+  if (token.kind === 'colour' && token.colour?.role?.startsWith('md.sys.color.')) {
+    return `<span class="token-value token-value--colour">${swatch({ name: token.colour.role.replace(/^md\.sys\.color\./, ''), light: token.colour.light })}</span>`;
   }
   if (token.kind === 'shape') return `<span class="token-value token-value--shape" title="${text}"><span class="token-shape" style="--corner:${CORNER[token.shape?.corner ?? ''] ?? '12px'}"></span></span>`;
   if (token.kind === 'elevation') return `<span class="token-value token-value--elevation" title="${text}"><span class="token-tile"></span></span>`;
@@ -145,8 +154,11 @@ const cell = (token: Token, id: string, label: string, roles: Roles) => {
   const status = statusOf(impl.status);
   const said = `${label}: ${STATUS_LABEL[status]}`;
   if (token.kind === 'colour' && typeof impl.value === 'string') {
-    const hex = roles.get(roleKey(impl.value)) ?? (status === 'match' && token.colour?.light && token.colour.dark ? token.colour : undefined);
-    if (hex) return `<span class="token-impl token-impl--colour" data-col="${id}" title="${escape(`${impl.value} · ${said}`)}">${swatch('light', hex.light)}${swatch('dark', hex.dark)}${dot(status, said)}</span>`;
+    const m3Role = token.colour?.role?.startsWith('md.sys.color.') ? roles.get(roleKey(token.colour.role)) : undefined;
+    const role = roles.get(roleKey(impl.value)) ?? (status === 'match' ? m3Role : undefined);
+    // material's colours are measured as computed values and compared in the baseline schemes (conformance, 2026-12-06).
+    const how = id === 'material' ? ' · Checked against the baseline light and dark schemes' : '';
+    if (role) return `<span class="token-impl token-impl--colour" data-col="${id}" title="${escape(`${impl.value} · ${said}${how}`)}">${swatch(role)}${dot(status, said)}</span>`;
   }
   return `<span class="token-impl" data-col="${id}"><span class="token-impl__value" title="${escape(short(impl.value))}">${escape(short(impl.value))}</span>${dot(status, said)}</span>`;
 };
@@ -163,10 +175,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     // Under it: a filter for the tokens material measures (its coverage at a glance), and the dots' legend.
     + `<div class="token-subbar">${m('chips', { selection: 'multiple', 'aria-label': 'Filter tokens', class: 'token-filter' }, m('chip', { variant: 'filter', value: 'measured', label: `Measured by material (${tokens.filter(measured).length})` }))}`
     + `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul></div></div>`;
-  // The scheme every swatch shows, as M3's tables pick it ("Light, Default"); the exports carry light and dark.
-  const scheme = m('select', { variant: 'outlined', density: 'compact', label: 'Material Design 3', value: 'light', class: 'token-scheme' },
-    m('select-option', { value: 'light' }, 'Light, Default') + m('select-option', { value: 'dark' }, 'Dark, Default'));
-  const colhead = `<div class="token-colhead"><span aria-hidden="true">Token</span>${scheme}${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}" aria-hidden="true">${label}</span>`).join('')}</div>`;
+  const colhead = `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
   const body = sets.map((set, index) => {
     const mine = tokens.filter(t => t.set === set);
     const groups = [...new Set(mine.map(t => t.stateGroup))].sort((a, b) => (STATE_ORDER.indexOf(a) + 99) % 99 - (STATE_ORDER.indexOf(b) + 99) % 99);
@@ -179,5 +188,5 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   // material's measurements with no M3 token, after the sets: their own short folder.
   const extra = unmapped.length ? `<details class="token-group token-unmapped"><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">Measured by material, with no M3 token</span><span class="token-group__count">${unmapped.length}</span>${symbols.expandMore}</summary>`
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped"><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
-  return `<div class="token-table" data-scheme="light">${header}${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}</div>`;
+  return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}</div>`;
 }

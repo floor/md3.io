@@ -145,9 +145,13 @@ registerPage('specs', (content, life) => {
       apply();
     });
     life.events(filter)?.addEventListener('change', apply);
-    // The scheme menu: every swatch shows the scheme it names.
-    life.events(tokenTable.querySelector('.token-scheme'))?.addEventListener('change', event => {
-      tokenTable.dataset.scheme = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLElement & { value?: string }).value ?? 'light';
+    // A swatch's hex, read when the pointer reaches it: the role as the current theme draws it.
+    life.events(tokenTable)?.addEventListener('pointerover', event => {
+      const swatch = (event.target as HTMLElement).closest<HTMLElement>('.token-swatch');
+      if (!swatch) return;
+      const [r, g, b] = (getComputedStyle(swatch).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
+      const hex = r === undefined ? '' : `#${[r, g, b].map(n => Math.round(n ?? 0).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+      swatch.title = swatch.hasAttribute('data-baseline') ? `${swatch.dataset.role} · ${hex}, M3's baseline (not a material role)` : `${swatch.dataset.role} · ${hex} in the current theme`;
     });
     life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', apply);
   }
