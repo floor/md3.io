@@ -29,9 +29,10 @@ if (baseline) {
       return JSON.parse(output) as { path: string; status: number; headers: string[][]; body: string }[];
     };
     const [before, after] = await Promise.all([snapshot(resolve(baselineRoot, 'server.ts')), snapshot(resolve(root, 'server.ts'))]);
-    const outsideHeroChoice = (body: string) => {
-      const start = body.indexOf('<div class="hero__install">'), end = body.indexOf('<div class="hero__notes">', start);
-      assert(start > 0 && end > start, 'home release-choice boundaries exist');
+    const outsideReleaseChoice = (body: string, path: string) => {
+      const start = body.indexOf(path === '/' ? '<div class="hero__install">' : '<div class="start-install">');
+      const end = body.indexOf(path === '/' ? '<div class="hero__notes">' : '<div class="start-cards">', start);
+      assert(start > 0 && end > start, `${path}: shared release-choice boundaries exist`);
       return body.slice(0, start) + '<!-- release site choice -->' + body.slice(end);
     };
     const previousReleaseBoot = `    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (["latest","next"].includes(release)) document.documentElement.dataset.release = release; })();\n`;
@@ -43,13 +44,23 @@ if (baseline) {
       return body.replace(previousReleaseBoot, '').replace('<html lang="en" data-navigation-shell="site-v1">', '<html lang="en" data-navigation-shell="site-v1" data-release="latest">');
     };
     assert.equal(before.length, 8); assert.equal(after.length, before.length);
+    const homeModified = execFileSync('git', ['log', '-1', '--format=%cd', '--date=short', 'HEAD', '--', 'src/server/shells/homepage.eta'], { cwd: root, encoding: 'utf8' }).trim();
+    assert.match(homeModified, /^\d{4}-\d{2}-\d{2}$/);
     for (let i = 0; i < before.length; i++) {
       const a = before[i]!, b = after[i]!;
       assert.equal(a.path, b.path); assert.equal(a.status, b.status, a.path); assert.deepEqual(a.headers, b.headers, a.path);
-      const expected = withSiteRelease(a.body);
-      assert.ok(a.path === '/' ? outsideHeroChoice(expected) === outsideHeroChoice(b.body) : expected === b.body, `${a.path}: production bytes unchanged outside the site release and hero choice`);
+      let expected = withSiteRelease(a.body);
+      if (a.path === '/sitemap.xml') {
+        // The home source changed: only that URL's commit-derived date follows it.
+        const homeEntry = /(<url><loc>https:\/\/md3\.io\/<\/loc><lastmod>)\d{4}-\d{2}-\d{2}(<\/lastmod>)/g;
+        assert.equal([...expected.matchAll(homeEntry)].length, 1);
+        assert.equal([...b.body.matchAll(homeEntry)].length, 1);
+        assert(b.body.includes(`<url><loc>https://md3.io/</loc><lastmod>${homeModified}</lastmod>`));
+        expected = expected.replace(homeEntry, `$1${homeModified}$2`);
+      }
+      assert.ok(a.path === '/' || a.path === '/get-started/' ? outsideReleaseChoice(expected, a.path) === outsideReleaseChoice(b.body, a.path) : expected === b.body, `${a.path}: production bytes unchanged outside the explicit site release, shared release choice and home modification date`);
     }
-    console.log('Production baseline: eight routes byte-identical outside the explicit site-release bootstrap and home release choice.');
+    console.log('Production baseline: eight routes byte-identical outside the site-release bootstrap, shared release choice and home modification date.');
   } finally { execFileSync('git', ['worktree', 'remove', '--force', baselineRoot], { cwd: root, stdio: 'pipe' }); }
 }
 
@@ -97,7 +108,7 @@ try {
     const state = () => page.evaluate(() => {
       const chips = document.querySelector('m-chips.hero__release')!;
       return { selected: [...chips.shadowRoot!.querySelectorAll('[part~="chip"][aria-selected="true"]')].map(el => el.getAttribute('data-value')),
-        shown: [...document.querySelectorAll<HTMLElement>('.home-hero__install .doc-install__release')].filter(el => el.offsetParent).map(el => el.dataset.release) };
+        shown: [...chips.parentElement!.querySelectorAll<HTMLElement>('.doc-install__release')].filter(el => el.offsetParent).map(el => el.dataset.release) };
     });
     for (const [site, origin] of [['production', stable.url.origin], ['preview', previewOrigin]] as const) {
       const response = await page.goto(origin + '/');
@@ -142,6 +153,11 @@ try {
     await page.locator('m-chips.hero__release [part~="chip"][data-value="latest"]').click();
     await page.waitForURL('https://md3.io/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
+    await page.goto(stable.url.origin + '/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
+    assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
+    await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
+    await page.waitForURL('https://next.md3.io/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
+    assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }
   console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer and deep-page rail label pass at 1024/390 in light/dark.');
