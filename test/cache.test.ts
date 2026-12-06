@@ -5,13 +5,13 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
-import { IMMUTABLE_CACHE, SHORT_CACHE } from '../src/server/assets';
+import { ELEMENT_CSS, IMMUTABLE_CACHE, SHORT_CACHE } from '../src/server/assets';
 
 const root = resolve(import.meta.dir, '..');
 const manifest = JSON.parse(readFileSync(resolve(root, 'dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
-const pages = ['/', '/components/button/', '/docs/', '/preview/button/', '/styles/frame/', '/examples/settings/frame/vanilla/'];
+const pages = ['/', '/components/button/', '/develop/', '/preview/button/', '/styles/frame/'];
 
 describe('content-hashed assets', () => {
   test('every script and stylesheet in the HTML is a hashed file, and it is immutable', async () => {
@@ -23,9 +23,12 @@ describe('content-hashed assets', () => {
       const assets = [...html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]!);
       expect(assets.length, path).toBeGreaterThan(0);
       for (const asset of assets) {
+        referenced.add(asset);
+        // material's element stylesheets, linked from the panel's shadow roots: the
+        // folder carries the content hash (scripts/build.ts), not the file name.
+        if (ELEMENT_CSS.test(asset)) continue;
         expect(asset, path).toMatch(/\.[a-f0-9]{10}\.(?:js|css)$/);
         expect(Object.values(manifest), `${path} ${asset}`).toContain(asset);
-        referenced.add(asset);
       }
     }
     for (const asset of referenced) {
@@ -38,7 +41,7 @@ describe('content-hashed assets', () => {
   });
 
   test('the stable names and the old /dist/mtrl/ tree answer with the short cache', async () => {
-    const stable = ['/dist/site.js', '/dist/css/page.css', '/dist/playground.js', '/dist/material/themes/ocean.css', '/styles/preview.css', '/examples-styles/settings.css', '/assets/brand/mark.svg'];
+    const stable = ['/dist/site.js', '/dist/css/page.css', '/dist/playground.js', '/dist/material/themes/ocean.css', '/styles/preview.css', '/assets/brand/mark.svg'];
     for (const path of stable) {
       const response = await get(path);
       expect([path, response.status]).toEqual([path, 200]);

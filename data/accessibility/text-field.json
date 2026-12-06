@@ -1,0 +1,279 @@
+{
+  "component": "text-field",
+  "figure": {
+    "label": "keyboard",
+    "content": {
+      "template": "field",
+      "label": "Bio",
+      "name": "bio",
+      "value": "Hi",
+      "supportingText": "Use at least three characters",
+      "maxLength": 24,
+      "required": true,
+      "trailingIcon": "close",
+      "trailingIconLabel": "Clear biography",
+      "error": true
+    }
+  },
+  "parts": {
+    "field": {
+      "role": "textbox",
+      "name": "Bio"
+    },
+    "typed": {
+      "role": "textbox",
+      "name": "Bio",
+      "reach": {
+        "from": "field",
+        "press": [
+          "ControlOrMeta+a",
+          "a"
+        ]
+      }
+    },
+    "action": {
+      "role": "button",
+      "name": "Clear biography"
+    }
+  },
+  "keyboard": {
+    "text": "The field uses the browser’s text editing keys. The optional trailing action is a button.",
+    "rows": [
+      {
+        "on": "Field",
+        "keys": [
+          "Letter"
+        ],
+        "does": "Inserts text and updates the character count.",
+        "checks": [
+          {
+            "from": "field",
+            "press": [
+              "ControlOrMeta+a",
+              "a"
+            ],
+            "focus": "field",
+            "event": "input",
+            "states": [
+              {
+                "part": "field",
+                "of": "value",
+                "is": "a"
+              },
+              {
+                "part": "field",
+                "of": "description",
+                "is": "Use at least three characters 1/24"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Field",
+        "keys": [
+          "Backspace"
+        ],
+        "does": "Deletes text and updates the character count.",
+        "checks": [
+          {
+            "from": "typed",
+            "press": [
+              "Backspace"
+            ],
+            "focus": "field",
+            "event": "input",
+            "states": [
+              {
+                "part": "field",
+                "of": "value",
+                "is": ""
+              },
+              {
+                "part": "field",
+                "of": "description",
+                "is": "Use at least three characters 0/24"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Field",
+        "keys": [
+          "Tab"
+        ],
+        "does": "Moves to the trailing action when there is one.",
+        "checks": [
+          {
+            "from": "field",
+            "press": [
+              "Tab"
+            ],
+            "focus": "action"
+          }
+        ]
+      },
+      {
+        "on": "Trailing action",
+        "keys": [
+          "Shift+Tab"
+        ],
+        "does": "Returns to the field.",
+        "checks": [
+          {
+            "from": "action",
+            "press": [
+              "Shift+Tab"
+            ],
+            "focus": "field"
+          }
+        ]
+      },
+      {
+        "on": "Trailing action",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "does": "Fires the trailing action event.",
+        "checks": [
+          {
+            "from": "action",
+            "press": [
+              "Enter"
+            ],
+            "focus": "action",
+            "event": "trailing",
+            "states": [
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Hi"
+              }
+            ]
+          },
+          {
+            "from": "action",
+            "press": [
+              "Space"
+            ],
+            "focus": "action",
+            "event": "trailing",
+            "states": [
+              {
+                "part": "field",
+                "of": "value",
+                "is": "Hi"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "Tab reaches the field, then its trailing action when present. The ring is 3px, 2px away from the button.",
+    "ring": {
+      "part": "action",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Field with a trailing action",
+        "set": {},
+        "stops": 2
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. How a screen reader says it is its own choice. The visible label names the field. Supporting text and the character count are its description.",
+    "rows": [
+      {
+        "part": "Field",
+        "role": "textbox",
+        "name": "Its label",
+        "state": "Invalid, with `aria-invalid`"
+      },
+      {
+        "part": "Trailing action",
+        "role": "button",
+        "name": "Its label",
+        "state": ""
+      }
+    ],
+    "trees": [
+      {
+        "name": "error field tree",
+        "root": "field",
+        "tree": "- textbox \"Bio\" [invalid]:\n  - /placeholder: \" \"\n  - text: Hi"
+      },
+      {
+        "name": "trailing action tree",
+        "root": "action",
+        "tree": "- button \"Clear biography\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "The default field and its trailing action can be pressed over at least 48 by 48px. The compact field is 40px tall.",
+    "least": 40,
+    "parts": [
+      "field",
+      "action"
+    ],
+    "figures": [
+      {
+        "name": "Compact field",
+        "set": {
+          "density": "compact"
+        },
+        "stops": 2
+      }
+    ]
+  },
+  "display": {
+    "contrast": {
+      "part": "field",
+      "on": "label",
+      "least": 8.4,
+      "variants": [
+        {
+          "name": "filled",
+          "attributes": {
+            "variant": "filled",
+            "error": null
+          }
+        },
+        {
+          "name": "outlined",
+          "attributes": {
+            "variant": "outlined",
+            "error": null
+          }
+        }
+      ]
+    },
+    "points": [
+      "**Contrast** in the baseline theme, light and dark, is at least 8.4:1 for the label in every variant.",
+      "**Reduced motion:** the floating label moves without a transition.",
+      "**Text size:** the text has a fixed pixel size. Increasing the page’s base text size leaves it unchanged; zoom enlarges the whole control.",
+      "**Right to left:** the label and trailing action trade sides, and entered text follows the reading direction."
+    ]
+  },
+  "issues": [
+    "Enter in a single-line web component inside a form leaves the form unsubmitted.",
+    "A read-only email field with an invalid starting value and a pattern raises a browser validation error.",
+    "The compact field has a 40px target height, below 48px."
+  ],
+  "app": {
+    "text": "Use a visible label and pair an error with a short message that explains what to fix.",
+    "example": "text-field:\n  label: Bio\n  name: bio\n  required: true\n  maxLength: 24\n  supportingText: A short introduction",
+    "points": [
+      "Use `name` to put the value into form data. Required, read-only, length, pattern, autocomplete, input mode, and enter key hint settings reach the native control.",
+      "Provide a submit button for the form. In a multiline field, Enter adds a newline.",
+      "Name a trailing action with `trailingIconLabel` and handle its `trailing` event. Give custom interactive HTML its own keyboard behavior and accessible name."
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 // The framework renderings of a docs example, through each framework's own compiler,
-// as the Examples build compiles them (scripts/build-examples.ts): Svelte's, Vue's
+// with each framework's own compiler: Svelte's, Vue's
 // SFC compiler, Bun's TSX transpiler for React, babel-preset-solid for Solid. A
 // rendering that does not compile throws with the compiler's message.
 import { transformAsync } from '@babel/core';

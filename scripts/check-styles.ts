@@ -5,6 +5,7 @@
 // respects reduced motion, the preview's dialog closes with Escape, and
 // every page fits a 375 px phone in both site themes.
 // BASE_URL checks a running server; without it the check serves the site itself.
+import { baseline } from '../src/server/tokens';
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -12,6 +13,8 @@ import { resolve } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { THEME_ROLES, argbFromRgba, seedsFromPixels, themeColors, type VariantName } from '../src/shared/theme-engine';
 import { contrastRatio } from '../src/shared/color';
+import { checkedThemeRoles, INHERITED_FIXED_ROLES } from './theme-css-expectations';
+import { THEME_COLORS } from '../src/shared/theme-choice';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -19,7 +22,7 @@ const output = resolve(import.meta.dir, '../analysis/browser');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const PAGES = ['/styles/', '/styles/color/', '/styles/typography/', '/styles/shape/'];
+const PAGES = ['/styles/workbench/', '/styles/color/', '/styles/typography/', '/styles/shape/'];
 /** Polls until `read` returns `want` (storage writes are throttled, corners transition). */
 async function until<T>(read: () => Promise<T>, want: T, message: string) {
   let got: T | undefined;
@@ -67,27 +70,31 @@ try {
   const hex = () => primary.locator('.swatch__hex').textContent();
   const background = () => primary.locator('.swatch__chip').evaluate(element => getComputedStyle(element).backgroundColor);
   const baselineLight = await hex();
-  await page.getByLabel('Theme', { exact: true }).selectOption('ocean');
-  const oceanLight = await hex();
-  assert(oceanLight !== baselineLight, 'Choosing a theme changes the swatches');
+  await page.locator('#content').getByLabel('Theme', { exact: true }).selectOption('blue-baseline');
+  // The page opens in the site's mode (one appearance for the whole site); start from
+  // light so the switch to dark below is a change.
+  if (await page.locator('input[value="dark"]').first().isChecked()) await page.locator('label.choice:has(input[value="light"])').click();
+  const blueLight = await hex();
+  assert(blueLight !== baselineLight, 'Choosing a theme changes the swatches');
   await page.locator('label.choice:has(input[value="dark"])').click();
-  const oceanDark = await hex();
-  assert(oceanDark !== oceanLight, 'Dark mode changes the swatches');
-  const [r, g, b] = oceanDark!.slice(1).match(/../g)!.map(part => parseInt(part, 16));
+  const blueDark = await hex();
+  assert(blueDark !== blueLight, 'Dark mode changes the swatches');
+  const [r, g, b] = blueDark!.slice(1).match(/../g)!.map(part => parseInt(part, 16));
   assert(await background() === `rgb(${r}, ${g}, ${b})`, 'The chip is painted with the hex it shows');
-  assert(await page.locator('.color-group:has(.swatch[data-role="success"])').isVisible(), 'Ocean shows its extra roles');
-  await until(() => page.evaluate(() => { const saved = JSON.parse(localStorage.getItem('md3-preview-appearance') || '{}'); return `${saved.theme} ${saved.mode}`; }), 'ocean dark', 'The choice is saved under the playground key');
+  assert(await page.locator('.color-group:has(.swatch[data-role="success"])').isVisible(), 'Blue shows its extra roles');
+  await until(() => page.evaluate(() => { const saved = JSON.parse(localStorage.getItem('md3-preview-appearance') || '{}'); return `${saved.theme} ${saved.mode}`; }), 'blue-baseline dark', 'The choice is saved under the playground key');
   await page.reload();
-  assert(await hex() === oceanDark, 'The saved theme and mode come back on reload');
+  assert(await hex() === blueDark, 'The saved theme and mode come back on reload');
   // The playground reads the same key.
-  await page.goto(`${base}/components/button/`);
-  assert(await page.locator('#preview-theme').inputValue() === 'ocean', 'The playground opens with the theme chosen on the Color page');
+  await page.goto(`${base}/components/button/playground/`);
+  // The playground takes the site's theme (the header), which is this saved choice.
+  assert(await page.evaluate(() => document.documentElement.dataset.siteTheme) === 'blue-baseline', 'The playground opens with the theme chosen on the Color page');
   await page.goto(`${base}/styles/color/`);
-  await page.getByLabel('Theme', { exact: true }).selectOption('baseline');
+  await page.locator('#content').getByLabel('Theme', { exact: true }).selectOption('baseline');
   assert(await page.locator('.color-group:has(.swatch[data-role="success"])').isVisible(), 'Baseline shows the status roles (mtrl#291)');
   await page.locator('label.choice:has(input[value="light"])').click();
   // Keyboard: the theme select, then the mode radios, are reachable by Tab.
-  await page.getByLabel('Theme', { exact: true }).focus();
+  await page.locator('#content').getByLabel('Theme', { exact: true }).focus();
   await page.keyboard.press('Tab');
   assert(await page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.name) === 'color-mode', 'Tab reaches the mode control');
   await page.keyboard.press('ArrowRight');
@@ -177,19 +184,19 @@ try {
   // no height, no card move), and a phone does not scroll sideways.
   console.log('Checking /styles/themes/');
   await page.goto(`${base}/styles/themes/`);
-  const themeCss = await (await fetch(`${base}/dist/material/themes/desert.css`)).text();
-  const declared = (css: string, role: string) => [...css.slice(0, css.indexOf('[data-theme-mode=dark]')).matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase();
-  const desertPrimary = declared(themeCss, 'primary')!;
+  const themeCss = await (await fetch(`${base}/dist/material/themes/orange-baseline.css`)).text();
+  const orangeLightRoles = checkedThemeRoles(themeCss, 'light', INHERITED_FIXED_ROLES);
+  const orangeDarkRoles = checkedThemeRoles(themeCss, 'dark', INHERITED_FIXED_ROLES);
+  const declared = (_css: string, role: string) => orangeLightRoles.get(role) ?? baseline.light.get(role);
+  const orangePrimary = declared(themeCss, 'primary')!;
   // mtrl's theme CSS is the light block, the dark block, then the contrast levels' blocks
   // (mtrl 0.10.6), which declare the same roles again: the scheme the card shows by default
   // is what comes before the first of those.
-  const standard = (css: string) => { const contrast = css.indexOf('[data-theme-contrast'); return contrast < 0 ? css : css.slice(0, contrast); };
-  const darkCss = standard(themeCss).slice(themeCss.indexOf('[data-theme-mode=dark]'));
-  const declaredDark = (role: string) => [...darkCss.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase();
-  const desertDarkPrimary = declaredDark('primary')!;
-  assert(desertDarkPrimary && desertDarkPrimary !== desertPrimary, 'desert has its own dark primary');
-  // The card is in the site's mode: desert's primary for that mode.
-  const shown = async () => (await page.evaluate(() => document.documentElement.dataset.themeMode)) === 'light' ? desertPrimary : desertDarkPrimary;
+  const declaredDark = (role: string) => orangeDarkRoles.get(role) ?? baseline.light.get(role);
+  const orangeDarkPrimary = declaredDark('primary')!;
+  assert(orangeDarkPrimary && orangeDarkPrimary !== orangePrimary, 'orange has its own dark primary');
+  // The card is in the site's mode: orange's primary for that mode.
+  const shown = async () => (await page.evaluate(() => document.documentElement.dataset.themeMode)) === 'light' ? orangePrimary : orangeDarkPrimary;
   // As a person does: open the select, wait for its menu, pick, and let the menu close.
   const themeSelect = page.locator('.theme-app__controls .mtrl-select').first();
   const variantSelect = page.locator('.theme-app__controls .mtrl-select').nth(1);
@@ -201,15 +208,15 @@ try {
     await item.click();
     await item.waitFor({ state: 'hidden' });
   };
-  await pickTheme('Desert');
+  await pickTheme('Orange');
   assert(await page.locator('.md3-scheme-card').count() === 1, 'One Scheme card');
   const lightPrimary = page.locator('.md3-scheme-card [data-role="primary"]');
-  await until(() => lightPrimary.getAttribute('data-hex'), await shown(), 'The card shows desert\'s primary, in the site\'s mode, from mtrl\'s CSS');
+  await until(() => lightPrimary.getAttribute('data-hex'), await shown(), 'The card shows orange\'s primary, in the site\'s mode, from mtrl\'s CSS');
   const [pr, pg, pb] = (await shown()).slice(1).match(/../g)!.map(part => parseInt(part, 16));
   assert(await lightPrimary.evaluate(element => getComputedStyle(element).backgroundColor) === `rgb(${pr}, ${pg}, ${pb})`, 'The tile is painted with the hex it names');
   assert(await page.locator('.md3-scheme-card').first().locator('[data-role]').count() === 33, 'A scheme card has MTB\'s 33 tiles');
-  assert(new URL(page.url()).searchParams.get('theme') === 'desert', 'The address carries ?theme=desert');
-  assert(await page.locator('.theme-app__note').textContent().then(text => text?.includes('#9a7a3e')), 'Desert\'s palettes name its seed');
+  assert(new URL(page.url()).searchParams.get('theme') === 'orange-baseline', 'The address carries ?theme=orange-baseline');
+  assert(await page.locator('.theme-app__note').textContent().then(text => text?.includes('#9c4400')), 'Orange\'s palettes name its seed');
   assert(await page.locator('.md3-palette').count() === 6 && await page.locator('.md3-palette__tone').count() === 6 * 18, 'Six palettes of 18 tones');
   // Scrim and shadow, both black, stay apart.
   const scrim = (await page.locator('.md3-scheme-card [data-role="scrim"]').boundingBox())!;
@@ -217,10 +224,13 @@ try {
   assert(shadow.x - (scrim.x + scrim.width) >= 4, 'A gap between scrim and shadow');
   // Share: the link opens the same theme, whatever this browser saved since.
   const shared = page.url();
-  await pickTheme('Ocean');
-  await until(() => page.locator('.theme-app__note').textContent().then(text => !!text?.startsWith('Original colours set by hand; variants generated from #')), true, 'A hand-made theme says its colours are set by hand, and where its variants come from');
+  await pickTheme('Blue');
+  await until(() => page.locator('.theme-app__note').textContent().then(text => !!text?.startsWith('Generated from seed #0061a4, Tonal Spot')), true, 'A color preset names the source seed used for its variants');
   // Ten switches: listeners and elements stay flat, and a switch paints within a frame.
-  const counts = () => page.evaluate(() => ({ listeners: (window as unknown as { __listeners: number }).__listeners, nodes: document.getElementsByTagName('*').length }));
+  // A theme picked here is the site's appearance (appearance.ts), so the header loads that
+  // theme's two sheets once (theme-sheets.ts): a bounded cache, at most one pair per theme,
+  // left out of the element count and checked on its own below (no sheet loaded twice).
+  const counts = () => page.evaluate(() => ({ listeners: (window as unknown as { __listeners: number }).__listeners, nodes: document.getElementsByTagName('*').length - document.querySelectorAll('link[data-theme-sheet]').length }));
   // mtrl takes a closed menu out of the page on a timer, after its closing animation, and
   // pickTheme only waits for the item to be hidden: each count waits for the select's menu
   // (38 elements) to have left, so both are of the same page and must be equal.
@@ -235,18 +245,20 @@ try {
   await menuGone();
   await quiet();
   const before = await counts();
-  const names = ['Desert', 'Summer', 'Ocean', 'Brownbeige', 'Forest', 'Baseline', 'Sageivory', 'Autumn', 'Tealcaramel', 'Ocean'];
+  const names = ['Orange', 'Pink', 'Blue', 'Teal', 'Green', 'Purple', 'Pink', 'Orange', 'Teal', 'Blue'];
   for (const name of names) { await pickTheme(name); await until(themeValue, name, `The select shows ${name}`); }
   await menuGone();
   await quiet();
   const after = await counts();
   console.log(`Ten theme switches: listeners ${before.listeners} → ${after.listeners}, elements ${before.nodes} → ${after.nodes}`);
   assert(after.listeners === before.listeners && after.nodes === before.nodes, `Ten theme switches add no listener and no element, and lose none: ${JSON.stringify(before)} → ${JSON.stringify(after)}`);
+  const sheetHrefs = await page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement>('link[data-theme-sheet]')].map(link => link.href));
+  assert(new Set(sheetHrefs).size === sheetHrefs.length, `Ten theme switches load each theme's sheets once: ${sheetHrefs.length} links, ${new Set(sheetHrefs).size} distinct`);
   const switchMs = await page.evaluate(async () => {
     const app = (window as unknown as { themeApp: { state: { set(key: string, value: unknown): void } } }).themeApp;
     // From the change to its colours computed and laid out: the work the next frame waits on.
     const work: number[] = [];
-    for (const name of ['desert', 'summer', 'sageivory', 'forest', 'tealcaramel', 'ocean']) {
+    for (const name of ['orange-baseline', 'pink-baseline', 'baseline', 'green-baseline', 'teal-baseline', 'blue-baseline']) {
       const start = performance.now();
       app.state.set('theme', name);
       // The repaint runs once the scheme is worked out: microtasks, no frame.
@@ -260,7 +272,7 @@ try {
   assert(switchMs.work < 16, `A theme switch's work fits in a frame: ${switchMs.work.toFixed(1)} ms`);
   console.log(`Theme switch: ${switchMs.work.toFixed(1)} ms of work (script, style, layout), worst of six`);
   await page.goto(shared);
-  await until(themeValue, 'Desert', 'The ?theme= link opens desert again');
+  await until(themeValue, 'Orange', 'The ?theme= link opens orange again');
   await until(() => lightPrimary.getAttribute('data-hex'), await shown(), 'with its colours');
   await lightPrimary.click();
   await until(() => page.locator('.mtrl-snackbar').first().textContent().then(text => text?.trim()), `Copied ${await shown()}`, 'mtrl\'s snackbar says the hex was copied');
@@ -281,14 +293,14 @@ try {
   // repainting the card in place.
   const appBackground = () => page.locator('.theme-app').evaluate(element => getComputedStyle(element).backgroundColor);
   const siteMode = () => page.evaluate(() => document.documentElement.dataset.themeMode);
-  const primaryFor = (mode: string | undefined) => (mode === 'light' ? desertPrimary : desertDarkPrimary);
+  const primaryFor = (mode: string | undefined) => (mode === 'light' ? orangePrimary : orangeDarkPrimary);
   const toggleSite = () => page.locator('#theme-toggle').click();
   const card = page.locator('.md3-scheme-card');
   const cardBefore = await card.elementHandle();
   await until(() => lightPrimary.getAttribute('data-hex'), primaryFor(await siteMode()), 'The card is in the site\'s mode');
   const startBackground = await appBackground();
   await toggleSite();
-  await until(() => lightPrimary.getAttribute('data-hex'), primaryFor(await siteMode()), 'Toggling the site\'s mode flips the card to desert\'s other primary from mtrl\'s CSS');
+  await until(() => lightPrimary.getAttribute('data-hex'), primaryFor(await siteMode()), 'Toggling the site\'s mode flips the card to orange\'s other primary from mtrl\'s CSS');
   await until(() => appBackground().then(value => value !== startBackground), true, 'and repaints the app');
   const [dr, dg, db] = primaryFor(await siteMode()).slice(1).match(/../g)!.map(part => parseInt(part, 16));
   assert(await lightPrimary.evaluate(element => getComputedStyle(element).backgroundColor) === `rgb(${dr}, ${dg}, ${db})`, 'and paints the tile with it');
@@ -309,7 +321,7 @@ try {
   assert(afterModes.listeners === beforeModes.listeners && afterModes.nodes <= beforeModes.nodes, `Ten site mode toggles add no listener and no element: ${JSON.stringify(beforeModes)} → ${JSON.stringify(afterModes)}`);
   await toggleSite();
   // Download: the file is named for the name typed (none yet: custom), and the CSS holds
-  // every THEME_ROLES token, light and dark, as mtrl's shipped desert.css has them; the
+  // every THEME_ROLES token, light and dark, as mtrl's shipped orange.css has them; the
   // JSON parses and carries the same name.
   const downloadAs = async (format: string) => {
     const download = page.waitForEvent('download');
@@ -328,13 +340,13 @@ try {
   const darkBlock = blockOf(cssFile.text, '[data-theme="custom"][data-theme-mode="dark"]');
   for (const role of THEME_ROLES) {
     const value = (block: string) => new RegExp(`--mtrl-sys-color-${role}: (#[0-9a-f]{6});`).exec(block)?.[1];
-    assert(value(lightBlock) === declared(themeCss, role), `Downloaded light ${role}: ${value(lightBlock)}, desert.css has ${declared(themeCss, role)}`);
-    assert(value(darkBlock) === declaredDark(role), `Downloaded dark ${role}: ${value(darkBlock)}, desert.css has ${declaredDark(role)}`);
+    assert(value(lightBlock) === declared(themeCss, role), `Downloaded light ${role}: ${value(lightBlock)}, orange.css has ${declared(themeCss, role)}`);
+    assert(value(darkBlock) === declaredDark(role), `Downloaded dark ${role}: ${value(darkBlock)}, orange.css has ${declaredDark(role)}`);
   }
   const json = await downloadAs('JSON');
   const tokens = JSON.parse(json.text);
-  assert(json.name === 'mtrl-theme-custom.json' && tokens.name === 'custom' && tokens.seed === '#9a7a3e' && tokens.variant === 'tonal-spot' && tokens.light.primary.$value === desertPrimary && Object.keys(tokens.dark).length === THEME_ROLES.length, 'The JSON is named like the file, and has the seed, the variant and every role');
-  console.log(`Download: ${cssFile.name} and ${json.name}, ${THEME_ROLES.length} roles light and dark, equal to desert.css`);
+  assert(json.name === 'mtrl-theme-custom.json' && tokens.name === 'custom' && tokens.seed === '#9c4400' && tokens.variant === 'tonal-spot' && tokens.light.primary.$value === orangePrimary && Object.keys(tokens.dark).length === THEME_ROLES.length, 'The JSON is named like the file, and has the seed, the variant and every role');
+  console.log(`Download: ${cssFile.name} and ${json.name}, ${THEME_ROLES.length} roles light and dark, equal to orange.css`);
   // The Theme name field: the typed name names the file and its selector; a built-in
   // theme's name is refused, says so in the field, and the download stays custom. The
   // refusal brings no height with it: the helper's row is held open from the start
@@ -352,7 +364,7 @@ try {
     await nameInput.fill('my theme');
     const height = await nameFieldHeight();
     const top = await schemeCardTop();
-    await nameInput.fill('desert');
+    await nameInput.fill('orange-baseline');
     await until(() => nameField.locator('.mtrl-text-field__helper').textContent().then(text => text?.trim()), 'Built-in name: taken', `A built-in theme's name is refused at ${where}, and the field says so`);
     assert(Math.abs(await nameFieldHeight() - height) < 0.5, `The field keeps its height when the refusal appears at ${where}: ${height} → ${await nameFieldHeight()} px`);
     assert(Math.abs(await schemeCardTop() - top) < 0.5, `The Scheme card does not move when the refusal appears at ${where}: ${top} → ${await schemeCardTop()} px`);
@@ -371,11 +383,8 @@ try {
 
   // The axes: the theme select lists themes (seeds), not mtrl's variant themes; the
   // variant and contrast regenerate the scheme from the theme's seed.
-  const roleHex = (css: string, role: string, mode: string) => {
-    const at = css.indexOf('[data-theme-mode=dark]');
-    const part = mode === 'light' ? css.slice(0, at) : standard(css).slice(at);
-    return [...part.matchAll(new RegExp(`--mtrl-sys-color-${role}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase();
-  };
+  const roleHex = (css: string, role: string, mode: string, inherited: readonly string[] = []) =>
+    checkedThemeRoles(css, mode, inherited).get(role) ?? baseline.light.get(role);
   const tiles = () => page.locator('.md3-scheme-card [data-role]').evaluateAll(elements => Object.fromEntries(elements.map(element => [(element as HTMLElement).dataset.role!, (element as HTMLElement).dataset.hex!])));
   const pickVariant = async (label: string) => {
     const item = page.locator('.mtrl-menu').getByText(label, { exact: true });
@@ -391,9 +400,10 @@ try {
   await page.keyboard.press('Escape');
   await page.locator('.mtrl-menu--visible').waitFor({ state: 'detached' });
   const VARIANT_THEMES: [string, string][] = [['neutral', 'Neutral'], ['vibrant', 'Vibrant'], ['expressive', 'Expressive'], ['fidelity', 'Fidelity'], ['content', 'Content'], ['monochrome', 'Monochrome'], ['rainbow', 'Rainbow'], ['fruit-salad', 'Fruit Salad']];
-  assert(listed.includes('Desert') && listed.includes('Ocean') && !VARIANT_THEMES.some(([, label]) => listed.includes(label)), `The theme select lists themes, not variants: ${listed.join(', ')}`);
+  // Every header color, in order (More colors included, the owner, 2026-12-03), and no style.
+  assert(listed.join() === THEME_COLORS.map(c => c.label).join() && !VARIANT_THEMES.some(([, label]) => listed.includes(label)), `The theme select lists themes, not variants: ${listed.join(', ')}`);
   // Baseline × each variant is mtrl's shipped variant theme, every role.
-  await pickTheme('Baseline');
+  await pickTheme('Purple');
   const mode = (await siteMode()) === 'light' ? 'light' : 'dark';
   for (const [name, label] of VARIANT_THEMES) {
     await pickVariant(label);
@@ -403,11 +413,11 @@ try {
     for (const role of THEME_ROLES) if (shown[role] !== undefined) assert(shown[role] === roleHex(shipped, role, mode), `Baseline × ${label}: ${role} ${shown[role]}, mtrl's ${name}.css has ${roleHex(shipped, role, mode)}`);
   }
   await pickVariant('Tonal Spot');
-  // Desert × High: every text pair at 7:1 or more.
-  await pickTheme('Desert');
+  // Orange × High: every text pair at 7:1 or more.
+  await pickTheme('Orange');
   // Original is a hand-made theme's own colours. The select's menu is appended inside
   // the select, so the descendant rule can hide it for a seeded theme.
-  await until(() => variantSelect.evaluate(element => element.hasAttribute('data-seeded')), true, 'Desert marks the variant select as seeded');
+  await until(() => variantSelect.evaluate(element => element.hasAttribute('data-seeded')), true, 'Orange marks the variant select as seeded');
   await variantSelect.click();
   await page.locator('.mtrl-menu--visible').waitFor();
   const originalDisplay = await variantSelect.locator('.mtrl-menu__item[data-id="original"]').evaluateAll(elements => elements.map(element => getComputedStyle(element).display));
@@ -415,8 +425,8 @@ try {
   await page.keyboard.press('Escape');
   await page.locator('.mtrl-menu--visible').waitFor({ state: 'detached' });
   await setContrast('High');
-  const desertHigh = themeColors({ source: '#9a7a3e', variant: 'tonal-spot', contrast: 1, core: { secondary: '#4a87c4' } }).roles[mode];
-  await until(() => tiles().then(shown => shown.primary), desertHigh.primary, 'High contrast regenerates desert');
+  const orangeHigh = themeColors({ source: '#9c4400', variant: 'tonal-spot', contrast: 1, core: {} }).roles[mode];
+  await until(() => tiles().then(shown => shown.primary), orangeHigh.primary, 'High contrast regenerates orange');
   const TEXT_PAIRS = [
     ...['primary', 'secondary', 'tertiary', 'error'].flatMap(group => [[`on-${group}`, group], [`on-${group}-container`, `${group}-container`]]),
     ...['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest'].map(surface => ['on-surface', surface]),
@@ -424,38 +434,40 @@ try {
   ];
   const shownHigh = await tiles();
   const weak = TEXT_PAIRS.map(([ink, fill]) => [ink, fill, contrastRatio(shownHigh[ink!]!, shownHigh[fill!]!)!] as const).filter(([, , ratio]) => ratio < 7);
-  assert(!weak.length, `Desert × High: text pairs under 7:1: ${weak.map(([ink, fill, ratio]) => `${ink} on ${fill} ${ratio.toFixed(2)}`).join(', ')}`);
-  console.log(`Desert × High: ${TEXT_PAIRS.length} text pairs, all at 7:1 or more (lowest ${Math.min(...TEXT_PAIRS.map(([ink, fill]) => contrastRatio(shownHigh[ink!]!, shownHigh[fill!]!)!)).toFixed(2)}:1)`);
+  assert(!weak.length, `Orange × High: text pairs under 7:1: ${weak.map(([ink, fill, ratio]) => `${ink} on ${fill} ${ratio.toFixed(2)}`).join(', ')}`);
+  console.log(`Orange × High: ${TEXT_PAIRS.length} text pairs, all at 7:1 or more (lowest ${Math.min(...TEXT_PAIRS.map(([ink, fill]) => contrastRatio(shownHigh[ink!]!, shownHigh[fill!]!)!)).toFixed(2)}:1)`);
   // The address round-trips the three axes.
   await pickVariant('Vibrant');
-  await until(() => page.evaluate(() => location.search), '?theme=desert&variant=vibrant&contrast=high', 'The address carries theme, variant and contrast');
+  await until(() => page.evaluate(() => location.search), '?theme=orange-baseline&variant=vibrant&contrast=high', 'The address carries theme, variant and contrast');
   await page.reload();
-  const desertVibrantHigh = themeColors({ source: '#9a7a3e', variant: 'vibrant' as VariantName, contrast: 1, core: { secondary: '#4a87c4' } }).roles[mode];
-  await until(() => tiles().then(shown => shown.primary), desertVibrantHigh.primary, 'The link reopens desert × Vibrant × High');
+  const orangeVibrantHigh = themeColors({ source: '#9c4400', variant: 'vibrant' as VariantName, contrast: 1, core: {} }).roles[mode];
+  await until(() => tiles().then(shown => shown.primary), orangeVibrantHigh.primary, 'The link reopens orange × Vibrant × High');
   assert(await variantSelect.locator('input').inputValue() === 'Vibrant' && await page.locator('.theme-app__controls [aria-label="High contrast"]').getAttribute('aria-pressed') !== 'false', 'with the controls set');
   const roundTrip = await tiles();
-  for (const role of THEME_ROLES) if (roundTrip[role] !== undefined) assert(roundTrip[role] === desertVibrantHigh[role], `desert × Vibrant × High ${role}: ${roundTrip[role]}, the engine gives ${desertVibrantHigh[role]}`);
+  for (const role of THEME_ROLES) if (roundTrip[role] !== undefined) assert(roundTrip[role] === orangeVibrantHigh[role], `orange × Vibrant × High ${role}: ${roundTrip[role]}, the engine gives ${orangeVibrantHigh[role]}`);
   await pickVariant('Tonal Spot');
   await setContrast('Standard');
-  // A hand-made theme: Original is mtrl's ocean.css; Vibrant is generated from its light primary.
-  const oceanCss = await (await fetch(`${base}/dist/material/themes/ocean.css`)).text();
-  await pickTheme('Ocean');
-  await until(() => variantSelect.locator('input').inputValue(), 'Original', 'Ocean opens on Original');
+  await until(() => page.locator('html').getAttribute('data-theme-contrast'), 'standard', 'Standard contrast updates the shared appearance before changing source');
+  // Blue's baseline sheet and a variant generated from its documented source seed.
+  const blueCss = await (await fetch(`${base}/dist/material/themes/blue-baseline.css`)).text();
+  for (const mode of ['light', 'dark']) checkedThemeRoles(blueCss, mode, INHERITED_FIXED_ROLES);
+  await pickTheme('Blue');
+  await until(() => variantSelect.locator('input').inputValue(), 'Tonal Spot', 'Blue opens on its baseline style');
   const original = await tiles();
-  // Every role ocean.css declares; the rest it inherits from mtrl's baseline, as the page does.
-  const declaredRoles = THEME_ROLES.filter(role => original[role] !== undefined && roleHex(oceanCss, role, mode) !== undefined);
-  assert(declaredRoles.length >= 25, `ocean.css declares its own roles: ${declaredRoles.length}`);
-  for (const role of declaredRoles) assert(original[role] === roleHex(oceanCss, role, mode), `Ocean Original ${role}: ${original[role]}, ocean.css has ${roleHex(oceanCss, role, mode)}`);
-  const oceanSeed = roleHex(oceanCss, 'primary', 'light')!;
-  assert((await variantSelect.textContent())?.includes(`variants generated from ${oceanSeed}`), 'The variant select says where the variants come from');
+  // Every role blue.css declares; the rest it inherits from mtrl's baseline, as the page does.
+  const declaredRoles = THEME_ROLES.filter(role => original[role] !== undefined && roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES) !== undefined);
+  assert(declaredRoles.length >= 25, `blue.css declares its own roles: ${declaredRoles.length}`);
+  for (const role of declaredRoles) assert(original[role] === roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES), `Blue Baseline ${role}: ${original[role]}, blue.css has ${roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES)}`);
+  const blueSeed = '#0061a4';
+  assert((await variantSelect.textContent())?.includes(`Seed ${blueSeed}`), 'The variant select says where the variants come from');
   await pickVariant('Vibrant');
-  const oceanVibrant = themeColors({ source: oceanSeed, variant: 'vibrant' as VariantName, contrast: 0 }).roles[mode];
-  await until(() => tiles().then(shown => shown.primary), oceanVibrant.primary, 'Ocean × Vibrant is generated from ocean\'s light primary');
+  const blueVibrant = themeColors({ source: blueSeed, variant: 'vibrant' as VariantName, contrast: 0 }).roles[mode];
+  await until(() => tiles().then(shown => shown.primary), blueVibrant.primary, 'Blue × Vibrant is generated from blue\'s source seed');
   const generated = await tiles();
-  for (const role of THEME_ROLES) if (generated[role] !== undefined) assert(generated[role] === oceanVibrant[role], `Ocean × Vibrant ${role}: ${generated[role]}, the engine gives ${oceanVibrant[role]} from ${oceanSeed}`);
-  await pickVariant('Original');
-  await pickTheme('Desert');
-  console.log(`Axes: 8 variant themes off the theme list; baseline × each equals mtrl's CSS; ocean Original equals ocean.css, ocean × Vibrant generated from ${oceanSeed}; ?theme=desert&variant=vibrant&contrast=high round-trips`);
+  for (const role of THEME_ROLES) if (generated[role] !== undefined) assert(generated[role] === blueVibrant[role], `Blue × Vibrant ${role}: ${generated[role]}, the engine gives ${blueVibrant[role]} from ${blueSeed}`);
+  await pickVariant('Tonal Spot');
+  await pickTheme('Orange');
+  console.log(`Axes: 8 variant themes off the theme list; baseline × each equals mtrl's CSS; blue Baseline equals the generated sheet, blue × Vibrant generated from ${blueSeed}; ?theme=orange-baseline&variant=vibrant&contrast=high round-trips`);
 
   // A theme from an image: the fixture's seed, found here by the same engine from its
   // own pixels, is the one the app shows, with the engine's primary; ?seed= reproduces it.
@@ -511,7 +523,7 @@ try {
   await page.evaluate(() => (window as unknown as { themeApp: { destroy(): void } }).themeApp.destroy());
   assert(await page.locator('#theme-app').evaluate(element => element.childElementCount) === 0, 'destroy empties the app');
   await page.goto(`${base}/styles/color/`);
-  await page.getByLabel('Theme', { exact: true }).selectOption('baseline');
+  await page.locator('#content').getByLabel('Theme', { exact: true }).selectOption('baseline');
 
   // Every page, 375 px wide, dark and light: no horizontal scroll, one swatch column.
   await page.setViewportSize({ width: 375, height: 800 });
@@ -538,6 +550,118 @@ try {
       await page.screenshot({ animations: 'disabled', path: `${output}/styles-${path.split('/').filter(Boolean).join('-')}-375-${mode}.png`, fullPage: false });
     }
   }
+
+  const stylesPreview = page.locator('#styles-preview');
+  const previewToggle = stylesPreview.getByRole('button', { name: 'Preview', exact: true });
+  const comparePreview = stylesPreview.getByRole('checkbox', { name: 'Compare', exact: true });
+  const frames = stylesPreview.locator('.styles-preview__frames');
+  const mainFrame = stylesPreview.locator('[data-frame="theme"] iframe');
+  const baseFrame = stylesPreview.locator('[data-frame="base"] iframe');
+  const assertPreviewLayout = async (docked: boolean) => {
+    await until(() => stylesPreview.evaluate(node => node.classList.contains('styles-preview--docked')), docked, 'Preview docked state');
+    const layout = await stylesPreview.evaluate(node => {
+      const styles = getComputedStyle(node);
+      const pageBounds = node.parentElement!.querySelector('.styles-page')!.getBoundingClientRect();
+      const bounds = node.getBoundingClientRect();
+      return {
+        position: styles.position,
+        top: styles.top,
+        bottom: styles.bottom,
+        besidePage: bounds.left >= pageBounds.right - 1,
+        width: bounds.width,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    assert(layout.position === 'sticky' && layout.overflow <= 0, `Preview geometry: ${JSON.stringify(layout)}`);
+    assert(docked ? layout.bottom === '0px' && !layout.besidePage : layout.top !== 'auto' && layout.besidePage,
+      `Preview is in the wrong pane: ${JSON.stringify(layout)}`);
+  };
+  const assertSampleFits = async (frame: typeof mainFrame, label: string) => {
+    const title = frame.contentFrame().getByText('Weekend trips', { exact: true });
+    await title.waitFor({ state: 'visible' });
+    const geometry = await title.evaluate(async titleNode => {
+      await document.fonts.ready;
+      const node = titleNode.closest('#screen')!;
+      const bounds = (selector: string) => node.querySelector(selector)!.getBoundingClientRect();
+      const body = bounds('.screen__body');
+      const fab = bounds('.mtrl-fab');
+      const text = document.createRange();
+      text.selectNodeContents(node.querySelector('.mtrl-card__content')!);
+      const cardLines = Array.from(text.getClientRects());
+      return {
+        title: titleNode.textContent,
+        titleFits: titleNode.scrollWidth <= titleNode.clientWidth && titleNode.getBoundingClientRect().right <= bounds('[aria-label="Favorites"]').left + 1,
+        sampleFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        chipsFit: bounds('.mtrl-chips').top >= bounds('.mtrl-top-app-bar').bottom && bounds('.mtrl-chips').bottom <= body.bottom,
+        cardFits: cardLines.length > 0 && cardLines.every(line => line.left >= body.left && line.right <= body.right && line.bottom <= body.bottom),
+        fabFits: fab.top >= body.bottom && fab.right <= innerWidth && fab.bottom <= innerHeight,
+      };
+    });
+    assert(geometry.title === 'Weekend trips' && geometry.titleFits && geometry.sampleFits && geometry.chipsFit
+      && geometry.cardFits && geometry.fabFits, `${label}: sample geometry ${JSON.stringify(geometry)}`);
+  };
+  await page.setViewportSize({ width: 600, height: 900 });
+  // The published /styles/ is the index. The docked preview stayed on the workbench.
+  await page.goto(`${base}/styles/workbench/`);
+  await previewToggle.click();
+  await comparePreview.check();
+  await stylesPreview.getByRole('radio', { name: 'Base', exact: true }).check();
+  await page.setViewportSize({ width: 839, height: 900 });
+  await previewToggle.focus();
+  await assertPreviewLayout(true);
+  assert(!await mainFrame.isVisible(), 'The dock shows one comparison sample');
+  await assertSampleFits(baseFrame, '839px dock');
+  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-839.png` });
+
+  await page.setViewportSize({ width: 840, height: 900 });
+  await assertPreviewLayout(false);
+  assert(!await previewToggle.isVisible(), 'The side pane leaves the dock toggle hidden');
+  await page.waitForFunction(() => document.activeElement === document.getElementById('styles-compare'));
+  assert(await comparePreview.isChecked() && await frames.getAttribute('data-show') === 'base', 'The side pane retains the comparison');
+  assert(await stylesPreview.getByRole('radiogroup', { name: 'Show' }).isVisible(), 'A narrow side preview keeps the comparison switch');
+  assert(!await mainFrame.isVisible(), 'The expanded side pane shows one comparison sample');
+  await assertSampleFits(baseFrame, '840px side preview');
+  const cardLefts = await page.locator('.styles-cards:not(.styles-cards--coming) > .styles-card')
+    .evaluateAll(cards => cards.map(card => card.getBoundingClientRect().left));
+  assert(cardLefts.length > 1 && new Set(cardLefts).size === 1, 'Foundation cards stack beside the preview at 840px');
+  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-840.png` });
+
+  await page.setViewportSize({ width: 839, height: 900 });
+  await assertPreviewLayout(true);
+  assert(await previewToggle.getAttribute('aria-expanded') === 'true', 'The preview returns to the dock open');
+  assert(await comparePreview.evaluate(node => document.activeElement === node), 'The visible Compare control keeps focus');
+  assert(await frames.getAttribute('data-show') === 'base', 'The dock retains the comparison');
+
+  await page.setViewportSize({ width: 1599, height: 900 });
+  await assertPreviewLayout(false);
+  const baseChoice = stylesPreview.getByRole('radio', { name: 'Base', exact: true });
+  await baseChoice.focus();
+  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-1599-compare.png` });
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.waitForFunction(() => document.activeElement === document.getElementById('styles-compare'));
+  await baseChoice.waitFor({ state: 'hidden' });
+  await assertSampleFits(mainFrame, '1600px selected theme');
+  await assertSampleFits(baseFrame, '1600px base theme');
+  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-1600-compare.png` });
+
+  await mainFrame.contentFrame().getByRole('button', { name: 'Open navigation', exact: true }).focus();
+  assert(await mainFrame.evaluate(node => document.activeElement === node), 'Focus is inside the theme sample before shrinking');
+  await page.setViewportSize({ width: 1599, height: 900 });
+  await baseChoice.waitFor();
+  await page.waitForFunction(() => document.activeElement?.matches('input[name="styles-show"][value="base"]'));
+  assert(await frames.getAttribute('data-show') === 'base' && !await mainFrame.isVisible(), 'The narrower pane restores the selected frame');
+
+  await page.setViewportSize({ width: 840, height: 900 });
+  await page.goto(`${base}/styles/shape/`);
+  await assertPreviewLayout(true);
+  assert(!await mainFrame.isVisible(), 'Shape starts with its preview closed');
+  await previewToggle.click();
+  await assertPreviewLayout(false);
+  assert(await mainFrame.isVisible() && await previewToggle.isVisible(), 'Shape keeps its toggle next to the expanded preview');
+  await page.setViewportSize({ width: 839, height: 900 });
+  await assertPreviewLayout(true);
+  assert(await mainFrame.isVisible() && await previewToggle.getAttribute('aria-expanded') === 'true', 'Shape docks without closing');
+
   assert(!errors.length, `Browser errors:\n${errors.join('\n')}`);
   console.log('Styles pages: Themes app (mtrl select, cards from mtrl CSS, ?theme= link, snackbar copy, palettes, one Scheme card that follows the site mode in place, flat listeners over 10 switches and 10 site mode toggles, a switch within a frame, the Theme name field (its reserved row: no jump through a refusal at 1440, 390 and 375 px), destroy, 390 px), theme and mode swap, shared appearance key, sample text, copy, shape step edits in the gallery and preview, shape library and morph, export CSS, share link, preview dialog, 375 px in both site themes.');
 } finally {

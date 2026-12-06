@@ -1,15 +1,16 @@
 ---
 created: 2026-09-30
-updated: 2026-10-02
+updated: 2026-11-30
 status: published
+lead: Imports, rendering and events in React.
+description: Material Design 3 Expressive components for React 18 and 19: props, events, forms, refs, children and Next.js server rendering, from the material library.
 ---
 
 # React
 
 `material/react` has a React component for every element: `Switch` renders `<m-switch>`, `Tabs`
 renders `<m-tabs>`. The element does the work, so everything in the [Web Components
-guide](../web-components/) holds here: the forms, the styling, the top layer. [Getting
-started](../getting-started/) covers the install and the base stylesheet; this page covers what
+guide](web-components.md) holds here: the forms, the styling, the top layer. [Installation](installation.md) covers the install and the base stylesheet; this page covers what
 the React components add.
 
 ## Components and props
@@ -186,7 +187,7 @@ export const Wifi = () => (
 ```
 
 It is types only, so nothing reaches the bundle; the element still needs `defineAll()` or its
-`define` function, as in [Web Components](../web-components/). On a bare tag, listen with the
+`define` function, as in [Web Components](web-components.md). On a bare tag, listen with the
 lowercase `onchange`: React 19 hands `onChange` its own synthetic event, without `detail`, and
 React 18 sets no event props on custom elements at all. The components (`<Switch onChange>`)
 have none of these differences.
@@ -209,7 +210,8 @@ wait for hydration. The element is registered in the browser on first mount, nev
 
 Until then, the server's `<m-switch>` has no shadow root. Import the pre-upgrade stylesheet
 once, in the root layout, so each element has its final box from the first paint and nothing
-shifts when it upgrades:
+shifts when it upgrades. To send the shadow roots themselves, import `material/ssr/react` there
+too ([Server rendering](server-rendering.md#the-shadow-root-from-the-server)):
 
 ```tsx
 import type { ReactNode } from 'react';
@@ -229,5 +231,5 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 Each component is its own module: importing `Switch` brings the switch element and its CSS, and
 nothing else. A component costs about 1 KB gzip more than its web component, and each component
-page shows its size. For the smallest bundles, the [Vanilla](../vanilla/) factories skip the
+page shows its size. For the smallest bundles, the [factories](vanilla.md) skip the
 element layer altogether.

@@ -2,13 +2,15 @@
 created: 2026-09-30
 updated: 2026-09-30
 status: published
+lead: Imports, rendering and events in Vue.
+description: Material Design 3 Expressive components for Vue 3.3 or later: props, events, v-model, slots, template refs and Nuxt server rendering, from the material library.
 ---
 
 # Vue
 
 `material/vue` has a Vue 3 component for every `material` web component, for Vue 3.3 or later and Nuxt.
 Each one renders its `<m-*>` element, so it looks and behaves exactly as the element does. This
-page covers only what is particular to Vue; [Getting started](../getting-started/) has the
+page covers only what is particular to Vue; [Installation](installation.md) has the
 install and the base stylesheet, and each component page has its options and events.
 
 ## Components
@@ -154,7 +156,7 @@ const open = ref(false);
 
 The default slot becomes the element's children: a button's label, a dialog's or a card's
 content. A component's named regions, such as a dialog's `headline` and `actions`, a card's
-`header-action` or a top app bar's `leading` and `trailing`, are Vue named slots: fill them with
+`header-action` or an app bar's `leading` and `trailing`, are Vue named slots: fill them with
 `<template #actions>`, as the dialog above does. A region that also has a text prop, such as
 `headline` or `subhead`, takes either: the prop for plain text, the slot for markup.
 
@@ -233,5 +235,5 @@ the script arrives. Load it globally, in `app.vue` or in `nuxt.config`'s `css`:
 import 'material/elements/preupgrade.css';
 ```
 
-[Server rendering](../server-rendering/) explains what the server sends and how the upgrade
+[Server rendering](server-rendering.md) explains what the server sends and how the upgrade
 happens, for every framework.

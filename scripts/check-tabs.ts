@@ -1,4 +1,4 @@
-// Every component with scenarios: for each scenario (including default), every framework tab
+// Every component and add-on with scenarios: for each scenario (including default), every offered framework tab
 // (vanilla, html/web-components, react, vue, svelte, solid) is generated, bundled, mounted in
 // a headless page, and checked against the preview frame's mtrl-* root classes and visible text.
 // CHECK_TABS unset runs every such component. A comma list runs those slugs.
@@ -13,10 +13,14 @@ import { compile } from 'svelte/compiler';
 import { parse, compileScript, compileTemplate } from 'vue/compiler-sfc';
 import { chromium } from 'playwright';
 import { handleRequest } from '../server';
-import { componentSlugs, components, componentCode, initialComponentState, normalizeComponentState, elementConfig } from '../src/shared/components';
+import { components, componentCode, initialComponentState, normalizeComponentState, elementConfig } from '../src/shared/components';
+import { componentPlaygroundHref } from '../src/shared/addons';
 import { frameworkCode } from '../src/shared/frameworks';
 import { elementMeta } from '../src/server/elements-meta';
+import { checkStepperWorkflow } from './stepper-driver';
+import { eligibleTabComponents } from './check-tabs-eligible';
 import { checkTabsRecycle, checkTabsSlugs } from './check-tabs-options';
+import { assertComponentRoot, isRootClass } from './check-tabs-roots';
 
 const root = resolve(import.meta.dir, '..');
 const scratch = resolve(root, 'node_modules/.scratch-check-tabs');
@@ -54,7 +58,7 @@ const vueSfc: BunPlugin = {
       const id = 'tab';
       const script = compileScript(descriptor, { id, genDefaultAs: '__sfc__' });
       const template = compileTemplate({ id, filename: path, source: descriptor.template!.content, compilerOptions: { bindingMetadata: script.bindings } });
-      return { contents: `${script.content}\n${template.code}\n__sfc__.render = render;\nexport default __sfc__;\n`, loader: 'js' };
+      return { contents: `${script.content}\n${template.code}\n__sfc__.render = render;\nexport default __sfc__;\n`, loader: 'ts' };
     });
   },
 };
@@ -117,55 +121,6 @@ const fileName = (tab: Tab): string => ({
   solid: 'solid.tsx',
 })[tab];
 
-const ROOT_NAMES = new Set([
-  'badge',
-  'bottom-app-bar',
-  'bottom-sheet',
-  'button',
-  'button-group',
-  'card',
-  'carousel',
-  'checkbox',
-  'chip',
-  'chips',
-  'datepicker',
-  'dialog',
-  'divider',
-  'drawer',
-  'extended-fab',
-  'fab',
-  'fab-menu',
-  'icon-button',
-  'list',
-  'loading-indicator',
-  'menu',
-  'navigation-bar',
-  'navigation-rail',
-  'progress',
-  'radio',
-  'radios',
-  'search',
-  'select',
-  'side-sheet',
-  'slider',
-  'snackbar',
-  'split-button',
-  'switch',
-  'tab',
-  'tabs',
-  'text-field',
-  'timepicker',
-  'toolbar',
-  'tooltip',
-  'top-app-bar',
-]);
-
-function isRootClass(className: string): boolean {
-  if (!className.startsWith('mtrl-')) return false;
-  if (className.includes('--') || className.includes('__')) return false;
-  const name = className.slice(5);
-  return ROOT_NAMES.has(name);
-}
 
 function getStatedGaps(code: string): string[] {
   const match = /Not yet exposed by the element:\s*([^\n]+)/.exec(code);
@@ -478,7 +433,7 @@ const popupShownAfterClick = (opener: import('playwright').Locator): Promise<boo
   })).catch(() => false);
 
 // --- Generate and bundle every tab ---
-const eligibleSlugs = componentSlugs.filter(slug => components[slug].scenarios && components[slug].scenarios.length > 0);
+const eligibleSlugs = eligibleTabComponents();
 const selected = checkTabsSlugs(process.env.CHECK_TABS, eligibleSlugs);
 if (!selected.ok) {
   console.error(selected.error);
@@ -505,7 +460,7 @@ const secondsSinceStart = () => ((performance.now() - startedAt) / 1000).toFixed
 
 for (const slug of targetSlugs) {
   const meta = elementMeta(slug);
-  if (!meta) continue;
+  const tabs: Tab[] = meta ? TABS : ['vanilla'];
   const scenarios = [null, ...components[slug].scenarios];
   for (const scenario of scenarios) {
     const scenarioId = scenario?.id ?? 'default';
@@ -513,8 +468,8 @@ for (const slug of targetSlugs) {
     const config = elementConfig(slug, state);
     const context = { theme: String(state.theme), mode: String(state.mode) };
 
-    for (const tab of TABS) {
-      const code = tab === 'vanilla' ? componentCode(slug, state) : frameworkCode(tab, meta, config, context);
+    for (const tab of tabs) {
+      const code = meta && tab !== 'vanilla' ? frameworkCode(tab, meta, config, context) : componentCode(slug, state);
       let scriptCode = code;
       let markup = '';
       if (tab === 'html') {
@@ -642,6 +597,7 @@ let componentIndex = 0;
 try {
   for (const slug of targetSlugs) {
     componentIndex++;
+    const tabs: Tab[] = elementMeta(slug) ? TABS : ['vanilla'];
     const scenarios = [null, ...components[slug].scenarios];
     let componentScenarios = 0;
     let componentMounts = 0;
@@ -652,7 +608,7 @@ try {
 
       // 1. Load the preview frame for this scenario
       const scenarioParam = scenario ? `?scenario=${scenario.id}` : '';
-      await previewPage.goto(`${siteServer.url}components/${slug}/${scenarioParam}`);
+      await previewPage.goto(new URL(`${componentPlaygroundHref(slug)}${scenarioParam}`, siteServer.url).href);
       await previewPage.frameLocator('#preview').locator('#stage > *').first().waitFor();
 
       const previewFrame = previewPage.frames().find(f => f !== previewPage.mainFrame() && f.url().includes('preview')) ?? previewPage.frames()[1]!;
@@ -669,7 +625,7 @@ try {
       const previewMenuOnLoad = await settledMenuState(previewFrame);
 
       // 2. Mount each tab and compare
-      for (const tab of TABS) {
+      for (const tab of tabs) {
         const key = `${slug}/${scenarioId}/${tab}`;
         const tabInfo = tabBundles[key];
         totalMounts++;
@@ -776,6 +732,7 @@ try {
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
+          const all = new Set<string>();
           const hiddenByOpacity = (start: Element) => {
             let element: Element | null = start;
             while (element) {
@@ -793,19 +750,27 @@ try {
           };
           const visit = (node: Element) => {
             if (selectors.some(selector => node.matches(selector))) return;
-            if (!hiddenByOpacity(node)) for (const cls of node.classList) if (cls.startsWith('mtrl-')) found.add(cls);
+            const visible = !hiddenByOpacity(node);
+            for (const cls of node.classList) if (cls.startsWith('mtrl-')) {
+              all.add(cls);
+              if (visible) found.add(cls);
+            }
             if (node.shadowRoot) [...node.shadowRoot.children].forEach(visit);
             [...node.children].forEach(visit);
           };
           visit(document.body);
-          return [...found];
+          return { visible: [...found], all: [...all] };
         }, previewOnly);
-        const previewRoots = previewClasses.filter(isRootClass);
+        // material mounts a snackbar when it is shown: a closed one has no root to find.
+        const mountsOnShow = slug === 'snackbar' && (scenario?.options as { visible?: boolean } | undefined)?.visible !== true;
+        if (!mountsOnShow) assertComponentRoot(slug, previewClasses.all, `${slug} ${scenarioId} preview`);
+        const previewRoots = previewClasses.visible.filter(isRootClass);
         const previewText = await previewFrame.evaluate(collectVisibleText, previewOnly);
 
         // Collect root classes from mounted tab
         const tabClasses = await page.evaluate(() => {
           const found = new Set<string>();
+          const all = new Set<string>();
           const hiddenByOpacity = (start: Element) => {
             let element: Element | null = start;
             while (element) {
@@ -822,14 +787,19 @@ try {
             return false;
           };
           const visit = (node: Element) => {
-            if (!hiddenByOpacity(node)) for (const cls of node.classList) if (cls.startsWith('mtrl-')) found.add(cls);
+            const visible = !hiddenByOpacity(node);
+            for (const cls of node.classList) if (cls.startsWith('mtrl-')) {
+              all.add(cls);
+              if (visible) found.add(cls);
+            }
             if (node.shadowRoot) [...node.shadowRoot.children].forEach(visit);
             [...node.children].forEach(visit);
           };
           visit(document.body);
-          return [...found];
+          return { visible: [...found], all: [...all] };
         });
-        const tabRoots = tabClasses.filter(isRootClass);
+        if (!mountsOnShow) assertComponentRoot(slug, tabClasses.all, `${slug} ${scenarioId} ${tab}`);
+        const tabRoots = tabClasses.visible.filter(isRootClass);
         const tabText = await page.evaluate(collectVisibleText, [] as string[]);
 
         let missing = previewRoots.filter(c => !tabRoots.includes(c));
@@ -853,6 +823,11 @@ try {
         if (statedText.length > 0) missingText = multisetDifference(missingText, statedText);
         if (missingText.length > 0 || extraText.length > 0) {
           differences.push(`${slug} ${scenarioId} ${tab}: text preview-only ${JSON.stringify(missingText)}, tab-only ${JSON.stringify(extraText)}`);
+        }
+        if (slug === 'stepper') {
+          try { await checkStepperWorkflow(page, (scenario?.options.workflow ?? initialComponentState(slug).workflow) === 'account'); }
+          catch (error) { throw new Error(`stepper/${scenarioId}/${tab}: workflow failed`, { cause: error }); }
+          console.log(`workflow: stepper/${scenarioId}/${tab} passed`);
         }
       }
     }

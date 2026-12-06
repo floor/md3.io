@@ -1,0 +1,427 @@
+/* Primary navigation and the section index share the site's chrome. */
+:root {
+    --site-nav-rail-width: 88px;
+    --site-nav-bar-space: calc(72px + env(safe-area-inset-bottom, 0px));
+    --header-height: calc(64px + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(var(--site-nav-bar-space) + 12px);
+}
+
+body {
+    padding: 0 env(safe-area-inset-right, 0px) var(--site-nav-bar-space) env(safe-area-inset-left, 0px);
+}
+
+.header {
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+}
+
+.site-primary-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 90;
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background: var(--bg-sidebar);
+    box-shadow: 0 -1px 0 var(--border);
+}
+
+.site-primary-rail {
+    display: none;
+    position: sticky;
+    top: var(--header-height);
+    align-self: flex-start;
+    flex: none;
+    width: var(--site-nav-rail-width);
+    height: calc(100dvh - var(--header-height));
+    overflow: auto;
+    padding: 12px 4px;
+    /* No edge of its own: the section drawer beside it draws the hairline. */
+    background: var(--bg-sidebar);
+}
+
+.layout:has(.component-page) .site-primary-rail {
+    height: calc(100dvh - var(--header-height));
+}
+
+.site-nav-links {
+    display: flex;
+    gap: 4px;
+}
+
+.site-primary-bar .site-nav-links {
+    min-height: 72px;
+    align-items: stretch;
+    gap: 0;
+}
+
+.site-primary-rail .site-nav-links,
+.site-nav-dialog .site-nav-links {
+    flex-direction: column;
+}
+
+.site-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 60px;
+    gap: 3px;
+    padding-block: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.site-nav-link__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 32px;
+    border-radius: 999px;
+}
+
+.site-nav-link__icon .inline-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.site-nav-link__label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.site-primary-bar .site-nav-link__label {
+    font-size: clamp(9px, 2.7vw, 11px);
+}
+
+.site-nav-link:hover .site-nav-link__icon {
+    background: var(--bg-card-hover);
+}
+
+.site-nav-link[aria-current] {
+    color: var(--accent-text);
+    font-weight: var(--fw-bold);
+}
+
+.site-nav-link[aria-current] .site-nav-link__icon {
+    background: var(--accent-dim);
+}
+
+.site-nav-link:focus-visible {
+    outline-offset: -3px;
+    border-radius: 12px;
+}
+
+.site-icon-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--icon-button-size, 40px);
+    height: var(--icon-button-size, 40px);
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mtrl-sys-color-on-surface-variant);
+    cursor: pointer;
+}
+.site-icon-button::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: var(--site-target-size);
+    height: var(--site-target-size);
+    translate: -50% -50%;
+}
+.site-icon-button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.site-icon-button:active { border-radius: var(--mtrl-sys-shape-corner-small, 8px); }
+.site-icon-button:disabled { color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 38%, transparent); cursor: default; }
+.site-icon-button[aria-pressed="true"] { color: var(--mtrl-sys-color-primary); border-radius: var(--mtrl-sys-shape-corner-medium, 12px); }
+.site-nav-button { margin: 0 auto 10px; }
+.site-nav-button .inline-icon { width: 24px; height: 24px; }
+
+.site-nav-dialog {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(360px, 100%);
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: max(12px, env(safe-area-inset-top, 0px)) 0 max(12px, env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0;
+    background: var(--bg-sidebar);
+    color: var(--text);
+}
+
+.site-nav-dialog::backdrop { background: var(--overlay-bg); }
+@media (prefers-reduced-motion: no-preference) {
+    .site-nav-dialog[open] { animation: site-nav-drawer-in 280ms cubic-bezier(0.05, 0.7, 0.1, 1); }
+    .site-nav-dialog[open]::backdrop { animation: site-nav-scrim-in 200ms linear; }
+    ::view-transition-group(site-nav-drawer) { z-index: 2; animation: none; }
+    ::view-transition-old(site-nav-drawer) { animation: site-nav-drawer-out 200ms cubic-bezier(0.3, 0, 0.8, 0.15) both; }
+    :root[data-nav-drawer-leaving]::view-transition { background: var(--overlay-bg); animation: site-nav-scrim-out 200ms linear both; }
+}
+@keyframes site-nav-drawer-in { from { transform: translateX(-100%); } }
+@keyframes site-nav-drawer-out { to { transform: translateX(-100%); } }
+@keyframes site-nav-scrim-in { from { opacity: 0; } }
+@keyframes site-nav-scrim-out { to { background: transparent; } }
+.site-nav-dialog .site-nav-button { margin-inline: 12px auto; }
+/* The phone's bottom bar already holds the primary destinations. */
+@media (width < 600px) {
+    .site-nav-dialog .site-nav-links { display: none; }
+    .site-nav-dialog > :is(.component-list, .section-index__links) { border-block-start: 0; }
+}
+.site-nav-dialog .site-nav-links { gap: 0; padding-inline: 12px; }
+.site-nav-dialog .site-nav-link {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 56px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    font-size: var(--fs-ui);
+}
+.site-nav-dialog .site-nav-link[aria-current] {
+    color: var(--mtrl-sys-color-on-secondary-container);
+    background: var(--mtrl-sys-color-secondary-container);
+}
+.site-nav-dialog .site-nav-link:hover { box-shadow: inset 0 0 0 48px color-mix(in srgb, currentColor 8%, transparent); }
+.site-nav-dialog .site-nav-link .site-nav-link__icon { width: 24px; background: transparent; }
+
+/* The section pane owns sizing and scrolling. The element draws the rows; the
+   `dense` attribute gives material's compact drawer (36dp rows, 48dp targets). */
+.site-drawer {
+    --mtrl-drawer-child-indent: 12px;
+    /* A section's rows stand in from its title (the owner, 2026-11-29). */
+    --mtrl-drawer-section-child-indent: 16px;
+    --mtrl-ref-typeface-plain: var(--font-sans);
+    --mtrl-ref-typeface-brand: var(--font-sans);
+}
+.site-drawer::part(drawer) { width: 100%; height: auto; }
+/* The section pane scrolls. The sheet must not be a second scroller: a few px of
+   overflow there captured the wheel gesture and the pane never moved. */
+.site-drawer::part(sheet) { width: 100%; max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.site-drawer::part(item-label) { white-space: normal; overflow-wrap: anywhere; }
+@media (scripting: none) {
+    .site-drawer::part(group-items) { grid-template-rows: 1fr; visibility: visible; }
+    .site-drawer::part(group-items-inner) { transform: none; opacity: 1; }
+}
+.site-nav-dialog > :is(.component-list, .section-index__links) {
+    margin-block-start: 12px;
+    padding-block: 0;
+    border-block-start: 1px solid var(--border);
+}
+.site-nav-dialog .sidebar__foot { display: none; }
+
+.layout-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.section-index {
+    min-width: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-sidebar);
+}
+
+.section-index__toggle {
+    min-height: 48px;
+    padding: 11px 18px;
+    color: var(--text);
+    cursor: pointer;
+}
+.section-index__toggle:focus-visible { outline-offset: -3px; }
+
+/* The header's menu button opens the section list on a phone. */
+.header__menu { display: none; }
+#site-section-open[data-quiet-focus],
+#site-section-open[data-quiet-focus]::part(button) { outline: none; }
+@media (scripting: enabled) and (width < 600px) {
+    body:has(.component-list, #sidebar) .header__menu { display: flex; align-items: center; }
+}
+/* Below the docked list, sections open in the modal drawer. Without scripts the inline list stays. */
+@media (scripting: enabled) and (width < 840px) {
+    #section-index, #component-catalog-index { display: none; }
+}
+
+.section-index__links {
+    display: flex;
+    flex-direction: column;
+    padding-block: 12px;
+}
+
+/* The docked Styles preview sits above the fixed bar. */
+@media (width < 600px) {
+    #styles-preview { bottom: var(--site-nav-bar-space); }
+}
+
+@media (min-width: 600px) {
+    :root { --site-nav-bar-space: 0px; }
+    .site-primary-bar { display: none; }
+    .site-primary-rail { display: flex; flex-direction: column; }
+    .site-primary-rail .header__themes {
+        flex-direction: column;
+        gap: 4px;
+        margin-top: auto;
+        padding-top: 12px;
+    }
+    .site-primary-rail .header__themes #theme-toggle { margin-inline-start: 0; }
+}
+
+@media (min-width: 840px) {
+    #site-nav-open { display: none; }
+    .layout-main { flex-direction: row; }
+    .section-index {
+        position: sticky;
+        top: var(--header-height);
+        align-self: flex-start;
+        flex: none;
+        height: calc(100dvh - var(--header-height));
+        width: var(--sidebar-width);
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+        background: transparent;
+    }
+    .section-index__links {
+        height: 100%;
+        max-height: calc(100dvh - var(--header-height));
+        overflow-y: auto;
+        padding-block: 20px;
+    }
+    .layout:has(.component-page) .section-index__links {
+        max-height: calc(100dvh - var(--header-height));
+    }
+}
+
+/* The rail and the drawer are fixed to the window: the page scrolls beside them. Below
+   1600px the drawer floats over the page from the rail, as M3's does: no scrim, nothing
+   pushed. Touch screens, with no hover, keep the rail's button and the modal drawer. */
+@media (min-width: 600px) {
+    .site-primary-rail {
+        position: fixed;
+        inset: var(--header-height) auto 0 0;
+        z-index: 1001;
+        align-self: stretch;
+        height: auto;
+        box-sizing: border-box;
+        background: var(--bg-sidebar);
+    }
+    .layout-main { margin-inline-start: var(--site-nav-rail-width); }
+}
+@media (min-width: 840px) {
+    .layout .component-list-layout { grid-template-columns: minmax(0, 1fr); }
+    .layout .component-list-layout > .component-page,
+    .layout .component-list-layout > .component-catalog { grid-column: 1; }
+}
+/* Without scripts the page's own list is the only one: it keeps its column beside the detail. */
+@media (scripting: none) and (min-width: 840px) {
+    .layout .component-list-layout.component-list-layout--detail { grid-template-columns: clamp(160px, 19vw, 256px) minmax(0, 1fr); }
+    .layout .component-list-layout--detail > .component-list { grid-column: 1; grid-row: 1; }
+    .layout .component-list-layout--detail > .component-page { grid-column: 2; grid-row: 1; }
+}
+@media (scripting: enabled) and (min-width: 840px) and (hover: none) {
+    #site-nav-open { display: grid; }
+    .layout :is(#section-index, #component-catalog-index, .component-list-layout--detail > .component-list) { display: none; }
+}
+@media (scripting: enabled) and (min-width: 840px) and (hover: hover) {
+    /* The shell's one drawer (.site-rail-drawer) shows these rows. */
+    .layout :is(#section-index, #component-catalog-index, .component-list-layout--detail > .component-list) { display: none; }
+}
+
+/* The site's one drawer: a rail destination's rows, shown on hover over the page. */
+.site-rail-drawer { display: none; }
+@media (scripting: enabled) and (min-width: 840px) and (hover: hover) {
+    .site-rail-drawer {
+        position: fixed;
+        z-index: 1000;
+        inset: var(--header-height) auto 0 var(--site-nav-rail-width);
+        display: block;
+        box-sizing: border-box;
+        width: var(--sidebar-width);
+        padding-block: 8px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0;
+        /* A hairline that separates it from the rail without drawing the eye. */
+        border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+        background: var(--mtrl-sys-color-surface-container-low);
+        /* Its shadow comes with the pointer, over it or the rail, and goes with it (the owner, 2026-12-01). */
+        box-shadow: 0 1px 2px transparent, 0 2px 6px 2px transparent;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 200ms cubic-bezier(0.3, 0, 0.8, 0.15), visibility 0s linear 200ms, box-shadow 250ms ease;
+    }
+    .site-rail-drawer .site-drawer::part(drawer),
+    .site-rail-drawer .site-drawer::part(sheet) { visibility: inherit; }
+    .site-rail-drawer[data-open] {
+        visibility: visible;
+        transform: none;
+        transition: transform 280ms cubic-bezier(0.05, 0.7, 0.1, 1), visibility 0s, box-shadow 250ms ease;
+    }
+    .site-rail-drawer:hover, #site-primary-rail:hover + .site-rail-drawer {
+        box-shadow: 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-rail-drawer { transition: none !important; }
+}
+/* From 1600px a page with a section keeps its drawer docked open, and the page sits beside it. */
+@media (scripting: enabled) and (min-width: 1600px) and (hover: hover) {
+    body:has(:is(.component-list, #sidebar) m-drawer) .layout-main {
+        margin-inline-start: calc(var(--site-nav-rail-width) + var(--sidebar-width));
+        transition: margin-inline-start 280ms cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+}
+.site-rail-drawer[data-instant] { transition: none !important; }
+/* The page follows the drawer: in as it docks, out as it leaves, with the drawer's own timing. */
+@media (scripting: enabled) and (min-width: 840px) and (hover: hover) {
+    .layout-main { transition: margin-inline-start 200ms cubic-bezier(0.3, 0, 0.8, 0.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .layout-main { transition: none !important; }
+}
+
+/* From tablet up there is no top bar: search leads the rail. Phones keep the bar. */
+@media (min-width: 600px) {
+    :root:root { --header-height: 0px; }
+    .header { display: none; }
+    .site-rail-top { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; padding-block: 4px 12px; }
+}
+@media (min-width: 840px) {
+    .layout .component-list-layout > .component-catalog { box-sizing: border-box; width: 100%; }
+}
+
+/* Material's navigation rail, in the site's fixed rail column with theme and mode below it. */
+@media (min-width: 600px) {
+    #site-primary-rail { padding: 0 0 12px; overflow: hidden; }
+    #site-primary-rail m-navigation-rail { flex: 1; min-height: 0; width: 100%; }
+    #site-primary-rail m-navigation-rail::part(navigation-rail) { inline-size: 100%; padding-block: 12px 8px; border: 0; background: transparent; }
+    #site-primary-rail .header__themes { flex: none; align-items: center; }
+    #site-primary-rail m-navigation-rail::part(header) { display: flex; justify-content: center; width: 100%; min-height: 0; margin: 0 0 4px; padding: 0; }
+    #site-primary-rail m-navigation-rail::part(items) { width: 100%; align-items: stretch; }
+    #site-primary-rail m-navigation-rail::part(item) { width: 100%; max-width: none; margin-inline: 0; }
+    #site-primary-rail m-navigation-rail::part(content) { width: 100%; padding-inline: 0; align-items: center; }
+    #site-primary-rail m-navigation-rail::part(label) { inset-inline: 50% auto; width: max-content; max-width: none; translate: -50% 0; overflow: visible; text-overflow: clip; text-align: center; white-space: nowrap; }
+    /* The component places these for its own 96px; in this narrower rail they keep its middle. */
+    #site-primary-rail m-navigation-rail::part(indicator) { left: calc(50% - 28px); }
+    #site-primary-rail m-navigation-rail::part(icon) { left: calc(50% - 12px); }
+    #site-primary-rail .site-rail-top { width: 100%; }
+}
+/* A tab page too: without scripts there is no drawer, so its own list shows, in a column beside the tabs. */
+@media (scripting: none) and (min-width: 840px) {
+    .layout .component-tab-layout { display: grid; grid-template-columns: clamp(160px, 19vw, 256px) minmax(0, 1fr); align-items: start; }
+    .layout .component-tab-layout > .component-list { display: block; grid-column: 1; grid-row: 1; }
+    .layout .component-tab-layout > :not(.component-list) { grid-column: 2; }
+}
+@media (scripting: none) and (max-width: 839px) {
+    .layout .component-tab-layout > .component-list { display: block; }
+}

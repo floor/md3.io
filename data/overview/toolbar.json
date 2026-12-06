@@ -1,0 +1,400 @@
+{
+  "component": "toolbar",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 400
+    },
+    "name": "message's toolbar",
+    "content": {
+      "template": "mail-message",
+      "variant": "floating",
+      "color": "vibrant",
+      "placement": "bottom",
+      "ariaLabel": "Message actions",
+      "items": [
+        {
+          "icon": "archive",
+          "ariaLabel": "Archive"
+        },
+        {
+          "icon": "delete",
+          "ariaLabel": "Delete"
+        },
+        {
+          "icon": "markEmailUnread",
+          "ariaLabel": "Mark as unread"
+        },
+        {
+          "icon": "snooze",
+          "ariaLabel": "Snooze"
+        }
+      ],
+      "fab": {
+        "icon": "reply",
+        "ariaLabel": "Reply",
+        "variant": "tertiary-container"
+      }
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "note's toolbar",
+    "content": {
+      "template": "note",
+      "variant": "docked",
+      "ariaLabel": "Formatting",
+      "items": [
+        {
+          "icon": "bold",
+          "ariaLabel": "Bold",
+          "toggle": true,
+          "selected": true
+        },
+        {
+          "icon": "italic",
+          "ariaLabel": "Italic",
+          "toggle": true
+        },
+        {
+          "icon": "underline",
+          "ariaLabel": "Underline",
+          "toggle": true
+        },
+        {
+          "icon": "formatColorText",
+          "ariaLabel": "Text color"
+        },
+        {
+          "icon": "link",
+          "ariaLabel": "Add a link"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "variant",
+      "title": "Variant",
+      "text": "Full width at the bottom, or a pill above the content.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "docked",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "variant": "docked",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        },
+        {
+          "label": "floating",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "color",
+      "title": "Color",
+      "text": "The surface container colour, or the primary container.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "standard",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "color": "standard",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        },
+        {
+          "label": "vibrant",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "color": "vibrant",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "title": "Orientation",
+      "text": "A floating toolbar's layout: a docked one is always horizontal.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "horizontal",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "orientation": "horizontal",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        },
+        {
+          "label": "vertical",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "orientation": "vertical",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "arrangement",
+      "title": "Arrangement",
+      "text": "A docked toolbar's items spread over its width, or centred, 32dp apart.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "spread",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "variant": "docked",
+            "arrangement": "spread",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        },
+        {
+          "label": "center",
+          "content": {
+            "template": "in-screen",
+            "screen": "wide",
+            "variant": "docked",
+            "arrangement": "center",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              },
+              {
+                "icon": "snooze",
+                "ariaLabel": "Snooze"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "fab",
+      "title": "FAB",
+      "text": "A FAB beside a floating toolbar, at either end.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "end",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "fabPosition": "end",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              }
+            ],
+            "fab": {
+              "icon": "reply",
+              "ariaLabel": "Reply"
+            }
+          }
+        },
+        {
+          "label": "start",
+          "content": {
+            "template": "element",
+            "variant": "floating",
+            "fabPosition": "start",
+            "ariaLabel": "Message actions",
+            "items": [
+              {
+                "icon": "archive",
+                "ariaLabel": "Archive"
+              },
+              {
+                "icon": "delete",
+                "ariaLabel": "Delete"
+              },
+              {
+                "icon": "markEmailUnread",
+                "ariaLabel": "Mark as unread"
+              }
+            ],
+            "fab": {
+              "icon": "reply",
+              "ariaLabel": "Reply"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "component": "badge",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-bottom",
+      "height": 400,
+      "homeBar": false
+    },
+    "name": "phone's badges",
+    "content": {
+      "template": "badged-phone",
+      "ariaLabel": "Messages",
+      "rows": [
+        [
+          "Ada Vale",
+          "Saturday works, I will bring the basil",
+          "9:24"
+        ],
+        [
+          "Sam Holt",
+          "Photos from the lake",
+          "8:10"
+        ],
+        [
+          "Lee Chen",
+          "See you at the station",
+          "Thu"
+        ]
+      ],
+      "items": [
+        {
+          "id": "chat",
+          "label": "Chats",
+          "icon": "chat",
+          "badge": "3",
+          "badgeLabel": "3 new",
+          "active": true
+        },
+        {
+          "id": "calls",
+          "label": "Calls",
+          "icon": "callEnd"
+        },
+        {
+          "id": "groups",
+          "label": "Groups",
+          "icon": "groups",
+          "badge": true,
+          "badgeLabel": "New"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "messaging badges",
+    "content": {
+      "template": "badged-bar",
+      "ariaLabel": "Messaging",
+      "items": [
+        {
+          "id": "mail",
+          "label": "Mail",
+          "icon": "mail",
+          "badge": "999+",
+          "badgeLabel": "999+ new"
+        },
+        {
+          "id": "chat",
+          "label": "Chat",
+          "icon": "chat",
+          "badge": "10",
+          "badgeLabel": "10 new"
+        },
+        {
+          "id": "rooms",
+          "label": "Rooms",
+          "icon": "groups",
+          "badge": true,
+          "badgeLabel": "New"
+        },
+        {
+          "id": "meet",
+          "label": "Meet",
+          "icon": "videocam",
+          "badge": "3",
+          "badgeLabel": "3 new"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "size",
+      "title": "Size",
+      "text": "Small, a dot that says something is new; large, a short label with a count or a status.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "small",
+          "name": "Small, on a navigation destination",
+          "content": {
+            "template": "badged-item",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "news",
+                "label": "News",
+                "icon": "stars",
+                "badge": true,
+                "badgeLabel": "New"
+              }
+            ]
+          }
+        },
+        {
+          "label": "large",
+          "name": "Large, on a navigation destination",
+          "content": {
+            "template": "badged-item",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "news",
+                "label": "News",
+                "icon": "stars",
+                "badge": "1",
+                "badgeLabel": "1 new"
+              }
+            ]
+          }
+        },
+        {
+          "label": "max",
+          "name": "Large, with the most characters",
+          "content": {
+            "template": "badged-item",
+            "ariaLabel": "Example",
+            "items": [
+              {
+                "id": "news",
+                "label": "News",
+                "icon": "stars",
+                "badge": "999+",
+                "badgeLabel": "999+ new"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "label",
+      "title": "Label text",
+      "text": "A large badge holds at most four characters: a longer count shortens to 999+, or to its max and a plus.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "label",
+          "content": {
+            "template": "badged-bar",
+            "ariaLabel": "Phone",
+            "items": [
+              {
+                "id": "favorites",
+                "label": "Favorites",
+                "icon": "star",
+                "badge": "3",
+                "badgeLabel": "3 new"
+              },
+              {
+                "id": "recent",
+                "label": "Recent",
+                "icon": "schedule",
+                "badge": "10",
+                "badgeLabel": "10 new"
+              },
+              {
+                "id": "contacts",
+                "label": "Contacts",
+                "icon": "person",
+                "badge": "99+",
+                "badgeLabel": "99+ new"
+              },
+              {
+                "id": "mail",
+                "label": "Mail",
+                "icon": "mail",
+                "badge": "999+",
+                "badgeLabel": "999+ new"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "color",
+      "title": "Color",
+      "text": "Error by default, as M3 maps it; material adds the theme's other roles for badges that carry another meaning.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "error",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "error"
+          }
+        },
+        {
+          "label": "primary",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "primary"
+          }
+        },
+        {
+          "label": "secondary",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "secondary"
+          }
+        },
+        {
+          "label": "tertiary",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "tertiary"
+          }
+        },
+        {
+          "label": "success",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "success"
+          }
+        },
+        {
+          "label": "warning",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "warning"
+          }
+        },
+        {
+          "label": "info",
+          "content": {
+            "template": "element",
+            "label": "3",
+            "color": "info"
+          }
+        }
+      ]
+    }
+  ]
+}

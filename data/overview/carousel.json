@@ -1,0 +1,246 @@
+{
+  "component": "carousel",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "width": 400,
+      "height": 420
+    },
+    "name": "saved places",
+    "content": {
+      "template": "carousel-lists",
+      "layout": "multi-browse",
+      "gap": 8,
+      "padding": 0,
+      "itemWidth": 200,
+      "photos": [
+        392,
+        685,
+        110,
+        296,
+        588
+      ],
+      "count": 7,
+      "title": "Your lists",
+      "rows": [
+        [
+          "Starred places",
+          "Private · 62 places",
+          "star"
+        ],
+        [
+          "Want to go",
+          "Shared · 18 places",
+          "bookmark"
+        ],
+        [
+          "Favourites",
+          "Private · 9 places",
+          "heart"
+        ]
+      ]
+    },
+    "tools": {
+      "options": [
+        {
+          "attribute": "loop",
+          "icon": "loop",
+          "label": "Loop the carousel"
+        }
+      ]
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": {
+      "name": "phone-top",
+      "width": 430,
+      "height": 320
+    },
+    "name": "places at a glance",
+    "content": {
+      "template": "carousel-show-all",
+      "layout": "hero",
+      "gap": 8,
+      "padding": 0,
+      "itemWidth": 300,
+      "photos": [
+        703,
+        984,
+        247,
+        670,
+        129,
+        65
+      ],
+      "count": 7,
+      "height": 210,
+      "action": "Show all"
+    },
+    "tools": {
+      "options": [
+        {
+          "attribute": "loop",
+          "icon": "loop",
+          "label": "Loop the carousel"
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "key": "multi-browse",
+      "title": "Multi-browse",
+      "text": "The default: at least one large, one medium and one small item, and more large ones as the container grows.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "multi-browse",
+          "content": {
+            "template": "carousel",
+            "layout": "multi-browse",
+            "gap": 8,
+            "padding": 0,
+            "itemWidth": 280,
+            "photos": [
+              106,
+              674,
+              82,
+              882,
+              803,
+              790
+            ]
+          }
+        }
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
+    },
+    {
+      "key": "uncontained",
+      "title": "Uncontained",
+      "text": "Items keep one size and run off the trailing edge, and the list scrolls freely, without settling on an item.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "uncontained",
+          "content": {
+            "template": "carousel",
+            "layout": "uncontained",
+            "gap": 8,
+            "padding": 0,
+            "itemWidth": 280
+          }
+        }
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
+    },
+    {
+      "key": "hero",
+      "title": "Hero",
+      "text": "One large item, with a glimpse of the next.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "hero",
+          "content": {
+            "template": "carousel",
+            "layout": "hero",
+            "gap": 8,
+            "padding": 0,
+            "itemWidth": 780
+          }
+        }
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
+    },
+    {
+      "key": "hero-center",
+      "title": "Centred hero",
+      "text": "One large item, centred between two small ones.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "hero-center",
+          "content": {
+            "template": "carousel",
+            "layout": "hero-center",
+            "gap": 8,
+            "padding": 0,
+            "itemWidth": 780
+          }
+        }
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
+    },
+    {
+      "key": "full-screen",
+      "title": "Full-screen",
+      "text": "One item at a time, edge to edge, scrolling vertically: a phone's whole screen.",
+      "layout": "stage",
+      "set": true,
+      "single": true,
+      "values": [
+        {
+          "label": "full-screen",
+          "content": {
+            "template": "carousel",
+            "layout": "full-screen",
+            "gap": 8,
+            "padding": 0
+          }
+        }
+      ],
+      "tools": {
+        "options": [
+          {
+            "attribute": "loop",
+            "icon": "loop",
+            "label": "Loop the carousel"
+          }
+        ]
+      }
+    }
+  ]
+}

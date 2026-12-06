@@ -1,11 +1,11 @@
 <%
   /* The Themes app's page: a mount point and the data the app paints, read by the
      server from mtrl's compiled theme CSS. The app itself is src/client/theme-app/. */
-  const data = it.themes.map(t => ({ name: t.name, label: t.label, light: it.roles.map(r => t.roles.light[r]), dark: it.roles.map(r => t.roles.dark[r]), origin: t.origin ? t.origin.text : null, spec: t.origin ? { seed: t.origin.source, variant: t.origin.variant, contrast: t.origin.contrast, ...(t.origin.core && t.origin.core.secondary ? { secondary: t.origin.core.secondary } : {}) } : null, handSeed: t.handSeed || null, palettes: t.palettes }));
+  const data = it.themes.map(t => ({ name: t.name, label: t.label, light: it.roles.map(r => t.roles.light[r]), dark: it.roles.map(r => t.roles.dark[r]), origin: t.origin ? t.origin.text : t.originUnknown ? 'unknown' : null, spec: t.origin ? { seed: t.origin.source, variant: t.origin.variant, contrast: t.origin.contrast, ...(t.origin.core && t.origin.core.secondary ? { secondary: t.origin.core.secondary } : {}) } : null, handSeed: t.handSeed || null, palettes: t.palettes }));
 %>
 <div class="theme-app-page">
   <h1 class="sr-only">Themes</h1>
-  <p class="sr-only">The material library's built-in themes, every colour role in light and dark, laid out as Material Theme Builder shows a scheme, with the tonal palettes. Values read from the compiled theme CSS of material <%= it.mtrlVersion %>.</p>
+  <p class="sr-only">Six source colors and nine styles, every colour role in light and dark, laid out as Material Theme Builder shows a scheme, with the tonal palettes. Values read from generated theme sheets of material <%= it.mtrlVersion %>.</p>
   <div class="theme-app" id="theme-app" data-selected="<%= it.selected %>"></div>
   <noscript><p class="theme-app__note">The Themes app needs JavaScript.</p></noscript>
   <script type="application/json" id="themes-data"><%~ JSON.stringify({ roles: it.roles, selected: it.selected, themes: data }).replaceAll('<', '\\u003c') %></script>

@@ -5,19 +5,20 @@ import { baseline, shapeScale, shapeUsage, themeBase } from '../src/server/token
 import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from '../src/shared/m3-shape';
 import { SHAPE_GALLERY } from '../src/shared/shape-gallery';
 import { SHAPE_NAMES } from '../src/shared/shape-library';
+import { stylesPublic } from '../src/shared/visibility';
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
 describe('Styles pages', () => {
-  for (const [path, heading] of [['/styles/', 'Styles'], ['/styles/color/', 'Color'], ['/styles/typography/', 'Typography'], ['/styles/shape/', 'Shape']] as const) {
+  for (const [path, heading] of [['/styles/workbench/', 'Styles'], ['/styles/color/', 'Color'], ['/styles/typography/', 'Typography'], ['/styles/shape/', 'Shape']] as const) {
     test(`${path} renders with Styles active in the nav and the sidebar`, async () => {
       const response = await get(path);
       expect(response.status).toBe(200);
       const html = await response.text();
       expect(html).toContain(`<h1>${heading}</h1>`);
-      expect(html).toContain('<a href="/styles/" class="active">Styles</a>');
-      expect(html).toContain('<span class="header__section">Styles</span>');
-      expect(html).toContain(`href="${path}" aria-current="page"`);
+      if (stylesPublic) expect(html).toContain(`<a class="site-nav-link" href="/styles/" aria-current="location">`);
+      else expect(html).toContain('<meta name="robots" content="noindex" />');
+      expect(html).toMatch(new RegExp(`<a(?=[^>]*part="item")(?=[^>]*href="${path}")(?=[^>]*aria-current="page")[^>]*>`));
       expect(html).toMatch(/\/dist\/css\/styles\.[a-f0-9]{10}\.css/);
       expect(html).not.toContain('/styles/styles-pages.css');
       expect(html).not.toContain('/styles/roboto.css');
@@ -32,7 +33,7 @@ describe('Styles pages', () => {
     });
   }
   test('the overview lists the coming pages as disabled cards, and Shape as a page', async () => {
-    const html = await (await get('/styles/')).text();
+    const html = await (await get('/styles/workbench/')).text();
     for (const name of ['Elevation', 'Motion', 'States', 'Icons']) expect(html).toContain(`<h3>${name}</h3>`);
     expect(html.match(/aria-disabled="true"/g)?.length).toBe(4);
     expect(html).toContain('<a class="styles-card ui-card ui-card--interactive" href="/styles/shape/">');
@@ -81,12 +82,12 @@ describe('Styles pages', () => {
     expect(html).toMatch(/\/dist\/styles-frame\.[a-f0-9]{10}\.js/);
   });
   test('the shape page is in the sitemap and the sidebar', async () => {
-    expect(await (await get('/sitemap.xml')).text()).toContain('<loc>https://md3.io/styles/shape/</loc>');
-    expect(await (await get('/styles/color/')).text()).toContain('<a class="sidebar__link " href="/styles/shape/"');
+    expect((await (await get('/sitemap.xml')).text()).includes('<loc>https://md3.io/styles/shape/</loc>')).toBe(stylesPublic);
+    expect(await (await get('/styles/color/')).text()).toMatch(/<a[^>]*part="item"[^>]*href="\/styles\/shape\//);
   });
   test('Styles is not active on other sections, and the stylesheet stays off them', async () => {
     const html = await (await get('/components/')).text();
-    expect(html).toContain('<a href="/styles/" class="">Styles</a>');
+    expect(html).not.toMatch(/<a class="site-nav-link" href="\/styles\/" aria-current=/);
     expect(html).not.toContain('styles-pages.css');
   });
   test('the color page embeds every theme as JSON, with `<` escaped', async () => {
@@ -103,7 +104,7 @@ describe('Styles pages', () => {
     expect(html.match(/class="type-card" data-role=/g)?.length).toBe(15);
     expect(html).toContain('data-copy="mtrl-display-large"');
     // Where mtrl uses a role, read from its component styles, linked to the playground
-    expect(html).toMatch(/data-role="label-large"[\s\S]*?Used by [^<]*<a href="\/components\/button\/">Button<\/a>/);
+    expect(html).toMatch(/data-role="label-large"[\s\S]*?Used by [^<]*<a href="\/components\/button\/">Buttons<\/a>/);
     expect(html).toContain('data-copy="mtrl-font-bold"');
   });
 });

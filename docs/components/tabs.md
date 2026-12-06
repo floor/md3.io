@@ -1,13 +1,13 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-30
 status: published
 ---
 
 # Tabs
 
 Tabs organize related content at the same level, one view at a time. M3 has two variants:
-**primary** tabs sit at the top of the content pane, under a top app bar, and **secondary**
+**primary** tabs sit at the top of the content pane, under an app bar, and **secondary**
 tabs subdivide one of those views. Tabs are for related content, not sequential steps. See
 the [M3 tabs guidelines](https://m3.material.io/components/tabs/overview).
 
@@ -30,7 +30,8 @@ tabs:
 ### Icons and a badge
 
 With a label, the icon sits above it and the row is 64dp tall. A tab with an icon and no
-label needs `ariaLabel`. A badge is a count or a short text, four characters at most.
+label needs `ariaLabel`; without it the tab's name falls back to its value. A badge is a
+count or a short text, four characters at most.
 
 ```example
 tabs:
@@ -65,9 +66,34 @@ factory's options, or the id is allocated. Keep a pinned group id to `[A-Za-z0-9
 ```
 
 The factory's row scrolls by default; `scrollable: false` divides it evenly between the tabs
-(fixed tabs). `setupResponsiveBehavior(tabs, { smallScreen: { layout: 'icon-only' } })`, from
-`material/components/tabs`, shows tabs with an icon and a label as icons only below 600px, the
-label kept as their name. The web component takes the tabs, `variant` and the selection.
+(fixed tabs). The web component takes the tabs, `variant`, the selection and `scrollable="false"`
+(from 3.17.0-next.4).
+
+Set the `responsive` option on `createTabs` to switch a tab group's layout on narrow screens.
+The behaviour is a plugin: import `tabsResponsive` from `material/components/tabs/responsive`
+and pass the result as the option.
+
+```typescript
+import { createTabs } from 'material/components/tabs';
+import { tabsResponsive } from 'material/components/tabs/responsive';
+
+const responsiveTabs = createTabs({
+  tabs: [
+    { text: 'Video', value: 'video', icon: videoIcon, state: 'active' },
+    { text: 'Photos', value: 'photos', icon: photoIcon },
+  ],
+  responsive: tabsResponsive({
+    smallScreen: { layout: 'icon-only' },
+    breakpoints: { small: 600 },
+  }),
+});
+```
+
+Below the small breakpoint (600px by default), tabs built with an icon and a label take
+`smallScreen.layout` (`'icon-only'` by default), and the group carries the
+`mtrl-tabs--responsive-small` class while it does. The layout applies while the group is created, so a
+narrow page never paints the built layout first. `setupResponsiveBehavior(tabs, config)` still
+works and is deprecated in favour of the option; it is removed in 4.0.
 
 ## API
 
@@ -83,6 +109,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `scrollable` | `boolean` | `true` | A horizontally scrolling row, 52dp in from both edges. `false` divides the row evenly between the tabs (fixed tabs) |
 | `showDivider` | `boolean` | `true` | The 1dp divider along the bottom of the row |
 | `autoActivate` | `boolean` | `false` | Whether an arrow key also selects the tab it moves to. By default it only moves focus, and Space or Enter selects |
+| `responsive` | `(tabs: TabsComponent) => void` | `undefined` | Responsive layout plugin from `tabsResponsive(config)` in `material/components/tabs/responsive` |
 | `indicator` | `IndicatorConfig` | `{}` | The active indicator (below) |
 | `groupId` | `string` | allocated | The id every tab's id is built from, `tab-<groupId>-<value>`. Pin it when ids must survive a re-render |
 | `on` | `{ change }` | `undefined` | Event handlers registered at creation, as with `on()` |
@@ -97,7 +124,7 @@ Each entry of `tabs`, and the argument to `addTab()`.
 |--------|------|---------|-------------|
 | `text` | `string` | `undefined` | The label |
 | `icon` | `string` | `undefined` | Icon as SVG markup. With a label, the icon sits above it and the row is 64dp tall |
-| `ariaLabel` | `string` | `undefined` | The accessible name of a tab with an icon and no label, which otherwise has none |
+| `ariaLabel` | `string` | `undefined` | The accessible name of a tab with an icon and no label; without it the name falls back to the tab's text, then its `value`, with any badge count joined after |
 | `value` | `string` | `undefined` | Identifies the tab to `change`, `setActiveTab()` and its panel |
 | `state` | `'active' \| 'inactive'` | `'inactive'` | Whether the tab starts active |
 | `disabled` | `boolean` | `false` | Whether the tab starts disabled |
@@ -157,13 +184,7 @@ The web component's `change` carries `{ value }`.
 
 ## Accessibility
 
-- The row is a `tablist`, each tab a `tab` with `aria-selected`, and a panel supplied as above
-  a `tabpanel` linked by `aria-controls`. Name the row with `aria-label` when nothing else on
-  the page does.
-- The row is one Tab stop, on the selected tab. The arrows move focus between tabs, following
-  the reading direction; `Home` and `End` go to the ends; disabled tabs are skipped.
-- `Space` or `Enter` selects the focused tab; with `autoActivate`, every arrow press selects.
-- The 3dp focus ring is drawn inside the tab, so the row's edge never clips it.
+<!-- accessibility -->
 
 ## Styling
 
@@ -193,6 +214,7 @@ From the M3 tabs specs, then Compose's `PrimaryNavigationTabTokens` and
 | Tab padding | 16dp on each side |
 | Primary indicator | 3dp, `primary`, top corners 3dp, the label's width inset 2dp on each side, 24dp at least |
 | Secondary indicator | 2dp, `primary`, the tab's full width |
+| Container | `surface`; `--mtrl-tabs-container-color` changes it |
 | Divider | 1dp `outline-variant`, inside the row's height |
 | Scrollable edge | 52dp before the first tab and after the last |
 | States | An inactive tab turns `on-surface` on hover, focus and press, over an `on-surface` layer; a press on a primary tab is `primary`, drawn by the ripple |

@@ -1,14 +1,14 @@
 ---
 created: 2026-09-21
-updated: 2026-09-30
+updated: 2026-11-09
 status: published
 ---
 
-# FAB
+# FABs
 
 A floating action button (FAB) carries the one action a screen is for: compose, add, start. It
 floats above the content, holds an icon and no label, and there is at most one in view. When
-the action needs a word, use the [extended FAB](/docs/components/extended-fab/). See the
+the action needs a word, use the [extended FAB](extended-fab.md). See the
 [M3 FAB guidelines](https://m3.material.io/components/floating-action-button/overview).
 
 ## Usage
@@ -44,7 +44,7 @@ fab:
 
 `position` fixes the FAB to a corner of the viewport, 16dp from both edges. Leave it unset to
 place the FAB yourself, as in a card, a sheet or a
-[bottom app bar](/docs/components/bottom-app-bar/).
+[docked toolbar](toolbar.md).
 
 ```example
 fab:
@@ -114,11 +114,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Accessibility
 
-- A native `<button>`, named only by `ariaLabel`. When the icon changes, change the label with
-  it.
-- `Tab` focuses it; `Space` and `Enter` activate it. Disabled, it leaves the tab order.
-- Focus shows as a 2dp `outline` ring, 2dp from the edge.
-- A fixed FAB covers the content under it: leave room at the end of a scrolling view.
+<!-- accessibility -->
 
 ## Styling
 

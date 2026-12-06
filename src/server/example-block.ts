@@ -21,7 +21,7 @@ import hljs from 'highlight.js';
 import { components, isComponent } from '../shared/components';
 import { appName, appRef, FRAMEWORKS, frameworkCode, handlerCall, isField, type ExampleAction, type ExampleHandler, type ExampleStep, type Framework } from '../shared/frameworks';
 import { elementMeta } from './elements-meta';
-import { componentName, escapeHTML } from './content';
+import { codeLabel, componentName, escapeHTML } from './content';
 
 export interface ExampleBlock {
   slug: string;
@@ -143,12 +143,14 @@ function vanillaTrigger(block: ExampleBlock): { config: Record<string, unknown>;
   const item = trigger ? block.config[trigger.from] : undefined;
   if (!trigger || !isRecord(item)) return { config: block.config, code: '' };
   if (!trigger.config) throw new Error(`Vanilla: <m-${block.slug}>'s trigger opens it, which the Vanilla rendering does not write yet`);
-  const factory = trigger.element === 'icon-button' ? 'createIconButton' : 'createButton';
+  // As the elements' code: the trigger may name its component (`fab`).
+  const { component, ...options } = item;
+  const factory = `create${pascal(typeof component === 'string' ? component : trigger.element === 'icon-button' ? 'icon-button' : 'button')}`;
   const { [trigger.from]: _, ...rest } = block.config;
   return {
     config: { [trigger.config]: appRef('trigger.element'), ...rest },
     factory,
-    code: `const trigger = ${factory}(${vanillaValue(item)});\ndocument.body.append(trigger.element);\n\n`,
+    code: `const trigger = ${factory}(${vanillaValue(options)});\ndocument.body.append(trigger.element);\n\n`,
   };
 }
 
@@ -178,7 +180,9 @@ export function vanillaCode(block: ExampleBlock): string {
   const trigger = vanillaTrigger(block);
   const slotted = vanillaSlotted(block, trigger.config, variable);
   const config = Object.keys(slotted.config).length ? vanillaValue(slotted.config) : '';
+  const entry = elementMeta(block.slug)?.entry;
   const imports = addon(block.slug) ? `import { ${factory} } from 'material-addons';`
+    : entry ? `import { ${factory} } from 'material/components/${entry}';`
     : `import { ${[factory, trigger.factory, ...slotted.factories].filter(Boolean).join(', ')} } from 'material';`;
   const renamed = factoryFields[block.slug] ?? {};
   const handlers = block.handlers.map(h => {
@@ -225,7 +229,7 @@ export function exampleCode(block: ExampleBlock): ExampleCode {
  * The example as six highlighted panels, the Vanilla one shown until the reader's
  * framework is known: `:root[data-framework]` picks the panel, in CSS, before paint.
  */
-export function renderExample(source: string): string {
+export function renderExample(source: string, framework?: Framework): string {
   let rendered: ExampleCode;
   let slug: string;
   try {
@@ -235,15 +239,15 @@ export function renderExample(source: string): string {
   } catch (error) {
     return `<p class="doc-example__error">This example does not render: ${escapeHTML((error as Error).message)}</p>\n`;
   }
-  const highlight = (text: string, language: string) => `<pre><code class="hljs language-${language}">${hljs.highlight(text, { language }).value}</code></pre>`;
+  const highlight = (text: string, language: string) => `<pre tabindex="0" role="group" aria-label="${escapeHTML(codeLabel(language))}"><code class="hljs language-${language}">${hljs.highlight(text, { language }).value}</code></pre>`;
   const vanilla = highlight(rendered.code.vanilla!, 'javascript');
   const note = addon(slug)
-    ? `<p class="framework-note">The ${addon(slug)!.name} comes from material-addons, which has no web components: its vanilla factory works in any framework.</p>`
-    : `<p class="framework-note">Web Components, React, Vue, Svelte and SolidJS come with the ${escapeHTML(componentName(slug).toLowerCase())} web component; the vanilla factory works in any of them today.</p>`;
-  const panels = FRAMEWORKS.map(({ id, label, language }) => {
+    ? `<p class="framework-note">The ${addon(slug)!.name} uses the material-addons factory. The same Vanilla code works in any framework.</p>`
+    : `<p class="framework-note">Web Components, React, Vue, Svelte and Solid come with the ${escapeHTML(componentName(slug).toLowerCase())} web component; the vanilla factory works in any of them today.</p>`;
+  const panels = FRAMEWORKS.filter(({ id }) => !framework || id === framework).map(({ id, label, language }) => {
     const code = rendered.code[id];
     const body = code !== undefined ? (id === 'vanilla' ? vanilla : highlight(code, language)) : `${vanilla}${note}`;
-    return `<div class="doc-example__panel" data-framework="${id}"><span class="doc-example__label">${label}</span>${body}</div>`;
+    return `<div class="doc-example__panel${framework ? ' doc-example__panel--fixed' : ''}"${framework ? '' : ` data-framework="${id}"`}><span class="doc-example__label">${framework === 'vanilla' ? 'Factory' : label}</span>${body}</div>`;
   });
   return `<div class="doc-example">${panels.join('')}</div>\n`;
 }
