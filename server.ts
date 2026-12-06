@@ -1,3 +1,4 @@
+import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './src/server/next-preview';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
 import { withDocsFigures } from './src/server/docs-figures';
@@ -27,7 +28,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, releaseVersion, watchReleases } from './src/server/releases';
+import { offeredReleases, releaseVersion, watchReleases, previewSiteLink } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -59,6 +60,7 @@ const homeInstall = (): string =>
   renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: defaultRelease(), 'aria-label': 'Release to install' },
     offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${[label, id === 'latest' ? releaseVersion(id) : undefined].filter(Boolean).join(' ')}</m-chip>`).join(''), renderStyles)
   + renderInstall('material')
+  + previewSiteLink()
   // Latest names its version, Preview does not (the owner, 2026-12-05).
   // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
   // as the playgrounds' code view has (the owner, 2026-12-05). One button per framework, the CSS shows the reader's before paint.
@@ -435,7 +437,7 @@ const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascri
 /** The files browsers and link previews ask for at the root, from public/ (scripts/brand-images.ts makes them). */
 const rootFiles = new Set(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-image.png']);
 const text = (body: string | null, type: string) => new Response(body, { headers: { ...commonHeaders, 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'public, max-age=3600' } });
-export async function handleRequest(request: Request): Promise<Response> {
+async function routeRequest(request: Request, preview: boolean): Promise<Response> {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const url = new URL(request.url);
   let path: string;
@@ -477,7 +479,8 @@ export async function handleRequest(request: Request): Promise<Response> {
     // Not versioned by name, so a day's cache: a new icon reaches everyone by the next day.
     return new Response(request.method === 'HEAD' ? null : file, { headers: { ...commonHeaders, 'Content-Type': mime[extname(path)]!, 'Cache-Control': 'public, max-age=86400' } });
   }
-  if (path === '/robots.txt') return text(request.method === 'HEAD' ? null : robotsTxt(), 'text/plain');
+  if (path === '/robots.txt') return text(request.method === 'HEAD' ? null : (preview ? 'User-agent: *\nDisallow: /\n' : robotsTxt()), 'text/plain');
+  if (path === '/sitemap.xml' && preview) return new Response('Not found', { status: 404 });
   if (path === '/sitemap.xml') return text(request.method === 'HEAD' ? null : sitemapXml(), 'application/xml');
   // The documentation as Markdown, for AI tools and crawlers (markdown-docs.ts).
   if (path === '/llms.txt') return text(request.method === 'HEAD' ? null : llmsTxt(), 'text/plain');
@@ -633,6 +636,11 @@ export async function handleRequest(request: Request): Promise<Response> {
   }
   return request.method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
 }
+/** Metadata is fixed for this process: one registry fetch per preview start. */
+const previewMetadata = await loadPreviewMetadata(process.env.MD3_PREVIEW);
+export const createRequestHandler = (metadata: PreviewMetadata | null) => async (request: Request): Promise<Response> =>
+  previewResponse(await routeRequest(request, metadata !== null), metadata, request.method === 'HEAD');
+export const handleRequest = createRequestHandler(previewMetadata);
 if (import.meta.main) {
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });
   watchReleases();
