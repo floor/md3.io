@@ -7,7 +7,8 @@ import { createExpansionPanel } from 'material-addons/components/expansion-panel
 import { createSkeleton } from 'material-addons/components/skeleton';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
 import 'material/elements/css/button';
-import { defineButton } from 'material/elements';
+import 'material/elements/css/card';
+import { defineButton, defineCard } from 'material/elements';
 import { createStepper } from 'material-addons/components/stepper';
 import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
@@ -77,6 +78,7 @@ import { symbols } from '../shared/icons';
 defineCheckbox();
 defineRadios();
 defineButton();
+defineCard();
 defineIconButton();
 defineChips();
 defineList();
@@ -448,10 +450,52 @@ function create(state: ComponentState) {
       return control;
     }
     case 'select': {
-      const control = createSelect(components.select.config(state));
+      const config = components.select.config(state);
+      const named = state.selectSet === 'state' || state.selectSet === 'diet';
+      // The public top layer escapes the card's clipping surface.
+      const control = createSelect({ ...config, ...(named ? { layer: 'top' as const } : {}) });
       if (!String(state.label).trim()) control.textField.input.setAttribute('aria-label', 'Select an option');
-      control.on('change', () => { sync({ value: control.getValue() || '' }); message(`Selected: ${control.getText()}`); });
-      return control;
+      const scenes: Record<string, { title: string; subtitle: string; action: string; confirmation: string }> = {
+        state: { title: 'Delivery address', subtitle: 'Alex Morgan · 18 Pine Street', action: 'Save address', confirmation: 'Address saved' },
+        diet: { title: 'Meal for your flight', subtitle: 'Lisbon · Lunch included', action: 'Save meal preference', confirmation: 'Meal preference saved' },
+      };
+      const scene = scenes[String(state.selectSet)];
+      if (!scene) {
+        control.on('change', () => { sync({ value: control.getValue() || '' }); message(`Selected: ${control.getText()}`); });
+        return control;
+      }
+      const host = document.createElement('section');
+      host.style.cssText = 'width:min(100%,420px);min-width:0';
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', scene.title);
+      card.setAttribute('subhead', scene.subtitle);
+      const field = document.createElement('div');
+      field.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr);min-width:0';
+      field.append(control.element);
+      const confirmation = document.createElement('div');
+      confirmation.setAttribute('role', 'status');
+      confirmation.hidden = true;
+      const save = document.createElement('m-button');
+      save.setAttribute('slot', 'actions');
+      save.setAttribute('variant', 'filled');
+      save.toggleAttribute('disabled', state.disabled === true);
+      save.textContent = scene.action;
+      const confirm = () => {
+        if (state.disabled) return;
+        confirmation.textContent = `${scene.confirmation}: ${control.getText()}`;
+        confirmation.hidden = false;
+        message(confirmation.textContent);
+      };
+      save.addEventListener('click', confirm);
+      control.on('change', () => {
+        confirmation.hidden = true;
+        sync({ value: control.getValue() || '' });
+        message(`Selected: ${control.getText()}`);
+      });
+      card.append(field, confirmation, save);
+      host.append(card);
+      return { element: host, destroy: () => { save.removeEventListener('click', confirm); control.destroy(); host.remove(); } };
     }
     case 'search': {
       const control = createSearch(components.search.config(state));
