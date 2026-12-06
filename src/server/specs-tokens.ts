@@ -130,9 +130,20 @@ const short = (value: unknown): string => {
 // the chosen theme (material and conformance, 2026-12-06).
 const PREFIX = 'mtrl';
 const NOT_MATERIAL = new Set(['surface-tint', 'background', 'on-background']);
+/** The role M3 pairs with a swatch's role, so its name reads in any theme: primary carries on-primary, on-primary
+ *  carries primary, a surface carries on-surface. */
+const pairOf = (name: string): string => {
+  if (name === 'inverse-surface') return 'inverse-on-surface';
+  if (name === 'inverse-on-surface' || name === 'inverse-primary') return 'inverse-surface';
+  if (name === 'outline') return 'surface';
+  if (name === 'shadow' || name === 'scrim') return 'surface-container-lowest';
+  if (name.startsWith('on-')) return name.slice(3).replace(/-fixed-variant$/, '-fixed');
+  if (name.startsWith('surface') || name === 'outline-variant') return 'on-surface';
+  return `on-${name.replace(/-fixed-dim$/, '-fixed')}`;
+};
 const swatch = (role: { name: string; light?: string }) => NOT_MATERIAL.has(role.name)
   ? `<span class="token-role-only"><span>${escape(role.name)}</span><span class="token-role-only__note">not yet a material role</span></span>`
-  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''})"><span>${escape(role.name)}</span></span>`;
+  : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''});--swatch-on:var(--${PREFIX}-sys-color-${pairOf(role.name)}, var(--${PREFIX}-sys-color-on-surface))"><span>${escape(role.name)}</span></span>`;
 
 /** M3's value, drawn: a swatch per scheme, a corner, a raised tile, "Aa", or the value as text. */
 const visual = (token: Token): string => {

@@ -21,7 +21,8 @@ describe('Specs token tables', () => {
 
   test('a colour cell names its role and paints it from the theme', () => {
     const html = specsComponent('button')!.html;
-    expect(html).toMatch(/class="token-swatch" data-role="primary" style="--swatch:var\(--mtrl-sys-color-primary, #[0-9A-Fa-f]{6}\)"/);
+    expect(html).toMatch(/class="token-swatch" data-role="primary" style="--swatch:var\(--mtrl-sys-color-primary, #[0-9A-Fa-f]{6}\);--swatch-on:var\(--mtrl-sys-color-on-primary, /);
+    expect(html).toMatch(/data-role="on-primary" style="[^"]*--swatch-on:var\(--mtrl-sys-color-primary, /);
     expect(html).not.toMatch(/data-role="surface-tint"/);
   });
 });
