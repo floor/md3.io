@@ -143,14 +143,7 @@ registerPage('specs', (content, life) => {
     if (count) count.textContent = String(shown);
   };
   life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLInputElement).value ?? ''; apply(); });
-  // The list header's buttons: the filters below it, and every row open or closed.
-  const filters = page.querySelector<HTMLElement>('.matrix-filters');
-  const filtersToggle = page.querySelector<HTMLElement>('.matrix-filters-toggle');
-  life.events(filtersToggle)?.addEventListener('click', () => {
-    const open = filters!.hidden;
-    filters!.hidden = !open;
-    filtersToggle!.setAttribute('aria-expanded', String(open));
-  });
+  // The list header's button: every row open or closed.
   const expandAll = page.querySelector<HTMLElement>('.matrix-expand-all');
   life.events(expandAll)?.addEventListener('click', () => {
     const open = expandAll!.getAttribute('aria-pressed') !== 'true';

@@ -78,8 +78,8 @@
 .matrix-toolbar__title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .matrix-toolbar__title h2 { margin: 0; font: 400 22px/28px var(--font-sans); }
 .matrix-toolbar .matrix-search { flex: 0 1 360px; min-width: 200px; max-width: none; }
-.matrix-filters { padding: 12px 24px 16px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
-.matrix-filters[hidden] { display: none; }
+.matrix-filters { padding: 0 24px 16px; }
+.matrix-header .matrix-chip-groups { gap: 8px 32px; }
 .matrix-expand-all[aria-pressed="true"] { rotate: 180deg; }
 .matrix-row { scroll-margin-top: 120px; }
 .matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
