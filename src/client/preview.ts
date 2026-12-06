@@ -55,6 +55,8 @@ import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
+import 'material/elements/css/card';
+import { defineCard } from 'material/elements';
 import createSegmentedButton from 'material/components/segmented-button';
 import createFab from 'material/components/fab';
 import createFabMenu from 'material/components/fab-menu';
@@ -68,7 +70,7 @@ import { appBarContent } from '../shared/content/app-bar';
 import { railHeaderForm } from '../shared/content/navigation-rail';
 import { tabsAriaLabel } from '../shared/content/tabs';
 import { menuSelectedId } from '../shared/content/menu';
-import { artElement } from '../shared/content/types';
+import { artElement, landscape } from '../shared/content/types';
 import { tooltipTarget } from '../shared/content/tooltip';
 import { symbols } from '../shared/icons';
 
@@ -586,7 +588,116 @@ function create(state: ComponentState) {
       button.on('expand', () => message('Menu opened'));
       button.on('collapse', () => message('Menu closed'));
       button.on('select', event => message(event.item && 'text' in event.item ? `Selected: ${event.item.text}` : 'Menu option selected'));
-      return button;
+      const { menu } = state;
+      if (menu !== 'playback-speed' && menu !== 'slideshow' && menu !== 'enamel') return button;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      const title = document.createElement('h2');
+      title.slot = 'headline';
+      title.dataset.actionContext = '';
+      title.style.cssText = 'margin:0;font:inherit';
+      title.textContent = { 'playback-speed': 'Coastal trail', slideshow: 'New trail proposal', enamel: 'Camp enamel mug' }[menu];
+      const context = document.createElement('div');
+      context.dataset.actionContext = '';
+      context.style.cssText = 'display:grid;min-width:0;gap:8px;margin-bottom:12px';
+      const detail = document.createElement('p');
+      detail.style.margin = '0';
+      const controls = document.createElement('div');
+      controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow-x:auto';
+      let action: ReturnType<typeof createButton> | undefined;
+      let playback: Animation | undefined;
+      if (menu === 'enamel') {
+        const colors: Record<string, string> = { Navy: '#23395b', Black: '#252525', White: '#fff', Forest: '#315643', Cherry: '#982e3c' };
+        const swatch = document.createElement('span');
+        swatch.setAttribute('aria-hidden', 'true');
+        swatch.style.cssText = 'display:inline-block;width:12px;height:12px;margin-inline-end:8px;border:1px solid var(--mtrl-sys-color-outline);border-radius:50%';
+        const description = document.createTextNode('');
+        detail.append(swatch, description);
+        let color = 'Navy';
+        let quantity = 0;
+        const update = () => {
+          swatch.style.backgroundColor = colors[color]!;
+          description.textContent = quantity ? `${color} · ${quantity} in cart` : `${color} · 12 fl oz`;
+        };
+        button.on('select', event => {
+          if (!event.item || !('text' in event.item) || !Object.hasOwn(colors, event.item.text)) return;
+          color = event.item.text;
+          update();
+        });
+        button.on('click', () => { quantity++; update(); });
+        update();
+      } else {
+        const media = document.createElement('div');
+        media.style.cssText = 'overflow:hidden;border-radius:12px';
+        const image = document.createElement('img');
+        image.style.cssText = 'display:block;width:100%;height:clamp(72px,23vw,104px);object-fit:cover';
+        media.append(image);
+        context.append(media);
+        if (menu === 'playback-speed') {
+          image.src = landscape(1);
+          image.alt = 'Illustrated coastal hills';
+          let speed = 1;
+          let playing = false;
+          const update = () => {
+            detail.textContent = `${playing ? 'Playing' : 'Paused'} at ${speed}×`;
+            if (playback) playback.playbackRate = speed;
+          };
+          const setSpeed = (label: string) => {
+            const rate = Number(label.replace(/[x×]$/, ''));
+            if (Number.isFinite(rate) && rate > 0) { speed = rate; update(); }
+          };
+          action = createButton({ text: 'Play preview', icon: symbols.playArrow, variant: 'tonal' });
+          action.element.dataset.actionContext = '';
+          action.on('click', () => {
+            playing = !playing;
+            if (playing && !playback && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              playback = image.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }], { duration: 8000, iterations: Infinity, direction: 'alternate' });
+            }
+            if (playing) playback?.play(); else playback?.pause();
+            action?.setText(playing ? 'Pause preview' : 'Play preview').setIcon(playing ? symbols.pause : symbols.playArrow);
+            update();
+          });
+          button.on('click', () => setSpeed(String(state.text)));
+          button.on('select', event => { if (event.item && 'text' in event.item) setSpeed(event.item.text); });
+          update();
+        } else {
+          const slides = ['Trail entrance', 'Viewpoint', 'Route through the hills'];
+          let index = 0;
+          let presenting = false;
+          const showSlide = (presenter = false) => {
+            const name = slides[index]!;
+            image.src = landscape(index);
+            image.alt = name;
+            detail.textContent = presenter ? `Speaker note: introduce the ${name.toLowerCase()}.` : `${presenting ? 'Presenting slide' : 'Slide'} ${index + 1} of ${slides.length} · ${name}`;
+          };
+          action = createButton({ text: 'Next slide', variant: 'tonal' });
+          action.element.dataset.actionContext = '';
+          action.on('click', () => { index = (index + 1) % slides.length; showSlide(); });
+          button.on('click', () => { presenting = true; showSlide(); });
+          button.on('select', event => {
+            if (event.item && 'id' in event.item && event.item.id === 'presenter') showSlide(true);
+            else { presenting = true; index = 0; showSlide(); }
+          });
+          showSlide();
+        }
+      }
+      context.append(detail);
+      if (action) controls.append(action.element);
+      controls.append(button.element);
+      card.append(title, context);
+      const element = document.createElement('section');
+      element.className = 'split-button-scene';
+      element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
+      element.append(card);
+      if (menu === 'enamel') {
+        // The large purchase control needs the width of the checkout footer.
+        element.style.cssText = 'width:min(400px,calc(100vw - 24px));min-width:0;margin-inline:-8px;display:grid;gap:8px';
+        controls.style.padding = '4px';
+        element.append(controls);
+      } else card.append(controls);
+      return { element, destroy: () => { playback?.cancel(); action?.destroy(); button.destroy(); } };
     }
     case 'fab': {
       const button = createFab(components.fab.config(state));

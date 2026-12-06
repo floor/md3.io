@@ -108,6 +108,34 @@ try {
       await panel.fill(page, 'text', 'Publish');
       await frame.getByRole('button', { name: 'Publish', exact: true }).waitFor();
       assert(await frame.locator('[role="menu"]:visible').count() === 0, 'Reconfiguration left an old menu open');
+
+      const scene = frame.locator('.split-button-scene');
+      await panel.chooseScenario(page, 'playback-speed');
+      await scene.getByRole('button', { name: 'Play preview' }).click();
+      await scene.getByText('Playing at 1×', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '1.5x', exact: true }).click();
+      await scene.getByText('Playing at 1.5×', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Playback speeds' }).click();
+      await frame.getByRole('menuitem', { name: '2x', exact: true }).click();
+      await scene.getByText('Playing at 2×', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Pause preview' }).click();
+      await scene.getByText('Paused at 2×', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'slideshow');
+      await scene.getByRole('button', { name: 'Slideshow', exact: true }).click();
+      await scene.getByText('Presenting slide 1 of 3 · Trail entrance', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Next slide', exact: true }).click();
+      await scene.getByText('Presenting slide 2 of 3 · Viewpoint', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: 'Slideshow options' }).click();
+      await frame.getByRole('menuitem', { name: 'Open presenter view', exact: true }).click();
+      await scene.getByText('Speaker note: introduce the viewpoint.', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'enamel-mugs');
+      await scene.getByRole('button', { name: 'Choose a color' }).click();
+      await frame.getByRole('menuitem', { name: 'Forest', exact: true }).click();
+      await scene.getByText('Forest · 12 fl oz', { exact: true }).waitFor();
+      await scene.getByRole('button', { name: '$7.49', exact: true }).click();
+      await scene.getByText('Forest · 1 in cart', { exact: true }).waitFor();
     } else {
       await choose('position', 'bottom-right');
       await page.waitForFunction(slug => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector(`#stage > .mtrl-${slug}`)?.classList.contains(`mtrl-${slug}--bottom-right`), slug);

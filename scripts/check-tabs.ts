@@ -730,6 +730,8 @@ try {
         await waitForOpacity(page);
         const component = components[slug];
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
+        const hasActionScene = !!scenario && slug === 'split-button';
+        if (hasActionScene) previewOnly.push('[data-action-context]');
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
           const all = new Set<string>();
@@ -764,7 +766,7 @@ try {
         // material mounts a snackbar when it is shown: a closed one has no root to find.
         const mountsOnShow = slug === 'snackbar' && (scenario?.options as { visible?: boolean } | undefined)?.visible !== true;
         if (!mountsOnShow) assertComponentRoot(slug, previewClasses.all, `${slug} ${scenarioId} preview`);
-        const previewRoots = previewClasses.visible.filter(isRootClass);
+        const previewRoots = previewClasses.visible.filter(className => isRootClass(className) && !(hasActionScene && className === 'mtrl-card'));
         const previewText = await previewFrame.evaluate(collectVisibleText, previewOnly);
 
         // Collect root classes from mounted tab
