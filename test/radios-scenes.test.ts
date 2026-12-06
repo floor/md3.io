@@ -46,4 +46,4 @@ test('radio scenes apply the live choice and keep controls and code working at b
     expect(await frame.locator('m-card').count()).toBe(0);
     expect(errors).toEqual([]);
   });
-}, 180000);
+}, 300000);

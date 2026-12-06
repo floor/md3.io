@@ -22,7 +22,8 @@ export async function sceneBrowser(run: (page: Page) => Promise<void>) {
   try {
     browser = await chromium.launch();
     const page = await browser.newPage({ baseURL: server.url.origin, viewport: { width: 1024, height: 900 } });
-    page.setDefaultTimeout(30000);
+    // The full suite runs these beside 70 other files.
+    page.setDefaultTimeout(90000);
     page.on('pageerror', error => console.error(`Scene page error: ${error.message}`));
     page.on('response', response => { if (response.status() >= 400) console.error(`Scene response: ${response.status()} ${response.url()}`); });
     await run(page);

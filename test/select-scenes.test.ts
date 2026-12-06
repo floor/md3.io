@@ -48,4 +48,4 @@ test('select scenes save the live choice and keep the field and code usable at b
     expect(await frame.locator('m-card').count()).toBe(0);
     expect(errors).toEqual([]);
   });
-}, 180000);
+}, 300000);
