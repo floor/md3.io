@@ -31,7 +31,7 @@ import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
 import { createAppBar } from 'material/components/top-app-bar';
 import createToolbar from 'material/components/toolbar';
-import createSwitch from 'material/components/switch';
+import { createSwitchScene } from './switch-scene';
 import createRadios from 'material/components/radios';
 import createSlider from 'material/components/slider';
 import createTextField from 'material/components/text-field';
@@ -371,11 +371,7 @@ function create(state: ComponentState) {
       return { element: control.element, destroy: () => { fab?.destroy(); control.destroy(); } };
     }
 
-    case 'switch': {
-      const control = createSwitch(components.switch.config(state));
-      control.on('change', () => { sync({ checked: control.isChecked() }); message(control.isChecked() ? 'Switch on' : 'Switch off'); });
-      return control;
-    }
+    case 'switch': return createSwitchScene(state, sync, message);
     case 'radios': {
       const control = createRadios(components.radios.config(state));
       control.element.setAttribute('aria-label', radioAriaLabel(state));
