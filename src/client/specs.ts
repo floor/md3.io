@@ -7,7 +7,8 @@ import 'material/elements/css/chips';
 import 'material/elements/css/text-field';
 import 'material/elements/css/icon-button';
 import 'material/elements/css/button';
-import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineTextField } from 'material/elements';
+import 'material/elements/css/search';
+import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineTextField } from 'material/elements';
 import { createVList, data, groups } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
@@ -99,7 +100,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
 
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
-  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton();
+  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch();
   mountSuccessColor(life);
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
@@ -117,8 +118,10 @@ registerPage('specs', (content, life) => {
     return values.map(v => v.replace(`${group}:`, ''));
   };
 
+  // The search bar (m-search) names its text in its input event; a text field (the list pages) holds it as value.
+  let typed = '';
   const apply = () => {
-    const query = (search?.value ?? '').trim().toLowerCase();
+    const query = (search?.tagName === 'M-SEARCH' ? typed : search?.value ?? '').trim().toLowerCase();
     const statuses = selected('status');
     const aspects = selected('aspect');
     const refs = selected('ref').length ? selected('ref') : allRefs;
@@ -139,7 +142,25 @@ registerPage('specs', (content, life) => {
     page.dataset.only = refs.length === 1 ? refs[0] : '';
     if (count) count.textContent = String(shown);
   };
-  life.events(search)?.addEventListener('input', apply);
+  life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLInputElement).value ?? ''; apply(); });
+  // The list header's buttons: the filters below it, and every row open or closed.
+  const filters = page.querySelector<HTMLElement>('.matrix-filters');
+  const filtersToggle = page.querySelector<HTMLElement>('.matrix-filters-toggle');
+  life.events(filtersToggle)?.addEventListener('click', () => {
+    const open = filters!.hidden;
+    filters!.hidden = !open;
+    filtersToggle!.setAttribute('aria-expanded', String(open));
+  });
+  const expandAll = page.querySelector<HTMLElement>('.matrix-expand-all');
+  life.events(expandAll)?.addEventListener('click', () => {
+    const open = expandAll!.getAttribute('aria-pressed') !== 'true';
+    expandAll!.setAttribute('aria-pressed', String(open));
+    expandAll!.setAttribute('aria-label', open ? 'Close every property' : 'Open every property');
+    for (const row of rows) {
+      row.classList.toggle('matrix-row--open', open);
+      row.querySelector('.matrix-row__toggle')?.setAttribute('aria-expanded', String(open));
+    }
+  });
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 
   // A row's disclosure: its detail opens below it.

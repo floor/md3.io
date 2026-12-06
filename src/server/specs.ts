@@ -230,23 +230,28 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     + facts(matrix, rows, 1) + `</header>`;
   const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
   const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
-  const controls = `<div class="matrix-controls" role="search">`
-    + m('text-field', { variant: 'outlined', label: 'Search properties', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
-    + `<div class="matrix-chip-groups">`
+  // The list's own header (the owner, 2026-12-06, after M3's token tables): its title on the left; on the right the
+  // search, a button that shows the filters below it, and one that opens or closes every row.
+  const filters = `<div class="matrix-filters" id="matrix-filters" hidden><div class="matrix-chip-groups">`
     + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => REFS.some(r => row.status[r] === st)))).join(''))}</div>`
     + `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, REFS.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>`
     + `<div class="matrix-chip-group"><span>Aspect</span>${m('chips', { selection: 'multiple', 'aria-label': 'Aspect', class: 'matrix-chips', 'data-group': 'aspect' }, aspects.map(a => chip('aspect', a, ASPECT[a] ?? a, countBy(row => row.aspect === a))).join(''))}</div>`
     + `</div></div>`;
-
+  const toolbar = (title: string, badge: string) => `<div class="matrix-toolbar" role="search">`
+    + `<div class="matrix-toolbar__title"><h2 id="${escape(component.id)}-title">${title}</h2>${badge}</div>`
+    + m('search', { placeholder: 'Search properties', 'aria-label': 'Search properties', 'no-expand-on-focus': true, class: 'matrix-search' })
+    + m('icon-button', { icon: symbols.filterList, 'aria-label': 'Filters', 'aria-expanded': 'false', 'aria-controls': 'matrix-filters', class: 'matrix-filters-toggle' })
+    + m('icon-button', { icon: symbols.expandMore, 'aria-label': 'Open every property', 'aria-pressed': 'false', class: 'matrix-expand-all' })
+    + `</div>`;
   const header = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span></div>`;
 
   const extra = id === 'toolbar' ? matrix.components.find(c => c.id === 'bottom-app-bar') : undefined;
   const sections = [component, ...(extra ? [{ ...extra, name: 'Bottom app bar (deprecated)' }] : [])].map((component, index) => {
     const drifts = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
+    const badge = `<span class="matrix-badge${drifts ? ' matrix-badge--drift' : ''}">${drifts ? `${drifts} drift` : 'All match'}</span>`;
     return `<section class="matrix-section" id="${escape(component.id)}" aria-labelledby="${escape(component.id)}-title">`
-      + `<div class="matrix-section__head"><h2 id="${escape(component.id)}-title">${index ? escape(component.name) : 'Properties'}</h2>`
-      + `<span class="matrix-badge${drifts ? ' matrix-badge--drift' : ''}">${drifts ? `${drifts} drift` : 'All match'}</span>`
-      + `<span class="matrix-section__ticks">${REFS.map(r => ticks(component.properties, r)).join('')}</span></div>`
+      + (index ? `<div class="matrix-section__head"><h2 id="${escape(component.id)}-title">${escape(component.name)}</h2>${badge}</div>`
+        : toolbar('Properties', badge) + filters + header)
       + `<ul class="matrix-rows">${component.properties.map(row => rowHtml(row, matrix)).join('')}</ul>`
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
@@ -254,7 +259,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: 'Properties' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}${controls}${header}<div class="matrix-sections">${sections}</div></div>`, ['m-progress']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-expand-all, .matrix-search) { display: none; } .matrix--scripted .matrix-filters { display: block; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), componentCoverage(loadCoverage(matrix.material), component.id), 'matrix-coverage'))}${caution(matrix)}<div class="matrix-panel">${sections}</div></div>`, ['m-progress']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -64,6 +64,23 @@
 /* Rows */
 /* The list as M3's own token tables draw theirs: one tinted container, roomy rows, an open row's details on the surface. */
 .matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-low); }
+/* A component's page: one panel holds the list's header, its filters, the column names and the rows. clip, not
+   hidden, so the column names stay sticky. */
+.matrix-panel { margin-top: 24px; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: clip; background: var(--mtrl-sys-color-surface-container-low); }
+.matrix-panel .matrix-section { padding-top: 0; }
+.matrix-panel .matrix-section + .matrix-section { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-panel .matrix-section__head { padding: 20px 24px 12px; }
+.matrix-panel .matrix-rows { border: 0; border-radius: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-panel .matrix-colhead { margin-top: 0; background: var(--mtrl-sys-color-surface-container-low); }
+.matrix-panel .matrix-colhead, .matrix-panel .matrix-colhead + .matrix-rows { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-panel .matrix-colhead + .matrix-rows { border-top: 0; }
+.matrix-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 12px 12px 24px; }
+.matrix-toolbar__title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.matrix-toolbar__title h2 { margin: 0; font: 400 22px/28px var(--font-sans); }
+.matrix-toolbar .matrix-search { flex: 0 1 360px; min-width: 200px; max-width: none; }
+.matrix-filters { padding: 12px 24px 16px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix-filters[hidden] { display: none; }
+.matrix-expand-all[aria-pressed="true"] { rotate: 180deg; }
 .matrix-row { scroll-margin-top: 120px; }
 .matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .matrix-row:target > .matrix-row__main { background: var(--mtrl-sys-color-secondary-container); }
