@@ -193,7 +193,7 @@ function multisetDifference(left: string[], right: string[]): string[] {
 // control — stays its own unit. The two units are compared as a multiset: two words
 // in two elements stay two entries, so one missing is still a difference. Document
 // order is not compared; the side sheet's opener and title already disagree on it.
-const collectVisibleText = (selectors: string[]) => {
+const collectVisibleText = ({ selectors, subject }: { selectors: string[]; subject?: string }) => {
   const normalise = (value: string) => value.replace(/\s+/g, ' ').trim();
   const emphasis = new Set(['strong', 'em', 'b', 'i', 'mark', 'small', 'abbr', 'sub', 'sup', 'u', 's', 'code']);
   const isPreviewOnly = (element: Element) => selectors.some(selector => element.matches(selector));
@@ -233,9 +233,10 @@ const collectVisibleText = (selectors: string[]) => {
     return nodes;
   };
   const text: string[] = [];
-  const visit = (node: Node) => {
+  const visit = (node: Node, withinSubject: boolean) => {
     if (!(node instanceof Element) || node.matches('script, style') || isPreviewOnly(node)) return;
-    if ((node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) && isVisible(node)) {
+    const included = withinSubject || !!subject && node.matches(subject);
+    if (included && (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) && isVisible(node)) {
       if (node instanceof HTMLInputElement) {
         const ariaLabel = normalise(node.getAttribute('aria-label') ?? '');
         if (ariaLabel) text.push(ariaLabel);
@@ -250,15 +251,15 @@ const collectVisibleText = (selectors: string[]) => {
     }
     // Split buttons render their light-DOM primary label through a shadow-tree label.
     const skipOwn = node.localName === 'm-split-button' && !!node.shadowRoot;
-    if (!skipOwn && isVisible(node)) {
+    if (included && !skipOwn && isVisible(node)) {
       const nodes = ownWords(node);
       const value = normalise(nodes.map(part => part.textContent ?? '').join(''));
       if (value && nodes.some(textHasRect)) text.push(value);
     }
-    for (const child of node.children) if (!emphasis.has(child.localName)) visit(child);
-    node.shadowRoot && [...node.shadowRoot.children].forEach(visit);
+    for (const child of node.children) if (!emphasis.has(child.localName)) visit(child, included);
+    node.shadowRoot && [...node.shadowRoot.children].forEach(child => visit(child, included));
   };
-  visit(document.body);
+  visit(document.body, !subject);
   return text;
 };
 
@@ -730,6 +731,10 @@ try {
         await waitForOpacity(page);
         const component = components[slug];
         const previewOnly = 'previewOnly' in component && component.previewOnly ? [...component.previewOnly] : [];
+        // Badge snippets show the badge API. The preview places it in an app, and
+        // only the Vanilla snippet needs an icon button to illustrate attachment.
+        const subject = slug === 'badge' ? '.mtrl-badge' : undefined;
+        const isComparedRoot = (className: string) => isRootClass(className) && (!subject || `.${className}` === subject);
         const previewClasses = await previewFrame.evaluate((selectors: string[]) => {
           const found = new Set<string>();
           const all = new Set<string>();
@@ -764,8 +769,8 @@ try {
         // material mounts a snackbar when it is shown: a closed one has no root to find.
         const mountsOnShow = slug === 'snackbar' && (scenario?.options as { visible?: boolean } | undefined)?.visible !== true;
         if (!mountsOnShow) assertComponentRoot(slug, previewClasses.all, `${slug} ${scenarioId} preview`);
-        const previewRoots = previewClasses.visible.filter(isRootClass);
-        const previewText = await previewFrame.evaluate(collectVisibleText, previewOnly);
+        const previewRoots = previewClasses.visible.filter(isComparedRoot);
+        const previewText = await previewFrame.evaluate(collectVisibleText, { selectors: previewOnly, subject });
 
         // Collect root classes from mounted tab
         const tabClasses = await page.evaluate(() => {
@@ -799,8 +804,8 @@ try {
           return { visible: [...found], all: [...all] };
         });
         if (!mountsOnShow) assertComponentRoot(slug, tabClasses.all, `${slug} ${scenarioId} ${tab}`);
-        const tabRoots = tabClasses.visible.filter(isRootClass);
-        const tabText = await page.evaluate(collectVisibleText, [] as string[]);
+        const tabRoots = tabClasses.visible.filter(isComparedRoot);
+        const tabText = await page.evaluate(collectVisibleText, { selectors: [], subject });
 
         let missing = previewRoots.filter(c => !tabRoots.includes(c));
         let extra = tabRoots.filter(c => !previewRoots.includes(c));

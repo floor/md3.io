@@ -183,7 +183,10 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     const allowed = tabActiveOptions(state);
     if (!allowed.some(option => option.value === state.active)) state.active = allowed[0]?.value ?? 'inbox';
   }
-  if (slug === 'badge') state.hasLabel = state.variant === 'large';
+  if (slug === 'badge') {
+    state.hasLabel = state.variant === 'large';
+    state.badgeHasTarget = state.scene !== 'chat';
+  }
   if (slug === 'progress' || slug === 'loading-indicator') state.determinate = !state.indeterminate;
   if (slug === 'progress') {
     state.circular = state.variant === 'circular';

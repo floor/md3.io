@@ -11,6 +11,7 @@ import { defineButton } from 'material/elements';
 import { createStepper } from 'material-addons/components/stepper';
 import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
+import { createBadgeScene } from './badge-scenes';
 import createProgress from 'material/components/progress';
 import createLoadingIndicator from 'material/components/loading-indicator';
 import createSnackbar from 'material/components/snackbar';
@@ -121,10 +122,13 @@ function create(state: ComponentState) {
       return { element: control.element, destroy: () => { dispose(); control.destroy(); } };
     }
     case 'badge': {
+      const { scene } = state;
+      const config = components.badge.config(state);
+      if (scene === 'mail' || scene === 'chat' || scene === 'notifications') return createBadgeScene(scene, config, message);
       const host = document.createElement('div');
       const target = createIconButton({ icon: componentIcons.inbox, ariaLabel: 'Inbox', variant: 'tonal' });
       host.append(target.element);
-      const control = createBadge({ ...components.badge.config(state), target: target.element });
+      const control = createBadge({ ...config, target: target.element });
       target.on('click', () => message('Inbox clicked'));
       return { element: host, destroy: () => { control.destroy(); target.destroy(); } };
     }
