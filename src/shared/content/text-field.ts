@@ -29,38 +29,45 @@ const textFieldScenarios: readonly Scenario[] = [
   {
     id: 'amount', name: 'Amount', source: 'https://m3.material.io/components/text-fields/guidelines',
     description: 'An amount with a dollar prefix and a USD suffix.',
-    options: { type: 'number', label: 'Amount', prefixText: '$', suffixText: 'USD', placeholder: '', supportingText: '', value: '', icon: 'none' },
+    options: { scene: 'amount', type: 'number', label: 'Amount', prefixText: '$', suffixText: 'USD', placeholder: '', supportingText: '', value: '', icon: 'none' },
   },
   {
     id: 'password', name: 'Password', source: 'https://m3.material.io/components/text-fields/accessibility',
     description: 'A password with a show or hide button. In the element, the button\'s label waits on `trailing-icon-label`, 3.1.0.',
-    options: { type: 'password', label: 'Password', placeholder: '', supportingText: '', value: '', icon: 'none', trailingIcon: 'visibility', trailingIconLabel: 'Show password' },
+    options: { scene: 'password', type: 'password', label: 'Password', placeholder: '', supportingText: '', value: '', icon: 'none', trailingIcon: 'visibility', trailingIconLabel: 'Show password' },
   },
   {
     id: 'email', name: 'Email', source: 'https://m3.material.io/components/text-fields/guidelines',
     description: 'An email address in error, with a leading icon.',
-    options: { type: 'email', label: 'Email', icon: 'mail', trailingIcon: 'error', error: true, supportingText: 'Enter an email address', placeholder: '', value: '' },
+    options: { scene: 'email', type: 'email', label: 'Email', icon: 'mail', trailingIcon: 'error', error: true, supportingText: 'Enter an email address', placeholder: '', value: '' },
   },
   {
     id: 'search', name: 'Search', source: 'https://m3.material.io/components/text-fields/guidelines',
     description: 'A search field with a clear button.',
-    options: { type: 'search', label: 'Search', value: 'Trail', placeholder: '', supportingText: '', icon: 'none', trailingIcon: 'close', trailingIconLabel: 'Clear' },
+    options: { scene: 'search', type: 'search', label: 'Search', value: 'Trail', placeholder: '', supportingText: '', icon: 'none', trailingIcon: 'close', trailingIconLabel: 'Clear' },
   },
   {
     id: 'message', name: 'Message', source: 'https://m3.material.io/components/text-fields/guidelines',
     description: 'A multiline message with a character counter.',
-    options: { type: 'multiline', label: 'Message', value: 'Hello', placeholder: '', supportingText: '', maxLength: '200' },
+    options: { scene: 'message', type: 'multiline', label: 'Message', value: 'Hello', placeholder: '', supportingText: '', maxLength: '200' },
   },
 ];
+
+const sceneControl = {
+  ...choose('scene', 'Scene', ['none', 'amount', 'password', 'email', 'search', 'message'], 'none', 'select'),
+  labels: { none: 'Field only', amount: 'Amount', password: 'Password', email: 'Email', search: 'Search', message: 'Message' },
+};
+
 export const textFieldComponent = {
   group: 'Selection & input', name: 'Text fields', factory: 'createTextField', variable: 'textField',
   description: 'Enter text with helpful context. Explore field styles, input types, icons, and validation states.',
   summary: 'Text entry with labels and feedback.', styles: ['text-field'],
+  previewStyles: ['card', 'button', 'list', 'divider'],
   scenarios: textFieldScenarios,
   controls: [
     ...section('Appearance', [choose('variant', 'Variant', ['filled', 'outlined'], 'outlined'), choose('density', 'Density', ['default', 'compact'], 'default'), icon(['none', 'heart', 'edit', 'send', 'mail', 'search'], 'none'),
       choose('trailingIcon', 'Trailing icon', ['none', 'close', 'error', 'visibility'], 'none', 'icons'), { ...text('trailingIconLabel', 'Trailing icon label', ''), enabledWhen: 'hasTrailingIcon' }]),
-    ...section('Content', [choose('type', 'Input type', ['text', 'password', 'email', 'number', 'tel', 'url', 'search', 'multiline'], 'text', 'select'), text('label', 'Label', 'Name'), text('value', 'Value', ''), text('placeholder', 'Placeholder', 'Enter your name'), text('prefixText', 'Prefix', ''), text('suffixText', 'Suffix', ''), text('supportingText', 'Supporting text', 'As you would like it displayed'),
+    ...section('Content', [sceneControl, choose('type', 'Input type', ['text', 'password', 'email', 'number', 'tel', 'url', 'search', 'multiline'], 'text', 'select'), text('label', 'Label', 'Name'), text('value', 'Value', ''), text('placeholder', 'Placeholder', 'Enter your name'), text('prefixText', 'Prefix', ''), text('suffixText', 'Suffix', ''), text('supportingText', 'Supporting text', 'As you would like it displayed'),
       { ...range('maxLength', 'Maximum length', '0'), max: 500, step: 10 }]),
     ...section('Behavior', [toggle('error', 'Error'), toggle('required', 'Required'), toggle('readonly', 'Read only'), disabled]),
   ],
