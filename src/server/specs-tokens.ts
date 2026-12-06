@@ -102,7 +102,7 @@ const cell = (token: Token, id: string, label: string) => {
 export function tokenTable(componentName: string, tokens: Token[], m: (tag: string, attrs: Record<string, string | number | boolean | undefined>, children?: string) => string, title: string): string {
   const sets = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b));
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)} (${tokens.filter(t => t.set === set).length})`))).join('');
-  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar"><div class="matrix-toolbar__title">${title}</div>${m('select', { variant: 'filled', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
+  const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar"><div class="sr-only">${title}</div>${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
     + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' }) + `</div></div>`;
   const colhead = `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
   const body = sets.map((set, index) => {

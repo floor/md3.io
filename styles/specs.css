@@ -243,8 +243,11 @@
 /* The M3 token table (local only, behind a flag; src/server/specs-tokens.ts): M3's token tables, with material's,
    Compose Material 3's and Flutter's values beside M3's. */
 .token-table { --token-cols: minmax(220px, 1fr) 168px repeat(3, minmax(88px, 128px)); }
-.token-toolbar .token-set { flex: 0 1 320px; min-width: 220px; }
-.token-toolbar .token-search { flex: 0 1 320px; min-width: 180px; }
+/* The set menu on the left, compact and outlined; a small search on the right (the owner, 2026-12-06). */
+.token-toolbar { padding: 12px 16px; }
+.token-toolbar .token-set { flex: 0 1 300px; min-width: 220px; }
+.token-toolbar .token-search { flex: none; width: 340px; max-width: 100%; margin-left: auto; zoom: 0.8; }
+.token-toolbar { padding: 16px 20px 16px 16px; }
 .token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .token-colhead > span:not(:first-child) { text-align: center; }
 .token-set-body[hidden], .token-group[hidden], .token-row[hidden] { display: none; }
