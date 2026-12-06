@@ -17,7 +17,8 @@ function safe(root: string, name: string): string {
 /** Record the candidate before retention: the next pass copies only this build,
  * never the older files that happen to be present beside it. */
 export function retainPreviousAssets(previous: string, candidate: string): void {
-  previous = resolve(previous); candidate = resolve(candidate);
+  if (lstatSync(previous).isSymbolicLink() || lstatSync(candidate).isSymbolicLink()) throw new Error('preview build roots must not be links');
+  previous = realpathSync(previous); candidate = realpathSync(candidate);
   const current = files(candidate);
   const inventory = resolve(previous, inventoryName);
   const prior: unknown = existsSync(inventory) ? JSON.parse(readFileSync(inventory, 'utf8')) : files(previous);
