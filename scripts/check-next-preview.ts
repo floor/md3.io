@@ -20,11 +20,22 @@ if (baseline) {
   writeFileSync(baseFile, execFileSync('git', ['show', `${baseline}:server.ts`], { cwd: root }));
   try {
     base = await import(baseFile);
-    for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/develop/', '/robots.txt', '/sitemap.xml', '/not-found/']) {
-      const a = await base!.handleRequest(new Request(`http://localhost${path}`)), b = await handleRequest(new Request(`http://localhost${path}`));
-      assert.equal(a.status, b.status, path);
-      assert.deepEqual([...a.headers], [...b.headers], path);
-      assert.equal(await a.text(), await b.text(), `${path}: production bytes before/after`);
+    const snapshot = async (entry: string) => {
+      const env = { ...process.env }; delete env.MD3_PREVIEW;
+      const child = Bun.spawn([process.execPath, resolve(root, 'scripts/preview-production-snapshot.ts'), entry], { env, stdout: 'pipe', stderr: 'pipe' });
+      const [code, output, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+      assert.equal(code, 0, `production snapshot: ${error}`);
+      return JSON.parse(output) as { path: string; status: number; headers: string[][]; body: string }[];
+    };
+    const [before, after] = await Promise.all([snapshot(baseFile), snapshot(resolve(root, 'server.ts'))]);
+    assert.equal(before.length, 8);
+    assert.equal(after.length, before.length);
+    for (let i = 0; i < before.length; i++) {
+      const a = before[i]!, b = after[i]!;
+      assert.equal(a.path, b.path);
+      assert.equal(a.status, b.status, a.path);
+      assert.deepEqual(a.headers, b.headers, a.path);
+      assert.ok(a.body === b.body, `${a.path}: production bytes before/after (fresh processes, same clock/random inputs)`);
     }
   } finally { unlinkSync(baseFile); }
   console.log('Preview production baseline: 8 routes byte-identical with MD3_PREVIEW unset.');
