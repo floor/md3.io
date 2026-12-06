@@ -30,7 +30,7 @@ import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
 import { createAppBarScene } from './app-bar-scene';
-import createToolbar from 'material/components/toolbar';
+import { createToolbarScene } from './toolbar-scene';
 import createSwitch from 'material/components/switch';
 import createRadios from 'material/components/radios';
 import createSlider from 'material/components/slider';
@@ -338,23 +338,7 @@ function create(state: ComponentState) {
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
     case 'app-bar': return createAppBarScene(state, message);
-    case 'toolbar': {
-      const content = toolbarContent(state);
-      const fab = content.fab ? createFab(content.fab) : null;
-      const overflow = content.overflow;
-      const control = createToolbar({
-        ...components.toolbar.config(state),
-        ...(fab ? { fab, fabPosition: content.fabPosition ?? 'end' } : {}),
-        ...(overflow ? { overflow: opener => createMenu({ opener, ...(content.overflowPosition ? { position: content.overflowPosition } : {}), items: overflow }) } : {}),
-      });
-      fab?.on('click', () => message(`${fab.element.getAttribute('aria-label')} clicked`));
-      control.bar.addEventListener('click', (event) => {
-        const item = (event.target as Element).closest('[aria-label]');
-        if (item && item !== control.bar) message(`${item.getAttribute('aria-label')} clicked`);
-      });
-      // The overflow menu's lifecycle is the toolbar's own: it destroys the menu it was given.
-      return { element: control.element, destroy: () => { fab?.destroy(); control.destroy(); } };
-    }
+    case 'toolbar': return createToolbarScene(state, message);
 
     case 'switch': {
       const control = createSwitch(components.switch.config(state));
