@@ -47,6 +47,7 @@ describe('opt-in preview responses', () => {
       expect(body.match(/<aside aria-label="Material next preview">/g)?.length, path).toBe(1);
       expect(body).toContain('<m-card');
       expect(body).toContain('Preview: material 3.18.0-next.10');
+      expect(body).toContain('<meta name="md3-preview" content="material 3.18.0-next.10; next 123abcd">');
       expect(body).toContain('6 Dec 2026');
       expect(body).toContain(`https://github.com/floor/material/commit/${'a'.repeat(40)}`);
       expect(body).toContain('md3.io next 123abcd');

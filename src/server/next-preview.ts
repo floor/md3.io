@@ -23,6 +23,9 @@ export async function loadPreviewMetadata(mode: string | undefined, fetcher: typ
   return metadata;
 }
 
+export const previewMarker = (metadata: PreviewMetadata): string =>
+  `<meta name="md3-preview" content="material ${escape(metadata.version)}; next ${escape(metadata.sha)}">`;
+
 export function previewBanner(metadata: PreviewMetadata): string {
   const date = metadata.published ? `Published <time datetime="${escape(metadata.published)}">${new Date(metadata.published).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time>` : 'Publish date unavailable';
   const commit = metadata.gitHead ? ` · <a href="https://github.com/floor/material/commit/${metadata.gitHead}">Material commit ${metadata.gitHead.slice(0, 7)}</a>` : '';
@@ -41,7 +44,7 @@ export async function previewResponse(response: Response, metadata: PreviewMetad
     // Inside the content column after the fixed shell, also on ordinary 404 pages.
     // Standalone component frames have no main: their banner follows body instead.
     body = body.includes('<main') ? body.replace(/(<main\b[^>]*>)/, `$1${banner}`) : body.replace(/(<body\b[^>]*>)/, `$1${banner}`);
-    body = body.replace('</head>', `${previewStyle}</head>`);
+    body = body.replace('</head>', `${previewMarker(metadata)}${previewStyle}</head>`);
     headers.delete('Content-Length');
     return new Response(body, { status: response.status, headers });
   }
