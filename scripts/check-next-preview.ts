@@ -1,5 +1,5 @@
-// The production response remains byte-identical to the base; the only allowed
-// addition is the home link when the registry's Preview is ahead.
+// The production response remains byte-identical to the base, including its
+// existing home link when the registry's Preview is ahead.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, unlinkSync, mkdirSync } from 'node:fs';
@@ -70,7 +70,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode, 'saved mode is applied before capture');
       await page.waitForTimeout(1000);
       const link = page.getByRole('link', { name: 'See the site on this version' });
-      assert.equal(await link.count(), name === 'after' ? 1 : 0);
+      assert.equal(await link.count(), 1, 'the existing home preview link stays present before and after');
       if (name === 'after') {
         await link.waitFor({ state: 'visible' });
         assert.equal(await link.getAttribute('href'), 'https://next.md3.io/');
