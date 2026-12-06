@@ -1,12 +1,26 @@
 #!/usr/bin/env bash
-# Takes next.md3.io off: removes its sites-enabled link and reloads nginx. The site file and the certificate stay,
-# so the root script cannot run again until they are removed by hand; the lines below say how.
-#   sudo bash /home/floor/md3.io-next/ops/next-preview-root-undo.sh
+# Owner-run undo from the same reviewed merge commit (replace <merge-sha>):
+# sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/next-preview-root-undo.sh)"
+# The preview site file and certificate are kept for inspection.
 set -euo pipefail
+site=/etc/nginx/sites-available/next.md3.io.conf
 link=/etc/nginx/sites-enabled/next.md3.io.conf
-[[ $EUID -eq 0 ]] || { echo 'Run it with sudo.' >&2; exit 1; }
-if [[ -L $link ]]; then rm "$link"; echo "Removed $link."; else echo "$link was not there."; fi
-nginx -t
-systemctl reload nginx
-echo 'next.md3.io is off. Kept: /etc/nginx/sites-available/next.md3.io.conf and its certificate.'
-echo 'To remove those too: certbot delete --cert-name next.md3.io, then delete the site file.'
+stop() { echo "Stopped: $*" >&2; exit 1; }
+[[ $EUID -eq 0 ]] || stop 'run it with sudo.'
+if [[ ! -e $link && ! -L $link ]]; then echo 'No preview link; nothing to undo.'; exit 0; fi
+[[ -L $link && $(readlink "$link") = "$site" ]] || stop 'unexpected preview link; nothing removed.'
+rm -- "$link"
+if ! nginx -t || ! systemctl reload nginx; then
+  ln -s "$site" "$link"
+  stop 'nginx check or reload failed; the preview link was restored.'
+fi
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://md3.io/ --resolve md3.io:443:127.0.0.1) || stop 'production origin request failed.'
+[[ $code = 200 ]] || stop "production origin is $code, expected 200."
+echo 'Production origin: 200. Preview disabled; its site file and certificate are kept.'
+if grep -Rl -- next.md3.io /etc/nginx/sites-enabled/ /etc/nginx/conf.d/; then
+  echo 'An enabled site still references next.md3.io; keep its certificate.'
+else
+  [[ $? = 1 ]] || stop 'cannot inspect enabled configurations; keep the certificate.'
+  echo 'No enabled site references next.md3.io. To remove the certificate: certbot delete --cert-name next.md3.io, then delete the site file.'
+fi
+echo 'If the preview goes for good, the owner deletes the DNS CNAME next in Cloudflare.'

@@ -12,10 +12,14 @@ test('preview nginx block follows the existing proxy conventions', () => {
   const nginx = script.split("<<'NGINX'\n")[1]?.split('\nNGINX')[0] ?? '';
   for (const line of ['server_name next.md3.io;', 'proxy_pass http://127.0.0.1:4301;', 'include /etc/nginx/cloudflare/real-ip.conf;', 'proxy_http_version 1.1;', 'proxy_set_header Host              $host;', 'proxy_set_header X-Forwarded-Proto $scheme;']) expect(nginx).toContain(line);
   for (const header of ['X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy']) expect(nginx).toMatch(new RegExp(`add_header ${header}[^;]+always;`));
+  expect(nginx).toContain('location ^~ /.well-known/acme-challenge/ { allow all; }');
   expect(nginx).not.toContain('4300');
+  expect(script).toContain('/etc/letsencrypt/renewal/next.md3.io.conf');
+  expect(script).toContain('production\nnginx -t\npreview_http\npreview_https');
+  for (const guard of ['! -L', 'grep -Rqsw', '--non-interactive', '--agree-tos', '--account', 'trap', 'rollback', 'readlink']) expect(script).toContain(guard);
   expect(nginx).not.toMatch(/server_name\s+md3\.io;/);
   expect(script).toContain('[[ $EUID -eq 0 ]]');
-  expect(script).toContain('certbot --nginx -d next.md3.io');
+  expect(script).toContain('certbot --nginx --non-interactive --agree-tos --account "$account" --cert-name next.md3.io --redirect -d next.md3.io');
   const undo = readFileSync('ops/next-preview-root-undo.sh', 'utf8');
   expect(undo).toContain('link=/etc/nginx/sites-enabled/next.md3.io.conf');
   expect(undo).not.toMatch(/^certbot delete/m);

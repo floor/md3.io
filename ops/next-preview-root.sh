@@ -1,27 +1,65 @@
 #!/usr/bin/env bash
-# The root part of the next.md3.io preview: one nginx site and its own certificate. Run once, by the owner, on the
-# server, after the preview app answers on 127.0.0.1:4301 (the next.md3.io DNS record is in, proxied):
-#   sudo bash /home/floor/md3.io-next/ops/next-preview-root.sh
-# Undo: sudo bash /home/floor/md3.io-next/ops/next-preview-root-undo.sh
-# md3.io's own site file and certificate are never touched.
+# Owner-run setup, from the reviewed merge commit (replace <merge-sha>):
+# sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/floor/md3.io/<merge-sha>/ops/next-preview-root.sh)"
+# Undo uses the same commit's ops/next-preview-root-undo.sh, fetched the same way.
+# The proxied next CNAME already exists. Production's site and certificate stay intact.
 set -euo pipefail
 umask 022
 site=/etc/nginx/sites-available/next.md3.io.conf
 link=/etc/nginx/sites-enabled/next.md3.io.conf
 step() { printf '\n== %s\n' "$*"; }
 stop() { echo "Stopped: $*" >&2; exit 1; }
-
+absent() { [[ ! -e $1 && ! -L $1 ]]; }
+production() {
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://md3.io/ --resolve md3.io:443:127.0.0.1) || stop 'production origin request failed.'
+  [[ $code = 200 ]] || stop "production origin is $code, expected 200."
+  echo 'Production origin: 200.'
+}
+preview_http() {
+  local headers code
+  headers=$(curl -sSI --max-time 10 http://next.md3.io/ --resolve next.md3.io:80:127.0.0.1) || stop 'preview HTTP origin request failed.'
+  code=${headers%%$'\n'*}
+  [[ "$code" =~ ^HTTP/[^[:space:]]+[[:space:]]301([[:space:]]|$) ]] || stop 'preview HTTP did not redirect with 301.'
+  printf '%s\n' "$headers" | grep -iqE '^location:[[:space:]]*https://next\.md3\.io/[[:space:]]*$' || stop 'preview HTTP redirects somewhere unexpected.'
+}
+preview_https() {
+  local reply headers body code
+  reply=$(curl -sS -i --max-time 10 https://next.md3.io/ --resolve next.md3.io:443:127.0.0.1) || stop 'preview HTTPS origin request failed.'
+  code=${reply%%$'\n'*}
+  [[ "$code" =~ ^HTTP/[^[:space:]]+[[:space:]]200([[:space:]]|$) ]] || stop 'preview HTTPS is not 200.'
+  headers=${reply%%$'\r\n\r\n'*}
+  body=${reply#*$'\r\n\r\n'}
+  printf '%s\n' "$headers" | grep -iqE '^x-robots-tag:[[:space:]]*noindex[[:space:]]*$' || stop 'preview noindex header is missing.'
+  grep -Fq 'Preview: material' <<<"$body" || stop 'preview version banner is missing.'
+  echo 'Preview origin: 200, noindex, version banner present.'
+}
+rollback() {
+  echo 'Setup failed; disabling only the new preview site.' >&2
+  if [[ -L $link && $(readlink "$link") = "$site" ]]; then rm -- "$link"; fi
+  if nginx -t; then systemctl reload nginx || echo 'Rollback reload failed; inspect nginx.' >&2; fi
+  echo 'The site file and any certificate made by certbot are kept for inspection.' >&2
+}
 [[ $EUID -eq 0 ]] || stop 'run it with sudo.'
-
 step '1/6 Checks'
-[[ ! -e $site && ! -e $link ]] || stop "$site or $link exists already."
-curl -fsS -o /dev/null --max-time 5 http://127.0.0.1:4301/ || stop 'the preview app does not answer on 127.0.0.1:4301.'
-echo 'No next.md3.io site yet; the preview app answers.'
-
+for path in "$site" "$link" /etc/letsencrypt/live/next.md3.io /etc/letsencrypt/renewal/next.md3.io.conf; do
+  absent "$path" || stop "$path exists already."
+done
+if grep -Rqsw -- next.md3.io /etc/nginx/sites-enabled/ /etc/nginx/conf.d/; then
+  stop 'an enabled configuration already names next.md3.io.'
+else
+  [[ $? = 1 ]] || stop 'cannot inspect nginx configurations.'
+fi
+nginx -t
+production
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://127.0.0.1:4301/) || stop 'preview app request failed.'
+[[ $code = 200 ]] || stop "preview app is $code, expected 200."
+account=$(sed -n 's/^account = //p' /etc/letsencrypt/renewal/md3.io.conf)
+[[ -n $account && $account =~ ^[A-Za-z0-9_-]+$ ]] || stop 'production certificate account is missing or invalid.'
 step "2/6 Write $site"
 cat > "$site" <<'NGINX'
 # nginx vhost — next.md3.io: md3.io built on material's next release, behind Cloudflare.
-# Bun (pm2 "md3.io-next", port 4301) serves it; nginx only proxies. TLS: certbot --nginx -d next.md3.io
+# Bun (pm2 "md3.io-next", port 4301) serves it; nginx only proxies. TLS: certbot --nginx --cert-name next.md3.io --redirect -d next.md3.io
 server {
     listen 80;
     listen [::]:80;
@@ -46,27 +84,35 @@ server {
         proxy_buffers 8 16k;
     }
 
-    location ~ /\.well-known { allow all; }
+    location ^~ /.well-known/acme-challenge/ { allow all; }
     location ~ /\. { deny all; return 404; }
 
     access_log /var/log/nginx/next.md3.io-access.log;
     error_log  /var/log/nginx/next.md3.io-error.log;
 }
 NGINX
-
 step '3/6 Enable it'
 ln -s "$site" "$link"
-
-step '4/6 nginx -t, then reload'
-if ! nginx -t; then rm -f "$link"; stop 'nginx -t failed; the site was disabled again, nothing reloaded.'; fi
-systemctl reload nginx
-
-step '5/6 Certificate for next.md3.io (certbot --nginx)'
-certbot --nginx -d next.md3.io
-
-step '6/6 nginx -t and a request'
+done=0
+trap 'status=$?; if [[ $done != 1 ]]; then rollback; fi; exit "$status"' EXIT
+step '4/6 nginx check and reload'
 nginx -t
-curl -sI --max-time 10 http://next.md3.io/ | head -5
-curl -sI --max-time 10 https://next.md3.io/ | grep -i -E '^(HTTP|x-robots-tag)'
-echo
+systemctl reload nginx
+production
+# The TLS certificate does not exist until the next step; check HTTP here.
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://next.md3.io/ --resolve next.md3.io:80:127.0.0.1) || stop 'preview HTTP request failed.'
+[[ $code = 200 ]] || stop 'preview HTTP origin is not 200 before certificate setup.'
+step '5/6 Preview certificate'
+certbot --nginx --non-interactive --agree-tos --account "$account" --cert-name next.md3.io --redirect -d next.md3.io
+step '6/6 Check both origins'
+production
+nginx -t
+preview_http
+preview_https
+production
+done=1
+for url in https://next.md3.io/ https://md3.io/; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$url" || true)
+  echo "Public $url: $code"
+done
 echo 'Done: https://next.md3.io/ is the preview.'
