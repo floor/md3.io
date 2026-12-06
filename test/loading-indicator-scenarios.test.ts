@@ -21,7 +21,8 @@ describe('loading indicator scenarios', () => {
   });
 
   test('getting ready is the contained indicator, at the default size', () => {
-    expect(scenario('getting-ready').description).toBe('The device is still getting ready, so the indicator sits in a circle where it has to stand out. This page draws that indicator by itself.');
+    expect(scenario('getting-ready').description).toBe('The device is still getting ready, so a contained indicator sits on a card, with Cancel.');
+    expect(scenario('getting-ready').options.scene).toBe('getting-ready');
     expect(scenario('getting-ready').options.size).toBeUndefined();
     expect(scenario('getting-ready').options.indeterminate).toBeUndefined();
     expect(scenario('getting-ready').options.value).toBeUndefined();
@@ -33,7 +34,8 @@ describe('loading indicator scenarios', () => {
   });
 
   test('loading photos leaves the bare indicator at the page default', () => {
-    expect(scenario('loading-photos').description).toBe('Photos are still on the way, and the indicator waits on the open surface. This page draws that indicator by itself.');
+    expect(scenario('loading-photos').description).toBe('Photos are still on the way, so the indicator waits in the gallery where the grid will appear.');
+    expect(scenario('loading-photos').options.scene).toBe('loading-photos');
     expect(scenario('loading-photos').options.contained).toBeUndefined();
     expect(scenario('loading-photos').options.size).toBeUndefined();
     expect(scenario('loading-photos').options.indeterminate).toBeUndefined();
@@ -45,7 +47,8 @@ describe('loading indicator scenarios', () => {
   });
 
   test('loading the page is the small indicator, and the container stays off', () => {
-    expect(scenario('loading-the-page').description).toBe('A page is loading in a tight spot, so the indicator stays small. This page draws that indicator by itself.');
+    expect(scenario('loading-the-page').description).toBe('A page is loading, so a small indicator sits by the title in the app bar.');
+    expect(scenario('loading-the-page').options.scene).toBe('loading-the-page');
     expect(scenario('loading-the-page').options.contained).toBeUndefined();
     expect(scenario('loading-the-page').options.indeterminate).toBeUndefined();
     const config = components['loading-indicator'].config(stateFor('loading-the-page'));

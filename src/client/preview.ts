@@ -12,7 +12,7 @@ import { createStepper } from 'material-addons/components/stepper';
 import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
 import createProgress from 'material/components/progress';
-import createLoadingIndicator from 'material/components/loading-indicator';
+import { createLoadingIndicatorScene } from './loading-indicator-scene';
 import createSnackbar from 'material/components/snackbar';
 import createTooltip from 'material/components/tooltip';
 import createCard from 'material/components/card';
@@ -129,7 +129,7 @@ function create(state: ComponentState) {
       return { element: host, destroy: () => { control.destroy(); target.destroy(); } };
     }
     case 'progress': return createProgress(components.progress.config(state));
-    case 'loading-indicator': return createLoadingIndicator(components['loading-indicator'].config(state));
+    case 'loading-indicator': return createLoadingIndicatorScene(state, message);
     case 'snackbar': {
       const control = createSnackbar(components.snackbar.config(state));
       const trigger = createButton({ text: 'Show snackbar', variant: 'tonal' });

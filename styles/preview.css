@@ -59,6 +59,17 @@ html[data-component="carousel"] #stage { height: 100%; padding: 24px 0 16px; }
 
 html:is([data-component="badge"], [data-component="progress"], [data-component="loading-indicator"], [data-component="snackbar"], [data-component="tooltip"]) #stage { width: 100%; min-width: 0; }
 #stage > .mtrl-progress--linear { width: min(100%, 360px); }
+/* Loading indicator scenarios: a card, a gallery, or an app bar around the live indicator. */
+#stage > .indicator-scene { width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.indicator-scene__row { display: flex; align-items: center; gap: 16px; padding: 16px 16px 4px; }
+.indicator-scene__copy { flex: 1; min-width: 0; }
+.indicator-scene__title { margin: 0; font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.indicator-scene__title--pad { padding: 16px 16px 0; }
+.indicator-scene__note { margin: 0; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.indicator-scene__actions { display: flex; justify-content: flex-end; padding: 4px 8px 8px; }
+.indicator-scene__gallery { display: grid; place-items: center; min-height: 168px; margin: 12px 16px 16px; border-radius: 12px; background: var(--mtrl-sys-color-surface-container-low); }
+.indicator-scene--page { width: min(100%, 440px); }
+.indicator-scene--page .mtrl-top-app-bar { position: relative; width: 100%; }
 
 /* The app bar: pinned to the preview's top edge. */
 html[data-component="app-bar"] #stage { display: block; width: 100%; padding: 0; }
