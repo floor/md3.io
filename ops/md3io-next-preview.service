@@ -1,0 +1,12 @@
+[Unit]
+Description=Update the material next site preview
+After=network-online.target pm2-admin.service
+Wants=network-online.target
+Requires=pm2-admin.service
+
+[Service]
+Type=oneshot
+User=admin
+WorkingDirectory=/home/floor/md3.io-next
+ExecStart=/bin/bash /home/floor/md3.io-next/scripts/preview-next.sh
+TimeoutStartSec=20min
