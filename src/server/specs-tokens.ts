@@ -99,8 +99,11 @@ const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** A token's name from its id, as M3's tables read: md.comp.button.elevated.container.color → "Button elevated container color". */
-export const tokenName = (token: Token): string => {
-  const words = token.key.replace(/^md\.comp\./, '').split(/[.-]/).join(' ');
+/** The token's name from its key. Within a set whose tokens all share one component, the page already names it
+ *  (the owner, 2026-12-06: "we are in the button"), so the name drops it: "Container color", not "Button container color". */
+export const tokenName = (token: Token, shared = false): string => {
+  const path = token.key.replace(/^md\.comp\./, '').split('.');
+  const words = (shared && path.length > 1 ? path.slice(1) : path).join(' ').split('-').join(' ');
   const toggle = token.toggle && token.toggle !== 'none' ? ` - toggle (${token.toggle})` : '';
   return capital(words) + toggle;
 };
@@ -210,11 +213,12 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   const colhead = `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
   const body = sets.map((set, index) => {
     const mine = tokens.filter(t => t.set === set);
+    const shared = new Set(mine.map(t => t.key.replace(/^md\.comp\./, '').split('.')[0])).size === 1;
     const groups = [...new Set(mine.map(t => t.stateGroup))].sort((a, b) => (STATE_ORDER.indexOf(a) + 99) % 99 - (STATE_ORDER.indexOf(b) + 99) % 99);
     return `<section class="token-set-body" data-set="${escape(set)}"${index ? ' hidden' : ''}>` + groups.map((group, g) => {
       const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
       return `<details class="token-group"${g === 0 ? ' open' : ''}><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${escape(capital(group))}</span><span class="token-group__count">${rows.length}</span>${symbols.expandMore}</summary>`
-        + `<ul class="token-rows">${rows.map(t => `<li class="token-row" data-text="${escape(`${tokenName(t)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}><span class="token-row__name">${escape(tokenName(t))}<span class="token-row__key">${escape(t.key)}</span></span>${visual(t)}${IMPLEMENTATIONS.map(([id, label]) => cell(t, id, label, roles)).join('')}</li>`).join('')}</ul></details>`;
+        + `<ul class="token-rows">${rows.map(t => `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}><span class="token-row__name">${escape(tokenName(t, shared))}<span class="token-row__key">${escape(t.key)}</span></span>${visual(t)}${IMPLEMENTATIONS.map(([id, label]) => cell(t, id, label, roles)).join('')}</li>`).join('')}</ul></details>`;
     }).join('') + `</section>`;
   }).join('');
   // material's measurements with no M3 token, after the sets: their own short folder.
