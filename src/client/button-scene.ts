@@ -39,6 +39,7 @@ export function createButtonScene(state: ComponentState, clicked: () => void, on
   const destroy = () => { for (let i = owned.length - 1; i >= 0; i--) owned[i]!.destroy(); };
   const extra = (text: string, variant: 'filled' | 'outlined') => {
     const control = createButton({ text, variant });
+    control.element.setAttribute('data-scene-context', '');
     owned.push(control);
     control.on('click', () => message(`${text} clicked`));
     return control;
