@@ -248,7 +248,7 @@ const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;
  */
 type ComponentTab = 'overview' | 'playground' | 'develop' | 'specs' | 'accessibility';
 const componentTabLabels: Record<ComponentTab, string> = { overview: 'Overview', playground: 'Playground', develop: 'Develop', specs: 'Specs', accessibility: 'Accessibility' };
-const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', specs: 'table', accessibility: 'accessibility_new' };
+const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', specs: 'style', accessibility: 'accessibility_new' };
 // An add-on's pages are a component's, under /addons/ (the owner, 2026-11-27).
 const componentSection = (slug: string) => isAddon(slug) ? 'addons' : 'components';
 const componentTabHref = (slug: string, tab: ComponentTab) => tab === 'overview' ? `/${componentSection(slug)}/${slug}/` : `/${componentSection(slug)}/${slug}/${tab}/`;
@@ -360,11 +360,12 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
 const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
   { label: 'Get started', href: startHref, icon: 'apps' },
   { label: 'Develop', href: '/develop/', icon: 'code' },
+  // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed; after Develop,
+  // with m3.material.io's Specs icon (style, on https://m3.material.io/components/buttons/specs, read 2026-12-06).
+  ...(specsPublic ? [{ label: 'Specs', href: '/specs/', icon: 'style', selectedIcon: 'style-fill' }] : []),
   { label: 'Styles', href: '/styles/', icon: 'palette' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
-  // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed.
-  ...(specsPublic ? [{ label: 'Specs', href: '/specs/', icon: 'verified', selectedIcon: 'verified-fill' }] : []),
 ];
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
