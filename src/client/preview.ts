@@ -762,11 +762,13 @@ function create(state: ComponentState) {
       element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
       element.append(card);
       if (menu === 'enamel') {
-        // The large purchase control needs the width of the checkout footer.
-        element.style.cssText = 'width:min(400px,calc(100vw - 24px));min-width:0;margin-inline:-8px;display:grid;gap:8px';
-        controls.style.padding = '4px';
-        element.append(controls);
-      } else card.append(controls);
+        element.style.cssText = 'width:min(400px,calc(100vw - 24px));min-width:0;margin-inline:-8px';
+        card.setAttribute('actions-align', 'end');
+        controls.slot = 'actions';
+        // Give the large preset nearly the full card width on phones.
+        controls.style.cssText = 'display:block;width:max-content;max-width:calc(100% + 26px);margin-inline:-13px;padding:4px 2px;box-sizing:border-box;overflow-x:auto';
+      }
+      card.append(controls);
       return { element, destroy: () => { playback?.cancel(); action?.destroy(); button.destroy(); } };
     }
     case 'fab': {
