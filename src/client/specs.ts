@@ -151,7 +151,7 @@ registerPage('specs', (content, life) => {
       if (!swatch) return;
       const [r, g, b] = (getComputedStyle(swatch).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
       const hex = r === undefined ? '' : `#${[r, g, b].map(n => Math.round(n ?? 0).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
-      swatch.title = swatch.hasAttribute('data-baseline') ? `${swatch.dataset.role} · ${hex}, M3's baseline (not yet a material role)` : `${swatch.dataset.role} · ${hex} in the current theme`;
+      swatch.title = `${swatch.dataset.role} · ${hex} in the current theme`;
     });
     life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', apply);
   }

@@ -116,11 +116,12 @@ const short = (value: unknown): string => {
 // A role's swatch: the role as the site's theme draws it now (the theme picker, light or dark), its name on it; the
 // hex shows on hover, read live (specs client). The baseline light hex stands in for a role the theme does not define.
 // material's prefix for its colour variables (a Sass setting; md3.io builds with "mtrl"), and the M3 roles material does
-// not define, drawn from M3's baseline hex (material, 2026-12-06).
+// not define yet (surface-tint arrives in 3.18.0): shown by name only, with no swatch, since a baseline hex would ignore
+// the chosen theme (material and conformance, 2026-12-06).
 const PREFIX = 'mtrl';
 const NOT_MATERIAL = new Set(['surface-tint', 'background', 'on-background']);
-const swatch = (role: { name: string; light?: string }) => NOT_MATERIAL.has(role.name) && role.light
-  ? `<span class="token-swatch" data-role="${escape(role.name)}" data-baseline style="--swatch:${escape(role.light)}"><span>${escape(role.name)}</span></span>`
+const swatch = (role: { name: string; light?: string }) => NOT_MATERIAL.has(role.name)
+  ? `<span class="token-role-only"><span>${escape(role.name)}</span><span class="token-role-only__note">not yet a material role</span></span>`
   : `<span class="token-swatch" data-role="${escape(role.name)}" style="--swatch:var(--${PREFIX}-sys-color-${escape(role.name)}${role.light ? `, ${escape(role.light)}` : ''})"><span>${escape(role.name)}</span></span>`;
 
 /** M3's value, drawn: a swatch per scheme, a corner, a raised tile, "Aa", or the value as text. */
