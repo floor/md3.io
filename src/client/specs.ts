@@ -7,7 +7,9 @@ import 'material/elements/css/chips';
 import 'material/elements/css/text-field';
 import 'material/elements/css/icon-button';
 import 'material/elements/css/button';
-import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineTextField } from 'material/elements';
+import 'material/elements/css/search';
+import 'material/elements/css/select';
+import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField } from 'material/elements';
 import { createVList, data, groups } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
@@ -99,12 +101,70 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
 
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
-  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton();
+  defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect();
   mountSuccessColor(life);
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;
   if (listHost) { mountList(page, listHost, life); return; }
+  // The M3 token table (local only, behind a flag): the set menu shows one set; the search keeps the tokens it names,
+  // opening every folder while it filters.
+  const tokenTable = page.querySelector<HTMLElement>('.token-table');
+  if (tokenTable) {
+    const sets = [...tokenTable.querySelectorAll<HTMLElement>('.token-set-body')];
+    life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', event => {
+      const value = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
+      for (const set of sets) set.hidden = set.dataset.set !== value;
+    });
+    // Open or close every folder of the set shown (the owner, 2026-12-06).
+    const unfold = tokenTable.querySelector<HTMLElement>('.token-unfold');
+    life.events(unfold)?.addEventListener('click', () => {
+      const open = unfold!.getAttribute('aria-pressed') !== 'true';
+      unfold!.setAttribute('aria-pressed', String(open));
+      unfold!.setAttribute('aria-label', open ? 'Close every group' : 'Open every group');
+      unfold!.setAttribute('icon', (open ? unfold!.dataset.iconOpen : unfold!.dataset.iconClosed) ?? '');
+      for (const group of tokenTable.querySelectorAll<HTMLDetailsElement>('.token-set-body:not([hidden]) .token-group')) group.open = open;
+    });
+    // The search and the filter for the tokens material measures, together; either opens every folder while it filters.
+    let query = '';
+    const filter = tokenTable.querySelector<HTMLElement>('.token-measured');
+    let only = false;
+    const empty = tokenTable.querySelector<HTMLElement>('.token-empty');
+    // The folders' own state before a filter opened them all, put back when the filter clears.
+    let opened: Map<HTMLDetailsElement, boolean> | null = null;
+    const apply = () => {
+      for (const row of tokenTable.querySelectorAll<HTMLElement>('.token-row')) {
+        row.hidden = (!!query && !(row.dataset.text ?? '').includes(query)) || (only && !row.hasAttribute('data-measured'));
+      }
+      // A kind's subhead goes with its rows: hidden when none of them shows.
+      for (const kind of tokenTable.querySelectorAll<HTMLElement>('.token-kind')) {
+        let next = kind.nextElementSibling as HTMLElement | null;
+        let shown = false;
+        while (next && !next.classList.contains('token-kind')) { shown ||= !next.hidden; next = next.nextElementSibling as HTMLElement | null; }
+        kind.hidden = !shown;
+      }
+      const groups = [...tokenTable.querySelectorAll<HTMLDetailsElement>('.token-group')];
+      if ((query || only) && !opened) opened = new Map(groups.map(group => [group, group.open]));
+      for (const group of groups) {
+        group.hidden = ![...group.querySelectorAll<HTMLElement>('.token-row')].some(row => !row.hidden);
+        if (query || only) group.open = true;
+        else if (opened) group.open = opened.get(group) ?? group.open;
+      }
+      if (!query && !only) opened = null;
+      if (empty) empty.hidden = sets.some(set => !set.hidden && set.querySelector('.token-group:not([hidden])'));
+    };
+    life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {
+      query = ((event as CustomEvent<{ value?: string }>).detail?.value ?? '').trim().toLowerCase();
+      apply();
+    });
+    // The measured-only button: material's toggle button says whether it is selected.
+    life.events(filter)?.addEventListener('change', event => {
+      const detail = (event as CustomEvent<{ selected?: boolean }>).detail;
+      only = typeof detail?.selected === 'boolean' ? detail.selected : filter!.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') === 'true';
+      apply();
+    });
+    life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', apply);
+  }
   page.classList.add('matrix--scripted');
   const allRefs = (page.dataset.refs ?? 'spec compose').split(' ');
   const rows = [...page.querySelectorAll<HTMLElement>('.matrix-row')];
@@ -117,8 +177,10 @@ registerPage('specs', (content, life) => {
     return values.map(v => v.replace(`${group}:`, ''));
   };
 
+  // The search bar (m-search) names its text in its input event; a text field (the list pages) holds it as value.
+  let typed = '';
   const apply = () => {
-    const query = (search?.value ?? '').trim().toLowerCase();
+    const query = (search?.tagName === 'M-SEARCH' ? typed : search?.value ?? '').trim().toLowerCase();
     const statuses = selected('status');
     const aspects = selected('aspect');
     const refs = selected('ref').length ? selected('ref') : allRefs;
@@ -139,7 +201,17 @@ registerPage('specs', (content, life) => {
     page.dataset.only = refs.length === 1 ? refs[0] : '';
     if (count) count.textContent = String(shown);
   };
-  life.events(search)?.addEventListener('input', apply);
+  life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLInputElement).value ?? ''; apply(); });
+  // The filter bar: its toggle opens and closes it (styles/specs.css moves it); closed, its chips leave the tab order.
+  const filterBar = page.querySelector<HTMLElement>('.matrix-filters');
+  const filtersToggle = page.querySelector<HTMLElement>('.matrix-filters-toggle');
+  life.events(filtersToggle)?.addEventListener('click', () => {
+    const open = filterBar!.classList.toggle('matrix-filters--closed') === false;
+    filterBar!.inert = !open;
+    filtersToggle!.setAttribute('aria-expanded', String(open));
+    filtersToggle!.toggleAttribute('selected', open);
+  });
+
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 
   // A row's disclosure: its detail opens below it.

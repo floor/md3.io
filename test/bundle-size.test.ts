@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { materialSizes } from '../src/server/material-sizes';
 import { componentSlugs } from '../src/shared/components';
+import { isHiddenComponent } from '../src/shared/visibility';
 
 const version = JSON.parse(readFileSync(resolve(import.meta.dir, '../node_modules/material/package.json'), 'utf8')).version as string;
 const page = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
@@ -15,7 +16,7 @@ describe('bundle size', () => {
     const { rows, commit } = materialSizes(version);
     expect(commit).toMatch(/^[0-9a-f]{7,}$/);
     const measured = new Set(rows.map(row => row.slug));
-    expect(componentSlugs.filter(slug => !measured.has(slug))).toEqual([]);
+    expect(componentSlugs.filter(slug => !isHiddenComponent(slug) && !measured.has(slug))).toEqual([]);
     for (const row of rows) expect(row.gzip, row.name).toMatch(/^\d+(\.\d+)? KB$/);
   });
   test('the guide shows the whole table, tree-shaking and how it is measured', async () => {

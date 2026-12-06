@@ -1,0 +1,3509 @@
+{
+ "schema": 3,
+ "family": "cards",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/cards/specs",
+ "activeTokens": 81,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.elevated-card.focus.indicator.outline.offset",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.outer-offset",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.focus.indicator.thickness",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.thickness",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.focus.indicator.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.FocusIndicatorColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.focus.indicator.outline.offset",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "filled",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.outer-offset",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.focus.indicator.thickness",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.thickness",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.focus.indicator.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.FocusIndicatorColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.indicator.outline.offset",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.outer-offset",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.indicator.thickness",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DividerTokens.Thickness",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.thickness",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.indicator.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.FocusIndicatorColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.container.surface-tint-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.container.surface-tint-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.disabled.outline.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "0.12",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlinedCardTokens.DisabledOutlineOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.12,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.disabled.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.outline",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "outline",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.disabled.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.disabled.container.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerLow",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surfaceVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.disabled.container.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.38,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.disabled.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.disabled.container.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerLow",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.disabled.container.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.38,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.disabled.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.container.surface-tint-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.container.shadow-color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "shadow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.container.shape",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "filled",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerMedium",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.medium",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.pressed.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Level0",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.hover.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.icon.size",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.icon.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.icon.size",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.icon.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.icon.size",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.icon.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AssistChipTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline-variant",
+    "light": "#CAC4D0",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "outlineVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.outline.width",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "1dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "1px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "1.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 1.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.container.shadow-color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "shadow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.container.shadow-color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "shadow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.focus.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.FocusStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.focus.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.focus.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Level0",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.hover.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.08",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.hover.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.hover.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level2",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.container.shape",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerMedium",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.medium",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.container.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-low",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerLow",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surfaceContainerLow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.FocusStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.hover.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.08",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.hover.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.hover.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.outline-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline-variant",
+    "light": "#CAC4D0",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "outlineVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.container.shape",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerMedium",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.medium",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.container.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerLow",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.focus.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.FocusStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.focus.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.focus.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Level0",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.hover.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.08",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.hover.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.hover.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.container.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-highest",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-highest",
+    "light": "#E6E0E9",
+    "dark": "#36343B"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerLow",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surfaceContainerHighest",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.dragged.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.state.dragged.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.16",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.16",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.dragged.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.dragged.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.dragged.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.pressed.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "filled",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.PressedStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.pressed.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.pressed.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "filled",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level0",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.dragged.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.state.dragged.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.16",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.16",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.dragged.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.dragged.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.dragged.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level4",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.pressed.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.PressedStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.pressed.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.pressed.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.dragged.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.state.dragged.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.16",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.16",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.dragged.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.dragged.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.dragged.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline-variant",
+    "light": "#CAC4D0",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "outlineVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.dragged.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "AppBarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.pressed.state-layer.opacity",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "StateTokens.PressedStateLayerOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.pressed.state-layer.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.Color",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.pressed.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.outline-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline-variant",
+    "light": "#CAC4D0",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "outlineVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "card/focus-ring/elevated/focus",
+   "property": "Focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "card/focus-ring/filled/focus",
+   "property": "Keyboard focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  },
+  {
+   "row": "card/focus-ring/outlined/focus",
+   "property": "Keyboard focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 17,
+  "mappedRows": 14,
+  "unmappedRows": 3,
+  "materialTokens": 24,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ }
+}

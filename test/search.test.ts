@@ -3,7 +3,7 @@ import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
 import { SECTIONS, nameForms, searchSite, tokenize } from '../src/server/search';
 import { componentSlugs, components as componentRegistry } from '../src/shared/components';
-import { addonsPublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, isHiddenComponent, stylesPublic } from '../src/shared/visibility';
 
 
 const components = (query: string) => searchSite(query).filter(result => result.section === 'Components').map(result => result.url);
@@ -58,8 +58,8 @@ describe('site search', () => {
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
   });
   test('a singular or plural name finds that component first', () => {
-    expect(componentSlugs).toHaveLength(37);
-    for (const slug of componentSlugs) {
+    expect(componentSlugs).toHaveLength(38);
+    for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
       for (const query of nameForms(componentRegistry[slug].name)) {
         expect(searchSite(query)[0]?.url, query).toBe(`/components/${slug}/`);
       }

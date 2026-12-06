@@ -1,4 +1,4 @@
-// Every component's playground, once at Default and once per named scenario. Each load
+// Every published component's playground (and every add-on's), once at Default and once per named scenario. Each load
 // must report ready, show the normalized state on every control, and put that same
 // state's snippet in the code panel, with no console error and no failed response.
 // Custom and an unknown id are not part of this loop.
@@ -7,8 +7,12 @@ import { openSettings, showCode } from './panel-driver';
 import { handleRequest } from '../server';
 import { componentCode, componentSlugs, components, initialComponentState, normalizeComponentState } from '../src/shared/components';
 import { addonSlugs, componentPlaygroundHref } from '../src/shared/addons';
+import { isHiddenComponent } from '../src/shared/visibility';
 
-const playgroundSlugs = [...componentSlugs, ...addonSlugs];
+// The published site's components: one not published yet (scaffold) is reviewed under `bun run dev`, not here.
+const playgroundSlugs = [...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...addonSlugs];
+const skipped = componentSlugs.filter(slug => isHiddenComponent(slug));
+if (skipped.length) console.log(`scenarios: not published, not checked here: ${skipped.join(', ')}`);
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const base = server.url.toString();

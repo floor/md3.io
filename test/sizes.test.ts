@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { handleRequest } from '../server';
 import { componentSlugs } from '../src/shared/components';
+import { isHiddenComponent } from '../src/shared/visibility';
 import { addonSizes, componentSize, sizes } from '../src/server/sizes';
 import { addonSlugs } from '../src/shared/addons';
 import { elementMeta } from '../src/server/elements-meta';
@@ -14,8 +15,10 @@ describe('component sizes', () => {
   });
 
   test('cover every component, for the factory and the element', () => {
-    expect(Object.keys(sizes.components).sort()).toEqual([...componentSlugs].sort());
-    for (const slug of componentSlugs) for (const flavour of ['factory', 'element'] as const) {
+    // The components the site shows: a page kept off production (scaffold) has no measurement yet.
+    const shown = componentSlugs.filter(slug => !isHiddenComponent(slug));
+    expect(Object.keys(sizes.components).sort()).toEqual([...shown].sort());
+    for (const slug of shown) for (const flavour of ['factory', 'element'] as const) {
       const size = sizes.components[slug]![flavour];
       expect(size.alone).toBeGreaterThan(size.added);
       expect(size.added).toBeGreaterThan(0);

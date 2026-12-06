@@ -1,3 +1,4 @@
+import { isHiddenComponent } from '../src/shared/visibility';
 import { describe, expect, test } from 'bun:test';
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -33,7 +34,8 @@ describe('site routes and documentation', () => {
     }
   });
   test('each component reference is its Develop tab, linked to its playground', async () => {
-    for (const slug of componentSlugs) {
+    // A component not published yet keeps its former address (src/shared/visibility.ts).
+    for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
       const old = await get(`/docs/components/${slug}/`);
       expect([slug, old.status, old.headers.get('Location')]).toEqual([slug, 301, `/components/${slug}/develop/`]);
       expect(await (await get(`/components/${slug}/develop/`)).text()).toContain(`href="/components/${slug}/"`);
@@ -394,7 +396,7 @@ describe('extended fab scenarios', () => {
     expect(config.variant).toBe('primary-container');
   });
   test('each figure is the pill, and Save draft has no icon', () => {
-    expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual(['compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft']);
+    expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual(['compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft', 'add-to-basket']);
     expect(apply('compose').variant).toBe('tertiary-container');
     expect(apply('compose').icon).toBe(symbols.edit);
     expect(apply('check-out').text).toBe('Check out');
