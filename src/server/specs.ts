@@ -116,12 +116,16 @@ const refSource = (row: Row, ref: Ref, matrix: Matrix): string => {
   if (ref === 'spec') {
     const spec = row.spec;
     if (!spec?.value) return 'The Material 3 guidelines give no value.';
-    return `<a class="text-link" href="${escape(spec.url ?? matrix.references.spec.url)}">Material 3 guidelines${spec.section ? `, ${escape(spec.section)}` : ''}</a>, read ${date(spec.read ?? matrix.references.spec.read)}`;
+    // The token's id, linked to its page, and the date it was read (the owner, 2026-12-06: no source label).
+    const token = spec.section?.split(' · ').at(-1) ?? 'Tokens & specs';
+    return `<a class="text-link" href="${escape(spec.url ?? matrix.references.spec.url)}">${escape(token)}</a>, read ${date(spec.read ?? matrix.references.spec.read)}`;
   }
   const compose = row.compose;
   if (!compose?.value) return 'Compose Material 3 gives no value.';
   const name = `${compose.file?.replace(/\.kt$/, '')}.${compose.symbol}`;
-  return `Compose Material 3 ${escape(matrix.references.compose.version)}, ${compose.url ? `<a class="text-link" href="${escape(compose.url)}${compose.line ? `#L${compose.line}` : ''}">${escape(name)}</a>` : escape(name)}`;
+  // Its source line alone (the owner, 2026-12-06); the url may carry the line already.
+  const href = compose.url && compose.line && !compose.url.includes('#') ? `${compose.url}#L${compose.line}` : compose.url;
+  return href ? `<a class="text-link" href="${escape(href)}">${escape(name)}</a>` : escape(name);
 };
 
 const glyph = (status: Status, ref: Ref) =>
@@ -141,8 +145,9 @@ const rowHtml = (row: Row, matrix: Matrix): string => {
     // The row's disclosure, at its end (the owner, 2026-12-06).
     + m('icon-button', { icon: symbols.expandMore, 'aria-label': `Details: ${row.property}${qualifier ? `, ${qualifier}` : ''}`, 'aria-expanded': 'false', 'aria-controls': detail, class: 'matrix-row__toggle', size: 'xs' })
     + `</div><dl class="matrix-detail" id="${detail}">`
-    + REFS.map(r => `<div><dt>${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
-    + `<div><dt>material</dt><dd><strong>${escape(row.material.value)}</strong>, ${engines}</dd></div>`
+    // Each column's detail under its column, unlabelled on screen (the owner, 2026-12-06); the names stay for readers.
+    + REFS.map(r => `<div><dt class="sr-only">${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
+    + `<div><dt class="sr-only">material</dt><dd><strong>${escape(row.material.value)}</strong>${row.material.engines ? `, ${engines}` : ''}</dd></div>`
     + `<div><dt>Aspect</dt><dd>${escape(ASPECT[row.aspect] ?? row.aspect)}</dd></div>`
     + (row.note || row.issue ? `<div><dt>Note</dt><dd>${row.note ? escape(referenceProse(row.note)) : ''}${row.issue ? ` <a class="text-link" href="${escape(row.issue)}">Issue</a>` : ''}</dd></div>` : '')
     + '</dl></li>';
