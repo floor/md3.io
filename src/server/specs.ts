@@ -165,7 +165,7 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
   return `<dl class="matrix-facts">`
-    + fact('M3 guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">${escape(guidelinesFullName)}</a>`, `read ${date(matrix.references.spec.read)}`)
+    + fact('M3 guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">Material Design 3</a>`, `read ${date(matrix.references.spec.read)}`)
     + fact('Compose M3', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`)
     + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
     + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
