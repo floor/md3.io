@@ -222,7 +222,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped"><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
   return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}`
     // One tooltip for the whole table, moved to the value the pointer or focus reaches.
-    + m('tooltip', { class: 'token-tip', 'no-show-on-hover': true, 'no-show-on-focus': true, text: ' ' }, '')
+    + m('tooltip', { class: 'token-tip', position: 'top', 'no-show-on-hover': true, 'no-show-on-focus': true, text: ' ' }, '')
     // The dots' legend, after the list.
     + `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul></div>`;
 }
