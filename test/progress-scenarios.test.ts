@@ -16,12 +16,14 @@ describe('progress scenarios', () => {
     const keys = new Set(components.progress.controls.map(control => control.key));
     for (const item of components.progress.scenarios) {
       expect(item.source).toBe('https://m3.material.io/components/progress-indicators/guidelines');
+      expect(item.options.scene).toBe(item.id);
       for (const key of Object.keys(item.options)) expect(keys.has(key)).toBe(true);
     }
+    expect(components.progress.previewStyles).toEqual(['card', 'list', 'button', 'icon-button', 'divider']);
   });
 
   test('loading episodes is an indeterminate bar, with the label from the figure', () => {
-    expect(scenario('loading-episodes').description).toBe('My episodes are still loading, and there is no amount to show yet, so the bar slides along its track. This page draws that bar by itself.');
+    expect(scenario('loading-episodes').description).toBe('My episodes are still loading, and there is no amount to show yet, so the bar slides along its track above the list.');
     expect(scenario('loading-episodes').options.value).toBeUndefined();
     expect(scenario('loading-episodes').options.buffer).toBeUndefined();
     expect(scenario('loading-episodes').options.variant).toBeUndefined();
@@ -35,7 +37,7 @@ describe('progress scenarios', () => {
   });
 
   test('loading the article leaves value at 45 and clears the buffer band', () => {
-    expect(scenario('loading-article').description).toBe('A news article is opening, and the bar shows how far it has come. This page draws that bar by itself.');
+    expect(scenario('loading-article').description).toBe('A news article is opening, and the bar under its header shows how far it has come.');
     expect(scenario('loading-article').options.value).toBeUndefined();
     expect(scenario('loading-article').options.showStopIndicator).toBeUndefined();
     expect(scenario('loading-article').options.indeterminate).toBeUndefined();
@@ -51,7 +53,7 @@ describe('progress scenarios', () => {
   });
 
   test('copying files is 76.8 GB of 128 GB, which is 60', () => {
-    expect(scenario('copying-files').description).toBe('Files are copying, 76.8 GB of 128 GB, so the bar is past halfway and ends in a stop. This page draws that bar by itself.');
+    expect(scenario('copying-files').description).toBe('Files are copying, 76.8 GB of 128 GB, so the bar is past halfway and ends in a stop.');
     expect(scenario('copying-files').options.showStopIndicator).toBeUndefined();
     expect(scenario('copying-files').options.showLabel).toBeUndefined();
     const config = components.progress.config(stateFor('copying-files'));
@@ -65,7 +67,7 @@ describe('progress scenarios', () => {
   });
 
   test('more photos is a wavy circle at the default size', () => {
-    expect(scenario('more-photos').description).toBe('More photos are on the way, and a wavy circle waits where they will appear. This page draws that circle by itself.');
+    expect(scenario('more-photos').description).toBe('More photos are on the way, and a wavy circle waits below the album where they will appear.');
     expect(scenario('more-photos').options.size).toBeUndefined();
     const config = components.progress.config(stateFor('more-photos'));
     expect(config.variant).toBe('circular');
@@ -77,7 +79,7 @@ describe('progress scenarios', () => {
   });
 
   test('download is a flat circle, and size and shape stay at the defaults', () => {
-    expect(scenario('download').description).toBe('Downloading an episode is a short wait, so a flat circle stands in for the Download label. This page draws that circle by itself.');
+    expect(scenario('download').description).toBe('Downloading an episode is a short wait, so a flat circle stands in for the Download action.');
     expect(scenario('download').options.shape).toBeUndefined();
     expect(scenario('download').options.size).toBeUndefined();
     const config = components.progress.config(stateFor('download'));

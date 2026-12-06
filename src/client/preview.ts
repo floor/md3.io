@@ -11,7 +11,7 @@ import { defineButton } from 'material/elements';
 import { createStepper } from 'material-addons/components/stepper';
 import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
-import createProgress from 'material/components/progress';
+import { createProgressScene } from './progress-scene';
 import createLoadingIndicator from 'material/components/loading-indicator';
 import createSnackbar from 'material/components/snackbar';
 import createTooltip from 'material/components/tooltip';
@@ -128,7 +128,7 @@ function create(state: ComponentState) {
       target.on('click', () => message('Inbox clicked'));
       return { element: host, destroy: () => { control.destroy(); target.destroy(); } };
     }
-    case 'progress': return createProgress(components.progress.config(state));
+    case 'progress': return createProgressScene(state, message);
     case 'loading-indicator': return createLoadingIndicator(components['loading-indicator'].config(state));
     case 'snackbar': {
       const control = createSnackbar(components.snackbar.config(state));
