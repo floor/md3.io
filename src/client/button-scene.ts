@@ -52,13 +52,12 @@ export function createButtonScene(state: ComponentState, clicked: () => void, on
         headline: 'Ep. 15 · Adaptive layouts',
         supportingText: '41 min · 48 MB',
         leading: { type: 'icon', content: symbols.podcasts },
-        trailing: { type: 'control', content: button.element },
       }],
     });
     owned.push(list);
-    const card = createCard({ variant: 'outlined' });
+    const card = createCard({ variant: 'outlined', actions: { actions: [button.element], align: 'end' } });
     owned.push(card);
-    card.element.append(list.element);
+    card.element.insertBefore(list.element, card.element.firstChild);
     return { element: fit(card, 'min(100%, 420px)').element, destroy };
   }
 
