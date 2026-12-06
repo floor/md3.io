@@ -136,7 +136,7 @@ export function createTextFieldScene(
 
     const filterRows = (query: string) => {
       const q = query.trim().toLowerCase();
-      for (const row of list.element.querySelectorAll<HTMLElement>('.mtrl-list-item')) {
+      for (const row of list.element.querySelectorAll<HTMLElement>('[role="listitem"], li')) {
         row.hidden = !!q && !(row.textContent ?? '').toLowerCase().includes(q);
       }
     };
