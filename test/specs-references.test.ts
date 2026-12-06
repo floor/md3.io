@@ -20,9 +20,12 @@ describe('Specs reference names', () => {
     const response = await handleRequest(new Request(`http://localhost${path}`));
     const html = await response.text();
     expect(response.status).toBe(200);
-    expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the facts link reads Material Design 3 (the owner, 2026-12-06)
-    expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
-    expect(html.split(composeFullName)).toHaveLength(3);
+    expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
+    // A component's page: the reference's card; the index pages: the facts.
+    const component = path.startsWith('/components/');
+    if (component) expect(html).toMatch(/matrix-card__browser">Material Design 3<\/p><p class="matrix-card__score"><strong>The reference</);
+    else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
+    expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
     expect(bareCompose.test(textOf(html))).toBe(false);
     expect(urlName.test(html)).toBe(false);
     expect(html).not.toContain('with no specification value');

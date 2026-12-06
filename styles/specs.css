@@ -27,6 +27,8 @@
 .matrix-card m-progress { flex: none; }
 .matrix-card__rest { margin-top: 12px !important; font-size: 13px; color: var(--text-muted); }
 .matrix-card::part(card), .matrix-card .mtrl-card { padding: 8px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-low); }
+/* The cards in a row share its height. */
+.matrix-summary > .matrix-card::part(card), .matrix-summary > .matrix-card .mtrl-card { height: 100%; box-sizing: border-box; }
 
 /* Caution line */
 .matrix-caution { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 12px 16px; border-radius: 12px; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); font-size: 14px; line-height: 1.5; }
