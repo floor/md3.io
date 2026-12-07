@@ -204,6 +204,16 @@ export const statusOf = (status: string) => status === 'match' || status === 'me
   : status === 'differs' || status === 'has-value-different' ? 'differs' : status === 'not-applicable' ? 'not-applicable' : 'no-value';
 const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', 'no-value': 'No value', 'not-applicable': 'Not applicable' };
 
+/** Coverage counts both matching and differing values; it never treats a rounded 100% as full coverage. */
+export function tokenCoverage(tokens: Token[], id: string) {
+  const statuses = tokens.map(t => statusOf(t.implementations?.[id]?.status ?? ''));
+  const match = statuses.filter(s => s === 'match').length;
+  const differs = statuses.filter(s => s === 'differs').length;
+  const valued = match + differs, total = tokens.length;
+  return { statuses, match, differs, valued, total, share: total ? Math.round(100 * valued / total) : 0,
+    state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
+}
+
 /** Whether an implementation has a value (matching M3 or not) for any of these tokens. */
 export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'differs'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
 

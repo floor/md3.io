@@ -15,7 +15,7 @@ import type { Database } from 'bun:sqlite';
 import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db';
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
-import { componentTokens, hasValues, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenFolderLabel, kindOf, tokenName, type Token } from './specs-tokens';
+import { componentTokens, hasValues, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenFolderLabel, tokenCoverage, kindOf, tokenName, type Token } from './specs-tokens';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -252,27 +252,40 @@ const strip = (rows: Row[], ref: Ref) =>
 
 /** The matrix's index, as the Components page: the hero, then a card per component in its category, its
  *  stage the component's scores against each reference. */
+/** The Overview and Coverage use the same component set and the same measured/declared figures. */
+export function componentTokenCoverage() {
+  return load().components.flatMap(component => {
+    const own = componentTokens(component.id);
+    return own ? [{ id: component.id, name: component.name, own, material: tokenCoverage(own.tokens, 'material'), compose: tokenCoverage(own.tokens, 'compose') }] : [];
+  });
+}
+
+function overviewTokenData(figures: ReturnType<typeof componentTokenCoverage>) {
+  const all = new Map<string, Token>();
+  let read = '', measured: { version: string; date: string } | null = null;
+  for (const { own } of figures) {
+    for (const t of own.tokens) all.set(t.key, t);
+    if (own.read > read) read = own.read;
+    if (own.measured && (!measured || own.measured.date > measured.date)) measured = own.measured;
+  }
+  return { count: all.size, read, tokens: [...all.values()], measured };
+}
+
 export function specsIndex(sections: { id: string; name: string; items: { slug: string }[] }[]): { html: string } {
   const matrix = load();
   const byId = new Map(matrix.components.map(component => [component.id, component]));
   const rows = matrix.components.flatMap(component => component.properties);
   // Every M3 token once (a token may sit in two components' sets), for the overview's cards (the owner, 2026-12-07:
   // the overview counts as the component pages do).
-  const m3Of = new Map(matrix.components.map(c => [c.id, componentTokens(c.id)] as const));
-  const all = new Map<string, Token>();
-  let read = '', measured: { version: string; date: string } | null = null;
-  for (const found of m3Of.values()) {
-    if (!found) continue;
-    for (const t of found.tokens) all.set(t.key, t);
-    if (found.read > read) read = found.read;
-    if (found.measured && (!measured || found.measured.date > measured.date)) measured = found.measured;
-  }
+  const figures = componentTokenCoverage();
+  const byComponent = new Map(figures.map(figure => [figure.id, figure]));
+  const m3Of = new Map(figures.map(figure => [figure.id, figure.own]));
+  const { count, read, tokens: allTokens, measured } = overviewTokenData(figures);
   const RANK = (s: string) => s === 'match' ? 0 : s === 'differs' ? 1 : 2;
   // A component's stage: material measured and Compose declared, out of its M3 tokens, a mark per token.
-  const m3Stage = (tokens: Token[]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'drift'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
-    const statuses = tokens.map(t => statusOf(t.implementations[id]?.status ?? 'no-value'));
-    const match = statuses.filter(s => s === 'match').length, differs = statuses.filter(s => s === 'differs').length, valued = match + differs;
-    const share = Math.round((valued / tokens.length) * 100);
+  const m3Stage = (figure: ReturnType<typeof componentTokenCoverage>[number]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'drift'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
+    const tokens = figure.own.tokens;
+    const { statuses, match, differs, valued, share } = figure[id];
     const marks = [...statuses].sort((a, b) => RANK(a) - RANK(b))
       .map(s => `<i class="matrix-tick matrix-tick--${s === 'match' ? 'match' : s === 'differs' ? 'drift' : 'no-value'}"></i>`).join('');
     return `<div class="matrix-stage__ref"><span class="matrix-stage__label">${label}<span class="matrix-stage__count">${valued} of ${tokens.length} ${verb}${differs ? ` · ${differs} ${off}` : ''}</span></span><span class="matrix-stage__percent">${share}%</span>`
@@ -285,7 +298,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
       const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3><p>${own.tokens.length} M3 tokens</p>`
         + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: specs`)}"><span class="mtrl-button__text">Specs</span></a>`
         + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
-      return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, m3Stage(own.tokens) + body);
+      return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, m3Stage(byComponent.get(component.id)!) + body);
     }
     const drift = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
     const noValue = component.properties.filter(row => REFS.every(r => row.status[r] === 'no-value')).length;
@@ -309,8 +322,8 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     if (!items.length) return '';
     return `<section class="component-catalog__section docs-group" aria-labelledby="matrix-${escape(section.id)}"><h2 id="matrix-${escape(section.id)}">${escape(section.name)}</h2><div class="component-grid">${items.map(card).join('')}</div></section>`;
   }).join('');
-  const head = all.size
-    ? implementationCards(matrix, rows, null, { count: all.size, read, tokens: [...all.values()], measured }) + M3_LEGEND
+  const head = count
+    ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured }) + M3_LEGEND
     : facts(matrix, rows, matrix.components.length) + summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage')) + LEGEND;
   return { html: `<div class="matrix-index">${head}${caution(matrix)}${grid}</div>` };
 }
@@ -536,8 +549,29 @@ export function specsCoverageRows(params: URLSearchParams): { items: { id: strin
   return { total: matching.length, items: matching.slice(offset, offset + limit).map(e => ({ id: `${e.file}/${e.token}`, group: componentName(e.component), html: tokenLine(e), csv: [componentName(e.component), e.file, e.token, e.kind, String(e.value ?? ''), e.status, e.rowId ?? e.reason ?? ''] })) };
 }
 
+function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage>): { html: string } {
+  const matrix = load();
+  const options = [['name', 'Name'], ['material', 'material coverage'], ['compose', 'Compose Material 3 coverage']].map(([value, name]) => m('select-option', { value }, name!)).join('');
+  const toolbar = `<div class="matrix-header matrix-controls" role="search"><div class="matrix-toolbar token-toolbar">`
+    + m('select', { variant: 'outlined', density: 'compact', label: 'Sort by', value: 'name', class: 'token-set coverage-sort' }, options)
+    + m('search', { placeholder: 'Search components', 'aria-label': 'Search components', 'no-expand-on-focus': true, class: 'token-search coverage-search' }) + '</div>';
+  const filters = `<div class="matrix-chip-groups matrix-token-filters">${[['material', 'material'], ['compose', 'Compose Material 3']].map(([id, label]) => `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, ['full', 'partial', 'none'].map(state => m('chip', { variant: 'filter', value: `${id}:${state}`, label: state[0]!.toUpperCase() + state.slice(1) })).join(''))}</div>`).join('')}</div></div>`;
+  const cell = (figure: typeof figures[number], id: 'material' | 'compose') => {
+    const { valued, total, share, differs } = figure[id];
+    const label = id === 'material' ? 'material' : 'Compose Material 3', verb = id === 'material' ? 'measured' : 'declared';
+    return `<div class="component-coverage__impl"><span class="component-coverage__label">${label}</span><div class="component-coverage__numbers"><span>${valued} of ${total} ${verb}</span><strong>${share}%</strong></div>`
+      + m('progress', { variant: 'linear', value: share, max: 100, buffer: 0, class: `component-coverage__meter${differs ? ' component-coverage__meter--differs' : ''}`, 'aria-label': `${figure.name}, ${label}: ${valued} of ${total} M3 tokens ${verb}, ${share}%` }) + '</div>';
+  };
+  const rows = [...figures].sort((a,b) => a.name.localeCompare(b.name)).map(figure => `<li class="component-coverage__row" data-name="${escape(figure.name)}" data-search="${escape(`${figure.name} ${figure.id}`.toLowerCase())}" data-material="${figure.material.state}" data-compose="${figure.compose.state}" data-material-share="${figure.material.valued / figure.material.total}" data-compose-share="${figure.compose.valued / figure.compose.total}"><a href="/components/${figure.id}/specs/">${escape(figure.name)}</a><span class="component-coverage__total">${figure.own.tokens.length}</span>${cell(figure, 'material')}${cell(figure, 'compose')}</li>`).join('');
+  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">M3 coverage</h2><p>How many of each component's M3 tokens each implementation has a value for: measured in material, declared in Compose Material 3.</p></header>`;
+  const cards = implementationCards(matrix, matrix.components.flatMap(c => c.properties), null, overviewTokenData(figures));
+  return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted">${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span><span>Compose Material 3</span></div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
+}
+
 /** The Coverage tab's page: the coverage line and per-status cards, search and filters, the list and the tray. */
 export function specsCoverage(): { html: string } {
+  const figures = componentTokenCoverage();
+  if (figures.length) return componentCoveragePage(figures);
   const coverage = latestCoverage();
   if (!coverage) return { html: '<p>No coverage file yet.</p>' };
   const t = coverage.totals;

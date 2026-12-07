@@ -122,6 +122,35 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   });
 }
 
+/** Component coverage is small enough to filter and sort its server-rendered rows in place. */
+function mountComponentCoverage(page: HTMLElement, life: PageLifecycle): void {
+  const list = page.querySelector<HTMLElement>('.component-coverage__rows')!;
+  const rows = [...list.querySelectorAll<HTMLElement>('.component-coverage__row')];
+  const sort = page.querySelector<Picked>('.coverage-sort')!;
+  const count = page.querySelector<HTMLElement>('[data-matrix-count]')!;
+  const empty = page.querySelector<HTMLElement>('.matrix-empty')!;
+  let query = '';
+  const selected = (id: string) => {
+    const value = page.querySelector<Picked>(`[data-group="${id}"]`)?.value;
+    return (Array.isArray(value) ? value : value ? [value] : []).map(value => value.replace(`${id}:`, ''));
+  };
+  const apply = () => {
+    const filters = { material: selected('material'), compose: selected('compose') };
+    const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    for (const row of rows) row.hidden = !words.every(word => (row.dataset.search ?? '').includes(word))
+      || (['material', 'compose'] as const).some(id => filters[id].length && !filters[id].includes(row.dataset[id] ?? ''));
+    const key = String(sort.value ?? 'name');
+    const ordered = [...rows].sort((a,b) => (key === 'name' ? 0 : Number(b.dataset[`${key}Share`]) - Number(a.dataset[`${key}Share`])) || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? ''));
+    for (const row of ordered) list.append(row);
+    const shown = rows.filter(row => !row.hidden).length;
+    count.textContent = String(shown);
+    empty.hidden = shown > 0;
+  };
+  life.events(page.querySelector('.coverage-search'))?.addEventListener('input', event => { query = (event as CustomEvent<{ value?: string }>).detail?.value ?? ''; apply(); });
+  life.events(sort)?.addEventListener('change', apply);
+  for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
+}
+
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
   defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect();
@@ -129,6 +158,7 @@ registerPage('specs', (content, life) => {
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;
+  if (page.classList.contains('matrix--component-coverage')) { mountComponentCoverage(page, life); return; }
   if (listHost) { mountList(page, listHost, life); return; }
   // The M3 token table (local only, behind a flag): the set menu shows one set; the search keeps the tokens it names,
   // opening every folder while it filters.

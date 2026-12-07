@@ -335,3 +335,25 @@
 @media (min-width: 601px) {
   .matrix--tokens .token-toolbar { padding-inline-end: 72px; }
 }
+
+/* Component coverage uses the same table shell, with both implementation figures readable on phones. */
+.matrix--component-coverage .matrix-summary { margin-top: 24px; }
+.component-coverage__head, .component-coverage__row { display: grid; grid-template-columns: minmax(160px, 1fr) 88px repeat(2, minmax(180px, 1fr)); gap: 24px; align-items: center; padding: 12px 24px; }
+.component-coverage__head { border-block: 1px solid var(--mtrl-sys-color-outline-variant); color: var(--text-muted); font: 500 14px/20px var(--font-sans); }
+.component-coverage__rows { list-style: none; margin: 0; padding: 0; }
+.component-coverage__rows .component-coverage__row { margin: 0; max-width: none; min-height: 80px; box-sizing: border-box; border-top: 1px solid var(--mtrl-sys-color-outline-variant); background: var(--mtrl-sys-color-surface); }
+.component-coverage__row:first-child { border-top: 0; }
+.component-coverage__row > a { color: inherit; text-underline-offset: 3px; }
+.component-coverage__impl { min-width: 0; display: grid; gap: 8px; font: 400 12px/18px var(--font-sans); }
+.component-coverage__numbers { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+.component-coverage__numbers strong { font-weight: 500; }
+.component-coverage__meter { display: block; width: 100%; min-width: 0; --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-outline-variant); }
+/* As in the Overview strip: primary for matching values, tertiary when there are differences, grey for missing values. */
+.component-coverage__meter--differs { --mtrl-sys-color-primary: var(--mtrl-sys-color-tertiary); }
+.component-coverage__label { display: none; }
+@media (width < 840px) {
+  .component-coverage__head, .component-coverage__row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; }
+  .component-coverage__head > span:nth-child(n+3) { display: none; }
+  .component-coverage__impl { grid-column: 1 / -1; }
+  .component-coverage__label { display: block; font-weight: 500; }
+}
