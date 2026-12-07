@@ -236,6 +236,7 @@
 /develop/frameworks/vue/
 /develop/web-components/
 /develop/markup/
+/develop/performance/
 /develop/scaffold/
 /develop/server-rendering/
 /develop/stylesheets/
