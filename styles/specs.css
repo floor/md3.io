@@ -357,3 +357,8 @@
   .component-coverage__impl { grid-column: 1 / -1; }
   .component-coverage__label { display: block; font-weight: 500; }
 }
+
+/* Generated differences await confirmation: neutral outlines, distinct from confirmed drift. */
+.status-dot--candidate { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-outline); }
+.matrix-tick--candidate { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
+.component-coverage__candidate { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }

@@ -200,24 +200,30 @@ export const visual = (token: Token): string => {
 
 // Flutter's column stays out of the list for now (the owner, 2026-12-06); its card above still counts it.
 const IMPLEMENTATIONS = [['material', 'material'], ['compose', 'Compose Material 3']] as const;
-export const statusOf = (status: string) => status === 'match' || status === 'measured' || status === 'has-value' ? 'match'
-  : status === 'differs' || status === 'has-value-different' ? 'differs' : status === 'not-applicable' ? 'not-applicable' : 'no-value';
-const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', 'no-value': 'No value', 'not-applicable': 'Not applicable' };
+export const statusOf = (status: string) => {
+  if (status === 'match' || status === 'measured' || status === 'has-value') return 'match';
+  // The legacy generated non-match is not a confirmation either; only explicit differs is confirmed.
+  if (status === 'drift-candidate' || status === 'has-value-different') return 'candidate';
+  if (status === 'differs') return 'differs';
+  return status === 'not-applicable' ? 'not-applicable' : 'no-value';
+};
+const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable' };
 
 /** Coverage counts both matching and differing values; it never treats a rounded 100% as full coverage. */
 export function tokenCoverage(tokens: Token[], id: string) {
   const statuses = tokens.map(t => statusOf(t.implementations?.[id]?.status ?? ''));
   const match = statuses.filter(s => s === 'match').length;
   const differs = statuses.filter(s => s === 'differs').length;
-  const valued = match + differs, total = tokens.length;
-  return { statuses, match, differs, valued, total, share: total ? Math.round(100 * valued / total) : 0,
+  const candidate = statuses.filter(s => s === 'candidate').length;
+  const valued = match + differs + candidate, total = tokens.length;
+  return { statuses, match, differs, candidate, valued, total, share: total ? Math.round(100 * valued / total) : 0,
     state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
 }
 
 /** Whether an implementation has a value (matching M3 or not) for any of these tokens. */
-export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'differs'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
+export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
 
-const DOT: Record<string, string> = { match: 'match', differs: 'drift', 'no-value': 'no-value', 'not-applicable': 'not-applicable' };
+const DOT: Record<string, string> = { match: 'match', differs: 'drift', candidate: 'candidate', 'no-value': 'no-value', 'not-applicable': 'not-applicable' };
 export const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
 
 // An implementation's value: a colour as the same swatch as M3's, in the scheme shown, its role on hover (the owner,
@@ -244,9 +250,10 @@ export const tokenCells = (token: Token, roles: Roles, shared = false): string =
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
   + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
 export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
-export const tokenLegend = () => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
+export const hasCandidates = (tokens: Token[]) => tokens.some(t => Object.values(t.implementations ?? {}).some(i => statusOf(i.status) === 'candidate'));
+export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}${hasCandidates(tokens) ? `<li data-candidate-legend${hasCandidates(shown) ? '' : ' hidden'}>${dot('candidate')}${STATUS_LABEL.candidate}</li>` : ''}</ul>`;
 
-const measured = (t: Token) => ['match', 'differs'].includes(statusOf(t.implementations?.material?.status ?? ''));
+const measured = (t: Token) => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.material?.status ?? ''));
 
 /** The token table: a set menu, the folders by state, a row per token. Rendered whole; the client shows one set. */
 export function tokenTable(componentName: string, tokens: Token[], m: (tag: string, attrs: Record<string, string | number | boolean | undefined>, children?: string) => string, title: string, roles: Roles = new Map(), unmapped: Unmapped[] = []): string {
@@ -267,7 +274,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
       const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => KINDS.indexOf(kindOf(a)) - KINDS.indexOf(kindOf(b)) || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
       const several = new Set(rows.map(kindOf)).size > 1;
       const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
-        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}>${tokenCells(t, roles, shared)}</li>`;
+        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}${hasCandidates([t]) ? ' data-candidate' : ''}>${tokenCells(t, roles, shared)}</li>`;
       return `<details class="token-group"${g === 0 ? ' open' : ''}><summary>${tokenFolderLabel(escape(capital(group)), rows.length)}${symbols.expandMore}</summary>`
         + `<ul class="token-rows">${rows.map(row).join('')}</ul></details>`;
     }).join('') + `</section>`;
@@ -277,5 +284,5 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped" data-text="${escape(`${row.property} ${row.row}`.toLowerCase())}" data-measured><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
   return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}`
     // The dots' legend, after the list.
-    + `${tokenLegend()}</div>`;
+    + `${tokenLegend(tokens, tokens.filter(t => t.set === sets[0]))}</div>`;
 }

@@ -59,8 +59,10 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   };
   const rows = async (params: URLSearchParams, signal?: AbortSignal) => {
     const response = await fetch(`${host.dataset.endpoint ?? '/api/specs/rows/'}?${params}`, { signal });
-    const body = await response.json() as { items: ListRow[]; total: number; groups?: Record<string, number> };
+    const body = await response.json() as { items: ListRow[]; total: number; groups?: Record<string, number>; candidate?: number };
     if (body.groups) groupCounts = body.groups;
+    const legend = page.querySelector<HTMLElement>('[data-candidate-legend]');
+    if (legend && body.candidate !== undefined) legend.hidden = body.candidate === 0;
     return body;
   };
   const coverage = page.classList.contains('matrix--coverage');
@@ -204,6 +206,8 @@ registerPage('specs', (content, life) => {
         else if (opened) group.open = opened.get(group) ?? group.open;
       }
       if (!query && !only) opened = null;
+      const candidateLegend = tokenTable.querySelector<HTMLElement>('[data-candidate-legend]');
+      if (candidateLegend) candidateLegend.hidden = !sets.some(set => !set.hidden && set.querySelector('.token-row[data-candidate]:not([hidden])'));
       if (empty) empty.hidden = sets.some(set => !set.hidden && set.querySelector('.token-group:not([hidden])'));
     };
     life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {

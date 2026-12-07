@@ -21,7 +21,7 @@ export function buildTokenIndex(entries: TokenIndexRow[]): Database {
 }
 
 export interface TokenQuery { q?: string; material?: string[]; compose?: string[]; kinds?: string[]; components?: string[]; offset?: number; limit?: number }
-export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndexRow[]; total: number; groups: Record<string, number> } {
+export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndexRow[]; total: number; candidate: number; groups: Record<string, number> } {
   const where: string[] = [], params: Record<string, string | number> = {};
   for (const [column, values] of [['material', query.material], ['compose', query.compose], ['kind', query.kinds], ['component', query.components]] as const) {
     if (values?.length) where.push(`${column} IN (${values.map((value, i) => { const key = `$${column}${i}`; params[key] = value; return key; }).join(',')})`);
@@ -32,10 +32,11 @@ export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndex
     where.push(`(instr(lower(name), lower(${key})) > 0 OR instr(lower(key), lower(${key})) > 0)`);
   }
   const from = `FROM tokens${where.length ? ` WHERE ${where.join(' AND ')}` : ''}`;
-  const total = (db.prepare(`SELECT count(*) AS n ${from}`).get(params) as { n: number }).n;
+  const counts = db.prepare(`SELECT count(*) AS n, coalesce(sum(CASE WHEN material = 'candidate' OR compose = 'candidate' THEN 1 ELSE 0 END), 0) AS candidate ${from}`).get(params) as { n: number; candidate: number };
+  const total = counts.n;
   const rows = db.prepare(`SELECT component, token ${from} ORDER BY position LIMIT $limit OFFSET $offset`).all({ ...params, $limit: query.limit ?? 50, $offset: query.offset ?? 0 }) as { component: string; token: string }[];
   const groups = Object.fromEntries((db.prepare(`SELECT component, count(*) AS n ${from} GROUP BY component`).all(params) as { component: string; n: number }[]).map(row => [row.component, row.n]));
-  return { total, groups, rows: rows.map(row => ({ component: row.component, token: JSON.parse(row.token) as Token })) };
+  return { total, candidate: counts.candidate, groups, rows: rows.map(row => ({ component: row.component, token: JSON.parse(row.token) as Token })) };
 }
 
 export type Status = 'match' | 'drift' | 'no-value';
