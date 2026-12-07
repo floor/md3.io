@@ -5,13 +5,13 @@ import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/serv
 import { withDocsFigures } from './src/server/docs-figures';
 import { themeBootScript, THEME_COLORS, isMoreColor, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
 import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
-import { FRAMEWORKS } from './src/shared/frameworks';
+import { FRAMEWORKS, plannedElement } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
 import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
-import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
+import { components, componentDeprecations, componentIcons, componentSlugs, elementConfig, initialComponentState, isComponent, normalizeComponentState } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
@@ -30,6 +30,7 @@ import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
 import { offeredReleases, releaseVersion, watchReleases } from './src/server/releases';
+import { dividerFrame, isElementStage, stageRequestState } from './src/shared/stage-elements';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -555,9 +556,32 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     || (playgroundMatch && isComponent(playgroundMatch[1]!) && inSection(playgroundMatch[1]!))) {
     const slug = (playgroundMatch?.[1] ?? componentMatch![2])! as keyof typeof components;
     const component = components[slug];
+    const requestedStage = url.searchParams.get('stage');
+    const stageMode = isElementStage(slug) && (requestedStage === 'elements' || requestedStage === 'factory') ? requestedStage : '';
+    const stageElements = stageMode === 'elements';
+    const requestedScenario = component.scenarios.find(item => item.id === url.searchParams.get('scenario'));
+    // The scenario rides on the preview request only behind the switch, so the
+    // first HTML is that scenario. Without the switch the iframe src is unchanged.
+    const stageScenario = stageMode && requestedScenario ? requestedScenario.id : '';
+    // The first HTML carries the element for a tier-1 page (and the slider), so it
+    // can paint before the preview script. Anything else, and a page without the
+    // switch, stays an empty stage.
+    let stageMarkup = '';
+    if (componentMatch?.[1] === 'preview' && stageElements) {
+      const meta = elementMeta(slug);
+      if (meta) {
+        const state = normalizeComponentState(slug, stageRequestState(initialComponentState(slug), requestedScenario));
+        const planned = plannedElement(meta, elementConfig(slug, state));
+        const attributes = Object.fromEntries(planned.attributes.map(([name, value]) => [name, value === '' ? true : value]));
+        if (slug === 'divider') attributes.style = 'flex:1';
+        const text = planned.text?.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') ?? '';
+        const markup = renderElement(planned.tag, attributes, text);
+        stageMarkup = slug === 'divider' ? `<div style="${dividerFrame(state.orientation)}">${markup}</div>` : markup;
+      }
+    }
     const onPlayground = !!playgroundMatch;
     response = componentMatch?.[1] === 'preview'
-      ? internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component, addonStyles: isAddon(slug) ? ['styles'] : [] }))
+      ? internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component, stageMarkup, addonStyles: isAddon(slug) ? ['styles'] : [] }))
       // The Overview: one section per scenario, each live (component-overview.ts).
       : !onPlayground ? page(path, `${component.name} — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web: each way to use this component, live, with the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component-tab', {
         // The component's intro leads the Overview; the framework chips stay on the Playground.
@@ -567,7 +591,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
           ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name)
           : componentOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') })),
       })
-      : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), panel: materialPanel(component, slug, themes, !!elementMeta(slug)) });
+      : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), stageElements, stageMode, stageScenario, panel: materialPanel(component, slug, themes, !!elementMeta(slug)) });
   }
   // The Showcase (formerly Examples) was removed (the owner, 2026-11-30); its addresses go to the components.
   else if (/^\/(showcase|examples)\/([a-z-]+\/)?(frame\/[a-z]+\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/' } });

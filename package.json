@@ -21,7 +21,8 @@
     "material:npm": "trash .material-local; pm2 restart md3.io",
     "test:browser:bump": "bun scripts/check-browser.ts && bun scripts/check-site-navigation.ts && bun scripts/check-catalog.ts && bun scripts/check-styles.ts",
     "bump:material": "bun scripts/bump-material.ts",
-    "nightly:browser": "bun scripts/nightly-browser.ts"
+    "nightly:browser": "bun scripts/nightly-browser.ts",
+    "test:stage-elements": "STAGE_ELEMENTS=1 bun scripts/check-stage-elements.ts"
   },
   "dependencies": {
     "@material/material-color-utilities": "0.4.0",
