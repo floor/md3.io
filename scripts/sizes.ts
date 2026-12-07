@@ -18,13 +18,14 @@ import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { components, componentSlugs, optInFactories } from "../src/shared/components";
 import { addonSlugs, isAddon } from "../src/shared/addons";
+import { isHiddenComponent } from "../src/shared/visibility";
 import { elementMeta } from "../src/server/elements-meta";
 
 const root = resolve(import.meta.dir, "..");
 const work = resolve(root, "dist/sizes");
 const mtrl = resolve(root, "node_modules/material");
 const measureAddons = process.argv.includes("--addons");
-const slugs = measureAddons ? addonSlugs : componentSlugs;
+const slugs = measureAddons ? addonSlugs : componentSlugs.filter(slug => !isHiddenComponent(slug));
 
 type Flavour = "factory" | "element";
 const pascal = (slug: string): string => slug.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
