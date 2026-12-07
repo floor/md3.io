@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -33,7 +33,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -43,9 +43,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -88,9 +88,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -129,9 +129,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -174,9 +174,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -219,9 +219,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -260,9 +260,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -305,9 +305,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -346,9 +346,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -391,7 +391,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "No measurable shadow colour",
+     "value": null,
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -436,9 +436,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -481,9 +481,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -526,9 +526,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -571,9 +571,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -616,9 +616,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -661,9 +661,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -706,9 +706,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -751,9 +751,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -792,9 +792,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -833,9 +833,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -867,7 +867,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -877,9 +877,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -918,9 +918,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -959,9 +959,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "64px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1000,9 +1000,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1041,9 +1041,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1082,14 +1082,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "32px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "32.0dp",
-     "status": "match",
+     "value": "NavigationBarVerticalItemTokens.ActiveIndicatorHeight",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1123,14 +1123,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "56px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "56.0dp",
-     "status": "match",
+     "value": "NavigationBarVerticalItemTokens.ActiveIndicatorWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1164,14 +1164,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "6px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "6.0dp",
-     "status": "match",
+     "value": "NavigationBarVerticalItemTokens.ContainerBetweenSpace",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1205,9 +1205,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1246,9 +1246,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1287,14 +1287,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "40px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "40.0dp",
-     "status": "match",
+     "value": "NavigationBarHorizontalItemTokens.ActiveIndicatorHeight",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1328,14 +1328,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": "NavigationBarHorizontalItemTokens.ActiveIndicatorLeadingSpace",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1410,9 +1410,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1451,9 +1451,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1492,9 +1492,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "3px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1537,9 +1537,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1889,9 +1889,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1971,14 +1971,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "LabelMedium",
-     "status": "match",
+     "value": "NavigationBarTokens.LabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2012,9 +2012,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2053,9 +2053,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2094,9 +2094,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2528,7 +2528,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "No measurable shadow colour",
+     "value": null,
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -2659,9 +2659,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2880,9 +2880,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3101,9 +3101,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3493,9 +3493,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3534,14 +3534,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level2",
-     "status": "differs",
+     "value": "NavigationBarTokens.ContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3609,7 +3609,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -3619,9 +3619,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3694,13 +3694,19 @@
    "property": "Item width in 660px and 840px bars",
    "materialValue": "105.59px / 134.39px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "navigation-bar/label-colour/horizontal/selected",
+   "property": "Selected inline label tone",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 60,
-  "mappedRows": 58,
-  "unmappedRows": 2,
-  "materialTokens": 48,
+  "rowsWithMaterialValue": 7,
+  "mappedRows": 4,
+  "unmappedRows": 3,
+  "materialTokens": 3,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

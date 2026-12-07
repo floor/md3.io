@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -560,9 +560,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -605,9 +605,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -646,9 +646,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -691,9 +691,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1252,9 +1252,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Secondary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1297,9 +1297,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1338,9 +1338,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1383,9 +1383,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1473,9 +1473,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Tertiary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1518,9 +1518,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1559,9 +1559,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1604,9 +1604,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2191,7 +2191,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -2201,14 +2201,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": "FabLargeTokens.ContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2358,7 +2358,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large-increased",
-   "resolvedValue": "20px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerLargeIncreased",
@@ -2368,9 +2368,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerLargeIncreased",
-     "resolved": "20px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2621,14 +2621,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "PrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "PrimaryContainer",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.ContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2666,9 +2666,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2711,14 +2711,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.IconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2752,14 +2752,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.ContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2797,9 +2797,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2838,9 +2838,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2883,14 +2883,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.HoveredIconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2928,9 +2928,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2969,9 +2969,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3014,14 +3014,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.FocusedIconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3059,9 +3059,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3100,9 +3100,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3145,14 +3145,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.PressedIconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3186,14 +3186,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level4",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level4",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.HoveredContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3227,14 +3227,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.FocusedContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3268,14 +3268,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
-     "status": "match",
+     "value": "FabPrimaryContainerTokens.PressedContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3313,14 +3313,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SecondaryContainer",
-     "status": "match",
+     "value": "FabSecondaryContainerTokens.ContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3358,9 +3358,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3399,14 +3399,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
-     "status": "match",
+     "value": "FabSecondaryContainerTokens.ContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3444,14 +3444,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": "FabSecondaryContainerTokens.IconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4005,9 +4005,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -4050,9 +4050,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -4091,9 +4091,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -4136,9 +4136,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7056,10 +7056,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 48,
-  "mappedRows": 47,
+  "rowsWithMaterialValue": 10,
+  "mappedRows": 9,
   "unmappedRows": 1,
-  "materialTokens": 47,
+  "materialTokens": 9,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

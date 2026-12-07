@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -933,9 +933,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "100px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -974,9 +974,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "120px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1707,9 +1707,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1752,9 +1752,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2501,14 +2501,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Secondary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Secondary",
-     "status": "match",
+     "value": "TimeInputTokens.FocusIndicatorColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2636,14 +2636,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHighest",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHighest",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2670,7 +2670,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "50%",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2680,14 +2680,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "50%",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerFull",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3265,14 +3265,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedPressedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3310,14 +3310,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorSelectedPressedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3396,9 +3396,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3486,14 +3486,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorUnselectedPressedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3531,14 +3531,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSelectedPressedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3707,9 +3707,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3752,14 +3752,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorSelectedFocusLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3928,9 +3928,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3973,14 +3973,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSelectedFocusLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4149,14 +4149,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedHoverLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4194,14 +4194,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorSelectedHoverLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4280,9 +4280,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -4370,14 +4370,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorUnselectedHoverLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4415,14 +4415,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSelectedHoverLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4591,14 +4591,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorTrackContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4625,7 +4625,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "50%",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -4635,14 +4635,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "50%",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerFull",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorCenterContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4680,14 +4680,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorCenterContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4714,7 +4714,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "50%",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -4724,14 +4724,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "50%",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerFull",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorHandleContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4769,14 +4769,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectorHandleContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4851,14 +4851,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "BodyLarge",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialLabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4892,9 +4892,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -4933,9 +4933,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -4974,9 +4974,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5015,9 +5015,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5060,14 +5060,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialUnselectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5105,14 +5105,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": "TimePickerTokens.ClockDialSelectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5187,14 +5187,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "TitleMedium",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorLabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5228,9 +5228,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5269,9 +5269,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5310,9 +5310,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5396,14 +5396,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorUnselectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5441,14 +5441,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorSelectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5482,14 +5482,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "1.0dp",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorOutlineWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5527,14 +5527,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Outline",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Outline",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5561,7 +5561,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "8px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -5571,14 +5571,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerSmall",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5616,14 +5616,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "TertiaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.PeriodSelectorSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5698,14 +5698,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "DisplayLarge",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSeparatorFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5739,9 +5739,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5780,9 +5780,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5821,9 +5821,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5862,9 +5862,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -5907,14 +5907,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSeparatorColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -5989,14 +5989,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "DisplayLarge",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorLabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6030,9 +6030,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6071,9 +6071,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6112,9 +6112,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6153,9 +6153,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6198,14 +6198,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorUnselectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6243,14 +6243,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimaryContainer",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorSelectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6277,7 +6277,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "8px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -6287,14 +6287,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerSmall",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6332,14 +6332,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHighest",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHighest",
-     "status": "match",
+     "value": "TimePickerTokens.TimeSelectorUnselectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6377,9 +6377,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#D6C7EF",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6459,14 +6459,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "LabelMedium",
-     "status": "match",
+     "value": "TimePickerTokens.HeadlineFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6500,9 +6500,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6541,9 +6541,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6582,9 +6582,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6623,9 +6623,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -6668,14 +6668,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimePickerTokens.HeadlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -6753,14 +6753,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
-     "status": "match",
+     "value": "TimePickerTokens.ContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7007,14 +7007,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedPressedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7052,14 +7052,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorSelectedPressedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7138,9 +7138,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7228,9 +7228,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7273,14 +7273,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorSelectedFocusLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7449,9 +7449,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7490,9 +7490,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7535,9 +7535,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7580,9 +7580,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "PrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7625,14 +7625,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedHoverLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7670,14 +7670,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorSelectedHoverLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7756,9 +7756,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -7846,9 +7846,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8014,14 +8014,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "TitleMedium",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorLabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8055,9 +8055,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8096,9 +8096,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8137,9 +8137,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8178,9 +8178,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8223,14 +8223,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorUnselectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8268,14 +8268,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnTertiaryContainer",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorSelectedLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8309,14 +8309,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "1.0dp",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorOutlineWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8354,14 +8354,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Outline",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Outline",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8388,7 +8388,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "8px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -8398,14 +8398,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerSmall",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8443,14 +8443,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "TertiaryContainer",
-     "status": "match",
+     "value": "TimeInputTokens.PeriodSelectorSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -8525,9 +8525,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8566,9 +8566,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8607,9 +8607,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8648,9 +8648,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8689,9 +8689,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8734,9 +8734,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8816,9 +8816,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8857,9 +8857,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8898,9 +8898,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8939,9 +8939,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -8980,9 +8980,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9025,9 +9025,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9107,9 +9107,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9148,9 +9148,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9189,9 +9189,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9230,9 +9230,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9271,9 +9271,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9316,9 +9316,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9350,7 +9350,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "8px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -9360,9 +9360,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9405,9 +9405,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "PrimaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9487,14 +9487,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "LabelMedium",
-     "status": "match",
+     "value": "TimeInputTokens.HeadlineFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9528,9 +9528,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9569,9 +9569,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9610,9 +9610,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9651,9 +9651,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -9696,14 +9696,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": "TimeInputTokens.HeadlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9781,14 +9781,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
-     "status": "match",
+     "value": "TimeInputTokens.ContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9826,14 +9826,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "TimeInputTokens.ContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9859,13 +9859,13 @@
   },
   {
    "row": "timepicker/dialog-corner/dial",
-   "property": "Dialog corner \u00b7 md.comp.time-picker.container.shape",
+   "property": "Dialog corner radius",
    "materialValue": "CornerExtraLarge",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/dialog-corner/input",
-   "property": "Dialog corner \u00b7 md.comp.time-input.container.shape",
+   "property": "Dialog corner radius",
    "materialValue": "CornerExtraLarge",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
@@ -9873,48 +9873,6 @@
    "row": "timepicker/dialog-top-padding/dial-vertical",
    "property": "Dialog title top padding",
    "materialValue": "24px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-colour/input",
-   "property": "Time field tone \u00b7 md.comp.time-input.time-input-field.container.color",
-   "materialValue": "SurfaceContainerHighest",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-colour/input/focus",
-   "property": "Focused time field tone \u00b7 md.comp.time-input.time-input-field.focus.container.color",
-   "materialValue": "PrimaryContainer",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-font/input",
-   "property": "Time field label \u00b7 md.comp.time-input.time-input-field.label-text.font",
-   "materialValue": "DisplayMedium",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-label-colour/input",
-   "property": "Time field label \u00b7 md.comp.time-input.time-input-field.label-text.color",
-   "materialValue": "OnSurface",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-label-colour/input/focus",
-   "property": "Focused time field label \u00b7 md.comp.time-input.time-input-field.focus.label-text.color",
-   "materialValue": "OnPrimaryContainer",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-label-colour/input/hover",
-   "property": "Hovered time field label \u00b7 md.comp.time-input.time-input-field.hover.label-text.color",
-   "materialValue": "OnSurface",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-shape/input",
-   "property": "Time field shape \u00b7 md.comp.time-input.time-input-field.container.shape",
-   "materialValue": "CornerSmall",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -9931,7 +9889,7 @@
   },
   {
    "row": "timepicker/period-tracking/dial",
-   "property": "Period label tracking \u00b7 md.comp.time-picker.period-selector.label-text.tracking",
+   "property": "Period label letter spacing",
    "materialValue": "TitleMedium",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
@@ -9942,59 +9900,29 @@
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "timepicker/separator-colour/input",
-   "property": "Separator tone \u00b7 md.comp.time-input.time-input-field.separator.color",
-   "materialValue": "OnSurface",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/separator-font/input",
-   "property": "Separator \u00b7 md.comp.time-input.time-input-field.separator.font",
-   "materialValue": "DisplayLarge",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/separator-width",
-   "property": "Separator width \u00b7 md.comp.time-pickers.separator.width",
-   "materialValue": "16px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/supporting-colour/input",
-   "property": "Supporting text tone \u00b7 md.comp.time-input.time-input-field.supporting-text.color",
-   "materialValue": "OnSurfaceVariant",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/supporting-font/input",
-   "property": "Supporting text \u00b7 md.comp.time-input.time-input-field.supporting-text.font",
-   "materialValue": "BodySmall",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
    "row": "timepicker/time-field-height/input",
-   "property": "Time field height \u00b7 md.comp.time-input.time-input-field.container.height",
+   "property": "Time input field height",
    "materialValue": "72px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/time-field-width/input",
-   "property": "Time field width \u00b7 md.comp.time-input.time-input-field.container.width",
+   "property": "Time input field width",
    "materialValue": "96px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/time-selector-width/dial-vertical-24h",
-   "property": "Time selector width \u00b7 md.comp.time-picker.time-selector.24h-vertical.container.width",
+   "property": "Time selector width",
    "materialValue": "114px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 208,
-  "mappedRows": 184,
-  "unmappedRows": 24,
-  "materialTokens": 131,
+  "rowsWithMaterialValue": 25,
+  "mappedRows": 13,
+  "unmappedRows": 12,
+  "materialTokens": 13,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
