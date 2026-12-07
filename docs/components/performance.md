@@ -17,8 +17,8 @@ in Chromium after garbage collection. It reports the median per-instance cost se
 for factories and custom elements. A ceiling is the limit that fails the
 [heap budget workflow][heap-workflow].
 
-<!-- TODO: Fill in the measured release, commit, date, memory table and measurement
-method from material's release export once its file format is available. -->
+<!-- TODO: Render the measured release, commit, date, memory table and method from
+data/heap-budgets.json after material ships the export. Copy it with bun run heap-budgets:sync. -->
 
 The per-component results will appear here with the release’s measurement file.
 
@@ -61,6 +61,13 @@ The [heap budget check][heap] measures retained memory. Creation-time figures ne
 finer measurement method. Comparisons across libraries need measurements from the same
 session and environment.
 
+## What is next
+
+- Extend memory ceilings beyond the five components checked today. [Track memory coverage][coverage]
+- Make the shared cleanup object smaller. [Track cleanup memory][cleanup]
+- Measure component creation in less than one display frame. [Track creation timing][timing]
+- For material 4.0, use one object per component. [Track the 4.0 design][one-object]
+
 ## Measuring
 
 From a checkout of material, run the [heap budget check][heap]. The
@@ -79,3 +86,7 @@ bun run heap-budgets:check
 [runtime]: https://github.com/floor/material/blob/v3.17.3-next.0/CHANGELOG.md#3173-next0---2026-12-06
 [heap]: https://github.com/floor/material/blob/v3.17.3-next.0/scripts/check-heap-budgets.ts
 [heap-workflow]: https://github.com/floor/material/blob/v3.17.3-next.0/.github/workflows/heap-budgets.yml
+[coverage]: https://github.com/floor/material/issues/1092
+[cleanup]: https://github.com/floor/material/issues/1093
+[timing]: https://github.com/floor/material/issues/1094
+[one-object]: https://github.com/floor/material/issues/1095
