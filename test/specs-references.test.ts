@@ -29,7 +29,7 @@ describe('Specs reference names', () => {
       expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
       // A component's page and the overview: the reference's card (the owner, 2026-12-07); the other index pages: the facts.
       const component = path.startsWith('/components/') || path === '/specs/' || path === '/specs/coverage/';
-      if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div><\/div><\/div><div class="component-card__body"><h3>Material Design 3</);
+      if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div>/); // Applicability notes now follow the token figure.
       else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
       expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
     }

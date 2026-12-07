@@ -19,7 +19,7 @@ export interface Token {
 export type Roles = Map<string, { name: string; light: string }>;
 /** A colour role as a key, however it is spelled: md.sys.color.surface-container-low, SurfaceContainerLow, ColorSchemeKeyTokens.Primary. */
 const roleKey = (role: string) => role.replace(/^md\.sys\.color\./, '').split('.').at(-1)!.replace(/[-_]/g, '').toLowerCase();
-interface Export { schema: number; source?: string; family?: string; tokens: Token[] }
+interface Export { schema: number; activeTokens?: number; source?: string; family?: string; tokens: Token[] }
 
 const root = resolve(import.meta.dir, '../..');
 const kept = resolve(root, 'data/specs/m3-tokens');
@@ -45,6 +45,10 @@ const readExport = (path: string) => {
   return data;
 };
 
+/** Component exports take priority; a combined family still supplies every non-overlapping owner/key. */
+const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample')).sort((a,b) =>
+  Number(readExport(resolve(dir, a)).activeTokens === undefined) - Number(readExport(resolve(dir, b)).activeTokens === undefined) || a.localeCompare(b));
+
 /** Every token whose tables publish it on this component's page; null when the flag is off or none are there. */
 // M3's component slugs (the export's) where md3.io's id differs; the rest drop a final "s" or match as they are.
 const M3_TO_ID: Record<string, string> = {
@@ -65,7 +69,7 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   const unmapped: Unmapped[] = [];
   let source = '';
   let measured: { version: string; date: string } | null = null;
-  for (const name of readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample')).sort()) {
+  for (const name of exportFiles(dir)) {
     const data = readExport(resolve(dir, name));
     const all = (data.tokens ?? []).map(raw => normalise(raw, data.read));
     // A file's unmapped rows belong to its one component (a row's own prefix may be another name: top-app-bar).
@@ -93,7 +97,7 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
 export function tokenOwners(): string[] {
   const dir = folder();
   if (!dir) return [];
-  return [...new Set(readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample'))
+  return [...new Set(exportFiles(dir)
     .flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
 }
 
@@ -226,8 +230,8 @@ export function tokenCoverage(tokens: Token[], id: string) {
   const notYetMeasured = statuses.filter(s => s === 'not-yet-measured').length;
   const notMeasurable = statuses.filter(s => s === 'not-measurable').length;
   const notApplicable = statuses.filter(s => s === 'not-applicable').length;
-  const valued = match + differs + candidate, total = tokens.length;
-  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, valued, total, share: total ? Math.round(100 * valued / total) : 0,
+  const valued = match + differs + candidate, rawTotal = tokens.length, total = rawTotal - notApplicable;
+  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, valued, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
     state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
 }
 

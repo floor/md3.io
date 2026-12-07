@@ -21,7 +21,8 @@ describe('specs coverage', () => {
     expect(html).toContain('href="/specs/coverage/" aria-current="page"');
     // The legacy API stays; this page now answers component coverage against M3, as the Overview does.
     const figures = componentTokenCoverage();
-    expect(figures.length).toBe(36);
+    // All export owners count, including Scroll fields without a component page.
+    expect(figures.length).toBe(37);
     expect(html).toContain('M3 coverage');
     expect(html).toContain('matrix--component-coverage matrix--scripted');
     expect(html).toContain(`of ${figures.length} components shown`);
@@ -31,7 +32,8 @@ describe('specs coverage', () => {
     expect(html).toContain('No component matches');
     expect(html.match(/class="component-coverage__row"/g)).toHaveLength(figures.length);
     for (const figure of figures) {
-      expect(html).toContain(`href="/components/${figure.id}/specs/"`);
+      if (figure.href) expect(html).toContain(`href="${figure.href}"`);
+      else expect(html).toContain(`<span>${figure.name}</span>`);
       for (const id of ['material', 'compose'] as const) {
         const counts = figure[id];
         expect(counts.valued).toBe(figure.own.tokens.filter(t => ['match', 'measured', 'has-value', 'differs', 'has-value-different'].includes(t.implementations?.[id]?.status ?? '')).length);
@@ -50,4 +52,10 @@ test('coverage counts differing values and classifies from counts, not rounded p
   expect(tokenCoverage([token('no-value')], 'material')).toMatchObject({ valued: 0, share: 0, state: 'none' });
   const almost = [...Array.from({ length: 999 }, () => token('match')), token('no-value')];
   expect(tokenCoverage(almost, 'material')).toMatchObject({ valued: 999, total: 1000, share: 100, state: 'partial' });
+});
+
+
+test('not applicable tokens are reported outside an implementation coverage denominator', () => {
+  const token: Token = { key: 'test', components: ['button'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'size', value: 1, read: '', implementations: { material: { value: null, status: 'not-applicable' } } };
+  expect(tokenCoverage([token], 'material')).toMatchObject({ total: 0, rawTotal: 1, notApplicable: 1, valued: 0, share: 0 });
 });
