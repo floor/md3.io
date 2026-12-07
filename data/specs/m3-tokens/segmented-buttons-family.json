@@ -2015,37 +2015,37 @@
    "row": "segmented-button/checkmark-label-gap",
    "property": "Checkmark to label space",
    "materialValue": "8px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "segmented-button/height/density-minus-1",
    "property": "Container height at negative density",
    "materialValue": "36px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "segmented-button/height/density-minus-2",
    "property": "Container height at negative density",
    "materialValue": "32px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "segmented-button/height/density-minus-3",
    "property": "Container height at negative density",
    "materialValue": "28px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "segmented-button/hit-target-height",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "segmented-button/padding-start",
    "property": "Content start inset from the segment edge",
    "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
@@ -2054,5 +2054,35 @@
   "unmappedRows": 6,
   "materialTokens": 8,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 29,
+  "mappedDirect": 26,
+  "mappedByPointer": 0,
+  "unmapped": 3,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "OutlinedSegmentedButtonTokens.kt",
+   "symbol": "SelectedIconColor",
+   "generated": "md.comp.outlined-segmented-button.selected.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "OutlinedSegmentedButtonTokens.kt",
+   "symbol": "UnselectedIconColor",
+   "generated": "md.comp.outlined-segmented-button.unselected.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "OutlinedSegmentedButtonTokens.kt",
+   "symbol": "IconSize",
+   "generated": "md.comp.outlined-segmented-button.icon.size",
+   "reason": "no such M3 token"
+  }
+ ]
 }

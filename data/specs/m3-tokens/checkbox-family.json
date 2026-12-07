@@ -42,7 +42,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedErrorFocusOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -124,8 +124,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -169,7 +169,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "CheckboxTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -204,14 +204,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "18px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -245,14 +245,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "18px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -337,7 +337,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedErrorOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -382,7 +382,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedErrorContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -509,7 +509,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -550,7 +550,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
+     "value": "CheckboxTokens.ContainerSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -636,8 +636,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -677,8 +677,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -718,8 +718,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -759,8 +759,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -800,8 +800,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -841,8 +841,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -882,8 +882,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -927,8 +927,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -972,8 +972,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1017,8 +1017,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1058,8 +1058,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "RadioButtonTokens.DisabledUnselectedIconOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1103,8 +1103,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1144,8 +1144,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "RadioButtonTokens.DisabledSelectedIconOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1189,8 +1189,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1234,8 +1234,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1279,7 +1279,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "CheckboxTokens.SelectedErrorPressedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1324,7 +1324,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedErrorPressedContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1369,7 +1369,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedErrorPressedOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1410,8 +1410,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1455,8 +1455,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1541,7 +1541,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedPressedContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1582,8 +1582,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1627,8 +1627,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1713,7 +1713,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedPressedOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1754,8 +1754,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1799,8 +1799,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1844,7 +1844,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
+     "value": "CheckboxTokens.SelectedErrorFocusIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1889,7 +1889,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedErrorFocusContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1934,8 +1934,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2020,7 +2020,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedFocusContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2106,7 +2106,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedFocusOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2151,7 +2151,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
+     "value": "CheckboxTokens.SelectedErrorHoverIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2196,7 +2196,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedErrorHoverContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2241,7 +2241,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedErrorHoverOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2282,8 +2282,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2327,8 +2327,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2413,7 +2413,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedHoverContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2499,7 +2499,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedHoverOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2544,7 +2544,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledIconColor",
+     "value": "CheckboxTokens.SelectedDisabledIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2626,7 +2626,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "value": "CheckboxTokens.SelectedDisabledContainerOpacity",
      "status": "has-value",
      "method": "declared"
     },
@@ -2671,7 +2671,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "CheckboxTokens.SelectedDisabledContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2712,7 +2712,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "value": "CheckboxTokens.UnselectedDisabledContainerOpacity",
      "status": "has-value",
      "method": "declared"
     },
@@ -2798,7 +2798,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "CheckboxTokens.UnselectedDisabledOutlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2842,7 +2842,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "CheckboxTokens.StateLayerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -2887,7 +2887,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "CheckboxTokens.SelectedErrorIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2932,7 +2932,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "CheckboxTokens.SelectedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3014,8 +3014,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3059,8 +3059,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3104,7 +3104,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
+     "value": "CheckboxTokens.SelectedFocusIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3145,8 +3145,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3190,8 +3190,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3231,8 +3231,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3276,8 +3276,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3321,7 +3321,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
+     "value": "CheckboxTokens.SelectedHoverIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3362,8 +3362,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3407,8 +3407,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3493,7 +3493,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "CheckboxTokens.SelectedPressedIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3507,47 +3507,45 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "checkbox/box-height/default",
-   "property": "Box height",
-   "materialValue": "18px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "checkbox/box-width/default",
-   "property": "Box width",
-   "materialValue": "18px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "checkbox/density/minus-one",
    "property": "Box height",
    "materialValue": "18px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "checkbox/focus-ring/default/focus",
    "property": "Focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "checkbox/hit-target-height/default",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "checkbox/hit-target-width/default",
    "property": "Centred pointer target width",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 10,
-  "mappedRows": 4,
-  "unmappedRows": 6,
-  "materialTokens": 4,
+  "mappedRows": 6,
+  "unmappedRows": 4,
+  "materialTokens": 6,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 45,
+  "mappedDirect": 45,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

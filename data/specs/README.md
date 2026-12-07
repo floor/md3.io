@@ -31,8 +31,9 @@ be synced directly; the server and row index continue to consume schema 1 for bo
 
 ## M3 token exports (`m3-tokens/`)
 
-`m3-tokens/*-family.json` are the conformance exports of M3's token tables, one file per component family (schema 3),
-read on 2026-12-06 from the M3 design-system database that m3.material.io's "Tokens & specs" pages publish. Each token
+`m3-tokens/` contains the conformance exports of M3's token tables (schema 3), including the combined button-family file.
+Conformance regenerated these 40 JSON exports on 2026-12-06 against material `next` at `2dcd549fd`. The M3 tables
+were read on the same date from the design-system database that m3.material.io's "Tokens & specs" pages publish. Each token
 carries its set, state group, kind, M3 value (a role for colours), and material's, Compose Material 3's and Flutter's
 values with a status (match, differs, no-value, not-applicable) and a method (measured, declared).
 `measuredUnmappedRows` lists material's measurements that have no M3 token.

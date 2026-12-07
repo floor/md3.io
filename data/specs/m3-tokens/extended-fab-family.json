@@ -5472,9 +5472,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5762,9 +5762,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9383,29 +9383,113 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "extended-fab/icon-label-gap/large",
-   "property": "Icon to label space",
-   "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "extended-fab/icon-label-gap/medium",
-   "property": "Icon to label space",
-   "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "extended-fab/label-tracking/small",
    "property": "Label letter spacing",
    "materialValue": "TitleMedium",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 10,
-  "mappedRows": 7,
-  "unmappedRows": 3,
-  "materialTokens": 7,
+  "mappedRows": 9,
+  "unmappedRows": 1,
+  "materialTokens": 9,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 38,
+  "mappedDirect": 24,
+  "mappedByPointer": 0,
+  "unmapped": 14,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "ContainerHeight",
+   "generated": "md.comp.extended-fab.primary.container.height",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "ContainerShape",
+   "generated": "md.comp.extended-fab.primary.container.shape",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "FocusContainerElevation",
+   "generated": "md.comp.extended-fab.primary.focus.container.elevation",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "FocusIconColor",
+   "generated": "md.comp.extended-fab.primary.focus.icon.color",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "FocusLabelTextColor",
+   "generated": "md.comp.extended-fab.primary.focus.label-text.color",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "HoverContainerElevation",
+   "generated": "md.comp.extended-fab.primary.hover.container.elevation",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "HoverIconColor",
+   "generated": "md.comp.extended-fab.primary.hover.icon.color",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "HoverLabelTextColor",
+   "generated": "md.comp.extended-fab.primary.hover.label-text.color",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "IconSize",
+   "generated": "md.comp.extended-fab.primary.icon.size",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "LabelTextFont",
+   "generated": "md.comp.extended-fab.primary.label-text.font",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "LoweredContainerElevation",
+   "generated": "md.comp.extended-fab.primary.lowered.container.elevation",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "LoweredFocusContainerElevation",
+   "generated": "md.comp.extended-fab.primary.lowered.focus.container.elevation",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "LoweredHoverContainerElevation",
+   "generated": "md.comp.extended-fab.primary.lowered.hover.container.elevation",
+   "reason": "token exists but is not active"
+  },
+  {
+   "file": "ExtendedFabPrimaryTokens.kt",
+   "symbol": "LoweredPressedContainerElevation",
+   "generated": "md.comp.extended-fab.primary.lowered.pressed.container.elevation",
+   "reason": "token exists but is not active"
+  }
+ ]
 }

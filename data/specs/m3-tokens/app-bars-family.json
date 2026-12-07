@@ -38,8 +38,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -82,8 +82,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -117,14 +117,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "64px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "64.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -164,8 +164,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -205,8 +205,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -250,8 +250,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -295,8 +295,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -340,8 +340,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -512,8 +512,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -557,7 +557,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "AppBarTokens.LeadingIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -602,7 +602,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "AppBarTokens.TrailingIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -647,8 +647,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -688,8 +688,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -729,8 +729,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -770,8 +770,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -811,8 +811,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.SubtitleFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -852,8 +852,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -893,8 +893,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarMediumFlexibleTokens.SubtitleFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -928,14 +928,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1016,8 +1016,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarSmallTokens.TitleFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1057,8 +1057,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarSmallTokens.SubtitleFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1098,7 +1098,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarMediumFlexibleTokens.ContainerHeight",
+     "value": "AppBarMediumTokens.ContainerHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -1139,8 +1139,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarMediumFlexibleTokens.TitleFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1180,7 +1180,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
+     "value": "AppBarLargeTokens.ContainerHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -1221,8 +1221,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.TitleFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1301,9 +1301,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1342,9 +1342,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1383,14 +1383,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1556,7 +1556,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ContainerHeight",
+     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -1597,8 +1597,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "AppBarLargeFlexibleTokens.TitleFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1638,8 +1638,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "AppBarLargeFlexibleTokens.SubtitleFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1679,7 +1679,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ContainerHeight",
+     "value": "AppBarMediumFlexibleTokens.ContainerHeight",
      "status": "has-value",
      "method": "declared"
     },
@@ -1720,8 +1720,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "AppBarMediumFlexibleTokens.TitleFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1761,8 +1761,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "AppBarMediumFlexibleTokens.SubtitleFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1775,95 +1775,119 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "app-bar/leading-icon-size/small",
-   "property": "Leading icon size",
-   "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "app-bar/leading-inset/small",
-   "property": "Leading target inset",
-   "materialValue": "4px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "top-app-bar/large-flexible/expressive/rest",
    "property": "Large flexible variant",
    "materialValue": "Present",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "top-app-bar/leading-space/small/rest",
-   "property": "Small bar leading button inset",
-   "materialValue": "4px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "top-app-bar/medium-flexible/expressive/rest",
    "property": "Medium flexible variant",
    "materialValue": "Present",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "top-app-bar/search-variant/expressive/rest",
    "property": "Search variant",
    "materialValue": "Absent",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "top-app-bar/subtitle/expressive/rest",
    "property": "Subtitle",
    "materialValue": "Present",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "top-app-bar/title-inset/large-no-leading/rest",
    "property": "Title inset without leading button",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "top-app-bar/title-inset/medium-no-leading/rest",
    "property": "Title inset without leading button",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "top-app-bar/trailing-icon-gap/small-compact-compat-3-16/rest",
    "property": "Gap between small app bar trailing buttons at 480 px in 3.16 compatibility",
    "materialValue": "4px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "top-app-bar/trailing-icon-gap/small-compact/rest",
-   "property": "Gap between small app bar trailing buttons at 480 px",
-   "materialValue": "0px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "3.16 compatibility row; the active M3 set no longer carries it"
   },
   {
    "row": "top-app-bar/trailing-icon-gap/small-compat-3-16/rest",
    "property": "Gap between small app bar trailing buttons at 880 px in 3.16 compatibility",
    "materialValue": "8px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "top-app-bar/trailing-icon-gap/small/rest",
-   "property": "Gap between small app bar trailing buttons at 880 px",
-   "materialValue": "0px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "top-app-bar/trailing-space/small/rest",
-   "property": "Small bar trailing button inset",
-   "materialValue": "4px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "3.16 compatibility row; the active M3 set no longer carries it"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 16,
-  "mappedRows": 2,
-  "unmappedRows": 14,
-  "materialTokens": 2,
+  "mappedRows": 8,
+  "unmappedRows": 8,
+  "materialTokens": 4,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 29,
+  "mappedDirect": 18,
+  "mappedByPointer": 3,
+  "unmapped": 8,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "AppBarTokens.kt",
+   "symbol": "OnScrollContainerColor",
+   "generated": "md.comp.app-bar.on.scroll.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarTokens.kt",
+   "symbol": "OnScrollContainerElevation",
+   "generated": "md.comp.app-bar.on.scroll.container.elevation",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarSmallTokens.kt",
+   "symbol": "SubtitleFont",
+   "generated": "md.comp.top-app-bar.small.subtitle.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarSmallTokens.kt",
+   "symbol": "TitleFont",
+   "generated": "md.comp.top-app-bar.small.title.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarMediumTokens.kt",
+   "symbol": "TitleFont",
+   "generated": "md.comp.top-app-bar.medium.title.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarLargeTokens.kt",
+   "symbol": "TitleFont",
+   "generated": "md.comp.top-app-bar.large.title.font",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarMediumFlexibleTokens.kt",
+   "symbol": "LargeContainerHeight",
+   "generated": "md.comp.app-bar.medium-flexible.large.container.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "AppBarLargeFlexibleTokens.kt",
+   "symbol": "LargeContainerHeight",
+   "generated": "md.comp.app-bar.large-flexible.large.container.height",
+   "reason": "no such M3 token"
+  }
+ ]
 }

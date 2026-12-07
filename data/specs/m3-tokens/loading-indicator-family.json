@@ -42,7 +42,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "LoadingIndicatorTokens.ActiveIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -83,8 +83,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -209,7 +209,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "LoadingIndicatorTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -254,7 +254,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "LoadingIndicatorTokens.ContainedContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -299,8 +299,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -344,8 +344,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -363,5 +363,29 @@
   "unmappedRows": 0,
   "materialTokens": 2,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 7,
+  "mappedDirect": 5,
+  "mappedByPointer": 0,
+  "unmapped": 2,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "LoadingIndicatorTokens.kt",
+   "symbol": "ActiveSize",
+   "generated": "md.comp.loading-indicator.active.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LoadingIndicatorTokens.kt",
+   "symbol": "ContainedActiveColor",
+   "generated": "md.comp.loading-indicator.contained.active.color",
+   "reason": "no such M3 token"
+  }
+ ]
 }

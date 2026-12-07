@@ -79,8 +79,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -124,7 +124,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "ElevatedCardTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -206,8 +206,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -251,7 +251,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "FilledCardTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -333,8 +333,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -378,8 +378,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -423,8 +423,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -468,8 +468,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -548,14 +548,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OutlineVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": "OutlinedCardTokens.DisabledOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -595,7 +595,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "OutlinedCardTokens.DisabledContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -634,14 +634,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": "FilledCardTokens.DisabledContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -681,7 +681,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "value": "FilledCardTokens.DisabledContainerOpacity",
      "status": "has-value",
      "method": "declared"
     },
@@ -722,7 +722,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "FilledCardTokens.DisabledContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -761,14 +761,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": "ElevatedCardTokens.DisabledContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -808,7 +808,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.DisabledContainerOpacity",
+     "value": "ElevatedCardTokens.DisabledContainerOpacity",
      "status": "has-value",
      "method": "declared"
     },
@@ -849,7 +849,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "ElevatedCardTokens.DisabledContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -894,8 +894,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1024,7 +1024,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "OutlinedCardTokens.PressedContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1106,7 +1106,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "OutlinedCardTokens.HoverContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1147,7 +1147,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
+     "value": "OutlinedCardTokens.IconSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -1192,7 +1192,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "OutlinedCardTokens.IconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1233,7 +1233,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
+     "value": "FilledCardTokens.IconSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -1278,7 +1278,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "FilledCardTokens.IconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1319,7 +1319,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
+     "value": "ElevatedCardTokens.IconSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -1364,7 +1364,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
+     "value": "ElevatedCardTokens.IconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1581,8 +1581,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1626,8 +1626,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1661,14 +1661,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": "ElevatedCardTokens.FocusContainerElevation",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1708,8 +1708,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.08",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1753,8 +1753,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1794,7 +1794,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "ElevatedCardTokens.HoverContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1879,7 +1879,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "ElevatedCardTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1965,8 +1965,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2010,8 +2010,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2049,14 +2049,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OutlineVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": "OutlinedCardTokens.FocusOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2090,14 +2090,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "0.08",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2141,8 +2141,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2180,14 +2180,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OutlineVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": "OutlinedCardTokens.HoverOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2271,7 +2271,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "OutlinedCardTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -2310,13 +2310,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": "Surface",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
+     "value": "Surface",
      "status": "match",
      "method": "declared"
     },
@@ -2357,8 +2357,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2402,8 +2402,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2478,14 +2478,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "0.08",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2529,8 +2529,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2570,7 +2570,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "FilledCardTokens.HoverContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -2611,7 +2611,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "FilledCardTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -2650,13 +2650,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": "SurfaceContainerHighest",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
+     "value": "SurfaceContainerHighest",
      "status": "match",
      "method": "declared"
     },
@@ -2697,8 +2697,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.16",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2742,8 +2742,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2783,7 +2783,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "FilledCardTokens.DraggedContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -2824,8 +2824,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2869,8 +2869,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2910,7 +2910,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "FilledCardTokens.PressedContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -2951,8 +2951,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.16",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2996,8 +2996,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3037,7 +3037,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "ElevatedCardTokens.DraggedContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -3078,8 +3078,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3123,8 +3123,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3164,7 +3164,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "ElevatedCardTokens.PressedContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -3205,8 +3205,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.16",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3250,8 +3250,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3289,14 +3289,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OutlineVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": "OutlinedCardTokens.DraggedOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3336,7 +3336,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "OutlinedCardTokens.DraggedContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -3377,8 +3377,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3422,8 +3422,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3461,14 +3461,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OutlineVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": "OutlinedCardTokens.PressedOutlineColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -3484,26 +3484,36 @@
    "row": "card/focus-ring/elevated/focus",
    "property": "Focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "card/focus-ring/filled/focus",
    "property": "Keyboard focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "card/focus-ring/outlined/focus",
    "property": "Keyboard focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 17,
   "mappedRows": 14,
   "unmappedRows": 3,
-  "materialTokens": 24,
+  "materialTokens": 14,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 44,
+  "mappedDirect": 44,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

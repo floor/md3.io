@@ -79,8 +79,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SnackbarTokens.SupportingTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -161,8 +161,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -325,7 +325,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "SnackbarTokens.ActionLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -407,8 +407,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -528,14 +528,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "InverseOnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "InverseOnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -575,8 +575,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -620,8 +620,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -659,14 +659,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "InverseOnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "InverseOnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -706,8 +706,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -751,8 +751,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -790,14 +790,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "InverseOnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "InverseOnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -837,8 +837,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -882,8 +882,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -923,7 +923,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
+     "value": "SnackbarTokens.IconSize",
      "status": "has-value",
      "method": "declared"
     },
@@ -1003,14 +1003,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "68px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1044,14 +1044,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1136,8 +1136,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1181,8 +1181,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1267,8 +1267,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1312,8 +1312,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1398,8 +1398,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1443,8 +1443,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1527,14 +1527,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "InverseOnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "InverseOnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1618,7 +1618,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "SnackbarTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -1722,40 +1722,40 @@
  ],
  "measuredUnmappedRows": [
   {
+   "row": "snackbar/close-icon-colour/default/focus",
+   "property": "Close glyph colour",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/close-icon-colour/default/hover",
+   "property": "Close glyph colour",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/close-icon-colour/default/pressed",
+   "property": "Close glyph colour",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
    "row": "snackbar/close-icon-inset-end/one-line-action-close/rest",
    "property": "Close glyph end inset",
    "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "snackbar/close-icon-inset-start/one-line-action-close/rest",
    "property": "Close glyph start inset",
    "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "snackbar/height/single-line",
-   "property": "Container height",
-   "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "snackbar/height/two-lines",
-   "property": "Container height",
-   "materialValue": "68px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "snackbar/label-tracking",
    "property": "Message letter spacing",
    "materialValue": "BodyMedium",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "snackbar/supporting-text-colour/default/rest",
-   "property": "Supporting text colour",
-   "materialValue": "InverseOnSurface",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
@@ -1764,5 +1764,47 @@
   "unmappedRows": 6,
   "materialTokens": 10,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 17,
+  "mappedDirect": 12,
+  "mappedByPointer": 0,
+  "unmapped": 5,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "FocusIconColor",
+   "generated": "md.comp.snackbar.focus.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "HoverIconColor",
+   "generated": "md.comp.snackbar.hover.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "PressedIconColor",
+   "generated": "md.comp.snackbar.pressed.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "SingleLineContainerHeight",
+   "generated": "md.comp.snackbar.single.line.container.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "TwoLinesContainerHeight",
+   "generated": "md.comp.snackbar.two.lines.container.height",
+   "reason": "no such M3 token"
+  }
+ ]
 }

@@ -79,7 +79,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "BadgeTokens.LargeLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -155,14 +155,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "6px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "6.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -282,13 +282,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Error",
+     "value": "OnError",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "Error",
+     "value": "OnError",
      "status": "match",
      "method": "declared"
     },
@@ -412,14 +412,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Error",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "Error",
-     "status": "match",
+     "value": "BadgeTokens.LargeColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -565,7 +565,17 @@
   "rowsWithMaterialValue": 8,
   "mappedRows": 8,
   "unmappedRows": 0,
-  "materialTokens": 8,
+  "materialTokens": 6,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 8,
+  "mappedDirect": 8,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

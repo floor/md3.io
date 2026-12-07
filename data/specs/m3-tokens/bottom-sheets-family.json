@@ -79,8 +79,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -124,7 +124,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "SheetBottomTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -210,8 +210,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -251,8 +251,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -292,8 +292,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -337,8 +337,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -381,7 +381,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "SheetBottomTokens.DockedMinimizedContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -466,7 +466,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "SheetBottomTokens.DockedStandardContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -507,7 +507,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "SheetBottomTokens.DockedModalContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -569,49 +569,49 @@
    "row": "bottom-sheet/focus-ring/handle/focus",
    "property": "Handle focus indicator",
    "materialValue": "3px solid Secondary at -3px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "bottom-sheet/max-width/modal",
    "property": "Maximum width",
    "materialValue": "640px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "bottom-sheet/side-clearance/modal/above-640",
    "property": "Side clearance at 700px",
    "materialValue": "30px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "bottom-sheet/side-clearance/modal/both-references",
    "property": "Side clearance at 752px",
    "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "bottom-sheet/side-clearance/standard/above-640",
    "property": "Side clearance at 700px",
    "materialValue": "30px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "bottom-sheet/side-clearance/standard/both-references",
    "property": "Side clearance at 752px",
    "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "bottom-sheet/top-clearance/modal/expanded",
    "property": "Top clearance",
    "materialValue": "0px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "bottom-sheet/top-clearance/standard/expanded",
    "property": "Top clearance",
    "materialValue": "0px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
@@ -620,5 +620,35 @@
   "unmappedRows": 8,
   "materialTokens": 2,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 9,
+  "mappedDirect": 6,
+  "mappedByPointer": 0,
+  "unmapped": 3,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SheetBottomTokens.kt",
+   "symbol": "DockedDragHandleColor",
+   "generated": "md.comp.sheet.bottom.docked.drag.handle.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SheetBottomTokens.kt",
+   "symbol": "DockedDragHandleHeight",
+   "generated": "md.comp.sheet.bottom.docked.drag.handle.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SheetBottomTokens.kt",
+   "symbol": "DockedDragHandleWidth",
+   "generated": "md.comp.sheet.bottom.docked.drag.handle.width",
+   "reason": "no such M3 token"
+  }
+ ]
 }

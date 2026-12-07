@@ -5081,7 +5081,7 @@
    "row": "fab-menu/item-tracking",
    "property": "Item letter spacing",
    "materialValue": "TitleMedium",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
@@ -5090,5 +5090,65 @@
   "unmappedRows": 1,
   "materialTokens": 4,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 14,
+  "mappedDirect": 6,
+  "mappedByPointer": 0,
+  "unmapped": 8,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemBetweenSpace",
+   "generated": "md.comp.fab-menu.list-item.between-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemContainerElevation",
+   "generated": "md.comp.fab-menu.list-item.container.elevation",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemContainerHeight",
+   "generated": "md.comp.fab-menu.list-item.container.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemContainerShape",
+   "generated": "md.comp.fab-menu.list-item.container.shape",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemIconLabelSpace",
+   "generated": "md.comp.fab-menu.list-item.icon-label-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemIconSize",
+   "generated": "md.comp.fab-menu.list-item.icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemLeadingSpace",
+   "generated": "md.comp.fab-menu.list-item.leading-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FabMenuBaselineTokens.kt",
+   "symbol": "ListItemTrailingSpace",
+   "generated": "md.comp.fab-menu.list-item.trailing-space",
+   "reason": "no such M3 token"
+  }
+ ]
 }

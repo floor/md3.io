@@ -10792,9 +10792,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11518,101 +11518,137 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "split-button/gap/size-m",
-   "property": "Button gap",
-   "materialValue": "2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "split-button/height/filled-m/density-minus-1",
    "property": "Button height at negative density",
    "materialValue": "52px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "split-button/height/filled-m/density-minus-2",
    "property": "Button height at negative density",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "split-button/height/filled-m/density-minus-3",
    "property": "Button height at negative density",
    "materialValue": "44px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "split-button/hit-target-height/filled-s-leading",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/hit-target-height/filled-s-trailing",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/hit-target-height/filled-xs-leading",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/hit-target-height/filled-xs-trailing",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-l/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-3px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-m/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-s/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-1px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-xl/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-6px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-xs/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-1px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/pressed-opacity/size-m",
    "property": "Press ripple opacity",
    "materialValue": "0.1",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/state-layer/filled-trailing/selected",
    "property": "Selected trailing state layer opacity",
    "materialValue": "0.1",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
   "rowsWithMaterialValue": 24,
-  "mappedRows": 9,
-  "unmappedRows": 15,
-  "materialTokens": 9,
+  "mappedRows": 10,
+  "unmappedRows": 14,
+  "materialTokens": 10,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 61,
+  "mappedDirect": 56,
+  "mappedByPointer": 0,
+  "unmapped": 5,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SplitButtonXSmallTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.xsmall.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonSmallTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.small.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonMediumTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.medium.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonLargeTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.large.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonXLargeTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.xlarge.trailing-icon.size",
+   "reason": "no such M3 token"
+  }
+ ]
 }
