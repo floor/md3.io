@@ -34,6 +34,10 @@ html:is([data-component="navigation-rail"], [data-component="navigation-drawer"]
 #stage > .mtrl-tabs { width: min(100%, 560px); min-width: 0; }
 
 html:is([data-component="card"], [data-component="list"], [data-component="carousel"], [data-component="divider"], [data-component="dialog"], [data-component="bottom-sheet"], [data-component="side-sheet"]) #stage { width: 100%; min-width: 0; }
+html[data-component="segmented-button"] #stage { width: 100%; min-width: 0; }
+@media (max-width: 400px) {
+  html[data-component="segmented-button"] #stage { padding-inline: 8px; }
+}
 #stage > .mtrl-card { width: min(100%, 340px); flex-shrink: 0; }
 #stage > .mtrl-list { width: min(100%, 560px); height: auto; min-height: 0; max-height: calc(100dvh - 64px); flex-shrink: 0; }
 html[data-component="carousel"] #stage { height: 100%; padding: 24px 0 16px; }
@@ -58,12 +62,93 @@ html[data-component="carousel"] #stage { height: 100%; padding: 24px 0 16px; }
 .mtrl-side-sheet__container { max-width: min(400px, 100vw) !important; }
 
 html:is([data-component="badge"], [data-component="progress"], [data-component="loading-indicator"], [data-component="snackbar"], [data-component="tooltip"]) #stage { width: 100%; min-width: 0; }
+.badge-scene {
+  position: relative;
+  width: min(100%, 400px);
+  min-width: 0;
+  background: var(--mtrl-sys-color-surface);
+  color: var(--mtrl-sys-color-on-surface);
+  border: 1px solid var(--mtrl-sys-color-outline-variant);
+  border-radius: 20px;
+}
+.badge-scene h2 {
+  margin: 0;
+  padding: 14px 16px 4px;
+  font: var(--mtrl-sys-typescale-title-large-font-weight) var(--mtrl-sys-typescale-title-large-font-size) / var(--mtrl-sys-typescale-title-large-line-height) var(--mtrl-sys-typescale-title-large-font);
+}
+.badge-scene__inbox { flex: 1 1 0; min-width: 0; }
+.badge-scene--app-bar { overflow: hidden; padding-top: 64px; }
+.badge-scene__summary {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--mtrl-sys-color-on-surface-variant);
+}
 #stage > .mtrl-progress--linear { width: min(100%, 360px); }
+/* Progress indicator scenarios: small real scenes built from material cards, lists, buttons and dividers. */
+#stage > .progress-scene { width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.progress-scene__head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.progress-scene__head-actions { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; }
+.progress-scene__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.progress-scene__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.progress-scene__titles { flex: 1; min-width: 0; }
+.progress-scene__title { margin: 0; font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.progress-scene__subtitle { margin: 0; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.progress-scene__bar { width: 100%; box-sizing: border-box; }
+.progress-scene__bar--padded { padding: 4px 16px 8px; }
+.progress-scene__bar .mtrl-progress--linear { width: 100%; }
+.progress-scene__body { padding: 14px 16px 18px; }
+.progress-scene__headline { margin: 0 0 6px; font: 500 18px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.progress-scene__copy { margin: 0; font: 400 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.progress-scene__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 16px 12px; }
+.progress-scene__actions--download { justify-content: space-between; padding: 12px 16px; }
+.progress-scene__download-slot { display: flex; align-items: center; justify-content: center; min-height: 48px; }
+.progress-scene__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
+.progress-scene__tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; padding: 8px; font: 500 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.progress-scene__loader { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 16px 12px; }
+/* Loading indicator scenarios: a card, a gallery, or an app bar around the live indicator. */
+#stage > .indicator-scene { width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.indicator-scene__row { display: flex; align-items: center; gap: 16px; padding: 16px 16px 4px; }
+.indicator-scene__copy { flex: 1; min-width: 0; }
+.indicator-scene__title { margin: 0; font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.indicator-scene__title--pad { padding: 16px 16px 0; }
+.indicator-scene__note { margin: 0; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.indicator-scene__actions { display: flex; justify-content: flex-end; padding: 4px 8px 8px; }
+.indicator-scene__gallery { display: grid; place-items: center; min-height: 168px; margin: 12px 16px 16px; border-radius: 12px; background: var(--mtrl-sys-color-surface-container-low); }
+#stage > .indicator-scene--page { width: min(100%, 440px); }
+.indicator-scene--page .mtrl-top-app-bar { position: relative; width: 100%; }
 
-/* The app bar: pinned to the preview's top edge. */
-html[data-component="app-bar"] #stage { display: block; width: 100%; padding: 0; }
-#stage > .mtrl-top-app-bar { position: fixed; left: 0; right: 0; width: auto; }
-#stage > .mtrl-top-app-bar { top: 0; bottom: auto; }
+/* The app bar: pinned to the preview's top edge when bare (Default); centered in a card for named scenarios. */
+html[data-component="app-bar"] #stage { display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0; padding: 16px; }
+html[data-component="toolbar"] #stage { width: 100%; min-width: 0; }
+#stage > .mtrl-top-app-bar { position: fixed; left: 0; right: 0; width: auto; top: 0; bottom: auto; }
+
+/* App bar and toolbar scenario scenes: compact Material cards framing the live bar. */
+#stage > .nav-scene { width: min(100%, 400px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.nav-scene--app-bar .mtrl-top-app-bar { position: static; width: 100%; }
+.nav-scene__icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__icon svg { width: 28px; height: 28px; fill: currentColor; }
+.nav-scene__meta { margin: 0; padding: 10px 16px 4px; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__media-wrap { padding: 12px 16px 16px; }
+.nav-scene__media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 152px; padding: 16px; text-align: center; }
+.nav-scene__media-name { margin: 4px 0 0; font: 500 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.nav-scene__article { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 18px; font: 400 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__article p { margin: 0; }
+.nav-scene__icon--sm { width: 18px; height: 18px; }
+.nav-scene__icon--sm svg { width: 18px; height: 18px; }
+.nav-scene__meta--center { padding: 0; text-align: center; }
+.nav-scene__call { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; padding: 16px; text-align: center; }
+.nav-scene__float { display: flex; justify-content: center; padding: 4px 12px 16px; }
+.nav-scene__dock { width: 100%; }
+.nav-scene__dock .mtrl-toolbar { width: 100%; }
+.nav-scene__address { display: flex; align-items: center; gap: 8px; padding: 10px 16px; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__doc { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 12px; }
+.nav-scene__doc-title { margin: 0; font: 500 16px/22px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.nav-scene__doc-copy { margin: 0; font: 400 13px/19px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.nav-scene__selection { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); font: 400 14px/20px var(--font-sans, sans-serif); }
+.nav-scene__step { margin: 0; font: 500 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); }
+.nav-scene--vertical { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; box-sizing: border-box; }
+.nav-scene__doc--pane { flex: 1; min-width: 0; padding: 4px 0; }
+.nav-scene__rail { flex: none; display: flex; align-items: center; }
 
 html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-component="expansion-panel"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
   width: 100%;
@@ -78,3 +163,55 @@ html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-c
 /* Layout components fill a bounded block instead of measuring a narrow child. */
 html[data-preview-layout="fill"] #stage { width: 100%; min-width: 0; }
 html[data-preview-layout="fill"] #stage > * { width: min(100%, 880px); min-width: 0; flex-shrink: 0; }
+
+/* Scenario scenes wrapping a live switch or slider in a compact Material card. */
+#stage > .scene-card { width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.scene-card__head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.scene-card__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.scene-card__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.scene-card__titles { flex: 1; min-width: 0; }
+.scene-card__title { margin: 0; font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.scene-card__subtitle { margin: 0; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.scene-card__control { padding: 12px 16px; }
+.scene-card__control .mtrl-switch { width: 100%; }
+.scene-card__field { padding: 4px 16px 4px; }
+.scene-card__field > * { width: 100%; max-width: none; }
+.scene-card__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 4px 16px 14px; }
+.scene-card__slider { padding: 8px 16px 16px; }
+.scene-card__slider .mtrl-slider { width: 100%; }
+.scene-card__readout { font: 500 14px/20px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene-card__temp { font: 400 28px/36px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scene-card__sample { margin: 0; padding: 0 16px 12px; line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
+.scene-card__note { margin: 0; padding: 0 16px 14px; font: 400 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+
+/* Extended FAB product page scenario scene. */
+html[data-component="extended-fab"] #stage { width: 100%; min-width: 0; }
+#stage > .fab-product-scene { position: relative; width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.fab-product-scene__media-wrap { padding: 12px 12px 0; }
+.fab-product-scene__media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 10px; text-align: center; }
+.fab-product-scene__icon { display: inline-flex; width: 32px; height: 32px; color: var(--mtrl-sys-color-primary); }
+.fab-product-scene__icon svg { width: 32px; height: 32px; fill: currentColor; }
+.fab-product-scene__media-caption { font: 400 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.fab-product-scene__body { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 8px; }
+.fab-product-scene__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fab-product-scene__name { margin: 0; font: 500 18px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.fab-product-scene__price { font: 500 16px/24px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fab-product-scene__label { margin: 2px 0 0; font: 500 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.fab-product-scene__fab { display: flex; justify-content: flex-end; padding: 8px 16px 16px; }
+.fab-product-scene__fab .mtrl-extended-fab { position: static; inset: auto; transform: none; }
+
+/* Text field and search scenario scenes: compact Material cards framing the live input. */
+html:is([data-component="text-field"], [data-component="search"]) #stage { width: 100%; min-width: 0; }
+#stage > .input-scene { width: min(100%, 380px); min-width: 0; flex-shrink: 0; overflow: hidden; }
+.input-scene__head { display: flex; align-items: center; gap: 12px; padding: 12px 16px 8px; }
+.input-scene__icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
+.input-scene__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.input-scene__titles { flex: 1; min-width: 0; }
+.input-scene__title { margin: 0; font: 500 16px/22px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface); }
+.input-scene__subtitle { margin: 0; font: 400 13px/18px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.input-scene__field { padding: 6px 16px 12px; }
+.input-scene__field > * { width: 100%; max-width: none; }
+.input-scene__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px 14px; }
+.input-scene [role="listitem"][hidden], .input-scene li[hidden] { display: none; }
+.input-scene__search { padding: 12px 12px 10px; }
+.input-scene__search .mtrl-search { width: 100%; min-width: 0; --mtrl-search-min-width: 0px; }

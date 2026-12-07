@@ -1,25 +1,26 @@
-// The production response remains byte-identical to the base; the only allowed
-// addition is the home link when the registry's Preview is ahead.
+// Preview identity stays in the existing UI. Exercise both real server modes and
+// intercept only cross-site navigation so this check never visits the live sites.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { writeFileSync, unlinkSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { chromium } from 'playwright';
-import { handleRequest, createRequestHandler } from '../server';
+import { mkdirSync, readFileSync, mkdtempSync, symlinkSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { chromium, type Browser } from 'playwright';
+import { handleRequest } from '../server';
 import { refreshReleases } from '../src/server/releases';
 
-const originalFetch = globalThis.fetch;
 const root = resolve(import.meta.dir, '..');
-const baseFile = resolve(root, '.next-preview-baseline.ts');
-const artifacts = resolve(root, 'analysis/next-preview/captures');
+const artifacts = resolve(root, 'analysis/preview-site-switch/captures');
 mkdirSync(artifacts, { recursive: true });
 const baseline = process.env.MD3_PREVIEW_BASELINE;
-let base: { handleRequest: typeof handleRequest } | undefined;
 if (baseline) {
-  assert.match(baseline, /^[a-f0-9]{7,40}$/, 'baseline must be a commit hash');
-  writeFileSync(baseFile, execFileSync('git', ['show', `${baseline}:server.ts`], { cwd: root }));
+  assert.match(baseline, /^[a-f0-9]{7,40}$/);
+  const baselineRoot = mkdtempSync(join(tmpdir(), 'md3-preview-baseline-'));
+  // Compare the complete committed source, including templates and shared modules.
+  execFileSync('git', ['worktree', 'add', '--detach', baselineRoot, baseline], { cwd: root, stdio: 'pipe' });
+  symlinkSync(resolve(root, 'node_modules'), resolve(baselineRoot, 'node_modules'), 'dir');
+  symlinkSync(resolve(root, 'dist'), resolve(baselineRoot, 'dist'), 'dir');
   try {
-    base = await import(baseFile);
     const snapshot = async (entry: string) => {
       const env = { ...process.env }; delete env.MD3_PREVIEW;
       const child = Bun.spawn([process.execPath, resolve(root, 'scripts/preview-production-snapshot.ts'), entry], { env, stdout: 'pipe', stderr: 'pipe' });
@@ -27,74 +28,139 @@ if (baseline) {
       assert.equal(code, 0, `production snapshot: ${error}`);
       return JSON.parse(output) as { path: string; status: number; headers: string[][]; body: string }[];
     };
-    const [before, after] = await Promise.all([snapshot(baseFile), snapshot(resolve(root, 'server.ts'))]);
-    assert.equal(before.length, 8);
-    assert.equal(after.length, before.length);
+    const [before, after] = await Promise.all([snapshot(resolve(baselineRoot, 'server.ts')), snapshot(resolve(root, 'server.ts'))]);
+    const outsideReleaseChoice = (body: string, path: string) => {
+      const start = body.indexOf(path === '/' ? '<div class="hero__install">' : '<div class="start-install">');
+      const end = body.indexOf(path === '/' ? '<div class="hero__notes">' : '<div class="start-cards">', start);
+      assert(start > 0 && end > start, `${path}: shared release-choice boundaries exist`);
+      return body.slice(0, start) + '<!-- release site choice -->' + body.slice(end);
+    };
+    const previousReleaseBoot = `    (() => { let release; try { release = localStorage.getItem('md3-release'); } catch {} if (["latest","next"].includes(release)) document.documentElement.dataset.release = release; })();\n`;
+    const withSiteRelease = (body: string) => {
+      if (!body.startsWith('<!doctype html>')) return body;
+      assert(body.includes(previousReleaseBoot), 'baseline has exactly the retired saved-release bootstrap');
+      assert.equal(body.split(previousReleaseBoot).length, 2);
+      assert(body.includes('<html lang="en" data-navigation-shell="site-v1">'));
+      return body.replace(previousReleaseBoot, '').replace('<html lang="en" data-navigation-shell="site-v1">', '<html lang="en" data-navigation-shell="site-v1" data-release="latest">');
+    };
+    assert.equal(before.length, 8); assert.equal(after.length, before.length);
+    const homeModified = execFileSync('git', ['log', '-1', '--format=%cd', '--date=short', 'HEAD', '--', 'src/server/shells/homepage.eta'], { cwd: root, encoding: 'utf8' }).trim();
+    assert.match(homeModified, /^\d{4}-\d{2}-\d{2}$/);
     for (let i = 0; i < before.length; i++) {
       const a = before[i]!, b = after[i]!;
-      assert.equal(a.path, b.path);
-      assert.equal(a.status, b.status, a.path);
-      assert.deepEqual(a.headers, b.headers, a.path);
-      assert.ok(a.body === b.body, `${a.path}: production bytes before/after (fresh processes, same clock/random inputs)`);
+      assert.equal(a.path, b.path); assert.equal(a.status, b.status, a.path); assert.deepEqual(a.headers, b.headers, a.path);
+      let expected = withSiteRelease(a.body);
+      if (a.path === '/sitemap.xml') {
+        // The home source changed: only that URL's commit-derived date follows it.
+        const homeEntry = /(<url><loc>https:\/\/md3\.io\/<\/loc><lastmod>)\d{4}-\d{2}-\d{2}(<\/lastmod>)/g;
+        assert.equal([...expected.matchAll(homeEntry)].length, 1);
+        assert.equal([...b.body.matchAll(homeEntry)].length, 1);
+        assert(b.body.includes(`<url><loc>https://md3.io/</loc><lastmod>${homeModified}</lastmod>`));
+        expected = expected.replace(homeEntry, `$1${homeModified}$2`);
+      }
+      assert.ok(a.path === '/' || a.path === '/get-started/' ? outsideReleaseChoice(expected, a.path) === outsideReleaseChoice(b.body, a.path) : expected === b.body, `${a.path}: production bytes unchanged outside the explicit site release, shared release choice and home modification date`);
     }
-  } finally { unlinkSync(baseFile); }
-  console.log('Preview production baseline: 8 routes byte-identical with MD3_PREVIEW unset.');
+    console.log('Production baseline: eight routes byte-identical outside the site-release bootstrap, shared release choice and home modification date.');
+  } finally { execFileSync('git', ['worktree', 'remove', '--force', baselineRoot], { cwd: root, stdio: 'pipe' }); }
 }
 
-// A registry fixture is necessary: today's latest and next can be the same.
-globalThis.fetch = (async (input, init) => {
-  if (String(input) === 'https://registry.npmjs.org/-/package/material/dist-tags') return Response.json({ latest: '3.17.2', next: '3.18.0-next.10' });
-  return originalFetch(input, init);
-}) as typeof fetch;
 await refreshReleases();
-globalThis.fetch = originalFetch;
-const preview = createRequestHandler({ version: '3.18.0-next.10', published: '2026-12-06T09:00:00Z', gitHead: 'a'.repeat(40), sha: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim() });
-const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: async request => {
-  const url = new URL(request.url);
-  if (url.pathname === '/_preview-mode/') return preview(new Request(new URL('/', url), request));
-  const response = await handleRequest(request);
-  if (url.pathname !== '/_before/') return response;
-  // The exact base HTML for the before capture, with the same build and fonts.
-  return base!.handleRequest(new Request(new URL('/', url), request));
-} });
-const browser = await chromium.launch();
+const stable = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
+const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', MD3_PREVIEW: 'next' };
+const child = Bun.spawn([process.execPath, 'server.ts'], { cwd: root, env, stdout: 'pipe', stderr: 'pipe' });
+let startup = '';
+let readyResolve!: (origin: string) => void, readyReject!: (error: Error) => void;
+const ready = new Promise<string>((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
+const drain = (async () => {
+  const reader = child.stdout.getReader();
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      startup += new TextDecoder().decode(value);
+      const match = /md3\.io ready at (http:\/\/[^\s]+)/.exec(startup);
+      if (match) readyResolve(new URL(match[1]!).origin);
+    }
+  } finally { reader.releaseLock(); }
+})();
+const stderr = new Response(child.stderr).text();
+void child.exited.then(code => readyReject(new Error(`preview stopped (${code}): ${startup}`)));
+const timeout = setTimeout(() => readyReject(new Error(`preview startup timed out: ${startup}`)), 30000);
+let browser: Browser | undefined;
 try {
+  const previewOrigin = await ready; clearTimeout(timeout);
+  browser = await chromium.launch();
+  const runningVersion = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')).version as string;
   for (const width of [1024, 390]) for (const mode of ['light', 'dark'] as const) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: mode });
-    await context.addInitScript(({ mode }) => { localStorage.setItem('md3-site-mode', mode); localStorage.setItem('md3-release', 'next'); }, { mode });
+    await context.addInitScript(({ mode, previewOrigin }) => {
+      localStorage.setItem('md3-site-mode', mode);
+      // Start each site with the opposite saved choice, including intercepted destinations.
+      localStorage.setItem('md3-release', location.origin === previewOrigin || location.hostname === 'next.md3.io' ? 'latest' : 'next');
+    }, { mode, previewOrigin });
+    await context.route(/^https:\/\/(next\.)?md3\.io\//, async route => {
+      const url = new URL(route.request().url());
+      const origin = url.hostname === 'next.md3.io' ? previewOrigin : stable.url.origin;
+      const response = await context.request.fetch(origin + url.pathname + url.search, { method: route.request().method() });
+      await route.fulfill({ response });
+    });
     const page = await context.newPage();
-    for (const [name, path] of [...(base ? [['before', '/_before/']] : []), ['after', '/']]) {
-      await page.goto(`${server.url.origin}${path}`);
-      await page.waitForLoadState('networkidle');
-      await page.evaluate(async () => { await document.fonts.ready; });
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode, 'saved mode is applied before capture');
-      await page.waitForTimeout(1000);
-      const link = page.getByRole('link', { name: 'See the site on this version' });
-      assert.equal(await link.count(), name === 'after' ? 1 : 0);
-      if (name === 'after') {
-        await link.waitFor({ state: 'visible' });
-        assert.equal(await link.getAttribute('href'), 'https://next.md3.io/');
-        await page.locator('m-chips.hero__release [part~="chip"][data-value="latest"]').click();
-        assert.equal(await link.isVisible(), false, 'Latest hides the preview-only link');
-        await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
-        await link.waitFor({ state: 'visible' });
-        await link.focus();
-        assert.equal(await link.evaluate(el => el === document.activeElement), true, 'the link is keyboard reachable');
+    const state = () => page.evaluate(() => {
+      const chips = document.querySelector('m-chips.hero__release')!;
+      return { selected: [...chips.shadowRoot!.querySelectorAll('[part~="chip"][aria-selected="true"]')].map(el => el.getAttribute('data-value')),
+        shown: [...chips.parentElement!.querySelectorAll<HTMLElement>('.doc-install__release')].filter(el => el.offsetParent).map(el => el.dataset.release) };
+    });
+    for (const [site, origin] of [['production', stable.url.origin], ['preview', previewOrigin]] as const) {
+      const response = await page.goto(origin + '/');
+      await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode);
+      const selected = site === 'preview' ? 'next' : 'latest';
+      assert.deepEqual(await state(), { selected: [selected], shown: [selected] }, `${site} ignores the old saved release`);
+      assert.equal(await page.locator('.next-preview-banner').count(), 0);
+      if (site === 'preview') {
+        assert.equal(response!.headers()['x-robots-tag'], 'noindex');
+        assert.match(await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '', new RegExp(`^material ${runningVersion.replaceAll('.', '\\.')}\\; next [a-f0-9]{7,40}$`));
+        assert.equal(await page.locator('m-chip[value="next"]').innerText(), `Preview ${runningVersion}`);
+        assert.match(await page.locator('.home-hero__preview-info').innerText(), /(?:Published|Publish date unavailable).*md3\.io next [a-f0-9]{7,40}/);
+        assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
+      } else {
+        assert.equal(await page.locator('meta[name="md3-preview"]').count(), 0);
+        assert.equal(await page.getByRole('link', { name: 'Report an issue' }).count(), 0);
       }
-      await page.locator('.home-hero__install').scrollIntoViewIfNeeded();
-      await page.screenshot({ path: `${artifacts}/${width}-${mode}-${name}.png` });
+      await page.screenshot({ path: `${artifacts}/${width}-${mode}-${site}-home.png` });
     }
-    await page.goto(`${server.url.origin}/_preview-mode/`);
-    await page.waitForLoadState('networkidle');
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode, 'preview keeps the saved mode');
-    await page.waitForTimeout(1000);
-    const banner = page.getByRole('complementary', { name: 'Material next preview' });
-    await banner.waitFor({ state: 'visible' });
-    assert.match(await banner.innerText(), /md3\.io next [a-f0-9]{7,40}/);
-    const box = await banner.boundingBox(); assert(box && box.width > 0);
-    assert(box.x >= 0 && box.x + box.width <= width + 1, 'banner fits narrow screens');
-    await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-mode.png` });
+    await page.goto(previewOrigin + '/components/button/');
+    await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'next', 'preview deep links ignore a saved Latest choice');
+    const label = page.locator('#site-primary-rail [data-preview-label]');
+    assert.equal(await label.textContent(), 'Preview');
+    if (width >= 600) {
+      const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
+      const labelBox = await label.boundingBox(); assert(searchBox && labelBox && labelBox.y >= searchBox.y + searchBox.height, 'rail Preview label follows search');
+    } else {
+      assert.equal(await page.locator('.header [data-preview-label]').isVisible(), true, 'the phone header identifies a preview deep link');
+    }
+    await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-deep.png` });
+    await page.locator('.site-footer').scrollIntoViewIfNeeded();
+    await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).waitFor({ state: 'visible' });
+    await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-footer.png` });
+    await page.goto(stable.url.origin + '/components/button/'); await page.waitForLoadState('networkidle');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'latest', 'production deep links ignore a saved Preview choice');
+    await page.goto(stable.url.origin + '/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
+    await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
+    await page.waitForURL('https://next.md3.io/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
+    assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
+    await page.locator('m-chips.hero__release [part~="chip"][data-value="latest"]').click();
+    await page.waitForURL('https://md3.io/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
+    assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
+    await page.goto(stable.url.origin + '/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
+    assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
+    await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
+    await page.waitForURL('https://next.md3.io/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
+    assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }
-  console.log('Next preview: production baseline unchanged; home link toggles with release; captures at 1024/390, light/dark.');
-} finally { await browser.close(); server.stop(true); globalThis.fetch = originalFetch; }
+  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer and deep-page rail label pass at 1024/390 in light/dark.');
+} finally {
+  clearTimeout(timeout); await browser?.close(); stable.stop(true); child.kill('SIGTERM'); await child.exited; await drain; await stderr;
+}

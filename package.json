@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "sizes:sync": "bun scripts/sync-sizes.ts",
+    "heap-budgets:sync": "bun scripts/sync-heap-budgets.ts",
     "dev": "bun scripts/dev.ts",
     "start": "bun server.ts",
     "build": "bun scripts/build.ts",
@@ -28,7 +29,7 @@
     "eta": "4.5.1",
     "highlight.js": "11.11.1",
     "marked": "17.0.2",
-    "material": "3.17.2",
+    "material": "3.17.4",
     "minisearch": "^7.2.0",
     "vlist": "3.3.4"
   },

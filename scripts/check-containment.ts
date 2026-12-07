@@ -159,6 +159,35 @@ try {
       await choose('orientation', 'vertical');
       await frame.getByRole('separator').waitFor();
       await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.querySelector('hr')?.getAttribute('aria-orientation') === 'vertical');
+
+      const scene = frame.locator('.divider-scene');
+      const divider = scene.getByRole('separator');
+      const horizontalInsets = () => divider.evaluate(element => {
+        const line = element.getBoundingClientRect();
+        const row = element.parentElement!.getBoundingClientRect();
+        return [Math.round(line.left - row.left), Math.round(row.right - line.right)].join(',');
+      });
+
+      await panel.chooseScenario(page, 'settings-sections');
+      await scene.getByRole('list', { name: 'Network' }).getByText('Wi-Fi', { exact: true }).waitFor();
+      await scene.getByRole('list', { name: 'Preferences' }).getByText('Notifications', { exact: true }).waitFor();
+      assert(await horizontalInsets() === '0,0', 'The settings groups need a full-width divider');
+
+      await panel.chooseScenario(page, 'inbox-messages');
+      await scene.getByText('Ada Vale', { exact: true }).waitFor();
+      await scene.getByText('Sam Holt', { exact: true }).waitFor();
+      assert(await horizontalInsets() === '16,16', 'The inbox divider needs equal insets');
+      await choose('orientation', 'vertical');
+      await scene.locator('hr[aria-orientation="vertical"]').waitFor();
+      const verticalLine = await untilBox(() => divider.boundingBox());
+      assert(verticalLine && verticalLine.height > verticalLine.width, 'The inbox divider has no vertical length');
+
+      await panel.chooseScenario(page, 'card-actions');
+      await scene.getByText('Community workshop', { exact: true }).waitFor();
+      assert(await horizontalInsets() === '0,0', 'The card actions need a full-width divider');
+      await scene.getByRole('button', { name: 'Set reminder', exact: true }).click();
+      await scene.getByRole('button', { name: 'Reminder set', exact: true }).waitFor();
+      assert(await scene.getByRole('button', { name: 'Reminder set', exact: true }).isDisabled(), 'The reminder can be set twice');
     } else if (slug === 'dialog') {
       await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor();

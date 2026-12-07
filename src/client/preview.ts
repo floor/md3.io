@@ -7,12 +7,14 @@ import { createExpansionPanel } from 'material-addons/components/expansion-panel
 import { createSkeleton } from 'material-addons/components/skeleton';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
 import 'material/elements/css/button';
-import { defineButton } from 'material/elements';
+import 'material/elements/css/card';
+import { defineButton, defineCard } from 'material/elements';
 import { createStepper } from 'material-addons/components/stepper';
 import { createFormPreview } from './form-preview';
 import createBadge from 'material/components/badge';
-import createProgress from 'material/components/progress';
-import createLoadingIndicator from 'material/components/loading-indicator';
+import { createBadgeScene } from './badge-scenes';
+import { createProgressScene } from './progress-scene';
+import { createLoadingIndicatorScene } from './loading-indicator-scene';
 import createSnackbar from 'material/components/snackbar';
 import createTooltip from 'material/components/tooltip';
 import createCard from 'material/components/card';
@@ -29,14 +31,14 @@ import createNavigationBar from 'material/components/navigation-bar';
 import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
-import { createAppBar } from 'material/components/top-app-bar';
-import createToolbar from 'material/components/toolbar';
-import createSwitch from 'material/components/switch';
+import { createAppBarScene } from './app-bar-scene';
+import { createToolbarScene } from './toolbar-scene';
+import { createSwitchScene } from './switch-scene';
 import createRadios from 'material/components/radios';
-import createSlider from 'material/components/slider';
-import createTextField from 'material/components/text-field';
+import { createSliderScene } from './slider-scene';
+import { createTextFieldScene } from './text-field-scene';
 import createSelect from 'material/components/select';
-import createSearch from 'material/components/search';
+import { createSearchScene } from './search-scene';
 import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
 import { createChips, type ChipComponent } from 'material/components/chips';
@@ -50,16 +52,22 @@ import 'material/elements/css/list';
 import 'material/elements/css/progress';
 import 'material/elements/css/radios';
 import 'material/elements/css/slider';
+import 'material/elements/css/text-field';
+import { defineTextField } from 'material/elements';
 import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
+import { createButtonScene } from './button-scene';
 import createIconButton from 'material/components/icon-button';
+import { createIconButtonScene } from './icon-button-scene';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
-import createSegmentedButton from 'material/components/segmented-button';
+import { createSegmentedScene } from './segmented-scene';
 import { createScaffold } from 'material/components/scaffold';
 import createFab from 'material/components/fab';
+import { createFabScene } from './fab-scene';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
+import { createExtendedFabScene } from './extended-fab-scene';
 import { componentIcons, components, initialComponentState, isComponent, normalizeComponentState, type ComponentState } from '../shared/components';
 import { checkboxChildChecked, checkboxChildren, currentCheckboxChildren } from '../shared/content/checkbox';
 import { radioAriaLabel } from '../shared/content/radios';
@@ -69,7 +77,7 @@ import { appBarContent } from '../shared/content/app-bar';
 import { railHeaderForm } from '../shared/content/navigation-rail';
 import { tabsAriaLabel } from '../shared/content/tabs';
 import { menuSelectedId } from '../shared/content/menu';
-import { artElement } from '../shared/content/types';
+import { artElement, landscape } from '../shared/content/types';
 import { tooltipTarget } from '../shared/content/tooltip';
 import { symbols } from '../shared/icons';
 
@@ -78,6 +86,7 @@ import { symbols } from '../shared/icons';
 defineCheckbox();
 defineRadios();
 defineButton();
+defineCard();
 defineIconButton();
 defineChips();
 defineList();
@@ -105,6 +114,43 @@ const syncValues = (values: ComponentState) => {
   post({ type: 'md3:values', values });
 };
 const dateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+const snackbarScenes = {
+  'email-archived-undo': {
+    title: 'Inbox', action: 'Archive email', inbox: true,
+  },
+  'saved-to-album': {
+    title: 'Vacation album', detail: 'Lakeside trail', action: 'Save photo',
+    before: 'Photo library', after: 'Saved to Vacation', photo: landscape(1),
+  },
+  'all-changes-saved': {
+    title: 'Project notes', detail: 'Review the layout on Friday.', action: 'Save changes',
+    before: 'Unsaved changes', after: 'Draft up to date', draft: true,
+  },
+  'photo-added': {
+    title: 'Natural Light album', detail: 'Morning in the hills', action: 'Add photo',
+    before: 'Photo library', after: 'Added to Natural Light', photo: landscape(0),
+  },
+} as const;
+let lastSnackbarScene: string | null = null;
+function currentSnackbarScene() {
+  const requested = new URLSearchParams(location.search).get('scenario');
+  // The frame URL carries the scenario in embedded figures. In the full
+  // playground the parent owns the selector and can change it without a reload.
+  const selection = window.frameElement?.id === 'preview'
+    ? parent.document.querySelector<HTMLElement & { value?: string }>('#scenario')
+    : null;
+  const selected = selection
+    ? new URLSearchParams(parent.location.search).get('scenario') ?? selection.value
+    : requested;
+  // Keep the context when an edit marks the scenario Custom. Default returns
+  // to the standalone demo.
+  if (selected !== 'custom') lastSnackbarScene = selected ?? null;
+  return lastSnackbarScene && Object.hasOwn(snackbarScenes, lastSnackbarScene)
+    ? snackbarScenes[lastSnackbarScene as keyof typeof snackbarScenes]
+    : undefined;
+}
+
 function create(state: ComponentState) {
   const instance = generation;
   const message = (value: string) => { if (instance === generation) report(value); };
@@ -122,19 +168,116 @@ function create(state: ComponentState) {
       return { element: control.element, destroy: () => { dispose(); control.destroy(); } };
     }
     case 'badge': {
+      const { scene } = state;
+      const config = components.badge.config(state);
+      if (scene === 'mail' || scene === 'chat' || scene === 'notifications') return createBadgeScene(scene, config, message);
       const host = document.createElement('div');
       const target = createIconButton({ icon: componentIcons.inbox, ariaLabel: 'Inbox', variant: 'tonal' });
       host.append(target.element);
-      const control = createBadge({ ...components.badge.config(state), target: target.element });
+      const control = createBadge({ ...config, target: target.element });
       target.on('click', () => message('Inbox clicked'));
       return { element: host, destroy: () => { control.destroy(); target.destroy(); } };
     }
-    case 'progress': return createProgress(components.progress.config(state));
-    case 'loading-indicator': return createLoadingIndicator(components['loading-indicator'].config(state));
+    case 'progress': return createProgressScene(state, message);
+    case 'loading-indicator': return createLoadingIndicatorScene(state, message);
     case 'snackbar': {
       const control = createSnackbar(components.snackbar.config(state));
-      const trigger = createButton({ text: 'Show snackbar', variant: 'tonal' });
-      trigger.on('click', () => control.show());
+      const scene = currentSnackbarScene();
+      const trigger = createButton({ text: scene?.action ?? 'Show snackbar', variant: 'tonal' });
+      let element: HTMLElement = trigger.element;
+      if (scene) {
+        defineCard();
+        const card = document.createElement('m-card');
+        card.setAttribute('variant', 'outlined');
+        card.setAttribute('headline', scene.title);
+        const body = document.createElement('div');
+        if ('inbox' in scene) {
+          const list = document.createElement('m-list');
+          list.setAttribute('selection', 'none');
+          list.setAttribute('aria-label', 'Inbox messages');
+          const emails = [
+            { subject: 'Project notes', sender: 'Maya Patel · Today' },
+            { subject: 'Travel receipt', sender: 'Luca Bianchi · Yesterday' },
+          ];
+          // The preset starts after an archive. The first message is still
+          // available for the visitor to archive.
+          const inbox = [0];
+          let archived: number | undefined = 1;
+          const empty = document.createElement('p');
+          empty.textContent = 'No messages in Inbox';
+          const updateInbox = () => {
+            list.replaceChildren(...inbox.map(index => {
+              const { subject, sender } = emails[index]!;
+              const item = document.createElement('m-list-item');
+              item.setAttribute('headline', subject);
+              item.setAttribute('supporting-text', sender);
+              return item;
+            }));
+            body.replaceChildren(inbox.length ? list : empty);
+            if (inbox.length) trigger.enable(); else trigger.disable();
+          };
+          updateInbox();
+          trigger.on('click', () => {
+            archived = inbox.shift();
+            updateInbox();
+            control.show();
+          });
+          control.on('action', () => {
+            if (archived === undefined) return;
+            inbox.unshift(archived);
+            archived = undefined;
+            updateInbox();
+          });
+        } else {
+          const caption = document.createElement('div');
+          const status = document.createElement('p');
+          status.style.cssText = 'margin:4px 0 0;color:var(--mtrl-sys-color-on-surface-variant);font-size:14px';
+          status.textContent = 'draft' in scene ? scene.after : scene.before;
+          if ('draft' in scene) {
+            defineTextField();
+            caption.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr)';
+            const draft = document.createElement('m-text-field');
+            draft.setAttribute('label', 'Draft');
+            draft.setAttribute('value', scene.detail);
+            trigger.disable();
+            draft.addEventListener('input', () => {
+              status.textContent = scene.before;
+              trigger.enable();
+            });
+            caption.append(draft);
+          } else {
+            const detail = document.createElement('p');
+            detail.style.margin = '0';
+            detail.textContent = scene.detail;
+            caption.append(detail);
+          }
+          caption.append(status);
+          if ('photo' in scene) {
+            const image = document.createElement('img');
+            image.src = scene.photo;
+            image.alt = scene.detail;
+            image.style.cssText = 'display:block;width:64px;height:56px;object-fit:cover;border-radius:8px';
+            body.style.cssText = 'display:flex;align-items:center;gap:12px';
+            body.append(image);
+          }
+          body.append(caption);
+          trigger.on('click', () => {
+            status.textContent = scene.after;
+            trigger.disable();
+            control.show();
+          });
+          control.on('action', () => {
+            status.textContent = scene.before;
+            trigger.enable();
+          });
+        }
+        trigger.element.slot = 'actions';
+        card.append(body, trigger.element);
+        element = document.createElement('section');
+        element.className = 'snackbar-scene';
+        element.style.cssText = 'width:min(100%,380px);min-width:0';
+        element.append(card);
+      } else trigger.on('click', () => control.show());
       // An open the page performs at load is not a visitor's event, the same way the
       // menu's first open is not. It is not reported, and it does not write Visible
       // back (that write would mark the scenario custom). A later open still reports.
@@ -146,7 +289,7 @@ function create(state: ComponentState) {
       });
       control.on('close', event => { sync({ visible: false }); message(`Snackbar closed: ${event.reason}`); });
       if (state.visible) control.show();
-      return { element: trigger.element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
+      return { element, destroy: () => { control.hide(); control.destroy(); trigger.destroy(); } };
     }
     case 'tooltip': {
       const described = tooltipTarget(state);
@@ -216,10 +359,77 @@ function create(state: ComponentState) {
     case 'divider': {
       const control = createDivider(components.divider.config(state));
       const container = document.createElement('div');
-      container.style.cssText = `display:flex;align-items:center;width:100%;max-width:400px;flex-direction:${state.orientation === 'vertical' ? 'column' : 'row'};${state.orientation === 'vertical' ? 'height:200px;' : ''}`;
+      const vertical = state.orientation === 'vertical';
+      container.style.cssText = `display:flex;align-items:center;width:100%;max-width:400px;flex-direction:${vertical ? 'column' : 'row'};${vertical ? 'height:200px;' : ''}`;
       control.element.style.flex = '1';
       container.append(control.element);
-      return { element: container, destroy: () => control.destroy() };
+      const { scene } = state;
+      if (scene !== 'settings' && scene !== 'inbox' && scene !== 'card') return { element: container, destroy: () => control.destroy() };
+
+      container.style.cssText = vertical ? 'display:flex;flex-direction:column;min-height:80px' : 'display:flex;width:100%';
+      const layout = document.createElement('div');
+      layout.style.cssText = vertical ? 'display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)' : 'display:grid;grid-template-columns:minmax(0,1fr)';
+      const chrome = 'divider-scene-context';
+      const list = (label: string, rows: { title: string; detail?: string; trailing?: string; icon?: string; avatar?: string }[]) => {
+        const element = document.createElement('m-list');
+        element.className = chrome;
+        element.setAttribute('aria-label', label);
+        element.setAttribute('selection', 'none');
+        element.append(...rows.map(({ title, detail, trailing, icon, avatar }) => {
+          const item = document.createElement('m-list-item');
+          item.setAttribute('headline', title);
+          if (detail) item.setAttribute('supporting-text', detail);
+          if (trailing) item.setAttribute('trailing-text', trailing);
+          if (icon) item.setAttribute('leading-icon', icon);
+          if (avatar) item.setAttribute('leading-avatar', avatar);
+          return item;
+        }));
+        return element;
+      };
+
+      let action: ReturnType<typeof createButton> | undefined;
+      if (scene === 'settings') {
+        const network = list('Network', [
+          { title: 'Wi-Fi', trailing: 'Home network', icon: symbols.wifi },
+          { title: 'Bluetooth', trailing: 'On', icon: symbols.bluetooth },
+        ]);
+        const preferences = list('Preferences', [{ title: 'Notifications', trailing: 'On', icon: symbols.notifications }]);
+        layout.append(network, container, preferences);
+      } else if (scene === 'inbox') {
+        layout.append(
+          list('First message', [{ title: 'Ada Vale', detail: 'Notes for Saturday', avatar: 'A' }]),
+          container,
+          list('Second message', [{ title: 'Sam Holt', detail: 'Photos from the lake', avatar: 'S' }]),
+        );
+      } else {
+        const details = document.createElement('p');
+        details.className = chrome;
+        details.style.cssText = 'margin:0;padding:16px';
+        details.textContent = 'Saturday, 10:00–12:00 · Riverside Library';
+        layout.append(details, container);
+        action = createButton({ text: 'Set reminder', variant: 'tonal' });
+        action.on('click', () => {
+          action?.setText('Reminder set').disable();
+          message('Reminder set');
+        });
+        if (vertical) {
+          const actionArea = document.createElement('div');
+          actionArea.className = chrome;
+          actionArea.style.cssText = 'display:grid;place-items:center;padding:8px;min-width:0';
+          actionArea.append(action.element);
+          layout.append(actionArea);
+        }
+      }
+
+      const card = createCard({
+        variant: 'outlined',
+        header: { title: { settings: 'Settings', inbox: 'Inbox', card: 'Community workshop' }[scene], class: chrome },
+        content: { padding: false, children: [layout] },
+        ...(action && !vertical ? { actions: { actions: [action.element], align: 'end', class: chrome } } : {}),
+      });
+      card.element.classList.add('divider-scene');
+      card.element.style.cssText = 'width:min(380px,100%);min-width:0';
+      return { element: card.element, destroy: () => { action?.destroy(); control.destroy(); card.destroy(); } };
     }
     case 'dialog': {
       const control = createDialog(components.dialog.config(state));
@@ -313,8 +523,68 @@ function create(state: ComponentState) {
     case 'tabs': {
       const control = createTabs(components.tabs.config(state));
       control.element.setAttribute('aria-label', tabsAriaLabel(state));
-      control.on('change', (event: { value: string }) => { sync({ active: event.value }); message(`Selected: ${event.value}`); });
-      return control;
+      const scenes: Record<string, { title: string; subtitle: string; views: Record<string, [string, string?][]> }> = {
+        'trip-planner': { title: 'Your Lisbon weekend', subtitle: '12–15 June · Plan your next stop', views: {
+          flights: [['Morning flight', 'London → Lisbon · 08:40–11:25'], ['Afternoon flight', 'London → Lisbon · 14:10–16:55']],
+          trips: [['Lisbon weekend', '3 nights · Stay near the old town'], ['Sintra day trip', 'Palaces and gardens · Saturday']],
+          explore: [['Ride Tram 28', 'Discover the streets of Alfama'], ['Visit the waterfront', 'An evening walk along the Tagus']],
+        } },
+        'media-gallery': { title: 'Your saved library', subtitle: 'Something for the journey', views: {
+          video: [['A walk along the coast', '8 min · Saved video'], ['A guide to Lisbon', '12 min · Saved video']],
+          photos: [['Day at the lake', '24 photos · Summer memories'], ['Mountain morning', '16 photos · Weekend away']],
+          audio: [['Weekend playlist', '18 tracks · 1 hr 12 min'], ['Field recordings', '6 tracks · Sounds of the coast']],
+        } },
+        'recipe-sections': { title: 'Lemon pasta', subtitle: 'Serves 2 · Ready in 20 minutes', views: {
+          overview: [['A bright weeknight dinner', 'Pasta, lemon and olive oil'], ['Before you start', 'Bring a large pan of water to the boil']],
+          ingredients: [['200 g spaghetti'], ['1 lemon'], ['2 tbsp olive oil']],
+          instructions: [['1. Cook the pasta', 'Keep a cup of the cooking water'], ['2. Toss and serve', 'Mix with lemon, olive oil and a splash of water']],
+        } },
+      };
+      const scene = scenes[String(state.tabSet)];
+      if (!scene) {
+        control.on('change', (event: { value: string }) => { sync({ active: event.value }); message(`Selected: ${event.value}`); });
+        return control;
+      }
+      // Layout belongs to the scene; the card and list keep their own Material styles.
+      const host = document.createElement('section');
+      host.style.cssText = 'width:min(100%,560px);min-width:0';
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', scene.title);
+      card.setAttribute('subhead', scene.subtitle);
+      const panels = document.createElement('div');
+      const views = new Map<string, HTMLElement>();
+      control.getTabs().forEach(tab => {
+        const value = tab.getValue();
+        const panel = document.createElement('section');
+        panel.id = `tabs-scene-panel-${instance}-${value}`;
+        panel.setAttribute('role', 'tabpanel');
+        if (tab.element.id) panel.setAttribute('aria-labelledby', tab.element.id);
+        tab.element.setAttribute('aria-controls', panel.id);
+        const list = document.createElement('m-list');
+        list.setAttribute('selection', 'none');
+        for (const [headline, supporting] of scene.views[value] ?? []) {
+          const row = document.createElement('m-list-item');
+          row.setAttribute('headline', headline);
+          if (supporting) row.setAttribute('supporting-text', supporting);
+          list.append(row);
+        }
+        panel.append(list);
+        panels.append(panel);
+        views.set(value, panel);
+      });
+      const show = (value: string) => {
+        views.forEach((panel, key) => { panel.hidden = key !== value; });
+      };
+      show(control.getValue() ?? String(state.active));
+      control.on('change', (event: { value: string }) => {
+        show(event.value);
+        sync({ active: event.value });
+        message(`Selected: ${event.value}`);
+      });
+      card.append(control.element, panels);
+      host.append(card);
+      return { element: host, destroy: () => { control.destroy(); host.remove(); } };
     }
     case 'menu': {
       const trigger = createButton({ text: String(state.text), variant: 'tonal', ariaLabel: String(state.text).trim() || 'Open menu' });
@@ -338,50 +608,66 @@ function create(state: ComponentState) {
       }, 0);
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
-    case 'app-bar': {
-      const control = createAppBar(components['app-bar'].config(state));
-      const content = appBarContent(state);
-      const buttons = content.actions.map(config => createIconButton(config));
-      buttons.forEach(button => { control.addTrailingElement(button.element); button.on('click', () => message(`${button.element.getAttribute('aria-label')} clicked`)); });
-      const trailing = content.trailingButton ? createButton(content.trailingButton) : null;
-      if (trailing) { control.addTrailingElement(trailing.element); trailing.on('click', () => message(`${content.trailingButton!.text} clicked`)); }
-      if (content.leading) {
-        const navigation = createIconButton(content.leading);
-        navigation.on('click', () => message('Navigation clicked'));
-        control.addLeadingElement(navigation.element);
-        buttons.push(navigation);
-      }
-      control.setScrollState(content.scrolled === true);
-      return { element: control.element, destroy: () => { buttons.forEach(button => button.destroy()); trailing?.destroy(); control.destroy(); } };
-    }
-    case 'toolbar': {
-      const content = toolbarContent(state);
-      const fab = content.fab ? createFab(content.fab) : null;
-      const overflow = content.overflow;
-      const control = createToolbar({
-        ...components.toolbar.config(state),
-        ...(fab ? { fab, fabPosition: content.fabPosition ?? 'end' } : {}),
-        ...(overflow ? { overflow: opener => createMenu({ opener, ...(content.overflowPosition ? { position: content.overflowPosition } : {}), items: overflow }) } : {}),
-      });
-      fab?.on('click', () => message(`${fab.element.getAttribute('aria-label')} clicked`));
-      control.bar.addEventListener('click', (event) => {
-        const item = (event.target as Element).closest('[aria-label]');
-        if (item && item !== control.bar) message(`${item.getAttribute('aria-label')} clicked`);
-      });
-      // The overflow menu's lifecycle is the toolbar's own: it destroys the menu it was given.
-      return { element: control.element, destroy: () => { fab?.destroy(); control.destroy(); } };
-    }
+    case 'app-bar': return createAppBarScene(state, message);
+    case 'toolbar': return createToolbarScene(state, message);
 
-    case 'switch': {
-      const control = createSwitch(components.switch.config(state));
-      control.on('change', () => { sync({ checked: control.isChecked() }); message(control.isChecked() ? 'Switch on' : 'Switch off'); });
-      return control;
-    }
+    case 'switch': return createSwitchScene(state, sync, message);
     case 'radios': {
       const control = createRadios(components.radios.config(state));
       control.element.setAttribute('aria-label', radioAriaLabel(state));
-      control.on('change', () => { sync({ value: control.getValue() ?? '' }); message(`Selected: ${control.getSelected()?.label}`); });
-      return control;
+      const scenes: Record<string, { title: string; subtitle: string; action: string; confirmation: string }> = {
+        'express-delivery': { title: 'Delivery for your order', subtitle: 'A new pair of walking shoes', action: 'Confirm delivery', confirmation: 'Delivery confirmed' },
+        'catalog-sort': { title: 'Sort hiking gear', subtitle: '24 items in your search results', action: 'Apply sort', confirmation: 'Results sorted' },
+        'phone-ringtone': { title: 'Incoming calls', subtitle: 'Choose the ringtone for this phone', action: 'Save ringtone', confirmation: 'Ringtone saved' },
+        'app-language': { title: 'App language', subtitle: 'Choose the language used in this app', action: 'Apply language', confirmation: 'Language applied' },
+        notifications: { title: 'Notifications', subtitle: 'Updates from your travel planner', action: 'Save preference', confirmation: 'Preference saved' },
+      };
+      const scene = scenes[String(state.optionSet)];
+      if (!scene) {
+        control.on('change', () => { sync({ value: control.getValue() ?? '' }); message(`Selected: ${control.getSelected()?.label}`); });
+        return control;
+      }
+      const host = document.createElement('section');
+      host.style.cssText = 'width:min(100%,420px);min-width:0';
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', scene.title);
+      card.setAttribute('subhead', scene.subtitle);
+      const choices = document.createElement('div');
+      choices.style.overflow = 'auto';
+      // Keep whole 48px options visible while reserving the card header and actions.
+      const fitChoices = () => { choices.style.maxHeight = `${Math.max(96, Math.floor((window.innerHeight - 200) / 48) * 48)}px`; };
+      fitChoices();
+      window.addEventListener('resize', fitChoices);
+      choices.setAttribute('role', 'region');
+      choices.setAttribute('aria-label', `${scene.title} options`);
+      const confirmation = document.createElement('div');
+      confirmation.setAttribute('role', 'status');
+      confirmation.hidden = true;
+      const divider = document.createElement('m-divider');
+      const apply = document.createElement('m-button');
+      apply.setAttribute('slot', 'actions');
+      apply.setAttribute('variant', 'filled');
+      apply.toggleAttribute('disabled', state.disabled === true);
+      apply.textContent = scene.action;
+      const confirm = () => {
+        if (state.disabled) return;
+        confirmation.textContent = `${scene.confirmation}: ${control.getSelected()?.label}`;
+        confirmation.hidden = false;
+        confirmation.scrollIntoView({ block: 'nearest' });
+        message(confirmation.textContent);
+      };
+      apply.addEventListener('click', confirm);
+      control.on('change', () => {
+        confirmation.textContent = '';
+        confirmation.hidden = true;
+        sync({ value: control.getValue() ?? '' });
+        message(`Selected: ${control.getSelected()?.label}`);
+      });
+      choices.append(control.element, confirmation);
+      card.append(choices, divider, apply);
+      host.append(card);
+      return { element: host, destroy: () => { window.removeEventListener('resize', fitChoices); apply.removeEventListener('click', confirm); control.destroy(); host.remove(); } };
     }
     case 'chips': {
       const config = components.chips.config(state);
@@ -398,72 +684,117 @@ function create(state: ComponentState) {
       control.on('remove', event => {
         message(`Removed: ${event.chip.getLabel()}`);
       });
-      return control;
-    }
-    case 'slider': {
-      const control = createSlider(components.slider.config(state));
-      // A vertical slider takes its length from its height.
-      if (state.orientation === 'vertical') control.element.style.height = '240px';
-      control.on('input', () => {
-        const value = control.getValue();
-        const second = control.getSecondValue();
-        // The value control is 0-100; a centred slider is shifted onto -50..50.
-        const offset = state.variant === 'centered' ? 50 : 0;
-        sync({ value: String(value + offset), ...(second !== null ? { secondValue: String(second) } : {}) });
-        message(second === null ? `Value: ${value}` : `Range: ${value}–${second}`);
-      });
-      return control;
-    }
-    case 'text-field': {
-      const config = components['text-field'].config(state);
-      const control = createTextField(config);
-      if (!String(state.label).trim()) control.input.setAttribute('aria-label', 'Text field');
-      control.input.addEventListener('input', () => { sync({ value: control.getValue() }); message('Text updated'); });
-      // The trailing button's behaviour is shared and keyed by the icon choice
-      // (`trailingBehaviour`); the label is only the accessible name, so typing one cannot
-      // change what the button does. The label's presence is what makes the icon a button:
-      // a clear button empties the field and shows while there is a value (m3.material.io
-      // text field guidelines); a password button swaps the type, the icon and its own
-      // label (text field accessibility).
-      const behaviour = config.trailingIconLabel ? trailingBehaviour(state) : undefined;
-      if (behaviour === 'clear') {
-        // A component stylesheet sets `display: flex` on this element, which outranks the
-        // `hidden` attribute; an inline display wins over both, and `''` hands the button
-        // back to the component's own rule.
-        const reflect = () => { if (control.trailingIcon) control.trailingIcon.style.display = control.getValue() ? '' : 'none'; };
-        control.input.addEventListener('input', reflect);
-        reflect();
-        control.on('trailing', () => { control.setValue(''); reflect(); sync({ value: '' }); message('Text cleared'); });
-      }
-      if (behaviour === 'show-password') {
-        control.on('trailing', () => {
-          // A single-line field: the factory types the input as input-or-textarea.
-          const input = control.input;
-          if (!(input instanceof HTMLInputElement)) return;
-          const shown = input.type === 'text';
-          input.type = shown ? 'password' : 'text';
-          control.setTrailingIcon(shown ? symbols.visibility : symbols.visibilityOff, shown ? 'Show password' : 'Hide password');
-          message(shown ? 'Password hidden' : 'Password shown');
+      const cardTitle = {
+        'email-recipients': 'New message',
+        'experience-actions': 'Juniper Kitchen',
+        'quick-replies': 'Design team',
+        'category-filters': 'Filter catalog',
+      }[String(state.chipSet)];
+      if (!cardTitle) return control;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', cardTitle);
+      const body = document.createElement('div');
+      body.style.cssText = 'display:grid;min-width:0;gap:12px';
+      const context = (text: string) => {
+        const paragraph = document.createElement('p');
+        paragraph.style.margin = '0';
+        paragraph.textContent = text;
+        return paragraph;
+      };
+      let apply: ReturnType<typeof createButton> | undefined;
+      if (state.chipSet === 'email-recipients') {
+        card.setAttribute('subhead', 'Design review on Friday');
+      } else if (state.chipSet === 'experience-actions') {
+        card.setAttribute('subhead', 'Your restaurant review');
+        body.append(context('The grilled halloumi and lemon potatoes were excellent.'));
+        control.getChips().forEach(chip => chip.on('click', () => message(chip.getLabel())));
+      } else if (state.chipSet === 'quick-replies') {
+        const incoming = document.createElement('m-card');
+        incoming.setAttribute('variant', 'filled');
+        incoming.setAttribute('headline', 'Maya Patel');
+        incoming.append(context('Here’s the updated layout. Can we send it to the client?'));
+        const reply = context('');
+        reply.hidden = true;
+        control.getChips().forEach(chip => chip.on('click', () => {
+          reply.hidden = false;
+          reply.textContent = `You: ${chip.getLabel()}`;
+          message(`Replied: ${chip.getLabel()}`);
+        }));
+        body.append(incoming, reply);
+      } else {
+        const results = context('Choose categories to narrow your results.');
+        body.append(results);
+        apply = createButton({ text: 'Apply filters', variant: 'tonal' });
+        apply.element.slot = 'actions';
+        card.append(apply.element);
+        apply.on('click', () => {
+          const labels = control.getSelectedChips().map(chip => chip.getLabel());
+          results.textContent = labels.length ? `Showing: ${labels.join(', ')}` : 'Showing all categories';
+          message(results.textContent);
         });
       }
-      return control;
+      body.append(control.element);
+      card.append(body);
+      const element = document.createElement('section');
+      element.className = 'chips-scene';
+      element.style.cssText = 'width:min(100%,410px);min-width:0';
+      element.append(card);
+      return { element, destroy: () => { apply?.destroy(); control.destroy(); } };
     }
+    case 'slider': return createSliderScene(state, sync, message);
+    case 'text-field': return createTextFieldScene(state, sync, message);
     case 'select': {
-      const control = createSelect(components.select.config(state));
+      const config = components.select.config(state);
+      const named = state.selectSet === 'state' || state.selectSet === 'diet';
+      // The public top layer escapes the card's clipping surface.
+      const control = createSelect({ ...config, ...(named ? { layer: 'top' as const } : {}) });
       if (!String(state.label).trim()) control.textField.input.setAttribute('aria-label', 'Select an option');
-      control.on('change', () => { sync({ value: control.getValue() || '' }); message(`Selected: ${control.getText()}`); });
-      return control;
+      const scenes: Record<string, { title: string; subtitle: string; action: string; confirmation: string }> = {
+        state: { title: 'Delivery address', subtitle: 'Alex Morgan · 18 Pine Street', action: 'Save address', confirmation: 'Address saved' },
+        diet: { title: 'Meal for your flight', subtitle: 'Lisbon · Lunch included', action: 'Save meal preference', confirmation: 'Meal preference saved' },
+      };
+      const scene = scenes[String(state.selectSet)];
+      if (!scene) {
+        control.on('change', () => { sync({ value: control.getValue() || '' }); message(`Selected: ${control.getText()}`); });
+        return control;
+      }
+      const host = document.createElement('section');
+      host.style.cssText = 'width:min(100%,420px);min-width:0';
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      card.setAttribute('headline', scene.title);
+      card.setAttribute('subhead', scene.subtitle);
+      const field = document.createElement('div');
+      field.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr);min-width:0';
+      field.append(control.element);
+      const confirmation = document.createElement('div');
+      confirmation.setAttribute('role', 'status');
+      confirmation.hidden = true;
+      const save = document.createElement('m-button');
+      save.setAttribute('slot', 'actions');
+      save.setAttribute('variant', 'filled');
+      save.toggleAttribute('disabled', state.disabled === true);
+      save.textContent = scene.action;
+      const confirm = () => {
+        if (state.disabled) return;
+        confirmation.textContent = `${scene.confirmation}: ${control.getText()}`;
+        confirmation.hidden = false;
+        message(confirmation.textContent);
+      };
+      save.addEventListener('click', confirm);
+      control.on('change', () => {
+        confirmation.hidden = true;
+        sync({ value: control.getValue() || '' });
+        message(`Selected: ${control.getText()}`);
+      });
+      card.append(field, confirmation, save);
+      host.append(card);
+      return { element: host, destroy: () => { save.removeEventListener('click', confirm); control.destroy(); host.remove(); } };
     }
-    case 'search': {
-      const control = createSearch(components.search.config(state));
-      control.on('input', () => sync({ value: control.getValue() }));
-      control.on('clear', () => { sync({ value: '' }); message('Search cleared'); });
-      control.on('expand', () => { sync({ initialState: 'view' }); message('Search expanded'); });
-      control.on('collapse', () => { sync({ initialState: 'bar' }); message('Search collapsed'); });
-      control.on('suggestionSelect', () => { sync({ value: control.getValue() }); message(`Selected: ${control.getValue()}`); });
-      control.on('submit', () => message(`Search: ${control.getValue()}`));
-      return control;
-    }
+    case 'search': return createSearchScene(state, sync, message);
     case 'datepicker': {
       const control = createDatePicker(components.datepicker.config(state));
       control.on('change', () => {
@@ -549,32 +880,91 @@ function create(state: ComponentState) {
       host.append(parentBox.element, list);
       return { element: host, destroy: () => { parentBox.destroy(); children.forEach(child => child.destroy()); } };
     }
-    case 'button': {
-      const button = createButton(components.button.config(state));
-      button.on('click', clicked);
-      // The same path as the icon button: a toggle's change writes the Selected control.
-      button.on('change', ({ selected }) => {
-        if (current) current.selected = selected;
-        post({ type: 'md3:selected', selected });
-        message(selected ? 'Button selected' : 'Button deselected');
-      });
-      return button;
-    }
-    case 'icon-button': {
-      const button = createIconButton(components['icon-button'].config(state));
-      button.on('click', clicked);
-      button.on('change', ({ selected }) => {
-        if (current) current.selected = selected;
-        post({ type: 'md3:selected', selected });
-        message(selected ? 'Icon button selected' : 'Icon button deselected');
-      });
-      return button;
-    }
+    case 'button': return createButtonScene(state, clicked, selected => {
+      if (current) current.selected = selected;
+      post({ type: 'md3:selected', selected });
+      message(selected ? 'Button selected' : 'Button deselected');
+    }, message);
+    case 'icon-button': return createIconButtonScene(state, clicked, selected => {
+      if (current) current.selected = selected;
+      post({ type: 'md3:selected', selected });
+      message(selected ? 'Icon button selected' : 'Icon button deselected');
+    }, message);
     case 'button-group': {
       const group = createButtonGroup(components['button-group'].config(state));
       group.on('click', event => message(`${event.button.element.getAttribute('aria-label') || 'Action'} clicked`));
       group.on('change', event => message(event.values.length ? `Selected: ${event.values.join(', ')}` : 'Selection cleared'));
-      return group;
+      const { groupSet } = state;
+      if (groupSet !== 'select-size' && groupSet !== 'price') return group;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      const title = document.createElement('h2');
+      title.slot = 'headline';
+      title.dataset.actionContext = '';
+      title.style.cssText = 'margin:0;font:inherit';
+      const body = document.createElement('div');
+      body.style.cssText = 'display:grid;min-width:0;gap:12px';
+      const choices = document.createElement('div');
+      choices.style.overflowX = 'auto';
+      choices.append(group.element);
+      body.append(choices);
+      let order: ReturnType<typeof createButton> | undefined;
+      if (groupSet === 'select-size') {
+        title.textContent = 'Oat latte';
+        const detail = document.createElement('p');
+        detail.dataset.actionContext = '';
+        detail.style.margin = '0';
+        const prices: Record<string, string> = { '8oz': '$3.50', '12oz': '$4.25', '16oz': '$5.00' };
+        const size = () => group.getSelected()[0];
+        const update = () => {
+          const value = size();
+          detail.textContent = value ? `${value} · ${prices[value]}` : 'Choose a cup size';
+          if (value) order?.enable(); else order?.disable();
+        };
+        order = createButton({ text: 'Add to order', variant: 'tonal' });
+        order.element.slot = 'actions';
+        order.element.dataset.actionContext = '';
+        order.on('click', () => {
+          const value = size();
+          if (value) detail.textContent = `${value} oat latte added · ${prices[value]}`;
+        });
+        group.on('change', update);
+        update();
+        body.append(detail);
+        card.append(order.element);
+      } else {
+        title.textContent = 'Restaurants nearby';
+        const results = document.createElement('m-list');
+        results.dataset.actionContext = '';
+        results.setAttribute('aria-label', 'Matching restaurants');
+        results.setAttribute('selection', 'none');
+        const restaurants = [
+          ['Cedar Falafel', '$'],
+          ['Juniper Kitchen', '$$'],
+          ['Otto House', '$$$'],
+          ['The Glasshouse', '$$$$'],
+        ] as const;
+        const update = () => {
+          const selected = group.getSelected();
+          results.replaceChildren(...restaurants.filter(([, price]) => !selected.length || selected.includes(price)).map(([name, price]) => {
+            const item = document.createElement('m-list-item');
+            item.setAttribute('headline', name);
+            item.setAttribute('trailing-text', price);
+            return item;
+          }));
+        };
+        group.on('change', update);
+        update();
+        body.append(results);
+      }
+      card.append(title, body);
+      const element = document.createElement('section');
+      element.className = 'button-group-scene';
+      element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
+      element.append(card);
+      return { element, destroy: () => { order?.destroy(); group.destroy(); } };
     }
     case 'scaffold': {
       // A frame with its panes named, each a placeholder: the scaffold has no playground of its own yet.
@@ -583,25 +973,127 @@ function create(state: ComponentState) {
       const panes = Object.fromEntries((names[config.layout ?? 'list-detail'] ?? []).map(pane => { const box = document.createElement('div'); box.textContent = pane; return [pane, box]; }));
       return createScaffold({ ...config, panes });
     }
-    case 'segmented-button': {
-      const segmented = createSegmentedButton(components['segmented-button'].config(state));
-      segmented.on('change', event => message(event.value.length ? `Selected: ${event.selected.map(segment => segment.element.textContent?.trim() || segment.value).join(', ')}` : 'Selection cleared'));
-      return segmented;
-    }
+    case 'segmented-button': return createSegmentedScene(state, message);
     case 'split-button': {
       const button = createSplitButton(components['split-button'].config(state));
       button.on('click', clicked);
       button.on('expand', () => message('Menu opened'));
       button.on('collapse', () => message('Menu closed'));
       button.on('select', event => message(event.item && 'text' in event.item ? `Selected: ${event.item.text}` : 'Menu option selected'));
-      return button;
+      const { menu } = state;
+      if (menu !== 'playback-speed' && menu !== 'slideshow' && menu !== 'enamel') return button;
+
+      defineCard();
+      const card = document.createElement('m-card');
+      card.setAttribute('variant', 'outlined');
+      const title = document.createElement('h2');
+      title.slot = 'headline';
+      title.dataset.actionContext = '';
+      title.style.cssText = 'margin:0;font:inherit';
+      title.textContent = { 'playback-speed': 'Coastal trail', slideshow: 'New trail proposal', enamel: 'Camp enamel mug' }[menu];
+      const context = document.createElement('div');
+      context.dataset.actionContext = '';
+      context.style.cssText = 'display:grid;min-width:0;gap:8px;margin-bottom:12px';
+      const detail = document.createElement('p');
+      detail.style.margin = '0';
+      const controls = document.createElement('div');
+      controls.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;overflow-x:auto';
+      let action: ReturnType<typeof createButton> | undefined;
+      let playback: Animation | undefined;
+      if (menu === 'enamel') {
+        const colors: Record<string, string> = { Navy: '#23395b', Black: '#252525', White: '#fff', Forest: '#315643', Cherry: '#982e3c' };
+        const swatch = document.createElement('span');
+        swatch.setAttribute('aria-hidden', 'true');
+        swatch.style.cssText = 'display:inline-block;width:12px;height:12px;margin-inline-end:8px;border:1px solid var(--mtrl-sys-color-outline);border-radius:50%';
+        const description = document.createTextNode('');
+        detail.append(swatch, description);
+        let color = 'Navy';
+        let quantity = 0;
+        const update = () => {
+          swatch.style.backgroundColor = colors[color]!;
+          description.textContent = quantity ? `${color} · ${quantity} in cart` : `${color} · 12 fl oz`;
+        };
+        button.on('select', event => {
+          if (!event.item || !('text' in event.item) || !Object.hasOwn(colors, event.item.text)) return;
+          color = event.item.text;
+          update();
+        });
+        button.on('click', () => { quantity++; update(); });
+        update();
+      } else {
+        const media = document.createElement('div');
+        media.style.cssText = 'overflow:hidden;border-radius:12px';
+        const image = document.createElement('img');
+        image.style.cssText = 'display:block;width:100%;height:clamp(72px,23vw,104px);object-fit:cover';
+        media.append(image);
+        context.append(media);
+        if (menu === 'playback-speed') {
+          image.src = landscape(1);
+          image.alt = 'Illustrated coastal hills';
+          let speed = 1;
+          let playing = false;
+          const update = () => {
+            detail.textContent = `${playing ? 'Playing' : 'Paused'} at ${speed}×`;
+            if (playback) playback.playbackRate = speed;
+          };
+          const setSpeed = (label: string) => {
+            const rate = Number(label.replace(/[x×]$/, ''));
+            if (Number.isFinite(rate) && rate > 0) { speed = rate; update(); }
+          };
+          action = createButton({ text: 'Play preview', icon: symbols.playArrow, variant: 'tonal' });
+          action.element.dataset.actionContext = '';
+          action.on('click', () => {
+            playing = !playing;
+            if (playing && !playback && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              playback = image.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }], { duration: 8000, iterations: Infinity, direction: 'alternate' });
+            }
+            if (playing) playback?.play(); else playback?.pause();
+            action?.setText(playing ? 'Pause preview' : 'Play preview').setIcon(playing ? symbols.pause : symbols.playArrow);
+            update();
+          });
+          button.on('click', () => setSpeed(String(state.text)));
+          button.on('select', event => { if (event.item && 'text' in event.item) setSpeed(event.item.text); });
+          update();
+        } else {
+          const slides = ['Trail entrance', 'Viewpoint', 'Route through the hills'];
+          let index = 0;
+          let presenting = false;
+          const showSlide = (presenter = false) => {
+            const name = slides[index]!;
+            image.src = landscape(index);
+            image.alt = name;
+            detail.textContent = presenter ? `Speaker note: introduce the ${name.toLowerCase()}.` : `${presenting ? 'Presenting slide' : 'Slide'} ${index + 1} of ${slides.length} · ${name}`;
+          };
+          action = createButton({ text: 'Next slide', variant: 'tonal' });
+          action.element.dataset.actionContext = '';
+          action.on('click', () => { index = (index + 1) % slides.length; showSlide(); });
+          button.on('click', () => { presenting = true; showSlide(); });
+          button.on('select', event => {
+            if (event.item && 'id' in event.item && event.item.id === 'presenter') showSlide(true);
+            else { presenting = true; index = 0; showSlide(); }
+          });
+          showSlide();
+        }
+      }
+      context.append(detail);
+      if (action) controls.append(action.element);
+      controls.append(button.element);
+      card.append(title, context);
+      const element = document.createElement('section');
+      element.className = 'split-button-scene';
+      element.style.cssText = 'width:min(400px,calc(100vw - 64px));min-width:0';
+      element.append(card);
+      if (menu === 'enamel') {
+        element.style.cssText = 'width:min(400px,calc(100vw - 24px));min-width:0;margin-inline:-8px';
+        card.setAttribute('actions-align', 'end');
+        controls.slot = 'actions';
+        // Give the large preset nearly the full card width on phones.
+        controls.style.cssText = 'display:block;width:max-content;max-width:calc(100% + 26px);margin-inline:-13px;padding:4px 2px;box-sizing:border-box;overflow-x:auto';
+      }
+      card.append(controls);
+      return { element, destroy: () => { playback?.cancel(); action?.destroy(); button.destroy(); } };
     }
-    case 'fab': {
-      const button = createFab(components.fab.config(state));
-      if (state.lowered) button.lower();
-      button.on('click', clicked);
-      return button;
-    }
+    case 'fab': return createFabScene(state, clicked);
     case 'fab-menu': {
       const control = createFabMenu(components['fab-menu'].config(state));
       // An open the page performs at load is not a visitor's event. Same idea as
@@ -618,13 +1110,7 @@ function create(state: ComponentState) {
       if (state.open === true) setTimeout(() => control.open(), 0);
       return control;
     }
-    case 'extended-fab': {
-      const button = createExtendedFab(components['extended-fab'].config(state));
-      if (state.collapsed) button.collapse();
-      if (state.lowered) button.lower();
-      button.on('click', clicked);
-      return button;
-    }
+    case 'extended-fab': return createExtendedFabScene(state, clicked, message);
   }
 }
 const fingerprint = ({ theme, mode, contrast, ...state }: ComponentState) => JSON.stringify(state);
@@ -642,8 +1128,14 @@ function render(state: ComponentState, reset = false) {
   stage.replaceChildren(component.element);
   current = state;
 }
+let ready = false;
 window.addEventListener('message', event => {
-  if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'md3:configure') return;
+  if (event.origin !== location.origin || event.source !== parent) return;
+  if (event.data?.type === 'md3:ping') {
+    if (ready) post({ type: 'md3:ready', reply: true });
+    return;
+  }
+  if (event.data?.type !== 'md3:configure') return;
   try {
     render(normalizeComponentState(slug, event.data.state), event.data.reset === true);
     if (event.data.reset === true) post({ type: 'md3:reset' });
@@ -661,4 +1153,5 @@ render(normalizeComponentState(slug, {
   mode: document.documentElement.dataset.themeMode,
   contrast: document.documentElement.dataset.themeContrast,
 }));
+ready = true;
 post({ type: 'md3:ready' });

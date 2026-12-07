@@ -5,8 +5,9 @@ import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookm
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
+import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
-import { Marked, type Tokens } from 'marked';
+import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
@@ -55,6 +56,7 @@ const DEVELOP = [
   // Until its component page is published (src/shared/visibility.ts), the scaffold stays the Develop guide it was.
   ...(scaffoldPublic ? [] : [{ name: 'Layout', id: 'layout', slugs: ['scaffold'] }] as const),
   'bundle-size',
+  'performance',
   'upgrading',
 ] as const;
 const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
@@ -134,7 +136,7 @@ export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
  * (base.eta), and site.ts remembers it; npm without it. `material` follows the reader's
  * release the same way (:root[data-release], the home page's chips).
  */
-export function renderInstall(packages: string): string {
+export function renderInstall(packages: string, release: typeof RELEASES[number]['id'] = defaultRelease()): string {
   const names = packages.split(/\s+/).filter(Boolean);
   // Material's connected button group, its buttons one width (the owner, 2026-12-03). One group per
   // package manager, each with its own selected: the CSS shows the reader's before paint, as it shows
@@ -144,7 +146,7 @@ export function renderInstall(packages: string): string {
   const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
     `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
   const body = names.includes('material')
-    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === defaultRelease() ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
+    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === release ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
     : commands(names.join(' '));
   return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switches">${options}</div>` +
     `<button type="button" class="doc-install__copy">Copy</button></div>${body}</div>\n`;
@@ -236,8 +238,10 @@ const withLibraryFacts = (source: string): string => source.includes('{{material
   })
   : source;
 /** A document's markdown, without its front matter, with the library's facts filled in. */
-export const documentSource = (slug: string): string =>
-  withAccessibility(slug, withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')));
+export const documentSource = (slug: string): string => {
+  const source = withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''));
+  return withAccessibility(slug, slug === 'performance' ? withHeapBudgets(source, libraryVersion()) : source);
+};
 /** One document's heading ids, in order: a slug of the title, numbered when it repeats. */
 export function headingIds(): (text: string) => { title: string; id: string } {
   const ids = new Map<string, number>();
@@ -299,6 +303,7 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
   const toc: { title: string; id: string }[] = [];
   const headingId = headingIds();
   const parser = new Marked();
+  let tableLabel = 'Table';
   // The page's `example` blocks follow the reader's framework, which the chips at the top
   // of the page pick (document.eta): the same choice as the playgrounds.
   let examples = false;
@@ -319,7 +324,14 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
       const { title, id } = headingId(token.text);
       if (token.depth === 2) toc.push({ title, id });
       const legacy = guide ? `<span id="${guide.id}-${id}" class="doc-anchor-alias" aria-hidden="true"></span>` : '';
-      return `<h${token.depth} id="${id}">${legacy}${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`;
+      const heading = this.parser.parseInline(token.tokens);
+      // Remove inline markup while preserving the renderer's HTML entities.
+      tableLabel = heading.replace(/<[^>]*>/g, '').trim().replaceAll('"', '&quot;') || 'Table';
+      return `<h${token.depth} id="${id}">${legacy}${heading}</h${token.depth}>\n`;
+    },
+    table(token: Tokens.Table) {
+      // The box scrolls sideways when the table is wider than its column.
+      return `<div class="md-table" tabindex="0" role="region" aria-label="${tableLabel}">${Renderer.prototype.table.call(this, token)}</div>\n`;
     },
     link(this: { parser: { parseInline: (tokens: Tokens.Generic[]) => string } }, token: Tokens.Link) {
       let href = token.href;
@@ -333,10 +345,7 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
       return `<a href="${escapeHTML(href)}"${token.title ? ` title="${escapeHTML(token.title)}"` : ''}>${this.parser.parseInline(token.tokens)}</a>`;
     },
   } });
-  // Each table fills the column and scrolls sideways in its own box when it is wider.
-  const html = (parser.parse(source) as string)
-    .replaceAll('<table>', '<div class="md-table"><table>')
-    .replaceAll('</table>', '</table></div>');
+  const html = parser.parse(source) as string;
   return { html, toc, examples };
 }
 

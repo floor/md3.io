@@ -7,7 +7,6 @@
       "template": "carousel",
       "layout": "multi-browse",
       "gap": 8,
-      "padding": 0,
       "itemWidth": 200,
       "photos": [703, 984, 247, 670, 129],
       "count": 5

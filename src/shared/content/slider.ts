@@ -13,33 +13,45 @@ const sliderScenarios: readonly Scenario[] = [
   {
     id: 'call-volume', name: 'Call volume', source: 'https://m3.material.io/components/sliders/guidelines',
     description: 'Adjusting incoming call loudness with an inset track speaker icon that mutes at zero.',
-    options: { label: 'Call volume', value: '40', size: 'M', insetIcon: true },
+    options: { scene: 'call-volume', label: 'Call volume', value: '40', size: 'M', insetIcon: true },
   },
   {
     id: 'font-size', name: 'Font size', source: 'https://m3.material.io/components/sliders/guidelines',
     description: 'Selecting readable body font size along discrete typographic scale increments.',
-    options: { label: 'Font size', value: '30', ticks: true, step: '10' },
+    options: { scene: 'font-size', label: 'Font size', value: '30', ticks: true, step: '10' },
   },
   {
     id: 'price-budget', name: 'Price budget', source: 'https://m3.material.io/components/sliders/guidelines',
     description: 'Defining minimum and maximum spending limits in a search filter.',
-    options: { label: 'Price range', variant: 'range', value: '20', secondValue: '80' },
+    options: { scene: 'price-budget', label: 'Price range', variant: 'range', value: '20', secondValue: '80' },
   },
   {
     id: 'living-room-climate', name: 'Living room climate', source: 'https://m3.material.io/components/sliders/guidelines',
     description: 'Setting target thermostat temperature in a dedicated smart home climate screen.',
-    options: { label: 'Living Room', size: 'XL', value: '72', step: '1', showValue: true },
+    options: { scene: 'living-room-climate', label: 'Living Room', size: 'XL', value: '72', step: '1', showValue: true },
   },
 ];
+
+const sceneControl = {
+  ...choose('scene', 'Scene', ['none', 'call-volume', 'font-size', 'price-budget', 'living-room-climate'], 'none', 'select'),
+  labels: {
+    none: 'Slider only',
+    'call-volume': 'Call volume',
+    'font-size': 'Font size',
+    'price-budget': 'Price budget',
+    'living-room-climate': 'Living room climate',
+  },
+};
 
 export const sliderComponent = {
   group: 'Selection & input', name: 'Sliders', factory: 'createSlider', variable: 'slider',
   description: 'Choose a value or a range. Explore track sizes, steps, colors, and value indicators.',
   summary: 'Values and ranges along a track.', styles: ['slider'],
+  previewStyles: ['card', 'button', 'icon-button', 'divider'],
   scenarios: sliderScenarios,
   controls: [
     ...section('Appearance', [choose('size', 'Size', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'), choose('color', 'Color', ['primary', 'secondary', 'tertiary', 'error'], 'primary', 'select'), toggle('ticks', 'Tick marks'), toggle('showValue', 'Value indicator', true)]),
-    ...section('Content', [text('label', 'Label', 'Volume'), { ...range('value', 'Value', '40'), stepFrom: 'step' }, { ...range('secondValue', 'Range end', '80'), enabledWhen: 'range', stepFrom: 'step' }, toggle('insetIcon', 'Inset icon', false, 'insetIconAllowed')]),
+    ...section('Content', [sceneControl, text('label', 'Label', 'Volume'), { ...range('value', 'Value', '40'), stepFrom: 'step' }, { ...range('secondValue', 'Range end', '80'), enabledWhen: 'range', stepFrom: 'step' }, toggle('insetIcon', 'Inset icon', false, 'insetIconAllowed')]),
     ...section('Behavior', [choose('variant', 'Variant', ['standard', 'centered', 'range'], 'standard'), choose('step', 'Step', ['1', '5', '10'], '10'), disabled]),
   ],
   config: (state: ComponentState): SliderConfig => {

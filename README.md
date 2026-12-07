@@ -98,6 +98,14 @@ The owner set these choices on 2026-11-25. Search Console then showed md3.io at 
 
 ## Deploy
 
+next.md3.io serves the site's `next` branch on material@next when it is a prerelease newer than latest, otherwise material@latest; see [CONTRIBUTING.md](CONTRIBUTING.md) for the branch model.
+
+- `ecosystem.next.config.cjs` defines `md3.io-next` (`bun server.ts`, loopback only on port 4301, with `MD3_PREVIEW=next` identifying the preview site and controlling noindex and robots/sitemap responses) and `md3.io-next-update` (`scripts/preview-next.sh` every ten minutes). Both run only through `pm2-admin.service`.
+- The preview uses a separate clone of `next`. Each update resets it to `origin/next`, so never edit that clone by hand.
+- nginx uses `next.md3.io.conf` and a separate TLS certificate, renewed with the others.
+- The repository owner runs `ops/next-preview-root.sh` for setup and `ops/next-preview-root-undo.sh` for undo, each once as root using a single command that verifies the script's SHA-256 at the reviewed merge commit before executing it.
+- `scripts/deploy.sh` deploys production only; next.md3.io updates itself.
+
 md3.io runs on **floor-vps** behind Cloudflare: nginx (`deploy/nginx/md3.io.conf`) proxies to the `md3.io` PM2 process (`ecosystem.production.config.cjs`, port 4300). After the approved main commit is pushed, the operator runs `bash scripts/deploy.sh`. `DEPLOY_HOST` defaults to `admin@46.226.104.226`; `DEPLOY_DIR` defaults to `/home/floor`, containing the `md3.io` checkout. `DRY_RUN=1 bash scripts/deploy.sh` prints the exact remote script without opening SSH.
 
 Before any fetch or reset, deploy requires an active `pm2-admin.service`, a live nonzero `MainPID` matching `/home/admin/.pm2/pm2.pid`, its RPC socket, executable Bun/PM2 files, and a known running `md3.io` process. Every PM2 call repeats the daemon guard. The script uses the unit's `/home/admin/.bun/bin/bun --bun` runtime, `/home/admin/.local/share/fnm/node-versions/v18.17.1/installation/lib/node_modules/pm2/bin/pm2`, and `PM2_HOME=/home/admin/.pm2`; update these paths together with any unit/runtime migration. A host override must provide the same service/runtime layout.

@@ -13,7 +13,6 @@
       "template": "carousel-lists",
       "layout": "multi-browse",
       "gap": 8,
-      "padding": 0,
       "itemWidth": 200,
       "photos": [
         392,
@@ -65,7 +64,6 @@
       "template": "carousel-show-all",
       "layout": "hero",
       "gap": 8,
-      "padding": 0,
       "itemWidth": 300,
       "photos": [
         703,
@@ -104,7 +102,6 @@
             "template": "carousel",
             "layout": "multi-browse",
             "gap": 8,
-            "padding": 0,
             "itemWidth": 280,
             "photos": [
               106,
@@ -141,7 +138,6 @@
             "template": "carousel",
             "layout": "uncontained",
             "gap": 8,
-            "padding": 0,
             "itemWidth": 280
           }
         }
@@ -170,7 +166,6 @@
             "template": "carousel",
             "layout": "hero",
             "gap": 8,
-            "padding": 0,
             "itemWidth": 780
           }
         }
@@ -199,7 +194,6 @@
             "template": "carousel",
             "layout": "hero-center",
             "gap": 8,
-            "padding": 0,
             "itemWidth": 780
           }
         }
@@ -227,8 +221,7 @@
           "content": {
             "template": "carousel",
             "layout": "full-screen",
-            "gap": 8,
-            "padding": 0
+            "gap": 8
           }
         }
       ],

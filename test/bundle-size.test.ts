@@ -23,9 +23,14 @@ describe('bundle size', () => {
     const html = await page('/develop/bundle-size/');
     for (const heading of ['Size table', 'Tree-shaking', 'Measuring']) expect(html).toContain(`>${heading}</h2>`);
     const { rows } = materialSizes(version);
+    expect(html).toContain('<div class="md-table" tabindex="0" role="region" aria-label="Size table"><table>');
     expect((html.match(/<tr>/g) ?? []).length).toBe(rows.length + 1);
     expect(html).toContain(`material ${version}`);
     expect(html).toContain('bun run size');
+  });
+  test('the Performance table uses its nearest heading as a focusable region name', async () => {
+    const html = await page('/develop/performance/');
+    expect(html).toContain('<div class="md-table" tabindex="0" role="region" aria-label="Memory per component"><table>');
   });
   test('the home figures are the table\'s, and link to the guide', async () => {
     const html = await page('/');

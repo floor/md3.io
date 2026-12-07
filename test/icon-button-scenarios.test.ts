@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { iconButtonSceneId } from '../src/client/icon-button-scene';
 import { components, componentCode, initialComponentState, normalizeComponentState } from '../src/shared/components';
 import { symbols } from '../src/shared/icons';
 
@@ -46,6 +47,14 @@ describe('icon button follow-ups', () => {
     expect(code).toContain('toggle: false');
     expect(code).not.toContain('favorite-fill');
     expect(code).not.toContain('selectedIcon');
+  });
+  test('each scenario keeps its scene when the button is toggled, and the default stays bare', () => {
+    expect(iconButtonSceneId(initialComponentState('icon-button'))).toBe('none');
+    for (const id of ['favorite', 'reservation-date', 'browse-albums', 'raise-hand', 'stop-timer'] as const) {
+      expect(iconButtonSceneId(stateFor(id))).toBe(id);
+    }
+    expect(iconButtonSceneId({ ...stateFor('favorite'), selected: true })).toBe('favorite');
+    expect(componentCode('icon-button', stateFor('favorite'))).toContain('createIconButton');
   });
   test('the ten-icon chooser wraps and keeps each glyph at least 32px wide', () => {
     const css = readFileSync(resolve(import.meta.dir, '../styles/site.css'), 'utf8');
