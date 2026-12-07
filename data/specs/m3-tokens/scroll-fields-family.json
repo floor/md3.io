@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/scroll-fields/specs",
  "activeTokens": 28,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -34,8 +42,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
      "value": null,
@@ -75,8 +84,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container-4-digits.min-width\""
     },
     "compose": {
      "value": null,
@@ -116,8 +126,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container-3-digits.min-width\""
     },
     "compose": {
      "value": null,
@@ -157,8 +168,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container-2-digits.min-width\""
     },
     "compose": {
      "value": null,
@@ -198,8 +210,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"selection.transition\""
     },
     "compose": {
      "value": null,
@@ -239,12 +252,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.container.outline.width\""
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -280,8 +294,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"item.label-text.type\""
     },
     "compose": {
      "value": null,
@@ -321,8 +336,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"item.label-text.type\""
     },
     "compose": {
      "value": null,
@@ -365,12 +381,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -406,8 +423,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"items.gap\""
     },
     "compose": {
      "value": null,
@@ -447,8 +465,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container.min-height\""
     },
     "compose": {
      "value": null,
@@ -488,12 +507,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -533,12 +553,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.caret.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -578,12 +599,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.item.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -623,12 +645,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.container.outline.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -668,12 +691,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -713,12 +737,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"item.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -758,12 +783,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"item.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -803,12 +829,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -848,12 +875,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.item.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -889,12 +917,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.container.outline.opacity\""
     },
     "compose": {
-     "value": "OutlinedCardTokens.DisabledOutlineOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -934,12 +963,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.container.outline.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -975,12 +1005,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"item.opacity\""
     },
     "compose": {
-     "value": "FilledIconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1016,12 +1047,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "FilledIconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1057,8 +1089,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"indicator.outline.outer-offset\""
     },
     "compose": {
      "value": null,
@@ -1098,12 +1131,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1139,8 +1173,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
      "value": null,
@@ -1184,12 +1219,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1199,5 +1235,15 @@
     }
    }
   }
- ]
+ ],
+ "compose": {
+  "composeTokensTotal": 0,
+  "mappedDirect": 0,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ }
 }

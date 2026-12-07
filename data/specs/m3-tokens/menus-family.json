@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/menus/specs",
  "activeTokens": 262,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -41,8 +49,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "24.0dp",
-     "status": "differs",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -82,8 +90,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -122,12 +130,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -166,12 +175,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\"}"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -210,12 +220,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -254,12 +265,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -299,8 +311,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -340,8 +352,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -377,12 +389,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -463,8 +476,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ButtonGroupSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -504,8 +517,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -586,8 +599,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -627,8 +640,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -705,8 +718,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.gap\""
     },
     "compose": {
      "value": null,
@@ -754,8 +768,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -795,12 +809,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"section-label-text.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -844,8 +859,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -885,12 +900,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -934,8 +950,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -979,8 +995,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1020,12 +1036,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1063,14 +1080,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
-     "value": "TertiaryContainer",
-     "status": "match",
+     "value": "VibrantMenuTokens.IconButtonContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1114,8 +1132,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1155,12 +1173,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"section-label-text.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1203,8 +1222,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1247,8 +1266,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1291,8 +1310,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1335,8 +1354,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1379,8 +1398,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1423,8 +1442,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "CornerSmall",
-     "status": "differs",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1467,8 +1486,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "CornerSmall",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1504,8 +1523,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -1543,14 +1563,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
-     "value": "1dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1684,8 +1705,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1723,14 +1744,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": "Tertiary",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "TertiaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1768,14 +1789,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1809,14 +1830,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1852,12 +1873,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1893,8 +1915,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -1934,8 +1957,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -1975,12 +1999,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2016,8 +2041,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2096,9 +2122,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2139,8 +2165,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2180,8 +2207,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2221,12 +2249,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2303,8 +2332,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2344,8 +2374,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2385,12 +2416,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2426,8 +2458,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2471,8 +2504,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2512,12 +2545,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2553,8 +2587,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.opacity\""
     },
     "compose": {
      "value": null,
@@ -2598,12 +2633,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2647,8 +2683,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2692,8 +2728,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2727,9 +2763,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "-3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2768,14 +2804,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "3px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "1dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2819,8 +2855,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2863,8 +2899,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2900,8 +2936,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.bottom-space\""
     },
     "compose": {
      "value": null,
@@ -2941,8 +2978,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.top-space\""
     },
     "compose": {
      "value": null,
@@ -2982,12 +3020,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.trailing-space\""
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3023,12 +3062,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.leading-space\""
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3064,8 +3104,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -3105,8 +3146,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -3146,12 +3188,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "ButtonGroupSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3187,12 +3230,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3228,8 +3272,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container.bottom-space\""
     },
     "compose": {
      "value": null,
@@ -3269,8 +3314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container.top-space\""
     },
     "compose": {
      "value": null,
@@ -3317,8 +3363,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3357,12 +3403,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"orientation\":\"horizontal\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3401,12 +3448,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"orientation\":\"horizontal\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3445,12 +3493,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"orientation\":\"horizontal\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3489,12 +3538,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.shape\""
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3532,14 +3582,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3573,9 +3623,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3624,8 +3674,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3669,8 +3719,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3714,8 +3764,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3759,8 +3809,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3800,12 +3850,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"focus-visible\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3843,14 +3894,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3884,14 +3935,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3935,8 +3986,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3980,8 +4031,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4025,8 +4076,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4070,8 +4121,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4111,12 +4162,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"pressed\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4154,14 +4206,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4195,9 +4247,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4246,8 +4298,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4291,8 +4343,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4336,8 +4388,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4381,8 +4433,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4422,12 +4474,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"hover\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4465,14 +4518,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": "TertiaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4512,8 +4565,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4557,8 +4610,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4598,8 +4651,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4643,8 +4696,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4721,8 +4774,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -4766,12 +4820,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4815,8 +4870,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4854,14 +4909,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": "TertiaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4905,8 +4960,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4950,8 +5005,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4995,8 +5050,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5036,12 +5091,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5085,8 +5141,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5124,14 +5180,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5165,14 +5221,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5216,8 +5272,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5261,8 +5317,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5302,12 +5358,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"pressed\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5345,14 +5402,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5386,9 +5443,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5437,8 +5494,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5478,12 +5535,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"focus-visible\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5521,14 +5579,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5562,9 +5620,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5613,8 +5671,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5658,8 +5716,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5699,12 +5757,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"hover\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5740,8 +5799,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -5785,12 +5845,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5916,8 +5977,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5961,8 +6022,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6043,8 +6104,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6088,8 +6149,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6133,8 +6194,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6174,12 +6235,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6223,8 +6285,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6268,8 +6330,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6313,8 +6375,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6358,8 +6420,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6393,14 +6455,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6438,14 +6500,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6479,9 +6541,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6530,8 +6592,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6569,14 +6631,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6610,9 +6672,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6661,8 +6723,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6700,14 +6762,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6747,8 +6809,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6907,8 +6969,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"vibrant\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -6952,12 +7015,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6997,12 +7061,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7040,14 +7105,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
-     "value": "TertiaryContainer",
-     "status": "match",
+     "value": "VibrantMenuTokens.IconButtonSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -7087,12 +7153,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"vibrant\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7136,8 +7203,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7181,8 +7248,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7226,8 +7293,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7271,8 +7338,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7308,8 +7375,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.opacity\""
     },
     "compose": {
      "value": null,
@@ -7353,12 +7421,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7392,14 +7461,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7439,12 +7508,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7484,12 +7554,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"pressed\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7533,8 +7604,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7578,8 +7649,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7623,8 +7694,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7668,8 +7739,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7707,14 +7778,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7748,9 +7819,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7789,9 +7860,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7836,12 +7907,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7881,12 +7953,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"focus-visible\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7930,8 +8003,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7975,8 +8048,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8020,8 +8093,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8065,8 +8138,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8104,14 +8177,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8151,12 +8224,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8196,12 +8270,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"hover\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8245,8 +8320,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8290,8 +8365,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8335,8 +8410,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8380,8 +8455,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8419,14 +8494,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8462,8 +8537,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -8630,8 +8706,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8671,12 +8747,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8716,12 +8793,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8765,8 +8843,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8810,8 +8888,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8855,8 +8933,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8900,8 +8978,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8941,12 +9019,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8986,12 +9065,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9031,12 +9111,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"standard\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9076,12 +9157,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9119,14 +9201,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": "StandardMenuTokens.IconButtonSelectedContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9166,12 +9249,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9211,12 +9295,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9256,12 +9341,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9301,12 +9387,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"standard\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9346,12 +9433,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9389,14 +9477,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerLow",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": "StandardMenuTokens.IconButtonContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -9436,8 +9525,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9567,8 +9657,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -9705,8 +9796,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9746,12 +9837,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"toggle\":\"selected\",\"scope\":\"with-leading-icon\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9834,14 +9926,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "SecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainer",
-     "status": "match",
+     "value": "MenuTokens.ListItemSelectedContainerColor",
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9881,12 +9973,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9926,12 +10019,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9969,14 +10063,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10014,14 +10108,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10055,14 +10149,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10100,14 +10194,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10147,12 +10241,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10190,14 +10285,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10231,14 +10326,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10276,14 +10371,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10323,12 +10418,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10366,14 +10462,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10411,14 +10507,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10452,14 +10548,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10497,14 +10593,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10540,8 +10636,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10585,12 +10682,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10624,9 +10722,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10669,14 +10767,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10714,14 +10812,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10757,12 +10855,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"submenu\"}"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10802,12 +10901,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"submenu\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10847,12 +10947,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10888,12 +10989,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10937,8 +11039,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10972,14 +11074,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11015,8 +11117,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -11056,12 +11159,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11097,8 +11201,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11138,12 +11243,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11179,8 +11285,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11220,8 +11327,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11259,14 +11367,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11304,14 +11412,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11351,12 +11459,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11390,14 +11499,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11413,56 +11522,998 @@
    "row": "menu/container-max-width/baseline/rest",
    "property": "Container maximum width",
    "materialValue": "280px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "menu/container-min-width/baseline/rest",
    "property": "Container minimum width",
    "materialValue": "112px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "menu/group-container-colour/segmented/rest",
    "property": "Standard group surface colour",
    "materialValue": "SurfaceContainerLow",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "menu/item-height/baseline/rest",
-   "property": "One-line item height",
-   "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "menu/item-icon-gap/baseline/rest",
    "property": "Padding between icon and label",
    "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "menu/item-padding-left/baseline/rest",
    "property": "Item left padding with icon",
    "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "menu/item-padding-right/baseline/rest",
    "property": "Item right padding with icon",
    "materialValue": "12px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "menu/leading-icon-size/baseline/rest",
    "property": "Leading icon width",
    "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 123,
-  "mappedRows": 115,
-  "unmappedRows": 8,
-  "materialTokens": 120,
+  "rowsWithMaterialValue": 169,
+  "mappedRows": 162,
+  "unmappedRows": 7,
+  "materialTokens": 161,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 168,
+  "mappedDirect": 12,
+  "mappedByPointer": 0,
+  "unmapped": 156,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "MenuTokens.kt",
+   "symbol": "ListItemSelectedLeadingTrailingIconColor",
+   "generated": "md.comp.menu.list-item.selected.leading.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "MenuTokens.kt",
+   "symbol": "MenuListItemLeadingIconColor",
+   "generated": "md.comp.menu.menu.list-item.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ButtonDisabledIconIconColor",
+   "generated": "md.comp.menus.standard.button.disabled.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ButtonIconIconColor",
+   "generated": "md.comp.menus.standard.button.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ButtonSelectedIconIconColor",
+   "generated": "md.comp.menus.standard.button.selected.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "DisabledButtonIconIconColor",
+   "generated": "md.comp.menus.standard.disabled.button.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemContainerColor",
+   "generated": "md.comp.menus.standard.item.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledLabelTextColor",
+   "generated": "md.comp.menus.standard.item.disabled.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledLabelTextOpacity",
+   "generated": "md.comp.menus.standard.item.disabled.label-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.disabled.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledLeadingIconOpacity",
+   "generated": "md.comp.menus.standard.item.disabled.leading-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.disabled.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledSupportingTextOpacity",
+   "generated": "md.comp.menus.standard.item.disabled.supporting-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.disabled.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingIconOpacity",
+   "generated": "md.comp.menus.standard.item.disabled.trailing-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.disabled.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingSupportingTextOpacity",
+   "generated": "md.comp.menus.standard.item.disabled.trailing-supporting-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemFocusedLabelTextColor",
+   "generated": "md.comp.menus.standard.item.focused.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemFocusedLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.focused.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemFocusedTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.focused.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemHoveredLabelTextColor",
+   "generated": "md.comp.menus.standard.item.hovered.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemHoveredLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.hovered.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemHoveredTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.hovered.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemLabelTextColor",
+   "generated": "md.comp.menus.standard.item.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemPressedLabelTextColor",
+   "generated": "md.comp.menus.standard.item.pressed.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemPressedLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.pressed.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemPressedTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.pressed.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedContainerColor",
+   "generated": "md.comp.menus.standard.item.selected.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledContainerColor",
+   "generated": "md.comp.menus.standard.item.selected.disabled.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledContainerOpacity",
+   "generated": "md.comp.menus.standard.item.selected.disabled.container.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledLabelTextColor",
+   "generated": "md.comp.menus.standard.item.selected.disabled.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledLabelTextOpacity",
+   "generated": "md.comp.menus.standard.item.selected.disabled.label-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.disabled.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledLeadingIconOpacity",
+   "generated": "md.comp.menus.standard.item.selected.disabled.leading-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.disabled.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledTrailingIconOpacity",
+   "generated": "md.comp.menus.standard.item.selected.disabled.trailing-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.disabled.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedFocusedLabelTextColor",
+   "generated": "md.comp.menus.standard.item.selected.focused.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedFocusedLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.focused.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedFocusedSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.focused.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedFocusedTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.focused.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedFocusedTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.focused.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedHoveredLabelTextColor",
+   "generated": "md.comp.menus.standard.item.selected.hovered.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedHoveredLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.hovered.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedHoveredSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.hovered.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedHoveredTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.hovered.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedHoveredTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.hovered.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedLabelTextColor",
+   "generated": "md.comp.menus.standard.item.selected.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedPressedLabelTextColor",
+   "generated": "md.comp.menus.standard.item.selected.pressed.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedPressedLeadingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.pressed.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedPressedSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.pressed.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedPressedTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.pressed.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedPressedTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.pressed.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.selected.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSelectedTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.selected.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemTrailingIconColor",
+   "generated": "md.comp.menus.standard.item.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "StandardMenuTokens.kt",
+   "symbol": "ItemTrailingSupportingTextColor",
+   "generated": "md.comp.menus.standard.item.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ButtonDisabledIconIconColor",
+   "generated": "md.comp.menus.vibrant.button.disabled.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ButtonIconIconColor",
+   "generated": "md.comp.menus.vibrant.button.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ButtonSelectedDisabledIconIconColor",
+   "generated": "md.comp.menus.vibrant.button.selected.disabled.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ButtonSelectedIconIconColor",
+   "generated": "md.comp.menus.vibrant.button.selected.icon.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemColor",
+   "generated": "md.comp.menus.vibrant.item.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.disabled.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledLabelTextOpacity",
+   "generated": "md.comp.menus.vibrant.item.disabled.label-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledLeadingIconColor",
+   "generated": "md.comp.menus.vibrant.item.disabled.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledLeadingIconOpacity",
+   "generated": "md.comp.menus.vibrant.item.disabled.leading-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.disabled.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledSupportingTextOpacity",
+   "generated": "md.comp.menus.vibrant.item.disabled.supporting-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingIconColor",
+   "generated": "md.comp.menus.vibrant.item.disabled.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingIconOpacity",
+   "generated": "md.comp.menus.vibrant.item.disabled.trailing-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.disabled.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemDisabledTrailingSupportingTextOpacity",
+   "generated": "md.comp.menus.vibrant.item.disabled.trailing-supporting-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemFocusedLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.focused.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemFocusedLeadingIconColor",
+   "generated": "md.comp.menus.vibrant.item.focused.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemFocusedSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.focused.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemFocusedTrailingIconColor",
+   "generated": "md.comp.menus.vibrant.item.focused.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemFocusedTrailingSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.focused.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemHoveredLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.hovered.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemHoveredLeadingIconColor",
+   "generated": "md.comp.menus.vibrant.item.hovered.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemHoveredSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.hovered.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemHoveredTrailingIconColor",
+   "generated": "md.comp.menus.vibrant.item.hovered.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemHoveredTrailingSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.hovered.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemLeadingIconColor",
+   "generated": "md.comp.menus.vibrant.item.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemPressedLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.pressed.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemPressedLeadingIconColor",
+   "generated": "md.comp.menus.vibrant.item.pressed.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemPressedSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.pressed.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemPressedTrailingIconColor",
+   "generated": "md.comp.menus.vibrant.item.pressed.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemPressedTrailingSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.pressed.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedContainerColor",
+   "generated": "md.comp.menus.vibrant.item.selected.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledLabelTextOpacity",
+   "generated": "md.comp.menus.vibrant.item.selected.disabled.label-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledLeadingIconOpacity",
+   "generated": "md.comp.menus.vibrant.item.selected.disabled.leading-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledSupportingTextOpacity",
+   "generated": "md.comp.menus.vibrant.item.selected.disabled.supporting-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledTrailingIconOpacity",
+   "generated": "md.comp.menus.vibrant.item.selected.disabled.trailing-icon.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedDisabledTrailingSupportingTextOpacity",
+   "generated": "md.comp.menus.vibrant.item.selected.disabled.trailing-supporting-text.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedFocusedLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.selected.focused.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedHoveredLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.selected.hovered.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.selected.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedLeadingIconColor",
+   "generated": "md.comp.menus.vibrant.item.selected.leading-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedPressedLabelTextColor",
+   "generated": "md.comp.menus.vibrant.item.selected.pressed.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.selected.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedTrailingIconColor",
+   "generated": "md.comp.menus.vibrant.item.selected.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSelectedTrailingSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.selected.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemTrailingIconColor",
+   "generated": "md.comp.menus.vibrant.item.trailing-icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "VibrantMenuTokens.kt",
+   "symbol": "ItemTrailingSupportingTextColor",
+   "generated": "md.comp.menus.vibrant.item.trailing-supporting-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ActiveContainerShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ContainerElevation",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ContainerShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "GroupContainerColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "GroupPadding",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "GroupShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalContainerBottomSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalContainerTopSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalIconOnlyItemBottomSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalIconOnlyItemLeadingSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalIconOnlyItemSelectedShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalIconOnlyItemTopSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalIconOnlyItemTrailingSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalIconOnlySegmentedGap",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemBetweenSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemBottomSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemFocusedShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemHoveredShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemLeadingSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemPressedShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemSelectedFocusedShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemSelectedHoveredShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemSelectedPressedShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemTopSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalItemTrailingSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "HorizontalSegmentedGap",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "InactiveContainerShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "Item",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemBetweenSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemBottomSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemFirstChildInnerCornerCornerSize",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemFirstChildShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemFocusIndicatorColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemLabelTextFont",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemLastChildInnerCornerCornerSize",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemLastChildShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemLeadingIconSize",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemLeadingSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemSelectedShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemShape",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemSupportingTextFont",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemTopSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemTrailingIconSize",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemTrailingSpace",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "ItemTrailingSupportingTextFont",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "SegmentedMenuTokens.kt",
+   "symbol": "SegmentedGap",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  }
+ ]
 }

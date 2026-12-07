@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/icon-buttons/specs",
  "activeTokens": 250,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -36,14 +44,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "InverseSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": "InverseSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -79,8 +87,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -120,8 +129,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -165,8 +175,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedHoveredColor",
@@ -210,8 +221,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedHoveredColor",
@@ -255,8 +267,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -300,8 +313,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedFocusedColor",
@@ -345,8 +359,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedFocusedColor",
@@ -388,14 +403,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.FocusedColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -435,8 +450,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -476,8 +492,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -521,8 +538,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -565,7 +583,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -609,7 +627,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -650,8 +668,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -691,8 +710,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -732,8 +752,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -771,14 +792,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "6px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.DefaultLeadingSpace",
-     "status": "has-value",
+     "value": "6.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -812,14 +833,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "6px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.DefaultTrailingSpace",
-     "status": "has-value",
+     "value": "6.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -853,14 +874,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.DefaultTrailingSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -894,14 +915,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.DefaultLeadingSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -935,14 +956,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.DefaultTrailingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -976,14 +997,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.DefaultLeadingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1017,14 +1038,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.UniformTrailingSpace",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1058,14 +1079,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.UniformLeadingSpace",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1099,14 +1120,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.DefaultTrailingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1140,14 +1161,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.DefaultLeadingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1185,14 +1206,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1230,14 +1251,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.UnselectedContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1275,14 +1296,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1320,14 +1341,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.Color",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1365,14 +1386,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.UnselectedColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1410,14 +1431,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.SelectedColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1455,14 +1476,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1496,14 +1517,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1541,14 +1562,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.DisabledColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1582,14 +1603,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1627,9 +1648,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1674,8 +1695,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -1719,8 +1741,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -1758,9 +1781,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1803,14 +1826,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.HoveredColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1850,8 +1873,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.UnselectedHoveredColor",
@@ -1895,8 +1919,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.SelectedHoveredColor",
@@ -1938,9 +1963,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1985,8 +2010,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -2030,8 +2056,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -2069,9 +2096,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2114,14 +2141,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.FocusedColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2161,8 +2188,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.UnselectedFocusedColor",
@@ -2206,8 +2234,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.SelectedFocusedColor",
@@ -2251,8 +2280,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -2296,8 +2326,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -2341,8 +2372,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -2382,8 +2414,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -2425,14 +2458,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledIconButtonTokens.PressedColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2472,8 +2505,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.UnselectedPressedColor",
@@ -2517,8 +2551,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.SelectedPressedColor",
@@ -2560,9 +2595,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2605,9 +2640,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2650,9 +2685,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2695,14 +2730,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.Color",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2740,14 +2775,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.UnselectedColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2785,14 +2820,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.SelectedColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2832,8 +2867,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -2873,8 +2909,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -2916,14 +2953,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.DisabledColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2957,14 +2994,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3004,8 +3041,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": null,
@@ -3049,8 +3087,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -3094,8 +3133,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -3135,8 +3175,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": null,
@@ -3180,8 +3221,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": "IconButtonTokens.HoveredColor",
@@ -3225,8 +3267,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -3270,8 +3313,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -3315,8 +3359,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -3360,8 +3405,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -3401,8 +3447,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -3446,8 +3493,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
     },
     "compose": {
      "value": "IconButtonTokens.PressedColor",
@@ -3491,8 +3539,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedPressedColor",
@@ -3536,8 +3585,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedPressedColor",
@@ -3577,7 +3627,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3618,7 +3668,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3659,8 +3709,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3700,8 +3751,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3741,8 +3793,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3782,8 +3835,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3826,7 +3880,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3870,7 +3924,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3914,8 +3968,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
     },
     "compose": {
      "value": null,
@@ -3955,8 +4010,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -3996,8 +4052,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -4041,8 +4098,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -4086,8 +4144,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4131,8 +4190,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4170,14 +4230,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4215,14 +4275,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.DisabledColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4256,14 +4316,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4301,14 +4361,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4346,14 +4406,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4393,8 +4453,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.PressedColor",
@@ -4434,8 +4495,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4479,8 +4541,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.FocusedColor",
@@ -4524,8 +4587,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.HoveredColor",
@@ -4565,8 +4629,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4608,14 +4673,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.Color",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4653,14 +4718,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.UnselectedContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4698,14 +4763,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4743,14 +4808,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.UnselectedColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4788,14 +4853,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalIconButtonTokens.SelectedColor",
-     "status": "has-value",
+     "value": "OnSecondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4835,8 +4900,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -4880,8 +4946,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -4925,8 +4992,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.UnselectedHoveredColor",
@@ -4970,8 +5038,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.SelectedHoveredColor",
@@ -5015,8 +5084,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -5060,8 +5130,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -5105,8 +5176,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.UnselectedFocusedColor",
@@ -5150,8 +5222,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.SelectedFocusedColor",
@@ -5195,8 +5268,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -5240,8 +5314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -5285,8 +5360,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.UnselectedPressedColor",
@@ -5330,8 +5406,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.SelectedPressedColor",
@@ -5373,14 +5450,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.DisabledColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5418,14 +5495,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.Color",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5459,14 +5536,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5506,8 +5583,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -5549,9 +5627,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5596,8 +5674,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -5637,8 +5716,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -5682,8 +5762,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": "IconButtonTokens.PressedColor",
@@ -5725,14 +5806,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.FocusedColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5766,9 +5847,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5813,8 +5894,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": "IconButtonTokens.HoveredColor",
@@ -5854,8 +5936,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -5899,8 +5982,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -5944,8 +6028,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -5989,8 +6074,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedHoveredColor",
@@ -6034,8 +6120,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedHoveredColor",
@@ -6079,8 +6166,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -6124,8 +6212,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -6169,8 +6258,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedFocusedColor",
@@ -6214,8 +6304,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedFocusedColor",
@@ -6259,8 +6350,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -6304,8 +6396,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -6349,8 +6442,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedPressedColor",
@@ -6394,8 +6488,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedPressedColor",
@@ -6437,14 +6532,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.SelectedColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6482,14 +6577,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "IconButtonTokens.UnselectedColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6529,8 +6624,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -6574,8 +6670,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -6617,14 +6714,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.Color",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6707,14 +6804,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.UnselectedColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6752,14 +6849,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "InverseOnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.SelectedColor",
-     "status": "has-value",
+     "value": "InverseOnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6799,8 +6896,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.HoveredColor",
@@ -6840,8 +6938,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -6885,8 +6984,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -6930,8 +7030,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -6975,8 +7076,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedHoveredColor",
@@ -7020,8 +7122,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedHoveredColor",
@@ -7061,8 +7164,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -7106,8 +7210,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.FocusedColor",
@@ -7151,8 +7256,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -7196,8 +7302,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -7241,8 +7348,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedFocusedColor",
@@ -7286,8 +7394,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedFocusedColor",
@@ -7331,8 +7440,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -7376,8 +7486,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.PressedColor",
@@ -7417,8 +7528,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -7462,8 +7574,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -7507,8 +7620,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -7552,8 +7666,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedPressedColor",
@@ -7597,8 +7712,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedPressedColor",
@@ -7640,14 +7756,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.UnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7685,14 +7801,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.DisabledOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7726,14 +7842,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.DisabledOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7771,14 +7887,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedIconButtonTokens.DisabledColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7818,8 +7934,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedDisabledOutlineColor",
@@ -7859,8 +7976,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedDisabledContainerOpacity",
@@ -7904,8 +8022,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedDisabledContainerColor",
@@ -7984,14 +8103,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.IconSize",
-     "status": "has-value",
+     "value": "40.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8025,14 +8144,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.NarrowLeadingSpace",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8066,14 +8185,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.NarrowTrailingSpace",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8107,14 +8226,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "72px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.WideLeadingSpace",
-     "status": "has-value",
+     "value": "72.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8148,14 +8267,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "72px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.WideTrailingSpace",
-     "status": "has-value",
+     "value": "72.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8277,14 +8396,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.OutlinedOutlineWidth",
-     "status": "has-value",
+     "value": "3.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8355,7 +8474,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "68px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -8365,14 +8484,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "68px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.SelectedContainerShapeSquare",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8399,7 +8518,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -8409,14 +8528,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XLargeIconButtonTokens.SelectedContainerShapeRound",
-     "status": "has-value",
+     "value": "CornerExtraLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8452,8 +8571,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -8493,8 +8613,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -8573,14 +8694,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.IconSize",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8614,14 +8735,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.NarrowLeadingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8655,14 +8776,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.NarrowTrailingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8696,14 +8817,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.WideLeadingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8737,14 +8858,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.WideTrailingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8866,14 +8987,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.OutlinedOutlineWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8944,7 +9065,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "48px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -8954,14 +9075,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "48px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.SelectedContainerShapeSquare",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8988,7 +9109,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -8998,14 +9119,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LargeIconButtonTokens.SelectedContainerShapeRound",
-     "status": "has-value",
+     "value": "CornerExtraLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9041,8 +9162,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9082,8 +9204,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9162,14 +9285,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.IconSize",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9203,14 +9326,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.NarrowTrailingSpace",
-     "status": "has-value",
+     "value": "12.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9244,14 +9367,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.NarrowLeadingSpace",
-     "status": "has-value",
+     "value": "12.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9285,14 +9408,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.WideLeadingSpace",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9326,14 +9449,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.WideTrailingSpace",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9455,14 +9578,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.OutlinedOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9533,7 +9656,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -9543,14 +9666,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.SelectedContainerShapeSquare",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9577,7 +9700,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLarge",
@@ -9587,14 +9710,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "MediumIconButtonTokens.SelectedContainerShapeRound",
-     "status": "has-value",
+     "value": "CornerLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9630,8 +9753,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9671,8 +9795,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9792,14 +9917,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.NarrowLeadingSpace",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9833,14 +9958,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.NarrowTrailingSpace",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9874,14 +9999,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.WideLeadingSpace",
-     "status": "has-value",
+     "value": "14.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9915,14 +10040,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.WideTrailingSpace",
-     "status": "has-value",
+     "value": "14.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10044,14 +10169,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.OutlinedOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10122,7 +10247,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -10132,14 +10257,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.SelectedContainerShapeSquare",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10166,7 +10291,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -10176,14 +10301,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SmallIconButtonTokens.SelectedContainerShapeRound",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10219,8 +10344,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10260,8 +10386,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10387,14 +10514,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "10px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.WideTrailingSpace",
-     "status": "has-value",
+     "value": "10.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10428,14 +10555,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "10px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.WideLeadingSpace",
-     "status": "has-value",
+     "value": "10.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10469,14 +10596,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.NarrowTrailingSpace",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10510,14 +10637,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.NarrowLeadingSpace",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10592,14 +10719,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.IconSize",
-     "status": "has-value",
+     "value": "20.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10633,14 +10760,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.OutlinedOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10711,7 +10838,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -10721,14 +10848,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.SelectedContainerShapeSquare",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10755,7 +10882,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -10765,14 +10892,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "XSmallIconButtonTokens.SelectedContainerShapeRound",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10808,8 +10935,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10849,8 +10977,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10870,44 +10999,446 @@
    "row": "icon-button/focus-ring/filled/focus",
    "property": "Focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "icon-button/focus-ring/standard/focus",
    "property": "Keyboard focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "icon-button/hit-target-height/s",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "icon-button/hit-target-height/xs",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "icon-button/hit-target-width/s",
    "property": "Centred pointer target width",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "icon-button/hit-target-width/xs",
    "property": "Centred pointer target width",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 28,
-  "mappedRows": 22,
+  "rowsWithMaterialValue": 126,
+  "mappedRows": 120,
   "unmappedRows": 6,
-  "materialTokens": 22,
+  "materialTokens": 123,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 143,
+  "mappedDirect": 68,
+  "mappedByPointer": 10,
+  "unmapped": 65,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "DisabledColor",
+   "generated": "md.comp.icon-button.disabled.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "DisabledOpacity",
+   "generated": "md.comp.icon-button.disabled.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "FocusedColor",
+   "generated": "md.comp.icon-button.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "HoveredColor",
+   "generated": "md.comp.icon-button.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "Color",
+   "generated": "md.comp.icon-button.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "PressedColor",
+   "generated": "md.comp.icon-button.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "SelectedFocusedColor",
+   "generated": "md.comp.icon-button.selected.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "SelectedHoveredColor",
+   "generated": "md.comp.icon-button.selected.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "SelectedColor",
+   "generated": "md.comp.icon-button.selected.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "SelectedPressedColor",
+   "generated": "md.comp.icon-button.selected.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "UnselectedFocusedColor",
+   "generated": "md.comp.icon-button.unselected.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "UnselectedHoveredColor",
+   "generated": "md.comp.icon-button.unselected.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "UnselectedColor",
+   "generated": "md.comp.icon-button.unselected.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "IconButtonTokens.kt",
+   "symbol": "UnselectedPressedColor",
+   "generated": "md.comp.icon-button.unselected.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "DisabledColor",
+   "generated": "md.comp.filled-icon-button.disabled.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "DisabledOpacity",
+   "generated": "md.comp.filled-icon-button.disabled.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "FocusedColor",
+   "generated": "md.comp.filled-icon-button.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "HoveredColor",
+   "generated": "md.comp.filled-icon-button.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "Color",
+   "generated": "md.comp.filled-icon-button.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "PressedColor",
+   "generated": "md.comp.filled-icon-button.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "SelectedFocusedColor",
+   "generated": "md.comp.filled-icon-button.selected.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "SelectedHoveredColor",
+   "generated": "md.comp.filled-icon-button.selected.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "SelectedColor",
+   "generated": "md.comp.filled-icon-button.selected.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "SelectedPressedColor",
+   "generated": "md.comp.filled-icon-button.selected.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "UnselectedFocusedColor",
+   "generated": "md.comp.filled-icon-button.unselected.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "UnselectedHoveredColor",
+   "generated": "md.comp.filled-icon-button.unselected.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "UnselectedColor",
+   "generated": "md.comp.filled-icon-button.unselected.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledIconButtonTokens.kt",
+   "symbol": "UnselectedPressedColor",
+   "generated": "md.comp.filled-icon-button.unselected.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "DisabledColor",
+   "generated": "md.comp.filled-tonal-icon-button.disabled.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "DisabledOpacity",
+   "generated": "md.comp.filled-tonal-icon-button.disabled.opacity",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "FocusedColor",
+   "generated": "md.comp.filled-tonal-icon-button.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "HoveredColor",
+   "generated": "md.comp.filled-tonal-icon-button.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "Color",
+   "generated": "md.comp.filled-tonal-icon-button.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "PressedColor",
+   "generated": "md.comp.filled-tonal-icon-button.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "SelectedFocusedColor",
+   "generated": "md.comp.filled-tonal-icon-button.selected.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "SelectedHoveredColor",
+   "generated": "md.comp.filled-tonal-icon-button.selected.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "SelectedColor",
+   "generated": "md.comp.filled-tonal-icon-button.selected.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "SelectedPressedColor",
+   "generated": "md.comp.filled-tonal-icon-button.selected.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "UnselectedFocusedColor",
+   "generated": "md.comp.filled-tonal-icon-button.unselected.focused.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "UnselectedHoveredColor",
+   "generated": "md.comp.filled-tonal-icon-button.unselected.hovered.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "UnselectedColor",
+   "generated": "md.comp.filled-tonal-icon-button.unselected.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "FilledTonalIconButtonTokens.kt",
+   "symbol": "UnselectedPressedColor",
+   "generated": "md.comp.filled-tonal-icon-button.unselected.pressed.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "DisabledColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "DisabledOpacity",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "DisabledOutlineColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "FocusedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "HoveredColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "Color",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "OutlineColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "PressedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedContainerColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedDisabledContainerColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedDisabledContainerOpacity",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedFocusedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedHoveredColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "SelectedPressedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "UnselectedDisabledOutlineColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "UnselectedFocusedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "UnselectedHoveredColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "UnselectedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "UnselectedOutlineColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "OutlinedIconButtonTokens.kt",
+   "symbol": "UnselectedPressedColor",
+   "generated": null,
+   "reason": "no M3 token set for this Compose file"
+  },
+  {
+   "file": "LargeIconButtonTokens.kt",
+   "symbol": "UniformLeadingSpace",
+   "generated": "md.comp.icon-button.large.uniform.leading-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LargeIconButtonTokens.kt",
+   "symbol": "UniformTrailingSpace",
+   "generated": "md.comp.icon-button.large.uniform.trailing-space",
+   "reason": "no such M3 token"
+  }
+ ]
 }

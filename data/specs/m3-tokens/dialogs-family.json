@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/dialogs/specs",
  "activeTokens": 101,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -34,12 +42,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -79,12 +88,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"fullscreen\",\"scope\":\"on-scroll\"}"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -124,12 +134,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -169,12 +180,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -212,14 +224,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -257,14 +269,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -298,14 +310,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -339,14 +351,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -384,14 +396,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -427,8 +439,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -468,12 +481,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "RichTooltipTokens.SubheadFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -507,9 +521,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -548,14 +562,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -589,9 +603,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -630,9 +644,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -675,13 +689,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "DialogTokens.HeadlineColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -718,8 +732,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -759,8 +774,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": "DialogTokens.HeadlineFont",
@@ -798,9 +814,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -839,14 +855,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -880,9 +896,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -921,9 +937,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -968,12 +984,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1009,12 +1026,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1054,12 +1072,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1099,12 +1118,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1140,12 +1160,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1185,12 +1206,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1230,12 +1252,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1271,12 +1294,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1316,12 +1340,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1359,14 +1384,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1402,8 +1427,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -1443,12 +1469,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1482,7 +1509,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -1523,14 +1550,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1564,7 +1591,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -1605,7 +1632,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -1648,12 +1675,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"fullscreen\",\"scope\":\"on-scroll\"}"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1687,14 +1715,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1732,14 +1760,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1773,14 +1801,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1816,8 +1844,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -1857,12 +1886,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "DateInputModalTokens.HeaderHeadlineFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1896,9 +1926,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1937,14 +1967,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "22px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1978,9 +2008,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "28px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2019,9 +2049,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2062,8 +2092,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -2103,11 +2134,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "DialogTokens.ActionLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -2142,7 +2174,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -2183,14 +2215,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2224,7 +2256,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -2265,7 +2297,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -2308,8 +2340,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -2349,12 +2382,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "DialogTokens.SupportingTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2388,9 +2422,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2429,14 +2463,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2470,9 +2504,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2513,7 +2547,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -2556,13 +2590,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
+     "value": "DialogTokens.ActionFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2603,12 +2637,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2646,13 +2681,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
+     "value": "DialogTokens.ActionHoverLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2689,12 +2724,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"hover\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2734,12 +2770,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"hover\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2777,13 +2814,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "DialogTokens.ActionLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2822,13 +2859,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "DialogTokens.SupportingTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2869,12 +2906,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The basic dialog fixture does not mount a leading icon."
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2910,12 +2948,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The basic dialog fixture does not mount a leading icon."
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2993,13 +3032,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "DialogTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -3085,12 +3124,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3126,12 +3166,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3171,12 +3212,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3216,12 +3258,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3257,12 +3300,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3302,12 +3346,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3347,12 +3392,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3388,8 +3434,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -3429,12 +3476,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3470,8 +3518,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3511,12 +3560,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3552,8 +3602,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3593,8 +3644,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3636,14 +3688,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3677,14 +3729,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3724,12 +3776,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3765,12 +3817,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"fullscreen\",\"scope\":\"on-scroll\"}"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3804,14 +3857,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3849,14 +3902,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3890,14 +3943,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3924,7 +3977,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -3934,14 +3987,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3975,14 +4028,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4020,14 +4073,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHigh",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4067,12 +4120,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4108,12 +4162,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4153,12 +4208,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4196,13 +4252,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
+     "value": "DialogTokens.ActionPressedLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -4239,12 +4295,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"pressed\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4284,12 +4341,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"pressed\",\"variant\":\"basic\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4305,74 +4363,92 @@
    "row": "dialog/body-actions-spacing/basic",
    "property": "Body to actions spacing",
    "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/body-tracking/basic",
    "property": "Body letter spacing",
    "materialValue": "BodyMedium",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/button-spacing/basic",
    "property": "Horizontal button spacing",
    "materialValue": "8px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/close-focus/basic",
    "property": "Close button focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "dialog/close-icon-colour/full-screen/rest",
    "property": "Full-screen close icon tone",
    "materialValue": "OnSurface",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/container-padding/basic",
    "property": "Container padding at the title's leading edge",
    "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/container-width/full-screen/rest",
    "property": "Full-screen container width at 360px",
    "materialValue": "360px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "dialog/divider-height/basic",
-   "property": "Divider height",
-   "materialValue": "1px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/max-width/basic",
    "property": "Container width at 900px",
    "materialValue": "560px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/min-width/basic",
    "property": "Container width at 320px",
    "materialValue": "280px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "dialog/title-body-spacing/basic",
    "property": "Title to body spacing",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 13,
-  "mappedRows": 2,
-  "unmappedRows": 11,
-  "materialTokens": 2,
+  "rowsWithMaterialValue": 59,
+  "mappedRows": 49,
+  "unmappedRows": 10,
+  "materialTokens": 41,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 14,
+  "mappedDirect": 12,
+  "mappedByPointer": 0,
+  "unmapped": 2,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "DialogTokens.kt",
+   "symbol": "IconColor",
+   "generated": "md.comp.dialog.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "DialogTokens.kt",
+   "symbol": "IconSize",
+   "generated": "md.comp.dialog.icon.size",
+   "reason": "no such M3 token"
+  }
+ ]
 }

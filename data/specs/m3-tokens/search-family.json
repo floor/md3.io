@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/search/specs",
  "activeTokens": 85,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -36,14 +44,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -79,11 +87,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "the core keeps one container lookup per state, so a generated row would read the collapsed bar's header; the surface case measures the view"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "SearchViewTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -122,13 +131,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchViewTokens.HeaderInputTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -169,11 +178,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchViewTokens.HeaderSupportingTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -212,13 +222,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchViewTokens.HeaderLeadingIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -258,12 +268,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.docked.results.shape\""
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -299,8 +310,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -340,12 +352,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SearchBarTokens.SupportingTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -381,8 +394,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -422,12 +436,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -463,8 +478,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -504,8 +520,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -545,8 +562,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.icon-label.gap\""
     },
     "compose": {
      "value": null,
@@ -584,14 +602,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "56px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.full-screen.bar.container.height\""
     },
     "compose": {
-     "value": "56.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -630,12 +649,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.docked.bar.shape\""
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -671,8 +691,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.docked.bar-results.gap\""
     },
     "compose": {
      "value": null,
@@ -712,8 +733,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.trailing-margin\""
     },
     "compose": {
      "value": null,
@@ -753,8 +775,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.leading-margin\""
     },
     "compose": {
      "value": null,
@@ -792,14 +815,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -833,9 +856,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -874,9 +897,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -915,9 +938,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -958,12 +981,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SearchViewTokens.HeaderInputTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -999,8 +1023,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -1040,8 +1065,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -1081,8 +1107,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -1122,12 +1149,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1163,8 +1191,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -1204,12 +1233,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SearchViewTokens.HeaderSupportingTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1245,8 +1275,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
      "value": null,
@@ -1289,12 +1320,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"full-screen.container.shape\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1330,8 +1362,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"trailing-icon.label-trailing-icon-space\""
     },
     "compose": {
      "value": null,
@@ -1371,8 +1404,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"leading-icon.leading-icon-label-space\""
     },
     "compose": {
      "value": null,
@@ -1412,12 +1446,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1453,12 +1488,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1535,12 +1571,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"full-screen.header.container.height\""
     },
     "compose": {
-     "value": "AssistChipTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1579,11 +1616,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"docked.container.shape\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "SearchViewTokens.DockedContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -1622,13 +1660,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchViewTokens.DividerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1667,13 +1705,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchViewTokens.HeaderTrailingIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -1712,14 +1750,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "the core keeps one container lookup per state, so a generated row would read the collapsed bar's header; the surface case measures the view"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": "SearchViewTokens.ContainerColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1759,12 +1798,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"view\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1800,8 +1840,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1841,12 +1882,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.trailing-actions.trailing-space\""
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1882,12 +1924,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.trailing-actions.leading-space\""
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1923,8 +1966,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.trailing-actions.gap\""
     },
     "compose": {
      "value": null,
@@ -1964,8 +2008,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.avatar.target-size\""
     },
     "compose": {
      "value": null,
@@ -2005,12 +2050,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.no-actions.trailing-space\""
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2046,8 +2092,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.icon-label.gap\""
     },
     "compose": {
      "value": null,
@@ -2087,12 +2134,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.no-actions.leading-space\""
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2128,12 +2176,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.trailing-space\""
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2169,12 +2218,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.leading-space\""
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2210,8 +2260,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.trailing-margin\""
     },
     "compose": {
      "value": null,
@@ -2251,8 +2302,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"contained.leading-margin\""
     },
     "compose": {
      "value": null,
@@ -2292,8 +2344,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"trailing-icon.label-trailing-icon-space\""
     },
     "compose": {
      "value": null,
@@ -2333,8 +2386,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"leading-icon.leading-icon-label-space\""
     },
     "compose": {
      "value": null,
@@ -2374,12 +2428,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2415,12 +2470,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2456,8 +2512,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -2497,12 +2554,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SearchBarTokens.InputTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2536,9 +2594,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2577,14 +2635,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2618,9 +2676,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2659,9 +2717,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2700,14 +2758,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2747,12 +2805,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"bar\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2820,7 +2879,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "50%",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2830,13 +2889,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "50%",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "SearchBarTokens.AvatarShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -2864,7 +2923,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2874,13 +2933,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "SearchBarTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -2915,14 +2974,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2960,13 +3019,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchBarTokens.InputTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3005,13 +3064,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchBarTokens.TrailingIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3048,11 +3107,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The resting bar is Surface Container High with no default shadow, so Level3 is not a resting elevation; a hand check on 2026-12-07 confirmed it."
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
+     "value": "SearchBarTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -3093,11 +3153,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchBarTokens.SupportingTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3136,13 +3197,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchBarTokens.LeadingIconColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3222,14 +3283,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3263,9 +3324,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3308,13 +3369,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
+     "value": "SearchBarTokens.FocusIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3351,12 +3412,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"bar\"}"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3394,13 +3456,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchBarTokens.PressedSupportingTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3441,12 +3503,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"bar\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3482,12 +3545,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"bar\"}"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3525,13 +3589,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SearchBarTokens.HoverSupportingTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -3572,12 +3636,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"bar\"}"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3593,56 +3658,74 @@
    "row": "search/bar-max-width/contained",
    "property": "Maximum bar width",
    "materialValue": "720px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "search/bar-min-width/contained",
    "property": "Minimum bar width",
    "materialValue": "360px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "search/docked-max-height/contained",
    "property": "Docked surface maximum height",
    "materialValue": "400px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "search/docked-min-height/contained",
    "property": "Docked surface minimum height",
    "materialValue": "240px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "search/focus/contained",
    "property": "Bar focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "search/trailing-icon/contained",
-   "property": "Trailing icon size",
-   "materialValue": "24px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "search/trailing-space/contained-no-actions/enabled",
    "property": "End padding without actions",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "search/trailing-space/divided-no-actions/enabled",
    "property": "End padding without actions",
    "materialValue": "16px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 12,
-  "mappedRows": 4,
-  "unmappedRows": 8,
-  "materialTokens": 5,
+  "rowsWithMaterialValue": 38,
+  "mappedRows": 31,
+  "unmappedRows": 7,
+  "materialTokens": 28,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 28,
+  "mappedDirect": 26,
+  "mappedByPointer": 0,
+  "unmapped": 2,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SearchViewTokens.kt",
+   "symbol": "FullScreenContainerShape",
+   "generated": "md.comp.search-view.full.screen.container.shape",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SearchViewTokens.kt",
+   "symbol": "FullScreenHeaderContainerHeight",
+   "generated": "md.comp.search-view.full.screen.header.container.height",
+   "reason": "no such M3 token"
+  }
+ ]
 }

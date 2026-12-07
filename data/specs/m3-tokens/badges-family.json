@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/badges/specs",
  "activeTokens": 13,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -34,8 +42,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -75,11 +84,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
+     "value": "BadgeTokens.LargeLabelTextFont",
      "status": "has-value",
      "method": "declared"
     },
@@ -114,9 +124,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -155,14 +165,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "6px",
+     "value": "11px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "6.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -196,9 +206,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -237,9 +247,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -282,13 +292,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Error",
+     "value": "OnError",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "Error",
+     "value": "OnError",
      "status": "match",
      "method": "declared"
     },
@@ -412,14 +422,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Error",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
-     "value": "Error",
-     "status": "match",
+     "value": "BadgeTokens.LargeColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -562,10 +572,20 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 8,
-  "mappedRows": 8,
+  "rowsWithMaterialValue": 12,
+  "mappedRows": 12,
   "unmappedRows": 0,
-  "materialTokens": 8,
+  "materialTokens": 10,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 8,
+  "mappedDirect": 8,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

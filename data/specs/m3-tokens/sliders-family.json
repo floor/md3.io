@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/sliders/specs",
  "activeTokens": 127,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -38,12 +46,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.handle.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -79,8 +88,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon.padding\""
     },
     "compose": {
      "value": null,
@@ -118,14 +128,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -161,8 +171,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon.padding\""
     },
     "compose": {
      "value": null,
@@ -200,14 +211,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -243,8 +254,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon.padding\""
     },
     "compose": {
      "value": null,
@@ -282,14 +294,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -323,14 +335,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "44px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "44.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -366,8 +379,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.track.shape.trailing\""
     },
     "compose": {
      "value": null,
@@ -405,14 +419,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -448,12 +463,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.shape.leading\""
     },
     "compose": {
-     "value": "SliderTokens.ActiveTrackShapeLeading",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -487,14 +503,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -528,14 +545,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "44px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "44.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -571,8 +589,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.track.shape.trailing\""
     },
     "compose": {
      "value": null,
@@ -610,14 +629,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -653,12 +673,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.shape.leading\""
     },
     "compose": {
-     "value": "SliderTokens.ActiveTrackShapeLeading",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -692,14 +713,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -733,14 +755,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "44px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "44.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -776,8 +799,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.track.shape.trailing\""
     },
     "compose": {
      "value": null,
@@ -815,14 +839,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -858,12 +883,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.shape.leading\""
     },
     "compose": {
-     "value": "SliderTokens.ActiveTrackShapeLeading",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -897,14 +923,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -940,8 +967,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.track.shape.trailing\""
     },
     "compose": {
      "value": null,
@@ -979,14 +1007,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1020,14 +1049,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "44px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "44.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1063,12 +1093,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.shape.leading\""
     },
     "compose": {
-     "value": "SliderTokens.ActiveTrackShapeLeading",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1102,14 +1133,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1145,8 +1177,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.track.shape.trailing\""
     },
     "compose": {
      "value": null,
@@ -1184,14 +1217,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "44px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "44.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1225,14 +1259,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1268,12 +1303,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.shape.leading\""
     },
     "compose": {
-     "value": "SliderTokens.ActiveTrackShapeLeading",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1307,14 +1343,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track rule; the active and inactive tracks are read as boxes."
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1353,12 +1390,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.outer-corner.corner-size\""
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.OuterCornerCornerSizePercent",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1394,12 +1432,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.track.inner-corner.corner-size\""
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1435,12 +1474,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.container.opacity\""
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1480,12 +1520,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1525,12 +1566,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1570,8 +1612,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.color-selected\""
     },
     "compose": {
      "value": null,
@@ -1615,12 +1658,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.stop-indicator.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1660,12 +1704,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.stop-indicator.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1701,12 +1746,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.stop-indicator.container.opacity\""
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1746,12 +1792,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"inactive.stop-indicator.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1787,12 +1834,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.stop-indicator.container.opacity\""
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1832,12 +1880,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.stop-indicator.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1877,8 +1926,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.color-selected\""
     },
     "compose": {
      "value": null,
@@ -1918,12 +1968,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.inactive.container.opacity\""
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1963,12 +2014,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.inactive.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2004,12 +2056,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.active.container.opacity\""
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2049,12 +2102,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.active.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2090,12 +2144,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.container.height\""
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2135,11 +2190,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "SliderTokens.LabelContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2174,14 +2230,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": "1.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2215,14 +2271,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ScrimTokens.ContainerOpacity",
-     "status": "has-value",
+     "value": "1.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2258,12 +2314,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.container.elevation\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2299,12 +2356,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.container.opacity\""
     },
     "compose": {
-     "value": "BaselineButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2344,12 +2402,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2389,11 +2448,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no stop rule; the stop indicators are read through the dot and tick parts."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SliderTokens.FocusStopColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2434,12 +2494,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.color\""
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2479,12 +2540,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.label.label-text.color\""
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2524,12 +2586,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.container.color\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2569,11 +2632,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no stop rule; the stop indicators are read through the dot and tick parts."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SliderTokens.PressedStopColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2612,14 +2676,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2702,14 +2766,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2794,11 +2858,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no stop rule; the stop indicators are read through the dot and tick parts."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "SliderTokens.HoverStopColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -2838,11 +2903,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle shape rule; the handle is a full-radius dot."
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "SliderTokens.ActiveHandleShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -2883,12 +2949,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2927,12 +2994,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.shape\""
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2970,14 +3038,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3011,14 +3079,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledHandleOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3052,14 +3120,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledInactiveTrackOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3093,14 +3161,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledActiveTrackOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3136,12 +3204,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.label.label-text.size\""
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3177,8 +3246,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.label.label-text.line-height\""
     },
     "compose": {
      "value": null,
@@ -3218,8 +3288,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.label.label-text.tracking\""
     },
     "compose": {
      "value": null,
@@ -3259,8 +3330,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.active.bottom-space\""
     },
     "compose": {
      "value": null,
@@ -3300,8 +3372,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.label.label-text.weight\""
     },
     "compose": {
      "value": null,
@@ -3341,8 +3414,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.type\""
     },
     "compose": {
      "value": null,
@@ -3382,12 +3456,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.font\""
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3423,8 +3498,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.weight\""
     },
     "compose": {
      "value": null,
@@ -3464,12 +3540,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.size\""
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3505,8 +3582,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.line-height\""
     },
     "compose": {
      "value": null,
@@ -3546,8 +3624,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.tracking\""
     },
     "compose": {
      "value": null,
@@ -3587,12 +3666,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture cannot isolate state-layer opacity from the slider handle."
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3632,12 +3712,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture cannot isolate state-layer paint from the slider handle."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3673,12 +3754,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture cannot isolate state-layer opacity from the slider handle."
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3718,12 +3800,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture cannot isolate state-layer paint from the slider handle."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3763,12 +3846,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"handle.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3804,12 +3888,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture cannot isolate state-layer opacity from the slider handle."
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3849,12 +3934,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The fixture cannot isolate state-layer paint from the slider handle."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3890,12 +3976,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"handle.elevation\""
     },
     "compose": {
-     "value": "DragHandleTokens.Elevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3931,12 +4018,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.container.size\""
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3975,12 +4063,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-tick-marks.container.shape\""
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4016,12 +4105,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-overlap.handle.outline.width\""
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4061,12 +4151,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-overlap.handle.outline.color\""
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4102,12 +4193,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"handle.elevation\""
     },
     "compose": {
-     "value": "DragHandleTokens.Elevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4147,8 +4239,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"handle.shadow-color\""
     },
     "compose": {
      "value": null,
@@ -4188,12 +4281,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"state-layer.size\""
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4229,8 +4323,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"track.elevation\""
     },
     "compose": {
      "value": null,
@@ -4270,12 +4365,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.size\""
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4309,14 +4405,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": "SliderTokens.DisabledHandleWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4350,13 +4447,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "2px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "4.0dp",
+     "value": "2.0dp",
      "status": "match",
      "method": "declared"
     },
@@ -4393,12 +4490,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"value-indicator.label.label-text.font\""
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4432,13 +4530,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "2px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "4.0dp",
+     "value": "2.0dp",
      "status": "match",
      "method": "declared"
     },
@@ -4516,12 +4614,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"stop-indicator.trailing-space\""
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4557,8 +4656,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"label.label-text.font-size\""
     },
     "compose": {
      "value": null,
@@ -4600,14 +4700,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4646,11 +4746,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track shape rule."
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "SliderTokens.InactiveTrackShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -4732,8 +4833,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.handle.padding\""
     },
     "compose": {
      "value": "SliderTokens.ActiveHandlePadding",
@@ -4773,11 +4875,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.handle.trailing-space\""
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
+     "value": "SliderTokens.ActiveHandleTrailingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -4853,14 +4956,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": "SliderTokens.ActiveHandleWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4894,14 +4998,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "44px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no handle rule; the fixture reads the painted handle box through the handleInk part."
     },
     "compose": {
-     "value": "44.0dp",
-     "status": "match",
+     "value": "SliderTokens.ActiveHandleHeight",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4940,11 +5045,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The shared table has no track shape rule."
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
+     "value": "SliderTokens.ActiveTrackShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -4983,14 +5089,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5017,7 +5123,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -5027,14 +5133,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5236,14 +5342,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5281,13 +5387,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurface",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
+     "value": "OnSurface",
      "status": "match",
      "method": "declared"
     },
@@ -5326,14 +5432,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5371,14 +5477,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5391,29 +5497,287 @@
  ],
  "measuredUnmappedRows": [
   {
+   "row": "slider/active-track-height/l",
+   "property": "Active track height \u00b7 md.comp.slider.large.active.track.height",
+   "materialValue": "56px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/active-track-height/m",
+   "property": "Active track height \u00b7 md.comp.slider.medium.active.track.height",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/active-track-height/s",
+   "property": "Active track height \u00b7 md.comp.slider.small.active.track.height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/active-track-height/xl",
+   "property": "Active track height \u00b7 md.comp.slider.xlarge.active.track.height",
+   "materialValue": "96px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/focus-handle-colour/xs",
+   "property": "Focus handle colour \u00b7 md.comp.slider.focus.handle.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
    "row": "slider/focus/xs",
    "property": "Handle focus indicator",
    "materialValue": "3px solid Secondary at 2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "slider/handle-height/l",
+   "property": "Handle height \u00b7 md.comp.slider.large.active.handle.height",
+   "materialValue": "68px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-height/m",
+   "property": "Handle height \u00b7 md.comp.slider.medium.active.handle.height",
+   "materialValue": "52px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-height/s",
+   "property": "Handle height \u00b7 md.comp.slider.small.active.handle.height",
+   "materialValue": "44px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-height/xl",
+   "property": "Handle height \u00b7 md.comp.slider.xlarge.active.handle.height",
+   "materialValue": "108px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/l",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/m",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/s",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/xl",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/icon-size/l",
+   "property": "Inset icon size \u00b7 md.comp.slider.large.icon.size",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/icon-size/m",
+   "property": "Inset icon size \u00b7 md.comp.slider.medium.icon.size",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/icon-size/xl",
+   "property": "Inset icon size \u00b7 md.comp.slider.xlarge.icon.size",
+   "materialValue": "32px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/l",
+   "property": "Inactive track height \u00b7 md.comp.slider.large.inactive.track.height",
+   "materialValue": "56px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/m",
+   "property": "Inactive track height \u00b7 md.comp.slider.medium.inactive.track.height",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/s",
+   "property": "Inactive track height \u00b7 md.comp.slider.small.inactive.track.height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/xl",
+   "property": "Inactive track height \u00b7 md.comp.slider.xlarge.inactive.track.height",
+   "materialValue": "96px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/stop-colour/xs",
+   "property": "Stop indicator colour \u00b7 md.comp.slider.stop-indicator.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/stop-size/xs",
+   "property": "Stop indicator size \u00b7 md.comp.slider.stop-indicator.size",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/l",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.large.inactive.track.shape.trailing",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/m",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.medium.inactive.track.shape.trailing",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/s",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.small.inactive.track.shape.trailing",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/xl",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.xlarge.inactive.track.shape.trailing",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "slider/track-outer-radius/xs",
-   "property": "Inactive track outer corner radius",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.xsmall.inactive.track.shape.trailing",
    "materialValue": "CornerSmall",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/value-colour/xs",
+   "property": "Value indicator colour \u00b7 md.comp.slider.value-indicator.container.color",
+   "materialValue": "InverseSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "slider/value-indicator-hide-duration",
    "property": "Value indicator transform exit duration",
    "materialValue": "200ms",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/value-label-colour/xs",
+   "property": "Value indicator label colour \u00b7 md.comp.slider.value-indicator.label.label-text.color",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 9,
-  "mappedRows": 6,
-  "unmappedRows": 3,
-  "materialTokens": 30,
+  "rowsWithMaterialValue": 60,
+  "mappedRows": 29,
+  "unmappedRows": 31,
+  "materialTokens": 29,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 51,
+  "mappedDirect": 38,
+  "mappedByPointer": 0,
+  "unmapped": 13,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "ActiveTrackShapeLeading",
+   "generated": "md.comp.slider.active.track.shape.leading",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "DisabledStopColor",
+   "generated": "md.comp.slider.disabled.stop.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "LabelTextColor",
+   "generated": "md.comp.slider.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "SliderActiveHandleColor",
+   "generated": "md.comp.slider.slider.active.handle.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "StopIndicatorColor",
+   "generated": "md.comp.slider.stop.indicator.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "StopIndicatorColorSelected",
+   "generated": "md.comp.slider.stop.indicator.color.selected",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "StopIndicatorShape",
+   "generated": "md.comp.slider.stop.indicator.shape",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "StopIndicatorSize",
+   "generated": "md.comp.slider.stop.indicator.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "StopIndicatorTrailingSpace",
+   "generated": "md.comp.slider.stop.indicator.trailing-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "ValueIndicatorActiveBottomSpace",
+   "generated": "md.comp.slider.value.indicator.active.bottom.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "ValueIndicatorContainerColor",
+   "generated": "md.comp.slider.value.indicator.container.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "ValueIndicatorLabelTextColor",
+   "generated": "md.comp.slider.value.indicator.label-text.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SliderTokens.kt",
+   "symbol": "ValueIndicatorLabelTextFont",
+   "generated": "md.comp.slider.value.indicator.label-text.font",
+   "reason": "no such M3 token"
+  }
+ ]
 }

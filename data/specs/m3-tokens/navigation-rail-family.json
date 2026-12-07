@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/navigation-rail/specs",
  "activeTokens": 124,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -32,14 +40,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -73,14 +81,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -118,14 +126,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -163,14 +171,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -241,7 +249,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -251,14 +259,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -294,12 +302,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The published token gives a value without identifying the two geometry edges."
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -333,7 +342,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -378,14 +387,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": "Surface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -419,9 +428,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -494,7 +503,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -504,14 +513,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -545,13 +554,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
+     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorLeadingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -586,14 +595,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.IconLabelSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -629,11 +638,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The supplied expanded indicator spans its available width. The content-width indicator is unavailable."
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
+     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorTrailingSpace",
      "status": "has-value",
      "method": "declared"
     },
@@ -668,14 +678,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "64.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -709,9 +719,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "6px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -750,9 +760,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -784,7 +794,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -794,14 +804,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -835,14 +845,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarLargeFlexibleTokens.ContainerHeight",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -880,14 +890,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -925,14 +935,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -970,14 +980,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1015,14 +1025,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1060,14 +1070,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1105,14 +1115,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1150,14 +1160,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1195,14 +1205,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1240,14 +1250,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1285,14 +1295,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1330,14 +1340,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1371,9 +1381,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1412,9 +1422,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1453,14 +1463,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1535,14 +1545,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1569,7 +1579,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -1579,14 +1589,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1620,14 +1630,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "44px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "44.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1661,14 +1671,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "96px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The public rail does not expose the 80 dp collapsed configuration."
     },
     "compose": {
-     "value": "96.0dp",
-     "status": "match",
+     "value": "NavigationRailCollapsedTokens.NarrowContainerWidth",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1702,14 +1713,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "220px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ContainerWidthMinimum",
-     "status": "has-value",
+     "value": "220.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1743,14 +1754,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "360px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ContainerWidthMaximum",
-     "status": "has-value",
+     "value": "360.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1784,14 +1795,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "44px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "44.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1825,14 +1836,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1866,14 +1877,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level2",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1907,14 +1918,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1948,14 +1959,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.IconLabelSpace",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1989,14 +2000,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "LabelMedium",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2030,14 +2041,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2071,14 +2082,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2112,14 +2123,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2153,14 +2164,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.LeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2194,14 +2205,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2235,14 +2246,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BaselineButtonTokens.IconLabelSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2282,12 +2293,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2323,12 +2335,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2368,12 +2381,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2413,12 +2427,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2454,12 +2469,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2499,12 +2515,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2544,12 +2561,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2585,12 +2603,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2630,12 +2649,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2671,12 +2691,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2716,12 +2737,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2757,8 +2779,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2798,12 +2821,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2839,8 +2863,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2880,12 +2905,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2921,8 +2947,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2962,8 +2989,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3003,8 +3031,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3048,12 +3077,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3089,8 +3119,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3130,8 +3161,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3175,12 +3207,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3216,8 +3249,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3261,12 +3295,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3302,8 +3337,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3343,8 +3379,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3384,8 +3421,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3425,12 +3463,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3466,8 +3505,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3507,8 +3547,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3552,12 +3593,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3593,12 +3635,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3634,12 +3677,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3675,12 +3719,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3716,12 +3761,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3761,12 +3807,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3802,8 +3849,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3847,12 +3895,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3892,12 +3941,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3937,12 +3987,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3982,12 +4033,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4023,12 +4075,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "StateTokens.FocusStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4068,12 +4121,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4113,12 +4167,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4158,12 +4213,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4203,12 +4259,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4248,12 +4305,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4293,12 +4351,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4334,12 +4393,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "StateTokens.HoverStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4379,12 +4439,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4424,12 +4485,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4465,12 +4527,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DragHandleTokens.Width",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4509,12 +4572,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4553,12 +4617,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DragHandleTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4594,12 +4659,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4635,12 +4701,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4680,12 +4747,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4725,12 +4793,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4770,12 +4839,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4811,12 +4881,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AppBarTokens.IconSize",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4852,12 +4923,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4893,12 +4965,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DateInputModalTokens.ContainerWidth",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4937,12 +5010,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4982,12 +5056,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5027,12 +5102,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5072,12 +5148,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5117,12 +5194,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5162,12 +5240,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "AssistChipTokens.IconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5203,12 +5282,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "StateTokens.PressedStateLayerOpacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5248,12 +5328,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5293,12 +5374,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
-     "value": "DividerTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5311,29 +5393,137 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "navigation-rail/item-height/expanded",
-   "property": "Item height",
-   "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "navigation-rail/item-hit-width/modal-expanded/rest",
    "property": "Item hit width",
    "materialValue": "280px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "navigation-rail/side-padding/modal-expanded/rest",
    "property": "Modal rail item side padding",
    "materialValue": "0px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 6,
-  "mappedRows": 3,
-  "unmappedRows": 3,
-  "materialTokens": 4,
+  "rowsWithMaterialValue": 65,
+  "mappedRows": 63,
+  "unmappedRows": 2,
+  "materialTokens": 49,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 47,
+  "mappedDirect": 30,
+  "mappedByPointer": 0,
+  "unmapped": 17,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "NavigationRailBaselineItemTokens.kt",
+   "symbol": "ContainerVerticalSpace",
+   "generated": "md.comp.nav-rail.item.container.vertical.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailBaselineItemTokens.kt",
+   "symbol": "HeaderSpaceMinimum",
+   "generated": "md.comp.nav-rail.item.header.space.minimum",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailCollapsedTokens.kt",
+   "symbol": "ItemVerticalSpace",
+   "generated": "md.comp.nav-rail.collapsed.item.vertical.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveFocusedStateLayer",
+   "generated": "md.comp.nav-rail.item.active.focused.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveHoveredStateLayer",
+   "generated": "md.comp.nav-rail.item.active.hovered.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveIcon",
+   "generated": "md.comp.nav-rail.item.active.icon",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveIndicator",
+   "generated": "md.comp.nav-rail.item.active-indicator",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActiveLabelText",
+   "generated": "md.comp.nav-rail.item.active.label-text",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemActivePressedStateLayer",
+   "generated": "md.comp.nav-rail.item.active.pressed.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveFocusedStateLayer",
+   "generated": "md.comp.nav-rail.item.inactive.focused.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveHoveredStateLayer",
+   "generated": "md.comp.nav-rail.item.inactive.hovered.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveIcon",
+   "generated": "md.comp.nav-rail.item.inactive.icon",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactiveLabelText",
+   "generated": "md.comp.nav-rail.item.inactive.label-text",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailColorTokens.kt",
+   "symbol": "ItemInactivePressedStateLayer",
+   "generated": "md.comp.nav-rail.item.inactive.pressed.state-layer",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailHorizontalItemTokens.kt",
+   "symbol": "FullWidthLeadingSpace",
+   "generated": "md.comp.nav-rail.item.horizontal.full.width.leading-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailHorizontalItemTokens.kt",
+   "symbol": "FullWidthTrailingSpace",
+   "generated": "md.comp.nav-rail.item.horizontal.full.width.trailing-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "NavigationRailHorizontalItemTokens.kt",
+   "symbol": "LeadingSpace",
+   "generated": "md.comp.nav-rail.item.horizontal.leading-space",
+   "reason": "no such M3 token"
+  }
+ ]
 }

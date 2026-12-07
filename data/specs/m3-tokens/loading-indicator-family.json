@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/loading-indicator/specs",
  "activeTokens": 8,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -38,11 +46,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The indicator is painted into the canvas. Its resolved color needs a bitmap paint probe."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
+     "value": "LoadingIndicatorTokens.ActiveIndicatorColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -79,12 +88,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The active shape morphs on the canvas. The frame probe measures its painted span, independently of the wrapper size."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -193,7 +203,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -203,13 +213,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.ContainerShape",
+     "value": "LoadingIndicatorTokens.ContainerShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -250,11 +260,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The contained case paints the wrapper. Selecting it needs a contained-variant rule in the shared parser."
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
+     "value": "LoadingIndicatorTokens.ContainedContainerColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -295,12 +306,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The indicator is painted into the canvas. Its resolved color needs a bitmap paint probe."
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -340,12 +352,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The uncontained indicator has a transparent wrapper. The pinned color has no painted surface in this case."
     },
     "compose": {
-     "value": "AppBarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -358,10 +371,34 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 2,
-  "mappedRows": 2,
+  "rowsWithMaterialValue": 3,
+  "mappedRows": 3,
   "unmappedRows": 0,
-  "materialTokens": 2,
+  "materialTokens": 3,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 7,
+  "mappedDirect": 5,
+  "mappedByPointer": 0,
+  "unmapped": 2,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "LoadingIndicatorTokens.kt",
+   "symbol": "ActiveSize",
+   "generated": "md.comp.loading-indicator.active.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LoadingIndicatorTokens.kt",
+   "symbol": "ContainedActiveColor",
+   "generated": "md.comp.loading-indicator.contained.active.color",
+   "reason": "no such M3 token"
+  }
+ ]
 }

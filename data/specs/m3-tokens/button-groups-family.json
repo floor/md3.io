@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/button-groups/specs",
  "activeTokens": 55,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -32,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -66,7 +74,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLarge",
@@ -76,9 +84,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -110,7 +118,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -120,9 +128,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -154,7 +162,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -164,9 +172,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -205,9 +213,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -239,7 +247,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLarge",
@@ -249,9 +257,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -290,9 +298,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -324,7 +332,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -334,9 +342,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -368,7 +376,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -378,9 +386,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -419,14 +427,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.SelectedInnerCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -453,7 +461,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -463,14 +471,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.PressedInnerCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerExtraSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -497,7 +505,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -507,14 +515,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -548,9 +556,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -582,7 +590,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -592,9 +600,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -626,7 +634,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -636,9 +644,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -679,8 +687,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -720,8 +729,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -759,9 +769,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -802,8 +812,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -843,8 +854,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -882,9 +894,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -925,8 +937,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -966,8 +979,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1005,9 +1019,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1048,8 +1062,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1089,8 +1104,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1128,9 +1144,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1171,8 +1187,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1212,8 +1229,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1251,9 +1269,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1292,9 +1310,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1333,9 +1351,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1367,7 +1385,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1377,9 +1395,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "16px",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1418,14 +1436,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "40.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1459,14 +1477,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1493,7 +1511,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1503,14 +1521,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "20px",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ConnectedButtonGroupSmallTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1544,9 +1562,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1585,9 +1603,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1619,7 +1637,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1629,9 +1647,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "28px",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1670,9 +1688,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "96px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1711,9 +1729,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1745,7 +1763,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "48px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1755,9 +1773,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "48px",
+     "resolved": "48px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1796,9 +1814,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "136px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1837,9 +1855,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1871,7 +1889,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "68px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1881,9 +1899,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "68px",
+     "resolved": "68px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1922,9 +1940,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1963,9 +1981,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "18px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2004,14 +2022,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ButtonGroupSmallTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "40.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2086,9 +2104,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2127,9 +2145,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2168,9 +2186,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "96px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2209,9 +2227,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2250,9 +2268,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "136px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2291,9 +2309,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2311,167 +2329,423 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "button-group/button-height/connected/round/l",
-   "property": "Button height",
-   "materialValue": "96px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/round/m",
-   "property": "Button height",
-   "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/round/s",
-   "property": "Button height",
-   "materialValue": "40px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/round/xl",
-   "property": "Button height",
-   "materialValue": "136px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/round/xs",
-   "property": "Button height",
-   "materialValue": "32px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "button-group/button-height/connected/s/density-minus-3",
    "property": "Button height at density \u22123",
    "materialValue": "28px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/square/l",
-   "property": "Button height",
-   "materialValue": "96px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/square/m",
-   "property": "Button height",
-   "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/square/s",
-   "property": "Button height",
-   "materialValue": "40px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/square/xl",
-   "property": "Button height",
-   "materialValue": "136px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/connected/square/xs",
-   "property": "Button height",
-   "materialValue": "32px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/standard/l",
-   "property": "Button height",
-   "materialValue": "96px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/standard/m",
-   "property": "Button height",
-   "materialValue": "56px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/button-height/standard/s",
-   "property": "Button height",
-   "materialValue": "40px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "button-group/button-height/standard/s/density-minus-3",
    "property": "Button height at density \u22123",
    "materialValue": "28px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
-   "row": "button-group/button-height/standard/xl",
-   "property": "Button height",
-   "materialValue": "136px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "row": "button-group/icon-gap/standard/l",
+   "property": "Item icon-to-label gap",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "button-group/button-height/standard/xs",
-   "property": "Button height",
+   "row": "button-group/icon-gap/standard/m",
+   "property": "Item icon-to-label gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/s",
+   "property": "Item icon-to-label gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/xl",
+   "property": "Item icon-to-label gap",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/xs",
+   "property": "Item icon-to-label gap",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/l",
+   "property": "Item icon size",
    "materialValue": "32px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "button-group/gap/connected",
-   "property": "Button gap",
-   "materialValue": "2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "row": "button-group/icon-size/standard/m",
+   "property": "Item icon size",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/s",
+   "property": "Item icon size",
+   "materialValue": "20px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/xl",
+   "property": "Item icon size",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/xs",
+   "property": "Item icon size",
+   "materialValue": "20px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "button-group/item-size/standard/rest",
    "property": "Per-item size",
    "materialValue": "Absent",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "behaviour or configuration row, not a token measurement"
   },
   {
    "row": "button-group/item-variant/standard/rest",
    "property": "Per-item visual variant",
    "materialValue": "Absent",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "behaviour or configuration row, not a token measurement"
   },
   {
    "row": "button-group/item-width/standard/rest",
    "property": "Per-item width option",
    "materialValue": "Absent",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "behaviour or configuration row, not a token measurement"
   },
   {
-   "row": "button-group/pressed-corner/l",
-   "property": "Pressed inner corner",
-   "materialValue": "CornerMedium",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "row": "button-group/minimum-width/connected/s",
+   "property": "Minimum item width",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "button-group/pressed-corner/m",
-   "property": "Pressed inner corner",
-   "materialValue": "CornerExtraSmall",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "row": "button-group/minimum-width/connected/xs",
+   "property": "Minimum item width",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "button-group/pressed-corner/s",
-   "property": "Pressed inner corner",
-   "materialValue": "CornerExtraSmall",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
-   "row": "button-group/pressed-corner/xl",
-   "property": "Pressed inner corner",
+   "row": "button-group/outer-end/connected/square/l",
+   "property": "Trailing outer corner",
    "materialValue": "CornerLarge",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "button-group/pressed-corner/xs",
-   "property": "Pressed inner corner",
+   "row": "button-group/outer-end/connected/square/m",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/s",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/xl",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerLargeIncreased",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/xs",
+   "property": "Trailing outer corner",
    "materialValue": "CornerExtraSmall",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/l",
+   "property": "Leading outer corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/m",
+   "property": "Leading outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/s",
+   "property": "Leading outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/xl",
+   "property": "Leading outer corner",
+   "materialValue": "CornerLargeIncreased",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/xs",
+   "property": "Leading outer corner",
+   "materialValue": "CornerExtraSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/l",
+   "property": "Outlined item stroke",
+   "materialValue": "2px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/m",
+   "property": "Outlined item stroke",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/s",
+   "property": "Outlined item stroke",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/xl",
+   "property": "Outlined item stroke",
+   "materialValue": "3px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/xs",
+   "property": "Outlined item stroke",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/l",
+   "property": "Item end padding",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/m",
+   "property": "Item end padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/s",
+   "property": "Item end padding",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/xl",
+   "property": "Item end padding",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/xs",
+   "property": "Item end padding",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/l",
+   "property": "Item start padding",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/m",
+   "property": "Item start padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/s",
+   "property": "Item start padding",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/xl",
+   "property": "Item start padding",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/xs",
+   "property": "Item start padding",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/l",
+   "property": "Pressed item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/m",
+   "property": "Pressed item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/s",
+   "property": "Pressed item corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/xl",
+   "property": "Pressed item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/xs",
+   "property": "Pressed item corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/l",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/m",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/s",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/xl",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/xs",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/l",
+   "property": "Selected item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/m",
+   "property": "Selected item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/s",
+   "property": "Selected item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/xl",
+   "property": "Selected item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/xs",
+   "property": "Selected item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/l",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/m",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/s",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/xl",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/xs",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/l",
+   "property": "Square item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/m",
+   "property": "Square item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/s",
+   "property": "Square item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/xl",
+   "property": "Square item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/xs",
+   "property": "Square item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 27,
-  "mappedRows": 1,
-  "unmappedRows": 26,
-  "materialTokens": 1,
+  "rowsWithMaterialValue": 135,
+  "mappedRows": 68,
+  "unmappedRows": 67,
+  "materialTokens": 45,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 8,
+  "mappedDirect": 8,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
  }
 }

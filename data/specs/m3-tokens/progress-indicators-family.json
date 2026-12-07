@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/progress-indicators/specs",
  "activeTokens": 38,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -32,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -77,14 +85,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -122,14 +130,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -167,14 +175,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Color",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -211,14 +219,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "CornerFull",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -255,14 +263,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "CornerFull",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -299,14 +307,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "CornerFull",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Shape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -342,12 +350,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -383,12 +392,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -424,12 +434,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The stop is a painted canvas path with its own diameter reading."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -465,8 +476,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The generic gap lacks a layout. Its measured geometry differs between linear and circular indicators."
     },
     "compose": {
      "value": null,
@@ -510,8 +522,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -545,14 +557,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "10px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -586,14 +598,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -627,14 +639,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -668,14 +680,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -709,14 +721,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -750,9 +762,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -791,9 +803,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -832,9 +844,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -873,14 +885,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"linear.thick.height\""
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -914,14 +927,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"linear.thick.with-wave.height\""
     },
     "compose": {
-     "value": "4.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -957,12 +971,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -998,12 +1013,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1039,12 +1055,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The stop is a painted canvas path with its own diameter reading."
     },
     "compose": {
-     "value": "BadgeTokens.Size",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1080,8 +1097,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The track gap needs the fixture's endpoint measurement, including cap geometry."
     },
     "compose": {
      "value": null,
@@ -1121,12 +1139,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The stop inset uses the painted stop's bounds and the trailing canvas edge."
     },
     "compose": {
-     "value": "AppBarTokens.TrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1201,14 +1220,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1242,9 +1261,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1.9px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -1283,9 +1302,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "18px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -1324,9 +1343,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3.2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -1365,14 +1384,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.TrackThickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1406,14 +1425,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "40px",
+     "value": "48px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "40.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1447,14 +1466,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "40px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"circular.thick.size\""
     },
     "compose": {
-     "value": "40.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1490,12 +1510,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
     },
     "compose": {
-     "value": "DividerTokens.Thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1531,12 +1552,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
     },
     "compose": {
-     "value": "CircularProgressIndicatorTokens.TrackThickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1572,8 +1594,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The track gap needs the fixture's endpoint measurement, including cap geometry."
     },
     "compose": {
      "value": null,
@@ -1590,10 +1613,136 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 3,
-  "mappedRows": 3,
+  "rowsWithMaterialValue": 25,
+  "mappedRows": 25,
   "unmappedRows": 0,
-  "materialTokens": 7,
+  "materialTokens": 23,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 23,
+  "mappedDirect": 3,
+  "mappedByPointer": 1,
+  "unmapped": 19,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "ActiveThickness",
+   "generated": "md.comp.circular-progress-indicator.active.thickness",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "ActiveWaveAmplitude",
+   "generated": "md.comp.circular-progress-indicator.active.wave.amplitude",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "ActiveWaveWavelength",
+   "generated": "md.comp.circular-progress-indicator.active.wave.wavelength",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "TrackActiveSpace",
+   "generated": "md.comp.circular-progress-indicator.track.active.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "TrackThickness",
+   "generated": "md.comp.circular-progress-indicator.track.thickness",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "WaveSize",
+   "generated": "md.comp.circular-progress-indicator.wave.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "ActiveThickness",
+   "generated": "md.comp.linear-progress-indicator.active.thickness",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "ActiveWaveAmplitude",
+   "generated": "md.comp.linear-progress-indicator.active.wave.amplitude",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "ActiveWaveWavelength",
+   "generated": "md.comp.linear-progress-indicator.active.wave.wavelength",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "Height",
+   "generated": "md.comp.linear-progress-indicator.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "IndeterminateActiveWaveWavelength",
+   "generated": "md.comp.linear-progress-indicator.indeterminate.active.wave.wavelength",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "StopSize",
+   "generated": "md.comp.linear-progress-indicator.stop.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "StopTrailingSpace",
+   "generated": "md.comp.linear-progress-indicator.stop.trailing-space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "TrackActiveSpace",
+   "generated": "md.comp.linear-progress-indicator.track.active.space",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "TrackThickness",
+   "generated": "md.comp.linear-progress-indicator.track.thickness",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "LinearProgressIndicatorTokens.kt",
+   "symbol": "WaveHeight",
+   "generated": "md.comp.linear-progress-indicator.wave.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "ProgressIndicatorTokens.kt",
+   "symbol": "ActiveShape",
+   "generated": "md.comp.progress-indicator.active.shape",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "ProgressIndicatorTokens.kt",
+   "symbol": "StopColor",
+   "generated": "md.comp.progress-indicator.stop.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "ProgressIndicatorTokens.kt",
+   "symbol": "StopShape",
+   "generated": "md.comp.progress-indicator.stop.shape",
+   "reason": "no such M3 token"
+  }
+ ]
 }

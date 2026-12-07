@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/split-button/specs",
  "activeTokens": 263,
+ "materialRef": "b5f454dca",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -32,14 +40,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -66,7 +74,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -76,14 +84,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -110,7 +118,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -120,14 +128,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -161,14 +169,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.OuterCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -195,7 +203,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -205,14 +213,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerExtraSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -246,14 +254,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -280,7 +288,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -290,14 +298,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -324,7 +332,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -334,14 +342,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -368,7 +376,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -378,14 +386,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerExtraSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -419,14 +427,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -453,7 +461,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -463,14 +471,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -497,7 +505,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -507,14 +515,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -592,14 +600,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -626,7 +634,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -636,14 +644,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -670,7 +678,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -680,14 +688,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -802,7 +810,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -812,14 +820,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -853,14 +861,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -887,7 +895,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -897,14 +905,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -938,14 +946,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "12.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -979,14 +987,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "10px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "10.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1020,14 +1028,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "22px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "22.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1061,14 +1069,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1102,14 +1110,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1149,8 +1157,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.LabelTextSelectedColor",
@@ -1194,8 +1203,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.LabelTextUnselectedColor",
@@ -1239,8 +1249,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.LabelTextSelectedColor",
@@ -1284,8 +1295,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.LabelTextUnselectedColor",
@@ -1329,8 +1341,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
     },
     "compose": {
      "value": null,
@@ -1372,14 +1385,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1419,8 +1432,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedContainerColor",
@@ -1464,8 +1478,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedContainerColor",
@@ -1509,8 +1524,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
     },
     "compose": {
      "value": null,
@@ -1548,14 +1564,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1593,14 +1609,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1638,14 +1654,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1685,8 +1701,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedIconColor",
@@ -1730,8 +1747,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedIconColor",
@@ -1773,14 +1791,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1814,14 +1832,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1855,14 +1873,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1900,14 +1918,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1941,14 +1959,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1986,14 +2004,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2027,14 +2045,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2072,9 +2090,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2119,8 +2137,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -2164,8 +2183,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -2203,9 +2223,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2248,14 +2268,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.HoveredLabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2295,8 +2315,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedHoveredLabelTextColor",
@@ -2340,8 +2361,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedHoveredLabelTextColor",
@@ -2383,14 +2405,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2430,8 +2452,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedHoveredIconColor",
@@ -2475,8 +2498,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedHoveredIconColor",
@@ -2518,9 +2542,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2565,8 +2589,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -2610,8 +2635,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -2649,9 +2675,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2690,14 +2716,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.FocusedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2735,14 +2761,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.FocusedLabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2782,8 +2808,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedFocusedLabelTextColor",
@@ -2827,8 +2854,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedFocusedLabelTextColor",
@@ -2870,14 +2898,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2917,8 +2945,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedFocusedIconColor",
@@ -2962,8 +2991,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedFocusedIconColor",
@@ -3005,9 +3035,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3052,8 +3082,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3097,8 +3128,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -3138,8 +3170,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -3177,14 +3210,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3222,14 +3255,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3269,8 +3302,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedPressedLabelTextColor",
@@ -3314,8 +3348,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedPressedLabelTextColor",
@@ -3357,14 +3392,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3404,8 +3439,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedPressedIconColor",
@@ -3449,8 +3485,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedPressedIconColor",
@@ -3492,14 +3529,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3539,8 +3576,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3584,8 +3622,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3629,8 +3668,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
     },
     "compose": {
      "value": null,
@@ -3668,14 +3708,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3713,14 +3753,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3760,8 +3800,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3805,8 +3846,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3848,14 +3890,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3895,8 +3937,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3940,8 +3983,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3983,14 +4027,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4024,14 +4068,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4065,14 +4109,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4110,14 +4154,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4155,14 +4199,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4196,14 +4240,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4237,14 +4281,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4282,9 +4326,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4329,8 +4373,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4374,8 +4419,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4413,9 +4459,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4458,14 +4504,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4505,8 +4551,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4550,8 +4597,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4593,14 +4641,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.HoverIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4640,8 +4688,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4685,8 +4734,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4728,9 +4778,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4775,8 +4825,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4820,8 +4871,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4859,9 +4911,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4900,14 +4952,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.FocusContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4945,14 +4997,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4992,8 +5044,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5037,8 +5090,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5080,14 +5134,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.FocusIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5127,8 +5181,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5172,8 +5227,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5215,9 +5271,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5262,8 +5318,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5307,8 +5364,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5348,8 +5406,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -5387,14 +5446,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5432,14 +5491,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5479,8 +5538,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5524,8 +5584,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5567,14 +5628,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5614,8 +5675,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5659,8 +5721,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5702,14 +5765,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.OutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5749,8 +5812,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedContainerColor",
@@ -5792,14 +5856,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5839,8 +5903,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedLabelTextColor",
@@ -5884,8 +5949,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedLabelTextColor",
@@ -5927,14 +5993,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5974,8 +6040,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedIconColor",
@@ -6019,8 +6086,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedIconColor",
@@ -6062,14 +6130,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6107,9 +6175,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6154,8 +6222,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -6199,8 +6268,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -6238,9 +6308,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6283,14 +6353,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.HoveredOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6330,8 +6400,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedHoveredOutlineColor",
@@ -6373,14 +6444,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.HoveredLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6420,8 +6491,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedHoveredLabelTextColor",
@@ -6465,8 +6537,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedHoveredLabelTextColor",
@@ -6508,14 +6581,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6555,8 +6628,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedHoveredIconColor",
@@ -6600,8 +6674,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedHoveredIconColor",
@@ -6643,9 +6718,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6690,8 +6765,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -6735,8 +6811,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -6774,9 +6851,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6819,14 +6896,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.FocusedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6866,8 +6943,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedFocusedOutlineColor",
@@ -6909,14 +6987,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.FocusedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6956,8 +7034,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedFocusedLabelTextColor",
@@ -7001,8 +7080,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedFocusedLabelTextColor",
@@ -7044,14 +7124,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7091,8 +7171,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedFocusedIconColor",
@@ -7136,8 +7217,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedFocusedIconColor",
@@ -7179,9 +7261,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7226,8 +7308,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -7271,8 +7354,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -7312,8 +7396,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -7355,14 +7440,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.PressedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7402,8 +7487,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedPressedOutlineColor",
@@ -7445,14 +7531,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7492,8 +7578,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedPressedLabelTextColor",
@@ -7537,8 +7624,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedPressedLabelTextColor",
@@ -7580,14 +7668,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7627,8 +7715,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedPressedIconColor",
@@ -7672,8 +7761,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedPressedIconColor",
@@ -7711,14 +7801,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7752,14 +7842,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -7793,14 +7883,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7838,14 +7928,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7883,14 +7973,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7930,8 +8020,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedDisabledOutlineColor",
@@ -7975,8 +8066,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedDisabledContainerColor",
@@ -8018,14 +8110,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainerLow",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8065,8 +8157,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedContainerColor",
@@ -8110,8 +8203,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedContainerColor",
@@ -8149,14 +8243,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8194,14 +8288,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8239,14 +8333,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8286,8 +8380,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedIconColor",
@@ -8331,8 +8426,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedIconColor",
@@ -8374,14 +8470,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8415,14 +8511,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8456,14 +8552,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8501,14 +8597,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8542,14 +8638,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8587,14 +8683,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8628,14 +8724,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8673,9 +8769,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8720,8 +8816,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -8765,8 +8862,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -8804,9 +8902,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8849,14 +8947,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.HoveredLabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8896,8 +8994,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedHoveredLabelTextColor",
@@ -8941,8 +9040,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedHoveredLabelTextColor",
@@ -8984,14 +9084,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9031,8 +9131,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedHoveredIconColor",
@@ -9076,8 +9177,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedHoveredIconColor",
@@ -9119,9 +9221,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9166,8 +9268,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -9211,8 +9314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -9252,8 +9356,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -9291,14 +9396,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9336,14 +9441,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9383,8 +9488,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedPressedLabelTextColor",
@@ -9428,8 +9534,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedPressedLabelTextColor",
@@ -9471,14 +9578,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9518,8 +9625,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedPressedIconColor",
@@ -9563,8 +9671,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedPressedIconColor",
@@ -9606,9 +9715,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9653,8 +9762,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -9698,8 +9808,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -9737,9 +9848,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9778,14 +9889,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.FocusedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9823,14 +9934,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.FocusedLabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9870,8 +9981,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedFocusedLabelTextColor",
@@ -9915,8 +10027,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedFocusedLabelTextColor",
@@ -9958,14 +10071,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10005,8 +10118,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedFocusedIconColor",
@@ -10050,8 +10164,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedFocusedIconColor",
@@ -10130,14 +10245,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10174,9 +10289,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10215,14 +10330,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "64.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10256,14 +10371,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "64.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10297,14 +10412,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "50.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10338,14 +10453,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "43px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "43.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10379,14 +10494,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "43px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "43.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10423,9 +10538,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10464,14 +10579,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10546,14 +10661,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10587,14 +10702,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10628,14 +10743,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "38px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "38.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10669,14 +10784,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "29px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "29.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10710,14 +10825,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "29px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "29.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10792,9 +10907,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10836,9 +10951,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10877,14 +10992,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10918,14 +11033,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11000,14 +11115,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "15.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11041,14 +11156,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "15.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11123,14 +11238,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11167,9 +11282,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11208,14 +11323,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11249,14 +11364,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "12.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11290,14 +11405,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "22px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "22.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11331,14 +11446,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11372,14 +11487,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11454,14 +11569,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11498,9 +11613,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11518,101 +11633,137 @@
  ],
  "measuredUnmappedRows": [
   {
-   "row": "split-button/gap/size-m",
-   "property": "Button gap",
-   "materialValue": "2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
-  },
-  {
    "row": "split-button/height/filled-m/density-minus-1",
    "property": "Button height at negative density",
    "materialValue": "52px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "split-button/height/filled-m/density-minus-2",
    "property": "Button height at negative density",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "split-button/height/filled-m/density-minus-3",
    "property": "Button height at negative density",
    "materialValue": "44px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "density scaling; the active M3 set carries no density token"
   },
   {
    "row": "split-button/hit-target-height/filled-s-leading",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/hit-target-height/filled-s-trailing",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/hit-target-height/filled-xs-leading",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/hit-target-height/filled-xs-trailing",
    "property": "Centred pointer target height",
    "materialValue": "48px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-l/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-3px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-m/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-2px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-s/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-1px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-xl/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-6px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/menu-icon-offset/filled-xs/rest",
    "property": "Closed chevron inline offset",
    "materialValue": "-1px",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/pressed-opacity/size-m",
    "property": "Press ripple opacity",
    "materialValue": "0.1",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "split-button/state-layer/filled-trailing/selected",
    "property": "Selected trailing state layer opacity",
    "materialValue": "0.1",
-   "reason": "measured row with no M3 token counterpart (behaviour or non-token measurement)"
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 24,
-  "mappedRows": 9,
-  "unmappedRows": 15,
-  "materialTokens": 9,
+  "rowsWithMaterialValue": 170,
+  "mappedRows": 156,
+  "unmappedRows": 14,
+  "materialTokens": 156,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
- }
+ },
+ "compose": {
+  "composeTokensTotal": 61,
+  "mappedDirect": 56,
+  "mappedByPointer": 0,
+  "unmapped": 5,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SplitButtonXSmallTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.xsmall.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonSmallTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.small.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonMediumTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.medium.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonLargeTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.large.trailing-icon.size",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SplitButtonXLargeTokens.kt",
+   "symbol": "TrailingIconSize",
+   "generated": "md.comp.split-button.xlarge.trailing-icon.size",
+   "reason": "no such M3 token"
+  }
+ ]
 }
