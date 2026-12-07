@@ -33,7 +33,7 @@ be synced directly; the server and row index continue to consume schema 1 for bo
 
 `m3-tokens/` contains the conformance exports of M3's token tables (schema 3), including the combined button-family file.
 Conformance regenerated these 40 JSON exports on 2026-12-07 against material `next` at
-`d3422089c95806c9ba8205877fda73f7d4fdfd4d`. The `measured.material` field records the measured
+`b504111c8c7779e54ee8b6fe3fe3a6a7445582c6`. The `measured.material` field records the measured
 `version` and `date` that the material Specs card displays. The M3 tables were read on 2026-12-06 from
 the design-system database that m3.material.io's "Tokens & specs" pages publish. Each token
 carries its set, state group, kind, M3 value (a role for colours), and material's, Compose Material 3's and Flutter's

@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "version": "b504111c8c7779e54ee8b6fe3fe3a6a7445582c6",
    "date": "2026-12-07"
   }
  },
@@ -1407,9 +1407,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -1747,9 +1747,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -6271,9 +6271,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -6750,9 +6750,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -6963,9 +6963,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7765,9 +7765,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -8408,9 +8408,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8453,9 +8453,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8958,10 +8958,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 120,
-  "mappedRows": 113,
+  "rowsWithMaterialValue": 148,
+  "mappedRows": 141,
   "unmappedRows": 7,
-  "materialTokens": 109,
+  "materialTokens": 117,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "version": "b504111c8c7779e54ee8b6fe3fe3a6a7445582c6",
    "date": "2026-12-07"
   }
  },
@@ -3001,9 +3001,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4371,10 +4371,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 13,
-  "mappedRows": 3,
+  "rowsWithMaterialValue": 14,
+  "mappedRows": 4,
   "unmappedRows": 10,
-  "materialTokens": 3,
+  "materialTokens": 4,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

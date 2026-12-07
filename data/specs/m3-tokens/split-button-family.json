@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "version": "b504111c8c7779e54ee8b6fe3fe3a6a7445582c6",
    "date": "2026-12-07"
   }
  },
@@ -33,21 +33,21 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -74,7 +74,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -84,14 +84,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -118,7 +118,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerValueSmall",
@@ -128,14 +128,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -162,21 +162,21 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.OuterCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -203,7 +203,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -213,14 +213,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerExtraSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -247,21 +247,21 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -288,7 +288,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -298,14 +298,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -332,7 +332,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -342,14 +342,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -376,7 +376,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerValueExtraSmall",
@@ -386,14 +386,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.InnerCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerExtraSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -420,21 +420,21 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -461,7 +461,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -471,14 +471,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -505,7 +505,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerValueMedium",
@@ -515,14 +515,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -593,21 +593,21 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": null,
+   "resolvedValue": "48px",
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "48px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -634,7 +634,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -644,14 +644,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -678,7 +678,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -688,14 +688,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -810,7 +810,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -820,14 +820,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.InnerHoveredCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -854,21 +854,21 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": null,
+   "resolvedValue": "68px",
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "68px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingInnerSelectedCornerCornerSizePercent",
-     "status": "has-value",
+     "value": "50.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -895,7 +895,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerValueLargeIncreased",
@@ -905,14 +905,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.InnerPressedCornerCornerSize",
-     "status": "has-value",
+     "value": "CornerLargeIncreased",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -946,14 +946,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "12.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -987,14 +987,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "10px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "10.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1028,14 +1028,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "22px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "22.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1069,14 +1069,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1110,14 +1110,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1380,14 +1380,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1556,14 +1556,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1601,14 +1601,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1646,14 +1646,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1781,14 +1781,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1822,14 +1822,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1863,14 +1863,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1908,14 +1908,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1949,14 +1949,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1994,14 +1994,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2035,14 +2035,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2080,9 +2080,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2211,9 +2211,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2256,14 +2256,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.HoveredLabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2391,14 +2391,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2526,9 +2526,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2657,9 +2657,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2698,14 +2698,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.FocusedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2743,14 +2743,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.FocusedLabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2878,14 +2878,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3013,9 +3013,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3185,14 +3185,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3230,14 +3230,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3365,14 +3365,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3500,14 +3500,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3676,14 +3676,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3721,14 +3721,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3856,14 +3856,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3991,14 +3991,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4032,14 +4032,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4073,14 +4073,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4118,14 +4118,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4163,14 +4163,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4204,14 +4204,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4245,14 +4245,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4290,9 +4290,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4421,9 +4421,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4466,14 +4466,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4601,14 +4601,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.HoverIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4736,9 +4736,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4867,9 +4867,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4908,14 +4908,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.FocusContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4953,14 +4953,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5088,14 +5088,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.FocusIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5223,9 +5223,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5395,14 +5395,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5440,14 +5440,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5575,14 +5575,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilledTonalButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5710,14 +5710,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.OutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5800,14 +5800,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5935,14 +5935,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6070,14 +6070,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6115,9 +6115,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6246,9 +6246,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6291,14 +6291,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.HoveredOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6381,14 +6381,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.HoveredLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6516,14 +6516,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6651,9 +6651,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6782,9 +6782,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6827,14 +6827,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.FocusedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6917,14 +6917,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.FocusedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7052,14 +7052,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7187,9 +7187,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7363,14 +7363,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.PressedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7453,14 +7453,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7588,14 +7588,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7719,14 +7719,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7760,14 +7760,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -7801,14 +7801,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7846,14 +7846,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7891,14 +7891,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "OutlinedButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8026,14 +8026,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainerLow",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8157,14 +8157,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8202,14 +8202,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8247,14 +8247,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.IconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8382,14 +8382,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8423,14 +8423,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8464,14 +8464,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8509,14 +8509,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8550,14 +8550,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8595,14 +8595,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8636,14 +8636,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.DisabledIconOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8681,9 +8681,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8812,9 +8812,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8857,14 +8857,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.HoveredLabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8992,14 +8992,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9127,9 +9127,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9299,14 +9299,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9344,14 +9344,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9479,14 +9479,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9614,9 +9614,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9745,9 +9745,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9786,14 +9786,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.FocusedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9831,14 +9831,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.FocusedLabelTextColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9966,14 +9966,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ElevatedButtonTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10138,14 +10138,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10223,14 +10223,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "64.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10264,14 +10264,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "64.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10305,14 +10305,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "50.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10346,14 +10346,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "43px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "43.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10387,14 +10387,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "43px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXLargeTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "43.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10472,14 +10472,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10554,14 +10554,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10595,14 +10595,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10636,14 +10636,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "38px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "38.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10677,14 +10677,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "29px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "29.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10718,14 +10718,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "29px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonLargeTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "29.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10885,14 +10885,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10926,14 +10926,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11008,14 +11008,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "15.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11049,14 +11049,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "15px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonMediumTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "15.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11131,14 +11131,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11216,14 +11216,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.LeadingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11257,14 +11257,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.LeadingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "12.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11298,14 +11298,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "22px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingIconSize",
-     "status": "has-value",
+     "value": "22.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11339,14 +11339,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingButtonLeadingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11380,14 +11380,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "13px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonSmallTokens.TrailingButtonTrailingSpace",
-     "status": "has-value",
+     "value": "13.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11462,14 +11462,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SplitButtonXSmallTokens.BetweenSpace",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11611,10 +11611,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 24,
-  "mappedRows": 10,
+  "rowsWithMaterialValue": 165,
+  "mappedRows": 151,
   "unmappedRows": 14,
-  "materialTokens": 10,
+  "materialTokens": 151,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
