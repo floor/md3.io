@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/checkbox/specs",
  "activeTokens": 81,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -36,14 +44,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedErrorFocusOutlineColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -77,9 +85,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -118,9 +126,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -163,14 +171,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -331,14 +339,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedErrorOutlineColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -376,14 +384,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorContainerColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -417,14 +425,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedOutlineWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -458,14 +466,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -503,14 +511,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -544,9 +552,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "18px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -876,9 +884,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1273,14 +1281,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnError",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorPressedIconColor",
-     "status": "has-value",
+     "value": "OnError",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1318,14 +1326,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorPressedContainerColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1363,14 +1371,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedErrorPressedOutlineColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1404,9 +1412,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1449,9 +1457,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1490,14 +1498,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedPressedOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1535,14 +1543,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedPressedContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1576,9 +1584,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1621,9 +1629,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1662,14 +1670,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedPressedOutlineWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1707,14 +1715,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedPressedOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1748,9 +1756,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1793,9 +1801,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1838,14 +1846,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnError",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorFocusIconColor",
-     "status": "has-value",
+     "value": "OnError",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1883,14 +1891,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorFocusContainerColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1928,9 +1936,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1969,14 +1977,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedFocusOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2014,14 +2022,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedFocusContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2055,14 +2063,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedFocusOutlineWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2100,14 +2108,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedFocusOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2145,14 +2153,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnError",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorHoverIconColor",
-     "status": "has-value",
+     "value": "OnError",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2190,14 +2198,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorHoverContainerColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2235,14 +2243,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedErrorHoverOutlineColor",
-     "status": "has-value",
+     "value": "Error",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2276,9 +2284,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2321,9 +2329,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2362,14 +2370,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedHoverOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2407,14 +2415,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedHoverContainerColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2448,14 +2456,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedHoverOutlineWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2493,14 +2501,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedHoverOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2538,14 +2546,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedDisabledIconColor",
-     "status": "has-value",
+     "value": "Surface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2579,14 +2587,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedDisabledContainerOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2620,14 +2628,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedDisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2665,14 +2673,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedDisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2706,14 +2714,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedDisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2747,14 +2755,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedDisabledOutlineWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2792,14 +2800,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.UnselectedDisabledOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2826,7 +2834,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "50%",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2836,14 +2844,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "50%",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.StateLayerShape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2881,14 +2889,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnError",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedErrorIconColor",
-     "status": "has-value",
+     "value": "OnError",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2926,14 +2934,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3008,9 +3016,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3053,9 +3061,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3098,14 +3106,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedFocusIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3139,9 +3147,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3184,9 +3192,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3225,9 +3233,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3270,9 +3278,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3315,14 +3323,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedHoverIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3356,9 +3364,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3401,9 +3409,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3487,14 +3495,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "CheckboxTokens.SelectedPressedIconColor",
-     "status": "has-value",
+     "value": "OnPrimary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3532,10 +3540,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 10,
-  "mappedRows": 6,
+  "rowsWithMaterialValue": 70,
+  "mappedRows": 66,
   "unmappedRows": 4,
-  "materialTokens": 6,
+  "materialTokens": 67,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

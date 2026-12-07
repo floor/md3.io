@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/sliders/specs",
  "activeTokens": 127,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -2174,14 +2182,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.ActiveContainerOpacity",
-     "status": "has-value",
+     "value": "1.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2215,14 +2223,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.InactiveContainerOpacity",
-     "status": "has-value",
+     "value": "1.0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2612,14 +2620,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.PressedInactiveTrackColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2657,14 +2665,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.PressedActiveTrackColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2702,14 +2710,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.FocusInactiveTrackColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2747,14 +2755,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.FocusActiveTrackColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2970,14 +2978,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.HoverHandleColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3011,14 +3019,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledHandleOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3052,14 +3060,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledInactiveTrackOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3093,14 +3101,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledActiveTrackOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4350,14 +4358,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.FocusHandleWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4432,14 +4440,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.PressedHandleWidth",
-     "status": "has-value",
+     "value": "2.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4473,14 +4481,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.HoverHandleWidth",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4600,14 +4608,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.InactiveTrackColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4983,14 +4991,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.HandleColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5017,7 +5025,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -5027,14 +5035,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.HandleShape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5236,14 +5244,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledInactiveTrackColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5281,14 +5289,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledActiveTrackColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5326,14 +5334,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.PressedHandleColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5371,14 +5379,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SliderTokens.DisabledHandleColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5391,15 +5399,177 @@
  ],
  "measuredUnmappedRows": [
   {
+   "row": "slider/active-track-height/l",
+   "property": "Active track height \u00b7 md.comp.slider.large.active.track.height",
+   "materialValue": "56px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/active-track-height/m",
+   "property": "Active track height \u00b7 md.comp.slider.medium.active.track.height",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/active-track-height/s",
+   "property": "Active track height \u00b7 md.comp.slider.small.active.track.height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/active-track-height/xl",
+   "property": "Active track height \u00b7 md.comp.slider.xlarge.active.track.height",
+   "materialValue": "96px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/focus-handle-colour/xs",
+   "property": "Focus handle colour \u00b7 md.comp.slider.focus.handle.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
    "row": "slider/focus/xs",
    "property": "Handle focus indicator",
    "materialValue": "3px solid Secondary at 2px",
    "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
-   "row": "slider/track-outer-radius/xs",
-   "property": "Inactive track outer corner radius",
+   "row": "slider/handle-height/l",
+   "property": "Handle height \u00b7 md.comp.slider.large.active.handle.height",
+   "materialValue": "68px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-height/m",
+   "property": "Handle height \u00b7 md.comp.slider.medium.active.handle.height",
+   "materialValue": "52px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-height/s",
+   "property": "Handle height \u00b7 md.comp.slider.small.active.handle.height",
+   "materialValue": "44px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-height/xl",
+   "property": "Handle height \u00b7 md.comp.slider.xlarge.active.handle.height",
+   "materialValue": "108px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/l",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/m",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/s",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/handle-width/xl",
+   "property": "Handle width \u00b7 md.comp.slider.handle.width",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/icon-size/l",
+   "property": "Inset icon size \u00b7 md.comp.slider.large.icon.size",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/icon-size/m",
+   "property": "Inset icon size \u00b7 md.comp.slider.medium.icon.size",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/icon-size/xl",
+   "property": "Inset icon size \u00b7 md.comp.slider.xlarge.icon.size",
+   "materialValue": "32px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/l",
+   "property": "Inactive track height \u00b7 md.comp.slider.large.inactive.track.height",
+   "materialValue": "56px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/m",
+   "property": "Inactive track height \u00b7 md.comp.slider.medium.inactive.track.height",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/s",
+   "property": "Inactive track height \u00b7 md.comp.slider.small.inactive.track.height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/inactive-track-height/xl",
+   "property": "Inactive track height \u00b7 md.comp.slider.xlarge.inactive.track.height",
+   "materialValue": "96px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/stop-colour/xs",
+   "property": "Stop indicator colour \u00b7 md.comp.slider.stop-indicator.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/stop-size/xs",
+   "property": "Stop indicator size \u00b7 md.comp.slider.stop-indicator.size",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/l",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.large.inactive.track.shape.trailing",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/m",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.medium.inactive.track.shape.trailing",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/s",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.small.inactive.track.shape.trailing",
    "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/xl",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.xlarge.inactive.track.shape.trailing",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/track-outer-radius/xs",
+   "property": "Inactive track outer corner radius \u00b7 md.comp.slider.xsmall.inactive.track.shape.trailing",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/value-colour/xs",
+   "property": "Value indicator colour \u00b7 md.comp.slider.value-indicator.container.color",
+   "materialValue": "InverseSurface",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -5407,13 +5577,19 @@
    "property": "Value indicator transform exit duration",
    "materialValue": "200ms",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "slider/value-label-colour/xs",
+   "property": "Value indicator label colour \u00b7 md.comp.slider.value-indicator.label.label-text.color",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 9,
-  "mappedRows": 6,
-  "unmappedRows": 3,
-  "materialTokens": 6,
+  "rowsWithMaterialValue": 57,
+  "mappedRows": 26,
+  "unmappedRows": 31,
+  "materialTokens": 26,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
