@@ -2,7 +2,7 @@
 <%~ include('component-list', it) %>
 <div class="page-wrap component-tab-page" id="component-content" tabindex="-1" data-component="<%= it.slug %>"><%~ it.componentHeader %>
 <%/* The same layout as the Overview: the sections, then On this page at the right. */%>
-<div class="component-overview"><div class="component-overview__main">
+<div class="component-overview<%= it.onThisPage ? ' component-overview--toc' : '' %>"><div class="component-overview__main">
   <article class="md">
     <%~ it.frameworksRow %>
     <%~ it.html %>

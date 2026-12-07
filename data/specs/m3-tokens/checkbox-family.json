@@ -1,0 +1,3559 @@
+{
+ "schema": 3,
+ "family": "checkbox",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/checkbox/specs",
+ "activeTokens": 81,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.checkbox.unselected.error.focus.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.focus.indicator.outline.offset",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.outer-offset",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.focus.indicator.thickness",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "3px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.thickness",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.focus.indicator.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Secondary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.container.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "18dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "18px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.container.height",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "18dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "18px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.container.shape",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": "2px",
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": "2px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.error.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurfaceVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurfaceVariant",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.container.size",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "18dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "18px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CheckboxTokens.ContainerSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 18.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.error.pressed.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 3
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.pressed.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 3
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.focus.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 2
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.error.focus.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 2
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.hover.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 1
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.error.hover.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 1
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.error.focus.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.pressed.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.focus.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.hover.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.disabled.unselected.icon.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.disabled.unselected.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.disabled.selected.icon.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "selected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.disabled.selected.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.pressed.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-error",
+    "light": "#FFFFFF",
+    "dark": "#601410"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnError",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnError",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onError",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.pressed.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.error.pressed.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.error.pressed.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.error.pressed.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.pressed.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 3
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.pressed.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.pressed.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.pressed.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.pressed.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.pressed.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.pressed.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.pressed.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.focus.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-error",
+    "light": "#FFFFFF",
+    "dark": "#601410"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnError",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnError",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onError",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.focus.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.error.focus.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.focus.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 2
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.focus.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.focus.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.focus.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.hover.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-error",
+    "light": "#FFFFFF",
+    "dark": "#601410"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnError",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnError",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onError",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.hover.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.error.hover.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.error.hover.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.error.hover.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "error",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.hover.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 1
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.hover.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.hover.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.hover.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.disabled.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Surface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Surface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "surface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.disabled.container.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "selected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 4
+   },
+   "value": "{'unit': 'DIPS'}",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.disabled.container.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "selected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.38",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.38",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.38,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.disabled.container.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.disabled.container.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.38",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "0.38",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 0.38,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.disabled.outline.width",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "unselected",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 4
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 2.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.disabled.outline.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "disabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.state-layer.shape",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "50%",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerFull",
+     "resolved": "50%",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerFull",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.full",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.error.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-error",
+    "light": "#FFFFFF",
+    "dark": "#601410"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnError",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnError",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onError",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnPrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.icon.size",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "18dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "18px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "18.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 18.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.focus.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.focus.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.focus.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnPrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.focus.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.focus.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.hover.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.unselected.hover.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.hover.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnPrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.hover.state-layer.opacity",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.hover.state-layer.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.state-layer.size",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "40px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "40.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 40.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.checkbox.selected.pressed.icon.color",
+   "component": "checkbox",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "checkbox"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/checkbox/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnPrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "checkbox/density/minus-one",
+   "property": "Box height",
+   "materialValue": "18px",
+   "reason": "density scaling; the active M3 set carries no density token"
+  },
+  {
+   "row": "checkbox/focus-ring/default/focus",
+   "property": "Focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "checkbox/hit-target-height/default",
+   "property": "Centred pointer target height",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "checkbox/hit-target-width/default",
+   "property": "Centred pointer target width",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 70,
+  "mappedRows": 66,
+  "unmappedRows": 4,
+  "materialTokens": 67,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 45,
+  "mappedDirect": 45,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ }
+}

@@ -32,9 +32,39 @@
   },
   "groups": [
     {
+      "key": "variant",
+      "title": "Variants",
+      "text": "Two variants, as M3 has them. A basic dialog asks for a decision over the screen, which it dims. A full-screen dialog fills the screen for a task with fields to fill in: its close icon leaves it, and Save keeps it. It is for compact windows only, under 600dp wide; a wider window takes a basic dialog.",
+      "layout": "stage",
+      "row": true,
+      "tools": {
+        "open": "alarm"
+      },
+      "values": [
+        {
+          "label": "basic",
+          "name": "Basic dialog",
+          "content": {
+            "template": "alarm-screen",
+            "option": {
+              "size": "small",
+              "divider": true
+            }
+          }
+        },
+        {
+          "label": "full-screen",
+          "name": "Full-screen dialog",
+          "content": {
+            "template": "new-alarm-screen"
+          }
+        }
+      ]
+    },
+    {
       "key": "size",
       "title": "Size",
-      "text": "Its width: small, medium or large (it can also fill the width or the whole screen).",
+      "text": "Its width: small, or medium up to 560dp, the most M3 gives a basic dialog. Full width spans the window, less its margins; for more room still, the dialog fills the screen. Large is deprecated: it is as wide as medium.",
       "layout": "stage",
       "tools": {
         "open": "alarm"
@@ -63,11 +93,11 @@
           }
         },
         {
-          "label": "large",
+          "label": "full width",
           "content": {
             "template": "alarm-dialog",
             "option": {
-              "size": "large",
+              "size": "fullwidth",
               "divider": true
             },
             "sized": true

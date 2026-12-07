@@ -5,6 +5,7 @@ import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookm
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
+import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
 import { Marked, type Tokens } from 'marked';
 import hljs from 'highlight.js';
@@ -12,7 +13,7 @@ import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon } from '../shared/addons';
 import { components } from '../shared/components';
-import { isHiddenPath } from '../shared/visibility';
+import { isHiddenComponent, isHiddenPath, scaffoldPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
 
 export const root = resolve(import.meta.dir, '../..');
@@ -24,6 +25,8 @@ const groups: Record<string, string[]> = {
   'Navigation': ['navigation-rail', 'navigation-bar', 'navigation-drawer', 'tabs', 'menu', 'app-bar', 'toolbar', 'navigation'],
   'Containment': ['card', 'list', 'carousel', 'divider', 'dialog', 'bottom-sheet', 'side-sheet'],
   'Communication': ['badge', 'progress', 'loading-indicator', 'snackbar', 'tooltip'],
+  // M3 puts the scaffold in Foundations, Layout (m3.material.io/foundations/layout/scaffold/overview, read 2026-12-06).
+  'Layout': ['scaffold'],
 };
 /** The guide source, saved framework id, and public path segment. */
 export const frameworkGuides = [
@@ -50,8 +53,10 @@ const DEVELOP = [
   { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
   { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
-  { name: 'Layout', id: 'layout', slugs: ['scaffold'] },
+  // Until its component page is published (src/shared/visibility.ts), the scaffold stays the Develop guide it was.
+  ...(scaffoldPublic ? [] : [{ name: 'Layout', id: 'layout', slugs: ['scaffold'] }] as const),
   'bundle-size',
+  'performance',
   'upgrading',
 ] as const;
 const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
@@ -78,6 +83,8 @@ const renamedDocs = new Map([
   ['getting-started', 'installation'], ['components', 'architecture'], ['textfield', 'text-field'],
   ['top-app-bar', 'app-bar'], ['drawer', 'navigation-drawer'], ['bottom-app-bar', 'toolbar'],
 ]);
+/** Guides that became components: the scaffold was a Develop guide until 2026-12-06 (/develop/scaffold/). */
+export const formerGuides = new Set(scaffoldPublic ? ['scaffold'] : []);
 /** Where an address under /docs/ moved to, in one step; null when it never was a page. */
 export function movedDoc(path: string, framework: string | null = null): string | null {
   if (/^\/docs\/?$/.test(path)) return '/develop/';
@@ -87,7 +94,7 @@ export function movedDoc(path: string, framework: string | null = null): string 
   const guide = section === 'frameworks' ? frameworkGuides.find(item => item.route === name)
     : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
   const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);
-  const known = section === 'addons' ? isAddon(slug) : isGuide(slug) || section === 'components' && (slug === 'form' || slug === 'colorpicker' || Object.hasOwn(components, slug));
+  const known = section === 'addons' ? isAddon(slug) : isGuide(slug) || formerGuides.has(slug) || section === 'components' && (slug === 'form' || slug === 'colorpicker' || Object.hasOwn(components, slug));
   if (!known) return null;
   return ending === '.md' && !addonDocuments.has(slug) ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
 }
@@ -129,7 +136,7 @@ export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
  * (base.eta), and site.ts remembers it; npm without it. `material` follows the reader's
  * release the same way (:root[data-release], the home page's chips).
  */
-export function renderInstall(packages: string): string {
+export function renderInstall(packages: string, release: typeof RELEASES[number]['id'] = defaultRelease()): string {
   const names = packages.split(/\s+/).filter(Boolean);
   // Material's connected button group, its buttons one width (the owner, 2026-12-03). One group per
   // package manager, each with its own selected: the CSS shows the reader's before paint, as it shows
@@ -139,7 +146,7 @@ export function renderInstall(packages: string): string {
   const commands = (text: string) => PACKAGE_MANAGERS.map(({ id, command }) =>
     `<pre class="doc-install__command" data-package-manager="${id}" tabindex="0" role="group" aria-label="Bash code"><code class="hljs language-bash">${hljs.highlight(`${command} ${text}`, { language: 'bash' }).value}</code></pre>`).join('');
   const body = names.includes('material')
-    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === defaultRelease() ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
+    ? RELEASES.map(({ id, specifier }) => `<div class="doc-install__release${id === release ? ' doc-install__release--default' : ''}" data-release="${id}">${commands(names.map(name => name === 'material' ? specifier : name).join(' '))}</div>`).join('')
     : commands(names.join(' '));
   return `<div class="doc-install"><div class="doc-install__bar"><div class="doc-install__switches">${options}</div>` +
     `<button type="button" class="doc-install__copy">Copy</button></div>${body}</div>\n`;
@@ -190,7 +197,7 @@ export const guideGroups = [
 ];
 export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
-export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug)).map(entry) }));
+export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug) && !isHiddenComponent(slug)).map(entry) })).filter(group => group.items.length);
 /** Docs' own groups after the guides: none, an add-on's documentation is its own tabs (the owner, 2026-11-29). */
 export const docGroups: (typeof addonDocGroup)[] = [];
 /** Code, highlighted as the docs highlight it (highlight.js, the site's syntax.css colours). */
@@ -231,8 +238,10 @@ const withLibraryFacts = (source: string): string => source.includes('{{material
   })
   : source;
 /** A document's markdown, without its front matter, with the library's facts filled in. */
-export const documentSource = (slug: string): string =>
-  withAccessibility(slug, withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')));
+export const documentSource = (slug: string): string => {
+  const source = withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''));
+  return withAccessibility(slug, slug === 'performance' ? withHeapBudgets(source, libraryVersion()) : source);
+};
 /** One document's heading ids, in order: a slug of the title, numbered when it repeats. */
 export function headingIds(): (text: string) => { title: string; id: string } {
   const ids = new Map<string, number>();

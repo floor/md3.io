@@ -41,6 +41,11 @@
 .playground__set > .property-value figcaption { grid-row: auto; justify-self: center; }
 /* Two to a row, from the width of a tablet. */
 @media (min-width: 600px) { .playground__set--pairs { display: grid; grid-template-columns: repeat(2, auto); justify-items: center; } }
+/* Four to a row, a line across two: each circle has its wavy one beside it, under its line. On a
+   phone, two to a row: a line on its own, a circle beside its wavy one. */
+.playground__set--quads { display: grid; grid-template-columns: repeat(2, auto); justify-items: center; }
+.playground__set--quads > .property-value:not(:has(m-progress[variant="circular"])) { grid-column: span 2; }
+@media (min-width: 600px) { .playground__set--quads { grid-template-columns: repeat(4, auto); } }
 .playground__set--stack { flex-direction: column; flex-wrap: nowrap; gap: 20px; width: max-content; min-width: 100%; }
 .playground__set--stack > .property-value { grid-template-columns: 6em auto 6em; align-items: center; gap: 16px; }
 @media (max-width: 839px) { .playground__set--stack { align-items: flex-start; width: 100%; min-width: 0; } .playground__set--stack > .property-value { grid-template-columns: auto minmax(0, auto); max-width: 100%; } .playground__set--stack > .property-value > * { max-width: 100%; } }

@@ -28,3 +28,18 @@ rows with each reference and are not token-coverage percentages.
 
 The 3.16.10 files are unchanged. Legacy releases that publish `conformance/matrix.json` and `coverage.json` can still
 be synced directly; the server and row index continue to consume schema 1 for both layouts.
+
+## M3 token exports (`m3-tokens/`)
+
+`m3-tokens/` contains the conformance exports of M3's token tables (schema 3), including the combined button-family file.
+Conformance regenerated these 40 JSON exports on 2026-12-07 against material `next` at
+`d3422089c95806c9ba8205877fda73f7d4fdfd4d`. The `measured.material` field records the measured
+`version` and `date` that the material Specs card displays. The M3 tables were read on 2026-12-06 from
+the design-system database that m3.material.io's "Tokens & specs" pages publish. Each token
+carries its set, state group, kind, M3 value (a role for colours), and material's, Compose Material 3's and Flutter's
+values with a status (match, differs, no-value, not-applicable) and a method (measured, declared).
+`measuredUnmappedRows` lists material's measurements that have no M3 token.
+
+They feed each component's token table, on md3.io's next branch (next.md3.io) until it is released. A component with
+no export keeps the matrix rows above. On the dev server, a `.specs-tokens` file at the root may name another folder of
+exports. `src/server/specs-tokens.ts` reads them; a token in two files counts once.

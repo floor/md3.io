@@ -1,0 +1,149 @@
+{
+  "component": "scaffold",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "layout": "stage",
+    "name": "mail app on a tablet",
+    "content": {
+      "template": "scaffold-screen",
+      "device": "tablet",
+      "layout": "list-detail",
+      "leading": true,
+      "small": true
+    }
+  },
+  "glance": {
+    "label": "glance",
+    "background": "none",
+    "layout": "stage",
+    "name": "mail app on a phone",
+    "content": {
+      "template": "scaffold-screen",
+      "device": "phone",
+      "layout": "list-detail",
+      "top": true,
+      "bottom": true,
+      "near": true
+    }
+  },
+  "groups": [
+    {
+      "key": "layout",
+      "title": "Layouts",
+      "text": "M3's three canonical layouts. List-detail shows a list beside the chosen item's details. Supporting pane keeps the main content large, with related content beside it. Feed arranges cards in a grid that adds columns as the width grows.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "list-detail",
+          "name": "List-detail",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "tablet",
+            "layout": "list-detail"
+          }
+        },
+        {
+          "label": "supporting-pane",
+          "name": "Supporting pane",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "tablet",
+            "layout": "supporting-pane"
+          }
+        },
+        {
+          "label": "feed",
+          "name": "Feed",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "tablet",
+            "layout": "feed"
+          }
+        }
+      ],
+      "set": true,
+      "stack": true
+    },
+    {
+      "key": "breakpoint",
+      "title": "Breakpoints",
+      "text": "The scaffold reads its own width, not the window's. Compact, under 600dp, shows one pane: the one selected. Medium, from 600dp, still shows one, as M3 recommends. Expanded, from 840dp, shows two side by side.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "compact",
+          "name": "Compact",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "phone",
+            "layout": "list-detail"
+          }
+        },
+        {
+          "label": "medium",
+          "name": "Medium",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "foldable",
+            "layout": "list-detail"
+          }
+        },
+        {
+          "label": "expanded",
+          "name": "Expanded",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "tablet",
+            "layout": "list-detail"
+          }
+        }
+      ],
+      "set": true,
+      "stack": true
+    },
+    {
+      "key": "region",
+      "title": "Regions",
+      "text": "Bars frame the screen: an app bar at the top, a navigation bar at the bottom, beside the status bar's safety region. Rails fill the sides from 600dp: a navigation rail takes the bar's place, and on a large window it expands, its labels beside the icons. Panes hold the content.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "bars",
+          "name": "Bars",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "phone",
+            "layout": "feed",
+            "top": true,
+            "bottom": true
+          }
+        },
+        {
+          "label": "rail",
+          "name": "Rail",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "tablet",
+            "layout": "feed",
+            "leading": true
+          }
+        },
+        {
+          "label": "expanded",
+          "name": "Expanded rail",
+          "content": {
+            "template": "scaffold-screen",
+            "device": "tablet",
+            "layout": "feed",
+            "top": true,
+            "leading": true,
+            "expanded": true
+          }
+        }
+      ],
+      "set": true,
+      "stack": true
+    }
+  ]
+}

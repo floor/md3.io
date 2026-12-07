@@ -1,0 +1,7075 @@
+{
+ "schema": 3,
+ "family": "floating-action-button",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/floating-action-button/specs",
+ "activeTokens": 164,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.fab.secondary.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focused.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focused.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focused.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focused.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hovered.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hovered.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hovered.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hovered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": null,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hovered.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "shadow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hovered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": null,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hovered.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hovered.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hovered.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focused.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focused.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focused.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focused.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.tertiary",
+    "light": "#7D5260",
+    "dark": "#EFB8C8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hovered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": null,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hovered.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hovered.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focused.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focused.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focused.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focused.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.large.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "96dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "96px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "96.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 96.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.large.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "96dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "96px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "96.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 96.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.large.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.extra-large",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerExtraLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabLargeTokens.ContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.extra-large",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.large.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "36dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "36px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabLargeTokens.IconSize",
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 36.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.medium.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "80dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "80px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "80.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.medium.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "80dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "80px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "80.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.medium.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large-increased",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerLargeIncreased",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.medium.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "28dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "28px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabMediumTokens.IconSize",
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.small.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSmallTokens.ContainerHeight",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 40.0,
+     "status": "differs-from-M3",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.small.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSmallTokens.ContainerWidth",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 40.0,
+     "status": "differs-from-M3",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.small.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSmallTokens.ContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.medium",
+     "status": "differs-from-M3",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.small.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSmallTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary-container",
+    "light": "#EADDFF",
+    "dark": "#4F378B"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "primaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "shadow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.hovered.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.hovered.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.hovered.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.HoveredIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.focused.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.focused.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.focused.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.FocusedIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.PressedIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.hovered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": null,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.HoveredContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level4",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.focused.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.FocusedContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary-container.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal primary",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabPrimaryContainerTokens.PressedContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.hovered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": null,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.HoveredContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.hovered.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.hovered.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.hovered.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.HoveredIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.focused.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.FocusedContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.focused.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.focused.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.focused.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.FocusedIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.PressedContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary-container.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal secondary",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabSecondaryContainerTokens.PressedIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.tertiary-container",
+    "light": "#FFD8E4",
+    "dark": "#633B48"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.hovered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": null,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.hovered.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.hovered.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.hovered.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.focused.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": null,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.focused.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.focused.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.focused.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary-container.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tonal tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tonal tertiary",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "regular",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "regular",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "56.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 40.0,
+     "status": "differs-from-M3",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "regular",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "regular",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "56.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 40.0,
+     "status": "differs-from-M3",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "regular",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "regular",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabBaselineTokens.IconSize",
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "size",
+    "name": "regular",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "regular",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FabBaselineTokens.ContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.medium",
+     "status": "differs-from-M3",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.indicator.outline.offset",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "surface",
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.indicator.thickness",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.indicator.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.indicator.outline.offset",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "branded",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.focus.indicator.thickness",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.focus.indicator.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.lowered.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-low",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "branded",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.lowered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "branded",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "branded",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.shadow-color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "surface",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "surface",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "surface",
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.lowered.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-low",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.lowered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.lowered.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.focus.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.lowered.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.hover.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.hover.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.hover.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-high",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-high",
+    "light": "#ECE6F0",
+    "dark": "#2B2930"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.lowered.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.focus.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.focus.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.lowered.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.hover.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.hover.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "36dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-high",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-high",
+    "light": "#ECE6F0",
+    "dark": "#2B2930"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.lowered.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "branded",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "branded",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.lowered.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.pressed.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.pressed.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "surface",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.pressed.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "surface",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "fab/focus-ring/default/focus",
+   "property": "Keyboard focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 10,
+  "mappedRows": 9,
+  "unmappedRows": 1,
+  "materialTokens": 9,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 33,
+  "mappedDirect": 33,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ }
+}

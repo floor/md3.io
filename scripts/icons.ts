@@ -20,6 +20,13 @@ const names = [
   'more_vert',
   'notifications',
   'expand_more',
+  // The Specs token table's open/close-all button.
+  'unfold_more',
+  'unfold_less',
+  // The Specs token table's measured-only button (Material Symbols has no "measure"; straighten is its ruler).
+  'straighten',
+  // The Specs tab and rail entry: m3.material.io's Specs tab uses style (https://m3.material.io/components/buttons/specs, read 2026-12-06).
+  'style',
   'remove',
   'format_bold',
   'format_indent_increase',
@@ -140,6 +147,7 @@ const names = [
   'play_circle',
   'radio',
   'shopping_cart',
+  'payments',
   'stop',
   // The tooltip's present-now scenario (src/shared/content/tooltip.ts).
   'present_to_all',

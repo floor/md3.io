@@ -53,6 +53,36 @@ try {
       await toggle('multiSelect');
       await frame.getByText('Food', { exact: true }).click();
       await page.waitForFunction(() => /\{\s*value:\s*"food"[^}]*selected:\s*true/.test(document.querySelector('#generated-code')?.textContent ?? '') && !/\{\s*value:\s*"hiking"[^}]*selected:\s*true/.test(document.querySelector('#generated-code')?.textContent ?? ''));
+
+      const scene = frame.locator('.chips-scene');
+      await panel.chooseScenario(page, 'email-recipients');
+      const recipients = scene.getByRole('grid', { name: 'To', exact: true });
+      await recipients.getByText('Ziad Aouad', { exact: true }).waitFor();
+      assert(await scene.getByText('To', { exact: true }).count() === 1, 'The recipient field shows more than one To label');
+      assert(await scene.getByRole('textbox', { name: 'To', exact: true }).count() === 0, 'An empty textbox duplicates the recipient field');
+      await recipients.getByRole('button', { name: 'Remove Ziad Aouad', exact: true }).click();
+      await scene.getByText('Ziad Aouad', { exact: true }).waitFor({ state: 'detached' });
+      await page.getByRole('status').filter({ hasText: 'Removed: Ziad Aouad' }).waitFor();
+
+      await panel.chooseScenario(page, 'experience-actions');
+      await scene.getByText('Juniper Kitchen', { exact: true }).waitFor();
+      await scene.getByText('Add photos', { exact: true }).click();
+      await page.getByRole('status').filter({ hasText: 'Add photos' }).waitFor();
+
+      await panel.chooseScenario(page, 'quick-replies');
+      await scene.getByText('Maya Patel', { exact: true }).waitFor();
+      await scene.getByText('Looks good to me', { exact: true }).click();
+      await scene.getByText('You: Looks good to me', { exact: true }).waitFor();
+
+      await panel.chooseScenario(page, 'catalog-filters');
+      const applyFilters = scene.getByRole('button', { name: 'Apply filters', exact: true });
+      await applyFilters.click();
+      await scene.getByText('Showing: Tops', { exact: true }).waitFor();
+      await scene.getByText('Shoes', { exact: true }).click();
+      await applyFilters.click();
+      await scene.getByText('Showing: Tops, Shoes', { exact: true }).waitFor();
+      await reset();
+      await scene.waitFor({ state: 'detached' });
     } else if (slug === 'slider') {
       // Step 10 by default.
       await frame.getByRole('slider').first().press('ArrowRight');

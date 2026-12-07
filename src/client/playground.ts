@@ -11,6 +11,7 @@ import { drawerActiveOptions } from '../shared/content/navigation-drawer';
 import { barActiveOptions } from '../shared/content/navigation-bar';
 import { railActiveOptions } from '../shared/content/navigation-rail';
 import { tabActiveOptions } from '../shared/content/tabs';
+import { selectValueOptions } from '../shared/content/select';
 import { applyTheme } from './theme-sheets';
 import { FRAMEWORKS, frameworkCode, type ElementMeta, type Framework } from '../shared/frameworks';
 import { registerPage, replacePageURL } from './page-lifecycle';
@@ -222,9 +223,9 @@ registerPage('playground', (content, life) => {
     (radioOptionSets[String(next.optionSet ?? '')] ?? radioOptionSets['express-delivery']!).options.map(({ value, label }) => ({ value, label }));
   /** The Selected list names only the destinations (or choices) on the stage. */
   function refreshActiveSelect(next: ComponentState) {
-    const options = slug === 'navigation-rail' ? railActiveOptions(next) : slug === 'navigation-bar' ? barActiveOptions(next) : slug === 'navigation-drawer' ? drawerActiveOptions(next) : slug === 'tabs' ? tabActiveOptions(next) : slug === 'radios' ? radioValueOptions(next) : null;
+    const options = slug === 'navigation-rail' ? railActiveOptions(next) : slug === 'navigation-bar' ? barActiveOptions(next) : slug === 'navigation-drawer' ? drawerActiveOptions(next) : slug === 'tabs' ? tabActiveOptions(next) : slug === 'radios' ? radioValueOptions(next) : slug === 'select' ? selectValueOptions(next) : null;
     if (!options) return;
-    const key = slug === 'radios' ? 'value' : 'active';
+    const key = slug === 'radios' || slug === 'select' ? 'value' : 'active';
     const select = form.querySelector<HTMLElement>(`[name="${key}"]`);
     if (!select) return;
     // The material panel's select declares its options as <m-select-option> children,
@@ -402,11 +403,14 @@ registerPage('playground', (content, life) => {
   });
   life.events(form).addEventListener('submit', event => event.preventDefault());
   life.events(frame).addEventListener('load', () => update());
+  let ready = false;
   life.events(window).addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
     // The unknown-id message belongs to the load that carried it: the flag is cleared here,
-    // so a later preview reload reports ready again.
+    // so a later preview reload reports ready again. A ping reply after startup ready is ignored.
     if (event.data?.type === 'md3:ready') {
+      if (event.data.reply === true && ready) return;
+      ready = true;
       update();
       status.textContent = unknownScenario ? 'Unknown scenario. Showing Default.' : 'Ready to try';
       unknownScenario = false;
@@ -482,4 +486,6 @@ registerPage('playground', (content, life) => {
   const requestedScenario = requested ? scenarioById(requested) : undefined;
   if (requested && !requestedScenario) { unknownScenario = true; setScenarioParam(null); }
   if (requestedScenario) applyScenario(requestedScenario); else update();
+  // Ask the preview to announce ready in case its module finished before this listener attached.
+  frame.contentWindow?.postMessage({ type: 'md3:ping' }, location.origin);
 });
