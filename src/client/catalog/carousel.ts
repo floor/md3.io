@@ -11,7 +11,7 @@ const slides = () => carouselPlaces.map(place => ({ image: picsum(place.id), alt
 
 export const define = (visual?: Element): void => {
   surface('md3-catalog-carousel', ['carousel'], () => {
-    const carousel = createCarousel({ ariaLabel: 'Places to explore', itemWidth: 200, gap: 8, padding: 0, cornerRadius: 28, snap: false, loop: true, slides: slides() });
+    const carousel = createCarousel({ ariaLabel: 'Places to explore', itemWidth: 200, gap: 8, cornerRadius: 28, snap: false, loop: true, slides: slides() });
     return { element: carousel.element, destroy: () => carousel.destroy() };
   });
   // The Overview's playgrounds: the element itself.
