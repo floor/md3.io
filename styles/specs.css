@@ -309,3 +309,19 @@
   .token-table { --token-cols: minmax(0, 1fr) 120px; }
   .token-colhead > [data-col], .token-row > .token-impl { display: none; }
 }
+
+/* The paged M3 Matrix keeps all four token columns available on narrow screens. */
+.matrix--tokens { --token-cols: minmax(240px, 1fr) repeat(3, minmax(140px, 180px)); }
+.matrix--tokens .matrix-token-scroll { max-width: 100%; overflow-x: auto; }
+.matrix--tokens .matrix-token-scroll > :is(.token-colhead, .matrix-list, .matrix-fallback) { min-width: 820px; }
+.matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; height: 100%; padding: 8px 24px; box-sizing: border-box; }
+.matrix--tokens .token-row > .token-impl { display: flex; }
+.matrix--tokens .token-colhead > [data-col] { display: block; }
+.matrix--tokens .token-row__name { font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.matrix--tokens .token-rows { margin: 0; padding: 0; list-style: none; }
+.matrix--tokens .matrix-fallback .token-row { min-height: 144px; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+.matrix--tokens .matrix-chip-group:has([data-group="component"]) { flex-basis: 100%; min-width: 0; }
+.matrix--tokens .matrix-chips[data-group="component"] { max-width: 100%; overflow-x: auto; }
+.matrix--tokens .matrix-group a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.matrix--tokens .matrix-footer { margin-bottom: 12px; }
+.matrix--tokens .token-legend { padding-inline: 0; border-top: 0; }

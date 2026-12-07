@@ -1,0 +1,51 @@
+import { describe, expect, test } from 'bun:test';
+import { buildTokenIndex, queryTokens } from '../src/server/specs-db';
+import { componentTokens, tokenOwners, kindOf, statusOf, tokenCells } from '../src/server/specs-tokens';
+import { specsList, specsRows } from '../src/server/specs';
+
+const owners = tokenOwners();
+const entries = owners.flatMap(component => componentTokens(component)!.tokens.map(token => ({ component, token })));
+const db = buildTokenIndex(entries);
+
+describe('the M3 token Matrix replaces the property list when exports exist', () => {
+  test('indexes every unique component/token pair, retaining shared tokens under each owner', () => {
+    const shared = entries.find(a => entries.some(b => a.component !== b.component && a.token.key === b.token.key))!;
+    expect(shared).toBeDefined();
+    const duplicate = buildTokenIndex([...entries, entries[0]!]);
+    expect(queryTokens(duplicate, {}).total).toBe(entries.length);
+    expect(queryTokens(db, { q: shared.token.key, limit: 1000 }).rows.filter(r => r.token.key === shared.token.key).length).toBeGreaterThan(1);
+    duplicate.close();
+  });
+  test('pages without gaps or duplicate ids and uses the exact shared cell renderers', () => {
+    const first = specsRows(new URLSearchParams('limit=50'))!;
+    const second = specsRows(new URLSearchParams('offset=50&limit=50'))!;
+    expect(first.total).toBe(entries.length);
+    expect(new Set([...first.items, ...second.items].map(r => r.id)).size).toBe(100);
+    const entry = entries[0]!;
+    expect(first.items[0]!.html).toBe(`<div class="token-row">${tokenCells(entry.token, componentTokens(entry.component)!.roles)}</div>`);
+  });
+  test('combines implementation statuses, kind, component, name and literal token-id search', () => {
+    const entry = entries.find(r => statusOf(r.token.implementations.material?.status ?? '') === 'match')!;
+    const query = { material: ['match'], compose: [statusOf(entry.token.implementations.compose?.status ?? '')], kinds: [kindOf(entry.token)], components: [entry.component], q: entry.token.key };
+    const result = queryTokens(db, query);
+    expect(result.rows.some(r => r.token.key === entry.token.key)).toBe(true);
+    expect(result.rows.every(r => r.component === entry.component && kindOf(r.token) === query.kinds[0] && statusOf(r.token.implementations.material?.status ?? '') === 'match')).toBe(true);
+    expect(queryTokens(db, { q: '%' }).total).toBe(entries.filter(r => r.token.key.includes('%')).length);
+    expect(queryTokens(db, { q: 'no-such-token' }).total).toBe(0);
+  });
+  test('missing implementation values remain explicitly filterable', () => {
+    for (const id of ['material', 'compose'] as const) {
+      expect(queryTokens(db, { [id]: ['no-value'] }).total).toBe(entries.filter(r => statusOf(r.token.implementations[id]?.status ?? '') === 'no-value').length);
+    }
+  });
+  test('page exposes token filters, linked groups, all four columns and the token empty state', () => {
+    const { html } = specsList();
+    expect(html).toContain('Every M3 token of every component: its value in M3 and in each implementation.');
+    for (const group of ['material', 'compose', 'kind', 'component']) expect(html).toContain(`data-group="${group}"`);
+    expect(html).toContain('href="/components/button/specs/"');
+    expect(html).toContain('No token matches');
+    expect(html).toContain('Material Design 3</span><span data-col="material">material</span><span data-col="compose">Compose Material 3</span>');
+    expect(html).not.toContain('matrix-facts');
+    expect(html).not.toContain('Search properties');
+  });
+});

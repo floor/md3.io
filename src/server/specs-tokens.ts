@@ -89,6 +89,14 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   return { tokens, read, source, roles, unmapped, measured };
 }
 
+/** Every owner named by an export, including components absent from the older property matrix. */
+export function tokenOwners(): string[] {
+  const dir = folder();
+  if (!dir) return [];
+  return [...new Set(readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample'))
+    .flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
+}
+
 // The export's later shape (schema 3): one component, the set as an object, an order, a resolved value, a corner named
 // as Compose names it (CornerLarge). Both shapes read as one.
 type Raw = Omit<Token, 'components' | 'set'> & { components?: string[]; component?: string; set: string | { group: string; name: string | null };
@@ -169,7 +177,7 @@ const swatch = (role: { name: string; light?: string }, label = role.name) => NO
 
 /** M3's value, drawn, with its full value on it (the owner, 2026-12-06: the full value in the swatch, no tooltip):
  *  a colour swatch named by its full role, a corner, a raised tile or "Aa" over the value, or the value as text. */
-const visual = (token: Token): string => {
+export const visual = (token: Token): string => {
   const value = token.value === null || token.value === undefined ? '' : String(token.value);
   const reference = /^md\./.test(value);
   // The system token without md.sys. (the column is M3's), breaking only after a dot.
@@ -200,11 +208,11 @@ const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Di
 export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'differs'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
 
 const DOT: Record<string, string> = { match: 'match', differs: 'drift', 'no-value': 'no-value', 'not-applicable': 'not-applicable' };
-const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
+export const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
 
 // An implementation's value: a colour as the same swatch as M3's, in the scheme shown, its role on hover (the owner,
 // 2026-12-06); anything else as text. A colour whose role does not resolve draws M3's swatch when it matches M3.
-const cell = (token: Token, id: string, label: string, roles: Roles) => {
+export const cell = (token: Token, id: string, label: string, roles: Roles) => {
   const impl = token.implementations?.[id] ?? { value: null, status: 'no-value' };
   const status = statusOf(impl.status);
   const said = `${label}: ${STATUS_LABEL[status]}`;
@@ -218,6 +226,13 @@ const cell = (token: Token, id: string, label: string, roles: Roles) => {
   return `<span class="token-impl" data-col="${id}"><span class="token-impl__value" title="${escape(short(impl.value))}">${escape(short(impl.value))}</span>${dot(status, said)}</span>`;
 };
 
+/** Shared cell contents for both a component table and the virtual Matrix. */
+export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
+  `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
+  + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
+export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
+export const tokenLegend = () => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
+
 const measured = (t: Token) => ['match', 'differs'].includes(statusOf(t.implementations?.material?.status ?? ''));
 
 /** The token table: a set menu, the folders by state, a row per token. Rendered whole; the client shows one set. */
@@ -230,7 +245,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     + m('button', { variant: 'outlined', toggle: true, icon: symbols.straighten, class: 'token-measured', 'aria-label': `Only the tokens material measures (${count})`, title: `Only the tokens material measures (${count})` }, String(count))
     + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
     + m('icon-button', { icon: symbols.unfoldMore, 'aria-label': 'Open every group', 'aria-pressed': 'false', class: 'token-unfold', 'data-icon-open': symbols.unfoldLess, 'data-icon-closed': symbols.unfoldMore }) + `</div></div>`;
-  const colhead = `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
+  const colhead = tokenColumns();
   const body = sets.map((set, index) => {
     const mine = tokens.filter(t => t.set === set);
     const shared = new Set(mine.map(t => t.key.replace(/^md\.comp\./, '').split('.')[0])).size === 1;
@@ -239,7 +254,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
       const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => KINDS.indexOf(kindOf(a)) - KINDS.indexOf(kindOf(b)) || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
       const several = new Set(rows.map(kindOf)).size > 1;
       const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
-        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}><span class="token-row__name">${escape(tokenName(t, shared))}<span class="token-row__key">${escape(shared ? t.key.replace(/^md\.comp\.[^.]+\./, '') : t.key)}</span></span>${visual(t)}${IMPLEMENTATIONS.map(([id, label]) => cell(t, id, label, roles)).join('')}</li>`;
+        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}>${tokenCells(t, roles, shared)}</li>`;
       return `<details class="token-group"${g === 0 ? ' open' : ''}><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${escape(capital(group))}</span><span class="token-group__count">${rows.length}</span>${symbols.expandMore}</summary>`
         + `<ul class="token-rows">${rows.map(row).join('')}</ul></details>`;
     }).join('') + `</section>`;
@@ -249,5 +264,5 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped" data-text="${escape(`${row.property} ${row.row}`.toLowerCase())}" data-measured><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
   return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}`
     // The dots' legend, after the list.
-    + `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul></div>`;
+    + `${tokenLegend()}</div>`;
 }

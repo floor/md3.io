@@ -12,10 +12,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 import type { Database } from 'bun:sqlite';
-import { buildIndex, queryRows } from './specs-db';
+import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db';
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
-import { componentTokens, hasValues, statusOf, tokenTable, type Token } from './specs-tokens';
+import { componentTokens, hasValues, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, kindOf, tokenName, type Token } from './specs-tokens';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -391,6 +391,15 @@ let index: Database | null = null;
 const specsIndexDb = (): Database => index ??= buildIndex((specsVersions().length ? specsVersions() : ['sample']).map(version => ({ version, matrix: loadMatrix(version === 'sample' ? null : version)! })));
 
 export function specsRows(params: URLSearchParams): { items: ListItem[]; total: number } | null {
+  const tokens = matrixTokens();
+  if (tokens) {
+    const list = (key: string) => (params.get(key) ?? '').split(',').filter(Boolean);
+    const result = queryTokens(tokens.db, { q: params.get('q') ?? '', material: list('material'), compose: list('compose'), kinds: list('kind'), components: list('component'),
+      offset: Math.max(0, Math.floor(Number(params.get('offset')) || 0)), limit: Math.min(1000, Math.max(1, Math.floor(Number(params.get('limit')) || 50))) });
+    return { total: result.total, items: result.rows.map(({ component, token }) => ({ id: `${component}:${token.key}`, group: component,
+      html: `<div class="token-row">${tokenCells(token, tokens.owners.get(component)!.roles)}</div>`,
+      csv: [tokens.names.get(component)!, tokenName(token), token.key, String(token.value ?? ''), String(token.implementations?.material?.value ?? ''), String(token.implementations?.compose?.value ?? '')] })) };
+  }
   const requested = params.get('version');
   if (requested && !specsVersions().includes(requested)) return null;
   const version = requested ?? specsVersions()[0] ?? 'sample';
@@ -416,9 +425,35 @@ const controlsFor = (rows: Row[]) => {
     + `</div></div>`;
 };
 
-/** The list page: title and facts, the two reference cards, the method, search and filters, the column header,
- *  the list and the tray; without scripts, every row as plain HTML. */
+/** M3 exports drive the Matrix; the older property list remains the no-export fallback. */
+let tokenMatrix: ReturnType<typeof createTokenMatrix> | undefined;
+function createTokenMatrix() {
+  const owners = new Map(tokenOwners().map(id => [id, componentTokens(id)!] as const).filter(([, value]) => !!value));
+  if (!owners.size) return null;
+  const names = new Map(load().components.map(c => [c.id, c.name]));
+  for (const id of owners.keys()) if (!names.has(id)) names.set(id, id.split('-').map(word => word[0]!.toUpperCase() + word.slice(1)).join(' '));
+  const entries = [...owners].flatMap(([component, own]) => own.tokens.map(token => ({ component, token })));
+  return { owners, names, entries, db: buildTokenIndex(entries) };
+}
+const matrixTokens = () => tokenMatrix === undefined ? tokenMatrix = createTokenMatrix() : tokenMatrix;
+
+function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): { html: string; name: string } {
+  const chip = (group: string, value: string, label: string) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
+  const group = (id: string, label: string, values: [string, string][]) => `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, values.map(([value, name]) => chip(id, value, name)).join(''))}</div>`;
+  const filters = `<div class="matrix-controls" role="search">${m('text-field', { variant: 'outlined', label: 'Search tokens', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })}<div class="matrix-chip-groups">`
+    + group('material', 'material', [['match', 'Matches'], ['differs', 'Differs'], ['no-value', 'Not measured'], ['not-applicable', 'Not applicable']])
+    + group('compose', 'Compose Material 3', [['match', 'Matches'], ['differs', 'Differs'], ['no-value', 'Not declared'], ['not-applicable', 'Not applicable']])
+    + group('kind', 'Kind', [...new Set(tokens.entries.map(({ token }) => kindOf(token)))].sort().map(kind => [kind, kind]))
+    + group('component', 'Component', [...tokens.owners.keys()].map(id => [id, tokens.names.get(id)!])) + '</div></div>';
+  const links = [...tokens.owners.keys()].map(id => `<a data-component="${escape(id)}" href="/components/${escape(id)}/specs/">${escape(tokens.names.get(id)!)}</a>`).join('');
+  const fallback = [...tokens.owners].map(([id, own]) => `<h2 class="matrix-group"><a href="/components/${escape(id)}/specs/">${escape(tokens.names.get(id)!)}</a></h2><ul class="token-rows">${own.tokens.map(token => `<li class="token-row">${tokenCells(token, own.roles)}</li>`).join('')}</ul>`).join('');
+  const total = tokens.entries.length;
+  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens"><header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in each implementation.</p>${tokenLegend()}</header>${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${total.toLocaleString('en')}</strong> of ${total.toLocaleString('en')} tokens shown</p><div class="matrix-token-scroll">${tokenColumns()}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div></div><p class="matrix-empty" hidden>No token matches</p><div class="matrix-group-links" hidden>${links}</div></div>` };
+}
+
 export function specsList(): { html: string; name: string } {
+  const tokens = matrixTokens();
+  if (tokens) return tokenMatrixList(tokens);
   const matrix = load();
   const rows = matrix.components.flatMap(component => component.properties);
   const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every property</h2>${facts(matrix, rows, matrix.components.length)}</header>`;

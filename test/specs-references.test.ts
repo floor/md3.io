@@ -20,12 +20,19 @@ describe('Specs reference names', () => {
     const response = await handleRequest(new Request(`http://localhost${path}`));
     const html = await response.text();
     expect(response.status).toBe(200);
-    expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
-    // A component's page and the overview: the reference's card (the owner, 2026-12-07); the other index pages: the facts.
-    const component = path.startsWith('/components/') || path === '/specs/';
-    if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div><\/div><\/div><div class="component-card__body"><h3>Material Design 3</);
-    else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
-    expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
+    if (path === '/specs/matrix/') {
+      // The token Matrix replaces the property facts/cards with shared token columns and filters.
+      expect(html).toContain('<span>Material Design 3</span>');
+      expect(html).toContain('aria-label="Compose Material 3"');
+      expect(html).not.toContain('<dt>Guidelines</dt>');
+    } else {
+      expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
+      // A component's page and the overview: the reference's card (the owner, 2026-12-07); the other index pages: the facts.
+      const component = path.startsWith('/components/') || path === '/specs/';
+      if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div><\/div><\/div><div class="component-card__body"><h3>Material Design 3</);
+      else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
+      expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
+    }
     expect(bareCompose.test(textOf(html))).toBe(false);
     expect(urlName.test(html)).toBe(false);
     expect(html).not.toContain('with no specification value');

@@ -20,10 +20,11 @@ type Picked = HTMLElement & { value?: string | string[] };
 
 /** A row that is still loading (https://vlist.io/tutorials/placeholders, read 2026-11-29): the row's own columns, a bar
  *  where each text will be. vlist would mask the row's markup as one text, one bar as wide as the list. */
-const loadingRow = (coverage: boolean, id: string): string => {
+const loadingRow = (coverage: boolean, id: string, tokens = false): string => {
   const n = Number(id.replace(/\D/g, '')) || 0;
   const bar = (widths: number[], step: number) => `<span class="matrix-bar" style="width:${widths[(n * step) % widths.length]}px"></span>`;
   const name = bar([132, 176, 108, 156, 194], 1) + bar([96, 84, 124, 72], 3);
+  if (tokens) return `<div class="token-row"><span class="matrix-bars">${name}</span>${['m3', 'material', 'compose'].map(() => `<span class="matrix-bars">${bar([64, 88, 104], 1)}<span class="matrix-bar matrix-bar--dot"></span></span>`).join('')}</div>`;
   if (coverage) return `<div class="matrix-row"><div class="coverage-row__name matrix-bars">${name}</div>`
     + `<div class="coverage-row__cell" data-col="kind">${bar([32, 44, 52], 2)}</div><div class="coverage-row__cell" data-col="value">${bar([28, 84, 60, 104], 1)}</div>`
     + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="matrix-bar matrix-bar--dot"></span>${bar([64, 80], 1)}</div><div class="coverage-row__cell" data-col="detail"></div></div>`;
@@ -48,7 +49,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     if (host.dataset.rev) params.set('rev', host.dataset.rev);
     const q = String(search?.value ?? '').trim();
     if (q) params.set('q', q);
-    for (const group of ['status', 'aspect', 'ref', 'kind']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
+    for (const group of ['status', 'aspect', 'ref', 'kind', 'material', 'compose', 'component']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
     return params;
   };
   const rows = async (params: URLSearchParams, signal?: AbortSignal) => {
@@ -57,10 +58,11 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     return body;
   };
   const coverage = page.classList.contains('matrix--coverage');
+  const tokens = page.classList.contains('matrix--tokens');
   const list = createVList<ListRow>({
     container: host,
     ariaLabel: host.getAttribute('aria-label') ?? undefined,
-    item: { height: 56, template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? '')) : `<div class="matrix-row">${row.html}</div>` },
+    item: { height: tokens ? 144 : 56, template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? ''), tokens) : `<div class="matrix-row">${row.html}</div>` },
   }, [
     data<ListRow>({
       adapter: {
@@ -76,7 +78,10 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     }),
     groups<ListRow>({
       getGroupForIndex: (_index, row) => row?.group ?? '',
-      header: { height: 56, template: group => `<h2 class="matrix-group">${group.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)}</h2>` },
+      header: { height: 56, template: group => {
+        const link = [...page.querySelectorAll<HTMLAnchorElement>('.matrix-group-links a')].find(a => a.dataset.component === group);
+        return `<h2 class="matrix-group">${tokens && link ? link.outerHTML : group.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)}</h2>`;
+      } },
     }),
   ]);
   life.add(() => list.destroy());

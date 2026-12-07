@@ -7,6 +7,35 @@
 // The tables are the agreed schema's matrix tables (releases, components, matrix_rows, search), without the issues
 // tables. Two additive columns: matrix_rows.position keeps the file's order, and search.version scopes a search.
 import { Database } from 'bun:sqlite';
+import { kindOf, statusOf, tokenName, type Token } from './specs-tokens';
+
+export interface TokenIndexRow { component: string; token: Token }
+
+/** One row per (component, token key), even when two exports contain the same token. */
+export function buildTokenIndex(entries: TokenIndexRow[]): Database {
+  const db = new Database(':memory:');
+  db.exec(`CREATE TABLE tokens (component TEXT, key TEXT, name TEXT, kind TEXT, material TEXT, compose TEXT, position INTEGER, token TEXT, PRIMARY KEY(component, key));`);
+  const insert = db.prepare('INSERT OR IGNORE INTO tokens VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  db.transaction(() => entries.forEach(({ component, token }, position) => insert.run(component, token.key, tokenName(token), kindOf(token), statusOf(token.implementations?.material?.status ?? ''), statusOf(token.implementations?.compose?.status ?? ''), position, JSON.stringify(token))))();
+  return db;
+}
+
+export interface TokenQuery { q?: string; material?: string[]; compose?: string[]; kinds?: string[]; components?: string[]; offset?: number; limit?: number }
+export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndexRow[]; total: number } {
+  const where: string[] = [], params: Record<string, string | number> = {};
+  for (const [column, values] of [['material', query.material], ['compose', query.compose], ['kind', query.kinds], ['component', query.components]] as const) {
+    if (values?.length) where.push(`${column} IN (${values.map((value, i) => { const key = `$${column}${i}`; params[key] = value; return key; }).join(',')})`);
+  }
+  for (const [i, word] of (query.q ?? '').trim().split(/\s+/).filter(Boolean).entries()) {
+    // Literal substring search, including punctuation in token ids; SQL wildcards remain literal.
+    const key = `$q${i}`; params[key] = word;
+    where.push(`(instr(lower(name), lower(${key})) > 0 OR instr(lower(key), lower(${key})) > 0)`);
+  }
+  const from = `FROM tokens${where.length ? ` WHERE ${where.join(' AND ')}` : ''}`;
+  const total = (db.prepare(`SELECT count(*) AS n ${from}`).get(params) as { n: number }).n;
+  const rows = db.prepare(`SELECT component, token ${from} ORDER BY position LIMIT $limit OFFSET $offset`).all({ ...params, $limit: query.limit ?? 50, $offset: query.offset ?? 0 }) as { component: string; token: string }[];
+  return { total, rows: rows.map(row => ({ component: row.component, token: JSON.parse(row.token) as Token })) };
+}
 
 export type Status = 'match' | 'drift' | 'no-value';
 export interface MatrixRow {
