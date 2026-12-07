@@ -78,8 +78,9 @@ const markdownText = (value: string) =>
 const componentLabel = (name: string) =>
   markdownText(name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().replace(/^./, char => char.toUpperCase()));
 const number = new Intl.NumberFormat('en', { maximumSignificantDigits: 17 });
+const idleBytes = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const cell = ({ bytes, ceilingBytes, pass }: ReturnType<typeof measurement>) =>
-  `${number.format(bytes)} / ${number.format(ceilingBytes)} (${pass ? 'pass' : 'fail'})`;
+  `${idleBytes.format(bytes)} / ${number.format(ceilingBytes)} (${pass ? 'pass' : 'fail'})`;
 
 export function heapBudgetMarkdown(report: ReturnType<typeof parseHeapBudgets>): string {
   const { version, measured, method, components } = report;
@@ -87,6 +88,7 @@ export function heapBudgetMarkdown(report: ReturnType<typeof parseHeapBudgets>):
     `Measured for **material ${version}** at [\`${measured.commit.slice(0, 12)}\`](${materialRepo}/commit/${measured.commit}) on ${measured.date.slice(0, 10)} UTC. [Release export](${materialRepo}/blob/v${version}/heap-budgets.json)`,
     '',
     'Each cell gives the measured bytes per idle instance, the ceiling in bytes, and the result.',
+    'Measured bytes are rounded to one decimal place. The result uses the full measurement.',
     '',
     '| Component | Instances per trial | Factory | Custom element |',
     '| --- | ---: | ---: | ---: |',

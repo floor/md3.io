@@ -19,7 +19,7 @@ describe('material heap budgets', () => {
     expect(markdown).toContain(`/commit/${report.measured.commit}`);
     expect(markdown).toContain('2026-12-07 UTC');
     expect(markdown).toContain('v3.17.4/heap-budgets.json');
-    expect(markdown).toContain('| Text field | 200 | 42.125 / 50 (pass) | 80.0625 / 80 (fail) |');
+    expect(markdown).toContain('| Text field | 200 | 42.1 / 50 (pass) | 80.1 / 80 (fail) |');
     expect(markdown).toContain('HeadlessChrome/test');
     expect(markdown).toContain('median of 3 trials');
     expect(markdown).toContain(report.method.calculation);

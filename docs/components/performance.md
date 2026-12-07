@@ -1,7 +1,7 @@
 ---
 created: 2026-12-07
 updated: 2026-12-07
-status: draft
+status: published
 lead: The memory material keeps, how it checks the cost, and what changed to lower it.
 ---
 
@@ -36,11 +36,11 @@ for factories and custom elements. A ceiling is the limit that fails the
 - **Share stateless carousel helpers.** Carousels share slide helpers and the drag-start
   handler, and allocate the slide reuse cache when a slide first leaves the window.
   [Changelog, 3.17.1][carousel-idle]
-- **Reuse carousel objects while scrolling.** The scroll handler reuses a placement object
-  and writes only the styles that changed. [Changelog, 3.17.0-next.2][carousel-scroll]
+- **Mount only the carousel slides near the current position.** The slide engine keeps the
+  mounted set small as the reader scrolls. [Changelog, 3.17.0][carousel-scroll]
 - **Allocate text field features when needed.** The field prepares helper text and counter
   content on first use and shares the implementation for its leading icon, prefix, and suffix.
-  [Changelog, 3.17.3-next.0][runtime]
+  [Changelog, 3.17.3][runtime]
 
 ### Creating faster
 
@@ -48,9 +48,9 @@ for factories and custom elements. A ceiling is the limit that fails the
   [Changelog, 3.17.0][imports]
 - **Move the app bar’s scroll read out of creation.** The first read runs on the frame
   after connection, avoiding a layout pass during each bar’s upgrade.
-  [Changelog, 3.17.3-next.0][runtime]
+  [Changelog, 3.17.3][runtime]
 - **Build the date picker’s calendar on first open.** The calendar and its focus target
-  are ready in that same frame. [Changelog, 3.17.3-next.0][runtime]
+  are ready in that same frame. [Changelog, 3.17.3][runtime]
 
 ## Benchmark scope
 
@@ -76,10 +76,10 @@ the [heap budget check][heap].
 [deferred]: https://github.com/floor/material/blob/v3.11.0/CHANGELOG.md#3110---2026-11-10
 [imports]: https://github.com/floor/material/blob/v3.17.0/CHANGELOG.md#3170---2026-12-04
 [carousel-idle]: https://github.com/floor/material/blob/v3.17.1/CHANGELOG.md#3171---2026-12-05
-[carousel-scroll]: https://github.com/floor/material/blob/v3.17.0-next.2/CHANGELOG.md#3170-next2---2026-11-29
-[runtime]: https://github.com/floor/material/blob/v3.17.3-next.0/CHANGELOG.md#3173-next0---2026-12-06
-[heap]: https://github.com/floor/material/blob/v3.17.3-next.0/scripts/check-heap-budgets.ts
-[heap-workflow]: https://github.com/floor/material/blob/v3.17.3-next.0/.github/workflows/heap-budgets.yml
+[carousel-scroll]: https://github.com/floor/material/blob/v3.17.0/CHANGELOG.md#3170---2026-12-04
+[runtime]: https://github.com/floor/material/blob/v3.17.4/CHANGELOG.md#3173---2026-12-07
+[heap]: https://github.com/floor/material/blob/v3.17.4/scripts/check-heap-budgets.ts
+[heap-workflow]: https://github.com/floor/material/blob/v3.17.4/.github/workflows/heap-budgets.yml
 [coverage]: https://github.com/floor/material/issues/1092
 [cleanup]: https://github.com/floor/material/issues/1093
 [timing]: https://github.com/floor/material/issues/1094
