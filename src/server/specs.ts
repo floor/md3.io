@@ -201,15 +201,16 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
     const covered = (verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string) => {
       const share = m3.count ? Math.round((t.valued / m3.count) * 100) : 0;
       const off = verb === 'measured' ? 'drift' : 'differ';
-      const matchLine = t.valued && !t.differs ? `all ${t.match} ${verb} match, 0 ${off}` : `${t.match} of ${t.valued} ${verb} match, ${t.differs} ${off}`;
+      const n = (x: number) => x.toLocaleString('en');
+      const matchLine = t.valued && !t.differs ? `all ${n(t.match)} ${verb} match, 0 ${off}` : `${n(t.match)} of ${n(t.valued)} ${verb} match, ${n(t.differs)} ${off}`;
       const facts: string[] = t.valued ? [matchLine, ...(share < 50 ? [`Most tokens are not ${verb} yet.`] : [])] : [`Nothing ${verb} yet.`];
-      return [`${t.valued} <span>of ${m3.count}</span>`, `M3 tokens ${verb}`, facts,
+      return [`${n(t.valued)} <span>of ${n(m3.count)}</span>`, `M3 tokens ${verb}`, facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;
     };
     const ours = covered('measured', tallyOf('material'), 'material against Material Design 3');
     const theirs = covered('declared', tallyOf('compose'), 'Compose Material 3 against Material Design 3');
     return `<div class="matrix-summary">`
-      + card('Material Design 3', `Updated ${date(m3.read)}`, String(m3.count), 'tokens', [])
+      + card('Material Design 3', `Updated ${date(m3.read)}`, m3.count.toLocaleString('en'), 'tokens', [])
       // The release and date the export measured, when it says; the matrix's until then.
       + card(`material ${escape((m3.measured?.version ?? matrix.material).replace(/^([0-9a-f]{7})[0-9a-f]{33}$/, '$1'))}`, `Measured ${date(m3.measured?.date ?? matrix.measured)}`, ...ours)
       + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)
@@ -238,6 +239,8 @@ const facts = (matrix: Matrix, rows: Row[], components: number) => {
 
 const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per property:</p><ul>${([['match', 'matches the reference'], ['drift', 'drifts from it'], ['no-value', 'the reference gives no value']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
 
+const M3_LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per M3 token:</p><ul>${([['match', 'matches M3'], ['drift', 'differs from M3'], ['no-value', 'not measured or declared yet']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
+
 /** A card's coverage: "6 of 63 Compose Material tokens measured". */
 const cardCoverage = (count: CoverageCount | null) => count && count.coveragePercent !== null
   ? `<p class="matrix-coverage matrix-coverage--card">${count.measured} of ${count.measured + count.unmeasured} Compose Material tokens measured</p>` : '';
@@ -253,8 +256,37 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
   const matrix = load();
   const byId = new Map(matrix.components.map(component => [component.id, component]));
   const rows = matrix.components.flatMap(component => component.properties);
+  // Every M3 token once (a token may sit in two components' sets), for the overview's cards (the owner, 2026-12-07:
+  // the overview counts as the component pages do).
+  const m3Of = new Map(matrix.components.map(c => [c.id, componentTokens(c.id)] as const));
+  const all = new Map<string, Token>();
+  let read = '', measured: { version: string; date: string } | null = null;
+  for (const found of m3Of.values()) {
+    if (!found) continue;
+    for (const t of found.tokens) all.set(t.key, t);
+    if (found.read > read) read = found.read;
+    if (found.measured && (!measured || found.measured.date > measured.date)) measured = found.measured;
+  }
+  const RANK = (s: string) => s === 'match' ? 0 : s === 'differs' ? 1 : 2;
+  // A component's stage: material measured and Compose declared, out of its M3 tokens, a mark per token.
+  const m3Stage = (tokens: Token[]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'drift'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
+    const statuses = tokens.map(t => statusOf(t.implementations[id]?.status ?? 'no-value'));
+    const match = statuses.filter(s => s === 'match').length, differs = statuses.filter(s => s === 'differs').length, valued = match + differs;
+    const share = Math.round((valued / tokens.length) * 100);
+    const marks = [...statuses].sort((a, b) => RANK(a) - RANK(b))
+      .map(s => `<i class="matrix-tick matrix-tick--${s === 'match' ? 'match' : s === 'differs' ? 'drift' : 'no-value'}"></i>`).join('');
+    return `<div class="matrix-stage__ref"><span class="matrix-stage__label">${label}<span class="matrix-stage__count">${valued} of ${tokens.length} ${verb}${differs ? ` · ${differs} ${off}` : ''}</span></span><span class="matrix-stage__percent">${share}%</span>`
+      + `<span class="matrix-strip" style="--marks:${tokens.length}" role="img" aria-label="${label}: ${valued} of ${tokens.length} M3 tokens ${verb}, ${match} match">${marks}</span></div>`;
+  }).join('')}</div>`;
   const card = (component: Component) => {
     const href = `/components/${component.id}/specs/`;
+    const own = m3Of.get(component.id);
+    if (own) {
+      const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3><p>${own.tokens.length} M3 tokens</p>`
+        + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: specs`)}"><span class="mtrl-button__text">Specs</span></a>`
+        + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
+      return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, m3Stage(own.tokens) + body);
+    }
     const drift = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
     const noValue = component.properties.filter(row => REFS.every(r => row.status[r] === 'no-value')).length;
     const stage = `<div slot="media" class="matrix-stage">${REFS.map(ref => {
@@ -277,7 +309,10 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     if (!items.length) return '';
     return `<section class="component-catalog__section docs-group" aria-labelledby="matrix-${escape(section.id)}"><h2 id="matrix-${escape(section.id)}">${escape(section.name)}</h2><div class="component-grid">${items.map(card).join('')}</div></section>`;
   }).join('');
-  return { html: `<div class="matrix-index">${facts(matrix, rows, matrix.components.length)}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${LEGEND}${grid}</div>` };
+  const head = all.size
+    ? implementationCards(matrix, rows, null, { count: all.size, read, tokens: [...all.values()], measured }) + M3_LEGEND
+    : facts(matrix, rows, matrix.components.length) + summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage')) + LEGEND;
+  return { html: `<div class="matrix-index">${head}${caution(matrix)}${grid}</div>` };
 }
 
 /** One component's properties: its scores, the controls, and its rows. */
