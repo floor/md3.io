@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b504111c8c7779e54ee8b6fe3fe3a6a7445582c6",
+   "version": "8afcf8fb22f0e7e806692aa42ec2ac62fe5d75cd",
    "date": "2026-12-07"
   }
  },
@@ -1418,9 +1418,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -1459,9 +1459,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -2380,9 +2380,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -2421,9 +2421,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -3230,9 +3230,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3271,9 +3271,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3641,10 +3641,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 18,
-  "mappedRows": 11,
+  "rowsWithMaterialValue": 24,
+  "mappedRows": 17,
   "unmappedRows": 7,
-  "materialTokens": 8,
+  "materialTokens": 14,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
