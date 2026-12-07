@@ -319,7 +319,14 @@
 .matrix--tokens .matrix-fallback .token-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
 .matrix--tokens .matrix-component { max-width: 100%; width: 300px; }
 .matrix--tokens .matrix-group a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.matrix--tokens .matrix-footer { margin-bottom: 12px; }
+.matrix--tokens .matrix-footer { margin: 0; border: 0; border-radius: 0; padding: 8px 24px 12px; }
+.matrix--tokens .matrix-token-table .matrix-controls { padding: 0; gap: 0; border-radius: 0; background: none; }
+.matrix--tokens .matrix-token-filters { padding: 4px 16px 8px; gap: 8px 24px; }
+.matrix--tokens .matrix-token-table .matrix-list { border: 0; border-radius: 0; }
+.matrix--tokens .matrix-group { gap: 12px; padding: 0 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+.matrix--tokens .matrix-group .token-group__icon { display: inline-flex; }
+.matrix--tokens .matrix-group .token-group__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.matrix--tokens .matrix-fallback .matrix-group { margin: 0; border-radius: 0; height: 56px; }
 .matrix--tokens .token-legend { padding-inline: 0; border-top: 0; }
 @media (width < 840px) {
   .matrix--tokens { --token-cols: minmax(0, 1fr) 120px; }

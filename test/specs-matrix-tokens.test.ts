@@ -32,6 +32,8 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
     expect(result.rows.every(r => r.component === entry.component && kindOf(r.token) === query.kinds[0] && statusOf(r.token.implementations.material?.status ?? '') === 'match')).toBe(true);
     expect(queryTokens(db, { q: '%' }).total).toBe(entries.filter(r => r.token.key.includes('%')).length);
     expect(queryTokens(db, { q: 'no-such-token' }).total).toBe(0);
+    expect(Object.values(result.groups).reduce((a,b) => a+b,0)).toBe(result.total);
+    expect(Object.keys(result.groups)).toEqual([entry.component]);
   });
   test('missing implementation values remain explicitly filterable', () => {
     for (const id of ['material', 'compose'] as const) {
@@ -42,8 +44,12 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
     const { html } = specsList();
     expect(html).toContain('Every M3 token of every component: its value in M3 and in each implementation.');
     for (const group of ['material', 'compose', 'kind']) expect(html).toContain(`data-group="${group}"`);
-    expect(html).toContain('class="matrix-component"');
+    expect(html).toContain('class="token-set matrix-component"');
     expect(html).toContain('All components');
+    expect(html).toContain('class="matrix-panel token-table matrix-token-table"');
+    expect(html).toContain('class="token-search matrix-search"');
+    expect(html).not.toContain('<m-text-field');
+    expect(html).toContain('class="token-group__icon"');
     expect(html).not.toContain('data-group="component"');
     expect(html).toContain('Scroll fields');
     expect(html).not.toContain('Scroll Fields');

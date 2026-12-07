@@ -45,10 +45,12 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     const value = page.querySelector<Picked>(`.matrix-chips[data-group="${group}"]`)?.value;
     return (Array.isArray(value) ? value : value ? [value] : []).map(v => v.replace(`${group}:`, ''));
   };
+  let typed = '';
+  let groupCounts: Record<string, number> = {};
   const query = () => {
     const params = new URLSearchParams();
     if (host.dataset.rev) params.set('rev', host.dataset.rev);
-    const q = String(search?.value ?? '').trim();
+    const q = (search?.tagName === 'M-SEARCH' ? typed : String(search?.value ?? '')).trim();
     if (q) params.set('q', q);
     for (const group of ['status', 'aspect', 'ref', 'kind', 'material', 'compose']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
     const selected = String(component?.value ?? 'all');
@@ -57,7 +59,8 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   };
   const rows = async (params: URLSearchParams, signal?: AbortSignal) => {
     const response = await fetch(`${host.dataset.endpoint ?? '/api/specs/rows/'}?${params}`, { signal });
-    const body = await response.json() as { items: ListRow[]; total: number };
+    const body = await response.json() as { items: ListRow[]; total: number; groups?: Record<string, number> };
+    if (body.groups) groupCounts = body.groups;
     return body;
   };
   const coverage = page.classList.contains('matrix--coverage');
@@ -83,8 +86,10 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     groups<ListRow>({
       getGroupForIndex: (_index, row) => row?.group ?? '',
       header: { height: 56, template: group => {
-        const link = [...page.querySelectorAll<HTMLAnchorElement>('.matrix-group-links a')].find(a => a.dataset.component === group);
-        return `<h2 class="matrix-group">${tokens && link ? link.outerHTML : group.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)}</h2>`;
+        const folder = [...page.querySelectorAll<HTMLElement>('.matrix-group-links > div')].find(el => el.dataset.component === group)?.cloneNode(true) as HTMLElement | undefined;
+        const count = folder?.querySelector('.token-group__count');
+        if (count && groupCounts[group] !== undefined) count.textContent = String(groupCounts[group]);
+        return `<h2 class="matrix-group">${tokens && folder ? folder.innerHTML : group.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)}</h2>`;
       } },
     }),
   ]);
@@ -100,7 +105,7 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
 
   // One reference chosen: its column alone.
   const apply = () => { const refs = picked('ref'); page.dataset.only = refs.length === 1 ? refs[0] : ''; void (list as unknown as { reload(): Promise<void> }).reload(); };
-  life.events(search)?.addEventListener('input', apply);
+  life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? ''; apply(); });
   life.events(component)?.addEventListener('change', apply);
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 

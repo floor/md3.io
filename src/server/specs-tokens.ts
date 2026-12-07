@@ -226,6 +226,9 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
   return `<span class="token-impl" data-col="${id}"><span class="token-impl__value" title="${escape(short(impl.value))}">${escape(short(impl.value))}</span>${dot(status, said)}</span>`;
 };
 
+/** Shared folder label: the caller supplies plain text or a component link. */
+export const tokenFolderLabel = (labelHtml: string, count: number): string => `<span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${labelHtml}</span><span class="token-group__count">${count}</span>`;
+
 /** Shared cell contents for both a component table and the virtual Matrix. */
 export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
@@ -255,7 +258,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
       const several = new Set(rows.map(kindOf)).size > 1;
       const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
         + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}>${tokenCells(t, roles, shared)}</li>`;
-      return `<details class="token-group"${g === 0 ? ' open' : ''}><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${escape(capital(group))}</span><span class="token-group__count">${rows.length}</span>${symbols.expandMore}</summary>`
+      return `<details class="token-group"${g === 0 ? ' open' : ''}><summary>${tokenFolderLabel(escape(capital(group)), rows.length)}${symbols.expandMore}</summary>`
         + `<ul class="token-rows">${rows.map(row).join('')}</ul></details>`;
     }).join('') + `</section>`;
   }).join('');
