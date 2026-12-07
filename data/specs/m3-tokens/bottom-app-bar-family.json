@@ -10,7 +10,7 @@
   "note": "M3 publishes no separate token table for the bottom app bar. Its tokens are part of the App bars table (page read 2026-12-06, carbon 2026-12-01_23-50-07), which is exported as app-bars-family.json. The library's bottom-app-bar component maps to that page.",
   "measured": {
     "material": {
-      "version": "8afcf8fb22f0e7e806692aa42ec2ac62fe5d75cd",
+      "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
       "date": "2026-12-07"
     }
   },

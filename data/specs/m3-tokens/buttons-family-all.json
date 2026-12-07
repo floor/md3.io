@@ -525,7 +525,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "12px",
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -535,14 +535,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "differs",
+     "value": "CornerFull",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "CornerFull",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15042,7 +15042,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "12px",
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -15052,14 +15052,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "differs",
+     "value": "CornerFull",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "CornerMedium",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -46532,14 +46532,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ExtendedFabPrimaryTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -46573,9 +46573,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -46614,9 +46614,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -46655,9 +46655,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -46696,9 +46696,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TitleMedium",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -46737,14 +46737,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ExtendedFabPrimaryTokens.IconSize",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -46771,7 +46771,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLarge",
@@ -46781,14 +46781,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ExtendedFabPrimaryTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -55300,7 +55300,7 @@
   {
    "row": "button-group/selected-corner/standard/square/s",
    "property": "Selected item corner",
-   "materialValue": "CornerMedium",
+   "materialValue": "CornerFull",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -55486,7 +55486,7 @@
  ],
  "measured": {
   "material": {
-   "version": "8afcf8fb22f0e7e806692aa42ec2ac62fe5d75cd",
+   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
    "date": "2026-12-07"
   }
  },
