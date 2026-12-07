@@ -1231,7 +1231,6 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // value Google changed in its newest tokens, not yet in a released version.
   button: { bugs: [
     'At density −3 a small button stays 32px tall, where M3\'s density scale gives 28dp (−4dp per step); levels 0 to −2 match.',
-    'A small toggle button in the square shape, when selected, has a 20px corner, where M3 specifies 12dp.',
   ] },
   'icon-button': { bugs: [
     'At density −3 a small icon button stays 32px tall, where M3\'s density scale gives 28dp.',
