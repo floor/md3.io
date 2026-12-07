@@ -211,7 +211,7 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
     return `<div class="matrix-summary">`
       + card('Material Design 3', `Updated ${date(m3.read)}`, String(m3.count), 'tokens', [])
       // The release and date the export measured, when it says; the matrix's until then.
-      + card(`material ${escape(m3.measured?.version ?? matrix.material)}`, `Measured ${date(m3.measured?.date ?? matrix.measured)}`, ...ours)
+      + card(`material ${escape((m3.measured?.version ?? matrix.material).replace(/^([0-9a-f]{7})[0-9a-f]{33}$/, '$1'))}`, `Measured ${date(m3.measured?.date ?? matrix.measured)}`, ...ours)
       + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)
       + (flutter ? card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', ...covered('declared', tallyOf('flutter'), 'Flutter against Material Design 3')) : '')
       + `</div>`;
