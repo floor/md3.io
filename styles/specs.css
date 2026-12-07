@@ -312,7 +312,7 @@
 
 /* The Matrix shares a component table's density and phone columns. Autosize measures wrapped rows. */
 .matrix--tokens { --token-cols: minmax(220px, 1fr) 168px repeat(2, minmax(120px, 168px)); }
-.matrix--tokens .matrix-list .matrix-row { height: auto; }
+.matrix--tokens .matrix-list .matrix-row { height: auto; border-top: 0; }
 .matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px; box-sizing: border-box; }
 .matrix--tokens .token-row__name { overflow-wrap: anywhere; }
 .matrix--tokens .token-rows { margin: 0; padding: 0; list-style: none; }
