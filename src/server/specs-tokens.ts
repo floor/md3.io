@@ -33,12 +33,14 @@ const folder = (): string | null => {
 };
 
 // Each export parsed once, until its file changes: a page reads them all, and together they weigh megabytes.
-const parsed = new Map<string, { mtime: number; data: Export & { read?: string; measuredUnmappedRows?: Unmapped[] } }>();
+// `measured.material` (schema 3, optional): which material release the export measured, and when.
+type Measured = { material?: { version?: string; date?: string } };
+const parsed = new Map<string, { mtime: number; data: Export & { read?: string; measuredUnmappedRows?: Unmapped[]; measured?: Measured } }>();
 const readExport = (path: string) => {
   const mtime = statSync(path).mtimeMs;
   const hit = parsed.get(path);
   if (hit && hit.mtime === mtime) return hit.data;
-  const data = JSON.parse(readFileSync(path, 'utf8')) as Export & { read?: string; measuredUnmappedRows?: Unmapped[] };
+  const data = JSON.parse(readFileSync(path, 'utf8')) as Export & { read?: string; measuredUnmappedRows?: Unmapped[]; measured?: Measured };
   parsed.set(path, { mtime, data });
   return data;
 };
@@ -54,7 +56,7 @@ const idOf = (slug: string) => M3_TO_ID[slug] ?? slug.replace(/s$/, '');
 /** A measurement of material's with no M3 token (a behaviour, a touch target): shown on its own, never dropped. */
 export interface Unmapped { row: string; property: string; materialValue: unknown; reason?: string }
 
-export function componentTokens(id: string): { tokens: Token[]; read: string; source: string; roles: Roles; unmapped: Unmapped[] } | null {
+export function componentTokens(id: string): { tokens: Token[]; read: string; source: string; roles: Roles; unmapped: Unmapped[]; measured: { version: string; date: string } | null } | null {
   const dir = folder();
   if (!dir) return null;
   const tokens: Token[] = [];
@@ -62,6 +64,7 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   const seen = new Set<string>();
   const unmapped: Unmapped[] = [];
   let source = '';
+  let measured: { version: string; date: string } | null = null;
   for (const name of readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample')).sort()) {
     const data = readExport(resolve(dir, name));
     const all = (data.tokens ?? []).map(raw => normalise(raw, data.read));
@@ -74,11 +77,16 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
     for (const t of all) if (t.colour?.role) roles.set(roleKey(t.colour.role), { name: t.colour.role.replace(/^md\.sys\.color\./, ''), light: t.colour.light });
     // The same token may sit in two files (buttons-family-all.json and button-groups-family.json): kept once.
     const mine = all.filter(t => t.components.includes(id) && !seen.has(t.key) && seen.add(t.key));
-    if (mine.length) { tokens.push(...mine); source ||= data.source ?? ''; }
+    if (mine.length) {
+      tokens.push(...mine); source ||= data.source ?? '';
+      // The latest measurement among the files this page reads.
+      const m = data.measured?.material;
+      if (m?.date && m.version && (!measured || m.date > measured.date)) measured = { version: m.version, date: m.date };
+    }
   }
   if (!tokens.length) return null;
   const read = tokens.map(t => t.read).sort().at(-1) ?? '';
-  return { tokens, read, source, roles, unmapped };
+  return { tokens, read, source, roles, unmapped, measured };
 }
 
 // The export's later shape (schema 3): one component, the set as an object, an order, a resolved value, a corner named
