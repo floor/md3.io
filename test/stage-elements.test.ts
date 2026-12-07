@@ -66,6 +66,13 @@ describe('slider stage elements', () => {
 const tier = ['button', 'icon-button', 'switch', 'fab', 'extended-fab', 'progress', 'loading-indicator', 'divider'] as const;
 
 describe('tier 1 stage elements', () => {
+  test('the raw factory reference is explicit and carries the same scenario into its iframe', async () => {
+    const page = await (await get('/components/button/playground/?stage=factory&scenario=save')).text();
+    expect(page).toContain('src="/preview/button/?stage=factory&amp;scenario=save"');
+    const preview = await (await get('/preview/button/?stage=factory&scenario=save')).text();
+    expect(preview).toContain('<main id="stage" aria-label="Component preview"></main>');
+    expect(preview).not.toContain('<m-button');
+  });
   test('without the switch the iframe and the stage stay empty of elements', async () => {
     for (const slug of tier) {
       const page = await (await get(`/components/${slug}/playground/?scenario=save`)).text();

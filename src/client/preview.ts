@@ -74,6 +74,7 @@ import { componentIcons, components, elementConfig, initialComponentState, isCom
 import { elementMeta } from '../server/elements-meta';
 import { plannedElement } from '../shared/frameworks';
 import { dividerFrame, elementStage, isElementStage, stageRequestState, type ElementStage, type ElementStageSlug, type StageListen } from '../shared/stage-elements';
+import { createStageFactory } from './stage-factory';
 import { checkboxChildChecked, checkboxChildren, currentCheckboxChildren } from '../shared/content/checkbox';
 import { radioAriaLabel } from '../shared/content/radios';
 import { trailingBehaviour } from '../shared/content/text-field';
@@ -89,6 +90,7 @@ import { symbols } from '../shared/icons';
 // The stage draws `<m-*>` only when the playground was opened with `?stage=elements`.
 // Without it, every component keeps today's factory.
 const stageElements = new URLSearchParams(location.search).get('stage') === 'elements';
+const stageFactory = new URLSearchParams(location.search).get('stage') === 'factory';
 
 // Sheet content is markup. Defining the elements here lets the material components in
 // that markup upgrade on the stage, the same tags the code tabs write.
@@ -266,6 +268,14 @@ function create(state: ComponentState, adopt = false) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   if (stageElements && isElementStage(slug)) return mountElement(slug, state, sync, message, adopt);
+  if (stageFactory && isElementStage(slug)) return createStageFactory(slug, state, {
+    clicked, sync, message,
+    selected: (selected, label) => {
+      if (current) current.selected = selected;
+      post({ type: 'md3:selected', selected });
+      message(selected ? `${label} selected` : `${label} deselected`);
+    },
+  });
   switch (slug) {
     case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
     case 'avatar': return createAvatar(components.avatar.config(state));

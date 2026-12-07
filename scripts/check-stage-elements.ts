@@ -1,5 +1,6 @@
-// Explicit opt-in draft comparison: bun run test:stage-elements, or set
-// STAGE_ELEMENTS to a comma-separated slug list. Never silently skip a check.
+// Raw API trial: compare a single element with its scene-less factory reference
+// (?stage=factory), not the normal playground's full scenes. Explicit opt-in:
+// bun run test:stage-elements, or STAGE_ELEMENTS as a slug list. Never skip silently.
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -33,7 +34,7 @@ const scenarioValue = (page: Page) => page.locator('#scenario').evaluate(el => S
 
 async function open(page: Page, slug: string, scenario: string, elements: boolean) {
   const query = new URLSearchParams();
-  if (elements) query.set('stage', 'elements');
+  query.set('stage', elements ? 'elements' : 'factory');
   if (scenario !== 'default') query.set('scenario', scenario);
   const search = query.size ? `?${query}` : '';
   const errors: string[] = [];

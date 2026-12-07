@@ -556,11 +556,13 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     || (playgroundMatch && isComponent(playgroundMatch[1]!) && inSection(playgroundMatch[1]!))) {
     const slug = (playgroundMatch?.[1] ?? componentMatch![2])! as keyof typeof components;
     const component = components[slug];
-    const stageElements = url.searchParams.get('stage') === 'elements' && isElementStage(slug);
+    const requestedStage = url.searchParams.get('stage');
+    const stageMode = isElementStage(slug) && (requestedStage === 'elements' || requestedStage === 'factory') ? requestedStage : '';
+    const stageElements = stageMode === 'elements';
     const requestedScenario = component.scenarios.find(item => item.id === url.searchParams.get('scenario'));
     // The scenario rides on the preview request only behind the switch, so the
     // first HTML is that scenario. Without the switch the iframe src is unchanged.
-    const stageScenario = stageElements && requestedScenario ? requestedScenario.id : '';
+    const stageScenario = stageMode && requestedScenario ? requestedScenario.id : '';
     // The first HTML carries the element for a tier-1 page (and the slider), so it
     // can paint before the preview script. Anything else, and a page without the
     // switch, stays an empty stage.
@@ -589,7 +591,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
           ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name)
           : componentOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') })),
       })
-      : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), stageElements, stageScenario, panel: materialPanel(component, slug, themes, !!elementMeta(slug)) });
+      : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), stageElements, stageMode, stageScenario, panel: materialPanel(component, slug, themes, !!elementMeta(slug)) });
   }
   // The Showcase (formerly Examples) was removed (the owner, 2026-11-30); its addresses go to the components.
   else if (/^\/(showcase|examples)\/([a-z-]+\/)?(frame\/[a-z]+\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/' } });
