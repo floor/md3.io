@@ -397,7 +397,7 @@ export function specsRows(params: URLSearchParams): { items: ListItem[]; total: 
     const result = queryTokens(tokens.db, { q: params.get('q') ?? '', material: list('material'), compose: list('compose'), kinds: list('kind'), components: list('component'),
       offset: Math.max(0, Math.floor(Number(params.get('offset')) || 0)), limit: Math.min(1000, Math.max(1, Math.floor(Number(params.get('limit')) || 50))) });
     return { total: result.total, items: result.rows.map(({ component, token }) => ({ id: `${component}:${token.key}`, group: component,
-      html: `<div class="token-row">${tokenCells(token, tokens.owners.get(component)!.roles)}</div>`,
+      html: `<div class="token-row">${tokenCells(token, tokens.owners.get(component)!.roles, true)}</div>`,
       csv: [tokens.names.get(component)!, tokenName(token), token.key, String(token.value ?? ''), String(token.implementations?.material?.value ?? ''), String(token.implementations?.compose?.value ?? '')] })) };
   }
   const requested = params.get('version');
@@ -431,7 +431,7 @@ function createTokenMatrix() {
   const owners = new Map(tokenOwners().map(id => [id, componentTokens(id)!] as const).filter(([, value]) => !!value));
   if (!owners.size) return null;
   const names = new Map(load().components.map(c => [c.id, c.name]));
-  for (const id of owners.keys()) if (!names.has(id)) names.set(id, id.split('-').map(word => word[0]!.toUpperCase() + word.slice(1)).join(' '));
+  for (const id of owners.keys()) if (!names.has(id)) names.set(id, id.charAt(0).toUpperCase() + id.slice(1).replaceAll('-', ' '));
   const entries = [...owners].flatMap(([component, own]) => own.tokens.map(token => ({ component, token })));
   return { owners, names, entries, db: buildTokenIndex(entries) };
 }
@@ -444,9 +444,9 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
     + group('material', 'material', [['match', 'Matches'], ['differs', 'Differs'], ['no-value', 'Not measured'], ['not-applicable', 'Not applicable']])
     + group('compose', 'Compose Material 3', [['match', 'Matches'], ['differs', 'Differs'], ['no-value', 'Not declared'], ['not-applicable', 'Not applicable']])
     + group('kind', 'Kind', [...new Set(tokens.entries.map(({ token }) => kindOf(token)))].sort().map(kind => [kind, kind]))
-    + group('component', 'Component', [...tokens.owners.keys()].map(id => [id, tokens.names.get(id)!])) + '</div></div>';
+    + '</div>' + m('select', { variant: 'outlined', density: 'compact', label: 'Component', value: 'all', class: 'matrix-component' }, m('select-option', { value: 'all' }, 'All components') + [...tokens.owners.keys()].map(id => m('select-option', { value: id }, escape(tokens.names.get(id)!))).join('')) + '</div>';
   const links = [...tokens.owners.keys()].map(id => `<a data-component="${escape(id)}" href="/components/${escape(id)}/specs/">${escape(tokens.names.get(id)!)}</a>`).join('');
-  const fallback = [...tokens.owners].map(([id, own]) => `<h2 class="matrix-group"><a href="/components/${escape(id)}/specs/">${escape(tokens.names.get(id)!)}</a></h2><ul class="token-rows">${own.tokens.map(token => `<li class="token-row">${tokenCells(token, own.roles)}</li>`).join('')}</ul>`).join('');
+  const fallback = [...tokens.owners].map(([id, own]) => `<h2 class="matrix-group"><a href="/components/${escape(id)}/specs/">${escape(tokens.names.get(id)!)}</a></h2><ul class="token-rows">${own.tokens.map(token => `<li class="token-row">${tokenCells(token, own.roles, true)}</li>`).join('')}</ul>`).join('');
   const total = tokens.entries.length;
   return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens"><header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in each implementation.</p>${tokenLegend()}</header>${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${total.toLocaleString('en')}</strong> of ${total.toLocaleString('en')} tokens shown</p><div class="matrix-token-scroll">${tokenColumns()}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div></div><p class="matrix-empty" hidden>No token matches</p><div class="matrix-group-links" hidden>${links}</div></div>` };
 }

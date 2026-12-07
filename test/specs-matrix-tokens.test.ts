@@ -22,7 +22,7 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
     expect(first.total).toBe(entries.length);
     expect(new Set([...first.items, ...second.items].map(r => r.id)).size).toBe(100);
     const entry = entries[0]!;
-    expect(first.items[0]!.html).toBe(`<div class="token-row">${tokenCells(entry.token, componentTokens(entry.component)!.roles)}</div>`);
+    expect(first.items[0]!.html).toBe(`<div class="token-row">${tokenCells(entry.token, componentTokens(entry.component)!.roles, true)}</div>`);
   });
   test('combines implementation statuses, kind, component, name and literal token-id search', () => {
     const entry = entries.find(r => statusOf(r.token.implementations.material?.status ?? '') === 'match')!;
@@ -41,7 +41,12 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
   test('page exposes token filters, linked groups, all four columns and the token empty state', () => {
     const { html } = specsList();
     expect(html).toContain('Every M3 token of every component: its value in M3 and in each implementation.');
-    for (const group of ['material', 'compose', 'kind', 'component']) expect(html).toContain(`data-group="${group}"`);
+    for (const group of ['material', 'compose', 'kind']) expect(html).toContain(`data-group="${group}"`);
+    expect(html).toContain('class="matrix-component"');
+    expect(html).toContain('All components');
+    expect(html).not.toContain('data-group="component"');
+    expect(html).toContain('Scroll fields');
+    expect(html).not.toContain('Scroll Fields');
     expect(html).toContain('href="/components/button/specs/"');
     expect(html).toContain('No token matches');
     expect(html).toContain('Material Design 3</span><span data-col="material">material</span><span data-col="compose">Compose Material 3</span>');

@@ -10,7 +10,7 @@ import 'material/elements/css/button';
 import 'material/elements/css/search';
 import 'material/elements/css/select';
 import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField } from 'material/elements';
-import { createVList, data, groups } from 'vlist';
+import { createVList, data, groups, autosize } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
 import { mountSuccessColor } from './success-color';
@@ -38,6 +38,7 @@ const loadingRow = (coverage: boolean, id: string, tokens = false): string => {
 function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): void {
   page.classList.add('matrix--scripted');
   const search = page.querySelector<Picked>('.matrix-search');
+  const component = page.querySelector<Picked>('.matrix-component');
   const count = page.querySelector<HTMLElement>('[data-matrix-count]');
   const empty = page.querySelector<HTMLElement>('.matrix-empty');
   const picked = (group: string): string[] => {
@@ -49,7 +50,9 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     if (host.dataset.rev) params.set('rev', host.dataset.rev);
     const q = String(search?.value ?? '').trim();
     if (q) params.set('q', q);
-    for (const group of ['status', 'aspect', 'ref', 'kind', 'material', 'compose', 'component']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
+    for (const group of ['status', 'aspect', 'ref', 'kind', 'material', 'compose']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
+    const selected = String(component?.value ?? 'all');
+    if (selected !== 'all') params.set('component', selected);
     return params;
   };
   const rows = async (params: URLSearchParams, signal?: AbortSignal) => {
@@ -62,8 +65,9 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   const list = createVList<ListRow>({
     container: host,
     ariaLabel: host.getAttribute('aria-label') ?? undefined,
-    item: { height: tokens ? 144 : 56, template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? ''), tokens) : `<div class="matrix-row">${row.html}</div>` },
+    item: { ...(tokens ? { estimatedHeight: 72 } : { height: 56 }), template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? ''), tokens) : `<div class="matrix-row">${row.html}</div>` },
   }, [
+    ...(tokens ? [autosize<ListRow>()] : []),
     data<ListRow>({
       adapter: {
         read: async ({ offset, limit, signal }) => {
@@ -85,10 +89,19 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     }),
   ]);
   life.add(() => list.destroy());
+  if (tokens) {
+    let width = host.clientWidth;
+    const measure = () => (list as unknown as { remeasure(): void }).remeasure();
+    const resize = new ResizeObserver(() => { if (width !== host.clientWidth) { width = host.clientWidth; measure(); } });
+    resize.observe(host);
+    life.add(() => resize.disconnect());
+    void document.fonts.ready.then(() => { if (host.isConnected) measure(); });
+  }
 
   // One reference chosen: its column alone.
   const apply = () => { const refs = picked('ref'); page.dataset.only = refs.length === 1 ? refs[0] : ''; void (list as unknown as { reload(): Promise<void> }).reload(); };
   life.events(search)?.addEventListener('input', apply);
+  life.events(component)?.addEventListener('change', apply);
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 
   life.events(page.querySelector('.matrix-copy'))?.addEventListener('click', async () => {
