@@ -187,6 +187,7 @@
       "layout": "stage",
       "set": true,
       "pairs": true,
+      "quads": true,
       "values": [
         {
           "label": "determinate",
@@ -207,6 +208,37 @@
           }
         },
         {
+          "label": "determinate-wavy",
+          "name": "Wavy determinate line, at 60%",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
+          "label": "indeterminate-wavy",
+          "name": "Wavy indeterminate line",
+          "content": {
+            "template": "field",
+            "indeterminate": true,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
+          "label": "determinate-circle-wavy",
+          "name": "Wavy determinate circle, at 60%",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
           "label": "determinate-circle",
           "name": "Determinate circle, at 60%",
           "content": {
@@ -214,6 +246,17 @@
             "variant": "circular",
             "value": 60,
             "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "indeterminate-circle-wavy",
+          "name": "Wavy indeterminate circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "indeterminate": true,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
           }
         },
         {

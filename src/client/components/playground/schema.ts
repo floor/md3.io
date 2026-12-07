@@ -44,6 +44,8 @@ export interface PlaygroundGroupSpec {
   stack?: boolean;
   /** A set's values two to a row: one property across, another down. */
   pairs?: boolean;
+  /** With pairs: four to a row, where a linear value takes two (a wavy circle beside its flat one). */
+  quads?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
 }
