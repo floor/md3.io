@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/navigation-rail/specs",
  "activeTokens": 124,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -32,14 +40,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailVerticalItemTokens.TrailingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -73,14 +81,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailVerticalItemTokens.LeadingSpace",
-     "status": "has-value",
+     "value": "16.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -118,14 +126,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ModalContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -163,9 +171,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -241,7 +249,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -251,14 +259,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -333,7 +341,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
      "status": "no-value",
      "method": "measured"
@@ -378,14 +386,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailCollapsedTokens.ContainerColor",
-     "status": "has-value",
+     "value": "Surface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -419,9 +427,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -494,7 +502,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -504,14 +512,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorShape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -545,9 +553,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -586,14 +594,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailBaselineItemTokens.ActiveIndicatorIconLabelSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -668,14 +676,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "56px",
+     "value": "64px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailBaselineItemTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "64.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -709,9 +717,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "6px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -750,9 +758,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -784,7 +792,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -794,14 +802,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailBaselineItemTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -835,9 +843,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -880,9 +888,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -925,9 +933,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -970,9 +978,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1015,9 +1023,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1060,9 +1068,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1105,9 +1113,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1150,9 +1158,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1195,9 +1203,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1240,9 +1248,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1285,9 +1293,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1330,9 +1338,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1371,9 +1379,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1412,9 +1420,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1453,9 +1461,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1535,14 +1543,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailCollapsedTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1569,7 +1577,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -1579,14 +1587,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailCollapsedTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1620,14 +1628,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "44px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailCollapsedTokens.TopSpace",
-     "status": "has-value",
+     "value": "44.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1702,14 +1710,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "220px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ContainerWidthMinimum",
-     "status": "has-value",
+     "value": "220.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1743,14 +1751,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "360px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ContainerWidthMaximum",
-     "status": "has-value",
+     "value": "360.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1784,14 +1792,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "44px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.TopSpace",
-     "status": "has-value",
+     "value": "44.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1825,14 +1833,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1866,14 +1874,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailExpandedTokens.ModalContainerElevation",
-     "status": "has-value",
+     "value": "Level2",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1907,14 +1915,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailVerticalItemTokens.ActiveIndicatorHeight",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1948,14 +1956,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailVerticalItemTokens.IconLabelSpace",
-     "status": "has-value",
+     "value": "4.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1989,14 +1997,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "LabelMedium",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailVerticalItemTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelMedium",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2030,14 +2038,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailVerticalItemTokens.ActiveIndicatorWidth",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2071,14 +2079,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailHorizontalItemTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2112,14 +2120,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailHorizontalItemTokens.ActiveIndicatorHeight",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2153,9 +2161,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2194,9 +2202,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2235,14 +2243,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "NavigationRailHorizontalItemTokens.IconLabelSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5324,10 +5332,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 6,
-  "mappedRows": 4,
+  "rowsWithMaterialValue": 65,
+  "mappedRows": 63,
   "unmappedRows": 2,
-  "materialTokens": 4,
+  "materialTokens": 49,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

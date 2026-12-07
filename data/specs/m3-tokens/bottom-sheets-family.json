@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/bottom-sheets/specs",
  "activeTokens": 13,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -32,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "-3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -73,9 +81,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -118,14 +126,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SheetBottomTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -245,9 +253,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -286,9 +294,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -331,9 +339,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -365,7 +373,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -375,14 +383,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SheetBottomTokens.DockedMinimizedContainerShape",
-     "status": "has-value",
+     "value": "CornerNone",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -460,14 +468,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SheetBottomTokens.DockedStandardContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -501,14 +509,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SheetBottomTokens.DockedModalContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -615,10 +623,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 10,
-  "mappedRows": 2,
+  "rowsWithMaterialValue": 19,
+  "mappedRows": 11,
   "unmappedRows": 8,
-  "materialTokens": 2,
+  "materialTokens": 11,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

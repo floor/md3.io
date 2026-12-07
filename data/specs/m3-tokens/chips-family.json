@@ -6,6 +6,14 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/chips/specs",
  "activeTokens": 392,
+ "materialRef": "origin/next",
+ "materialRefNote": "",
+ "measured": {
+  "material": {
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
+   "date": "2026-12-07"
+  }
+ },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
@@ -684,7 +692,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -694,14 +702,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.PressedShape",
-     "status": "has-value",
+     "value": "CornerSmall",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -944,14 +952,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.FocusedIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1194,14 +1202,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.DisabledLeadingIconColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1321,14 +1329,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.DisabledTrailingIconColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1444,14 +1452,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedDisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1489,14 +1497,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1534,14 +1542,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedDisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1667,14 +1675,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1708,14 +1716,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1794,14 +1802,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1884,14 +1892,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedLeadingIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1974,14 +1982,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.SelectedTrailingIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2019,14 +2027,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedTrailingIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2064,14 +2072,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2109,14 +2117,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedLeadingIconColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -2198,14 +2206,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2239,14 +2247,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2273,7 +2281,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -2283,14 +2291,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedShape",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -2409,14 +2417,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.Height",
-     "status": "has-value",
+     "value": "32.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2491,14 +2499,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.LabelText",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -2648,7 +2656,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2658,14 +2666,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.AvatarShape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2740,14 +2748,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.AvatarSize",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3068,14 +3076,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.DraggedContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3109,14 +3117,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedDisabledOutlineOpacity",
-     "status": "has-value",
+     "value": "0.1",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -3154,14 +3162,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.UnselectedDisabledOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3195,14 +3203,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "ChipsTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3371,14 +3379,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3412,14 +3420,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedPressedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3498,14 +3506,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedFocusContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3674,14 +3682,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3715,14 +3723,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedHoverContainerElevation",
-     "status": "has-value",
+     "value": "Level2",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3801,14 +3809,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedDisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3846,14 +3854,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedDisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3887,14 +3895,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedDisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4063,14 +4071,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainerLow",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4104,14 +4112,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.ElevatedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4149,14 +4157,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FlatOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4190,14 +4198,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FlatOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4231,14 +4239,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FlatContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4444,14 +4452,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedPressedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4485,14 +4493,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedFocusContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4530,14 +4538,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FlatFocusOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -4571,14 +4579,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedHoverContainerElevation",
-     "status": "has-value",
+     "value": "Level2",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4612,14 +4620,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedDisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4657,14 +4665,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedDisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4698,14 +4706,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FlatDisabledOutlineOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4743,14 +4751,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FlatDisabledOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4784,14 +4792,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedDisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4874,14 +4882,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainerLow",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4915,14 +4923,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.ElevatedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4956,14 +4964,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedHoverContainerElevation",
-     "status": "has-value",
+     "value": "Level2",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4997,14 +5005,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedFocusContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5120,14 +5128,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedDisabledContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5165,14 +5173,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedDisabledContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5206,14 +5214,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedDisabledContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5431,14 +5439,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedSelectedContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5476,14 +5484,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedUnselectedContainerColor",
-     "status": "has-value",
+     "value": "SurfaceContainerLow",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5517,14 +5525,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5738,14 +5746,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FlatOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5779,14 +5787,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FlatContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -5824,14 +5832,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FlatOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6794,14 +6802,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedDraggedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6884,14 +6892,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedDraggedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7457,14 +7465,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7502,14 +7510,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8034,14 +8042,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedFocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8079,14 +8087,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedFocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8124,14 +8132,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedFocusOutlineColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8656,14 +8664,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedHoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8746,14 +8754,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedHoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8926,14 +8934,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -8971,14 +8979,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9012,14 +9020,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9143,14 +9151,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9184,14 +9192,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9229,14 +9237,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.UnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9577,14 +9585,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DisabledSelectedContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9622,14 +9630,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DisabledSelectedContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9663,14 +9671,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DisabledUnselectedOutlineOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9708,14 +9716,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DisabledUnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9749,14 +9757,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FlatDisabledOutlineOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9794,14 +9802,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FlatDisabledOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9839,14 +9847,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FlatFocusOutlineColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -9966,14 +9974,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10093,14 +10101,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10220,14 +10228,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -10347,14 +10355,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusIndicatorColor",
-     "status": "has-value",
+     "value": "Secondary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11603,14 +11611,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DraggedContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11648,14 +11656,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11689,14 +11697,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -12113,14 +12121,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -12154,14 +12162,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "InputChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -12526,14 +12534,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -12776,14 +12784,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -12821,14 +12829,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -12862,14 +12870,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -12907,14 +12915,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13034,14 +13042,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.DraggedContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13079,14 +13087,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SuggestionChipTokens.DraggedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13206,14 +13214,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.ElevatedPressedContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13247,14 +13255,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatSelectedHoverContainerElevation",
-     "status": "has-value",
+     "value": "Level1",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13288,14 +13296,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatUnselectedHoverContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13329,14 +13337,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatSelectedPressedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13370,14 +13378,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatUnselectedPressedContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13415,14 +13423,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.UnselectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13460,14 +13468,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.SelectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13758,14 +13766,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13803,14 +13811,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatUnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OutlineVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13844,14 +13852,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatUnselectedOutlineWidth",
-     "status": "has-value",
+     "value": "1.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13930,14 +13938,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatSelectedOutlineWidth",
-     "status": "has-value",
+     "value": "0.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -13971,14 +13979,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -14221,14 +14229,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.UnselectedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14266,14 +14274,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.SelectedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14352,14 +14360,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatDisabledUnselectedOutlineColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14393,14 +14401,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatDisabledUnselectedOutlineOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14438,14 +14446,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatDisabledSelectedContainerColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14479,14 +14487,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatDisabledSelectedContainerOpacity",
-     "status": "has-value",
+     "value": "0.12",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14524,14 +14532,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14565,14 +14573,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14610,14 +14618,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatUnselectedFocusOutlineColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14651,14 +14659,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatSelectedFocusContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14692,14 +14700,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.FlatUnselectedFocusContainerElevation",
-     "status": "has-value",
+     "value": "Level0",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14737,14 +14745,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.UnselectedFocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14782,14 +14790,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.SelectedFocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -14999,14 +15007,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.UnselectedHoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15044,14 +15052,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.SelectedHoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15257,14 +15265,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.DraggedContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15302,14 +15310,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.UnselectedDraggedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurfaceVariant",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15347,14 +15355,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FilterChipTokens.SelectedDraggedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15609,14 +15617,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DraggedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15736,14 +15744,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DraggedContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15826,14 +15834,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.PressedLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16002,14 +16010,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.FocusLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16178,14 +16186,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.HoverLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16391,14 +16399,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextOpacity",
-     "status": "has-value",
+     "value": "0.38",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16436,14 +16444,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.DisabledLabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16567,14 +16575,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextColor",
-     "status": "has-value",
+     "value": "OnSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16649,14 +16657,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "AssistChipTokens.LabelTextFont",
-     "status": "has-value",
+     "value": "LabelLarge",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -16918,6 +16926,18 @@
  ],
  "measuredUnmappedRows": [
   {
+   "row": "chips/avatar-opacity/input/disabled",
+   "property": "Disabled avatar opacity \u00b7 md.comp.input-chip.with-avatar.disabled.avatar.opacity",
+   "materialValue": "0.14",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/close-target/input",
+   "property": "Close icon target height",
+   "materialValue": "32px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
    "row": "chips/element-gap/assist",
    "property": "Leading icon to label gap",
    "materialValue": "8px",
@@ -16933,6 +16953,192 @@
    "row": "chips/element-gap/suggestion",
    "property": "Leading icon to label gap",
    "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-box/filter",
+   "property": "Leading icon size \u00b7 md.comp.filter-chip.with-icon.icon.size",
+   "materialValue": "18px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-box/input",
+   "property": "Leading icon size \u00b7 md.comp.input-chip.with-leading-icon.leading-icon.size",
+   "materialValue": "18px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-box/suggestion",
+   "property": "Leading icon size \u00b7 md.comp.suggestion-chip.with-leading-icon.leading-icon.size",
+   "materialValue": "18px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/assist/disabled",
+   "property": "Disabled leading icon colour \u00b7 md.comp.assist-chip.with-icon.disabled.icon.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/assist/dragged",
+   "property": "Leading icon colour \u00b7 md.comp.assist-chip.with-icon.dragged.icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/assist/focus",
+   "property": "Leading icon colour \u00b7 md.comp.assist-chip.with-icon.focus.icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/assist/hover",
+   "property": "Leading icon colour \u00b7 md.comp.assist-chip.with-icon.hover.icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/assist/pressed",
+   "property": "Leading icon colour \u00b7 md.comp.assist-chip.with-icon.pressed.icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/assist/rest",
+   "property": "Leading icon colour \u00b7 md.comp.assist-chip.with-icon.icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/filter/disabled",
+   "property": "Disabled leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.disabled.leading-icon.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/filter/dragged",
+   "property": "Leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.unselected.dragged.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/filter/focus",
+   "property": "Leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.unselected.focus.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/filter/hover",
+   "property": "Leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.unselected.hover.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/filter/pressed",
+   "property": "Leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.unselected.pressed.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/filter/rest",
+   "property": "Leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.unselected.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/input/disabled",
+   "property": "Disabled leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.disabled.leading-icon.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/input/dragged",
+   "property": "Leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.unselected.dragged.leading-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/input/focus",
+   "property": "Leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.unselected.focus.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/input/hover",
+   "property": "Leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.unselected.hover.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/input/pressed",
+   "property": "Leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.unselected.pressed.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/input/rest",
+   "property": "Leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.unselected.leading-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/suggestion/disabled",
+   "property": "Disabled leading icon colour \u00b7 md.comp.suggestion-chip.with-leading-icon.disabled.leading-icon.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/suggestion/dragged",
+   "property": "Leading icon colour \u00b7 md.comp.suggestion-chip.with-leading-icon.dragged.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/suggestion/focus",
+   "property": "Leading icon colour \u00b7 md.comp.suggestion-chip.with-leading-icon.focus.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/suggestion/hover",
+   "property": "Leading icon colour \u00b7 md.comp.suggestion-chip.with-leading-icon.hover.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/suggestion/pressed",
+   "property": "Leading icon colour \u00b7 md.comp.suggestion-chip.with-leading-icon.pressed.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-colour/suggestion/rest",
+   "property": "Leading icon colour \u00b7 md.comp.suggestion-chip.with-leading-icon.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-opacity/assist/disabled",
+   "property": "Disabled leading icon opacity \u00b7 md.comp.assist-chip.with-icon.disabled.icon.opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-opacity/filter/disabled",
+   "property": "Disabled leading icon opacity \u00b7 md.comp.filter-chip.with-leading-icon.disabled.leading-icon.opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-opacity/input/disabled",
+   "property": "Disabled leading icon opacity \u00b7 md.comp.input-chip.with-leading-icon.disabled.leading-icon.opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/icon-opacity/suggestion/disabled",
+   "property": "Disabled leading icon opacity \u00b7 md.comp.suggestion-chip.with-leading-icon.disabled.leading-icon.opacity",
+   "materialValue": "0.38",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -16970,13 +17176,511 @@
    "property": "Selected filter chip focus ring radius",
    "materialValue": "10004px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/filter/dragged",
+   "property": "Selected leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.selected.dragged.leading-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/filter/focus",
+   "property": "Selected leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.selected.focus.leading-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/filter/hover",
+   "property": "Selected leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.selected.hover.leading-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/filter/pressed",
+   "property": "Selected leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.selected.pressed.leading-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/filter/rest",
+   "property": "Selected leading icon colour \u00b7 md.comp.filter-chip.with-leading-icon.selected.leading-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/input/dragged",
+   "property": "Selected leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.selected.dragged.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/input/focus",
+   "property": "Selected leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.selected.focus.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/input/hover",
+   "property": "Selected leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.selected.hover.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/input/pressed",
+   "property": "Selected leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.selected.pressed.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-icon/input/rest",
+   "property": "Selected leading icon colour \u00b7 md.comp.input-chip.with-leading-icon.selected.leading-icon.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/filter/dragged",
+   "property": "Selected trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.selected.dragged.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/filter/focus",
+   "property": "Selected trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.selected.focus.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/filter/hover",
+   "property": "Selected trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.selected.hover.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/filter/pressed",
+   "property": "Selected trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.selected.pressed.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/filter/rest",
+   "property": "Selected trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.selected.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/input/dragged",
+   "property": "Selected trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.selected.dragged.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/input/focus",
+   "property": "Selected trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.selected.focus.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/input/hover",
+   "property": "Selected trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.selected.hover.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/input/pressed",
+   "property": "Selected trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.selected.pressed.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/selected-trailing/input/rest",
+   "property": "Selected trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.selected.trailing-icon.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/assist/dragged",
+   "property": "State layer colour \u00b7 md.comp.assist-chip.dragged.state-layer.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/assist/focus",
+   "property": "State layer colour \u00b7 md.comp.assist-chip.focus.state-layer.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/assist/hover",
+   "property": "State layer colour \u00b7 md.comp.assist-chip.hover.state-layer.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/assist/pressed",
+   "property": "State layer colour \u00b7 md.comp.assist-chip.pressed.state-layer.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/dragged",
+   "property": "State layer colour \u00b7 md.comp.filter-chip.unselected.dragged.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/focus",
+   "property": "State layer colour \u00b7 md.comp.filter-chip.unselected.focus.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/hover",
+   "property": "State layer colour \u00b7 md.comp.filter-chip.unselected.hover.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/pressed",
+   "property": "State layer colour \u00b7 md.comp.filter-chip.unselected.pressed.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/selected/dragged",
+   "property": "Selected state layer colour \u00b7 md.comp.filter-chip.selected.dragged.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/selected/focus",
+   "property": "Selected state layer colour \u00b7 md.comp.filter-chip.selected.focus.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/selected/hover",
+   "property": "Selected state layer colour \u00b7 md.comp.filter-chip.selected.hover.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/filter/selected/pressed",
+   "property": "Selected state layer colour \u00b7 md.comp.filter-chip.selected.pressed.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/dragged",
+   "property": "State layer colour \u00b7 md.comp.input-chip.unselected.dragged.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/focus",
+   "property": "State layer colour \u00b7 md.comp.input-chip.unselected.focus.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/hover",
+   "property": "State layer colour \u00b7 md.comp.input-chip.unselected.hover.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/pressed",
+   "property": "State layer colour \u00b7 md.comp.input-chip.unselected.pressed.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/selected/dragged",
+   "property": "Selected state layer colour \u00b7 md.comp.input-chip.selected.dragged.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/selected/focus",
+   "property": "Selected state layer colour \u00b7 md.comp.input-chip.selected.focus.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/selected/hover",
+   "property": "Selected state layer colour \u00b7 md.comp.input-chip.selected.hover.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/input/selected/pressed",
+   "property": "Selected state layer colour \u00b7 md.comp.input-chip.selected.pressed.state-layer.color",
+   "materialValue": "OnSecondaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/suggestion/dragged",
+   "property": "State layer colour \u00b7 md.comp.suggestion-chip.dragged.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/suggestion/focus",
+   "property": "State layer colour \u00b7 md.comp.suggestion-chip.focus.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/suggestion/hover",
+   "property": "State layer colour \u00b7 md.comp.suggestion-chip.hover.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-colour/suggestion/pressed",
+   "property": "State layer colour \u00b7 md.comp.suggestion-chip.pressed.state-layer.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/assist/dragged",
+   "property": "State layer opacity \u00b7 md.comp.assist-chip.dragged.state-layer.opacity",
+   "materialValue": "0.16",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/assist/focus",
+   "property": "State layer opacity \u00b7 md.comp.assist-chip.focus.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/assist/hover",
+   "property": "State layer opacity \u00b7 md.comp.assist-chip.hover.state-layer.opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/assist/pressed",
+   "property": "State layer opacity \u00b7 md.comp.assist-chip.pressed.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/dragged",
+   "property": "State layer opacity \u00b7 md.comp.filter-chip.unselected.dragged.state-layer.opacity",
+   "materialValue": "0.16",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/focus",
+   "property": "State layer opacity \u00b7 md.comp.filter-chip.unselected.focus.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/hover",
+   "property": "State layer opacity \u00b7 md.comp.filter-chip.unselected.hover.state-layer.opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/pressed",
+   "property": "State layer opacity \u00b7 md.comp.filter-chip.unselected.pressed.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/selected/dragged",
+   "property": "Selected state layer opacity \u00b7 md.comp.filter-chip.selected.dragged.state-layer.opacity",
+   "materialValue": "0.16",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/selected/focus",
+   "property": "Selected state layer opacity \u00b7 md.comp.filter-chip.selected.focus.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/selected/hover",
+   "property": "Selected state layer opacity \u00b7 md.comp.filter-chip.selected.hover.state-layer.opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/filter/selected/pressed",
+   "property": "Selected state layer opacity \u00b7 md.comp.filter-chip.selected.pressed.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/dragged",
+   "property": "State layer opacity \u00b7 md.comp.input-chip.unselected.dragged.state-layer.opacity",
+   "materialValue": "0.16",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/focus",
+   "property": "State layer opacity \u00b7 md.comp.input-chip.unselected.focus.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/hover",
+   "property": "State layer opacity \u00b7 md.comp.input-chip.unselected.hover.state-layer.opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/pressed",
+   "property": "State layer opacity \u00b7 md.comp.input-chip.unselected.pressed.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/selected/dragged",
+   "property": "Selected state layer opacity \u00b7 md.comp.input-chip.selected.dragged.state-layer.opacity",
+   "materialValue": "0.16",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/selected/focus",
+   "property": "Selected state layer opacity \u00b7 md.comp.input-chip.selected.focus.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/selected/hover",
+   "property": "Selected state layer opacity \u00b7 md.comp.input-chip.selected.hover.state-layer.opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/input/selected/pressed",
+   "property": "Selected state layer opacity \u00b7 md.comp.input-chip.selected.pressed.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/suggestion/dragged",
+   "property": "State layer opacity \u00b7 md.comp.suggestion-chip.dragged.state-layer.opacity",
+   "materialValue": "0.16",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/suggestion/focus",
+   "property": "State layer opacity \u00b7 md.comp.suggestion-chip.focus.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/suggestion/hover",
+   "property": "State layer opacity \u00b7 md.comp.suggestion-chip.hover.state-layer.opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/state-layer-opacity/suggestion/pressed",
+   "property": "State layer opacity \u00b7 md.comp.suggestion-chip.pressed.state-layer.opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/filter/disabled",
+   "property": "Trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.disabled.trailing-icon.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/filter/dragged",
+   "property": "Trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.unselected.dragged.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/filter/focus",
+   "property": "Trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.unselected.focus.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/filter/hover",
+   "property": "Trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.unselected.hover.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/filter/pressed",
+   "property": "Trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.unselected.pressed.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/filter/rest",
+   "property": "Trailing icon colour \u00b7 md.comp.filter-chip.with-trailing-icon.unselected.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/input/disabled",
+   "property": "Trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.disabled.trailing-icon.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/input/dragged",
+   "property": "Trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.unselected.dragged.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/input/focus",
+   "property": "Trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.unselected.focus.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/input/hover",
+   "property": "Trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.unselected.hover.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/input/pressed",
+   "property": "Trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.unselected.pressed.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-colour/input/rest",
+   "property": "Trailing icon colour \u00b7 md.comp.input-chip.with-trailing-icon.unselected.trailing-icon.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-icon-box/input",
+   "property": "Trailing icon size \u00b7 md.comp.input-chip.with-trailing-icon.trailing-icon.size",
+   "materialValue": "18px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-opacity/filter/disabled",
+   "property": "Disabled trailing icon opacity \u00b7 md.comp.filter-chip.with-trailing-icon.disabled.trailing-icon.opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "chips/trailing-opacity/input/disabled",
+   "property": "Disabled trailing icon opacity \u00b7 md.comp.input-chip.with-trailing-icon.disabled.trailing-icon.opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 33,
-  "mappedRows": 24,
-  "unmappedRows": 9,
-  "materialTokens": 17,
+  "rowsWithMaterialValue": 288,
+  "mappedRows": 163,
+  "unmappedRows": 125,
+  "materialTokens": 155,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
