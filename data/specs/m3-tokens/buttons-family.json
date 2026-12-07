@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "8afcf8fb22f0e7e806692aa42ec2ac62fe5d75cd",
+   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
    "date": "2026-12-07"
   }
  },
@@ -535,7 +535,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "12px",
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -545,14 +545,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "differs",
+     "value": "CornerFull",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "CornerFull",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -15052,7 +15052,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "12px",
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -15062,14 +15062,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "differs",
+     "value": "CornerFull",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "CornerMedium",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {

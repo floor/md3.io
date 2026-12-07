@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "8afcf8fb22f0e7e806692aa42ec2ac62fe5d75cd",
+   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
    "date": "2026-12-07"
   }
  },
@@ -2675,7 +2675,7 @@
   {
    "row": "button-group/selected-corner/standard/square/s",
    "property": "Selected item corner",
-   "materialValue": "CornerMedium",
+   "materialValue": "CornerFull",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
