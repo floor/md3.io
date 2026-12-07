@@ -7,7 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
 import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
-import { Marked, type Tokens } from 'marked';
+import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
@@ -303,6 +303,7 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
   const toc: { title: string; id: string }[] = [];
   const headingId = headingIds();
   const parser = new Marked();
+  let tableLabel = 'Table';
   // The page's `example` blocks follow the reader's framework, which the chips at the top
   // of the page pick (document.eta): the same choice as the playgrounds.
   let examples = false;
@@ -323,7 +324,14 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
       const { title, id } = headingId(token.text);
       if (token.depth === 2) toc.push({ title, id });
       const legacy = guide ? `<span id="${guide.id}-${id}" class="doc-anchor-alias" aria-hidden="true"></span>` : '';
-      return `<h${token.depth} id="${id}">${legacy}${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`;
+      const heading = this.parser.parseInline(token.tokens);
+      // Remove inline markup while preserving the renderer's HTML entities.
+      tableLabel = heading.replace(/<[^>]*>/g, '').trim().replaceAll('"', '&quot;') || 'Table';
+      return `<h${token.depth} id="${id}">${legacy}${heading}</h${token.depth}>\n`;
+    },
+    table(token: Tokens.Table) {
+      // The box scrolls sideways when the table is wider than its column.
+      return `<div class="md-table" tabindex="0" role="region" aria-label="${tableLabel}">${Renderer.prototype.table.call(this, token)}</div>\n`;
     },
     link(this: { parser: { parseInline: (tokens: Tokens.Generic[]) => string } }, token: Tokens.Link) {
       let href = token.href;
@@ -337,10 +345,7 @@ function renderMarkdown(source: string, guide?: FrameworkGuide) {
       return `<a href="${escapeHTML(href)}"${token.title ? ` title="${escapeHTML(token.title)}"` : ''}>${this.parser.parseInline(token.tokens)}</a>`;
     },
   } });
-  // Each table fills the column and scrolls sideways in its own box when it is wider.
-  const html = (parser.parse(source) as string)
-    .replaceAll('<table>', '<div class="md-table"><table>')
-    .replaceAll('</table>', '</table></div>');
+  const html = parser.parse(source) as string;
   return { html, toc, examples };
 }
 
