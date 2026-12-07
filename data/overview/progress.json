@@ -135,6 +135,7 @@
       "layout": "stage",
       "set": true,
       "pairs": true,
+      "quads": true,
       "values": [
         {
           "label": "thin",
@@ -157,6 +158,28 @@
           }
         },
         {
+          "label": "thin-wavy",
+          "name": "Wavy thin line",
+          "content": {
+            "template": "field",
+            "thickness": "thin",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
+          "label": "thick-wavy",
+          "name": "Wavy thick line",
+          "content": {
+            "template": "field",
+            "thickness": "thick",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
           "label": "thin-circle",
           "name": "Thin circle",
           "content": {
@@ -165,6 +188,18 @@
             "thickness": "thin",
             "value": 60,
             "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "thin-circle-wavy",
+          "name": "Wavy thin circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "thickness": "thin",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
           }
         },
         {
@@ -177,6 +212,18 @@
             "value": 60,
             "ariaLabel": "Progress"
           }
+        },
+        {
+          "label": "thick-circle-wavy",
+          "name": "Wavy thick circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "thickness": "thick",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
         }
       ]
     },
@@ -187,6 +234,7 @@
       "layout": "stage",
       "set": true,
       "pairs": true,
+      "quads": true,
       "values": [
         {
           "label": "determinate",
@@ -207,6 +255,26 @@
           }
         },
         {
+          "label": "determinate-wavy",
+          "name": "Wavy determinate line, at 60%",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
+          "label": "indeterminate-wavy",
+          "name": "Wavy indeterminate line",
+          "content": {
+            "template": "field",
+            "indeterminate": true,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
           "label": "determinate-circle",
           "name": "Determinate circle, at 60%",
           "content": {
@@ -214,6 +282,17 @@
             "variant": "circular",
             "value": 60,
             "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "determinate-circle-wavy",
+          "name": "Wavy determinate circle, at 60%",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
           }
         },
         {
@@ -225,6 +304,17 @@
             "indeterminate": true,
             "ariaLabel": "Progress"
           }
+        },
+        {
+          "label": "indeterminate-circle-wavy",
+          "name": "Wavy indeterminate circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "indeterminate": true,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
         }
       ]
     },
@@ -235,6 +325,7 @@
       "layout": "stage",
       "set": true,
       "pairs": true,
+      "quads": true,
       "values": [
         {
           "label": "off",
@@ -256,6 +347,27 @@
           }
         },
         {
+          "label": "off-wavy",
+          "name": "Wavy line without the percentage",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
+          }
+        },
+        {
+          "label": "on-wavy",
+          "name": "Wavy line with the percentage",
+          "content": {
+            "template": "field",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "showLabel": true,
+            "shape": "wavy"
+          }
+        },
+        {
           "label": "off-circle",
           "name": "Circle without the percentage",
           "content": {
@@ -263,6 +375,17 @@
             "variant": "circular",
             "value": 60,
             "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "off-circle-wavy",
+          "name": "Wavy circle without the percentage",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
           }
         },
         {
@@ -274,6 +397,18 @@
             "value": 60,
             "ariaLabel": "Progress",
             "showLabel": true
+          }
+        },
+        {
+          "label": "on-circle-wavy",
+          "name": "Wavy circle with the percentage",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "value": 60,
+            "ariaLabel": "Progress",
+            "showLabel": true,
+            "shape": "wavy"
           }
         }
       ]
