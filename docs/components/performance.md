@@ -17,10 +17,7 @@ in Chromium after garbage collection. It reports the median per-instance cost se
 for factories and custom elements. A ceiling is the limit that fails the
 [heap budget workflow][heap-workflow].
 
-<!-- TODO: Render the measured release, commit, date, memory table and method from
-data/heap-budgets.json after material ships the export. Copy it with bun run heap-budgets:sync. -->
-
-The per-component results will appear here with the release’s measurement file.
+<!-- heap-report -->
 
 ## What was done
 
@@ -70,14 +67,11 @@ session and environment.
 
 ## Measuring
 
-From a checkout of material, run the [heap budget check][heap]. The
-[workflow][heap-workflow] installs Chromium with Playwright before running it:
+The [workflow][heap-workflow] installs Chromium with Playwright. From a checkout
+of material, install Chromium with `bunx playwright install chromium`, then run
+the [heap budget check][heap].
 
-```bash
-bunx playwright install chromium
-bun run build
-bun run heap-budgets:check
-```
+<!-- heap-command -->
 
 [deferred]: https://github.com/floor/material/blob/v3.11.0/CHANGELOG.md#3110---2026-11-10
 [imports]: https://github.com/floor/material/blob/v3.17.0/CHANGELOG.md#3170---2026-12-04

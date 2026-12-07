@@ -2,6 +2,7 @@
 // The Performance page will consume this copy when material ships the export.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { heapBudgetFile, parseHeapBudgets } from '../src/server/material-heap-budgets';
 
 const root = resolve(import.meta.dir, '..');
 const { version } = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string };
@@ -10,11 +11,7 @@ const response = await fetch(url);
 if (!response.ok) throw new Error(`${url} answered ${response.status}`);
 
 const body = await response.text();
-const report = JSON.parse(body) as { version?: unknown } | null;
-if (report?.version !== version) {
-  throw new Error(`${url}: expected material ${version}, got ${JSON.stringify(report?.version) ?? 'no version'}`);
-}
+parseHeapBudgets(body, version);
 
-const target = 'data/heap-budgets.json';
-writeFileSync(resolve(root, target), body);
-console.log(`${target}: material ${version}`);
+writeFileSync(resolve(root, heapBudgetFile), body);
+console.log(`${heapBudgetFile}: material ${version}`);

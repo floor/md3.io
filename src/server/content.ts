@@ -5,6 +5,7 @@ import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookm
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
+import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
 import { Marked, type Tokens } from 'marked';
 import hljs from 'highlight.js';
@@ -237,8 +238,10 @@ const withLibraryFacts = (source: string): string => source.includes('{{material
   })
   : source;
 /** A document's markdown, without its front matter, with the library's facts filled in. */
-export const documentSource = (slug: string): string =>
-  withAccessibility(slug, withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')));
+export const documentSource = (slug: string): string => {
+  const source = withLibraryFacts(readFileSync(resolve(root, documentFile(slug)), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''));
+  return withAccessibility(slug, slug === 'performance' ? withHeapBudgets(source, libraryVersion()) : source);
+};
 /** One document's heading ids, in order: a slug of the title, numbered when it repeats. */
 export function headingIds(): (text: string) => { title: string; id: string } {
   const ids = new Map<string, number>();
