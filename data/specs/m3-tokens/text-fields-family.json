@@ -10,7 +10,7 @@
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b504111c8c7779e54ee8b6fe3fe3a6a7445582c6",
+   "version": "8afcf8fb22f0e7e806692aa42ec2ac62fe5d75cd",
    "date": "2026-12-07"
   }
  },
@@ -18819,9 +18819,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -18860,9 +18860,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -18901,9 +18901,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -18942,9 +18942,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -18983,9 +18983,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -20010,9 +20010,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -20055,9 +20055,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -23296,9 +23296,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -23566,9 +23566,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -23607,7 +23607,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": "0px",
      "resolved": null,
      "status": "differs",
      "method": "measured"
@@ -24078,9 +24078,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.12",
+     "value": "1",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -24164,9 +24164,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -24836,9 +24836,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -24877,9 +24877,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -24918,9 +24918,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -24959,9 +24959,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -25000,9 +25000,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -25381,9 +25381,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Outline",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -25422,9 +25422,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -25625,10 +25625,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 154,
-  "mappedRows": 131,
+  "rowsWithMaterialValue": 215,
+  "mappedRows": 192,
   "unmappedRows": 23,
-  "materialTokens": 131,
+  "materialTokens": 143,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
