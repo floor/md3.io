@@ -3,8 +3,9 @@ import { readFileSync, mkdtempSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { previewDecision } from '../src/server/preview-version';
-import { previewSiteLink, isNewer } from '../src/server/releases';
+import { isNewer } from '../src/server/releases';
 import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from '../src/server/next-preview';
+import { releaseSiteUrl } from '../src/shared/release-site';
 import { handleRequest, createRequestHandler } from '../server';
 
 const metadata: PreviewMetadata = { version: '3.18.0-next.10', published: '2026-12-06T09:00:00.000Z', gitHead: 'a'.repeat(40), sha: '123abcd' };
@@ -31,28 +32,54 @@ describe('preview update decision', () => {
     expect(previewDecision('3.18.0-a.1', '3.18.0-a', sha).tag).toBe('next');
     for (const bad of ['3.18.0-next.01', '3.18.0-next.1\nbun run other', '--help', '3.18.0+']) expect(() => previewDecision(bad, '3.17.2', sha)).toThrow();
   });
-  test('only an ahead release offers the home preview link', () => {
-    expect(previewSiteLink('3.18.0-next.1', '3.17.2')).toContain('href="https://next.md3.io/"');
-    expect(previewSiteLink('3.18.0-next.1', '3.17.2')).toContain('data-release="next"');
-    for (const next of ['3.17.2', '3.17.2-next.1', '3.16.0-next.1']) expect(previewSiteLink(next, '3.17.2')).toBe('');
+  test('release site links preserve the path, query and fragment without a local port', () => {
+    expect(releaseSiteUrl('next', 'http://127.0.0.1:4307/components/button/?framework=react#code')).toBe('https://next.md3.io/components/button/?framework=react#code');
+    expect(releaseSiteUrl('latest', 'https://next.md3.io/get-started/?x=1#install')).toBe('https://md3.io/get-started/?x=1#install');
     expect(isNewer('3.18.0-2', '3.18.0-a')).toBe(false);
   });
 });
 
 describe('opt-in preview responses', () => {
-  test('each kind of HTML page has one material banner; canonicals remain production', async () => {
+  test('the running version is escaped in the hero chip label', async () => {
+    const handler = createRequestHandler({ ...metadata, version: '3.18.0-next.1<img src=x onerror=alert(1)>' });
+    const body = await (await handler(request('/'))).text();
+    expect(body).toContain('Preview 3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
+    expect(body).not.toContain('<img src=x onerror=alert(1)>');
+  });
+  test('preview pages have a stable identity but no banner; shell pages have a rail label and footer link', async () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
-      const response = await preview(request(path));
-      const body = await response.text();
-      expect(body.match(/<aside aria-label="Material next preview">/g)?.length, path).toBe(1);
-      expect(body).toContain('<m-card');
-      expect(body).toContain('Preview: material 3.18.0-next.10');
+      const body = await (await preview(request(path))).text();
+      expect(body.match(/<meta name="md3-preview"/g)?.length, path).toBe(1);
       expect(body).toContain('<meta name="md3-preview" content="material 3.18.0-next.10; next 123abcd">');
-      expect(body).toContain('6 Dec 2026');
-      expect(body).toContain(`https://github.com/floor/material/commit/${'a'.repeat(40)}`);
-      expect(body).toContain('md3.io next 123abcd');
-      expect(body).toContain('https://github.com/floor/material/issues/new/choose');
-      if (!path.startsWith('/preview/')) expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
+      expect(body).not.toContain('next-preview-banner');
+      expect(body).not.toContain('data-next-preview');
+      if (!path.startsWith('/preview/')) {
+        expect(body).toContain('data-navigation-shell="site-v1" data-release="next"');
+        expect(body).not.toContain("localStorage.getItem('md3-release')");
+        expect(body).toContain('data-preview-label');
+        expect(body).toContain('https://github.com/floor/material/issues/new/choose');
+        expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
+      }
+      if (path === '/') {
+        expect(body).toContain('Preview 3.18.0-next.10');
+        expect(body).toContain('data-site-release="next"');
+        expect(body).toContain('value="next"');
+        expect(body).toContain('doc-install__release--default" data-release="next"');
+        expect(body).toContain('6 Dec 2026');
+        expect(body).toContain('md3.io next 123abcd');
+      }
+    }
+  });
+  test('request-scoped preview metadata never leaks into production or the cached rail', async () => {
+    for (let i = 0; i < 3; i++) {
+      const [next, stable] = await Promise.all([preview(request('/components/button/')), handleRequest(request('/components/button/'))]);
+      const nextBody = await next.text(), stableBody = await stable.text();
+      expect(nextBody).toContain('data-preview-label');
+      expect(stableBody).not.toContain('data-preview-label');
+      expect(stableBody).not.toContain('name="md3-preview"');
+      expect(stableBody).not.toContain('Report an issue');
+      expect(stableBody).toContain('data-navigation-shell="site-v1" data-release="latest"');
+      expect(stableBody).not.toContain("localStorage.getItem('md3-release')");
     }
   });
   test('robots denies crawling and the sitemap is absent, including HEAD', async () => {
@@ -118,16 +145,20 @@ test('updater continues from its parsed block after its file is replaced', async
   expect(readFileSync(file, 'utf8')).toBe('broken replacement\n');
 });
 
-test('home link follows a refreshed registry without a page cache', async () => {
+test('home site selection does not follow a saved or refreshed npm dist-tag', async () => {
   const { refreshReleases } = await import('../src/server/releases');
   const originalFetch = globalThis.fetch;
   let next = '3.18.0-next.10';
   globalThis.fetch = Object.assign(async () => Response.json({ latest: '3.17.2', next }), { preconnect: originalFetch.preconnect });
   try {
-    await refreshReleases();
-    expect(await (await handleRequest(request('/'))).text()).toContain('See the site on this version');
-    next = '3.17.2';
-    await refreshReleases();
-    expect(await (await handleRequest(request('/'))).text()).not.toContain('See the site on this version');
+    for (const version of ['3.18.0-next.10', '3.17.2']) {
+      next = version; await refreshReleases();
+      const stable = await (await handleRequest(request('/'))).text();
+      const nextBody = await (await preview(request('/'))).text();
+      expect(stable).toContain('data-site-release="latest"');
+      expect(stable).not.toContain('See the site on this version');
+      expect(nextBody).toContain('data-site-release="next"');
+      expect(nextBody).toContain('Preview 3.18.0-next.10');
+    }
   } finally { globalThis.fetch = originalFetch; }
 });
