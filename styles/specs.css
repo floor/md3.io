@@ -362,3 +362,7 @@
 .status-dot--candidate { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-outline); }
 .matrix-tick--candidate { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
 .component-coverage__candidate { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }
+.status-dot--not-yet-measured, .matrix-tick--not-yet-measured { background: var(--mtrl-sys-color-outline-variant); }
+.status-dot--not-measurable { background: transparent; border: 1.5px dashed var(--mtrl-sys-color-outline); box-sizing: border-box; }
+.matrix-tick--not-measurable, .matrix-tick--not-applicable { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
+.component-coverage__status-note { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }

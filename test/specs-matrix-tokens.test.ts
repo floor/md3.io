@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { buildTokenIndex, queryTokens } from '../src/server/specs-db';
-import { componentTokens, tokenOwners, kindOf, statusOf, tokenCells } from '../src/server/specs-tokens';
+import { componentTokens, tokenOwners, kindOf, statusOf, implementationStatus, tokenCells } from '../src/server/specs-tokens';
 import { specsList, specsRows } from '../src/server/specs';
 
 const owners = tokenOwners();
@@ -37,7 +37,8 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
   });
   test('missing implementation values remain explicitly filterable', () => {
     for (const id of ['material', 'compose'] as const) {
-      expect(queryTokens(db, { [id]: ['no-value'] }).total).toBe(entries.filter(r => statusOf(r.token.implementations[id]?.status ?? '') === 'no-value').length);
+      const missing = id === 'material' ? 'not-yet-measured' : 'no-value';
+      expect(queryTokens(db, { [id]: [missing] }).total).toBe(entries.filter(r => implementationStatus(r.token, id) === missing).length);
     }
   });
   test('page exposes token filters, linked groups, all four columns and the token empty state', () => {

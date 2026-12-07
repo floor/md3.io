@@ -205,32 +205,43 @@ export const statusOf = (status: string) => {
   // The legacy generated non-match is not a confirmation either; only explicit differs is confirmed.
   if (status === 'drift-candidate' || status === 'has-value-different') return 'candidate';
   if (status === 'differs') return 'differs';
+  if (status === 'not-yet-measured' || status === 'measured-planned') return 'not-yet-measured';
+  if (status === 'not-measurable') return 'not-measurable';
   return status === 'not-applicable' ? 'not-applicable' : 'no-value';
 };
-const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable' };
+const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable', 'not-yet-measured': 'Not yet measured', 'not-measurable': 'Not measurable' };
+
+/** Legacy missing material values have not been measured yet; other implementations have not declared them. */
+export const implementationStatus = (token: Token, id: string) => {
+  const status = statusOf(token.implementations?.[id]?.status ?? '');
+  return id === 'material' && status === 'no-value' ? 'not-yet-measured' : status;
+};
 
 /** Coverage counts both matching and differing values; it never treats a rounded 100% as full coverage. */
 export function tokenCoverage(tokens: Token[], id: string) {
-  const statuses = tokens.map(t => statusOf(t.implementations?.[id]?.status ?? ''));
+  const statuses = tokens.map(t => implementationStatus(t, id));
   const match = statuses.filter(s => s === 'match').length;
   const differs = statuses.filter(s => s === 'differs').length;
   const candidate = statuses.filter(s => s === 'candidate').length;
+  const notYetMeasured = statuses.filter(s => s === 'not-yet-measured').length;
+  const notMeasurable = statuses.filter(s => s === 'not-measurable').length;
+  const notApplicable = statuses.filter(s => s === 'not-applicable').length;
   const valued = match + differs + candidate, total = tokens.length;
-  return { statuses, match, differs, candidate, valued, total, share: total ? Math.round(100 * valued / total) : 0,
+  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, valued, total, share: total ? Math.round(100 * valued / total) : 0,
     state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
 }
 
 /** Whether an implementation has a value (matching M3 or not) for any of these tokens. */
 export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
 
-const DOT: Record<string, string> = { match: 'match', differs: 'drift', candidate: 'candidate', 'no-value': 'no-value', 'not-applicable': 'not-applicable' };
+const DOT: Record<string, string> = { match: 'match', differs: 'drift', candidate: 'candidate', 'not-yet-measured': 'not-yet-measured', 'not-measurable': 'not-measurable', 'no-value': 'no-value', 'not-applicable': 'not-applicable' };
 export const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
 
 // An implementation's value: a colour as the same swatch as M3's, in the scheme shown, its role on hover (the owner,
 // 2026-12-06); anything else as text. A colour whose role does not resolve draws M3's swatch when it matches M3.
 export const cell = (token: Token, id: string, label: string, roles: Roles) => {
   const impl = token.implementations?.[id] ?? { value: null, status: 'no-value' };
-  const status = statusOf(impl.status);
+  const status = implementationStatus(token, id);
   const said = `${label}: ${STATUS_LABEL[status]}`;
   if (token.kind === 'colour' && typeof impl.value === 'string') {
     const m3Role = token.colour?.role?.startsWith('md.sys.color.') ? roles.get(roleKey(token.colour.role)) : undefined;
@@ -250,8 +261,11 @@ export const tokenCells = (token: Token, roles: Roles, shared = false): string =
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
   + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
 export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
-export const hasCandidates = (tokens: Token[]) => tokens.some(t => Object.values(t.implementations ?? {}).some(i => statusOf(i.status) === 'candidate'));
-export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}${hasCandidates(tokens) ? `<li data-candidate-legend${hasCandidates(shown) ? '' : ' hidden'}>${dot('candidate')}${STATUS_LABEL.candidate}</li>` : ''}</ul>`;
+const conditionalStatuses = ['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable'] as const;
+export const tokenStatuses = (token: Token) => [...new Set(['material', 'compose'].map(id => implementationStatus(token, id)))];
+export const hasTokenStatus = (tokens: Token[], status: string) => tokens.some(t => tokenStatuses(t).includes(status as ReturnType<typeof implementationStatus>));
+export const hasCandidates = (tokens: Token[]) => hasTokenStatus(tokens, 'candidate');
+export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}${conditionalStatuses.filter(s => hasTokenStatus(tokens, s)).map(s => `<li data-status-legend="${s}"${s === 'candidate' ? ' data-candidate-legend' : ''}${hasTokenStatus(shown, s) ? '' : ' hidden'}>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
 
 const measured = (t: Token) => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.material?.status ?? ''));
 
@@ -274,7 +288,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
       const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => KINDS.indexOf(kindOf(a)) - KINDS.indexOf(kindOf(b)) || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
       const several = new Set(rows.map(kindOf)).size > 1;
       const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
-        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}${hasCandidates([t]) ? ' data-candidate' : ''}>${tokenCells(t, roles, shared)}</li>`;
+        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}${hasCandidates([t]) ? ' data-candidate' : ''} data-token-statuses="${tokenStatuses(t).join(' ')}">${tokenCells(t, roles, shared)}</li>`;
       return `<details class="token-group"${g === 0 ? ' open' : ''}><summary>${tokenFolderLabel(escape(capital(group)), rows.length)}${symbols.expandMore}</summary>`
         + `<ul class="token-rows">${rows.map(row).join('')}</ul></details>`;
     }).join('') + `</section>`;

@@ -39,3 +39,24 @@ describe('generated differences await confirmation', () => {
     db.close();
   });
 });
+
+
+test('measurement plans and unmeasurable tokens stay separate and never count as values', () => {
+  const planned = { ...candidate, implementations: { material: { value: null, status: 'measured-planned' } } };
+  const waiting = { ...candidate, implementations: { material: { value: null, status: 'not-yet-measured' } } };
+  const impossible = { ...candidate, implementations: { material: { value: null, status: 'not-measurable' } } };
+  expect(statusOf('measured-planned')).toBe('not-yet-measured');
+  expect(statusOf('not-yet-measured')).toBe('not-yet-measured');
+  expect(statusOf('not-measurable')).toBe('not-measurable');
+  expect(tokenCoverage([planned, waiting, impossible], 'material')).toMatchObject({ valued: 0, notYetMeasured: 2, notMeasurable: 1 });
+  expect(hasValues([planned, waiting, impossible], 'material')).toBe(false);
+  expect(cell(planned, 'material', 'material', new Map())).toContain('Not yet measured');
+  expect(cell(impossible, 'material', 'material', new Map())).toContain('status-dot--not-measurable');
+  expect(cell(impossible, 'material', 'material', new Map())).toContain('Not measurable');
+  expect(tokenLegend([candidate])).not.toContain('Not measurable');
+  expect(tokenLegend([planned, impossible])).toContain('Not measurable');
+  const db = buildTokenIndex([{ component: 'button', token: { ...planned, key: 'planned' } }, { component: 'button', token: { ...impossible, key: 'impossible' } }]);
+  expect(queryTokens(db, { material: ['not-yet-measured'] })).toMatchObject({ total: 1, statusCounts: { 'not-yet-measured': 1, 'not-measurable': 0 } });
+  expect(queryTokens(db, { material: ['not-measurable'] }).total).toBe(1);
+  db.close();
+});
