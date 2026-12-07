@@ -42,9 +42,3 @@ export function watchReleases(): void {
   void refreshReleases();
   setInterval(() => void refreshReleases(), 600_000).unref();
 }
-
-/** A home-only link inside the existing release visibility rules. */
-export function previewSiteLink(next = releaseVersion('next'), latest = releaseVersion('latest')): string {
-  return next && latest && isNewer(next, latest)
-    ? '<div class="doc-install__release" data-release="next"><a class="text-link" href="https://next.md3.io/">See the site on this version</a></div>' : '';
-}

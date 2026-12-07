@@ -1,0 +1,1810 @@
+{
+ "schema": 3,
+ "family": "snackbar",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/snackbar/specs",
+ "activeTokens": 40,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.snackbar.supporting-text.type",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.supporting-text.font",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SnackbarTokens.SupportingTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.supporting-text.weight",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.supporting-text.size",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.supporting-text.line-height",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.supporting-text.tracking",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.type",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": null,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.font",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SnackbarTokens.ActionLabelTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.weight",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.size",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.line-height",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.tracking",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.pressed.icon.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.pressed.state-layer.opacity",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.pressed.state-layer.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.focus.icon.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.focus.state-layer.opacity",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.focus.state-layer.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.hover.icon.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.hover.state-layer.opacity",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.hover.state-layer.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.size",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SnackbarTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.icon.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InverseOnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InverseOnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.with-two-lines.container.height",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "68dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "68px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 68.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.with-single-line.container.height",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "48dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "48px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 48.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.pressed.label-text.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InversePrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InversePrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.pressed.state-layer.opacity",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.pressed.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.pressed.state-layer.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.focus.label-text.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InversePrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InversePrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.focus.state-layer.opacity",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.focus.state-layer.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.hover.label-text.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InversePrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InversePrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.hover.state-layer.opacity",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.hover.state-layer.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.action.label-text.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-primary",
+    "light": "#D0BCFF",
+    "dark": "#6750A4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InversePrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InversePrimary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inversePrimary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.supporting-text.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InverseOnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InverseOnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onInverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.container.shape",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.extra-small",
+   "resolvedValue": "4px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerExtraSmall",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerExtraSmall",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.extra-small",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.container.elevation",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SnackbarTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.container.shadow-color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "shadow",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.snackbar.container.color",
+   "component": "snackbar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "snackbar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-surface",
+    "light": "#322F35",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/snackbar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InverseSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "InverseSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "inverseSurface",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "snackbar/close-icon-colour/default/focus",
+   "property": "Close glyph colour",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/close-icon-colour/default/hover",
+   "property": "Close glyph colour",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/close-icon-colour/default/pressed",
+   "property": "Close glyph colour",
+   "materialValue": "InverseOnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/close-icon-inset-end/one-line-action-close/rest",
+   "property": "Close glyph end inset",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/close-icon-inset-start/one-line-action-close/rest",
+   "property": "Close glyph start inset",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "snackbar/label-tracking",
+   "property": "Message letter spacing",
+   "materialValue": "BodyMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 16,
+  "mappedRows": 10,
+  "unmappedRows": 6,
+  "materialTokens": 10,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 17,
+  "mappedDirect": 12,
+  "mappedByPointer": 0,
+  "unmapped": 5,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ },
+ "composeUnmapped": [
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "FocusIconColor",
+   "generated": "md.comp.snackbar.focus.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "HoverIconColor",
+   "generated": "md.comp.snackbar.hover.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "PressedIconColor",
+   "generated": "md.comp.snackbar.pressed.icon.color",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "SingleLineContainerHeight",
+   "generated": "md.comp.snackbar.single.line.container.height",
+   "reason": "no such M3 token"
+  },
+  {
+   "file": "SnackbarTokens.kt",
+   "symbol": "TwoLinesContainerHeight",
+   "generated": "md.comp.snackbar.two.lines.container.height",
+   "reason": "no such M3 token"
+  }
+ ]
+}

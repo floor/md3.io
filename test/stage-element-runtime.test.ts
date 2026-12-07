@@ -13,7 +13,9 @@ type Mount = (slug: ElementStageSlug, state: ComponentState, sync: (values: Comp
 // unrelated components. EventTarget and queued timers exercise the stale event.
 function fixture() {
   const source = readFileSync('src/client/preview.ts', 'utf8');
-  const functions = source.slice(source.indexOf('function mountElement('), source.indexOf('\nfunction create('));
+  const start = source.indexOf('function mountElement(');
+  const end = Math.min(...['\nconst snackbarScenes =', '\nfunction create('].map(marker => source.indexOf(marker, start)).filter(index => index >= 0));
+  const functions = source.slice(start, end);
   const javascript = new Bun.Transpiler({ loader: 'ts' }).transformSync(functions);
   const host = Object.assign(new EventTarget(), { style: {}, showStopIndicator: false }) as unknown as HTMLElement & { showStopIndicator: boolean };
   const current = { ...initialComponentState('button'), selected: false };

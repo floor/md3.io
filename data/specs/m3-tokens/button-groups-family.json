@@ -1,0 +1,2733 @@
+{
+ "schema": 3,
+ "family": "button-groups",
+ "source": "https://m3.material.io design-system database (dsdb)",
+ "carbon": "2026-12-01_23-50-07",
+ "read": "2026-12-06",
+ "page": "https://m3.material.io/components/button-groups/specs",
+ "activeTokens": 55,
+ "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
+ "tokens": [
+  {
+   "key": "md.comp.button-group.connected.xlarge.selected.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "shape",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "50%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "50%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xlarge.pressed.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 5,
+    "stateOrder": 3
+   },
+   "value": "md.sys.shape.corner-value.large",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueLarge",
+    "size": "16dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xlarge.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner-value.large-increased",
+   "resolvedValue": "20px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueLargeIncreased",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.large.pressed.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 5,
+    "stateOrder": 3
+   },
+   "value": "md.sys.shape.corner-value.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueMedium",
+    "size": "12dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.large.selected.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "50%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "50%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.large.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner-value.large",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueLarge",
+    "size": "16dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.medium.selected.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "50%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "50%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.medium.pressed.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 5,
+    "stateOrder": 3
+   },
+   "value": "md.sys.shape.corner-value.extra-small",
+   "resolvedValue": "4px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueExtraSmall",
+    "size": "4dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.medium.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner-value.small",
+   "resolvedValue": "8px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueSmall",
+    "size": "8dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.small.selected.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "50%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "50%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "50%",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.small.pressed.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 5,
+    "stateOrder": 3
+   },
+   "value": "md.sys.shape.corner-value.extra-small",
+   "resolvedValue": "4px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueExtraSmall",
+    "size": "4dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerExtraSmall",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.small.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner-value.small",
+   "resolvedValue": "8px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueSmall",
+    "size": "8dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerSmall",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xsmall.selected.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "shape",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "50%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "50%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xsmall.pressed.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 8,
+    "stateOrder": 3
+   },
+   "value": "md.sys.shape.corner-value.extra-small",
+   "resolvedValue": "4px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueExtraSmall",
+    "size": "4dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xsmall.inner-corner.corner-size",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner-value.small",
+   "resolvedValue": "8px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerValueSmall",
+    "size": "8dp"
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xsmall.pressed.item.width.motion.spring.dampening",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.damping",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xsmall.pressed.item.width.motion.spring.stiffness",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.stiffness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xsmall.pressed.item.width.multiplier",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 3,
+    "stateOrder": 3
+   },
+   "value": "15%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "15%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.small.pressed.item.width.motion.spring.dampening",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "small",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.damping",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.small.pressed.item.width.motion.spring.stiffness",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "small",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.stiffness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.small.pressed.item.width.multiplier",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "small",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "15%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "15%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.medium.pressed.item.width.motion.spring.dampening",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "medium",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.damping",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.medium.pressed.item.width.motion.spring.stiffness",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.stiffness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.medium.pressed.item.width.multiplier",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "medium",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "15%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "15%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.large.pressed.item.width.motion.spring.dampening",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "large",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.damping",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.large.pressed.item.width.motion.spring.stiffness",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.stiffness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.large.pressed.item.width.multiplier",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "large",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "15%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "15%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xlarge.pressed.item.width.motion.spring.dampening",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": null,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.damping",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xlarge.pressed.item.width.motion.spring.stiffness",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 1,
+    "stateOrder": 3
+   },
+   "value": "md.sys.motion.spring.fast.spatial.stiffness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xlarge.pressed.item.width.multiplier",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 2,
+    "stateOrder": 3
+   },
+   "value": "15%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "15%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xsmall.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "32dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "32px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xsmall.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space25",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xsmall.container.shape",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.small.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "40px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "40.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.small.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space25",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "2.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.small.container.shape",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "small",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "20px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "20px",
+     "resolved": "20px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerFull",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.medium.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.medium.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space25",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.medium.container.shape",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "medium",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "28px",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.large.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "96dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "96px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.large.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space25",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.large.container.shape",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "large",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "48px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "48px",
+     "resolved": "48px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xlarge.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "136dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "136px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xlarge.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space25",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.connected.xlarge.container.shape",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "68px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "68px",
+     "resolved": "68px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xsmall.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "32dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "32px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xsmall.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xsmall",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xsmall",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "18dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "18px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.small.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "40dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "40px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "40.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.small.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "small",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "small",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space150",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "12px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "12.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.medium.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.medium.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "medium",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "medium",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space100",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "8px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.large.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "96dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "96px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.large.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "large",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "large",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space100",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "8px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xlarge.container.height",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "136dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "136px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.button-group.standard.xlarge.between-space",
+   "component": "button-groups",
+   "set": {
+    "group": "size",
+    "name": "xlarge",
+    "component": "button-groups"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "xlarge",
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space100",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/button-groups/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "8px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  }
+ ],
+ "measuredUnmappedRows": [
+  {
+   "row": "button-group/button-height/connected/s/density-minus-3",
+   "property": "Button height at density \u22123",
+   "materialValue": "28px",
+   "reason": "density scaling; the active M3 set carries no density token"
+  },
+  {
+   "row": "button-group/button-height/standard/s/density-minus-3",
+   "property": "Button height at density \u22123",
+   "materialValue": "28px",
+   "reason": "density scaling; the active M3 set carries no density token"
+  },
+  {
+   "row": "button-group/icon-gap/standard/l",
+   "property": "Item icon-to-label gap",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/m",
+   "property": "Item icon-to-label gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/s",
+   "property": "Item icon-to-label gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/xl",
+   "property": "Item icon-to-label gap",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-gap/standard/xs",
+   "property": "Item icon-to-label gap",
+   "materialValue": "4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/l",
+   "property": "Item icon size",
+   "materialValue": "32px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/m",
+   "property": "Item icon size",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/s",
+   "property": "Item icon size",
+   "materialValue": "20px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/xl",
+   "property": "Item icon size",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/icon-size/standard/xs",
+   "property": "Item icon size",
+   "materialValue": "20px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/item-size/standard/rest",
+   "property": "Per-item size",
+   "materialValue": "Absent",
+   "reason": "behaviour or configuration row, not a token measurement"
+  },
+  {
+   "row": "button-group/item-variant/standard/rest",
+   "property": "Per-item visual variant",
+   "materialValue": "Absent",
+   "reason": "behaviour or configuration row, not a token measurement"
+  },
+  {
+   "row": "button-group/item-width/standard/rest",
+   "property": "Per-item width option",
+   "materialValue": "Absent",
+   "reason": "behaviour or configuration row, not a token measurement"
+  },
+  {
+   "row": "button-group/minimum-width/connected/s",
+   "property": "Minimum item width",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/minimum-width/connected/xs",
+   "property": "Minimum item width",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/l",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/m",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/s",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/xl",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerLargeIncreased",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-end/connected/square/xs",
+   "property": "Trailing outer corner",
+   "materialValue": "CornerExtraSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/l",
+   "property": "Leading outer corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/m",
+   "property": "Leading outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/s",
+   "property": "Leading outer corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/xl",
+   "property": "Leading outer corner",
+   "materialValue": "CornerLargeIncreased",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outer-start/connected/square/xs",
+   "property": "Leading outer corner",
+   "materialValue": "CornerExtraSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/l",
+   "property": "Outlined item stroke",
+   "materialValue": "2px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/m",
+   "property": "Outlined item stroke",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/s",
+   "property": "Outlined item stroke",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/xl",
+   "property": "Outlined item stroke",
+   "materialValue": "3px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/outline/standard/xs",
+   "property": "Outlined item stroke",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/l",
+   "property": "Item end padding",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/m",
+   "property": "Item end padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/s",
+   "property": "Item end padding",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/xl",
+   "property": "Item end padding",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-end/standard/xs",
+   "property": "Item end padding",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/l",
+   "property": "Item start padding",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/m",
+   "property": "Item start padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/s",
+   "property": "Item start padding",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/xl",
+   "property": "Item start padding",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/padding-start/standard/xs",
+   "property": "Item start padding",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/l",
+   "property": "Pressed item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/m",
+   "property": "Pressed item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/s",
+   "property": "Pressed item corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/xl",
+   "property": "Pressed item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/pressed-corner/standard/xs",
+   "property": "Pressed item corner",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/l",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/m",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/s",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/xl",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/round-corner/standard/xs",
+   "property": "Round item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/l",
+   "property": "Selected item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/m",
+   "property": "Selected item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/s",
+   "property": "Selected item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/xl",
+   "property": "Selected item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/round/xs",
+   "property": "Selected item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/l",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/m",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/s",
+   "property": "Selected item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/xl",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/selected-corner/standard/square/xs",
+   "property": "Selected item corner",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/l",
+   "property": "Square item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/m",
+   "property": "Square item corner",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/s",
+   "property": "Square item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/xl",
+   "property": "Square item corner",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "button-group/square-corner/standard/xs",
+   "property": "Square item corner",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 135,
+  "mappedRows": 68,
+  "unmappedRows": 67,
+  "materialTokens": 45,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
+ "compose": {
+  "composeTokensTotal": 8,
+  "mappedDirect": 8,
+  "mappedByPointer": 0,
+  "unmapped": 0,
+  "check": {
+   "sum": true,
+   "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
+  }
+ }
+}

@@ -46,11 +46,11 @@ describe("the dialog's Overview", () => {
   const { html } = propertyOverview('dialog', links, 'Dialog');
   const blocks = blocksOf(html);
 
-  test('shows its eight values in blocks: Size one under the other, Dividers and Opening and closing side by side', () => {
-    expect(blocks).toHaveLength(8);
+  test('shows its ten values in blocks: Size one under the other; Variants, Dividers and Opening and closing side by side', () => {
+    expect(blocks).toHaveLength(10);
     // At a glance, and Size.
     expect(html.match(/class="playground-group"/g)).toHaveLength(2);
-    expect(html.match(/class="playground-group playground-group--row"/g)).toHaveLength(2);
+    expect(html.match(/class="playground-group playground-group--row"/g)).toHaveLength(3);
   });
 
   test('gives every block its code in the six frameworks, vanilla first and shown', () => {
@@ -217,7 +217,7 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(drawn).toBe(61);
+    expect(drawn).toBe(63);
     expect(compared).toBeGreaterThan(340);
   });
 

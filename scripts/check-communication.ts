@@ -51,6 +51,37 @@ try {
       await reset();
       await frame.getByRole('button', { name: 'Inbox' }).click();
       await page.locator('#playground-status').filter({ hasText: 'Inbox clicked' }).waitFor();
+
+      const badgeScenario = (id: string) => page.goto(`${server.url}components/badge/playground/?scenario=${id}`);
+      await badgeScenario('packed-inbox');
+      const folders = frame.getByRole('navigation', { name: 'Mail folders' });
+      const inbox = folders.getByRole('button', { name: 'Inbox', exact: true });
+      const count = folders.getByRole('status').filter({ hasText: /^999\+$/ });
+      await count.waitFor();
+      assert(await inbox.getAttribute('aria-describedby') === await count.getAttribute('id'), 'The mail badge must describe the Inbox destination');
+      await folders.getByRole('button', { name: 'Sent', exact: true }).click();
+      await frame.getByRole('heading', { name: 'Sent', exact: true }).waitFor();
+      await count.waitFor();
+
+      await badgeScenario('ten-unread');
+      const chats = frame.getByRole('list', { name: 'Conversations' });
+      const conversation = chats.getByRole('listitem').filter({ hasText: 'Studio group' });
+      await conversation.getByRole('status').filter({ hasText: /^10$/ }).waitFor();
+      await conversation.getByRole('button', { name: 'Studio group' }).click();
+      await page.getByRole('status').filter({ hasText: 'Selected Studio group' }).waitFor();
+
+      await badgeScenario('new-mail');
+      const bell = frame.getByRole('button', { name: 'Notifications', exact: true });
+      const dot = frame.getByRole('status', { name: 'New notification' });
+      await dot.waitFor();
+      assert(await dot.textContent() === '', 'The app bar badge must show a dot without text');
+      assert(await bell.getAttribute('aria-describedby') === await dot.getAttribute('id'), 'The dot must describe the app bar bell');
+      const notifications = frame.getByRole('list', { name: 'Notifications' });
+      await notifications.waitFor({ state: 'hidden' });
+      await bell.press('Enter');
+      await notifications.getByText('Design review').waitFor();
+      await bell.press('Enter');
+      await notifications.waitFor({ state: 'hidden' });
     } else if (slug === 'progress') {
       await canvasPainted();
       await range('value', '80');
@@ -97,6 +128,48 @@ try {
       await frame.getByRole('button', { name: 'Show snackbar' }).click();
       await frame.getByRole('button', { name: 'Undo', exact: true }).press('Escape');
       await page.locator('#playground-status').filter({ hasText: 'Snackbar closed: escape' }).waitFor();
+
+      for (const [id, action, before, result, undo] of [
+        ['email-archived-undo', 'Archive email', 'Project notes', 'No messages in Inbox', true],
+        ['saved-to-album', 'Save photo', 'Lakeside trail', 'Saved to Vacation', false],
+        ['all-changes-saved', 'Save changes', 'Draft up to date', 'Draft up to date', false],
+        ['photo-added', 'Add photo', 'Photo library', 'Added to Natural Light', true],
+      ] as const) {
+        await panel.chooseScenario(page, id);
+        const scene = frame.locator('.snackbar-scene');
+        const snackbar = frame.locator('.mtrl-snackbar--visible');
+        const trigger = scene.getByRole('button', { name: action, exact: true });
+        await scene.getByText(before, { exact: true }).waitFor();
+        await snackbar.waitFor();
+        assert(await panel.scenarioValue(page) === id, `${id}: initially showing the scene changed the scenario`);
+        await toggle('visible');
+        await snackbar.waitFor({ state: 'hidden' });
+        if (id === 'all-changes-saved') {
+          await scene.getByRole('textbox', { name: 'Draft' }).fill('Review the layout on Monday.');
+          await scene.getByText('Unsaved changes', { exact: true }).waitFor();
+        }
+        await trigger.click();
+        await snackbar.waitFor();
+        await scene.getByText(result, { exact: true }).waitFor();
+        assert(await trigger.isDisabled(), `${id}: still offers an action after its target was handled`);
+        if (id === 'email-archived-undo') await scene.getByText(before, { exact: true }).waitFor({ state: 'detached' });
+        if (undo) {
+          await snackbar.getByRole('button', { name: 'Undo', exact: true }).click();
+          await scene.getByText(before, { exact: true }).waitFor();
+          await snackbar.waitFor({ state: 'hidden' });
+          assert(await trigger.isEnabled(), `${id}: Undo did not restore the action`);
+        } else {
+          assert(await snackbar.getByRole('button', { name: 'Undo', exact: true }).count() === 0, `${id}: unexpected Undo`);
+        }
+        if (id === 'all-changes-saved') {
+          await scene.getByRole('textbox', { name: 'Draft' }).fill('Review the layout on Tuesday.');
+          await scene.getByText('Unsaved changes', { exact: true }).waitFor();
+          await trigger.click();
+          await scene.getByText(result, { exact: true }).waitFor();
+        }
+      }
+      await reset();
+      await frame.getByRole('button', { name: 'Show snackbar', exact: true }).waitFor();
     } else if (slug === 'tooltip') {
       // Hover and focus show the tooltip. They must not check Visible, leave
       // the scenario, or rewrite the code. That failed on eb6b7ad, where the

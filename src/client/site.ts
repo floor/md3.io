@@ -39,7 +39,7 @@ compactWindow.addEventListener('change', ({ matches }) => {
   const searchFocused = search?.matches(':focus-within');
   if (search) {
     if (matches) document.querySelector('.header__actions')?.prepend(search);
-    else document.querySelector('.site-rail-top')?.append(search);
+    else { const rail = document.querySelector('.site-rail-top'); rail?.insertBefore(search, rail.querySelector('[data-preview-label]')); }
     if (searchFocused) search.focus();
   }
   if (!headerScope) return;

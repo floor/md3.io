@@ -51,6 +51,7 @@ export const searchComponent = {
   group: 'Selection & input', name: 'Search', factory: 'createSearch', variable: 'search',
   description: 'Start with a search bar, then explore suggestions in a docked or fullscreen view.',
   summary: 'Search with suggestions and an expanded view.', styles: ['search'],
+  previewStyles: ['card', 'list', 'divider'],
   scenarios: searchScenarios,
   controls: [
     ...section('Appearance', [choose('variant', 'Style', ['contained', 'divided'], 'contained'), choose('initialState', 'State', ['bar', 'view'], 'bar'), choose('viewMode', 'View mode', ['docked', 'fullscreen'], 'docked')]),

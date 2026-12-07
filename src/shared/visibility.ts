@@ -18,6 +18,13 @@ export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;
+// The owner, 2026-12-06: "hide scaffold for the production, keep it visible locally". Its page shows only under
+// `bun run dev`; md3.io, the tests and the browser checks see the site without it.
+export const scaffoldPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+const hiddenComponents: ReadonlySet<string> = new Set(scaffoldPublic ? [] : ['scaffold']);
+/** A component not published yet: served for review, never listed, linked or indexed. */
+export const isHiddenComponent = (slug: string): boolean => hiddenComponents.has(slug);
+const isHiddenComponentPath = (path: string): boolean => isHiddenComponent(/^\/components\/([a-z-]+)\//.exec(path)?.[1] ?? '');
 
 export const isAddonPath = (path: string): boolean => path.startsWith('/addons/');
 /** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
@@ -27,5 +34,5 @@ export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-
 /** A page of a hidden section: served, never linked, not indexed. */
 export const isHiddenPath = (href: string): boolean => {
   const path = href.replace(/[?#].*$/, '');
-  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path));
+  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
 };

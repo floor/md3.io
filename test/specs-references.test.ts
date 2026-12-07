@@ -1,12 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { componentSlugs } from '../src/shared/components';
+import { isHiddenComponent } from '../src/shared/visibility';
 import { composeFullName, guidelinesFullName, referenceProse } from '../src/server/specs-references';
 
-const bareCompose = /\bCompose\b(?!\s+(?:Material 3|M3)\b)/;
+const bareCompose = /\bCompose\b(?!\s+(?:Material|M3)\b)/;
 const urlName = />\s*(?:https?:\/\/)?m3\.material\.io(?:\s|<|,)/;
 const textOf = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]*>/g, ' ');
-const pages = ['/specs/', '/specs/matrix/', '/specs/coverage/', ...componentSlugs.map(slug => `/components/${slug}/specs/`)];
+const pages = ['/specs/', '/specs/matrix/', '/specs/coverage/', ...componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => `/components/${slug}/specs/`)];
 
 describe('Specs reference names', () => {
   test('the grep catches the former labels before checking their replacements', () => {
@@ -19,8 +20,12 @@ describe('Specs reference names', () => {
     const response = await handleRequest(new Request(`http://localhost${path}`));
     const html = await response.text();
     expect(response.status).toBe(200);
-    expect(html.split(guidelinesFullName)).toHaveLength(3); // intro and facts header, once each
-    expect(html.split(composeFullName)).toHaveLength(3);
+    expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
+    // A component's page: the reference's card; the index pages: the facts.
+    const component = path.startsWith('/components/');
+    if (component) expect(html).toMatch(/<div class="matrix-card__figure">\d+<\/div><div class="matrix-card__caption">tokens<\/div><\/div><\/div><div class="component-card__body"><h3>Material Design 3</);
+    else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
+    expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
     expect(bareCompose.test(textOf(html))).toBe(false);
     expect(urlName.test(html)).toBe(false);
     expect(html).not.toContain('with no specification value');
