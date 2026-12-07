@@ -228,17 +228,6 @@
           }
         },
         {
-          "label": "determinate-circle-wavy",
-          "name": "Wavy determinate circle, at 60%",
-          "content": {
-            "template": "field",
-            "variant": "circular",
-            "value": 60,
-            "ariaLabel": "Progress",
-            "shape": "wavy"
-          }
-        },
-        {
           "label": "determinate-circle",
           "name": "Determinate circle, at 60%",
           "content": {
@@ -249,12 +238,12 @@
           }
         },
         {
-          "label": "indeterminate-circle-wavy",
-          "name": "Wavy indeterminate circle",
+          "label": "determinate-circle-wavy",
+          "name": "Wavy determinate circle, at 60%",
           "content": {
             "template": "field",
             "variant": "circular",
-            "indeterminate": true,
+            "value": 60,
             "ariaLabel": "Progress",
             "shape": "wavy"
           }
@@ -267,6 +256,17 @@
             "variant": "circular",
             "indeterminate": true,
             "ariaLabel": "Progress"
+          }
+        },
+        {
+          "label": "indeterminate-circle-wavy",
+          "name": "Wavy indeterminate circle",
+          "content": {
+            "template": "field",
+            "variant": "circular",
+            "indeterminate": true,
+            "ariaLabel": "Progress",
+            "shape": "wavy"
           }
         }
       ]
