@@ -55,6 +55,7 @@ const DEVELOP = [
   // Until its component page is published (src/shared/visibility.ts), the scaffold stays the Develop guide it was.
   ...(scaffoldPublic ? [] : [{ name: 'Layout', id: 'layout', slugs: ['scaffold'] }] as const),
   'bundle-size',
+  'performance',
   'upgrading',
 ] as const;
 const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
