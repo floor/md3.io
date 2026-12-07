@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "sizes:sync": "bun scripts/sync-sizes.ts",
+    "heap-budgets:sync": "bun scripts/sync-heap-budgets.ts",
     "dev": "bun scripts/dev.ts",
     "start": "bun server.ts",
     "build": "bun scripts/build.ts",
