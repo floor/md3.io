@@ -331,3 +331,7 @@
 @media (width < 840px) {
   .matrix--tokens { --token-cols: minmax(0, 1fr) 120px; }
 }
+/* Reserve the component table's 40px unfold slot and its 16px gap, without adding an empty control. */
+@media (min-width: 601px) {
+  .matrix--tokens .token-toolbar { padding-inline-end: 72px; }
+}
