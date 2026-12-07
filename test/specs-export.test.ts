@@ -39,11 +39,27 @@ describe('the corrected b5f454dca token export', () => {
     expect(figures.reduce((n,f) => n + f.material.total,0)).toBe(4599);
     const html = specsIndex([]).html;
     expect(html).toContain('2,545 <span>of 4,599</span>');
-    expect(html).toContain('2,394 of 2,545 measured match, 41 drift');
+    expect(html).toContain('2,394 of 2,545 measured match, 41 differ');
     for (const text of ['110 generated, not yet confirmed', '2,016 not yet measured', '38 not measurable', '123 not applicable']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
     expect(coverage).toContain('<span>Scroll fields</span>');
     expect(coverage).not.toContain('href="/components/scroll-fields/specs/"');
   });
+});
+
+
+test('Overview legends use each actual strip mark once and explain different applicability scopes', () => {
+  const html = specsIndex([{ id: 'actions', name: 'Actions', items: [{ slug: 'button' }] }]).html;
+  const legend = html.match(/<div class="matrix-legend">([\s\S]*?)<\/ul><\/div>/)![1]!;
+  const marks = (text: string) => [...text.matchAll(/matrix-tick--([^" ]+)/g)].map(match => match[1]!);
+  const stripMarks = [...html.matchAll(/<span class="matrix-strip"[^>]*>([\s\S]*?)<\/span>/g)].flatMap(match => marks(match[1]!));
+  expect(new Set(marks(legend))).toEqual(new Set(stripMarks));
+  expect(marks(legend).length).toBe(new Set(marks(legend)).size);
+  expect(legend).not.toContain('status-dot');
+  expect(legend).not.toContain('not measured or declared yet');
+  expect(legend).toContain('Not declared');
+  expect(html).toContain('1,574 <span>of 4,722</span>');
+  expect(html).toContain('123 tokens excluded by material apply here; 4 declared.');
+  expect(html).toContain('41 differ');
 });

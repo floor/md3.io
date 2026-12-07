@@ -196,7 +196,7 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
     // match comes second, so "1 of 1 match" never reads as full conformance.
     const covered = (verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string) => {
       const share = t.share;
-      const off = verb === 'measured' ? 'drift' : 'differ';
+      const off = 'differ';
       const n = (x: number) => x.toLocaleString('en');
       const matchLine = t.valued && !t.differs && !t.candidate ? `all ${n(t.match)} ${verb} match, 0 ${off}` : `${n(t.match)} of ${n(t.valued)} ${verb} match, ${n(t.differs)} ${off}`;
       const facts = [t.valued ? matchLine : `No values ${verb}.`,
@@ -210,8 +210,13 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
     const nApplicable = (count: number) => count.toLocaleString('en');
     const ours = covered('measured', tallyOf('material'), 'material against Material Design 3');
     const theirs = covered('declared', tallyOf('compose'), 'Compose Material 3 against Material Design 3');
+    const materialNA = m3.tokens.filter(token => implementationStatus(token, 'material') === 'not-applicable');
+    if (materialNA.length && tallyOf('compose').total !== tallyOf('material').total) {
+      const outside = tokenCoverage(materialNA, 'compose').valued;
+      theirs[2].push(`${materialNA.length.toLocaleString('en')} tokens excluded by material apply here; ${outside} declared.`);
+    }
     return `<div class="matrix-summary">`
-      + card('Material Design 3', `Updated ${date(m3.read)}`, m3.count.toLocaleString('en'), 'tokens', tallyOf('material').notApplicable ? [`${nApplicable(tallyOf('material').notApplicable)} not applicable, outside coverage`] : [])
+      + card('Material Design 3', `Updated ${date(m3.read)}`, m3.count.toLocaleString('en'), 'tokens', tallyOf('material').notApplicable ? [`${nApplicable(tallyOf('material').notApplicable)} not applicable to material, outside its coverage`] : [])
       // The release and date the export measured, when it says; the matrix's until then.
       + card(`material ${escape((m3.measured?.version ?? matrix.material).replace(/^([0-9a-f]{7})[0-9a-f]{33}$/, '$1'))}`, `Measured ${date(m3.measured?.date ?? matrix.measured)}`, ...ours)
       + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)
@@ -240,7 +245,20 @@ const facts = (matrix: Matrix, rows: Row[], components: number) => {
 
 const LEGEND = `<div class="matrix-legend"><p>In each strip, one mark per property:</p><ul>${([['match', 'matches the reference'], ['drift', 'drifts from it'], ['no-value', 'the reference gives no value']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}</ul></div>`;
 
-const M3_LEGEND = (tokens: Token[]) => `<div class="matrix-legend"><p>In each strip, one mark per M3 token:</p><ul>${([['match', 'matches M3'], ['drift', 'differs from M3'], ['no-value', 'not measured or declared yet']] as const).map(([status, text]) => `<li><i class="matrix-tick matrix-tick--${status}"></i>${text}</li>`).join('')}${[['candidate', 'Generated, not yet confirmed'], ['not-yet-measured', 'Not yet measured'], ['not-measurable', 'Not measurable'], ['not-applicable', 'Not applicable']].filter(([s]) => hasTokenStatus(tokens, s!)).map(([s, label]) => `<li>${dot(s!)}${label}</li>`).join('')}</ul></div>`;
+const STRIP_STATUSES = [
+  { status: 'match', mark: 'match', label: 'Matches M3' },
+  { status: 'differs', mark: 'drift', label: 'Differs from M3' },
+  { status: 'candidate', mark: 'candidate', label: 'Generated, not yet confirmed' },
+  { status: 'not-yet-measured', mark: 'not-yet-measured', label: 'Not yet measured' },
+  { status: 'not-measurable', mark: 'not-measurable', label: 'Not measurable' },
+  { status: 'not-applicable', mark: 'not-applicable', label: 'Not applicable' },
+  { status: 'no-value', mark: 'no-value', label: 'Not declared' },
+] as const;
+const stripMark = (status: string) => `<i class="matrix-tick matrix-tick--${STRIP_STATUSES.find(entry => entry.status === status)?.mark ?? 'no-value'}" aria-hidden="true"></i>`;
+const M3_LEGEND = (tokens: Token[]) => {
+  const shown = STRIP_STATUSES.filter(entry => hasTokenStatus(tokens, entry.status));
+  return shown.length ? `<div class="matrix-legend"><p>In each strip, one mark per M3 token:</p><ul>${shown.map(entry => `<li>${stripMark(entry.status)}${entry.label}</li>`).join('')}</ul></div>` : '';
+};
 
 /** A card's coverage: "6 of 63 Compose Material tokens measured". */
 const cardCoverage = (count: CoverageCount | null) => count && count.coveragePercent !== null
@@ -286,11 +304,11 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
   const { count, read, tokens: allTokens, measured } = overviewTokenData(figures);
   const RANK = (s: string) => s === 'match' ? 0 : s === 'differs' ? 1 : s === 'candidate' ? 2 : 3;
   // A component's stage: material measured and Compose declared, out of its M3 tokens, a mark per token.
-  const m3Stage = (figure: ReturnType<typeof componentTokenCoverage>[number]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'drift'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
+  const m3Stage = (figure: ReturnType<typeof componentTokenCoverage>[number]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'differ'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
     const tokens = figure.own.tokens;
     const { statuses, match, differs, candidate, valued, total, notApplicable, share } = figure[id];
     const marks = [...statuses].sort((a, b) => RANK(a) - RANK(b))
-      .map(s => `<i class="matrix-tick matrix-tick--${s === 'match' ? 'match' : s === 'differs' ? 'drift' : ['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable'].includes(s) ? s : 'no-value'}"></i>`).join('');
+      .map(stripMark).join('');
     return `<div class="matrix-stage__ref"><span class="matrix-stage__label">${label}<span class="matrix-stage__count">${valued} of ${total} ${verb}${differs ? ` · ${differs} ${off}` : ''}${candidate ? ` · ${candidate} generated, not yet confirmed` : ''}${notApplicable ? ` · ${notApplicable} not applicable` : ''}</span></span><span class="matrix-stage__percent">${share}%</span>`
       + `<span class="matrix-strip" style="--marks:${tokens.length}" role="img" aria-label="${label}: ${valued} of ${total} applicable M3 tokens ${verb}, ${match} match, ${notApplicable} not applicable">${marks}</span></div>`;
   }).join('')}</div>`;
@@ -325,8 +343,9 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     if (!items.length) return '';
     return `<section class="component-catalog__section docs-group" aria-labelledby="matrix-${escape(section.id)}"><h2 id="matrix-${escape(section.id)}">${escape(section.name)}</h2><div class="component-grid">${items.map(card).join('')}</div></section>`;
   }).join('');
+  const stripTokens = sections.flatMap(section => section.items.flatMap(item => byComponent.get(item.slug)?.own.tokens ?? []));
   const head = allTokens.length
-    ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured }) + M3_LEGEND(allTokens)
+    ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured }) + M3_LEGEND(stripTokens)
     : facts(matrix, rows, matrix.components.length) + summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage')) + LEGEND;
   return { html: `<div class="matrix-index">${head}${caution(matrix)}${grid}</div>` };
 }
