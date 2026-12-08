@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { heapBudgetMarkdown, parseHeapBudgets } from '../src/server/material-heap-budgets';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { heapBudgetFile, heapBudgetMarkdown, loadHeapBudgets, parseHeapBudgets } from '../src/server/material-heap-budgets';
 
 const report = {
   version: '3.17.4',
@@ -23,6 +25,35 @@ describe('material heap budgets', () => {
     expect(markdown).toContain('HeadlessChrome/test');
     expect(markdown).toContain('median of 3 trials');
     expect(markdown).toContain(report.method.calculation);
+  });
+
+  test('the synced report matches the installed material', () => {
+    const root = resolve(import.meta.dir, '..');
+    const synced = JSON.parse(readFileSync(resolve(root, heapBudgetFile), 'utf8')) as { version: string };
+    const installed = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string };
+    expect(synced.version).toBe(installed.version);
+  });
+
+  test('loadHeapBudgets gives the budgets for a matching version', () => {
+    const loaded = loadHeapBudgets(report.version, JSON.stringify(report));
+    expect(loaded?.version).toBe(report.version);
+    expect(loaded?.components).toHaveLength(1);
+  });
+
+  test('loadHeapBudgets hides the budgets, logging once, for a mismatched version', () => {
+    const lines: string[] = [];
+    const original = console.warn;
+    console.warn = (...args: unknown[]) => { lines.push(args.map(String).join(' ')); };
+    try {
+      expect(loadHeapBudgets('3.18.0-next.0', JSON.stringify(report))).toBeNull();
+      expect(loadHeapBudgets('3.18.0-next.0', JSON.stringify(report))).toBeNull();
+    } finally { console.warn = original; }
+    expect(lines).toEqual(['data/heap-budgets.json is for material 3.17.4; installed 3.18.0-next.0; heap budgets hidden. Run bun run heap-budgets:sync']);
+  });
+
+  test('loadHeapBudgets still throws for a malformed file', () => {
+    expect(() => loadHeapBudgets(report.version, 'not json')).toThrow();
+    expect(() => loadHeapBudgets(report.version, JSON.stringify({ ...report, components: [] }))).toThrow('components');
   });
 
   test('rejects a stale report or a report missing the measurement commit or result', () => {
