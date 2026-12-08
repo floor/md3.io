@@ -15,6 +15,8 @@ export const isStockThemeSheet = (urlPath: string): boolean => stockThemeSheets.
 
 /** A year, and the browser may not revalidate. Only for a URL whose name is the content. */
 export const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable';
+/** One day, for stable unhashed assets (brand mark alias, playground SVGs, unhashed material CSS). */
+export const DAY_CACHE = 'public, max-age=86400';
 /**
  * HTML, and the unhashed asset paths a page cached before hashed names still
  * requests. Sixty seconds fresh, then ten minutes stale while the next copy loads.

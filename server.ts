@@ -8,7 +8,8 @@ import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
 import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
-import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
+import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
+import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
@@ -163,7 +164,7 @@ const importMap = (body: string) => {
 };
 const versionAssets = (body: string) => {
   const mapped = importMap(body);
-  const rewritten = body.replace(/((?:src|href)=")(\/[^"?#]+)(")/g, (full, open, path, close) => {
+  const rewritten = body.replace(/((?:src|href|data-styles)=")(\/[^"?#]+)(")/g, (full, open, path, close) => {
     const hashed = assetManifest[path];
     return hashed ? `${open}${hashed}${close}` : full;
   });
@@ -477,11 +478,14 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const file = Bun.file(filePath);
     if (!await file.exists()) return new Response('Not found', { status: 404 });
     // A content hash in the name (or a font, whose name is the file) is cached for a
-    // year. The stable names above stay on the short cache. Other assets (playground
-    // images) revalidate, as they did.
+    // year. Stable unhashed assets (brand mark alias, playground SVGs, unhashed material
+    // styles) get one day. Remaining unhashed /dist/ and /styles/ aliases stay on short cache.
     const immutable = isImmutableAsset(path);
-    const short = path.startsWith('/dist/') || staticMatch[1] === 'styles' || path === '/assets/brand/mark.svg';
-    const cache = immutable ? IMMUTABLE_CACHE : short ? SHORT_CACHE : 'no-cache';
+    const day = path === '/assets/brand/mark.svg'
+      || (path.startsWith('/assets/playground/') && extname(filePath) === '.svg')
+      || (path.startsWith('/dist/material/styles/') && extname(filePath) === '.css');
+    const short = path.startsWith('/dist/') || staticMatch[1] === 'styles';
+    const cache = immutable ? IMMUTABLE_CACHE : day ? DAY_CACHE : short ? SHORT_CACHE : 'no-cache';
     const type = mime[extname(filePath)]!;
     // Hashed CSS already contains the bytes its name was hashed from. Stock purple
     // sheets also keep their published bytes at the stable URL.
@@ -655,8 +659,32 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
 }
 /** Metadata is fixed for this process: one registry fetch per preview start. */
 const previewMetadata = await loadPreviewMetadata(process.env.MD3_PREVIEW);
-export const createRequestHandler = (metadata: PreviewMetadata | null) => async (request: Request): Promise<Response> =>
-  previewContext.run(metadata, async () => previewResponse(await routeRequest(request, metadata !== null), metadata, request.method === 'HEAD'));
+export const createRequestHandler = (
+  metadata: PreviewMetadata | null,
+  options?: { onRender?: (key: string) => void; cache?: HtmlCache },
+) => {
+  const htmlCache = options?.cache ?? new HtmlCache();
+  return async (request: Request): Promise<Response> => {
+    const isHead = request.method === 'HEAD';
+    const key = process.env.MD3_LIVE_RELOAD_PORT ? null : htmlCacheKey(request);
+    if (key) {
+      const hit = htmlCache.get(key);
+      if (hit) return htmlCache.response(hit, isHead);
+    }
+    const url = new URL(request.url);
+    options?.onRender?.(`${url.pathname}${url.search}`);
+    const routeReq = key && isHead ? new Request(request.url, { method: 'GET' }) : request;
+    const rendered = await previewContext.run(metadata, async () =>
+      previewResponse(await routeRequest(routeReq, metadata !== null), metadata, isHead && !key));
+    if (key && isCacheableHtmlResponse(rendered)) {
+      const body = new Uint8Array(await rendered.arrayBuffer());
+      const entry = { status: rendered.status, headers: [...rendered.headers.entries()], body };
+      htmlCache.set(key, entry);
+      return htmlCache.response(entry, isHead);
+    }
+    return isHead && key ? new Response(null, { status: rendered.status, headers: rendered.headers }) : rendered;
+  };
+};
 export const handleRequest = createRequestHandler(previewMetadata);
 if (import.meta.main) {
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });
