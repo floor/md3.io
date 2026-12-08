@@ -13,11 +13,11 @@ afterEach(() => {
 });
 
 /** A server-drawn playground: one custom element, its shadow sheets, and the page sheets in the head. */
-function page(options: { width: number; shadow: Link[]; head: Link[] }) {
+function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean }) {
   const frames: FrameRequestCallback[] = [];
   const element = {
-    localName: 'm-snackbar',
-    shadowRoot: { querySelectorAll: () => options.shadow },
+    localName: options.name ?? 'm-snackbar',
+    shadowRoot: options.shadow ? { querySelectorAll: () => options.shadow } : null,
   };
   const dataset: Record<string, string | undefined> = {};
   const block = {
@@ -25,6 +25,7 @@ function page(options: { width: number; shadow: Link[]; head: Link[] }) {
     isConnected: true,
     clientWidth: options.width,
     querySelectorAll: () => [element],
+    querySelector: (selector: string) => selector === 'img' && options.photo ? {} : null,
   };
   Object.assign(globalThis, {
     document: {
@@ -79,5 +80,35 @@ describe('first fit', () => {
     frames[0]!(0);
     expect(fitted).toBe(1);
     expect(dataset.playgroundFitted).toBe('');
+  });
+
+  test('fits a photo already in the frame while its catalog figure is still empty', () => {
+    const { block, frames, dataset } = page({
+      width: 390,
+      name: 'md3-catalog-snackbar-figure',
+      shadow: null,
+      photo: true,
+      head: [{ isConnected: true, sheet: {} }],
+    });
+    let fitted = 0;
+    firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(fitted).toBe(1);
+    expect(dataset.playgroundFitted).toBe('');
+    expect(frames).toHaveLength(0);
+    expect(globalThis.document.readyState).toBe('loading');
+  });
+
+  test('leaves a catalog figure with no photo hidden until its script draws it', () => {
+    const { block, frames, dataset } = page({
+      width: 390,
+      name: 'md3-catalog-dialog-figure',
+      shadow: null,
+      head: [{ isConnected: true, sheet: {} }],
+    });
+    let fitted = 0;
+    firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(fitted).toBe(0);
+    expect(dataset.playgroundFitted).toBeUndefined();
+    expect(frames).toHaveLength(0);
   });
 });
