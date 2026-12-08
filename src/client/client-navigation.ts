@@ -7,6 +7,7 @@ import { preparePage, enterPage, leavePage, pageInitializations, updatingPageURL
 import { currentAppearance } from './appearance';
 import { applyTheme } from './theme-sheets';
 import { frameworkBookmarkHref, frameworksPath, type FrameworkBookmarkGuide } from '../shared/framework-bookmarks';
+import { createWarmCache, shouldWarm, warmKey, type NetworkInfo, type WarmEntry } from './navigation-warm';
 
 const shell = document.documentElement.dataset.navigationShell;
 const content = document.getElementById('content');
@@ -15,6 +16,8 @@ const api = window.navigation;
 const positions = new Map<string, [number, number]>();
 let fallbackKey = history.state?.md3Navigation ?? crypto.randomUUID();
 let renderedURL = location.href;
+let navigatingURL: string | null = null;
+let cancelDwell = () => {};
 let request: AbortController | undefined;
 let persistentDrawer = document.querySelector<Drawer>('m-drawer.site-drawer');
 const drawerStates = new Map<string, { expanded: string[]; scroll: number }>();
@@ -39,6 +42,58 @@ function eligible(url: URL) {
 }
 function excluded(link: Element | null | undefined) {
   return !!link?.closest('[data-full-load], [download], [target]');
+}
+async function fetchHtml(href: string, signal: AbortSignal): Promise<WarmEntry> {
+  const response = await fetch(href, { signal, headers: { Accept: 'text/html' } });
+  if (!response.ok || !response.headers.get('content-type')?.includes('text/html') || new URL(response.url).origin !== location.origin) {
+    throw new Error('Not a site page');
+  }
+  return { url: response.url, html: await response.text() };
+}
+const warmedAssets = new Set<string>();
+function warmPageAssets(entry: WarmEntry) {
+  const headEnd = entry.html.indexOf('</head>');
+  const snippet = headEnd >= 0 ? `${entry.html.slice(0, headEnd + 7)}<body></body></html>` : entry.html;
+  const doc = new DOMParser().parseFromString(snippet, 'text/html');
+  for (const link of pageStyles(doc)) {
+    const href = new URL(link.getAttribute('href')!, location.origin).href;
+    if (warmedAssets.has(href) || [...document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')].some(existing => existing.href === href)) continue;
+    warmedAssets.add(href);
+    // Warm as an inactive stylesheet (same mechanism styles() uses) so the CSS is fetched
+    // and parsed without triggering Chrome's unused link[rel=preload] console warning.
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.media = 'not all';
+    sheet.href = href;
+    document.head.append(sheet);
+  }
+  try {
+    for (const script of pageScripts(doc)) {
+      const href = script.src.href;
+      if (warmedAssets.has(href) || document.head.querySelector(`link[rel="modulepreload"][href="${CSS.escape(href)}"]`)) continue;
+      warmedAssets.add(href);
+      const preload = document.createElement('link');
+      preload.rel = 'modulepreload';
+      preload.href = href;
+      document.head.append(preload);
+    }
+  } catch { /* ignore unmanaged script during speculative warm-up */ }
+}
+const warmCache = createWarmCache({ fetchHtml, onReady: warmPageAssets });
+function warmableUrl(link: HTMLAnchorElement | undefined): URL | null {
+  if (!link || !link.href || excluded(link)) return null;
+  const connection = (navigator as Navigator & { connection?: NetworkInfo }).connection;
+  if (!shouldWarm(connection)) return null;
+  let url: URL;
+  try { url = new URL(link.href); } catch { return null; }
+  if (!eligible(url)) return null;
+  if (url.pathname.startsWith('/api/') || url.pathname.endsWith('.md') || url.search) return null;
+  const key = warmKey(url);
+  if (key === warmKey(new URL(renderedURL)) || key === navigatingURL) return null;
+  return url;
+}
+function anchorFromEvent(event: Event): HTMLAnchorElement | undefined {
+  return event.composedPath().find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
 }
 function closeShell() {
   closeSiteNavigation();
@@ -339,6 +394,9 @@ function abortable<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
   });
 }
 async function navigate(url: URL, position: [number, number] | undefined, commit: () => void, outerSignal?: AbortSignal) {
+  cancelDwell();
+  const targetKey = warmKey(url);
+  navigatingURL = targetKey;
   request?.abort();
   const controller = new AbortController();
   request = controller;
@@ -351,12 +409,14 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
   let swapped = false;
   let leaving: Animation | undefined;
   try {
-    const response = await fetch(url, { signal, headers: { Accept: 'text/html' } });
-    if (!response.ok || !response.headers.get('content-type')?.includes('text/html') || new URL(response.url).origin !== location.origin) throw new Error('Not a site page');
-    const next = parsePage(await response.text());
+    const warmed = warmCache.take(url);
+    const fetched = warmed
+      ? await abortable(warmed, signal).catch(() => (signal.aborted ? Promise.reject(signal.reason) : fetchHtml(url.href, signal)))
+      : await fetchHtml(url.href, signal);
+    const next = parsePage(fetched.html);
     if (next.documentElement.dataset.navigationShell !== shell || !next.getElementById('content') || !next.querySelector('.layout-main')) throw new Error('Different layout');
     // A redirected URL needs the server's normal history semantics.
-    if (new URL(response.url).pathname !== url.pathname || new URL(response.url).search !== url.search) throw new Error('Redirect');
+    if (new URL(fetched.url).pathname !== url.pathname || new URL(fetched.url).search !== url.search) throw new Error('Redirect');
     await styles(next, signal);
     if (signal.aborted) throw signal.reason;
     // Load module code while the old page remains visible and interactive. Registration
@@ -445,6 +505,7 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
     }
   } finally {
     clearTimeout(timer);
+    if (navigatingURL === targetKey) navigatingURL = null;
     outerSignal?.removeEventListener('abort', abortForNavigation);
     // An outgoing fade never outlives its navigation: nothing swapped in, the old page shows
     // again; swapped in and then superseded (slow theme CSS), the new page must not stay at
@@ -484,6 +545,45 @@ if (location.hash && (performance.getEntriesByType('navigation')[0] as Performan
   if (anchor) land(anchor);
 }
 if (shell && content && layout) {
+  // Warm eligible same-site links on hover (80 ms dwell), focus, and touchstart.
+  // Listen for pointerleave on the anchor itself (not pointerout on document) so
+  // shadow-DOM retargeting inside m-navigation-rail / m-drawer never cancels dwell.
+  let dwellTimer = 0;
+  let dwellLink: HTMLAnchorElement | undefined;
+  let unbindLeave: (() => void) | undefined;
+  cancelDwell = () => {
+    clearTimeout(dwellTimer);
+    dwellTimer = 0;
+    unbindLeave?.();
+    unbindLeave = undefined;
+    dwellLink = undefined;
+  };
+  const onPointer = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') return;
+    const link = anchorFromEvent(event);
+    if (link === dwellLink) return;
+    cancelDwell();
+    const url = warmableUrl(link);
+    if (!url || !link) return;
+    dwellLink = link;
+    const onLeave = () => cancelDwell();
+    link.addEventListener('pointerleave', onLeave, { once: true });
+    unbindLeave = () => link.removeEventListener('pointerleave', onLeave);
+    dwellTimer = window.setTimeout(() => { cancelDwell(); void warmCache.warm(url); }, 80);
+  };
+  // Moves as well as overs: Chrome can report pointermove without pointerover
+  // on initial hover or after a transition (see site-navigation.ts).
+  document.addEventListener('pointerover', onPointer, { passive: true });
+  document.addEventListener('pointermove', onPointer, { passive: true });
+  document.addEventListener('focusin', event => {
+    const url = warmableUrl(anchorFromEvent(event));
+    if (url) void warmCache.warm(url);
+  }, { passive: true });
+  document.addEventListener('touchstart', event => {
+    const url = warmableUrl(anchorFromEvent(event));
+    if (url) void warmCache.warm(url);
+  }, { passive: true });
+
   if (api) {
     api.addEventListener('navigate', event => {
       const url = new URL(event.destination.url);
