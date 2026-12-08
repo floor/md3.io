@@ -4,9 +4,13 @@
 // public component Overview, from the sitemap's own list.
 //
 // The caller builds first (`bun run build`). The script serves the built site with the
-// production request handler in its own process, on a free loopback port, compressed as
-// md3.io's visitors receive it (brotli, else gzip): Lighthouse's simulation times each
-// download by its transfer size, and the bare server sends text uncompressed.
+// production request handler in its own process, on a free loopback port, as HTTP/2 and
+// compressed as visitors receive it (brotli, else gzip). Lighthouse's simulation
+// multiplexes a connection only for h2; HTTP/1.1 queues the page's many stylesheets and
+// the budget misses pages that pass for visitors. The certificate is the committed
+// loopback pair (CN 127.0.0.1 only): generating one at run time can block on entropy,
+// and the browser is told to ignore trust. Lighthouse times each download by its
+// encoded size, and the bare server sends text uncompressed.
 //
 // One run per page; a page over budget runs up to twice more and keeps its best run.
 // Every run is printed, then a markdown table. `--report` prints and exits 0; without
@@ -14,38 +18,70 @@
 //   bun scripts/check-lighthouse-budget.ts --report /components/button/
 // Chrome is Playwright's Chromium, headless; CHROME_PATH overrides it. BASE_URL checks a
 // running site instead (BASE_URL=https://md3.io compares with production).
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import http2 from 'node:http2';
+import { join, resolve } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const root = resolve(import.meta.dir, '..');
 
-/** The site process: the production handler behind the compression a visitor gets. */
-async function serve(port: number) {
+const COMPRESSIBLE = /^(text\/|application\/(javascript|json|xml|manifest\+json)|image\/svg\+xml)/;
+
+/** The same bytes a visitor's brotli (else gzip) response carries. */
+async function compressed(response: Response, accepts: string, method: string): Promise<Response> {
+  const type = response.headers.get('content-type') ?? '';
+  if (method === 'HEAD' || !response.body || response.headers.has('content-encoding') || !COMPRESSIBLE.test(type)) return response;
+  const encoding = /\bbr\b/.test(accepts) ? 'br' : /\bgzip\b/.test(accepts) ? 'gzip' : null;
+  if (!encoding) return response;
+  const body = new Uint8Array(await response.arrayBuffer());
+  const encoded = encoding === 'br' ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) : gzipSync(body);
+  const headers = new Headers(response.headers);
+  headers.set('content-encoding', encoding);
+  // The original length is the uncompressed body. Lighthouse times the encoded bytes.
+  headers.set('content-length', String(encoded.byteLength));
+  const vary = headers.get('vary');
+  if (!vary) headers.set('vary', 'accept-encoding');
+  else if (!/accept-encoding/i.test(vary)) headers.set('vary', `${vary}, accept-encoding`);
+  return new Response(encoded, { status: response.status, statusText: response.statusText, headers });
+}
+
+/** The site process: the production handler over h2, with the committed loopback certificate. */
+async function serve() {
   const { handleRequest } = await import('../server');
-  const COMPRESSIBLE = /^(text\/|application\/(javascript|json|xml|manifest\+json)|image\/svg\+xml)/;
-  Bun.serve({
-    port,
-    hostname: '127.0.0.1',
-    async fetch(request) {
-      const response = await handleRequest(request);
-      const type = response.headers.get('content-type') ?? '';
-      const accepts = request.headers.get('accept-encoding') ?? '';
-      if (request.method === 'HEAD' || !response.body || response.headers.has('content-encoding') || !COMPRESSIBLE.test(type)) return response;
-      const encoding = /\bbr\b/.test(accepts) ? 'br' : /\bgzip\b/.test(accepts) ? 'gzip' : null;
-      if (!encoding) return response;
-      const body = new Uint8Array(await response.arrayBuffer());
-      const compressed = encoding === 'br' ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) : gzipSync(body);
-      const headers = new Headers(response.headers);
-      headers.set('content-encoding', encoding);
-      // The original length is the uncompressed body. Lighthouse times the encoded bytes.
-      headers.set('content-length', String(compressed.byteLength));
-      const vary = headers.get('vary');
-      if (!vary) headers.set('vary', 'accept-encoding');
-      else if (!/accept-encoding/i.test(vary)) headers.set('vary', `${vary}, accept-encoding`);
-      return new Response(compressed, { status: response.status, statusText: response.statusText, headers });
-    },
+  const server = http2.createSecureServer({
+    key: readFileSync(join(import.meta.dir, 'lighthouse-loopback.key')),
+    cert: readFileSync(join(import.meta.dir, 'lighthouse-loopback.crt')),
+  }, (request, response) => {
+    void (async () => {
+      try {
+        const authority = request.headers[':authority'];
+        const host = (Array.isArray(authority) ? authority[0] : authority) || '127.0.0.1';
+        const headers = new Headers();
+        for (const [name, value] of Object.entries(request.headers)) {
+          if (name.startsWith(':') || value === undefined) continue;
+          headers.set(name, Array.isArray(value) ? value.join(', ') : value);
+        }
+        const accepts = headers.get('accept-encoding') ?? '';
+        const rendered = await handleRequest(new Request(`https://${host}${request.url}`, { method: request.method, headers }));
+        const outgoing = await compressed(rendered, accepts, request.method ?? 'GET');
+        const listed: string[] = [];
+        outgoing.headers.forEach((value, name) => listed.push(name, value));
+        response.writeHead(outgoing.status, listed);
+        if (outgoing.body) response.end(new Uint8Array(await outgoing.arrayBuffer()));
+        else response.end();
+      } catch (error) {
+        response.writeHead(500, { 'content-type': 'text/plain' });
+        response.end(error instanceof Error ? error.message : String(error));
+      }
+    })();
   });
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => resolve());
+  });
+  const address = server.address();
+  if (!address || typeof address === 'string') throw new Error('The HTTP/2 server did not bind a port');
+  console.log(`listening ${address.port}`);
 }
 
 interface Run { perf: number | null; lcp: number | null; cls: number | null; tbt: number | null; error: string | null; over: string[] }
@@ -87,10 +123,29 @@ const ms = (value: number | null) => value === null ? 'n/a' : `${Math.round(valu
 const cls = (value: number | null) => value === null ? 'n/a' : value.toFixed(3);
 const verdict = (run: Run) => run.over.length === 0 ? 'pass' : `fail (${run.over.join(', ')})`;
 
-async function freePort(): Promise<number> {
-  const probe = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response() });
-  const port = probe.port!;
-  probe.stop(true);
+/** The port the child prints once it is accepting connections. */
+async function listeningPort(site: ReturnType<typeof Bun.spawn>): Promise<number> {
+  const stdout = site.stdout;
+  if (!stdout || typeof stdout === 'number') throw new Error('The site process has no output');
+  const reader = stdout.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  const deadline = performance.now() + 120_000;
+  while (!/^listening (\d+)/m.test(text)) {
+    if (site.exitCode !== null) throw new Error(`The site exited with code ${site.exitCode} (${text.trim() || 'no output'})`);
+    const remaining = deadline - performance.now();
+    if (remaining <= 0) throw new Error('The site did not start within 120 s');
+    const result = await Promise.race([
+      reader.read().then(value => ({ kind: 'read' as const, value })),
+      Bun.sleep(remaining).then(() => ({ kind: 'timeout' as const })),
+    ]);
+    if (result.kind === 'timeout') throw new Error('The site did not start within 120 s');
+    if (result.value.done) break;
+    text += decoder.decode(result.value.value, { stream: true });
+  }
+  void (async () => { try { while (!(await reader.read()).done) {} } catch { /* the child has nothing else to say */ } })();
+  const port = Number(/^listening (\d+)/m.exec(text)?.[1]);
+  if (!port) throw new Error(`The site did not report a port (${text.trim() || 'no output'})`);
   return port;
 }
 
@@ -116,22 +171,23 @@ async function main(): Promise<number> {
     const { chromium } = await import('playwright');
     const chromePath = process.env.CHROME_PATH || chromium.executablePath();
 
-    const port = await freePort();
     const env: Record<string, string | undefined> = { ...process.env, NODE_ENV: 'production' };
     delete env.MD3_LIVE_RELOAD_PORT;
-    site = process.env.BASE_URL ? null : Bun.spawn(['bun', import.meta.path, '--serve', String(port)], { cwd: root, env, stdout: 'inherit', stderr: 'inherit' });
-    const base = (process.env.BASE_URL ?? `http://127.0.0.1:${port}`).replace(/\/$/, '');
+    site = process.env.BASE_URL ? null : Bun.spawn(['bun', import.meta.path, '--serve'], { cwd: root, env, stdin: 'ignore', stdout: 'pipe', stderr: 'inherit' });
+    const base = (process.env.BASE_URL ?? `https://127.0.0.1:${site ? await listeningPort(site) : ''}`).replace(/\/$/, '');
+    const localHttps = base.startsWith('https://127.0.0.1');
+    const siteGet = (path: string) => fetch(base + path, localHttps ? { tls: { rejectUnauthorized: false } } : {});
     const started = performance.now();
     let measured = '';
     try {
-      for (let waited = 0; site && !(await fetch(`${base}/robots.txt`).then(response => response.ok, () => false)); waited += 250) {
+      for (let waited = 0; site && !(await siteGet('/robots.txt').then(response => response.ok, () => false)); waited += 250) {
         if (site.exitCode !== null) throw new Error(`The site exited with code ${site.exitCode}`);
         if (waited > 60_000) throw new Error('The site did not start within 60 s');
         await Bun.sleep(250);
       }
 
       async function lighthouseRun(path: string): Promise<Run> {
-        const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox'], logLevel: 'error' });
+        const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox', '--ignore-certificate-errors', '--allow-insecure-localhost'], logLevel: 'error' });
         try {
           const result = await lighthouse(base + path, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'] });
           const lhr = result?.lhr;
@@ -166,7 +222,7 @@ async function main(): Promise<number> {
       const results: { path: string; best: Run; runs: number }[] = [];
       for (const path of pages) {
         // One request first, so the run meets a warm server, as visitors do.
-        const warm = await fetch(base + path);
+        const warm = await siteGet(path);
         if (!warm.ok) throw new Error(`${path} answers ${warm.status}`);
         await warm.arrayBuffer();
         let best: Run | null = null;
@@ -204,6 +260,6 @@ async function main(): Promise<number> {
 }
 
 if (import.meta.main) {
-  if (process.argv[2] === '--serve') await serve(Number(process.argv[3]));
+  if (process.argv[2] === '--serve') await serve();
   else process.exit(await main());
 }
