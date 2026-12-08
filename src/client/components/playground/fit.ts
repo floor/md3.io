@@ -52,7 +52,13 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   const until = performance.now() + 6000;
   const look = () => {
     if (block.dataset.playgroundFitted !== undefined || !block.isConnected) return;
-    if (performance.now() < until && (document.readyState === 'loading' || !sheets.every(link => link.sheet || !link.isConnected))) { requestAnimationFrame(look); return; }
+    // The page sheet and these shadow sheets give the frame its size. The module graph does not, so this
+    // does not wait for readyState to leave "loading": that wait held a hero photo until every script had run.
+    const pageSheets = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')];
+    const pending = block.clientWidth === 0
+      || sheets.some(link => link.isConnected && !link.sheet)
+      || pageSheets.some(link => link.isConnected && !link.sheet);
+    if (performance.now() < until && pending) { requestAnimationFrame(look); return; }
     fit(block);
     block.dataset.playgroundFitted = '';
   };
