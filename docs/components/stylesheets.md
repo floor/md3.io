@@ -27,7 +27,7 @@ import 'material/styles/button';
 import 'material/styles/text-field';
 
 // Another theme, and the utility classes, if you want them
-import 'material/themes/vibrant';
+import 'material/themes/ocean';
 import 'material/styles/utilities';
 ```
 
