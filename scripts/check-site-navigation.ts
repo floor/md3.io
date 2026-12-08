@@ -614,6 +614,30 @@ try {
     } finally { await profile.close(); }
   }
   await checkContentsNavigation(browser, server.url.href, output);
+
+  // Router hover warming: hovering a rail link warms the HTML once after dwell,
+  // and clicking reuses that promise without a second HTML request.
+  const warmContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    const warmPage = await warmContext.newPage();
+    const stylesRequests: string[] = [];
+    warmPage.on('request', req => {
+      if (new URL(req.url()).pathname === '/styles/') stylesRequests.push(req.url());
+    });
+    await warmPage.goto(url('/get-started/'), { waitUntil: 'networkidle' });
+    const stylesLink = warmPage.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'Styles', exact: true });
+    const warmed = warmPage.waitForResponse(res => new URL(res.url()).pathname === '/styles/' && res.ok());
+    await stylesLink.hover();
+    await warmed;
+    assert.equal(stylesRequests.length, 1, 'hovering a rail link warms /styles/ once after dwell');
+    await stylesLink.click();
+    await warmPage.waitForURL(url('/styles/'));
+    await warmPage.getByRole('heading', { name: 'Styles', level: 1, exact: true }).waitFor();
+    assert.equal(stylesRequests.length, 1, 'clicking a warmed rail link swaps content without a second HTML request');
+  } finally {
+    await warmContext.close();
+  }
+
   await hosted.close();
   console.log(`Site navigation checks passed at ${widths.join(', ')}px, with 599/600 and 839/840 transitions. Captures: ${output}`);
 } finally {

@@ -13,8 +13,12 @@ export const addonsPublic = typeof process !== 'undefined' && !!process.env?.MD3
 // The rail's Styles holds the pages that are ready (2026-12-01); the older ones show only under `bun run dev`, for review.
 export const stylesPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
 // The owner, 2026-11-26 (FLO-1607): the specs matrix is reviewed by the owner before it is public. A component's
-// Specs tab shows under `bun run dev` (2026-12-01).
+// Specs tab shows under `bun run dev` (2026-12-01). The owner, 2026-12-08: "Can we make the specs page of the
+// components visible in next.md3.io?" — a component's Specs tab also shows on the next preview
+// (MD3_PREVIEW=next); the /specs/ section (Overview, Matrix, Coverage) stays dev-only for the owner's review.
+export const componentSpecsVisible = (env: Readonly<Record<string, string | undefined>>): boolean => !!env.MD3_LIVE_RELOAD_PORT || env.MD3_PREVIEW === 'next';
 export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+export const componentSpecsPublic = typeof process !== 'undefined' && !!process.env && componentSpecsVisible(process.env);
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;
@@ -29,10 +33,11 @@ const isHiddenComponentPath = (path: string): boolean => isHiddenComponent(/^\/c
 export const isAddonPath = (path: string): boolean => path.startsWith('/addons/');
 /** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
 export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !['/styles/', '/styles/theming/'].includes(path) && !path.endsWith('.css');
-export const isSpecsPath = (path: string): boolean => path.startsWith('/specs/') || /^\/components\/[a-z-]+\/specs\/$/.test(path);
+export const isComponentSpecsPath = (path: string): boolean => /^\/components\/[a-z-]+\/specs\/$/.test(path);
+export const isSpecsPath = (path: string): boolean => path.startsWith('/specs/') || isComponentSpecsPath(path);
 export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-]+\/playground\/$/.test(path);
 /** A page of a hidden section: served, never linked, not indexed. */
 export const isHiddenPath = (href: string): boolean => {
   const path = href.replace(/[?#].*$/, '');
-  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
+  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path) && !isComponentSpecsPath(path)) || (!componentSpecsPublic && isComponentSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
 };
