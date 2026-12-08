@@ -1,4 +1,5 @@
 import type { BaseComponent, ElementComponent } from 'material/core/compose';
+import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
 import createTooltip from 'material/components/tooltip';
@@ -299,10 +300,31 @@ const SET_CODE_HEIGHT = 320;
 /** The block's height from the preview's to the code's, and back: M3's emphasized easing, no overshoot under the page. */
 const HEIGHT_MOTION: KeyframeAnimationOptions = { duration: 300, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
 
+interface LazyCodeItem { framework: string; html: string; options?: string }
+const lazyCodeRequests = new Map<string, Promise<LazyCodeItem[]>>();
+function fetchLazyCode(url: string): Promise<LazyCodeItem[]> {
+  let pending = lazyCodeRequests.get(url);
+  if (!pending) {
+    pending = fetch(url, { headers: { Accept: 'application/json' } })
+      .then(async response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json() as { codes?: LazyCodeItem[] };
+        if (!Array.isArray(payload.codes) || !payload.codes.length) throw new Error('Empty code payload');
+        return payload.codes;
+      })
+      .catch(error => {
+        lazyCodeRequests.delete(url);
+        throw error;
+      });
+    lazyCodeRequests.set(url, pending);
+  }
+  return pending;
+}
+
 /**
  * The code in the value's place, filling the block; it follows the site's mode, so the block's own mode waits
  * until the value is back. One pre per framework: the site's framework shows (vanilla when it has no other).
- * Its copy button copies the code shown.
+ * Overview figures lazy-load their code payload on hover/focus prefetch or open.
  */
 export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T & { showCode(shown: boolean): void; isCodeShown(): boolean } => {
   const { framework, appearance } = config;
@@ -311,6 +333,13 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   const view = document.getElementById(button?.element.getAttribute('aria-controls') ?? '');
   if (!view) return { ...component, showCode() {}, isCodeShown: () => false };
   const pres = [...view.querySelectorAll<HTMLPreElement>(':scope > pre[data-framework]')];
+  const codeUrl = view.dataset.codeUrl;
+  const developHref = view.dataset.developHref;
+  let loaded = pres.length > 0 || !codeUrl;
+  let destroyed = false;
+  let statusEl: HTMLParagraphElement | null = null;
+  let retryBtn: ReturnType<typeof createButton> | null = null;
+
   const shownPre = () => pres.find(pre => !pre.hidden) ?? pres[0];
   // With option buttons, a pre per set of options on (render.ts): the one for the options on now.
   const optionsOn = () => block.dataset.playgroundOptions ?? '';
@@ -326,20 +355,90 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   view.append(copy.element);
   // The code can be edited (the owner, 2026-11-28); back to the preview, the live framework's edit (the Web
   // Components code, config.liveFramework) is applied to the component (edit.ts). Each pre keeps what it served.
-  const served = new Map(pres.map(pre => [pre, pre.textContent ?? '']));
-  for (const pre of pres) {
-    pre.contentEditable = 'plaintext-only';
-    pre.spellcheck = false;
-    pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
-  }
-  // Each framework's code as the element's markup (edit.ts): the Web Components code as it is, React, Solid,
-  // Svelte and Vue translated; Vanilla's options do not map onto attributes, so it stays out of the preview.
   const isSet = !!block.querySelector('[data-playground-set]');
   const markupOf = (pre: HTMLPreElement, code: string) => pre.dataset.framework === config.liveFramework ? code
     : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null;
-  const applied = new Map(pres.map(pre => [pre, markupOf(pre, served.get(pre)!)]));
+  const served = new Map<HTMLPreElement, string>();
+  const applied = new Map<HTMLPreElement, string | null>();
+  const offered = new Map<HTMLPreElement, string>();
+  const registerPre = (pre: HTMLPreElement) => {
+    const text = pre.textContent ?? '';
+    served.set(pre, text);
+    applied.set(pre, markupOf(pre, text));
+    offered.set(pre, text);
+    pre.contentEditable = 'plaintext-only';
+    pre.spellcheck = false;
+    pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
+  };
+  for (const pre of pres) registerPre(pre);
+
+  const clearStatus = () => {
+    retryBtn?.destroy();
+    retryBtn = null;
+    statusEl?.remove();
+    statusEl = null;
+  };
+  const showLoading = () => {
+    clearStatus();
+    statusEl = document.createElement('p');
+    statusEl.className = 'playground__status-message';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.textContent = 'Loading code…';
+    view.insertBefore(statusEl, copy.element);
+  };
+  const showError = () => {
+    clearStatus();
+    statusEl = document.createElement('p');
+    statusEl.className = 'playground__status-message playground__status-message--error';
+    statusEl.setAttribute('role', 'alert');
+    statusEl.append('Could not load code. ');
+    retryBtn = createButton({ text: 'Retry', variant: 'text', size: 'xs' });
+    retryBtn.element.classList.add('playground__retry');
+    retryBtn.on('click', () => { void loadCode(true); });
+    statusEl.append(retryBtn.element);
+    if (developHref) {
+      statusEl.append(' · ');
+      const link = document.createElement('a');
+      link.className = 'text-link';
+      link.href = developHref;
+      link.textContent = 'Develop tab';
+      statusEl.append(link);
+    }
+    view.insertBefore(statusEl, copy.element);
+  };
+
+  let inFlight: Promise<void> | null = null;
+  const loadCode = (interactive: boolean): Promise<void> => {
+    if (loaded || !codeUrl) return Promise.resolve();
+    if (interactive) showLoading();
+    if (!inFlight) {
+      inFlight = fetchLazyCode(codeUrl).then(items => {
+        if (destroyed || loaded) return;
+        for (const item of items) {
+          const pre = document.createElement('pre');
+          pre.className = 'playground__source';
+          pre.dataset.framework = item.framework;
+          if (item.options !== undefined) pre.dataset.options = item.options;
+          pre.hidden = true;
+          pre.innerHTML = item.html;
+          registerPre(pre);
+          pres.push(pre);
+          view.insertBefore(pre, copy.element);
+        }
+        loaded = true;
+        clearStatus();
+        showFramework();
+      }).catch(() => {
+        if (!destroyed && isCodeShown()) showError();
+      }).finally(() => {
+        inFlight = null;
+      });
+    }
+    return inFlight;
+  };
+
   // A surface of its own (surface.ts) is offered the whole code and rebuilds itself from it.
-  const offered = new Map(served);
   const offer = (pre: HTMLPreElement): boolean => {
     const code = pre.textContent ?? '';
     const surface = block.querySelector(`[${C.SURFACE}="events"]`);
@@ -368,6 +467,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     block.style.height = shown ? `${isSet && block.querySelector('figure') ? Math.max(height, SET_CODE_HEIGHT) : height}px` : '';
     view.hidden = !shown;
     block.classList.toggle(C.IS_CODE, shown);
+    if (shown && !loaded && codeUrl) void loadCode(true);
     if (!shown && !block.dataset.playgroundRenderer) fitFigure(block);
     const to = block.getBoundingClientRect().height;
     if (Math.abs(from - to) > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) motion = block.animate({ height: [`${from}px`, `${to}px`] }, HEIGHT_MOTION);
@@ -385,9 +485,23 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     component.emit?.('code', { shown });
   };
   const onClick = () => showCode(!isCodeShown());
+  const prefetch = () => { if (!loaded && codeUrl) void loadCode(false); };
   button?.element.addEventListener('click', onClick);
+  button?.element.addEventListener('pointerenter', prefetch);
+  button?.element.addEventListener('focus', prefetch);
   showFramework();
-  component.cleanups.push(framework.subscribe(showFramework), () => { motion?.cancel(); copy.destroy(); button?.element.removeEventListener('click', onClick); });
+  component.cleanups.push(
+    framework.subscribe(showFramework),
+    () => {
+      destroyed = true;
+      clearStatus();
+      motion?.cancel();
+      copy.destroy();
+      button?.element.removeEventListener('click', onClick);
+      button?.element.removeEventListener('pointerenter', prefetch);
+      button?.element.removeEventListener('focus', prefetch);
+    },
+  );
   return { ...component, showCode, isCodeShown };
 };
 

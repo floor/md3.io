@@ -468,24 +468,26 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-sheet__text { margin: 0; font-size: 14px; }
 /* A sheet docks to its box, not the window: the transform makes the box the reference of its fixed position. */
 .property-screen--sheet { transform: translateZ(0); contain: layout paint; }
-.property-card img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.property-card picture[slot="media"] { display: block; width: 100%; }
+.property-card img[slot="media"], .property-card picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 /* The card's At a glance and Anatomy. */
 .property-card--concert { width: 400px; }
 .property-card--concert .property-scene__actions { margin-top: 12px; }
-.property-card--concert img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card--concert img[slot="media"], .property-card--concert picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
 .property-card--order { width: 400px; }
 .property-card--order m-button-group:last-child { margin-bottom: 8px; }
 /* Zoomed to fit rather than narrowed. */
 .playground > .property-welcome { max-width: none; flex-shrink: 0; }
-.property-card--order img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card--order img[slot="media"], .property-card--order picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
 .property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-card--post { width: 400px; }
-.property-card--post img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.property-card--post img[slot="media"], .property-card--post picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
 .property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
 .property-card__row > :last-child { margin-inline-start: auto; }
 .property-player { width: 480px; max-width: 100%; }
 .property-player__body { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; }
-.property-player__body > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-player__body > picture { display: block; width: 100%; }
+.property-player__body > img, .property-player__body > picture > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .property-player__side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .property-player__track { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .property-player__track > div { display: grid; min-width: 0; }
@@ -494,9 +496,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-player__seek m-slider { display: block; width: 100%; }
 .property-player__times { display: flex; justify-content: space-between; margin-top: -8px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
 .property-player__controls { display: flex; align-items: center; justify-content: center; gap: 8px; }
-@media (max-width: 599px) { .property-player { width: 288px; } .property-player__body { grid-template-columns: 1fr; gap: 12px; } .property-player__body > img { aspect-ratio: 2 / 1; } .property-player__side { gap: 8px; } }
+@media (max-width: 599px) { .property-player { width: 288px; } .property-player__body { grid-template-columns: 1fr; gap: 12px; } .property-player__body > img, .property-player__body > picture > img { aspect-ratio: 2 / 1; } .property-player__side { gap: 8px; } }
 .property-card--form { width: 400px; }
-.property-card--form img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+.property-card--form img[slot="media"], .property-card--form picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
 .property-card--form .property-scene__actions { margin-top: 16px; }
 .property-message, .md .property-message { margin: 16px 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
 .property-card--editor { width: 520px; max-width: 100%; }
@@ -522,7 +524,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .playground__set:has(> .property-value > :is(.property-card, .property-list, .property-divider)) { gap: 32px 24px; }
 @media (min-width: 900px) {
   .property-note__figure .playground > .property-card { width: 440px; }
-  .property-note__figure .playground > .property-card img[slot="media"] { aspect-ratio: 4 / 1; }
+  .property-note__figure .playground > .property-card img[slot="media"], .property-note__figure .playground > .property-card picture[slot="media"] > img { aspect-ratio: 4 / 1; }
   .property-note__figure .property-scene--divided { width: 420px; }
 }
 .playground .property-scene--divided { padding: 8px 0; overflow: hidden; }
@@ -539,7 +541,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app--search > m-search { flex: none; }
 .property-app--search > m-list { margin-inline: -12px; }
 .property-app--snack > m-list { display: block; }
-.property-app--snack > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-app--snack > picture { display: block; width: 100%; height: 100%; }
+.property-app--snack > img, .property-app--snack > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
 .catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
 .catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
@@ -608,7 +611,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--fab-menu.property-stage.playground m-fab-menu { zoom: 1; }
 .catalog-visual--extended-fab .playground__set { max-width: 640px; }
 .property-card--glance { width: 320px; }
-.property-card--glance img[slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.property-card--glance img[slot="media"], .property-card--glance picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .property-anatomy { position: relative; width: 360px; padding: 8px 80px; }
 .property-anatomy__media { height: 160px; background: var(--mtrl-sys-color-primary-container); }
 .property-anatomy p { margin: 0; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
@@ -869,7 +872,8 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--bottom-sheet.property-note__stage:has(.property-welcome) { padding: 0 16px 48px; place-items: start center; }
 .property-welcome--sheet { width: 420px; }
 .property-bottom { position: relative; height: 420px; transform: translateZ(0); overflow: hidden; background: var(--mtrl-sys-color-surface); }
-.property-bottom > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-bottom > picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.property-bottom > img, .property-bottom > picture > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .property-bottom m-list { width: 100%; }
 .property-bottom .property-phone__home { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; z-index: 100; }
 .property-bottom .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }

@@ -16,6 +16,7 @@ import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db'
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
 import { componentTokens, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenFolderLabel, tokenCoverage, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, type Token } from './specs-tokens';
+import { specsPublic } from '../shared/visibility';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -374,7 +375,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   const tokensHeading = `<header class="matrix-masthead matrix-masthead--tokens"><h2 id="${escape(component.id)}-title">Tokens &amp; specs</h2>`
     + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in each implementation.</p></header>`;
   const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">Specs</h2>`
-    + `<p class="matrix-lede">${lede} <a class="text-link" href="/specs/">Every component</a></p>`
+    + `<p class="matrix-lede">${lede}${specsPublic ? ' <a class="text-link" href="/specs/">Every component</a>' : ''}</p>`
     + `</header>`;
   const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
   const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;

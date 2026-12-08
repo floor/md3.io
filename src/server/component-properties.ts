@@ -4,6 +4,7 @@
 // the catalog script upgrades as it scrolls into view (src/client/catalog.ts), as the
 // overview cards and the component heroes are. The sentences follow the component's API
 // table (docs/components/<slug>.md).
+import { createHash } from 'node:crypto';
 import { renderScaffold } from 'material/components/scaffold/server';
 import { checkboxMark } from '../shared/list-checkbox';
 import { symbolFile, symbols } from '../shared/icons';
@@ -837,21 +838,25 @@ function playgroundFigure(slug: string, key: 'hero' | 'glance'): string | undefi
   const value = (JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec)[key];
   return value && playgroundOf(slug, value, `playground-${key}`, key);
 }
-/** One value as a playground of its own: its figure and its code. */
+/** One value as a playground of its own: its figure and its lazy-loaded code payload. */
 export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: string, key = value.label): string {
   const made = makeValue(slug, value);
   // The page's options first in the code and over the template's, which adds what it shows (a sheet's content).
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
+  const codes = optionCodes(value.tools, on => {
+    const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
+    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, slug: made.slug, after: made.after, items: made.items });
+  });
+  const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${key}-code`, codes) : null;
   return withDays(renderPlaygrounds({
     id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's.
       figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
-      // With options on, a template that writes its own code is made again with them (the carousel screen's loop).
-      codes: optionCodes(value.tools, on => {
-        const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
-        return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, slug: made.slug, after: made.after, items: made.items });
-      }) }],
+      codeUrl: payload?.url,
+      codeFrameworks: payload?.frameworks,
+      developHref: `/components/${slug}/develop/`,
+    }],
   }));
 }
 const idRefAttributes = new Set(['for', 'headers', 'form', 'list', 'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details', 'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'popovertarget', 'commandfor']);
@@ -1346,6 +1351,41 @@ const orderedCodes = (codes: Partial<Record<Framework, string>>) => FRAMEWORKS.f
   codes[id] ? [{ framework: id, html: highlightCode(codes[id]!, LANGUAGES[id] ?? 'javascript') }] : []);
 const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
 
+export interface PlaygroundCodeItem { framework: string; html: string; options?: string }
+export interface PlaygroundCodePayload {
+  slug: string;
+  codeId: string;
+  hash: string;
+  url: string;
+  json: string;
+  frameworks: string[];
+  codes: PlaygroundCodeItem[];
+}
+const playgroundCodeStore = new Map<string, Map<string, PlaygroundCodePayload>>();
+const codeIdSlug = (raw: string) => raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const registerPlaygroundCode = (slug: string, rawCodeId: string, codes: PlaygroundCodeItem[]): PlaygroundCodePayload => {
+  const codeId = codeIdSlug(rawCodeId);
+  const json = JSON.stringify({ codes });
+  const hash = createHash('sha256').update(json).digest('hex').slice(0, 10);
+  const url = `/api/playground-code/${slug}/${codeId}.${hash}.json`;
+  const frameworks = [...new Set(codes.map(code => code.framework))];
+  const entry: PlaygroundCodePayload = { slug, codeId, hash, url, json, frameworks, codes };
+  let byId = playgroundCodeStore.get(slug);
+  if (!byId) playgroundCodeStore.set(slug, byId = new Map());
+  byId.set(codeId, entry);
+  return entry;
+};
+
+/** Resolve a playground code payload by slug and code id; null when unknown. */
+export function playgroundCodePayload(slug: string, codeId: string): PlaygroundCodePayload | null {
+  if (!PROPERTIES[slug] && !existsSync(resolve(OVERVIEW, `${slug}.json`))) return null;
+  if (!playgroundCodeStore.get(slug)?.has(codeId)) {
+    playgroundHero(slug);
+    if (PROPERTIES[slug]) propertyOverview(slug, { playground: '', develop: `/components/${slug}/develop/`, codeIcon: '', playIcon: '' }, slug);
+  }
+  return playgroundCodeStore.get(slug)?.get(codeId) ?? null;
+}
+
 /** The Overview's sections and its On this page entries, for a component with properties. */
 export function propertyOverview(slug: string, links: { playground: string; develop: string; codeIcon: string; playIcon: string }, name: string) {
   const sections = PROPERTIES[slug]!;
@@ -1356,14 +1396,26 @@ export function propertyOverview(slug: string, links: { playground: string; deve
     const stage = section.apart
       ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
-        values: section.set ? [{
-          key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
-          figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}${section.quads ? ' playground__set--quads' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
-          codes: optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))) })),
-        }] : section.values.map((value, index) => ({
-          key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
-          codes: optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value)),
-        })),
+        values: section.set ? (() => {
+          const codes = optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))) }));
+          const payload = codes.length ? registerPlaygroundCode(slug, `${id}-set-code`, codes) : null;
+          return [{
+            key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
+            figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}${section.quads ? ' playground__set--quads' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
+            codeUrl: payload?.url,
+            codeFrameworks: payload?.frameworks,
+            developHref: links.develop,
+          }];
+        })() : section.values.map((value, index) => {
+          const codes = optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value));
+          const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${value.label}-code`, codes) : null;
+          return {
+            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
+            codeUrl: payload?.url,
+            codeFrameworks: payload?.frameworks,
+            developHref: links.develop,
+          };
+        }),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`
       // As M3's figures: a number under each value, and a legend below the stage.

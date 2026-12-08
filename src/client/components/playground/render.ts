@@ -46,6 +46,12 @@ export interface PlaygroundValue {
   /** Its code per framework, already highlighted: `<code>` markup. Vanilla first is the one shown at first. With
    *  option buttons, a code per set of options on (`options`: their attributes, sorted, space-separated). */
   codes?: readonly { framework: string; html: string; options?: string }[];
+  /** Versioned JSON URL for lazy-loaded playground code blocks (Overview pages). */
+  codeUrl?: string;
+  /** Available framework ids when code is lazy-loaded via `codeUrl`. */
+  codeFrameworks?: readonly string[];
+  /** Fallback Develop tab URL shown if lazy loading fails. */
+  developHref?: string;
   /** This value's buttons, over the section's (`{ mode: false }`). */
   tools?: PlaygroundTools;
   /** Its background: the dotted stage (default), or none, so the place it stands in keeps its own (the owner,
@@ -83,13 +89,14 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
   const tools = { ...options.tools, ...value.tools };
   const codeId = `${options.id}-${value.key}-code`;
   const codes = value.codes ?? [];
+  const hasCode = codes.length > 0 || Boolean(value.codeUrl);
   // A value that shows open starts with its open button off (the component turns it on once it closes).
   const openIcon = typeof tools.open === 'string' ? tools.open : tools.open?.icon;
   const steps = typeof tools.open === 'object' ? tools.open.steps : undefined;
   const openExtra = steps?.length ? ` data-playground-steps="${escape(JSON.stringify(steps))}"` : ' disabled';
   const placed: [PlaygroundCorner, string][] = [
     ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
-    ...(codes.length && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
+    ...(hasCode && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
@@ -99,14 +106,17 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     .map(corner => [corner, placed.filter(([at]) => at === corner).map(([, html]) => html).join('')] as const)
     .filter(([, html]) => html)
     .map(([corner, html]) => `<div class="playground__corner playground__corner--${corner}">${html}</div>`).join('');
-  const frameworks = (options.frameworks ?? []).filter(framework => codes.some(code => code.framework === framework.id));
-  const menu = codes.length > 1
+  const frameworks = (options.frameworks ?? []).filter(framework =>
+    codes.length ? codes.some(code => code.framework === framework.id) : (value.codeFrameworks ?? []).includes(framework.id));
+  const menu = (codes.length > 1 || frameworks.length > 1)
     ? `<button type="button" class="playground__tool playground__tool--framework playground__reveal" aria-label="Framework" aria-haspopup="menu"></button>`
       + `<span class="playground__frameworks" hidden>${frameworks.map(framework => `<span data-framework="${framework.id}" data-label="${escape(framework.label)}">${framework.logo}</span>`).join('')}</span>`
     : '';
   const view = codes.length
     ? `<div class="playground__code" id="${codeId}" hidden>${codes.map((code, index) => `<pre class="playground__source" data-framework="${code.framework}"${code.options !== undefined ? ` data-options="${escape(code.options)}"` : ''}${index ? ' hidden' : ''}>${code.html}</pre>`).join('')}${menu}</div>`
-    : '';
+    : value.codeUrl
+      ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
+      : '';
   return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}${FIRST_FIT_CALL}</div>`;
 }
 

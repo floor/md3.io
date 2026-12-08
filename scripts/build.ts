@@ -9,6 +9,10 @@ import { bundleCss, stylesheetBundles } from '../src/server/css';
 const root = resolve(import.meta.dir, '..');
 const outdir = resolve(root, 'dist');
 await mkdir(outdir, { recursive: true });
+// Build content-hashed local AVIF/WebP/JPEG photos before bundling client scripts
+// so catalog and preview bundles can import the generated photo maps.
+const photos = Bun.spawnSync(['bun', resolve(root, 'scripts/build-photos.ts')], { stdout: 'inherit', stderr: 'inherit' });
+if (photos.exitCode !== 0) process.exit(1);
 const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].[ext]' }, target: 'browser', splitting: true, minify: true, sourcemap: 'external' } as const;
 // A single lifecycle registry is shared even by independently bundled page entries.
 // Keeping the catalog and material-panel groups separate avoids pulling their full
@@ -18,6 +22,8 @@ for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'styl
     entrypoints: names.map(name => resolve(root, `src/client/${name}.ts`)),
     plugins: [{ name: 'page-lifecycle', setup(build) {
       build.onResolve({ filter: /(?:^|\/)page-lifecycle$/ }, () => ({ path: '/dist/page-lifecycle.js', external: true }));
+      build.onResolve({ filter: /(?:^|\/)photo-catalog-map$/ }, () => ({ path: resolve(outdir, 'photo-catalog-map.json') }));
+      build.onResolve({ filter: /(?:^|\/)photo-preview-map$/ }, () => ({ path: resolve(outdir, 'photo-preview-map.json') }));
     } }],
   });
   if (!result.success) {

@@ -211,7 +211,32 @@ try {
     await set.locator('.playground__tool--code').click();
     await until(labels, asServed.replace('Week', text), `a set's edit in ${framework} shows, the rest as it was`);
   }
-  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again).');
+  // Lazy playground code on Carousel: zero inline <pre> on load, opens Code, switches framework, copies, and respects loop option.
+  await page.evaluate(() => { document.documentElement.dataset.framework = 'vanilla'; });
+  await page.goto(`${base}/components/carousel/`, { waitUntil: 'networkidle' });
+  assert(await page.locator('.playground__source').count() === 0, 'Carousel Overview inlines zero playground code blocks on load');
+  const carouselBlock = page.locator('.property-section .playground').first();
+  await carouselBlock.scrollIntoViewIfNeeded();
+  const carouselCodeBtn = carouselBlock.locator('.playground__tool--code');
+  await carouselBlock.hover();
+  await carouselCodeBtn.click();
+  const carouselView = carouselBlock.locator('.playground__code');
+  await carouselView.locator('pre:visible').waitFor();
+  assert((await carouselView.locator('pre:visible').innerText()).includes('createCarousel'), 'Carousel lazy code loads Vanilla first');
+  await carouselView.locator('.playground__tool--framework').click();
+  const carouselMenu = page.locator('.playground__framework-menu.mtrl-menu--visible');
+  await carouselMenu.waitFor();
+  await carouselMenu.locator('[data-id="react"]').click();
+  await until(() => carouselView.locator('pre:visible').innerText().then(t => t.includes("from 'material/react'")), true, 'Carousel lazy code switches to React');
+  await carouselView.locator('.playground__copy').click();
+  assert((await page.evaluate(() => navigator.clipboard.readText())).includes("from 'material/react'"), 'Carousel lazy code copies the active framework');
+  await carouselCodeBtn.click();
+  await carouselBlock.hover();
+  await carouselBlock.locator('.playground__tool--option[data-playground-option="loop"]').click();
+  await carouselCodeBtn.click();
+  await until(() => carouselView.locator('pre:visible').innerText().then(t => t.includes('loop')), true, 'Carousel lazy code updates when loop option is toggled');
+
+  console.log('Property blocks: corners and row, buttons on hover, open and close (button off while open, height kept, reopen), code in place in six frameworks with its menu and copy, a block\'s own mode; the menu\'s blocks (its button, a choice and Escape, its code); a side sheet (close, scrim, reopen) and a snackbar (action, show again); Carousel lazy code (open, framework switch, copy, loop).');
 } finally {
   await browser.close();
   server?.stop();
