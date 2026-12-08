@@ -26,9 +26,18 @@ function measurement(value: unknown, field: string) {
   return { bytes, ceilingBytes, pass };
 }
 
+/** The report is for another material version: hidden, not fatal (unlike a malformed file). */
+export class HeapBudgetVersionMismatchError extends Error {
+  constructor(readonly reportVersion: string, readonly materialVersion: string) {
+    super(`Heap report version ${JSON.stringify(reportVersion)} does not match material ${materialVersion}`);
+    this.name = 'HeapBudgetVersionMismatchError';
+  }
+}
+
 export function parseHeapBudgets(body: string, version: string) {
   const report = object(JSON.parse(body), 'report');
   if (report.version !== version) {
+    if (typeof report.version === 'string') throw new HeapBudgetVersionMismatchError(report.version, version);
     throw new Error(`Heap report version ${JSON.stringify(report.version) ?? '(missing)'} does not match material ${version}`);
   }
   const measured = object(report.measured, 'measured');
@@ -63,10 +72,21 @@ export function parseHeapBudgets(body: string, version: string) {
   };
 }
 
-function loadHeapBudgets(version: string) {
+let mismatchLogged = false;
+
+export function loadHeapBudgets(version: string, body?: string) {
   try {
-    return parseHeapBudgets(readFileSync(reportPath, 'utf8'), version);
+    return parseHeapBudgets(body ?? readFileSync(reportPath, 'utf8'), version);
   } catch (error) {
+    // A newer material than the report (the next preview installs material@next): keep serving
+    // without the budgets, as when the file is missing, and say so once.
+    if (error instanceof HeapBudgetVersionMismatchError) {
+      if (!mismatchLogged) {
+        mismatchLogged = true;
+        console.warn(`${heapBudgetFile} is for material ${error.reportVersion}; installed ${error.materialVersion}; heap budgets hidden. Run bun run heap-budgets:sync`);
+      }
+      return null;
+    }
     // The pinned release may predate the export.
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw new Error(`${heapBudgetFile}: ${(error as Error).message}. Run bun run heap-budgets:sync`, { cause: error });
