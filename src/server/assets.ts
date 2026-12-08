@@ -23,8 +23,8 @@ export const DAY_CACHE = 'public, max-age=86400';
  */
 export const SHORT_CACHE = 'public, max-age=60, stale-while-revalidate=600';
 
-/** Ten hex digits of sha256, the suffix scripts/write-asset-manifest.ts appends. */
-export const CONTENT_HASH = /\.[a-f0-9]{10}\.(?:js|css|svg)$/;
+/** Ten hex digits of sha256, the suffix scripts/write-asset-manifest.ts and scripts/build-photos.ts append. */
+export const CONTENT_HASH = /\.[a-f0-9]{10}\.(?:js|css|svg|avif|webp|jpg)$/;
 /** Bun names a split chunk `chunk-<hash>.js`. That name is already the content. */
 export const CHUNK_HASH = /(?:^|\/)chunk-[0-9a-z]+\.js$/;
 
