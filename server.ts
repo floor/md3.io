@@ -589,7 +589,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
   else if (path === '/specs/') response = page(path, 'Specs — material', 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
   else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
-  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Every property of the material library against the Material 3 guidelines and Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
+  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.

@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/icon-buttons/specs",
  "activeTokens": 250,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -87,8 +87,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -128,8 +129,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -173,8 +175,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedHoveredColor",
@@ -218,8 +221,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedHoveredColor",
@@ -263,8 +267,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -308,8 +313,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedFocusedColor",
@@ -353,8 +359,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedFocusedColor",
@@ -443,8 +450,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -484,8 +492,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -529,8 +538,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -573,7 +583,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -617,7 +627,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -658,8 +668,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -699,8 +710,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -740,8 +752,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -1682,8 +1695,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -1727,8 +1741,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -1858,8 +1873,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.UnselectedHoveredColor",
@@ -1903,8 +1919,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.SelectedHoveredColor",
@@ -1993,8 +2010,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -2038,8 +2056,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -2169,8 +2188,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.UnselectedFocusedColor",
@@ -2214,8 +2234,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.SelectedFocusedColor",
@@ -2259,8 +2280,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -2304,8 +2326,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -2349,8 +2372,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -2390,8 +2414,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -2480,8 +2505,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"filled\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.UnselectedPressedColor",
@@ -2525,8 +2551,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"filled\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledIconButtonTokens.SelectedPressedColor",
@@ -2840,8 +2867,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -2881,8 +2909,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -3012,8 +3041,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": null,
@@ -3057,8 +3087,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -3102,8 +3133,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -3143,8 +3175,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": null,
@@ -3188,8 +3221,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": "IconButtonTokens.HoveredColor",
@@ -3233,8 +3267,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -3278,8 +3313,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -3323,8 +3359,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -3368,8 +3405,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -3409,8 +3447,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -3454,8 +3493,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
     },
     "compose": {
      "value": "IconButtonTokens.PressedColor",
@@ -3499,8 +3539,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedPressedColor",
@@ -3544,8 +3585,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedPressedColor",
@@ -3585,7 +3627,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3626,7 +3668,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3667,8 +3709,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3708,8 +3751,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3749,8 +3793,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3790,8 +3835,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Grid centering sets the space from the icon to the container edge. This requires a two-part inset probe instead of CSS padding."
     },
     "compose": {
      "value": null,
@@ -3834,7 +3880,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3878,7 +3924,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3922,8 +3968,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
     },
     "compose": {
      "value": null,
@@ -3963,8 +4010,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -4004,8 +4052,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -4049,8 +4098,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -4094,8 +4144,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4139,8 +4190,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4401,8 +4453,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.PressedColor",
@@ -4442,8 +4495,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4487,8 +4541,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.FocusedColor",
@@ -4532,8 +4587,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.HoveredColor",
@@ -4573,8 +4629,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\"}"
     },
     "compose": {
      "value": null,
@@ -4843,8 +4900,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -4888,8 +4946,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -4933,8 +4992,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.UnselectedHoveredColor",
@@ -4978,8 +5038,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.SelectedHoveredColor",
@@ -5023,8 +5084,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -5068,8 +5130,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -5113,8 +5176,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.UnselectedFocusedColor",
@@ -5158,8 +5222,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.SelectedFocusedColor",
@@ -5203,8 +5268,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -5248,8 +5314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -5293,8 +5360,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"tonal\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.UnselectedPressedColor",
@@ -5338,8 +5406,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"tonal\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "FilledTonalIconButtonTokens.SelectedPressedColor",
@@ -5514,8 +5583,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -5604,8 +5674,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -5645,8 +5716,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -5690,8 +5762,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": "IconButtonTokens.PressedColor",
@@ -5821,8 +5894,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": "IconButtonTokens.HoveredColor",
@@ -5862,8 +5936,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -5907,8 +5982,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -5952,8 +6028,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -5997,8 +6074,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedHoveredColor",
@@ -6042,8 +6120,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedHoveredColor",
@@ -6087,8 +6166,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -6132,8 +6212,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -6177,8 +6258,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedFocusedColor",
@@ -6222,8 +6304,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedFocusedColor",
@@ -6267,8 +6350,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -6312,8 +6396,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -6357,8 +6442,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.UnselectedPressedColor",
@@ -6402,8 +6488,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "IconButtonTokens.SelectedPressedColor",
@@ -6537,8 +6624,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -6582,8 +6670,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -6807,8 +6896,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.HoveredColor",
@@ -6848,8 +6938,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -6893,8 +6984,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -6938,8 +7030,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -6983,8 +7076,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedHoveredColor",
@@ -7028,8 +7122,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedHoveredColor",
@@ -7069,8 +7164,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": null,
@@ -7114,8 +7210,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.FocusedColor",
@@ -7159,8 +7256,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -7204,8 +7302,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -7249,8 +7348,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedFocusedColor",
@@ -7294,8 +7394,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedFocusedColor",
@@ -7339,8 +7440,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -7384,8 +7486,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"outlined\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.PressedColor",
@@ -7425,8 +7528,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The hover layer and held ripple paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -7470,8 +7574,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -7515,8 +7620,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The ripple paint is read in a separate case that does not contain the regular press case's parts."
     },
     "compose": {
      "value": null,
@@ -7560,8 +7666,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedPressedColor",
@@ -7605,8 +7712,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedPressedColor",
@@ -7826,8 +7934,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"outlined\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.UnselectedDisabledOutlineColor",
@@ -7867,8 +7976,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedDisabledContainerOpacity",
@@ -7912,8 +8022,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"outlined\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "OutlinedIconButtonTokens.SelectedDisabledContainerColor",
@@ -8460,8 +8571,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -8501,8 +8613,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9049,8 +9162,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9090,8 +9204,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9638,8 +9753,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -9679,8 +9795,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10227,8 +10344,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10268,8 +10386,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10816,8 +10935,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -10857,8 +10977,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,

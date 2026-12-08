@@ -31,15 +31,27 @@ be synced directly; the server and row index continue to consume schema 1 for bo
 
 ## M3 token exports (`m3-tokens/`)
 
-`m3-tokens/` contains the conformance exports of M3's token tables (schema 3), including the combined button-family file.
-Conformance regenerated these 40 JSON exports on 2026-12-07 against material `next` at
-`c0d2b49513038f5b25b9e28d33852b1cb018ddd6`. The `measured.material` field records the measured
-`version` and `date` that the material Specs card displays. The M3 tables were read on 2026-12-06 from
-the design-system database that m3.material.io's "Tokens & specs" pages publish. Each token
-carries its set, state group, kind, M3 value (a role for colours), and material's, Compose Material 3's and Flutter's
-values with a status (match, differs, no-value, not-applicable) and a method (measured, declared).
-`measuredUnmappedRows` lists material's measurements that have no M3 token.
+The 40 committed JSON files are the corrected M3 token export measured on material next
+[`b5f454dca55277ac4846a2d9dbb722cc9e149ba9`](https://github.com/floor/material/commit/b5f454dca55277ac4846a2d9dbb722cc9e149ba9),
+on 2026-12-07. The export names the M3 design-system database as its source. Concatenating the 39
+`*-family.json` files in filename order gives SHA-256
+`cfc3af6da384fab23560fa9668fb0c34385d7d75b88f5e69ff226307e2a59a70`.
 
-They feed each component's token table, on md3.io's next branch (next.md3.io) until it is released. A component with
-no export keeps the matrix rows above. On the dev server, a `.specs-tokens` file at the root may name another folder of
-exports. `src/server/specs-tokens.ts` reads them; a token in two files counts once.
+Each token carries its component, set, state, kind, M3 value and implementation values/statuses. Confirmed
+`differs` is separate from generated `drift-candidate`. `not-yet-measured` and `measured-planned` are not yet
+measured; `not-measurable` is a separate neutral state. None of those three counts as an implementation value.
+`measuredUnmappedRows` preserves measurements without an M3 token.
+
+The loader prefers component files with `activeTokens`, then fills missing component/key pairs from combined
+exports. `buttons-family.json` (358 tokens) and `buttons-family-all.json` (1,269 tokens spanning eight owners)
+are both kept. Duplicate keys count once within an owner, rather than once across all owners. The empty
+bottom-app-bar and select files are intentional; Select's tokens belong to Menus.
+
+The resulting 4,722 component/token pairs contain 123 material-not-applicable entries outside its denominator.
+Of 4,599 applicable tokens, 2,545 have material values: 2,394 match, 110 await confirmation and 41 differ.
+There are 2,016 not yet measured (including planned and legacy missing values) and 38 not measurable.
+Scroll fields is included in totals and Coverage, with its name unlinked until it has a component page.
+
+The Specs index is derived in memory when the server starts; no generated database file is committed. A
+component without an export keeps the legacy property matrix. On the dev server a `.specs-tokens` file at the
+root may point at another export folder. Source snapshots for older property/Compose-token APIs remain above.

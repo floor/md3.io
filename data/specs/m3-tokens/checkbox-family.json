@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/checkbox/specs",
  "activeTokens": 81,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -640,8 +640,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"error.outline.width\""
     },
     "compose": {
      "value": null,
@@ -681,8 +682,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"error.outline.width\""
     },
     "compose": {
      "value": null,
@@ -722,8 +724,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"error.outline.width\""
     },
     "compose": {
      "value": null,
@@ -763,8 +766,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"error.outline.width\""
     },
     "compose": {
      "value": null,
@@ -804,8 +808,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"error.outline.width\""
     },
     "compose": {
      "value": null,
@@ -845,8 +850,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"error.outline.width\""
     },
     "compose": {
      "value": null,
@@ -931,8 +937,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The unselected checkbox has an outline and no visible checkmark to sample."
     },
     "compose": {
      "value": null,
@@ -976,8 +983,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The unselected checkbox has an outline and no visible checkmark to sample."
     },
     "compose": {
      "value": null,
@@ -1021,8 +1029,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The unselected checkbox has an outline and no visible checkmark to sample."
     },
     "compose": {
      "value": null,
@@ -1062,8 +1071,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The unselected checkbox has an outline and no visible checkmark to sample."
     },
     "compose": {
      "value": null,
@@ -1107,8 +1117,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The unselected checkbox has an outline and no visible checkmark to sample."
     },
     "compose": {
      "value": null,
@@ -1148,8 +1159,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The disabled-first token assigns opacity to the checkmark. The approved disabled opacity applies to the box fill."
     },
     "compose": {
      "value": null,
@@ -1193,8 +1205,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The catalogue's disabled-first token cites Primary. The approved selected-disabled token cites Surface for the same glyph."
     },
     "compose": {
      "value": null,
@@ -1238,8 +1251,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The unselected checkbox has an outline and no visible checkmark to sample."
     },
     "compose": {
      "value": null,

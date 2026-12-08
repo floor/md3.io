@@ -10,7 +10,7 @@ import 'material/elements/css/button';
 import 'material/elements/css/search';
 import 'material/elements/css/select';
 import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField } from 'material/elements';
-import { createVList, data, groups } from 'vlist';
+import { createVList, data, groups, autosize } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
 import { mountSuccessColor } from './success-color';
@@ -20,10 +20,11 @@ type Picked = HTMLElement & { value?: string | string[] };
 
 /** A row that is still loading (https://vlist.io/tutorials/placeholders, read 2026-11-29): the row's own columns, a bar
  *  where each text will be. vlist would mask the row's markup as one text, one bar as wide as the list. */
-const loadingRow = (coverage: boolean, id: string): string => {
+const loadingRow = (coverage: boolean, id: string, tokens = false): string => {
   const n = Number(id.replace(/\D/g, '')) || 0;
   const bar = (widths: number[], step: number) => `<span class="matrix-bar" style="width:${widths[(n * step) % widths.length]}px"></span>`;
   const name = bar([132, 176, 108, 156, 194], 1) + bar([96, 84, 124, 72], 3);
+  if (tokens) return `<div class="token-row"><span class="matrix-bars">${name}</span>${['m3', 'material', 'compose'].map(() => `<span class="matrix-bars">${bar([64, 88, 104], 1)}<span class="matrix-bar matrix-bar--dot"></span></span>`).join('')}</div>`;
   if (coverage) return `<div class="matrix-row"><div class="coverage-row__name matrix-bars">${name}</div>`
     + `<div class="coverage-row__cell" data-col="kind">${bar([32, 44, 52], 2)}</div><div class="coverage-row__cell" data-col="value">${bar([28, 84, 60, 104], 1)}</div>`
     + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="matrix-bar matrix-bar--dot"></span>${bar([64, 80], 1)}</div><div class="coverage-row__cell" data-col="detail"></div></div>`;
@@ -37,31 +38,42 @@ const loadingRow = (coverage: boolean, id: string): string => {
 function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): void {
   page.classList.add('matrix--scripted');
   const search = page.querySelector<Picked>('.matrix-search');
+  const component = page.querySelector<Picked>('.matrix-component');
   const count = page.querySelector<HTMLElement>('[data-matrix-count]');
   const empty = page.querySelector<HTMLElement>('.matrix-empty');
   const picked = (group: string): string[] => {
     const value = page.querySelector<Picked>(`.matrix-chips[data-group="${group}"]`)?.value;
     return (Array.isArray(value) ? value : value ? [value] : []).map(v => v.replace(`${group}:`, ''));
   };
+  let typed = '';
+  let groupCounts: Record<string, number> = {};
   const query = () => {
     const params = new URLSearchParams();
     if (host.dataset.rev) params.set('rev', host.dataset.rev);
-    const q = String(search?.value ?? '').trim();
+    const q = (search?.tagName === 'M-SEARCH' ? typed : String(search?.value ?? '')).trim();
     if (q) params.set('q', q);
-    for (const group of ['status', 'aspect', 'ref', 'kind']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
+    for (const group of ['status', 'aspect', 'ref', 'kind', 'material', 'compose']) { const values = picked(group); if (values.length) params.set(group, values.join(',')); }
+    const selected = String(component?.value ?? 'all');
+    if (selected !== 'all') params.set('component', selected);
     return params;
   };
   const rows = async (params: URLSearchParams, signal?: AbortSignal) => {
     const response = await fetch(`${host.dataset.endpoint ?? '/api/specs/rows/'}?${params}`, { signal });
-    const body = await response.json() as { items: ListRow[]; total: number };
+    const body = await response.json() as { items: ListRow[]; total: number; groups?: Record<string, number>; candidate?: number; statusCounts?: Record<string, number> };
+    if (body.groups) groupCounts = body.groups;
+    for (const legend of page.querySelectorAll<HTMLElement>('[data-status-legend]')) {
+      if (body.statusCounts) legend.hidden = !body.statusCounts[legend.dataset.statusLegend!];
+    }
     return body;
   };
   const coverage = page.classList.contains('matrix--coverage');
+  const tokens = page.classList.contains('matrix--tokens');
   const list = createVList<ListRow>({
     container: host,
     ariaLabel: host.getAttribute('aria-label') ?? undefined,
-    item: { height: 56, template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? '')) : `<div class="matrix-row">${row.html}</div>` },
+    item: { ...(tokens ? { estimatedHeight: 72 } : { height: 56 }), template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? ''), tokens) : `<div class="matrix-row">${row.html}</div>` },
   }, [
+    ...(tokens ? [autosize<ListRow>()] : []),
     data<ListRow>({
       adapter: {
         read: async ({ offset, limit, signal }) => {
@@ -76,14 +88,28 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
     }),
     groups<ListRow>({
       getGroupForIndex: (_index, row) => row?.group ?? '',
-      header: { height: 56, template: group => `<h2 class="matrix-group">${group.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)}</h2>` },
+      header: { height: 56, template: group => {
+        const folder = [...page.querySelectorAll<HTMLElement>('.matrix-group-links > div')].find(el => el.dataset.component === group)?.cloneNode(true) as HTMLElement | undefined;
+        const count = folder?.querySelector('.token-group__count');
+        if (count && groupCounts[group] !== undefined) count.textContent = String(groupCounts[group]);
+        return `<h2 class="matrix-group">${tokens && folder ? folder.innerHTML : group.replace(/[&<>]/g, c => `&#${c.charCodeAt(0)};`)}</h2>`;
+      } },
     }),
   ]);
   life.add(() => list.destroy());
+  if (tokens) {
+    let width = host.clientWidth;
+    const measure = () => (list as unknown as { remeasure(): void }).remeasure();
+    const resize = new ResizeObserver(() => { if (width !== host.clientWidth) { width = host.clientWidth; measure(); } });
+    resize.observe(host);
+    life.add(() => resize.disconnect());
+    void document.fonts.ready.then(() => { if (host.isConnected) measure(); });
+  }
 
   // One reference chosen: its column alone.
   const apply = () => { const refs = picked('ref'); page.dataset.only = refs.length === 1 ? refs[0] : ''; void (list as unknown as { reload(): Promise<void> }).reload(); };
-  life.events(search)?.addEventListener('input', apply);
+  life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? ''; apply(); });
+  life.events(component)?.addEventListener('change', apply);
   for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
 
   life.events(page.querySelector('.matrix-copy'))?.addEventListener('click', async () => {
@@ -99,6 +125,35 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   });
 }
 
+/** Component coverage is small enough to filter and sort its server-rendered rows in place. */
+function mountComponentCoverage(page: HTMLElement, life: PageLifecycle): void {
+  const list = page.querySelector<HTMLElement>('.component-coverage__rows')!;
+  const rows = [...list.querySelectorAll<HTMLElement>('.component-coverage__row')];
+  const sort = page.querySelector<Picked>('.coverage-sort')!;
+  const count = page.querySelector<HTMLElement>('[data-matrix-count]')!;
+  const empty = page.querySelector<HTMLElement>('.matrix-empty')!;
+  let query = '';
+  const selected = (id: string) => {
+    const value = page.querySelector<Picked>(`[data-group="${id}"]`)?.value;
+    return (Array.isArray(value) ? value : value ? [value] : []).map(value => value.replace(`${id}:`, ''));
+  };
+  const apply = () => {
+    const filters = { material: selected('material'), compose: selected('compose') };
+    const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    for (const row of rows) row.hidden = !words.every(word => (row.dataset.search ?? '').includes(word))
+      || (['material', 'compose'] as const).some(id => filters[id].length && !filters[id].includes(row.dataset[id] ?? ''));
+    const key = String(sort.value ?? 'name');
+    const ordered = [...rows].sort((a,b) => (key === 'name' ? 0 : Number(b.dataset[`${key}Share`]) - Number(a.dataset[`${key}Share`])) || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? ''));
+    for (const row of ordered) list.append(row);
+    const shown = rows.filter(row => !row.hidden).length;
+    count.textContent = String(shown);
+    empty.hidden = shown > 0;
+  };
+  life.events(page.querySelector('.coverage-search'))?.addEventListener('input', event => { query = (event as CustomEvent<{ value?: string }>).detail?.value ?? ''; apply(); });
+  life.events(sort)?.addEventListener('change', apply);
+  for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
+}
+
 registerPage('specs', (content, life) => {
   // The index's cards and progress bars, and a component page's controls: material's elements.
   defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect();
@@ -106,6 +161,7 @@ registerPage('specs', (content, life) => {
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;
+  if (page.classList.contains('matrix--component-coverage')) { mountComponentCoverage(page, life); return; }
   if (listHost) { mountList(page, listHost, life); return; }
   // The M3 token table (local only, behind a flag): the set menu shows one set; the search keeps the tokens it names,
   // opening every folder while it filters.
@@ -151,6 +207,9 @@ registerPage('specs', (content, life) => {
         else if (opened) group.open = opened.get(group) ?? group.open;
       }
       if (!query && !only) opened = null;
+      for (const legend of tokenTable.querySelectorAll<HTMLElement>('[data-status-legend]')) {
+        legend.hidden = !sets.some(set => !set.hidden && [...set.querySelectorAll<HTMLElement>('.token-row:not([hidden])')].some(row => row.dataset.tokenStatuses?.split(' ').includes(legend.dataset.statusLegend!)));
+      }
       if (empty) empty.hidden = sets.some(set => !set.hidden && set.querySelector('.token-group:not([hidden])'));
     };
     life.events(tokenTable.querySelector('.token-search'))?.addEventListener('input', event => {

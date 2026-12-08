@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/menus/specs",
  "activeTokens": 262,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -130,8 +130,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -174,8 +175,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\"}"
     },
     "compose": {
      "value": null,
@@ -218,8 +220,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -262,8 +265,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -385,8 +389,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -713,8 +718,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.gap\""
     },
     "compose": {
      "value": null,
@@ -803,8 +809,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"section-label-text.color\""
     },
     "compose": {
      "value": null,
@@ -893,8 +900,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
     },
     "compose": {
      "value": null,
@@ -1028,8 +1036,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -1073,8 +1082,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
      "value": "VibrantMenuTokens.IconButtonContainerColor",
@@ -1163,8 +1173,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"section-label-text.color\""
     },
     "compose": {
      "value": null,
@@ -1510,10 +1521,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "-3px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -1551,10 +1563,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "3px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
     },
     "compose": {
      "value": null,
@@ -1776,9 +1789,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1860,8 +1873,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -1901,8 +1915,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -1942,8 +1957,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -1983,8 +1999,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2024,8 +2041,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2104,9 +2122,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2147,8 +2165,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2188,8 +2207,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2229,8 +2249,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2309,10 +2330,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2350,10 +2372,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2391,10 +2414,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2432,10 +2456,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -2520,8 +2545,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -2561,8 +2587,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.opacity\""
     },
     "compose": {
      "value": null,
@@ -2606,8 +2633,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.color\""
     },
     "compose": {
      "value": null,
@@ -2908,8 +2936,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.bottom-space\""
     },
     "compose": {
      "value": null,
@@ -2949,8 +2978,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.top-space\""
     },
     "compose": {
      "value": null,
@@ -2990,8 +3020,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.trailing-space\""
     },
     "compose": {
      "value": null,
@@ -3031,8 +3062,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.leading-space\""
     },
     "compose": {
      "value": null,
@@ -3072,8 +3104,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -3113,8 +3146,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -3154,8 +3188,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -3195,8 +3230,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"orientation\":\"horizontal\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -3236,8 +3272,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container.bottom-space\""
     },
     "compose": {
      "value": null,
@@ -3277,8 +3314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"container.top-space\""
     },
     "compose": {
      "value": null,
@@ -3365,8 +3403,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"orientation\":\"horizontal\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -3409,8 +3448,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"orientation\":\"horizontal\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -3453,8 +3493,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"orientation\":\"horizontal\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -3497,8 +3538,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-only.shape\""
     },
     "compose": {
      "value": null,
@@ -3808,8 +3850,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"focus-visible\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -3851,9 +3894,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3892,9 +3935,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4119,8 +4162,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"pressed\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -4430,8 +4474,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"hover\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -4729,8 +4774,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -4774,8 +4820,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -5044,8 +5091,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"standard\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -5132,9 +5180,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -5173,9 +5221,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5310,8 +5358,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"pressed\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -5353,9 +5402,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -5486,8 +5535,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"focus-visible\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -5529,9 +5579,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -5707,8 +5757,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"hover\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -5748,8 +5799,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -5793,8 +5845,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -6182,8 +6235,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"standard\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -6401,9 +6455,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6446,9 +6500,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6487,9 +6541,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6577,9 +6631,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6618,9 +6672,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6708,9 +6762,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6915,8 +6969,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"vibrant\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -6960,8 +7015,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -7005,8 +7061,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -7050,8 +7107,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
      "value": "VibrantMenuTokens.IconButtonSelectedContainerColor",
@@ -7095,8 +7153,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"vibrant\",\"group\":\"menu-item\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -7316,8 +7375,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.opacity\""
     },
     "compose": {
      "value": null,
@@ -7361,8 +7421,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"active.state-layer.color\""
     },
     "compose": {
      "value": null,
@@ -7400,9 +7461,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7447,8 +7508,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\"}"
     },
     "compose": {
      "value": null,
@@ -7492,8 +7554,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"pressed\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -7715,9 +7778,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -7756,9 +7819,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7797,9 +7860,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7844,8 +7907,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\"}"
     },
     "compose": {
      "value": null,
@@ -7889,8 +7953,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"focus-visible\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -8112,9 +8177,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -8159,8 +8224,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\"}"
     },
     "compose": {
      "value": null,
@@ -8204,8 +8270,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"hover\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -8427,9 +8494,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -8470,8 +8537,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -8679,8 +8747,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\"}"
     },
     "compose": {
      "value": null,
@@ -8724,8 +8793,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"disabled\",\"variant\":\"vibrant\",\"group\":\"menu-item\"}"
     },
     "compose": {
      "value": null,
@@ -8949,8 +9019,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -8994,8 +9065,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -9039,8 +9111,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9084,8 +9157,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -9129,8 +9203,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
      "value": "StandardMenuTokens.IconButtonSelectedContainerColor",
@@ -9174,8 +9249,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9219,8 +9295,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9264,8 +9341,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9309,8 +9387,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9354,8 +9433,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9399,8 +9479,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"icon-button.container.color\""
     },
     "compose": {
      "value": "StandardMenuTokens.IconButtonContainerColor",
@@ -9442,10 +9523,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\"}"
     },
     "compose": {
      "value": null,
@@ -9573,10 +9655,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -9754,8 +9837,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"trailing-icon\" in {\"state\":\"rest\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"toggle\":\"selected\",\"scope\":\"with-leading-icon\"}"
     },
     "compose": {
      "value": null,
@@ -9842,9 +9926,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TertiaryContainer",
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9889,8 +9973,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -9934,8 +10019,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -9977,9 +10063,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10022,9 +10108,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10063,9 +10149,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10108,9 +10194,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10155,8 +10241,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10198,9 +10285,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10284,9 +10371,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10331,8 +10418,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10374,9 +10462,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10419,9 +10507,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10505,9 +10593,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10548,8 +10636,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10593,8 +10682,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10632,9 +10722,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10677,9 +10767,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10722,9 +10812,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -10765,8 +10855,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"submenu\"}"
     },
     "compose": {
      "value": null,
@@ -10810,8 +10901,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"submenu\"}"
     },
     "compose": {
      "value": null,
@@ -10855,8 +10947,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10896,8 +10989,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"baseline\",\"group\":\"menu-item\",\"scope\":\"with-trailing-icon\"}"
     },
     "compose": {
      "value": null,
@@ -10980,9 +11074,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11023,8 +11117,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -11062,10 +11157,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": null,
@@ -11103,10 +11199,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11144,10 +11241,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11185,10 +11283,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11226,10 +11325,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The measured part paints a different typescale role than the token names; a scalar comparison would publish a scaled-typography drift, so the row is manual."
     },
     "compose": {
      "value": null,
@@ -11312,9 +11412,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -11359,8 +11459,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -11461,10 +11562,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 189,
-  "mappedRows": 182,
+  "rowsWithMaterialValue": 169,
+  "mappedRows": 162,
   "unmappedRows": 7,
-  "materialTokens": 149,
+  "materialTokens": 161,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

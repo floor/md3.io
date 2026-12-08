@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/radio-button/specs",
  "activeTokens": 26,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -828,7 +828,7 @@
     "material": {
      "value": "OnSurface",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1162,8 +1162,8 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 38,
-  "mappedRows": 36,
+  "rowsWithMaterialValue": 37,
+  "mappedRows": 35,
   "unmappedRows": 2,
   "materialTokens": 26,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"

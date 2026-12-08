@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/segmented-buttons/specs",
  "activeTokens": 46,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -520,7 +520,7 @@
     "material": {
      "value": "0.08",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1576,8 +1576,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "the shared rest cases name the selected and unselected icons distinctly; the part lookup cannot qualify by toggle"
     },
     "compose": {
      "value": "OutlinedSegmentedButtonTokens.SelectedIconColor",
@@ -1660,10 +1661,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for type"
     },
     "compose": {
      "value": null,
@@ -1701,14 +1703,15 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for Font"
     },
     "compose": {
-     "value": "LabelLarge",
-     "status": "differs",
+     "value": "OutlinedSegmentedButtonTokens.LabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1742,10 +1745,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for Weight"
     },
     "compose": {
      "value": null,
@@ -1783,10 +1787,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for Size"
     },
     "compose": {
      "value": null,
@@ -1824,10 +1829,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "20px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for LineHeight"
     },
     "compose": {
      "value": null,
@@ -1865,10 +1871,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for Tracking"
     },
     "compose": {
      "value": null,
@@ -2057,10 +2064,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 53,
-  "mappedRows": 47,
+  "rowsWithMaterialValue": 47,
+  "mappedRows": 41,
   "unmappedRows": 6,
-  "materialTokens": 45,
+  "materialTokens": 39,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

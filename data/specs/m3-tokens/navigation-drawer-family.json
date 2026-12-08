@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/navigation-drawer/specs",
  "activeTokens": 67,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -42,7 +42,7 @@
     "material": {
      "value": "2px",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -304,8 +304,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -348,8 +349,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"bottom.container.shape\""
     },
     "compose": {
      "value": "NavigationDrawerTokens.BottomContainerShape",
@@ -389,8 +391,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"modal\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ModalContainerElevation",
@@ -433,8 +436,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value for md.sys.shape.corner.large.end"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ContainerShape",
@@ -474,8 +478,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The container height is 100% of the drawer root; the fixture has no height-ratio probe."
     },
     "compose": {
      "value": null,
@@ -560,8 +565,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"modal\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ModalContainerColor",
@@ -601,8 +607,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -642,8 +649,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -724,7 +732,7 @@
     "material": {
      "value": "500",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -765,7 +773,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -806,7 +814,7 @@
     "material": {
      "value": "20px",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -847,7 +855,7 @@
     "material": {
      "value": "0.1px",
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -892,8 +900,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"divider.color\""
     },
     "compose": {
      "value": null,
@@ -933,8 +942,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"scrim.opacity\""
     },
     "compose": {
      "value": null,
@@ -974,8 +984,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"scrim.color\""
     },
     "compose": {
      "value": null,
@@ -1015,8 +1026,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.type\""
     },
     "compose": {
      "value": null,
@@ -1056,8 +1068,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.font\""
     },
     "compose": {
      "value": "NavigationDrawerTokens.HeadlineFont",
@@ -1097,8 +1110,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.weight\""
     },
     "compose": {
      "value": null,
@@ -1138,8 +1152,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.size\""
     },
     "compose": {
      "value": null,
@@ -1179,8 +1194,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.line-height\""
     },
     "compose": {
      "value": null,
@@ -1220,8 +1236,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.tracking\""
     },
     "compose": {
      "value": null,
@@ -1265,8 +1282,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveFocusIconColor",
@@ -1310,8 +1328,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveFocusIconColor",
@@ -1355,8 +1374,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveFocusLabelTextColor",
@@ -1400,8 +1420,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveFocusLabelTextColor",
@@ -1486,8 +1507,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -1531,8 +1553,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -1576,8 +1599,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveHoverIconColor",
@@ -1621,8 +1645,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveHoverIconColor",
@@ -1666,8 +1691,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveHoverLabelTextColor",
@@ -1711,8 +1737,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveHoverLabelTextColor",
@@ -1750,10 +1777,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\"}"
     },
     "compose": {
      "value": null,
@@ -1797,8 +1825,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -1842,8 +1871,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -1883,8 +1913,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -1924,8 +1955,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": null,
@@ -1965,8 +1997,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -2006,8 +2039,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -2047,8 +2081,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -2088,8 +2123,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -2133,8 +2169,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -2390,8 +2427,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveIconColor",
@@ -2435,8 +2473,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveIconColor",
@@ -2480,8 +2519,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveLabelTextColor",
@@ -2525,8 +2565,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveLabelTextColor",
@@ -2570,8 +2611,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"headline.color\""
     },
     "compose": {
      "value": "NavigationDrawerTokens.HeadlineColor",
@@ -2615,8 +2657,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactivePressedIconColor",
@@ -2660,8 +2703,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActivePressedIconColor",
@@ -2705,8 +2749,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactivePressedLabelTextColor",
@@ -2750,8 +2795,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActivePressedLabelTextColor",
@@ -2791,8 +2837,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
     },
     "compose": {
      "value": null,
@@ -2836,8 +2883,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
     },
     "compose": {
      "value": null,
@@ -2881,8 +2929,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
     },
     "compose": {
      "value": null,
@@ -2930,10 +2979,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 25,
-  "mappedRows": 20,
+  "rowsWithMaterialValue": 23,
+  "mappedRows": 18,
   "unmappedRows": 5,
-  "materialTokens": 19,
+  "materialTokens": 14,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

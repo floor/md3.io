@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/navigation-rail/specs",
  "activeTokens": 124,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -302,8 +302,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The published token gives a value without identifying the two geometry edges."
     },
     "compose": {
      "value": null,
@@ -637,8 +638,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The supplied expanded indicator spans its available width. The content-width indicator is unavailable."
     },
     "compose": {
      "value": "NavigationRailBaselineItemTokens.ActiveIndicatorTrailingSpace",
@@ -1671,8 +1673,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The public rail does not expose the 80 dp collapsed configuration."
     },
     "compose": {
      "value": "NavigationRailCollapsedTokens.NarrowContainerWidth",
@@ -2290,8 +2293,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2331,8 +2335,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2376,8 +2381,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2421,8 +2427,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2462,8 +2469,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2507,8 +2515,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2552,8 +2561,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2593,8 +2603,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2638,8 +2649,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2679,8 +2691,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2724,8 +2737,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2765,8 +2779,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2806,8 +2821,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2847,8 +2863,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2888,8 +2905,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2929,8 +2947,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -2970,8 +2989,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3011,8 +3031,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3056,8 +3077,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3097,8 +3119,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3138,8 +3161,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3183,8 +3207,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3224,8 +3249,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3269,8 +3295,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3310,8 +3337,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3351,8 +3379,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3392,8 +3421,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3433,8 +3463,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3474,8 +3505,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3515,8 +3547,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3560,8 +3593,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3601,8 +3635,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3642,8 +3677,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3683,8 +3719,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3724,8 +3761,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3769,8 +3807,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3810,8 +3849,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3855,8 +3895,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3900,8 +3941,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3945,8 +3987,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -3990,8 +4033,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4031,8 +4075,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4076,8 +4121,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4121,8 +4167,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4166,8 +4213,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4211,8 +4259,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4256,8 +4305,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4301,8 +4351,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4342,8 +4393,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4387,8 +4439,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4432,8 +4485,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4473,8 +4527,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4517,8 +4572,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4561,8 +4617,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4602,8 +4659,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4643,8 +4701,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4688,8 +4747,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4733,8 +4793,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4778,8 +4839,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4819,8 +4881,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4860,8 +4923,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4901,8 +4965,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4945,8 +5010,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -4990,8 +5056,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5035,8 +5102,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5080,8 +5148,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5125,8 +5194,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5170,8 +5240,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5211,8 +5282,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5256,8 +5328,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,
@@ -5301,8 +5374,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-applicable",
+     "method": "measured",
+     "reason": "not applicable (superseded by md.comp.nav-rail)"
     },
     "compose": {
      "value": null,

@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/carousel/specs",
  "activeTokens": 27,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -42,7 +42,7 @@
     "material": {
      "value": "0px",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -128,7 +128,7 @@
     "material": {
      "value": "transparent",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -173,8 +173,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\"}"
     },
     "compose": {
      "value": null,
@@ -214,8 +215,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.opacity\""
     },
     "compose": {
      "value": null,
@@ -259,8 +261,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.color\""
     },
     "compose": {
      "value": null,
@@ -304,8 +307,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.color\""
     },
     "compose": {
      "value": null,
@@ -349,8 +353,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.color\""
     },
     "compose": {
      "value": null,
@@ -394,8 +399,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.color\""
     },
     "compose": {
      "value": null,
@@ -435,8 +441,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.width\""
     },
     "compose": {
      "value": null,
@@ -480,8 +487,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no property rule for \"with-outline.outline.color\""
     },
     "compose": {
      "value": null,
@@ -567,10 +575,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "No measurable shadow colour",
+     "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item at rest has no elevation shadow paint."
     },
     "compose": {
      "value": null,
@@ -655,7 +664,7 @@
     "material": {
      "value": "SurfaceContainer",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -698,10 +707,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item does not paint a separate state layer."
     },
     "compose": {
      "value": null,
@@ -739,10 +749,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item does not paint a separate state layer."
     },
     "compose": {
      "value": null,
@@ -782,7 +793,7 @@
     "material": {
      "value": "Level0",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -825,10 +836,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item does not paint a separate state layer."
     },
     "compose": {
      "value": null,
@@ -866,10 +878,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item does not paint a separate state layer."
     },
     "compose": {
      "value": null,
@@ -948,10 +961,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item does not paint a separate state layer."
     },
     "compose": {
      "value": null,
@@ -993,10 +1007,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The carousel item does not paint a separate state layer."
     },
     "compose": {
      "value": null,
@@ -1077,8 +1092,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -1122,8 +1138,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -1163,8 +1180,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
     },
     "compose": {
      "value": null,
@@ -1296,10 +1314,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 35,
-  "mappedRows": 16,
+  "rowsWithMaterialValue": 28,
+  "mappedRows": 9,
   "unmappedRows": 19,
-  "materialTokens": 15,
+  "materialTokens": 9,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

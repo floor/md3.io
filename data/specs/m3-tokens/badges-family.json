@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/badges/specs",
  "activeTokens": 13,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -42,8 +42,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -81,10 +82,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelSmall",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": "BadgeTokens.LargeLabelTextFont",
@@ -163,7 +165,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelSmall",
+     "value": "11px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -204,7 +206,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelSmall",
+     "value": "16px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -245,9 +247,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelSmall",
+     "value": "0.5px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -422,7 +424,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -570,10 +572,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 13,
-  "mappedRows": 13,
+  "rowsWithMaterialValue": 12,
+  "mappedRows": 12,
   "unmappedRows": 0,
-  "materialTokens": 11,
+  "materialTokens": 10,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

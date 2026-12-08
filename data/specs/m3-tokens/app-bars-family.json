@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/app-bars/specs",
  "activeTokens": 42,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -42,8 +42,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -86,8 +87,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -127,8 +129,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -168,8 +171,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -209,8 +213,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -254,8 +259,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -299,8 +305,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -344,8 +351,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The search app-bar fixture does not render a search control."
     },
     "compose": {
      "value": null,
@@ -815,8 +823,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "A native non-flexible app bar does not render a subtitle."
     },
     "compose": {
      "value": null,
@@ -897,8 +906,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "A native non-flexible app bar does not render a subtitle."
     },
     "compose": {
      "value": null,
@@ -1061,8 +1071,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "A native non-flexible app bar does not render a subtitle."
     },
     "compose": {
      "value": null,
@@ -1478,8 +1489,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The public image slot has no component-owned avatar size."
     },
     "compose": {
      "value": "AppBarTokens.AvatarSize",

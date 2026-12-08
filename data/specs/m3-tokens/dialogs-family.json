@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/dialogs/specs",
  "activeTokens": 101,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -42,8 +42,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -87,8 +88,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"fullscreen\",\"scope\":\"on-scroll\"}"
     },
     "compose": {
      "value": null,
@@ -132,8 +134,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -177,8 +180,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -222,7 +226,7 @@
     "material": {
      "value": "OutlineVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -267,7 +271,7 @@
     "material": {
      "value": "OutlineVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -394,7 +398,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -435,8 +439,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -474,10 +479,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": null,
@@ -556,9 +562,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": "24px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -597,9 +603,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": "32px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -638,9 +644,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": "0",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -726,8 +732,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -765,10 +772,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "HeadlineSmall",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": "DialogTokens.HeadlineFont",
@@ -847,7 +855,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "HeadlineSmall",
+     "value": "24px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -888,7 +896,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "HeadlineSmall",
+     "value": "32px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -929,7 +937,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "HeadlineSmall",
+     "value": "0",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -976,8 +984,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1017,8 +1026,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1062,8 +1072,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1107,8 +1118,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1148,8 +1160,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1193,8 +1206,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1238,8 +1252,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1279,8 +1294,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1324,8 +1340,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -1410,8 +1427,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -1449,10 +1467,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": null,
@@ -1492,7 +1511,7 @@
     "material": {
      "value": "500",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1533,7 +1552,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1574,7 +1593,7 @@
     "material": {
      "value": "20px",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1615,7 +1634,7 @@
     "material": {
      "value": "0.1px",
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1656,8 +1675,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"fullscreen\",\"scope\":\"on-scroll\"}"
     },
     "compose": {
      "value": null,
@@ -1742,7 +1762,7 @@
     "material": {
      "value": "transparent",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1824,8 +1844,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -1863,10 +1884,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleLarge",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": null,
@@ -1945,7 +1967,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleLarge",
+     "value": "22px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1986,7 +2008,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleLarge",
+     "value": "28px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2027,7 +2049,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleLarge",
+     "value": "0",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2070,8 +2092,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -2109,10 +2132,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": "DialogTokens.ActionLabelTextFont",
@@ -2152,7 +2176,7 @@
     "material": {
      "value": "500",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2193,7 +2217,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2234,7 +2258,7 @@
     "material": {
      "value": "20px",
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2275,7 +2299,7 @@
     "material": {
      "value": "0.1px",
      "resolved": null,
-     "status": "differs",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2316,8 +2340,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -2355,10 +2380,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": "DialogTokens.SupportingTextFont",
@@ -2437,7 +2463,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": "14px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2478,7 +2504,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": "20px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2521,7 +2547,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -2611,8 +2637,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -2697,8 +2724,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"hover\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -2742,8 +2770,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"hover\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -2877,8 +2906,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The basic dialog fixture does not mount a leading icon."
     },
     "compose": {
      "value": null,
@@ -2918,8 +2948,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The basic dialog fixture does not mount a leading icon."
     },
     "compose": {
      "value": null,
@@ -3093,8 +3124,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3134,8 +3166,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3179,8 +3212,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3224,8 +3258,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3265,8 +3300,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3310,8 +3346,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3355,8 +3392,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3396,8 +3434,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
     },
     "compose": {
      "value": null,
@@ -3437,8 +3476,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "font-family comparison needs a shared font contract"
     },
     "compose": {
      "value": null,
@@ -3478,8 +3518,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3519,8 +3560,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3560,8 +3602,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3601,8 +3644,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"header.action.label-text\" in {\"state\":\"rest\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -3732,7 +3776,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
+     "status": "measured-planned",
      "method": "measured"
     },
     "compose": {
@@ -3773,8 +3817,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"fullscreen\",\"scope\":\"on-scroll\"}"
     },
     "compose": {
      "value": null,
@@ -3859,7 +3904,7 @@
     "material": {
      "value": "transparent",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -3985,7 +4030,7 @@
     "material": {
      "value": "Level3",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -4030,7 +4075,7 @@
     "material": {
      "value": "SurfaceContainerHigh",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -4075,8 +4120,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -4116,8 +4162,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -4161,8 +4208,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"fullscreen\"}"
     },
     "compose": {
      "value": null,
@@ -4247,8 +4295,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"pressed\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -4292,8 +4341,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "no fixture part for \"action.state-layer\" in {\"state\":\"pressed\",\"variant\":\"basic\"}"
     },
     "compose": {
      "value": null,
@@ -4371,10 +4421,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 65,
-  "mappedRows": 55,
+  "rowsWithMaterialValue": 59,
+  "mappedRows": 49,
   "unmappedRows": 10,
-  "materialTokens": 55,
+  "materialTokens": 41,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

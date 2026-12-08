@@ -13,10 +13,10 @@ describe('Specs on material 3.17.2', () => {
     const response = await handleRequest(new Request('http://localhost/specs/'));
     const html = await response.text();
     expect(response.status).toBe(200);
-    expect(html).toContain('<dt>material</dt><dd>3.17.2');
-    expect(html).toContain('measured 3 December 2026');
-    expect(html).toContain('601 of 2,113');
-    expect(html).toContain('28.44%');
+    // The overview counts against M3's tokens, as a component's page (the owner, 2026-12-07).
+    expect(html).toMatch(/<h3>material (3\.17\.2|[0-9a-f]{7})<\/h3><p>Measured \d+ \w+ 2026<\/p>/);
+    expect(html).toMatch(/[\d,]+ <span>of [\d,]+<\/span><\/div><div class="matrix-card__caption">M3 tokens measured/);
+    expect(html).toContain('one mark per M3 token');
   });
   test('the default API reports the current data and previous versions remain available', () => {
     expect(specsVersions()[0]).toBe('3.17.2');

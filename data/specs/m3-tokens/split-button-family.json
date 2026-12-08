@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/split-button/specs",
  "activeTokens": 263,
- "materialRef": "origin/next",
+ "materialRef": "b5f454dca",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "c0d2b49513038f5b25b9e28d33852b1cb018ddd6",
+   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
    "date": "2026-12-07"
   }
  },
@@ -33,15 +33,15 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": "16px",
+   "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "16px",
+     "value": "50%",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -162,15 +162,15 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": "16px",
+   "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "16px",
+     "value": "50%",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -247,15 +247,15 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": "20px",
+   "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "20px",
+     "value": "50%",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -420,15 +420,15 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": "28px",
+   "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "28px",
+     "value": "50%",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -593,15 +593,15 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": "48px",
+   "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "48px",
+     "value": "50%",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -854,15 +854,15 @@
     "stateOrder": 0
    },
    "value": "50%",
-   "resolvedValue": "68px",
+   "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/split-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "68px",
+     "value": "50%",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -1157,8 +1157,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.LabelTextSelectedColor",
@@ -1202,8 +1203,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.LabelTextUnselectedColor",
@@ -1247,8 +1249,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.LabelTextSelectedColor",
@@ -1292,8 +1295,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.LabelTextUnselectedColor",
@@ -1337,8 +1341,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
     },
     "compose": {
      "value": null,
@@ -1427,8 +1432,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedContainerColor",
@@ -1472,8 +1478,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedContainerColor",
@@ -1517,8 +1524,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
     },
     "compose": {
      "value": null,
@@ -1693,8 +1701,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedIconColor",
@@ -1738,8 +1747,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedIconColor",
@@ -1910,7 +1920,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1996,7 +2006,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -2127,8 +2137,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -2172,8 +2183,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -2303,8 +2315,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedHoveredLabelTextColor",
@@ -2348,8 +2361,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedHoveredLabelTextColor",
@@ -2438,8 +2452,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedHoveredIconColor",
@@ -2483,8 +2498,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedHoveredIconColor",
@@ -2573,8 +2589,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -2618,8 +2635,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -2790,8 +2808,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedFocusedLabelTextColor",
@@ -2835,8 +2854,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedFocusedLabelTextColor",
@@ -2925,8 +2945,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedFocusedIconColor",
@@ -2970,8 +2991,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedFocusedIconColor",
@@ -3060,8 +3082,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3105,8 +3128,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -3146,8 +3170,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -3277,8 +3302,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedPressedLabelTextColor",
@@ -3322,8 +3348,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedPressedLabelTextColor",
@@ -3412,8 +3439,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "FilledButtonTokens.UnselectedPressedIconColor",
@@ -3457,8 +3485,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "FilledButtonTokens.SelectedPressedIconColor",
@@ -3547,8 +3576,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3592,8 +3622,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3637,8 +3668,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
     },
     "compose": {
      "value": null,
@@ -3768,8 +3800,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3813,8 +3846,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3903,8 +3937,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -3948,8 +3983,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4120,7 +4156,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -4165,7 +4201,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -4337,8 +4373,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4382,8 +4419,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4513,8 +4551,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4558,8 +4597,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4648,8 +4688,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4693,8 +4734,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -4783,8 +4825,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -4828,8 +4871,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5000,8 +5044,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5045,8 +5090,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5135,8 +5181,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5180,8 +5227,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5270,8 +5318,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5315,8 +5364,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5356,8 +5406,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -5487,8 +5538,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5532,8 +5584,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5622,8 +5675,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -5667,8 +5721,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -5757,8 +5812,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedContainerColor",
@@ -5847,8 +5903,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedLabelTextColor",
@@ -5892,8 +5949,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedLabelTextColor",
@@ -5982,8 +6040,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedIconColor",
@@ -6027,8 +6086,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedIconColor",
@@ -6162,8 +6222,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -6207,8 +6268,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -6338,8 +6400,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedHoveredOutlineColor",
@@ -6428,8 +6491,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedHoveredLabelTextColor",
@@ -6473,8 +6537,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedHoveredLabelTextColor",
@@ -6563,8 +6628,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedHoveredIconColor",
@@ -6608,8 +6674,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedHoveredIconColor",
@@ -6698,8 +6765,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -6743,8 +6811,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -6874,8 +6943,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedFocusedOutlineColor",
@@ -6964,8 +7034,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedFocusedLabelTextColor",
@@ -7009,8 +7080,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedFocusedLabelTextColor",
@@ -7099,8 +7171,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedFocusedIconColor",
@@ -7144,8 +7217,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedFocusedIconColor",
@@ -7234,8 +7308,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -7279,8 +7354,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -7320,8 +7396,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -7410,8 +7487,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedPressedOutlineColor",
@@ -7500,8 +7578,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedPressedLabelTextColor",
@@ -7545,8 +7624,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedPressedLabelTextColor",
@@ -7635,8 +7715,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedPressedIconColor",
@@ -7680,8 +7761,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedPressedIconColor",
@@ -7762,7 +7844,7 @@
     "material": {
      "value": "0",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -7848,7 +7930,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -7893,7 +7975,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -7938,8 +8020,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "OutlinedButtonTokens.UnselectedDisabledOutlineColor",
@@ -7983,8 +8066,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "OutlinedButtonTokens.SelectedDisabledContainerColor",
@@ -8073,8 +8157,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedContainerColor",
@@ -8118,8 +8203,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedContainerColor",
@@ -8294,8 +8380,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedIconColor",
@@ -8339,8 +8426,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedIconColor",
@@ -8511,7 +8599,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -8597,7 +8685,7 @@
     "material": {
      "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -8728,8 +8816,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -8773,8 +8862,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -8904,8 +8994,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedHoveredLabelTextColor",
@@ -8949,8 +9040,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedHoveredLabelTextColor",
@@ -9039,8 +9131,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedHoveredIconColor",
@@ -9084,8 +9177,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedHoveredIconColor",
@@ -9174,8 +9268,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -9219,8 +9314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -9260,8 +9356,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
     },
     "compose": {
      "value": null,
@@ -9391,8 +9488,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedPressedLabelTextColor",
@@ -9436,8 +9534,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedPressedLabelTextColor",
@@ -9526,8 +9625,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedPressedIconColor",
@@ -9571,8 +9671,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedPressedIconColor",
@@ -9661,8 +9762,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": null,
@@ -9706,8 +9808,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": null,
@@ -9878,8 +9981,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedFocusedLabelTextColor",
@@ -9923,8 +10027,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedFocusedLabelTextColor",
@@ -10013,8 +10118,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
     },
     "compose": {
      "value": "ElevatedButtonTokens.UnselectedFocusedIconColor",
@@ -10058,8 +10164,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
     },
     "compose": {
      "value": "ElevatedButtonTokens.SelectedFocusedIconColor",
@@ -10182,9 +10289,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10431,9 +10538,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10844,9 +10951,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11175,9 +11282,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11506,9 +11613,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "50%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11611,10 +11718,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 165,
-  "mappedRows": 151,
+  "rowsWithMaterialValue": 170,
+  "mappedRows": 156,
   "unmappedRows": 14,
-  "materialTokens": 151,
+  "materialTokens": 156,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
