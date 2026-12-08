@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { budgetMisses, budgetPages } from '../scripts/check-lighthouse-budget';
+import { budgetMisses, budgetPages, criticalPathLines } from '../scripts/check-lighthouse-budget';
 import { sitemapPages } from '../src/server/seo';
 
 const pass = { perf: 100, lcp: 1200, cls: 0 };
@@ -33,5 +33,31 @@ describe('Lighthouse budget', () => {
     expect(budgetMisses({ ...pass, cls: 0.05 })).toEqual(['CLS']);
     expect(budgetMisses({ ...pass, perf: 92, lcp: 3300, cls: 0.057 })).toEqual(['perf', 'LCP', 'CLS']);
     expect(budgetMisses({ perf: null, lcp: null, cls: null, error: 'no result' })).toEqual(['error']);
+  });
+
+  test('the critical path names the blocking request, the longest chain and what LCP waits on', () => {
+    const lines = criticalPathLines({
+      'render-blocking-insight': { details: { type: 'list', items: [{ type: 'list-section', value: { type: 'table', items: [
+        { url: 'https://127.0.0.1/dist/css/home.css', totalBytes: 81920, wastedMs: 420 },
+      ] } }] } },
+      'network-dependency-tree-insight': { details: { type: 'list', items: [{ type: 'list-section', value: { type: 'network-tree', chains: {
+        a: { url: 'https://127.0.0.1/', navStartToEndTime: 600, transferSize: 30720, isLongest: false, children: {
+          b: { url: 'https://127.0.0.1/dist/css/home.css', navStartToEndTime: 1800, transferSize: 81920, isLongest: true, children: {} },
+        } },
+      } } }] } },
+      'lcp-breakdown-insight': { details: { type: 'list', items: [
+        { type: 'list-section', value: { type: 'table', items: [
+          { subpart: 'timeToFirstByte', duration: 100 },
+          { subpart: 'elementRenderDelay', duration: 900 },
+        ] } },
+        { type: 'node', nodeLabel: 'p.hero__tagline' },
+      ] } },
+      'unused-css-rules': { numericValue: 28672 },
+    });
+    expect(lines).toContain('  /dist/css/home.css 80 KiB 420 ms');
+    expect(lines).toContain('    */dist/css/home.css 1800 ms 80 KiB');
+    expect(lines).toContain('  elementRenderDelay 900 ms');
+    expect(lines).toContain('  element p.hero__tagline');
+    expect(lines).toContain('unused-css: 28 KiB');
   });
 });
