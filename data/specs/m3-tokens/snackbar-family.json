@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/snackbar/specs",
  "activeTokens": 40,
- "materialRef": "b5f454dca",
+ "materialRef": "origin/next",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -42,9 +42,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -84,9 +83,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SnackbarTokens.SupportingTextFont",
@@ -126,9 +124,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"supporting-text\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -168,9 +165,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"supporting-text\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -210,9 +206,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"supporting-text\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -252,9 +247,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"supporting-text\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -294,9 +288,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -336,9 +329,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SnackbarTokens.ActionLabelTextFont",
@@ -378,9 +370,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"action\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -420,9 +411,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"action\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -462,9 +452,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"action\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -504,9 +493,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"action\" in {\"state\":\"rest\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -550,9 +538,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.icon.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -592,9 +579,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.state-layer.opacity\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -638,9 +624,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.state-layer.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -684,9 +669,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.icon.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -726,9 +710,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.state-layer.opacity\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -772,9 +755,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.state-layer.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -818,9 +800,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.icon.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -860,9 +841,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.state-layer.opacity\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -906,9 +886,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"icon.state-layer.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -946,9 +925,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1161,9 +1140,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1207,9 +1185,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1294,9 +1271,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1340,9 +1316,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1427,9 +1402,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1473,9 +1447,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1647,9 +1620,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1692,9 +1665,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1794,10 +1767,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 22,
-  "mappedRows": 16,
+  "rowsWithMaterialValue": 16,
+  "mappedRows": 10,
   "unmappedRows": 6,
-  "materialTokens": 13,
+  "materialTokens": 10,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

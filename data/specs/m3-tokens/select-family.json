@@ -10,7 +10,7 @@
  "note": "M3 publishes no separate token table for select. Select behaviour is specified on the menus page; its tokens are the menu tokens exported as menus-family.json (page read 2026-12-06, carbon 2026-12-01_23-50-07).",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },

@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/scroll-fields/specs",
  "activeTokens": 28,
- "materialRef": "b5f454dca",
+ "materialRef": "origin/next",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -42,9 +42,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -84,9 +83,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container-4-digits.min-width\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -126,9 +124,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container-3-digits.min-width\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -168,9 +165,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container-2-digits.min-width\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -210,9 +206,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"selection.transition\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -252,9 +247,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.container.outline.width\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -294,9 +288,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"item.label-text.type\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -336,9 +329,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"item.label-text.type\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -381,9 +373,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -423,9 +414,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"items.gap\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -465,9 +455,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container.min-height\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -507,9 +496,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -553,9 +541,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.caret.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -599,9 +586,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.item.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -645,9 +631,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.container.outline.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -691,9 +676,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -737,9 +721,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"item.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -783,9 +766,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"item.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -829,9 +811,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -875,9 +856,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.item.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -917,9 +897,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.container.outline.opacity\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -963,9 +942,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"active.container.outline.color\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1005,9 +983,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"item.opacity\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1047,9 +1024,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1089,9 +1065,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"indicator.outline.outer-offset\""
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1131,9 +1106,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1173,9 +1147,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1219,9 +1192,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "No scroll-field fixture, and the library exposes no scrollable field: there is no element to measure."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,

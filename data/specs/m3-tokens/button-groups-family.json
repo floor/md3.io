@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/button-groups/specs",
  "activeTokens": 55,
- "materialRef": "b5f454dca",
+ "materialRef": "origin/next",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -433,7 +433,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "50.0",
+     "value": "50%",
      "status": "match",
      "method": "declared"
     },
@@ -687,9 +687,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -729,9 +728,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -812,9 +810,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -854,9 +851,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -937,9 +933,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -979,9 +974,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1062,9 +1056,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1104,9 +1097,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1187,9 +1179,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1229,9 +1220,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2685,7 +2675,7 @@
   {
    "row": "button-group/selected-corner/standard/square/s",
    "property": "Selected item corner",
-   "materialValue": "CornerFull",
+   "materialValue": "CornerMedium",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
