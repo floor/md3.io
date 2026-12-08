@@ -662,7 +662,9 @@ document.body.append(screen);
   'mail-snackbar': (slug, settings) => { const { template: _, ...config } = settings, row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
     return { config, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${figureOf(slug, config)}</div>` }; },
   // A photo saved.
-  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/840/640" alt="Strawberries in a punnet" width="840" height="640">${figureOf(slug, config)}</div>` }; },
+  // The hero frame is 420px wide (phone-bottom) and the source is 840×640, so the slot is
+  // half of that. A larger slot makes the 2x candidate an upscale, and that file is the LCP image.
+  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/420/320" alt="Strawberries in a punnet" width="420" height="320">${figureOf(slug, config)}</div>` }; },
   // A clock's alarm settings, the dialog over them.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
   'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config), ...made }; },
