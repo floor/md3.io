@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
+import { idOf, validateHead, type LiveHead } from './specs-live';
 
 export interface Implementation { value: unknown; status: string; method?: string }
 export interface Token {
@@ -21,42 +22,77 @@ export type Roles = Map<string, { name: string; light: string }>;
 const roleKey = (role: string) => role.replace(/^md\.sys\.color\./, '').split('.').at(-1)!.replace(/[-_]/g, '').toLowerCase();
 interface Export { schema: number; activeTokens?: number; source?: string; family?: string; tokens: Token[] }
 
-const root = resolve(import.meta.dir, '../..');
-const kept = resolve(root, 'data/specs/m3-tokens');
+const defaultRoot = resolve(import.meta.dir, '../..');
+let specsRoot = defaultRoot;
+/** Override the workspace root for tests so live/export lookup never touches the real .specs-live/. */
+export const setSpecsRoot = (dir?: string) => { specsRoot = dir ?? defaultRoot; };
 
-/** The export folder: the kept exports, or on the dev server the folder a .specs-tokens file names; null when absent. */
+const keptDir = () => resolve(specsRoot, 'data/specs/m3-tokens');
+const liveDir = () => resolve(specsRoot, '.specs-live/current');
+const isLiveEnv = (env: Record<string, string | undefined>) => Boolean(env.MD3_LIVE_RELOAD_PORT) && env.MD3IO_SPECS_LIVE === '1';
+
+/** The export folder: live (.specs-live/current on dev with MD3IO_SPECS_LIVE=1), then .specs-tokens, then kept exports. */
 const folder = (): string | null => {
   const env = typeof process !== 'undefined' ? process.env ?? {} : {};
-  const file = resolve(root, '.specs-tokens');
+  const live = liveDir();
+  if (isLiveEnv(env) && existsSync(live)) return live;
+  const file = resolve(specsRoot, '.specs-tokens');
   const named = env.MD3_LIVE_RELOAD_PORT && existsSync(file) ? readFileSync(file, 'utf8').trim().replace(/^~(?=\/)/, env.HOME ?? '~') : '';
+  const kept = keptDir();
   return named && existsSync(named) ? named : existsSync(kept) ? kept : null;
 };
+
+let cachedHead: { path: string; stamp: string; head: LiveHead } | null = null;
+/** Live export metadata from head.json, only when live mode is active on the dev server. */
+export function liveHead(): LiveHead | null {
+  const env = typeof process !== 'undefined' ? process.env ?? {} : {};
+  const live = liveDir();
+  if (!isLiveEnv(env) || folder() !== live) return null;
+  const headPath = resolve(live, 'head.json');
+  if (!existsSync(headPath)) return null;
+  try {
+    const st = statSync(headPath);
+    const stamp = `${st.mtimeMs}:${st.ino}:${st.size}`;
+    if (cachedHead && cachedHead.path === headPath && cachedHead.stamp === stamp) return cachedHead.head;
+    const head = validateHead(JSON.parse(readFileSync(headPath, 'utf8')));
+    cachedHead = { path: headPath, stamp, head };
+    return head;
+  } catch {
+    return null;
+  }
+}
+
+/** Lightweight fingerprint of the active export folder so derived caches invalidate on a live swap. */
+export function exportFingerprint(): string | null {
+  const dir = folder();
+  if (!dir) return null;
+  const dirStat = statSync(dir);
+  const entries = readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample')).sort().map(name => {
+    const st = statSync(resolve(dir, name));
+    return `${name}:${st.mtimeMs}:${st.ino}:${st.size}`;
+  });
+  return `${dir}|${dirStat.ino}|${entries.join(',')}`;
+}
 
 // Each export parsed once, until its file changes: a page reads them all, and together they weigh megabytes.
 // `measured.material` (schema 3, optional): which material release the export measured, and when.
 type Measured = { material?: { version?: string; date?: string } };
-const parsed = new Map<string, { mtime: number; data: Export & { read?: string; measuredUnmappedRows?: Unmapped[]; measured?: Measured } }>();
+const parsed = new Map<string, { stamp: string; data: Export & { read?: string; measuredUnmappedRows?: Unmapped[]; measured?: Measured } }>();
 const readExport = (path: string) => {
-  const mtime = statSync(path).mtimeMs;
+  const st = statSync(path);
+  const stamp = `${st.mtimeMs}:${st.ino}:${st.size}`;
   const hit = parsed.get(path);
-  if (hit && hit.mtime === mtime) return hit.data;
+  if (hit && hit.stamp === stamp) return hit.data;
   const data = JSON.parse(readFileSync(path, 'utf8')) as Export & { read?: string; measuredUnmappedRows?: Unmapped[]; measured?: Measured };
-  parsed.set(path, { mtime, data });
+  parsed.set(path, { stamp, data });
   return data;
 };
 
 /** Component exports take priority; a combined family still supplies every non-overlapping owner/key. */
-const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.json') && !f.includes('sample')).sort((a,b) =>
+const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'head.json' && !f.includes('sample')).sort((a,b) =>
   Number(readExport(resolve(dir, a)).activeTokens === undefined) - Number(readExport(resolve(dir, b)).activeTokens === undefined) || a.localeCompare(b));
 
 /** Every token whose tables publish it on this component's page; null when the flag is off or none are there. */
-// M3's component slugs (the export's) where md3.io's id differs; the rest drop a final "s" or match as they are.
-const M3_TO_ID: Record<string, string> = {
-  'date-pickers': 'datepicker', 'time-pickers': 'timepicker', 'floating-action-button': 'fab', 'progress-indicators': 'progress',
-  'radio-button': 'radios', chips: 'chips', tabs: 'tabs', 'scroll-fields': 'scroll-fields',
-};
-const idOf = (slug: string) => M3_TO_ID[slug] ?? slug.replace(/s$/, '');
-
 /** A measurement of material's with no M3 token (a behaviour, a touch target): shown on its own, never dropped. */
 export interface Unmapped { row: string; property: string; materialValue: unknown; reason?: string }
 
@@ -99,6 +135,24 @@ export function tokenOwners(): string[] {
   if (!dir) return [];
   return [...new Set(exportFiles(dir)
     .flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
+}
+
+/** Every deduplicated component/key token in an explicit export folder, for coverage verification. */
+export function directoryTokens(dir: string): Token[] {
+  const files = exportFiles(dir);
+  const owners = [...new Set(files.flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
+  const tokens: Token[] = [];
+  for (const id of owners) {
+    const seen = new Set<string>();
+    for (const name of files) {
+      const data = readExport(resolve(dir, name));
+      for (const raw of data.tokens ?? []) {
+        const token = normalise(raw, data.read);
+        if (token.components.includes(id) && !seen.has(token.key) && seen.add(token.key)) tokens.push(token);
+      }
+    }
+  }
+  return tokens;
 }
 
 // The export's later shape (schema 3): one component, the set as an object, an order, a resolved value, a corner named

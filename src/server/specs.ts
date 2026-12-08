@@ -15,7 +15,7 @@ import type { Database } from 'bun:sqlite';
 import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db';
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
-import { componentTokens, hasValues, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenFolderLabel, tokenCoverage, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, type Token } from './specs-tokens';
+import { componentTokens, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenFolderLabel, tokenCoverage, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, type Token } from './specs-tokens';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -161,6 +161,11 @@ const ticks = (rows: Row[], ref: Ref) =>
 const percentOf = (rows: Row[], ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return measured ? Math.round((t.match / measured) * 100) : null; };
 // The method note is hidden for now (the owner, 2026-11-26); only the sample's label shows, and only on the sample.
 const caution = (matrix: Matrix) => matrix.sample ? `<p class="matrix-caution">${symbols.error}<span><strong>Sample data.</strong> These pages show the matrix's shape with a few rows; material's measured file replaces it.</span></p>` : '';
+const liveBanner = (): string => {
+  const head = liveHead();
+  if (!head) return '';
+  return `<p class="matrix-caution" role="status">${symbols.error}<span>Live, unreviewed: material ${escape(head.material.commit.slice(0, 7))} at ${escape(head.generatedAt)}</span></p>`;
+};
 const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="matrix-summary">${REFS.map(ref => {
   const t = tally(rows, ref);
   const measured = t.match + t.drift;
@@ -347,7 +352,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
   const head = allTokens.length
     ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured }) + M3_LEGEND(stripTokens)
     : facts(matrix, rows, matrix.components.length) + summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage')) + LEGEND;
-  return { html: `<div class="matrix-index">${head}${caution(matrix)}${grid}</div>` };
+  return { html: `<div class="matrix-index">${liveBanner()}${head}${caution(matrix)}${grid}</div>` };
 }
 
 /** One component's properties: its scores, the controls, and its rows. */
@@ -401,7 +406,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: m3 ? 'Tokens & specs' : 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -461,7 +466,7 @@ const controlsFor = (rows: Row[]) => {
 };
 
 /** M3 exports drive the Matrix; the older property list remains the no-export fallback. */
-let tokenMatrix: ReturnType<typeof createTokenMatrix> | undefined;
+let tokenMatrix: { key: string; value: ReturnType<typeof createTokenMatrix> } | undefined;
 function createTokenMatrix() {
   const owners = new Map(tokenOwners().map(id => [id, componentTokens(id)!] as const).filter(([, value]) => !!value));
   if (!owners.size) return null;
@@ -471,7 +476,14 @@ function createTokenMatrix() {
   const entries = [...owners].flatMap(([component, own]) => own.tokens.map(token => ({ component, token })));
   return { owners, names, pages, entries, db: buildTokenIndex(entries) };
 }
-const matrixTokens = () => tokenMatrix === undefined ? tokenMatrix = createTokenMatrix() : tokenMatrix;
+const matrixTokens = () => {
+  const key = exportFingerprint() ?? '';
+  if (tokenMatrix && tokenMatrix.key === key) return tokenMatrix.value;
+  tokenMatrix?.value?.db.close();
+  const value = createTokenMatrix();
+  tokenMatrix = { key, value };
+  return value;
+};
 
 function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): { html: string; name: string } {
   const chip = (group: string, value: string, label: string) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
@@ -495,7 +507,9 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
   const links = [...tokens.owners].map(([id, own]) => `<div data-component="${escape(id)}">${folder(id, own.tokens.length)}</div>`).join('');
   const fallback = [...tokens.owners].map(([id, own]) => `<h2 class="matrix-group">${folder(id, own.tokens.length)}</h2><ul class="token-rows">${own.tokens.map(token => `<li class="token-row">${tokenCells(token, own.roles, true)}</li>`).join('')}</ul>`).join('');
   const total = tokens.entries.length;
-  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens"><header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in each implementation.</p>${tokenLegend(tokens.entries.map(({ token }) => token))}</header><div class="matrix-panel token-table matrix-token-table">${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${total.toLocaleString('en')}</strong> of ${total.toLocaleString('en')} tokens shown</p>${tokenColumns()}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div><p class="matrix-empty" hidden>No token matches</p></div><div class="matrix-group-links" hidden>${links}</div></div>` };
+  const head = liveHead();
+  const rev = head ? `${LIST_REV}-${head.material.commit.slice(0, 7)}-${Date.parse(head.generatedAt) || 0}` : LIST_REV;
+  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens">${liveBanner()}<header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in each implementation.</p>${tokenLegend(tokens.entries.map(({ token }) => token))}</header><div class="matrix-panel token-table matrix-token-table">${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${total.toLocaleString('en')}</strong> of ${total.toLocaleString('en')} tokens shown</p>${tokenColumns()}<div class="matrix-list" data-rev="${escape(rev)}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div><p class="matrix-empty" hidden>No token matches</p></div><div class="matrix-group-links" hidden>${links}</div></div>` };
 }
 
 export function specsList(): { html: string; name: string } {
@@ -597,7 +611,7 @@ function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage
   const rows = [...figures].sort((a,b) => a.name.localeCompare(b.name)).map(figure => `<li class="component-coverage__row" data-name="${escape(figure.name)}" data-search="${escape(`${figure.name} ${figure.id}`.toLowerCase())}" data-material="${figure.material.state}" data-compose="${figure.compose.state}" data-material-share="${figure.material.valued / figure.material.total}" data-compose-share="${figure.compose.valued / figure.compose.total}">${figure.href ? `<a href="${figure.href}">${escape(figure.name)}</a>` : `<span>${escape(figure.name)}</span>`}<span class="component-coverage__total">${figure.material.total}</span>${cell(figure, 'material')}${cell(figure, 'compose')}</li>`).join('');
   const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">M3 coverage</h2><p>How many of each component's M3 tokens each implementation has a value for: measured in material, declared in Compose Material 3.</p><p class="token-note">Not applicable tokens are excluded from each implementation's coverage denominator.</p></header>`;
   const cards = implementationCards(matrix, matrix.components.flatMap(c => c.properties), null, overviewTokenData(figures));
-  return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted">${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span><span>Compose Material 3</span></div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
+  return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted">${liveBanner()}${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span><span>Compose Material 3</span></div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
 }
 
 /** The Coverage tab's page: the coverage line and per-status cards, search and filters, the list and the tray. */
