@@ -16,6 +16,7 @@ import { components, componentDeprecations, componentIcons, componentSlugs, isCo
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
+import { idOf } from './src/server/specs-live';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
@@ -312,6 +313,30 @@ function componentDocument(slug: string) {
 /** A component's presentation: its document's opening paragraph. */
 const componentIntro = (slug: string): string => componentDocument(slug)?.develop.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
 const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(specsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
+const resolveComponentSlug = (slug: string): string | null => {
+  const singular = slug.replace(/s$/, '');
+  const candidates = [slug, idOf(slug), idOf(`${slug}s`), idOf(singular), slug.replace(/es$/, ''), singular];
+  for (const candidate of candidates) {
+    if (isComponent(candidate) && !isAddon(candidate) && !isHiddenComponent(candidate)) return candidate;
+  }
+  return null;
+};
+const M3_TABS = new Set(['guidelines', 'specs', 'accessibility', 'overview', 'develop']);
+const componentRedirect = (path: string): string | null => {
+  if (path === '/components/web-components/') return '/develop/web-components/';
+  const match = /^\/components\/([a-z-]+)\/(.*)$/.exec(path);
+  if (!match) return null;
+  const rawSlug = match[1]!;
+  const target = resolveComponentSlug(rawSlug);
+  if (!target) return null;
+  const rest = match[2]!;
+  const tab = rest.endsWith('/') ? rest.slice(0, -1) : '';
+  if (target === rawSlug && !M3_TABS.has(tab)) return null;
+  const destination = tab && tab !== 'overview' && componentTabs(target).includes(tab as ComponentTab)
+    ? `/components/${target}/${tab}/`
+    : `/components/${target}/`;
+  return destination === path ? null : destination;
+};
 /** The header every tab of a component shares: the overview's hero, then the tab bar. */
 /** The specs pages' header, as a component's (the owner, 2026-11-26): the hero, then a tab per page. Issues
  *  joins the tabs when its page exists. The seed keeps the header in place across a tab switch (client-navigation). */
@@ -653,7 +678,10 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], lead: startLines[slug] ? undefined : documentMeta(slug).lead, article: { created: documentMeta(slug).created, updated: documentMeta(slug).updated }, frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
-    response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
+    const redirected = componentRedirect(path);
+    response = redirected
+      ? new Response(null, { status: 301, headers: { ...commonHeaders, Location: redirected + url.search } })
+      : page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
   }
   return request.method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
 }
