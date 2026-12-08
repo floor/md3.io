@@ -2,6 +2,42 @@ import { describe, expect, test } from 'bun:test';
 import { resolve } from 'node:path';
 import { componentSpecsPublic, componentSpecsVisible, isComponentSpecsPath, isHiddenPath, isSpecsPath, specsPublic } from '../src/shared/visibility';
 
+async function withServer(extra: Record<string, string | undefined>, run: (origin: string) => Promise<void>): Promise<void> {
+  const root = resolve(import.meta.dir, '..');
+  const env: Record<string, string | undefined> = { ...process.env, HOST: '127.0.0.1', PORT: '0', ...extra };
+  for (const key of Object.keys(extra)) if (extra[key] === undefined) delete env[key];
+  const child = Bun.spawn([process.execPath, 'server.ts'], { cwd: root, env, stdout: 'pipe', stderr: 'pipe' });
+  let startup = '';
+  let readyResolve!: (origin: string) => void, readyReject!: (error: Error) => void;
+  const ready = new Promise<string>((resolveReady, reject) => { readyResolve = resolveReady; readyReject = reject; });
+  const drain = (async () => {
+    const reader = child.stdout.getReader();
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        startup += new TextDecoder().decode(value);
+        const match = /md3\.io ready at (http:\/\/[^\s]+)/.exec(startup);
+        if (match) readyResolve(new URL(match[1]!).origin);
+      }
+    } finally { reader.releaseLock(); }
+  })();
+  const stderr = new Response(child.stderr).text();
+  void child.exited.then(code => readyReject(new Error(`server stopped (${code}): ${startup}`)));
+  const timeout = setTimeout(() => readyReject(new Error(`server startup timed out: ${startup}`)), 30_000);
+  try {
+    const origin = await ready;
+    clearTimeout(timeout);
+    await run(origin);
+  } finally {
+    clearTimeout(timeout);
+    child.kill('SIGTERM');
+    await child.exited;
+    await drain;
+    await stderr;
+  }
+}
+
 describe('component specs visibility', () => {
   test('is true under bun run dev', () => {
     expect(componentSpecsVisible({ MD3_LIVE_RELOAD_PORT: '4301' })).toBe(true);
@@ -30,31 +66,7 @@ describe('component specs visibility', () => {
   });
 
   test('a component with specs on a next-mode server shows the Specs tab and answers 200 without extra noindex', async () => {
-    const root = resolve(import.meta.dir, '..');
-    const env: Record<string, string | undefined> = { ...process.env, HOST: '127.0.0.1', PORT: '0', MD3_PREVIEW: 'next' };
-    delete env.MD3_LIVE_RELOAD_PORT;
-    const child = Bun.spawn([process.execPath, 'server.ts'], { cwd: root, env, stdout: 'pipe', stderr: 'pipe' });
-    let startup = '';
-    let readyResolve!: (origin: string) => void, readyReject!: (error: Error) => void;
-    const ready = new Promise<string>((resolveReady, reject) => { readyResolve = resolveReady; readyReject = reject; });
-    const drain = (async () => {
-      const reader = child.stdout.getReader();
-      try {
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          startup += new TextDecoder().decode(value);
-          const match = /md3\.io ready at (http:\/\/[^\s]+)/.exec(startup);
-          if (match) readyResolve(new URL(match[1]!).origin);
-        }
-      } finally { reader.releaseLock(); }
-    })();
-    const stderr = new Response(child.stderr).text();
-    void child.exited.then(code => readyReject(new Error(`next server stopped (${code}): ${startup}`)));
-    const timeout = setTimeout(() => readyReject(new Error(`next server startup timed out: ${startup}`)), 30_000);
-    try {
-      const origin = await ready;
-      clearTimeout(timeout);
+    await withServer({ MD3_PREVIEW: 'next', MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
       const component = await fetch(`${origin}/components/button/`);
       expect(component.status).toBe(200);
       const componentHtml = await component.text();
@@ -66,15 +78,18 @@ describe('component specs visibility', () => {
       const specsHtml = await specs.text();
       expect(specsHtml).not.toContain('<meta name="robots" content="noindex" />');
       expect(specsHtml).toContain('href="/components/button/specs/"');
+      expect(specsHtml).not.toContain('href="/specs/"');
       const section = await fetch(`${origin}/specs/`);
       expect(section.status).toBe(200);
       expect(await section.text()).toContain('<meta name="robots" content="noindex" />');
-    } finally {
-      clearTimeout(timeout);
-      child.kill('SIGTERM');
-      await child.exited;
-      await drain;
-      await stderr;
-    }
+    });
+  }, 60_000);
+
+  test('a component Specs page under bun run dev still links to every component', async () => {
+    await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: '4301' }, async origin => {
+      const specs = await fetch(`${origin}/components/button/specs/`);
+      expect(specs.status).toBe(200);
+      expect(await specs.text()).toContain('href="/specs/"');
+    });
   }, 60_000);
 });
