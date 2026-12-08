@@ -85,13 +85,15 @@
 
 /* ─── Code view: the code in the value's place, filling the block, in the site's mode ───── */
 .playground.playground--code { overflow: hidden; }
-.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode) { display: none; }
+.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option) { display: none; }
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
   padding: 44px 16px 16px; border-radius: inherit; background: var(--bg-code); font-size: var(--playground-code-size) !important; line-height: 1.6; text-align: left;
   white-space: pre-wrap; overflow-wrap: anywhere; }
 .playground__code > .playground__source code { white-space: inherit; font-size: inherit !important; }
+.playground__code > .playground__status-message { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 44px 16px 16px; border-radius: inherit; background: var(--bg-code); color: var(--mtrl-sys-color-on-surface-variant); font-size: 13px; line-height: 1.5; }
+.playground__code > .playground__status-message--error { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + var(--playground-button-size) + 4px); z-index: 2; }
 /* The copy's acknowledgement: a check in the success colour (a page sets --playground-success), a cross in the error colour. */
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
