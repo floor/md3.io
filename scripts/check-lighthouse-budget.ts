@@ -7,7 +7,9 @@
 // production request handler in its own process, on a free loopback port, as HTTP/2 and
 // compressed as visitors receive it (brotli, else gzip). Lighthouse's simulation
 // multiplexes a connection only for h2; HTTP/1.1 queues the page's many stylesheets and
-// the budget misses pages that pass for visitors. The certificate is the committed
+// the budget misses pages that pass for visitors. Chrome is started with `--disable-quic`:
+// the public site advertises HTTP/3, and h3 is not h2, so the simulation queues it too.
+// The certificate is the committed
 // loopback pair (CN 127.0.0.1 only): generating one at run time can block on entropy,
 // and the browser is told to ignore trust. Lighthouse times each download by its
 // encoded size, and the bare server sends text uncompressed. Each response is
@@ -247,7 +249,7 @@ async function main(): Promise<number> {
       }
 
       async function lighthouseRun(path: string): Promise<Run> {
-        const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox', '--ignore-certificate-errors', '--allow-insecure-localhost'], logLevel: 'error' });
+        const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox', '--ignore-certificate-errors', '--allow-insecure-localhost', '--disable-quic'], logLevel: 'error' });
         try {
           const result = await lighthouse(base + path, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'] });
           const lhr = result?.lhr;
