@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { DAY_CACHE, ELEMENT_CSS, IMMUTABLE_CACHE, SHORT_CACHE } from '../src/server/assets';
+import { isCacheableHtmlResponse } from '../src/server/html-cache';
 
 const root = resolve(import.meta.dir, '..');
 const manifest = JSON.parse(readFileSync(resolve(root, 'dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
@@ -68,5 +69,23 @@ describe('content-hashed assets', () => {
     const hashedSearch = await get(match![1]!);
     expect(hashedSearch.status).toBe(200);
     expect(hashedSearch.headers.get('Cache-Control')).toBe(IMMUTABLE_CACHE);
+  });
+});
+
+describe('error pages', () => {
+  test('a 404 page answers no-store and is not stored in the HTML cache', async () => {
+    const missing = await get('/components/not-a-thing/');
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('Cache-Control')).toBe('no-store');
+    expect(isCacheableHtmlResponse(missing)).toBe(false);
+  });
+
+  test('a 200 page keeps the short cache and a component slug redirect stays 301', async () => {
+    const ok = await get('/components/button/');
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get('Cache-Control')).toBe(SHORT_CACHE);
+    const moved = await get('/components/top-app-bar/');
+    expect(moved.status).toBe(301);
+    expect(moved.headers.get('Location')).toBe('/components/app-bar/');
   });
 });

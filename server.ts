@@ -177,7 +177,10 @@ const liveReloadScript = liveReloadPort
   ? `<script>if(window===top&&!window.__md3LiveReload){window.__md3LiveReload=new EventSource('http://127.0.0.1:${liveReloadPort}/');window.__md3LiveReload.onmessage=()=>location.reload()}</script>`
   : '';
 const withLiveReload = (body: string) => liveReloadScript ? body.replace('</head>', `${liveReloadScript}</head>`) : body;
-const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(externalLinksInNewTab(body))), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': SHORT_CACHE } });
+// Error pages (400+) are never cached: a cache in front of the origin must not
+// keep serving "not found" for a page a deploy has since added. Redirects and
+// 200 pages keep the short cache.
+const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(externalLinksInNewTab(body))), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE } });
 // Previews are pages inside pages: never a search result of their own.
 const internalHtml = (body: string) => new Response(versionAssets(externalLinksInNewTab(body)), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
 const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
