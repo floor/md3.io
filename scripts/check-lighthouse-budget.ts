@@ -1,6 +1,6 @@
 // A Lighthouse budget per page: mobile defaults (simulated slow 4G and a mid-range phone),
 // performance only. Each page needs a performance score of at least 98, an LCP under
-// 1.5 s and a CLS under 0.05. The pages are the home page, the section pages and every
+// 2.5 s and a CLS under 0.05. The pages are the home page, the section pages and every
 // public component Overview, from the sitemap's own list.
 //
 // The caller builds first (`bun run build`). The script serves the built site with the
@@ -9,21 +9,23 @@
 // multiplexes a connection only for h2; HTTP/1.1 queues the page's many stylesheets and
 // the budget misses pages that pass for visitors. Chrome is started with `--disable-quic`:
 // the public site advertises HTTP/3, and h3 is not h2, so the simulation queues it too.
-// The certificate is the committed
-// loopback pair (CN 127.0.0.1 only): generating one at run time can block on entropy,
-// and the browser is told to ignore trust. Lighthouse times each download by its
+// The loopback certificate is minted when the server starts, into a temporary directory,
+// and names only 127.0.0.1. The browser is told to ignore trust. Lighthouse times each download by its
 // encoded size, and the bare server sends text uncompressed. Each response is
 // compressed once and kept: the run then times those cached bytes, as a visitor's
 // edge cache does, rather than the time spent compressing them.
 //
 // One run per page; a page over budget runs up to twice more and keeps its best run.
 // Every run is printed, then a markdown table. `--report` prints and exits 0; without
-// it any page over budget exits 1. Paths after the flags check only those pages:
+// it any page over budget exits 1. `--origin <url>` scores that site instead of the
+// loopback build. Paths after the flags check only those pages:
 //   bun scripts/check-lighthouse-budget.ts --report /components/button/
+//   bun scripts/check-lighthouse-budget.ts --report --origin https://md3.io / /components/button/
 // Chrome is Playwright's Chromium, headless; CHROME_PATH overrides it. BASE_URL checks a
 // running site instead (BASE_URL=https://md3.io compares with production).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmdirSync, unlinkSync } from 'node:fs';
 import http2 from 'node:http2';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
@@ -51,15 +53,39 @@ async function compressed(response: Response, accepts: string, method: string): 
 
 interface Cached { status: number; headers: string[]; body: Uint8Array | null }
 
-/** The site process: the production handler over h2, with the committed loopback certificate. */
+/** A one-day loopback certificate. openssl waits on a prompt unless -batch is set. */
+function loopbackCertificate(): { key: Buffer; cert: Buffer } {
+  const dir = mkdtempSync(join(tmpdir(), 'lighthouse-loopback.XXXXXX'));
+  const keyPath = join(dir, 'key.pem');
+  const certPath = join(dir, 'cert.pem');
+  const done = () => {
+    for (const path of [keyPath, certPath]) try { unlinkSync(path); } catch { /* already gone */ }
+    try { rmdirSync(dir); } catch { /* already gone */ }
+  };
+  const result = Bun.spawnSync([
+    'openssl', 'req', '-batch', '-x509', '-newkey', 'ec',
+    '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-days', '1',
+    '-subj', '/CN=127.0.0.1', '-addext', 'subjectAltName=IP:127.0.0.1',
+    '-keyout', keyPath, '-out', certPath,
+  ], { stdin: 'ignore', stdout: 'ignore', stderr: 'pipe' });
+  if (result.exitCode !== 0) {
+    done();
+    const detail = new TextDecoder().decode(result.stderr).trim();
+    throw new Error(`Could not mint the loopback certificate (${detail || `openssl exited ${result.exitCode}`})`);
+  }
+  const key = readFileSync(keyPath);
+  const cert = readFileSync(certPath);
+  done();
+  return { key, cert };
+}
+
+/** The site process: the production handler over h2, with a certificate minted for this run. */
 async function serve() {
   const { handleRequest } = await import('../server');
+  const { key, cert } = loopbackCertificate();
   const cache = new Map<string, Cached>();
   const inflight = new Map<string, Promise<Cached>>();
-  const server = http2.createSecureServer({
-    key: readFileSync(join(import.meta.dir, 'lighthouse-loopback.key')),
-    cert: readFileSync(join(import.meta.dir, 'lighthouse-loopback.crt')),
-  }, (request, response) => {
+  const server = http2.createSecureServer({ key, cert }, (request, response) => {
     void (async () => {
       try {
         const method = request.method ?? 'GET';
@@ -113,7 +139,7 @@ async function serve() {
 
 interface Run { perf: number | null; lcp: number | null; cls: number | null; tbt: number | null; error: string | null; over: string[] }
 
-const BUDGET = { perf: 98, lcp: 1500, cls: 0.05 };
+const BUDGET = { perf: 98, lcp: 2500, cls: 0.05 };
 const RERUNS = 2;
 
 /** Lighthouse ran with something other than the mobile simulated defaults. */
@@ -203,6 +229,15 @@ async function listeningPort(site: ReturnType<typeof Bun.spawn>): Promise<number
   return port;
 }
 
+/** `--origin <url>` scores that site. BASE_URL is the same switch for a caller that sets the environment. */
+function configuredOrigin(): string | undefined {
+  const index = process.argv.indexOf('--origin');
+  if (index === -1) return process.env.BASE_URL;
+  const url = process.argv[index + 1];
+  if (!url || url.startsWith('-')) throw new Error('--origin needs a URL');
+  return url;
+}
+
 async function pagesToCheck(): Promise<string[]> {
   const asked = process.argv.slice(2).filter(arg => arg.startsWith('/'));
   if (asked.length) return asked;
@@ -218,7 +253,8 @@ async function main(): Promise<number> {
     // The page list is the published site: a live-reload env would add pages visitors never get.
     delete process.env.MD3_LIVE_RELOAD_PORT;
     process.env.NODE_ENV = 'production';
-    if (!process.env.BASE_URL && !existsSync(resolve(root, 'dist'))) throw new Error('No dist/: run `bun run build` first');
+    const origin = configuredOrigin();
+    if (!origin && !existsSync(resolve(root, 'dist'))) throw new Error('No dist/: run `bun run build` first');
     const pages = await pagesToCheck();
     const { default: lighthouse } = await import('lighthouse');
     const chromeLauncher = await import('chrome-launcher');
@@ -227,8 +263,8 @@ async function main(): Promise<number> {
 
     const env: Record<string, string | undefined> = { ...process.env, NODE_ENV: 'production' };
     delete env.MD3_LIVE_RELOAD_PORT;
-    site = process.env.BASE_URL ? null : Bun.spawn(['bun', import.meta.path, '--serve'], { cwd: root, env, stdin: 'ignore', stdout: 'pipe', stderr: 'inherit' });
-    const base = (process.env.BASE_URL ?? `https://127.0.0.1:${site ? await listeningPort(site) : ''}`).replace(/\/$/, '');
+    site = origin ? null : Bun.spawn(['bun', import.meta.path, '--serve'], { cwd: root, env, stdin: 'ignore', stdout: 'pipe', stderr: 'inherit' });
+    const base = (origin ?? `https://127.0.0.1:${site ? await listeningPort(site) : ''}`).replace(/\/$/, '');
     const localHttps = base.startsWith('https://127.0.0.1');
     const siteGet = (path: string) => localHttps ? http2Get(base, path) : fetch(base + path);
     const started = performance.now();

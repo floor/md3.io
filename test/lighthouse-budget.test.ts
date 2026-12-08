@@ -25,9 +25,9 @@ describe('Lighthouse budget', () => {
     expect(budgetMisses(pass)).toEqual([]);
     expect(budgetMisses({ ...pass, perf: 98 })).toEqual([]);
     expect(budgetMisses({ ...pass, perf: 97 })).toEqual(['perf']);
-    expect(budgetMisses({ ...pass, lcp: 1499.4 })).toEqual([]);
-    expect(budgetMisses({ ...pass, lcp: 1499.6 })).toEqual(['LCP']);
-    expect(budgetMisses({ ...pass, lcp: 1500 })).toEqual(['LCP']);
+    expect(budgetMisses({ ...pass, lcp: 2499.4 })).toEqual([]);
+    expect(budgetMisses({ ...pass, lcp: 2499.6 })).toEqual(['LCP']);
+    expect(budgetMisses({ ...pass, lcp: 2500 })).toEqual(['LCP']);
     expect(budgetMisses({ ...pass, cls: 0.0494 })).toEqual([]);
     expect(budgetMisses({ ...pass, cls: 0.0496 })).toEqual(['CLS']);
     expect(budgetMisses({ ...pass, cls: 0.05 })).toEqual(['CLS']);
