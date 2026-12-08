@@ -6,6 +6,7 @@ import { registerStyles } from 'material/elements';
 import createIconButton from 'material/components/icon-button';
 import createTooltip from 'material/components/tooltip';
 import { symbols } from '../../shared/icons';
+import { localCatalogPicture } from './photo';
 import { figure, surface } from './surface';
 import { define as defineTooltipElement } from './openers/tooltip';
 
@@ -53,7 +54,7 @@ const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
     account.type = 'button';
     account.className = 'catalog-tooltips__account';
     account.setAttribute('aria-label', 'Your account');
-    account.innerHTML = '<img src="https://picsum.photos/id/338/96/96" alt="" width="40" height="40" class="catalog-tooltips__avatar">';
+    account.innerHTML = localCatalogPicture('https://picsum.photos/id/338/96/96', { width: 40, height: 40, alt: '', className: 'catalog-tooltips__avatar' });
     const accountTip = createTooltip({ text: 'Your account', variant: 'plain', target: account, position: 'bottom' });
     const row = document.createElement('div');
     row.className = 'catalog-tooltips__row';

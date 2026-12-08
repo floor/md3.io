@@ -1,6 +1,7 @@
 // The music player of the icon button's At a glance (src/server/component-properties.ts): play and pause, the seek
 // bar with its times, previous and next between two tracks, the heart kept per track. Nothing plays until asked.
 import { symbols } from '../../shared/icons';
+import { catalogPhoto } from './photo';
 
 interface Track { title: string; artist: string; length: number; cover: string; alt: string }
 
@@ -33,8 +34,19 @@ export function player(root: HTMLElement): () => void {
     title!.textContent = track.title;
     artist!.textContent = track.artist;
     total!.textContent = clock(track.length);
-    (cover as HTMLImageElement).src = track.cover;
-    (cover as HTMLImageElement).alt = track.alt;
+    const entry = catalogPhoto(track.cover);
+    const img = cover as HTMLImageElement;
+    if (entry) {
+      const picture = img.closest('picture');
+      picture?.querySelector<HTMLSourceElement>('source[type="image/avif"]')?.setAttribute('srcset', `${entry.avif1} 1x, ${entry.avif2} 2x`);
+      picture?.querySelector<HTMLSourceElement>('source[type="image/webp"]')?.setAttribute('srcset', `${entry.webp1} 1x, ${entry.webp2} 2x`);
+      img.src = entry.jpg1;
+      img.srcset = `${entry.jpg1} 1x, ${entry.jpg2} 2x`;
+    } else {
+      img.src = track.cover;
+      img.removeAttribute('srcset');
+    }
+    img.alt = track.alt;
     slider.setAttribute('max', String(track.length));
     like!.selected = liked[current]!;
     seek(0);

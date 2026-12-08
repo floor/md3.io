@@ -1,8 +1,8 @@
 // The carousel card's places: Lorem Picsum photos, from vlist.io's carousel demo
 // (src/data/carousel.js), at twice the card's 200 × 148 slide.
-// Lorem Picsum (https://picsum.photos, read 2026-10-02) says "Images from Unsplash" and states no licence of its own.
-// Unsplash publishes its licence at https://unsplash.com/license (read 2026-10-02): "Unsplash grants you an irrevocable, nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform, and use images from Unsplash for free, including for commercial purposes, without permission from or attributing the photographer or Unsplash."
-// Neither page says which terms cover a given photo. The images are loaded from that service at view time, not stored in this repository.
+// Lorem Picsum (https://picsum.photos, read 2026-12-08) says "Images from Unsplash" and states no licence of its own.
+// Unsplash publishes its licence at https://unsplash.com/license (read 2026-12-08): free to download, copy, modify, distribute, perform, and use for commercial and non-commercial purposes without permission or attribution.
+// Rendered previews serve local copies built from assets/photos/; copyable code snippets keep the picsum.photos URLs.
 export const carouselPlaces = [
   { id: 29, title: 'Himalayan Peaks', location: 'Nepal' },
   { id: 49, title: 'Santorini Village', location: 'Greece' },
