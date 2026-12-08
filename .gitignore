@@ -7,3 +7,4 @@ data/specs/issues.json
 .material-local
 worktrees/
 .specs-tokens
+.specs-live/
