@@ -13,6 +13,7 @@ import createFab from 'material/components/fab';
 import 'material/elements/css/fab';
 import 'material/elements/css/split-button';
 import { menuDefaults } from './defaults';
+import { localCatalogPicture } from './photo';
 import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
 import { registerStyles } from 'material/elements';
@@ -74,7 +75,7 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
     if (kind === 'photo') {
       const card = document.createElement('div');
       card.className = 'catalog-menu__photo';
-      card.innerHTML = '<img src="https://picsum.photos/id/1036/720/480" width="360" height="240" alt="Tents beside a stone wall in a snowy valley"><div class="catalog-menu__bar"><span><strong>Base camp</strong><span>12 Nov 2026</span></span></div>';
+      card.innerHTML = `${localCatalogPicture('https://picsum.photos/id/1036/720/480', { width: 360, height: 240, alt: 'Tents beside a stone wall in a snowy valley' })}<div class="catalog-menu__bar"><span><strong>Base camp</strong><span>12 Nov 2026</span></span></div>`;
       card.querySelector('.catalog-menu__bar')!.append(trigger.element);
       host.append(card);
     } else host.append(trigger.element);

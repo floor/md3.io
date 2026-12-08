@@ -80,6 +80,21 @@ import { menuSelectedId } from '../shared/content/menu';
 import { artElement, landscape } from '../shared/content/types';
 import { tooltipTarget } from '../shared/content/tooltip';
 import { symbols } from '../shared/icons';
+import previewPhotos from './photo-preview-map';
+
+const PICSUM_INLINE = /https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)/g;
+const localPreviewPhotos = <T>(value: T): T => {
+  if (typeof value === 'string') {
+    return (value.includes('picsum.photos/id/')
+      ? value.replace(PICSUM_INLINE, (m, id: string, w: string, h: string) => previewPhotos[`${id}/${w}/${h}`] ?? m)
+      : value) as T;
+  }
+  if (Array.isArray(value)) return value.map(localPreviewPhotos) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localPreviewPhotos(v)])) as T;
+  }
+  return value;
+};
 
 // Sheet content is markup. Defining the elements here lets the material components in
 // that markup upgrade on the stage, the same tags the code tabs write.
@@ -327,7 +342,7 @@ function create(state: ComponentState) {
       return control;
     }
     case 'list': {
-      const control = createList(components.list.config(state));
+      const control = createList(localPreviewPhotos(components.list.config(state)));
       control.on('select', () => queueMicrotask(() => {
         const selected = control.getSelectedItemIds();
         sync(Object.fromEntries(['first', 'second', 'third', 'fourth', 'fifth'].map((key, index) => [key, selected.includes(String(index + 1))])));
@@ -341,7 +356,7 @@ function create(state: ComponentState) {
       return { element: control.element, destroy: () => { control.element.removeEventListener('click', onAction); control.destroy(); } };
     }
     case 'carousel': {
-      const control = createCarousel(components.carousel.config(state));
+      const control = createCarousel(localPreviewPhotos(components.carousel.config(state)));
       const count = control.slides.getCount();
       control.on('change', event => { sync({ initialSlide: String(event.value) }); message(`Slide ${event.value + 1} of ${count}`); });
       // The default keeps the remote under it, as on main; a named collection stands
@@ -440,14 +455,14 @@ function create(state: ComponentState) {
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
     case 'bottom-sheet': {
-      const control = createBottomSheet(components['bottom-sheet'].config(state));
+      const control = createBottomSheet(localPreviewPhotos(components['bottom-sheet'].config(state)));
       const trigger = createButton({ text: 'Open bottom sheet', variant: 'tonal' });
       trigger.on('click', () => control.expand());
       control.on('stateChange', event => { sync({ initialState: event.state }); message(`Bottom sheet ${event.state}`); });
       return { element: trigger.element, destroy: () => { control.destroy(); trigger.destroy(); } };
     }
     case 'side-sheet': {
-      const control = createSideSheet(components['side-sheet'].config(state));
+      const control = createSideSheet(localPreviewPhotos(components['side-sheet'].config(state)));
       const trigger = createButton({ text: 'Open side sheet', variant: 'tonal' });
       trigger.on('click', () => control.open());
       control.on('open', () => { sync({ open: true }); message('Side sheet opened'); });

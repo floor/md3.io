@@ -1,0 +1,84 @@
+import { describe, expect, test } from 'bun:test';
+import { handleRequest } from '../server';
+import { IMMUTABLE_CACHE } from '../src/server/assets';
+import { loadPhotoManifest, rewriteLocalPhotos } from '../src/server/photos';
+
+describe('local AVIF/WebP/JPEG photos', () => {
+  test('rewrites preview <img> into <picture> with 1x/2x AVIF/WebP/JPEG, LCP priority, and lazy loading while leaving <pre> code untouched', () => {
+    const manifest = loadPhotoManifest();
+    expect(manifest).not.toBeNull();
+
+    const sample = [
+      '<m-card><img slot="media" src="https://picsum.photos/id/29/600/338" width="600" height="338" alt="Peaks"></m-card>',
+      '<img src="https://picsum.photos/id/1036/720/360" alt="Valley">',
+      '<pre class="playground__source"><code>&lt;img src=&quot;https://picsum.photos/id/29/600/338&quot;&gt;</code></pre>',
+    ].join('\n');
+
+    const rewritten = rewriteLocalPhotos(sample, manifest);
+
+    // First photo: <picture slot="media">, AVIF + WebP + JPEG 1x/2x, fetchpriority="high", no loading="lazy".
+    expect(rewritten).toContain('<picture slot="media">');
+    expect(rewritten).toMatch(/<source type="image\/avif" srcset="\/dist\/photos\/29-300x169\.[a-f0-9]{10}\.avif 1x, \/dist\/photos\/29-600x338\.[a-f0-9]{10}\.avif 2x">/);
+    expect(rewritten).toMatch(/<source type="image\/webp" srcset="\/dist\/photos\/29-300x169\.[a-f0-9]{10}\.webp 1x, \/dist\/photos\/29-600x338\.[a-f0-9]{10}\.webp 2x">/);
+    expect(rewritten).toMatch(/<img[^>]+width="600"[^>]+height="338"[^>]+decoding="async" fetchpriority="high">/);
+    expect(rewritten.split('</picture>')[0]).not.toContain('loading="lazy"');
+
+    // Second photo: automatic 1x width/height, loading="lazy", decoding="async", no fetchpriority="high".
+    const secondPicture = rewritten.split('</picture>')[1]!;
+    expect(secondPicture).toContain('width="360" height="180"');
+    expect(secondPicture).toContain('loading="lazy" decoding="async"');
+    expect(secondPicture).not.toContain('fetchpriority="high"');
+
+    // Copyable code inside <pre> keeps the picsum.photos URL.
+    expect(rewritten).toContain('<pre class="playground__source"><code>&lt;img src=&quot;https://picsum.photos/id/29/600/338&quot;&gt;</code></pre>');
+  });
+
+  test('rendered component pages serve local photos in previews while keeping picsum.photos in copyable code', async () => {
+    for (const path of ['/components/card/', '/components/carousel/', '/components/list/', '/components/bottom-sheet/']) {
+      const res = await handleRequest(new Request(`http://localhost${path}`));
+      expect(res.status).toBe(200);
+      const html = await res.text();
+      const withoutCode = html.replace(/<pre\b[\s\S]*?<\/pre>|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi, '');
+
+      expect(withoutCode).not.toMatch(/<img\b[^>]*picsum\.photos/i);
+      expect(withoutCode).not.toMatch(/<m-carousel-item\b[^>]*picsum\.photos/i);
+      expect(withoutCode).not.toMatch(/<m-list-item\b[^>]*picsum\.photos/i);
+      expect(withoutCode).toContain('/dist/photos/');
+    }
+
+    // Copyable code on Card and Carousel still keeps https://picsum.photos/... so copied snippets work anywhere.
+    for (const path of ['/components/card/', '/components/carousel/']) {
+      const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
+      const codeBlocks = [...html.matchAll(/<pre\b[\s\S]*?<\/pre>/gi)].map(m => m[0]).join('\n');
+      expect(codeBlocks).toContain('https://picsum.photos/id/');
+    }
+  });
+
+  test('serves built /dist/photos/*.{avif,webp,jpg} with immutable cache and correct MIME types', async () => {
+    const manifest = loadPhotoManifest()!;
+    const entry = manifest.slots['29/600/338']!;
+    expect(entry).toBeDefined();
+
+    for (const [url, mime] of [
+      [entry.avif1, 'image/avif'],
+      [entry.webp2, 'image/webp'],
+      [entry.jpg1, 'image/jpeg'],
+    ] as const) {
+      const res = await handleRequest(new Request(`http://localhost${url}`));
+      expect(res.status).toBe(200);
+      expect(res.headers.get('Content-Type')).toBe(mime);
+      expect(res.headers.get('Cache-Control')).toBe(IMMUTABLE_CACHE);
+      expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(100);
+    }
+  });
+
+  test('credits and privacy pages reflect locally served Unsplash/Picsum photos', async () => {
+    const credits = await (await handleRequest(new Request('http://localhost/credits/'))).text();
+    expect(credits).toContain('Unsplash License');
+    expect(credits).toContain('serves its own copies');
+
+    const privacy = await (await handleRequest(new Request('http://localhost/privacy/'))).text();
+    expect(privacy).toContain('example photos all come from md3.io itself');
+    expect(privacy).not.toContain('load only the example photos from another site');
+  });
+});
