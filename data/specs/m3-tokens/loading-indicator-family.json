@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/loading-indicator/specs",
  "activeTokens": 8,
- "materialRef": "b5f454dca",
+ "materialRef": "origin/next",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -46,9 +46,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The indicator is painted into the canvas. Its resolved color needs a bitmap paint probe."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "LoadingIndicatorTokens.ActiveIndicatorColor",
@@ -88,9 +87,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The active shape morphs on the canvas. The frame probe measures its painted span, independently of the wrapper size."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -203,7 +201,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -213,9 +211,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
-     "status": "match",
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -260,9 +258,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The contained case paints the wrapper. Selecting it needs a contained-variant rule in the shared parser."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "LoadingIndicatorTokens.ContainedContainerColor",
@@ -306,9 +303,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The indicator is painted into the canvas. Its resolved color needs a bitmap paint probe."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -352,9 +348,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The uncontained indicator has a transparent wrapper. The pinned color has no painted surface in this case."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -371,10 +366,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 3,
-  "mappedRows": 3,
+  "rowsWithMaterialValue": 2,
+  "mappedRows": 2,
   "unmappedRows": 0,
-  "materialTokens": 3,
+  "materialTokens": 2,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
