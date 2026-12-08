@@ -38,7 +38,7 @@ function page(options: { width: number; shadow: Link[] | null; head: Link[]; nam
 }
 
 describe('first fit', () => {
-  test('shows a drawn figure while scripts are still loading, once its sheets and size are ready', () => {
+  test('a drawn figure waits until scripts have run, so it is measured once', () => {
     const { block, frames, dataset } = page({
       width: 390,
       shadow: [{ isConnected: true, sheet: {} }],
@@ -46,10 +46,12 @@ describe('first fit', () => {
     });
     let fitted = 0;
     firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(fitted).toBe(0);
+    expect(frames).toHaveLength(1);
+    globalThis.document.readyState = 'interactive';
+    frames[0]!(0);
     expect(fitted).toBe(1);
     expect(dataset.playgroundFitted).toBe('');
-    expect(frames).toHaveLength(0);
-    expect(globalThis.document.readyState).toBe('loading');
   });
 
   test('waits for a shadow sheet instead of showing the figure at the wrong size', () => {
@@ -62,6 +64,9 @@ describe('first fit', () => {
     expect(frames).toHaveLength(1);
     shadow[0]!.sheet = {};
     frames[0]!(0);
+    expect(fitted).toBe(0);
+    globalThis.document.readyState = 'interactive';
+    frames[1]!(0);
     expect(fitted).toBe(1);
     expect(dataset.playgroundFitted).toBe('');
   });
@@ -78,6 +83,9 @@ describe('first fit', () => {
     expect(frames).toHaveLength(1);
     block.clientWidth = 390;
     frames[0]!(0);
+    expect(fitted).toBe(0);
+    globalThis.document.readyState = 'interactive';
+    frames[1]!(0);
     expect(fitted).toBe(1);
     expect(dataset.playgroundFitted).toBe('');
   });

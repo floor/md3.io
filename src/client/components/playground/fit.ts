@@ -50,19 +50,21 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   const undrawn = components.filter(node => !node.shadowRoot);
   // A catalog figure is drawn by its script and does not size a photo already in the frame. Any other undrawn
   // component, or a figure with nothing drawn and no photo, waits for that script so it is not shown bare.
-  const photoReady = undrawn.every(node => node.localName.startsWith('md3-catalog-')) && !!block.querySelector('img');
+  const photoReady = undrawn.length > 0 && undrawn.every(node => node.localName.startsWith('md3-catalog-')) && !!block.querySelector('img');
   if (undrawn.length && !photoReady) return;
   const sheets = components.flatMap(node => node.shadowRoot ? [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')] : []);
   // A sheet that never loads must not hide the figure for ever.
   const until = performance.now() + 6000;
   const look = () => {
     if (block.dataset.playgroundFitted !== undefined || !block.isConnected) return;
-    // The page sheet and these shadow sheets give the frame its size. The module graph does not, so this
-    // does not wait for readyState to leave "loading": that wait held a hero photo until every script had run.
+    // The page sheet and these shadow sheets give the frame its size. A photo already in the frame does not
+    // wait for the module graph. Every other figure does: measuring it before its script, then again after, is a
+    // second layout of a heavy picker.
     const pageSheets = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')];
     const pending = block.clientWidth === 0
       || sheets.some(link => link.isConnected && !link.sheet)
-      || pageSheets.some(link => link.isConnected && !link.sheet);
+      || pageSheets.some(link => link.isConnected && !link.sheet)
+      || (!photoReady && document.readyState === 'loading');
     if (performance.now() < until && pending) { requestAnimationFrame(look); return; }
     fit(block);
     block.dataset.playgroundFitted = '';
