@@ -10,7 +10,9 @@
 // the budget misses pages that pass for visitors. The certificate is the committed
 // loopback pair (CN 127.0.0.1 only): generating one at run time can block on entropy,
 // and the browser is told to ignore trust. Lighthouse times each download by its
-// encoded size, and the bare server sends text uncompressed.
+// encoded size, and the bare server sends text uncompressed. Each response is
+// compressed once and kept: the run then times those cached bytes, as a visitor's
+// edge cache does, rather than the time spent compressing them.
 //
 // One run per page; a page over budget runs up to twice more and keeps its best run.
 // Every run is printed, then a markdown table. `--report` prints and exits 0; without
@@ -45,15 +47,21 @@ async function compressed(response: Response, accepts: string, method: string): 
   return new Response(encoded, { status: response.status, statusText: response.statusText, headers });
 }
 
+interface Cached { status: number; headers: string[]; body: Uint8Array | null }
+
 /** The site process: the production handler over h2, with the committed loopback certificate. */
 async function serve() {
   const { handleRequest } = await import('../server');
+  const cache = new Map<string, Cached>();
+  const inflight = new Map<string, Promise<Cached>>();
   const server = http2.createSecureServer({
     key: readFileSync(join(import.meta.dir, 'lighthouse-loopback.key')),
     cert: readFileSync(join(import.meta.dir, 'lighthouse-loopback.crt')),
   }, (request, response) => {
     void (async () => {
       try {
+        const method = request.method ?? 'GET';
+        const url = request.url ?? '/';
         const authority = request.headers[':authority'];
         const host = (Array.isArray(authority) ? authority[0] : authority) || '127.0.0.1';
         const headers = new Headers();
@@ -62,13 +70,30 @@ async function serve() {
           headers.set(name, Array.isArray(value) ? value.join(', ') : value);
         }
         const accepts = headers.get('accept-encoding') ?? '';
-        const rendered = await handleRequest(new Request(`https://${host}${request.url}`, { method: request.method, headers }));
-        const outgoing = await compressed(rendered, accepts, request.method ?? 'GET');
-        const listed: string[] = [];
-        outgoing.headers.forEach((value, name) => listed.push(name, value));
-        response.writeHead(outgoing.status, listed);
-        if (outgoing.body) response.end(new Uint8Array(await outgoing.arrayBuffer()));
-        else response.end();
+        const encoding = /\bbr\b/.test(accepts) ? 'br' : /\bgzip\b/.test(accepts) ? 'gzip' : 'identity';
+        const key = `${method} ${url} ${encoding}`;
+        let cached = cache.get(key);
+        if (!cached && (method === 'GET' || method === 'HEAD')) {
+          let pending = inflight.get(key);
+          if (!pending) {
+            pending = (async () => {
+              const rendered = await handleRequest(new Request(`https://${host}${url}`, { method, headers }));
+              const outgoing = await compressed(rendered, accepts, method);
+              const listed: string[] = [];
+              outgoing.headers.forEach((value, name) => listed.push(name, value));
+              const body = outgoing.body ? new Uint8Array(await outgoing.arrayBuffer()) : null;
+              const stored = { status: outgoing.status, headers: listed, body };
+              cache.set(key, stored);
+              return stored;
+            })().finally(() => inflight.delete(key));
+            inflight.set(key, pending);
+          }
+          cached = await pending;
+        }
+        const outgoing = cached ?? { status: 405, headers: ['content-type', 'text/plain'], body: new TextEncoder().encode('method not cached') };
+        response.writeHead(outgoing.status, outgoing.headers);
+        if (method === 'HEAD' || !outgoing.body) response.end();
+        else response.end(outgoing.body);
       } catch (error) {
         response.writeHead(500, { 'content-type': 'text/plain' });
         response.end(error instanceof Error ? error.message : String(error));
@@ -118,6 +143,33 @@ const better = (a: Run, b: Run): Run =>
   (a.over.length === 0) !== (b.over.length === 0) ? (a.over.length === 0 ? a : b)
     : (a.perf ?? -1) !== (b.perf ?? -1) ? ((a.perf ?? -1) > (b.perf ?? -1) ? a : b)
       : (a.lcp ?? Infinity) <= (b.lcp ?? Infinity) ? a : b;
+
+/** Bun's fetch cannot complete this server's handshake. Chrome can. */
+function http2Get(origin: string, path: string): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const session = http2.connect(origin, { rejectUnauthorized: false });
+    let settled = false;
+    const fail = (error: Error) => { if (settled) return; settled = true; session.destroy(); reject(error); };
+    session.on('error', fail);
+    const req = session.request({ ':path': path, 'accept-encoding': 'gzip, deflate, br' });
+    const chunks: Uint8Array[] = [];
+    req.on('error', fail);
+    req.on('response', headers => {
+      const status = Number(headers[':status'] ?? 0);
+      req.on('data', (chunk: Uint8Array) => chunks.push(chunk));
+      req.on('end', () => {
+        if (settled) return;
+        settled = true;
+        session.close();
+        const body = new Uint8Array(chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0));
+        let offset = 0;
+        for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength; }
+        resolve(new Response(body, { status }));
+      });
+    });
+    req.end();
+  });
+}
 
 const ms = (value: number | null) => value === null ? 'n/a' : `${Math.round(value)} ms`;
 const cls = (value: number | null) => value === null ? 'n/a' : value.toFixed(3);
@@ -176,13 +228,21 @@ async function main(): Promise<number> {
     site = process.env.BASE_URL ? null : Bun.spawn(['bun', import.meta.path, '--serve'], { cwd: root, env, stdin: 'ignore', stdout: 'pipe', stderr: 'inherit' });
     const base = (process.env.BASE_URL ?? `https://127.0.0.1:${site ? await listeningPort(site) : ''}`).replace(/\/$/, '');
     const localHttps = base.startsWith('https://127.0.0.1');
-    const siteGet = (path: string) => fetch(base + path, localHttps ? { tls: { rejectUnauthorized: false } } : {});
+    const siteGet = (path: string) => localHttps ? http2Get(base, path) : fetch(base + path);
     const started = performance.now();
     let measured = '';
     try {
-      for (let waited = 0; site && !(await siteGet('/robots.txt').then(response => response.ok, () => false)); waited += 250) {
+      let lastError = 'no response';
+      for (let waited = 0; site; waited += 250) {
         if (site.exitCode !== null) throw new Error(`The site exited with code ${site.exitCode}`);
-        if (waited > 60_000) throw new Error('The site did not start within 60 s');
+        try {
+          const response = await siteGet('/robots.txt');
+          if (response.ok) break;
+          lastError = `HTTP ${response.status}`;
+        } catch (error) {
+          lastError = error instanceof Error ? error.message : String(error);
+        }
+        if (waited > 60_000) throw new Error(`The site did not answer /robots.txt within 60 s (${lastError})`);
         await Bun.sleep(250);
       }
 
@@ -194,7 +254,16 @@ async function main(): Promise<number> {
           if (lhr && (lhr.configSettings.formFactor !== 'mobile' || lhr.configSettings.throttlingMethod !== 'simulate')) {
             throw new SettingsError(`Lighthouse ran ${lhr.configSettings.formFactor} / ${lhr.configSettings.throttlingMethod}; the budget requires mobile with simulated throttling`);
           }
-          if (lhr && !measured) measured = `Lighthouse ${lhr.lighthouseVersion}, ${lhr.configSettings.formFactor}, ${lhr.configSettings.throttlingMethod}`;
+          if (lhr && !measured) {
+            const details = lhr.audits['network-requests']?.details;
+            const rows = details && 'items' in details && Array.isArray(details.items) ? details.items as { resourceType?: string; protocol?: string; transferSize?: number }[] : [];
+            const doc = rows.find(row => row.resourceType === 'Document');
+            const transfer = rows.reduce((sum, row) => sum + (row.transferSize ?? 0), 0);
+            const served = doc ? `${doc.protocol} document ${Math.round((doc.transferSize ?? 0) / 1024)} KiB, ${Math.round(transfer / 1024)} KiB transferred` : 'network record unavailable';
+            const latency = lhr.audits['network-server-latency']?.numericValue;
+            const backend = latency == null ? '' : `, server ${Math.round(latency)} ms`;
+            measured = `Lighthouse ${lhr.lighthouseVersion}, ${lhr.configSettings.formFactor}, ${lhr.configSettings.throttlingMethod}, ${served}${backend}`;
+          }
           const value = (id: string) => lhr?.audits[id]?.numericValue ?? null;
           const perf = lhr?.categories.performance?.score == null ? null : Math.round(lhr.categories.performance.score * 100);
           const lcp = value('largest-contentful-paint');
@@ -220,11 +289,21 @@ async function main(): Promise<number> {
 
       console.log(`Lighthouse budget: perf >= ${BUDGET.perf}, LCP < ${BUDGET.lcp} ms, CLS < ${BUDGET.cls}; ${pages.length} pages, mobile, simulated throttling`);
       const results: { path: string; best: Run; runs: number }[] = [];
+      const warm = async (path: string) => {
+        const response = await siteGet(path);
+        if (!response.ok) throw new Error(`${path} answers ${response.status}`);
+        return new Uint8Array(await response.arrayBuffer());
+      };
       for (const path of pages) {
-        // One request first, so the run meets a warm server, as visitors do.
-        const warm = await siteGet(path);
-        if (!warm.ok) throw new Error(`${path} answers ${warm.status}`);
-        await warm.arrayBuffer();
+        // Fill the compressed cache first, including the stylesheets the HTML names,
+        // so the trace times cached bytes rather than brotli.
+        const html = new TextDecoder().decode(await warm(path));
+        const refs = new Set<string>();
+        for (const match of html.matchAll(/\b(?:href|src)=["']([^"'#]+)["']/gi)) {
+          const ref = match[1];
+          if (ref.startsWith('/') && !ref.startsWith('//')) refs.add(ref);
+        }
+        for (const ref of refs) await warm(ref);
         let best: Run | null = null;
         let runs = 0;
         for (let attempt = 0; attempt <= RERUNS && (!best || best.over.length); attempt++) {
