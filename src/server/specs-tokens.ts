@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
-import { validateHead, type LiveHead } from './specs-live';
+import { idOf, validateHead, type LiveHead } from './specs-live';
 
 export interface Implementation { value: unknown; status: string; method?: string }
 export interface Token {
@@ -93,13 +93,6 @@ const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.j
   Number(readExport(resolve(dir, a)).activeTokens === undefined) - Number(readExport(resolve(dir, b)).activeTokens === undefined) || a.localeCompare(b));
 
 /** Every token whose tables publish it on this component's page; null when the flag is off or none are there. */
-// M3's component slugs (the export's) where md3.io's id differs; the rest drop a final "s" or match as they are.
-const M3_TO_ID: Record<string, string> = {
-  'date-pickers': 'datepicker', 'time-pickers': 'timepicker', 'floating-action-button': 'fab', 'progress-indicators': 'progress',
-  'radio-button': 'radios', chips: 'chips', tabs: 'tabs', 'scroll-fields': 'scroll-fields',
-};
-const idOf = (slug: string) => M3_TO_ID[slug] ?? slug.replace(/s$/, '');
-
 /** A measurement of material's with no M3 token (a behaviour, a touch target): shown on its own, never dropped. */
 export interface Unmapped { row: string; property: string; materialValue: unknown; reason?: string }
 

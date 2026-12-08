@@ -119,11 +119,12 @@ export function validateHead(raw: unknown): LiveHead {
   };
 }
 
+// M3's component slugs (the export's) where md3.io's id differs; the rest drop a final "s" or match as they are.
 const M3_TO_ID: Record<string, string> = {
   'date-pickers': 'datepicker', 'time-pickers': 'timepicker', 'floating-action-button': 'fab', 'progress-indicators': 'progress',
   'radio-button': 'radios', chips: 'chips', tabs: 'tabs', 'scroll-fields': 'scroll-fields',
 };
-const idOf = (slug: string) => M3_TO_ID[slug] ?? slug.replace(/s$/, '');
+export const idOf = (slug: string) => M3_TO_ID[slug] ?? slug.replace(/s$/, '');
 
 const parseJsonBuffer = (bytes: Buffer, label: string): unknown => {
   try {
