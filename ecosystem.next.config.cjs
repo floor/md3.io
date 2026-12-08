@@ -26,7 +26,7 @@ module.exports = {
     {
       name: "md3.io-next-update",
       script: "/bin/bash",
-      args: ["-c", "while :; do /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh; sleep 600; done"],
+      args: ["-c", "while :; do /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh; sleep 120; done"],
       interpreter: "none",
       cwd: __dirname,
       autorestart: true,
