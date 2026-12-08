@@ -42,6 +42,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-preset-solid": "^1.9",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.5.0",
     "material-addons": "3.2.0",
     "playwright": "^1.63.0",
     "react": "^19",
