@@ -14,7 +14,7 @@ import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
-import { isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
+import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { idOf } from './src/server/specs-live';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
@@ -312,7 +312,7 @@ function componentDocument(slug: string) {
 }
 /** A component's presentation: its document's opening paragraph. */
 const componentIntro = (slug: string): string => componentDocument(slug)?.develop.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
-const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(specsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
+const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(componentSpecsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
 const resolveComponentSlug = (slug: string): string | null => {
   const singular = slug.replace(/s$/, '');
   const candidates = [slug, idOf(slug), idOf(`${slug}s`), idOf(singular), slug.replace(/es$/, ''), singular];
