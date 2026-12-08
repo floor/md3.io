@@ -21,7 +21,7 @@ import { renderNavigationTabs } from './src/client/components/navigation-tabs/re
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
 import { FIRST_FIT } from './src/client/components/playground/render';
-import { hasPropertyOverview, playgroundHero, propertyOverview } from './src/server/component-properties';
+import { hasPropertyOverview, playgroundCodePayload, playgroundHero, propertyOverview } from './src/server/component-properties';
 import { homeCode } from './src/server/home-code';
 import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
@@ -535,6 +535,16 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   if (tabMarkdown && isComponent(tabMarkdown[1]!) && !isAddon(tabMarkdown[1]!)) {
     const body = componentTabMarkdown(tabMarkdown[1]!, tabMarkdown[2] as 'develop' | 'accessibility');
     if (body) return text(request.method === 'HEAD' ? null : body, 'text/markdown');
+  }
+  // GET /api/playground-code/<slug>/<codeId>.<hash>.json — lazy-loaded highlighted code for Overview figures.
+  const playgroundCodeMatch = /^\/api\/playground-code\/([a-z-]+)\/([a-z0-9-]+)\.([a-f0-9]{10})\.json$/.exec(path);
+  if (playgroundCodeMatch) {
+    const entry = playgroundCodePayload(playgroundCodeMatch[1]!, playgroundCodeMatch[2]!, playgroundCodeMatch[3]!);
+    if (!entry) return new Response('Not found', { status: 404, headers: { ...commonHeaders, 'X-Robots-Tag': 'noindex' } });
+    const cache = process.env.MD3_LIVE_RELOAD_PORT ? 'no-cache' : IMMUTABLE_CACHE;
+    return new Response(request.method === 'HEAD' ? null : entry.json, {
+      headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache, 'X-Robots-Tag': 'noindex' },
+    });
   }
   // GET /api/search?q=…&limit=… — the site search dialog's results.
   if (path === '/api/search' || path === '/api/search/') {
