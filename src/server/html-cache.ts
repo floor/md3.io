@@ -1,8 +1,13 @@
 // In-memory HTML response cache for production (and preview) processes.
 // Empty at process start, so each deploy starts fresh; bypassed on the dev server (MD3_LIVE_RELOAD_PORT).
+import { FRAMEWORKS } from '../shared/frameworks';
+import { themeNames } from '../shared/theme-choice';
 
 export const HTML_CACHE_MAX_BYTES = 64 * 1024 * 1024;
-const ALLOWED_QUERY_PARAMS = new Set(['theme', 'framework']);
+const ALLOWED_QUERY_VALUES: Record<string, ReadonlySet<string>> = {
+  theme: new Set<string>(themeNames),
+  framework: new Set<string>(FRAMEWORKS.map(framework => framework.id)),
+};
 
 export interface HtmlCacheEntry {
   status: number;
@@ -15,15 +20,16 @@ export function htmlCacheKey(request: Request): string | null {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null;
   const url = new URL(request.url);
   if (url.pathname.startsWith('/api/')) return null;
-  for (const name of url.searchParams.keys()) {
-    if (!ALLOWED_QUERY_PARAMS.has(name)) return null;
+  for (const [name, value] of url.searchParams.entries()) {
+    const allowed = ALLOWED_QUERY_VALUES[name];
+    if (!allowed || !allowed.has(value)) return null;
   }
   return `${url.pathname}${url.search}`;
 }
 
-/** True when a response is a cacheable 200/404 HTML document without no-cache/no-store. */
+/** True when a response is a cacheable 200 HTML document without no-cache/no-store. */
 export function isCacheableHtmlResponse(response: Response): boolean {
-  if (response.status !== 200 && response.status !== 404) return false;
+  if (response.status !== 200) return false;
   const contentType = response.headers.get('Content-Type') ?? '';
   if (!/^text\/html(?:\s*;|$)/i.test(contentType)) return false;
   const cacheControl = response.headers.get('Cache-Control') ?? '';
@@ -46,7 +52,12 @@ export class HtmlCache {
   }
 
   get(key: string): HtmlCacheEntry | undefined {
-    return this.store.get(key);
+    const entry = this.store.get(key);
+    if (!entry) return undefined;
+    // Refresh recency so eviction drops the least recently used entry.
+    this.store.delete(key);
+    this.store.set(key, entry);
+    return entry;
   }
 
   set(key: string, entry: HtmlCacheEntry): void {
