@@ -28,20 +28,21 @@ function page(options: { width: number; shadow: Link[] | null; head: Link[]; nam
     querySelectorAll: () => [element],
     querySelector: (selector: string) => selector === 'img' && options.photo ? {} : null,
   };
+  const doc = {
+    readyState: 'loading',
+    querySelectorAll: (selector: string) => selector === 'head link[rel="stylesheet"]' ? options.head : [],
+    addEventListener: (_type: string, listener: () => void) => { ready.push(listener); },
+  };
   Object.assign(globalThis, {
-    document: {
-      readyState: 'loading' as Document['readyState'],
-      querySelectorAll: (selector: string) => selector === 'head link[rel="stylesheet"]' ? options.head : [],
-      addEventListener: (_type: string, listener: () => void) => { ready.push(listener); },
-    },
+    document: doc,
     requestAnimationFrame: (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; },
   });
-  return { block, frames, dataset, ready };
+  return { block, frames, dataset, ready, doc };
 }
 
 describe('first fit', () => {
   test('a drawn figure waits until scripts have run, so it is measured once', () => {
-    const { block, frames, dataset, ready } = page({
+    const { block, frames, dataset, ready, doc } = page({
       width: 390,
       shadow: [{ isConnected: true, sheet: {} }],
       head: [{ isConnected: true, sheet: {} }],
@@ -51,7 +52,7 @@ describe('first fit', () => {
     expect(fitted).toBe(0);
     expect(frames).toHaveLength(0);
     expect(ready).toHaveLength(1);
-    globalThis.document.readyState = 'interactive';
+    doc.readyState = 'interactive';
     ready[0]!();
     expect(fitted).toBe(1);
     expect(dataset.playgroundFitted).toBe('');
@@ -59,13 +60,13 @@ describe('first fit', () => {
 
   test('waits for a shadow sheet instead of showing the figure at the wrong size', () => {
     const shadow = [{ isConnected: true, sheet: null as object | null }];
-    const { block, frames, dataset, ready } = page({ width: 390, shadow, head: [{ isConnected: true, sheet: {} }] });
+    const { block, frames, dataset, ready, doc } = page({ width: 390, shadow, head: [{ isConnected: true, sheet: {} }] });
     let fitted = 0;
     firstFit(block as unknown as HTMLElement, () => { fitted++; });
     expect(fitted).toBe(0);
     expect(dataset.playgroundFitted).toBeUndefined();
     expect(frames).toHaveLength(0);
-    globalThis.document.readyState = 'interactive';
+    doc.readyState = 'interactive';
     ready[0]!();
     expect(fitted).toBe(0);
     expect(frames).toHaveLength(1);
@@ -76,7 +77,7 @@ describe('first fit', () => {
   });
 
   test('leaves a figure with no size for a later frame, so a hidden one is not zoomed to nothing', () => {
-    const { block, frames, dataset, ready } = page({
+    const { block, frames, dataset, ready, doc } = page({
       width: 0,
       shadow: [{ isConnected: true, sheet: {} }],
       head: [{ isConnected: true, sheet: {} }],
@@ -85,7 +86,7 @@ describe('first fit', () => {
     firstFit(block as unknown as HTMLElement, () => { fitted++; });
     expect(fitted).toBe(0);
     expect(frames).toHaveLength(0);
-    globalThis.document.readyState = 'interactive';
+    doc.readyState = 'interactive';
     ready[0]!();
     expect(fitted).toBe(0);
     expect(frames).toHaveLength(1);
