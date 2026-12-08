@@ -2,7 +2,7 @@
 // Overview built on it (src/server/component-properties.ts).
 import { describe, expect, test } from 'bun:test';
 import { renderPlaygrounds } from '../src/client/components/playground/render';
-import { propertyOverview } from '../src/server/component-properties';
+import { playgroundCodePayload, propertyOverview } from '../src/server/component-properties';
 
 const links = { playground: '', develop: '', codeIcon: '', playIcon: '' };
 const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground"/.test(part));
@@ -53,17 +53,24 @@ describe("the dialog's Overview", () => {
     expect(html.match(/class="playground-group playground-group--row"/g)).toHaveLength(3);
   });
 
-  test('gives every block its code in the six frameworks, vanilla first and shown', () => {
+  test('gives every block a versioned code payload in the six frameworks, vanilla first', () => {
     for (const block of blocks) {
-      const frameworks = [...block.matchAll(/<pre class="playground__source" data-framework="([a-z]+)"( hidden)?>/g)].map(([, framework, hidden]) => `${framework}${hidden ? '' : '*'}`);
-      expect(frameworks).toEqual(['vanilla*', 'html', 'react', 'vue', 'svelte', 'solid']);
+      expect(block).not.toContain('<pre class="playground__source"');
+      const match = block.match(/data-code-url="\/api\/playground-code\/dialog\/([a-z0-9-]+)\.([a-f0-9]{10})\.json"/);
+      expect(match).not.toBeNull();
+      const payload = playgroundCodePayload('dialog', match![1]!, match![2]!);
+      expect(payload).not.toBeNull();
+      expect(payload!.codes.map(code => code.framework)).toEqual(['vanilla', 'html', 'react', 'vue', 'svelte', 'solid']);
     }
   });
 
   test("writes out the size it shows in each framework's code", () => {
     const small = blocks[0]!;
-    expect(small).toContain('size</span>: <span class="hljs-string">&#x27;small&#x27;');
-    expect(small).toContain('size</span>=<span class="hljs-string">&quot;small&quot;');
+    const match = small.match(/data-code-url="\/api\/playground-code\/dialog\/([a-z0-9-]+)\.([a-f0-9]{10})\.json"/)!;
+    const payload = playgroundCodePayload('dialog', match[1]!, match[2]!)!;
+    const combined = payload.codes.map(code => code.html).join('\n');
+    expect(combined).toContain('size</span>: <span class="hljs-string">&#x27;small&#x27;');
+    expect(combined).toContain('size</span>=<span class="hljs-string">&quot;small&quot;');
   });
 });
 

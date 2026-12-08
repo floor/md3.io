@@ -28,10 +28,10 @@ test('one missing framework snippet fails the figure check', async () => {
   const html = await overview('button');
   let removed = false;
   const incomplete = new HTMLRewriter()
-    .on('.playground__source[data-framework="react"]', {
+    .on('.playground__code[data-code-url]', {
       element(element) {
         if (removed) return;
-        element.remove();
+        element.removeAttribute('data-code-url');
         removed = true;
       },
     })
