@@ -46,13 +46,25 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
  */
 export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknown): void {
   const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(node.localName));
-  if (block.dataset.playgroundRenderer || !components.length || components.some(node => !node.shadowRoot)) return;
-  const sheets = components.flatMap(node => [...node.shadowRoot!.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]);
+  if (block.dataset.playgroundRenderer || !components.length) return;
+  const undrawn = components.filter(node => !node.shadowRoot);
+  // A catalog figure is drawn by its script and does not size a photo already in the frame. Any other undrawn
+  // component, or a figure with nothing drawn and no photo, waits for that script so it is not shown bare.
+  // A photo already in the frame, with nothing undrawn except a catalog placeholder, does not need the module graph.
+  const photoReady = !!block.querySelector('img') && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
+  if (undrawn.length && !photoReady) return;
+  const sheets = components.flatMap(node => node.shadowRoot ? [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')] : []);
   // A sheet that never loads must not hide the figure for ever.
   const until = performance.now() + 6000;
   const look = () => {
     if (block.dataset.playgroundFitted !== undefined || !block.isConnected) return;
-    if (performance.now() < until && (document.readyState === 'loading' || !sheets.every(link => link.sheet || !link.isConnected))) { requestAnimationFrame(look); return; }
+    // A picker has no photo. Waiting on a frame would measure it on every frame until its script finished.
+    if (!photoReady && document.readyState === 'loading') { document.addEventListener('readystatechange', look, { once: true }); return; }
+    const pageSheets = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')];
+    const pending = block.clientWidth === 0
+      || sheets.some(link => link.isConnected && !link.sheet)
+      || pageSheets.some(link => link.isConnected && !link.sheet);
+    if (performance.now() < until && pending) { requestAnimationFrame(look); return; }
     fit(block);
     block.dataset.playgroundFitted = '';
   };

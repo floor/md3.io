@@ -39,7 +39,8 @@ import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/sha
 import { comingStyles, stylePages } from './src/server/styles';
 import { builtInThemes } from './src/server/themes';
 import { THEME_ROLES } from 'material/core/theme';
-import { minifyCss, type StylesheetBundle } from './src/server/css';
+import { minifyCss, stylesheetBundles, type StylesheetBundle } from './src/server/css';
+import { preloadLinkHeader } from './src/server/early-hints';
 import { AA_TEXT, contrastRatio } from './src/shared/color';
 import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, contrastThemeTokens, typescale, unloadedFonts, roleUsage, fontWeights, shapeUsage, themeBase } from './src/server/tokens';
 import { CORNER_MAX } from './src/shared/theme-state';
@@ -181,9 +182,14 @@ const withLiveReload = (body: string) => liveReloadScript ? body.replace('</head
 // Error pages (400+) are never cached: a cache in front of the origin must not
 // keep serving "not found" for a page a deploy has since added. Redirects and
 // 200 pages keep the short cache.
-const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(body)))), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE } });
+const hinted = (body: string, status: number, headers: Record<string, string>) => {
+  const link = preloadLinkHeader(body);
+  if (link) headers.Link = link;
+  return new Response(body, { status, headers });
+};
+const html = (body: string, status = 200) => hinted(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(body)))), status, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE });
 // Previews are pages inside pages: never a search result of their own.
-const internalHtml = (body: string) => new Response(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(body))), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
+const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(body))), 200, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE });
 const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
 })));
@@ -236,6 +242,7 @@ function page(path: string, title: string, description: string, template: string
     path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar: preview ? appBar.replace(searchButton, previewLabel + searchButton) : appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
+    roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
     content: template === 'document' || template === 'component-tab' || !pager ? content
       : template === 'catalog' || template === 'docs' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
       : `${content}<div class="page-wrap pager-wrap${isComponentDetail ? ' pager-wrap--component' : ''}">${pager}</div>`,
