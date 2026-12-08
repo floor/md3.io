@@ -48,8 +48,8 @@ export function assertPropertySamples(html: string, page: string): number {
     if (!fig.samples.length && fig.codeUrl) {
       const match = /^\/api\/playground-code\/([a-z-]+)\/([a-z0-9-]+)\.([a-f0-9]{10})\.json$/.exec(fig.codeUrl);
       assert.ok(match, `${page} ${fig.codeId ?? ''}: invalid data-code-url ${fig.codeUrl}`);
-      const payload = playgroundCodePayload(match[1]!, match[2]!, match[3]!);
-      assert.ok(payload, `${page} ${fig.codeId ?? ''}: missing payload for ${fig.codeUrl}`);
+      const payload = playgroundCodePayload(match[1]!, match[2]!);
+      assert.ok(payload && payload.hash === match[3]!, `${page} ${fig.codeId ?? ''}: missing payload for ${fig.codeUrl}`);
       for (const item of payload.codes) {
         fig.samples.push({ framework: item.framework, options: item.options ?? null, text: stripHtml(item.html) });
       }

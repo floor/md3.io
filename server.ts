@@ -537,11 +537,14 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     if (body) return text(request.method === 'HEAD' ? null : body, 'text/markdown');
   }
   // GET /api/playground-code/<slug>/<codeId>.<hash>.json — lazy-loaded highlighted code for Overview figures.
+  // A known slug + codeId with a stale hash (edge-cached HTML during a deploy window) serves the current
+  // payload with no-cache instead of 404; only matching hashes are immutable.
   const playgroundCodeMatch = /^\/api\/playground-code\/([a-z-]+)\/([a-z0-9-]+)\.([a-f0-9]{10})\.json$/.exec(path);
   if (playgroundCodeMatch) {
-    const entry = playgroundCodePayload(playgroundCodeMatch[1]!, playgroundCodeMatch[2]!, playgroundCodeMatch[3]!);
+    const [, slug, codeId, hash] = playgroundCodeMatch;
+    const entry = playgroundCodePayload(slug!, codeId!);
     if (!entry) return new Response('Not found', { status: 404, headers: { ...commonHeaders, 'X-Robots-Tag': 'noindex' } });
-    const cache = process.env.MD3_LIVE_RELOAD_PORT ? 'no-cache' : IMMUTABLE_CACHE;
+    const cache = process.env.MD3_LIVE_RELOAD_PORT || entry.hash !== hash ? 'no-cache' : IMMUTABLE_CACHE;
     return new Response(request.method === 'HEAD' ? null : entry.json, {
       headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache, 'X-Robots-Tag': 'noindex' },
     });

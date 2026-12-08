@@ -1376,15 +1376,14 @@ const registerPlaygroundCode = (slug: string, rawCodeId: string, codes: Playgrou
   return entry;
 };
 
-/** Resolve a versioned playground code payload by slug, code id, and 10-char content hash; null when unknown or stale. */
-export function playgroundCodePayload(slug: string, codeId: string, hash: string): PlaygroundCodePayload | null {
+/** Resolve a playground code payload by slug and code id; null when unknown. */
+export function playgroundCodePayload(slug: string, codeId: string): PlaygroundCodePayload | null {
   if (!PROPERTIES[slug] && !existsSync(resolve(OVERVIEW, `${slug}.json`))) return null;
   if (!playgroundCodeStore.get(slug)?.has(codeId)) {
     playgroundHero(slug);
     if (PROPERTIES[slug]) propertyOverview(slug, { playground: '', develop: `/components/${slug}/develop/`, codeIcon: '', playIcon: '' }, slug);
   }
-  const entry = playgroundCodeStore.get(slug)?.get(codeId);
-  return entry && entry.hash === hash ? entry : null;
+  return playgroundCodeStore.get(slug)?.get(codeId) ?? null;
 }
 
 /** The Overview's sections and its On this page entries, for a component with properties. */

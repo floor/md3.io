@@ -49,16 +49,31 @@ describe('lazy playground code payloads', () => {
     expect(res.headers.get('Cache-Control')).toBe('no-cache');
   });
 
-  test('returns 404 for unknown slug, unknown code id, or stale hash', async () => {
+  test('serves current payload with no-cache when a known slug + codeId has a stale hash', async () => {
     delete process.env.MD3_LIVE_RELOAD_PORT;
     const overview = await handleRequest(new Request('http://localhost/components/carousel/'));
     const validUrl = (await overview.text()).match(/data-code-url="([^"]+)"/)![1]!;
     const staleUrl = validUrl.replace(/\.[a-f0-9]{10}\.json$/, '.0000000000.json');
 
+    const current = await handleRequest(new Request(`http://localhost${validUrl}`));
+    const stale = await handleRequest(new Request(`http://localhost${staleUrl}`));
+    expect(stale.status).toBe(200);
+    expect(stale.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
+    expect(stale.headers.get('Cache-Control')).toBe('no-cache');
+    expect(stale.headers.get('X-Robots-Tag')).toBe('noindex');
+    expect(await stale.text()).toBe(await current.text());
+
+    const staleHead = await handleRequest(new Request(`http://localhost${staleUrl}`, { method: 'HEAD' }));
+    expect(staleHead.status).toBe(200);
+    expect(staleHead.headers.get('Cache-Control')).toBe('no-cache');
+    expect((await staleHead.arrayBuffer()).byteLength).toBe(0);
+  });
+
+  test('returns 404 for unknown slug or unknown code id', async () => {
+    delete process.env.MD3_LIVE_RELOAD_PORT;
     for (const path of [
       '/api/playground-code/not-a-component/property-variant-hero-code.0123456789.json',
       '/api/playground-code/carousel/no-such-figure-code.0123456789.json',
-      staleUrl,
     ]) {
       const res = await handleRequest(new Request(`http://localhost${path}`));
       expect([path, res.status]).toEqual([path, 404]);

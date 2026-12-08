@@ -58,8 +58,9 @@ describe("the dialog's Overview", () => {
       expect(block).not.toContain('<pre class="playground__source"');
       const match = block.match(/data-code-url="\/api\/playground-code\/dialog\/([a-z0-9-]+)\.([a-f0-9]{10})\.json"/);
       expect(match).not.toBeNull();
-      const payload = playgroundCodePayload('dialog', match![1]!, match![2]!);
+      const payload = playgroundCodePayload('dialog', match![1]!);
       expect(payload).not.toBeNull();
+      expect(payload!.hash).toBe(match![2]!);
       expect(payload!.codes.map(code => code.framework)).toEqual(['vanilla', 'html', 'react', 'vue', 'svelte', 'solid']);
     }
   });
@@ -67,7 +68,7 @@ describe("the dialog's Overview", () => {
   test("writes out the size it shows in each framework's code", () => {
     const small = blocks[0]!;
     const match = small.match(/data-code-url="\/api\/playground-code\/dialog\/([a-z0-9-]+)\.([a-f0-9]{10})\.json"/)!;
-    const payload = playgroundCodePayload('dialog', match[1]!, match[2]!)!;
+    const payload = playgroundCodePayload('dialog', match[1]!)!;
     const combined = payload.codes.map(code => code.html).join('\n');
     expect(combined).toContain('size</span>: <span class="hljs-string">&#x27;small&#x27;');
     expect(combined).toContain('size</span>=<span class="hljs-string">&quot;small&quot;');
