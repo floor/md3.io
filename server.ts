@@ -321,14 +321,17 @@ const resolveComponentSlug = (slug: string): string | null => {
   }
   return null;
 };
+const M3_TABS = new Set(['guidelines', 'specs', 'accessibility', 'overview', 'develop']);
 const componentRedirect = (path: string): string | null => {
   if (path === '/components/web-components/') return '/develop/web-components/';
   const match = /^\/components\/([a-z-]+)\/(.*)$/.exec(path);
   if (!match) return null;
-  const target = resolveComponentSlug(match[1]!);
+  const rawSlug = match[1]!;
+  const target = resolveComponentSlug(rawSlug);
   if (!target) return null;
   const rest = match[2]!;
   const tab = rest.endsWith('/') ? rest.slice(0, -1) : '';
+  if (target === rawSlug && !M3_TABS.has(tab)) return null;
   const destination = tab && tab !== 'overview' && componentTabs(target).includes(tab as ComponentTab)
     ? `/components/${target}/${tab}/`
     : `/components/${target}/`;

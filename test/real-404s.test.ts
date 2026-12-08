@@ -30,8 +30,14 @@ describe('component slug and web-components 301 redirects', () => {
     expect(target.status).toBe(200);
   });
 
-  test('leaves unknown component slugs as 404', async () => {
-    for (const path of ['/components/not-a-component/', '/components/not-a-component/develop/']) {
+  test('leaves unknown component slugs and unknown subpaths of real components as 404', async () => {
+    for (const path of [
+      '/components/not-a-component/',
+      '/components/not-a-component/develop/',
+      '/components/tabs/anything/',
+      '/components/button/develop/null/',
+      '/components/button/wp-login.php',
+    ]) {
       const response = await get(path);
       expect([path, response.status]).toEqual([path, 404]);
     }
