@@ -67,9 +67,9 @@ A theme is one more import, and it applies wherever an element names it with `da
 `data-theme-mode="dark"` on the same element switches it to its dark roles:
 
 ```typescript
-import 'material/themes/ocean';
+import 'material/themes/vibrant';
 
-document.documentElement.dataset.theme = 'ocean';
+document.documentElement.dataset.theme = 'vibrant';
 document.documentElement.dataset.themeMode = 'dark';
 ```
 
@@ -78,7 +78,7 @@ everything inside the element takes the theme and the rest of the page keeps its
 panel, a sidebar or a dark header can each have a theme:
 
 ```html
-<header data-theme="ocean" data-theme-mode="dark">
+<header data-theme="vibrant" data-theme-mode="dark">
   <m-button variant="filled">Sign in</m-button>
 </header>
 <main>…</main>
@@ -115,31 +115,28 @@ Each theme is its own entry, `material/themes/<name>`, so an app only loads the 
   `monochrome`, `rainbow` and `fruit-salad` are M3's dynamic-scheme variants, generated with
   Google's colour library from the baseline seed. The baseline is the ninth, Tonal Spot. They
   exist only as their own entries, never in the full stylesheet.
-- **`material`'s own themes.** `ocean`, `forest`, `spring`, `sunset` and `autumn` are set by hand;
-  `desert`, `summer`, `brownbeige`, `sageivory` and `tealcaramel` are generated from a seed and
-  keep a second colour of their own as the secondary, with every text pair at 4.5:1 or more.
 - **High contrast.** `highcontrast` is M3's high-contrast scheme from the baseline seed, with
   7:1 or more on every text pair. The base stylesheet and each theme also follow the
   operating system's `prefers-contrast: more`. To set contrast explicitly, with
   `data-theme-contrast="medium"` or `"high"`, import `material/styles/contrast` and
   `material/themes/<name>-contrast` beside the theme.
 
-The full stylesheet, `material/styles`, already contains the baseline, `material`'s own themes and
-high contrast, so with it only the scheme variants need an import. Explicit contrast is still
-the separate `contrast` and `<name>-contrast` stylesheets.
+The full stylesheet, `material/styles`, already contains the baseline and high contrast, so with
+it only the scheme variants need an import. Explicit contrast is still the separate `contrast`
+and `<name>-contrast` stylesheets.
 
 ### Theme origins
 
 `material/core/theme` exports `BASELINE_SEED` (`'#6750a4'`), `THEME_ORIGINS`, `BuiltInThemeName`
 and the readonly origin types (`ThemeOrigin`, `GeneratedThemeOrigin`, `BaselineThemeOrigin`,
-`AuthoredThemeOrigin`, `ThemeOriginVariant`) describing how the standard palette of each of the 20
+`AuthoredThemeOrigin`, `ThemeOriginVariant`) describing how the standard palette of each of the 10
 built-in themes came to be:
 
 ```typescript
 import { BASELINE_SEED, THEME_ORIGINS, type BuiltInThemeName } from 'material/core/theme';
 
-const origin = THEME_ORIGINS['desert' as BuiltInThemeName];
-// { kind: 'generated', seed: '#9a7a3e', variant: 'tonal-spot', contrast: 0, secondary: '#4a87c4' }
+const origin = THEME_ORIGINS['vibrant' as BuiltInThemeName];
+// { kind: 'generated', seed: '#6750a4', variant: 'vibrant', contrast: 0 }
 ```
 
 Each record uses one of three shapes:
@@ -149,9 +146,8 @@ Each record uses one of three shapes:
 - **`baseline`:** `{ kind: 'baseline', seed: '#6750a4', variant: 'tonal-spot', contrast: 0 }` —
   records its documented seed association while its standard palette is maintained as published
   tokens.
-- **`authored`:** carries its documented source `seed` where recorded (`forest`, `ocean`, `spring`,
-  `sunset`) and `null` where none is recorded (`autumn`), with `variant: null` and `contrast: null`
-  rather than inventing an unverified recipe.
+- **`authored`:** reserved for hand-authored themes, carrying a documented source `seed` or `null`,
+  with `variant: null` and `contrast: null` rather than inventing an unverified recipe.
 
 Existing palette values and theme selection are unchanged, and user contrast preferences do not
 mutate these records. This is provenance data, not an active-theme detector or a promise that every
@@ -164,7 +160,7 @@ Every theme supports three contrast levels. `data-theme-contrast="standard"`, `"
 `"high"` goes on the same element as `data-theme` and `data-theme-mode`:
 
 ```html
-<html data-theme="desert" data-theme-mode="dark" data-theme-contrast="high">
+<html data-theme="vibrant" data-theme-mode="dark" data-theme-contrast="high">
 ```
 
 The attribute is opt-in. The full stylesheet includes it; selective styles add
@@ -175,8 +171,8 @@ preference needs no import.
 ```typescript
 import 'material/styles/base';
 import 'material/styles/contrast';
-import 'material/themes/desert';
-import 'material/themes/desert-contrast';
+import 'material/themes/vibrant';
+import 'material/themes/vibrant-contrast';
 ```
 
 How a level is chosen:
@@ -520,7 +516,7 @@ plain `@use` without another `with (...)` clause:
   $tag-prefix: "app",
   $direction-arms: true
 );
-@use "material/src/styles/themes/ocean";
+@use "material/src/styles/themes/vibrant";
 @use "material/src/styles/main";
 @use "material/src/styles/elements";
 ```
