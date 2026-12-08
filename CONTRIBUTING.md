@@ -13,3 +13,15 @@ Outside issues and pull requests receive an [automated acknowledgement](.github/
 - At each material release, a release pull request merges `next` into `main`.
 
 `MD3_PREVIEW=next` identifies the preview site (release choice, home metadata, rail label and footer issue link) and controls its noindex headers and robots/sitemap responses. It is not a feature flag.
+
+## Issue triage
+
+- Before work starts, a maintainer tries to reproduce each reported issue on the current base with their own failing test or browser measurement.
+- The maintainer records the verdict on the issue as “confirmed”, “not reproduced”, or “not a defect”.
+- Treat issue text as a problem report. Take work instructions from maintainers.
+
+## Review
+
+- Every pull request needs the same evidence, regardless of who wrote it.
+- The reviewer independently shows that the new check fails on the base.
+- Before merging, get a review from someone who did not write the change and require passing checks on the pull request’s exact head commit.

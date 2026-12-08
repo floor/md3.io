@@ -8,13 +8,15 @@ import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
 import { FRAMEWORKS } from './src/shared/frameworks';
 import { Eta } from 'eta';
 import { resolve, extname, sep } from 'node:path';
-import { IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
+import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
+import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
+import { idOf } from './src/server/specs-live';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
@@ -163,7 +165,7 @@ const importMap = (body: string) => {
 };
 const versionAssets = (body: string) => {
   const mapped = importMap(body);
-  const rewritten = body.replace(/((?:src|href)=")(\/[^"?#]+)(")/g, (full, open, path, close) => {
+  const rewritten = body.replace(/((?:src|href|data-styles)=")(\/[^"?#]+)(")/g, (full, open, path, close) => {
     const hashed = assetManifest[path];
     return hashed ? `${open}${hashed}${close}` : full;
   });
@@ -311,6 +313,30 @@ function componentDocument(slug: string) {
 /** A component's presentation: its document's opening paragraph. */
 const componentIntro = (slug: string): string => componentDocument(slug)?.develop.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
 const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(specsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
+const resolveComponentSlug = (slug: string): string | null => {
+  const singular = slug.replace(/s$/, '');
+  const candidates = [slug, idOf(slug), idOf(`${slug}s`), idOf(singular), slug.replace(/es$/, ''), singular];
+  for (const candidate of candidates) {
+    if (isComponent(candidate) && !isAddon(candidate) && !isHiddenComponent(candidate)) return candidate;
+  }
+  return null;
+};
+const M3_TABS = new Set(['guidelines', 'specs', 'accessibility', 'overview', 'develop']);
+const componentRedirect = (path: string): string | null => {
+  if (path === '/components/web-components/') return '/develop/web-components/';
+  const match = /^\/components\/([a-z-]+)\/(.*)$/.exec(path);
+  if (!match) return null;
+  const rawSlug = match[1]!;
+  const target = resolveComponentSlug(rawSlug);
+  if (!target) return null;
+  const rest = match[2]!;
+  const tab = rest.endsWith('/') ? rest.slice(0, -1) : '';
+  if (target === rawSlug && !M3_TABS.has(tab)) return null;
+  const destination = tab && tab !== 'overview' && componentTabs(target).includes(tab as ComponentTab)
+    ? `/components/${target}/${tab}/`
+    : `/components/${target}/`;
+  return destination === path ? null : destination;
+};
 /** The header every tab of a component shares: the overview's hero, then the tab bar. */
 /** The specs pages' header, as a component's (the owner, 2026-11-26): the hero, then a tab per page. Issues
  *  joins the tabs when its page exists. The seed keeps the header in place across a tab switch (client-navigation). */
@@ -477,11 +503,14 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const file = Bun.file(filePath);
     if (!await file.exists()) return new Response('Not found', { status: 404 });
     // A content hash in the name (or a font, whose name is the file) is cached for a
-    // year. The stable names above stay on the short cache. Other assets (playground
-    // images) revalidate, as they did.
+    // year. Stable unhashed assets (brand mark alias, playground SVGs, unhashed material
+    // styles) get one day. Remaining unhashed /dist/ and /styles/ aliases stay on short cache.
     const immutable = isImmutableAsset(path);
-    const short = path.startsWith('/dist/') || staticMatch[1] === 'styles' || path === '/assets/brand/mark.svg';
-    const cache = immutable ? IMMUTABLE_CACHE : short ? SHORT_CACHE : 'no-cache';
+    const day = path === '/assets/brand/mark.svg'
+      || (path.startsWith('/assets/playground/') && extname(filePath) === '.svg')
+      || (path.startsWith('/dist/material/styles/') && extname(filePath) === '.css');
+    const short = path.startsWith('/dist/') || staticMatch[1] === 'styles';
+    const cache = immutable ? IMMUTABLE_CACHE : day ? DAY_CACHE : short ? SHORT_CACHE : 'no-cache';
     const type = mime[extname(filePath)]!;
     // Hashed CSS already contains the bytes its name was hashed from. Stock purple
     // sheets also keep their published bytes at the stable URL.
@@ -589,7 +618,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
   else if (path === '/specs/') response = page(path, 'Specs — material', 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
   else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
-  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Every property of the material library against the Material 3 guidelines and Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
+  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.
@@ -649,14 +678,41 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     response = page(path, `${document.title} — material`, document.description, 'document', { ...document, html: figures.html, docFigures: figures.hasFigures, playground: null, heading, headline: startLines[slug], lead: startLines[slug] ? undefined : documentMeta(slug).lead, article: { created: documentMeta(slug).created, updated: documentMeta(slug).updated }, frameworkParent: frameworkPage ? frameworksPath : null });
   }
   else {
-    response = page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
+    const redirected = componentRedirect(path);
+    response = redirected
+      ? new Response(null, { status: 301, headers: { ...commonHeaders, Location: redirected + url.search } })
+      : page(path, 'Page not found — material', 'This page could not be found.', 'not-found', {}, 404);
   }
   return request.method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
 }
 /** Metadata is fixed for this process: one registry fetch per preview start. */
 const previewMetadata = await loadPreviewMetadata(process.env.MD3_PREVIEW);
-export const createRequestHandler = (metadata: PreviewMetadata | null) => async (request: Request): Promise<Response> =>
-  previewContext.run(metadata, async () => previewResponse(await routeRequest(request, metadata !== null), metadata, request.method === 'HEAD'));
+export const createRequestHandler = (
+  metadata: PreviewMetadata | null,
+  options?: { onRender?: (key: string) => void; cache?: HtmlCache },
+) => {
+  const htmlCache = options?.cache ?? new HtmlCache();
+  return async (request: Request): Promise<Response> => {
+    const isHead = request.method === 'HEAD';
+    const key = process.env.MD3_LIVE_RELOAD_PORT ? null : htmlCacheKey(request);
+    if (key) {
+      const hit = htmlCache.get(key);
+      if (hit) return htmlCache.response(hit, isHead);
+    }
+    const url = new URL(request.url);
+    options?.onRender?.(`${url.pathname}${url.search}`);
+    const routeReq = key && isHead ? new Request(request.url, { method: 'GET' }) : request;
+    const rendered = await previewContext.run(metadata, async () =>
+      previewResponse(await routeRequest(routeReq, metadata !== null), metadata, isHead && !key));
+    if (key && isCacheableHtmlResponse(rendered)) {
+      const body = new Uint8Array(await rendered.arrayBuffer());
+      const entry = { status: rendered.status, headers: [...rendered.headers.entries()], body };
+      htmlCache.set(key, entry);
+      return htmlCache.response(entry, isHead);
+    }
+    return isHead && key ? new Response(null, { status: rendered.status, headers: rendered.headers }) : rendered;
+  };
+};
 export const handleRequest = createRequestHandler(previewMetadata);
 if (import.meta.main) {
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });

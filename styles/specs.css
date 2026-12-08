@@ -309,3 +309,60 @@
   .token-table { --token-cols: minmax(0, 1fr) 120px; }
   .token-colhead > [data-col], .token-row > .token-impl { display: none; }
 }
+
+/* The Matrix shares a component table's density and phone columns. Autosize measures wrapped rows. */
+.matrix--tokens { --token-cols: minmax(220px, 1fr) 168px repeat(2, minmax(120px, 168px)); }
+.matrix--tokens .matrix-list .matrix-row { height: auto; border-top: 0; }
+.matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px; box-sizing: border-box; }
+.matrix--tokens .token-row__name { overflow-wrap: anywhere; }
+.matrix--tokens .token-rows { margin: 0; padding: 0; list-style: none; }
+.matrix--tokens .matrix-fallback .token-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+.matrix--tokens .matrix-component { max-width: 100%; width: 300px; }
+.matrix--tokens .matrix-group a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.matrix--tokens .matrix-footer { margin: 0; border: 0; border-radius: 0; padding: 8px 24px 12px; }
+.matrix--tokens .matrix-token-table .matrix-controls { padding: 0; gap: 0; border-radius: 0; background: none; }
+.matrix--tokens .matrix-token-filters { padding: 4px 16px 8px; gap: 8px 24px; }
+.matrix--tokens .matrix-token-table .matrix-list { border: 0; border-radius: 0; }
+.matrix--tokens .matrix-group { gap: 12px; padding: 0 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+.matrix--tokens .matrix-group .token-group__icon { display: inline-flex; }
+.matrix--tokens .matrix-group .token-group__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.matrix--tokens .matrix-fallback .matrix-group { margin: 0; border-radius: 0; height: 56px; }
+.matrix--tokens .token-legend { padding-inline: 0; border-top: 0; }
+@media (width < 840px) {
+  .matrix--tokens { --token-cols: minmax(0, 1fr) 120px; }
+}
+/* Reserve the component table's 40px unfold slot and its 16px gap, without adding an empty control. */
+@media (min-width: 601px) {
+  .matrix--tokens .token-toolbar { padding-inline-end: 72px; }
+}
+
+/* Component coverage uses the same table shell, with both implementation figures readable on phones. */
+.matrix--component-coverage .matrix-summary { margin-top: 24px; }
+.component-coverage__head, .component-coverage__row { display: grid; grid-template-columns: minmax(160px, 1fr) 88px repeat(2, minmax(180px, 1fr)); gap: 24px; align-items: center; padding: 12px 24px; }
+.component-coverage__head { border-block: 1px solid var(--mtrl-sys-color-outline-variant); color: var(--text-muted); font: 500 14px/20px var(--font-sans); }
+.component-coverage__rows { list-style: none; margin: 0; padding: 0; }
+.component-coverage__rows .component-coverage__row { margin: 0; max-width: none; min-height: 80px; box-sizing: border-box; border-top: 1px solid var(--mtrl-sys-color-outline-variant); background: var(--mtrl-sys-color-surface); }
+.component-coverage__row:first-child { border-top: 0; }
+.component-coverage__row > a { color: inherit; text-underline-offset: 3px; }
+.component-coverage__impl { min-width: 0; display: grid; gap: 8px; font: 400 12px/18px var(--font-sans); }
+.component-coverage__numbers { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+.component-coverage__numbers strong { font-weight: 500; }
+.component-coverage__meter { display: block; width: 100%; min-width: 0; --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-outline-variant); }
+/* As in the Overview strip: primary for matching values, tertiary when there are differences, grey for missing values. */
+.component-coverage__meter--differs { --mtrl-sys-color-primary: var(--mtrl-sys-color-tertiary); }
+.component-coverage__label { display: none; }
+@media (width < 840px) {
+  .component-coverage__head, .component-coverage__row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; }
+  .component-coverage__head > span:nth-child(n+3) { display: none; }
+  .component-coverage__impl { grid-column: 1 / -1; }
+  .component-coverage__label { display: block; font-weight: 500; }
+}
+
+/* Generated differences await confirmation: neutral outlines, distinct from confirmed drift. */
+.status-dot--candidate { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-outline); }
+.matrix-tick--candidate { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
+.component-coverage__candidate { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }
+.status-dot--not-yet-measured, .matrix-tick--not-yet-measured { background: var(--mtrl-sys-color-outline-variant); }
+.status-dot--not-measurable { background: transparent; border: 1.5px dashed var(--mtrl-sys-color-outline); box-sizing: border-box; }
+.matrix-tick--not-measurable, .matrix-tick--not-applicable { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
+.component-coverage__status-note { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }
