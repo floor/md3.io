@@ -46,11 +46,13 @@ describe('local AVIF/WebP/JPEG photos', () => {
       expect(withoutCode).toContain('/dist/photos/');
     }
 
-    // Copyable code on Card and Carousel still keeps https://picsum.photos/... so copied snippets work anywhere.
+    // Copyable code on Card and Carousel (lazy-loaded via /api/playground-code/...) still keeps https://picsum.photos/... so copied snippets work anywhere.
     for (const path of ['/components/card/', '/components/carousel/']) {
       const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
-      const codeBlocks = [...html.matchAll(/<pre\b[\s\S]*?<\/pre>/gi)].map(m => m[0]).join('\n');
-      expect(codeBlocks).toContain('https://picsum.photos/id/');
+      const codeUrls = [...html.matchAll(/data-code-url="([^"]+)"/g)].map(m => m[1]!);
+      expect(codeUrls.length).toBeGreaterThan(0);
+      const payloads = await Promise.all(codeUrls.map(async url => (await handleRequest(new Request(`http://localhost${url}`))).text()));
+      expect(payloads.join('\n')).toContain('https://picsum.photos/id/');
     }
   });
 
