@@ -5,7 +5,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
-import { ELEMENT_CSS, IMMUTABLE_CACHE, SHORT_CACHE } from '../src/server/assets';
+import { DAY_CACHE, ELEMENT_CSS, IMMUTABLE_CACHE, SHORT_CACHE } from '../src/server/assets';
 
 const root = resolve(import.meta.dir, '..');
 const manifest = JSON.parse(readFileSync(resolve(root, 'dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
@@ -41,7 +41,7 @@ describe('content-hashed assets', () => {
   });
 
   test('the stable names and the old /dist/mtrl/ tree answer with the short cache', async () => {
-    const stable = ['/dist/site.js', '/dist/css/page.css', '/dist/playground.js', '/dist/material/themes/ocean.css', '/styles/preview.css', '/assets/brand/mark.svg'];
+    const stable = ['/dist/site.js', '/dist/css/page.css', '/dist/playground.js', '/dist/material/themes/ocean.css', '/styles/preview.css'];
     for (const path of stable) {
       const response = await get(path);
       expect([path, response.status]).toEqual([path, 200]);
@@ -54,5 +54,19 @@ describe('content-hashed assets', () => {
     expect(await legacy.text()).toBe(await current.text());
     // A query left over from the previous scheme does not make the stable name immutable.
     expect((await get('/dist/site.js?v=musffol1')).headers.get('Cache-Control')).toBe(SHORT_CACHE);
+  });
+
+  test('stable unhashed brand mark, playground SVGs and material styles get one-day cache, and search dialog uses hashed stylesheet', async () => {
+    for (const path of ['/assets/brand/mark.svg', '/assets/playground/landscape-1.svg', '/dist/material/styles/search.css']) {
+      const response = await get(path);
+      expect([path, response.status]).toEqual([path, 200]);
+      expect(response.headers.get('Cache-Control'), path).toBe(DAY_CACHE);
+    }
+    const home = await (await get('/')).text();
+    const match = home.match(/id="search-dialog"[^>]*data-styles="([^"]+)"/);
+    expect(match?.[1]).toMatch(/^\/dist\/material\/styles\/search\.[a-f0-9]{10}\.css$/);
+    const hashedSearch = await get(match![1]!);
+    expect(hashedSearch.status).toBe(200);
+    expect(hashedSearch.headers.get('Cache-Control')).toBe(IMMUTABLE_CACHE);
   });
 });
