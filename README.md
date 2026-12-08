@@ -100,7 +100,7 @@ The owner set these choices on 2026-11-25. Search Console then showed md3.io at 
 
 next.md3.io serves the site's `next` branch on material@next when it is a prerelease newer than latest, otherwise material@latest; see [CONTRIBUTING.md](CONTRIBUTING.md) for the branch model.
 
-- `ecosystem.next.config.cjs` defines `md3.io-next` (`bun server.ts`, loopback only on port 4301, with `MD3_PREVIEW=next` identifying the preview site and controlling noindex and robots/sitemap responses) and `md3.io-next-update` (`scripts/preview-next.sh` every ten minutes). Both run only through `pm2-admin.service`.
+- `ecosystem.next.config.cjs` defines `md3.io-next` (`bun server.ts`, loopback only on port 4301, with `MD3_PREVIEW=next` identifying the preview site and controlling noindex and robots/sitemap responses) and `md3.io-next-update` (`scripts/preview-next.sh` every two minutes). Both run only through `pm2-admin.service`.
 - The preview uses a separate clone of `next`. Each update resets it to `origin/next`, so never edit that clone by hand.
 - nginx uses `next.md3.io.conf` and a separate TLS certificate, renewed with the others.
 - The repository owner runs `ops/next-preview-root.sh` for setup and `ops/next-preview-root-undo.sh` for undo, each once as root using a single command that verifies the script's SHA-256 at the reviewed merge commit before executing it.

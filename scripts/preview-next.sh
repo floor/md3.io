@@ -3,7 +3,7 @@
 # Operator setup, through the guarded systemd-owned PM2 daemon only, from the preview checkout:
 #   pm2 start ecosystem.next.config.cjs && pm2 save
 # That file starts the preview app (bun server.ts, as production, on 127.0.0.1:4301 with MD3_PREVIEW=next) and the
-# updater, a loop that tracks md3.io's next branch every ten minutes.
+# updater, a loop that tracks md3.io's next branch every two minutes.
 set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.
