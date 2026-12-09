@@ -20,40 +20,24 @@ describe('stable switch target', () => {
   });
 });
 
-const buttonTag = (body: string, id: string) => {
-  const idAt = body.indexOf(`id="${id}"`);
-  expect(idAt).toBeGreaterThan(-1);
-  const start = body.lastIndexOf('<m-icon-button', idAt);
-  return body.slice(start, body.indexOf('>', idAt));
-};
-
 describe('preview toolbar', () => {
-  test('shows on a preview page and on the stable site', async () => {
+  test('shows on a preview page and is absent without preview metadata', async () => {
     const previewBody = await (await preview(request('/components/button/'))).text();
     const stableBody = await (await handleRequest(request('/components/button/'))).text();
     expect(previewBody).toContain('id="release-toolbar"');
     expect(previewBody).toContain('variant="floating"');
-    expect(previewBody).toContain('aria-label="Stable 3.17.4"');
-    expect(previewBody).toContain('aria-label="Preview"');
-    expect(previewBody).toContain('for="release-toolbar-stable"');
-    expect(previewBody).toContain('for="release-toolbar-preview"');
-    expect(previewBody).toContain('position="top"');
+    expect(previewBody).toContain('>Stable<');
+    expect(previewBody).toContain('aria-label="Switch to the stable release"');
     expect(previewBody).toContain('data-href="http://localhost:4300/components/button/"');
-    expect(previewBody).toContain('data-href="http://localhost:4301/components/button/"');
-    expect(buttonTag(previewBody, 'release-toolbar-preview')).toContain('selected=""');
-    expect(buttonTag(previewBody, 'release-toolbar-stable')).not.toContain('selected=""');
-    expect(buttonTag(stableBody, 'release-toolbar-stable')).toContain('selected=""');
-    expect(buttonTag(stableBody, 'release-toolbar-preview')).not.toContain('selected=""');
     const header = previewBody.slice(previewBody.indexOf('class="header"'), previewBody.indexOf('id="site-primary-bar"'));
     expect(header).not.toContain('data-preview-label');
     expect(previewBody).toContain('data-preview-label');
-    expect(stableBody).toContain('id="release-toolbar"');
+    expect(stableBody).not.toContain('release-toolbar');
     expect(stableBody).not.toContain('data-preview-label');
   });
   test('the rendered Specs switch targets Overview and keeps the query', async () => {
     const body = await (await preview(request('/components/button/specs/?framework=react'))).text();
     expect(body).toContain('data-href="http://localhost:4300/components/button/?framework=react"');
     expect(body).not.toContain('data-href="http://localhost:4300/components/button/specs/');
-    expect(body).toContain('data-href="http://localhost:4301/components/button/specs/?framework=react"');
   });
 });
