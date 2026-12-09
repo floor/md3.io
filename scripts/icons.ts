@@ -25,6 +25,13 @@ const names = [
   'unfold_less',
   // The Specs token table's measured-only button (Material Symbols has no "measure"; straighten is its ruler).
   'straighten',
+  // The Specs token tables' Kind column: one symbol per kind (the owner, 2026-12-08).
+  'animation',
+  'opacity',
+  'more_horiz',
+  'rounded_corner',
+  'space_bar',
+  'text_fields',
   // The Specs tab and rail entry: m3.material.io's Specs tab uses style (https://m3.material.io/components/buttons/specs, read 2026-12-06).
   'style',
   'remove',

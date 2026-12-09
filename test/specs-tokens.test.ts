@@ -38,7 +38,7 @@ describe('accepted deviation tokens', () => {
     expect(statusOf('not-implemented')).not.toBe('not-yet-measured');
     const missing: Token = { ...token, implementations: { material: { value: null, status: 'not-implemented' } } };
     const html = cell(missing, 'material', 'material', new Map());
-    expect(html).toContain('status-dot--not-implemented');
+    expect(html).toContain('token-mark--not-implemented');
     expect(html).toContain('Not implemented');
     expect(tokenLegend([missing], [missing])).toContain('Not implemented');
   });

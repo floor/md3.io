@@ -39,8 +39,7 @@ describe('the corrected b5f454dca token export', () => {
     expect(figures.reduce((n,f) => n + f.material.total,0)).toBe(4599);
     const html = specsIndex([]).html;
     expect(html).toContain('2,545 <span>of 4,599</span>');
-    expect(html).toContain('2,394 of 2,545 measured match, 41 differ');
-    for (const text of ['110 generated, not yet confirmed', '2,016 not yet measured', '38 not measurable', '123 not applicable']) expect(html).toContain(text);
+    for (const text of ['2,394 match', '41 differ', '110 unconfirmed', '2,016 unmeasured', '38 not measurable', '123 not applicable']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
     expect(coverage).toContain('<span>Scroll fields</span>');
