@@ -62,6 +62,24 @@ export function liveHead(): LiveHead | null {
   }
 }
 
+/** The live export's unique-token totals (totals.json, 2026-12-09): each md.comp.* key once across the family files,
+ *  so a token two families share counts once. Null without live mode, the file, or a complete set of counts. */
+export function liveTotals(): import('./specs-live').LiveHeadCounts | null {
+  if (!liveHead()) return null;
+  const path = resolve(liveDir(), 'totals.json');
+  if (!existsSync(path)) return null;
+  try {
+    const t = JSON.parse(readFileSync(path, 'utf8'))?.totals;
+    const keys = ['match', 'candidate', 'differs', 'notYetMeasured', 'notMeasurable', 'notImplemented', 'measured', 'denominator'] as const;
+    if (!t || keys.some(k => !Number.isInteger(t[k]) || t[k] < 0)) return null;
+    return { denominator: t.denominator, measured: t.measured, match: t.match, candidate: t.candidate, differs: t.differs, notYetMeasured: t.notYetMeasured,
+      notMeasurable: t.notMeasurable, notImplemented: t.notImplemented, notApplicable: Number.isInteger(t.excludedNotApplicable) ? t.excludedNotApplicable : 0,
+      acceptedDeviation: Number.isInteger(t.acceptedDeviation) ? t.acceptedDeviation : 0 };
+  } catch {
+    return null;
+  }
+}
+
 /** Lightweight fingerprint of the active export folder so derived caches invalidate on a live swap. */
 export function exportFingerprint(): string | null {
   const dir = folder();
@@ -89,7 +107,7 @@ const readExport = (path: string) => {
 };
 
 /** Component exports take priority; a combined family still supplies every non-overlapping owner/key. */
-const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'head.json' && !f.includes('sample')).sort((a,b) =>
+const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'head.json' && f !== 'totals.json' && !f.includes('sample')).sort((a,b) =>
   Number(readExport(resolve(dir, a)).activeTokens === undefined) - Number(readExport(resolve(dir, b)).activeTokens === undefined) || a.localeCompare(b));
 
 /** Every token whose tables publish it on this component's page; null when the flag is off or none are there. */

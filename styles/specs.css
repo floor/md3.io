@@ -395,7 +395,11 @@
 .matrix-impl-media { position: relative; }
 .matrix-impl-media > m-progress { position: absolute; top: 20px; inset-inline-end: 24px; }
 .matrix-impl-card .matrix-card__numbers { flex: 1; min-width: 0; }
-.matrix-impl-card .matrix-card__meta { grid-template-columns: repeat(2, max-content); column-gap: 24px; align-items: start; }
+.matrix-impl-card .matrix-card__meta { grid-template-columns: max-content minmax(0, 1fr); column-gap: 24px; align-items: start; }
+/* Long facts wrap inside the card (the owner, 2026-12-09). */
+.matrix-impl-card .matrix-card__meta li { min-width: 0; overflow-wrap: anywhere; }
+.matrix-impl-card .matrix-impl-media { height: auto; min-height: 200px; box-sizing: border-box; }
+.matrix-impl-card .matrix-card__numbers > .matrix-card__meta:first-child, .matrix-impl-card .matrix-card__figure + .matrix-card__meta { margin-top: 16px; }
 .matrix-impl-card .matrix-card__meta li { grid-column: 1 / -1; }
 .matrix-impl-card .matrix-card__meta li.matrix-card__col { display: grid; gap: 2px; grid-column: auto; }
 .matrix-impl-card .matrix-card__meta li.matrix-card__col:only-child { grid-column: 1 / -1; }
