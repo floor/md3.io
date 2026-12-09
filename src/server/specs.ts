@@ -205,10 +205,16 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
       const off = 'differ';
       const n = (x: number) => x.toLocaleString('en');
       const matchLine = t.valued && !t.differs && !t.candidate ? `all ${n(t.match)} ${verb} match, 0 ${off}` : `${n(t.match)} of ${n(t.valued)} ${verb} match, ${n(t.differs)} ${off}`;
+      const statusLines = ([[t.notYetMeasured, 'Not yet measured'], [t.notMeasurable, 'Not measurable'], [t.notApplicable, 'Not applicable']] as const)
+        .filter(([count]) => count > 0).map(([count, label]) => `${n(count)} ${label.toLowerCase()}`);
+      // The card's media clips a fourth fact line, so accepted deviations ride the first status line.
+      if (t.acceptedDeviation) {
+        if (statusLines.length) statusLines[0] += `, ${n(t.acceptedDeviation)} accepted deviations`;
+        else statusLines.push(`${n(t.acceptedDeviation)} accepted deviations`);
+      }
       const facts = [t.valued ? matchLine : `No values ${verb}.`,
         ...(t.candidate ? [`${dot('candidate')} ${n(t.candidate)} generated, not yet confirmed`] : []),
-        ...([[t.notYetMeasured, 'Not yet measured'], [t.notMeasurable, 'Not measurable'], [t.notApplicable, 'Not applicable'], [t.acceptedDeviation, 'Accepted deviations']] as const)
-          .filter(([count]) => count > 0).map(([count, label]) => `${n(count)} ${label.toLowerCase()}`),
+        ...statusLines,
         ...(share < 50 && (verb === 'declared' || t.notYetMeasured > t.total / 2) ? [`Most tokens are not ${verb} yet.`] : [])];
       return [`${n(t.valued)} <span>of ${n(t.total)}</span>`, `M3 tokens ${verb}`, facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;
