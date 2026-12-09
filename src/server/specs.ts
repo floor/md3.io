@@ -162,11 +162,8 @@ const ticks = (rows: Row[], ref: Ref) =>
 const percentOf = (rows: Row[], ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return measured ? Math.round((t.match / measured) * 100) : null; };
 // The method note is hidden for now (the owner, 2026-11-26); only the sample's label shows, and only on the sample.
 const caution = (matrix: Matrix) => matrix.sample ? `<p class="matrix-caution">${symbols.error}<span><strong>Sample data.</strong> These pages show the matrix's shape with a few rows; material's measured file replaces it.</span></p>` : '';
-const liveBanner = (): string => {
-  const head = liveHead();
-  if (!head) return '';
-  return `<p class="matrix-caution" role="status">${symbols.error}<span>Live, unreviewed: material ${escape(head.material.commit.slice(0, 7))} at ${escape(head.generatedAt)}</span></p>`;
-};
+// The live export shows without a banner (the owner, 2026-12-09).
+const liveBanner = (): string => '';
 const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="matrix-summary">${REFS.map(ref => {
   const t = tally(rows, ref);
   const measured = t.match + t.drift;
@@ -189,7 +186,7 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
   const card = (name: string, date: string, figure: string, caption: string, facts: string[], progress = '') => m('card', { variant: 'filled', class: 'component-card matrix-component-card matrix-impl-card' },
     `<div slot="media" class="catalog-visual matrix-impl-media"><div class="matrix-card__numbers">`
     + `<div class="matrix-card__figure">${figure}</div><div class="matrix-card__caption">${caption}</div>`
-    + (facts.length ? `<ul class="matrix-card__meta">${facts.map(line => `<li>${line}</li>`).join('')}</ul>` : '') + `</div>${progress}</div>`
+    + (facts.length ? `<ul class="matrix-card__meta">${facts.map(line => line.startsWith('<span>') ? `<li class="matrix-card__col">${line}</li>` : `<li>${line}</li>`).join('')}</ul>` : '') + `</div>${progress}</div>`
     + `<div class="component-card__body"><h3>${name}</h3><p>${date}</p></div>`);
   const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
   const score = (ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return { ...t, measured, percent: measured ? Math.round((t.match / measured) * 100) : 100 }; };
@@ -204,12 +201,13 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
       const share = t.share;
       const off = 'differ';
       const n = (x: number) => x.toLocaleString('en');
-      const matchLine = t.valued && !t.differs && !t.candidate ? `all ${n(t.match)} ${verb} match, 0 ${off}` : `${n(t.match)} of ${n(t.valued)} ${verb} match, ${n(t.differs)} ${off}`;
-      const facts = [t.valued ? matchLine : `No values ${verb}.`,
-        ...(t.candidate ? [`${dot('candidate')} ${n(t.candidate)} generated, not yet confirmed`] : []),
-        ...([[t.notYetMeasured, 'Not yet measured'], [t.notMeasurable, 'Not measurable'], [t.notApplicable, 'Not applicable'], [t.acceptedDeviation, 'Accepted deviations'], [t.notImplemented, 'Not implemented']] as const)
-          .filter(([count]) => count > 0).map(([count, label]) => `${n(count)} ${label.toLowerCase()}`),
-        ...(share < 50 && (verb === 'declared' || t.notYetMeasured > t.total / 2) ? [`Most tokens are not ${verb} yet.`] : [])];
+      // Two short columns (the owner, 2026-12-09): what was measured, then what was not, one count per line, so the
+      // three cards keep one size.
+      const column = (parts: (string | false)[]) => parts.filter(Boolean).map(part => `<span>${part}</span>`).join('');
+      const valuedCol = column([`${n(t.match)} match`, `${n(t.differs)} ${off}`, t.candidate > 0 && `${dot('candidate')} ${n(t.candidate)} unconfirmed`]);
+      const otherCol = column([t.notYetMeasured > 0 && `${n(t.notYetMeasured)} un${verb}`, t.notMeasurable > 0 && `${n(t.notMeasurable)} not measurable`,
+        t.notApplicable > 0 && `${n(t.notApplicable)} not applicable`, t.acceptedDeviation > 0 && `${n(t.acceptedDeviation)} accepted`, t.notImplemented > 0 && `${n(t.notImplemented)} not implemented`]);
+      const facts = [t.valued ? valuedCol : `No values ${verb}.`, ...(otherCol ? [otherCol] : [])];
       return [`${n(t.valued)} <span>of ${n(t.total)}</span>`, `M3 tokens ${verb}`, facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;
     };

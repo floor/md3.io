@@ -375,3 +375,13 @@
 .token-impl__detail { flex-basis: 100%; font-size: 12px; line-height: 16px; color: var(--mtrl-sys-color-on-surface-variant); }
 .matrix-tick--not-measurable, .matrix-tick--not-applicable { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
 .component-coverage__status-note { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }
+
+/* The implementation cards' counts as two short columns, the ring in the corner (the owner, 2026-12-09). */
+.matrix-impl-media { position: relative; }
+.matrix-impl-media > m-progress { position: absolute; top: 20px; inset-inline-end: 24px; }
+.matrix-impl-card .matrix-card__numbers { flex: 1; min-width: 0; }
+.matrix-impl-card .matrix-card__meta { grid-template-columns: repeat(2, max-content); column-gap: 24px; align-items: start; }
+.matrix-impl-card .matrix-card__meta li { grid-column: 1 / -1; }
+.matrix-impl-card .matrix-card__meta li.matrix-card__col { display: grid; gap: 2px; grid-column: auto; }
+.matrix-impl-card .matrix-card__meta li.matrix-card__col:only-child { grid-column: 1 / -1; }
+.matrix-impl-media:has(.matrix-card__meta li:nth-child(4)) { height: auto; min-height: 0; }
