@@ -2,6 +2,12 @@ import { describe, expect, test } from 'bun:test';
 import { createRequestHandler, handleRequest } from '../server';
 import { stableSwitchUrl } from '../src/shared/release-site';
 import type { PreviewMetadata } from '../src/server/next-preview';
+import { releaseVersion } from '../src/server/releases';
+
+const releaseLabel = (id: 'latest' | 'next', word: string) => {
+  const version = releaseVersion(id);
+  return version ? `${word} ${version}` : word;
+};
 
 const metadata: PreviewMetadata = { version: '3.18.0-next.9', published: '2026-12-06T09:00:00.000Z', gitHead: 'a'.repeat(40), sha: '123abcd' };
 const preview = createRequestHandler(metadata);
@@ -33,8 +39,8 @@ describe('preview toolbar', () => {
     const stableBody = await (await handleRequest(request('/components/button/'))).text();
     expect(previewBody).toContain('id="release-toolbar"');
     expect(previewBody).toContain('variant="floating"');
-    expect(previewBody).toContain('aria-label="Stable 3.17.4"');
-    expect(previewBody).toContain('aria-label="Preview"');
+    expect(previewBody).toContain(`aria-label="${releaseLabel('latest', 'Stable')}"`);
+    expect(previewBody).toContain(`aria-label="${releaseLabel('next', 'Preview')}"`);
     expect(previewBody).toContain('for="release-toolbar-stable"');
     expect(previewBody).toContain('for="release-toolbar-preview"');
     expect(previewBody).toContain('position="top"');
