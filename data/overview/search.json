@@ -85,64 +85,308 @@
   "groups": [
     {
       "key": "bar",
-      "title": "Search bar",
-      "text": "A leading icon, then the field; at its end an action, such as voice, or the account's avatar.",
+      "title": "Bar configurations",
+      "text": "A search bar starts with a leading icon and hinted search text, and takes up to two trailing icons or an avatar.",
       "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
         {
-          "label": "plain",
-          "name": "Leading icon only",
-          "content": {
-            "template": "search-bar",
-            "leadingIcon": "search"
-          }
-        },
-        {
-          "label": "action",
-          "name": "With an action",
-          "content": {
-            "template": "search-bar",
-            "leadingIcon": "search",
-            "trailingIcon": "mic",
-            "trailingLabel": "Search by voice"
-          }
-        },
-        {
           "label": "avatar",
-          "name": "With an avatar",
+          "name": "Leading menu icon and trailing avatar",
           "content": {
             "template": "search-bar",
-            "leadingIcon": "search",
+            "leadingIcon": "menu",
+            "placeholder": "Hinted search text",
+            "ariaLabel": "Hinted search text",
+            "avatar": true
+          }
+        },
+        {
+          "label": "search",
+          "name": "Leading menu icon and trailing search icon",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "menu",
+            "placeholder": "Hinted search text",
+            "ariaLabel": "Hinted search text",
+            "trailingIcon": "search",
+            "trailingLabel": "Search"
+          }
+        },
+        {
+          "label": "more",
+          "name": "Leading menu icon and trailing overflow menu",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "menu",
+            "placeholder": "Hinted search text",
+            "ariaLabel": "Hinted search text",
+            "trailingIcon": "moreVert",
+            "trailingLabel": "More options"
+          }
+        },
+        {
+          "label": "search-avatar",
+          "name": "Leading menu icon, trailing search icon and avatar",
+          "content": {
+            "template": "search-bar",
+            "leadingIcon": "menu",
+            "placeholder": "Hinted search text",
+            "ariaLabel": "Hinted search text",
+            "trailingIcon": "search",
+            "trailingLabel": "Search",
             "avatar": true
           }
         }
       ]
     },
     {
-      "key": "view",
-      "title": "Search view",
-      "text": "Focused, the bar opens into a view of suggestions: contained in one surface, or divided from the field by a line.",
-      "layout": "stage",
+      "key": "style",
+      "title": "Style",
+      "text": "Search comes in two styles: contained (recommended, M3 Expressive) and divided (baseline).",
+      "layout": {
+        "name": "phone-top",
+        "width": 340,
+        "height": 464
+      },
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "contained",
+          "name": "Contained — persistent, filled container, expressive motion, and rounded shape",
           "content": {
-            "template": "search-view",
-            "leadingIcon": "search",
+            "template": "search-results",
             "variant": "contained",
-            "viewMode": "docked"
+            "viewMode": "fullscreen",
+            "leadingIcon": "arrowBack",
+            "value": "Lisbon",
+            "placeholder": "Search mail",
+            "ariaLabel": "Search mail",
+            "fullWidth": true,
+            "results": [
+              {
+                "sender": "Alejandro Ortega",
+                "subject": "Train to Sintra",
+                "preview": "Booked the 9:00 from Rossio — seats together",
+                "time": "10:12",
+                "photo": 1005,
+                "starred": true
+              },
+              {
+                "sender": "Lily MacDonald",
+                "subject": "Alfama dinner table",
+                "preview": "Table for four at eight on Saturday",
+                "time": "9:41"
+              },
+              {
+                "sender": "Ines Moreau",
+                "subject": "Lisbon packing list",
+                "preview": "Bring a light jacket for the tram ride",
+                "time": "Thu",
+                "photo": 1027
+              }
+            ]
           }
         },
         {
           "label": "divided",
+          "name": "Divided (baseline) — uses a divider to separate the search bar from suggestions and results, without the latest visual style, motion, or flexibility",
           "content": {
-            "template": "search-view",
-            "leadingIcon": "search",
+            "template": "search-results",
             "variant": "divided",
-            "viewMode": "docked"
+            "viewMode": "fullscreen",
+            "leadingIcon": "arrowBack",
+            "value": "Lisbon",
+            "placeholder": "Search mail",
+            "ariaLabel": "Search mail",
+            "fullWidth": true,
+            "results": [
+              {
+                "sender": "Alejandro Ortega",
+                "subject": "Train to Sintra",
+                "preview": "Booked the 9:00 from Rossio — seats together",
+                "time": "10:12",
+                "photo": 1005,
+                "starred": true
+              },
+              {
+                "sender": "Lily MacDonald",
+                "subject": "Alfama dinner table",
+                "preview": "Table for four at eight on Saturday",
+                "time": "9:41"
+              },
+              {
+                "sender": "Ines Moreau",
+                "subject": "Lisbon packing list",
+                "preview": "Bring a light jacket for the tram ride",
+                "time": "Thu",
+                "photo": 1027
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "layout",
+      "title": "Layout",
+      "text": "Search suggestions and results appear in customizable lists, with two layout options: full-screen (expands to fill the screen) and docked (opens a list below the search bar, with a scrim covering main content).",
+      "layout": {
+        "name": "phone-top",
+        "width": 340,
+        "height": 464
+      },
+      "set": true,
+      "pairs": true,
+      "values": [
+        {
+          "label": "fullscreen-contained",
+          "name": "Full-screen layout in the contained style",
+          "content": {
+            "template": "search-results",
+            "variant": "contained",
+            "viewMode": "fullscreen",
+            "leadingIcon": "arrowBack",
+            "value": "Lisbon",
+            "placeholder": "Search mail",
+            "ariaLabel": "Search mail",
+            "fullWidth": true,
+            "results": [
+              {
+                "sender": "Alejandro Ortega",
+                "subject": "Train to Sintra",
+                "preview": "Booked the 9:00 from Rossio — seats together",
+                "time": "10:12",
+                "photo": 1005,
+                "starred": true
+              },
+              {
+                "sender": "Lily MacDonald",
+                "subject": "Alfama dinner table",
+                "preview": "Table for four at eight on Saturday",
+                "time": "9:41"
+              },
+              {
+                "sender": "Ines Moreau",
+                "subject": "Lisbon packing list",
+                "preview": "Bring a light jacket for the tram ride",
+                "time": "Thu",
+                "photo": 1027
+              }
+            ]
+          }
+        },
+        {
+          "label": "docked-contained",
+          "name": "Docked layout in the contained style",
+          "content": {
+            "template": "search-results",
+            "variant": "contained",
+            "viewMode": "docked",
+            "leadingIcon": "arrowBack",
+            "value": "Lisbon",
+            "placeholder": "Search mail",
+            "ariaLabel": "Search mail",
+            "fullWidth": true,
+            "results": [
+              {
+                "sender": "Alejandro Ortega",
+                "subject": "Train to Sintra",
+                "preview": "Booked the 9:00 from Rossio — seats together",
+                "time": "10:12",
+                "photo": 1005,
+                "starred": true
+              },
+              {
+                "sender": "Lily MacDonald",
+                "subject": "Alfama dinner table",
+                "preview": "Table for four at eight on Saturday",
+                "time": "9:41"
+              },
+              {
+                "sender": "Ines Moreau",
+                "subject": "Lisbon packing list",
+                "preview": "Bring a light jacket for the tram ride",
+                "time": "Thu",
+                "photo": 1027
+              }
+            ]
+          }
+        },
+        {
+          "label": "fullscreen-divided",
+          "name": "Full-screen layout in the divided style",
+          "content": {
+            "template": "search-results",
+            "variant": "divided",
+            "viewMode": "fullscreen",
+            "leadingIcon": "arrowBack",
+            "value": "Lisbon",
+            "placeholder": "Search mail",
+            "ariaLabel": "Search mail",
+            "fullWidth": true,
+            "results": [
+              {
+                "sender": "Alejandro Ortega",
+                "subject": "Train to Sintra",
+                "preview": "Booked the 9:00 from Rossio — seats together",
+                "time": "10:12",
+                "photo": 1005,
+                "starred": true
+              },
+              {
+                "sender": "Lily MacDonald",
+                "subject": "Alfama dinner table",
+                "preview": "Table for four at eight on Saturday",
+                "time": "9:41"
+              },
+              {
+                "sender": "Ines Moreau",
+                "subject": "Lisbon packing list",
+                "preview": "Bring a light jacket for the tram ride",
+                "time": "Thu",
+                "photo": 1027
+              }
+            ]
+          }
+        },
+        {
+          "label": "docked-divided",
+          "name": "Docked layout in the divided style",
+          "content": {
+            "template": "search-results",
+            "variant": "divided",
+            "viewMode": "docked",
+            "leadingIcon": "arrowBack",
+            "value": "Lisbon",
+            "placeholder": "Search mail",
+            "ariaLabel": "Search mail",
+            "fullWidth": true,
+            "results": [
+              {
+                "sender": "Alejandro Ortega",
+                "subject": "Train to Sintra",
+                "preview": "Booked the 9:00 from Rossio — seats together",
+                "time": "10:12",
+                "photo": 1005,
+                "starred": true
+              },
+              {
+                "sender": "Lily MacDonald",
+                "subject": "Alfama dinner table",
+                "preview": "Table for four at eight on Saturday",
+                "time": "9:41"
+              },
+              {
+                "sender": "Ines Moreau",
+                "subject": "Lisbon packing list",
+                "preview": "Bring a light jacket for the tram ride",
+                "time": "Thu",
+                "photo": 1027
+              }
+            ]
           }
         }
       ]

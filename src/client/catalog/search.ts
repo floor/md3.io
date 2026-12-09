@@ -44,8 +44,10 @@ const shownOpen = (): (() => void) | void => {
 
 export const define = (visual?: Element): void | (() => void) => {
   defineSearch();
-  // A figure's scene may hold one.
+  // A figure's scene may hold results lists, dividers, and star toggles.
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
+  if (visual?.querySelector('m-divider')) void import('./divider').then(scene => scene.define());
+  if (visual?.querySelector('m-icon-button')) void import('./icon-button').then(scene => scene.define(visual));
   // Once the searches have built their views.
   let cleanup: (() => void) | void;
   let active = true;

@@ -841,6 +841,20 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--search.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 460px; }
 .property-search-screen > m-search { height: 56px; flex: none; }
 .property-search--open > m-search { position: relative; }
+/* Style & Layout phone-frame search results (M3 Search specs & guidelines). */
+.property-search-frame { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; overflow: hidden; }
+.property-search-frame--fullscreen.property-search-frame--contained { background: var(--mtrl-sys-color-surface); }
+.property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface-container-high); }
+.property-search-frame--docked { padding: 10px; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 14%, var(--mtrl-sys-color-surface)); }
+.property-search-frame__card { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-surface); box-shadow: 0 2px 12px color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 18%, transparent); }
+.property-search-frame--divided .property-search-frame__card { background: var(--mtrl-sys-color-surface-container-high); }
+.property-search-results__bar { padding: 8px 10px 4px; flex: none; }
+.property-search-results__bar > m-search { display: block; width: 100%; }
+.property-search-results__heading { margin: 8px 16px 2px; font: 500 12px/16px Roboto, sans-serif; letter-spacing: 0.4px; color: var(--mtrl-sys-color-on-surface-variant); flex: none; }
+.property-search-results__list { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+.property-search-results__row { display: flex; align-items: center; gap: 2px; padding-inline-end: 6px; }
+.property-search-results__row > m-list { flex: 1; min-width: 0; --mtrl-list-item-container-color: transparent; }
+.property-search-results__row > m-icon-button { flex: none; }
 /* Material leaves the avatar button with the browser's border and background (reported): reset here. */
 m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius: 50%; cursor: pointer; }
 /* Sheets: a modal figure's scrim in its screen; the side sheet's shop and the bottom sheet's map. */
