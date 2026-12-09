@@ -14,20 +14,9 @@ const label = (id: 'latest' | 'next', word: string) => {
   return version ? `${word} ${version}` : word;
 };
 
-const behavior = `(() => {
-  const releaseSiteUrl = ${releaseSiteUrl.toString().replaceAll(': string', '')};
-  const stableSwitchUrl = ${stableSwitchUrl.toString().replaceAll(': string', '')};
-  document.getElementById('release-toolbar')?.addEventListener('click', event => {
-    const button = event.target instanceof Element ? event.target.closest('[data-release]') : null;
-    if (!button) return;
-    if (button.hasAttribute('data-current')) { event.stopPropagation(); return; }
-    const release = button.getAttribute('data-release');
-    if (release !== 'latest' && release !== 'next') return;
-    location.assign(release === 'latest' ? stableSwitchUrl(location.href) : releaseSiteUrl(release, location.href));
-  }, true);
-})();`;
-
-/** The floating toolbar for one page. `release` is the site serving it. `current` is the request URL. */
+/** The floating toolbar for one page. `release` is the site serving it. `current` is the request URL.
+ *  The click handler lives in the shell (`src/client/release-toolbar.ts`), so the first frame
+ *  still holds the toolbar and the script is not copied into every page. */
 export function previewToolbar(current: string, release: 'latest' | 'next'): string {
   const stableLabel = label('latest', 'Stable');
   const previewLabel = label('next', 'Preview');
@@ -62,5 +51,5 @@ export function previewToolbar(current: string, release: 'latest' | 'next'): str
   }, 'TOOLBAR_ACTIONS', renderStyles).replace('TOOLBAR_ACTIONS', () => actions);
   const tips = renderElement('m-tooltip', { for: 'release-toolbar-stable', text: stableLabel, position: 'top' }, '', renderStyles)
     + renderElement('m-tooltip', { for: 'release-toolbar-preview', text: previewLabel, position: 'top' }, '', renderStyles);
-  return `<div class="release-toolbar ${HEADER_SCOPE}">${bar}${tips}<script>${behavior}</script></div>`;
+  return `<div class="release-toolbar ${HEADER_SCOPE}">${bar}${tips}</div>`;
 }

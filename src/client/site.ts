@@ -1,5 +1,6 @@
 import './search-launcher';
 import './client-navigation';
+import './release-toolbar';
 import { startClocks } from './clock';
 import { applyTheme } from './theme-sheets';
 import { currentAppearance, onAppearance, setAppearance } from './appearance';

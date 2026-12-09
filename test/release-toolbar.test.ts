@@ -53,6 +53,7 @@ describe('preview toolbar', () => {
     const header = previewBody.slice(previewBody.indexOf('class="header"'), previewBody.indexOf('id="site-primary-bar"'));
     expect(header).not.toContain('data-preview-label');
     expect(previewBody).not.toContain('data-preview-label');
+    expect(previewBody).not.toContain("getElementById('release-toolbar')");
     expect(stableBody).toContain('id="release-toolbar"');
     expect(stableBody).not.toContain('data-preview-label');
   });

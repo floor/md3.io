@@ -156,6 +156,8 @@ try {
     await page.locator('.site-footer').scrollIntoViewIfNeeded();
     await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).waitFor({ state: 'visible' });
     await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-footer.png` });
+    await page.locator('#release-toolbar-stable').click();
+    await page.waitForURL('http://127.0.0.1:4300/components/button/');
     await page.goto(stable.url.origin + '/components/button/'); await page.waitForLoadState('networkidle');
     assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'latest', 'production deep links ignore a saved Preview choice');
     if (width >= 600) {
@@ -176,7 +178,7 @@ try {
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }
-  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer and rail search pass at 1024/390 in light/dark.');
+  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer, rail search and toolbar switch pass at 1024/390 in light/dark.');
 } finally {
   clearTimeout(timeout); await browser?.close(); stable.stop(true); child.kill('SIGTERM'); await child.exited; await drain; await stderr;
 }
