@@ -104,6 +104,13 @@ try {
       const response = await context.request.fetch(origin + url.pathname + url.search, { method: route.request().method() });
       await route.fulfill({ response });
     });
+    // A loopback page switches to the local stable and preview ports, not to md3.io.
+    await context.route(/^http:\/\/127\.0\.0\.1:430[01]\//, async route => {
+      const url = new URL(route.request().url());
+      const origin = url.port === '4301' ? previewOrigin : stable.url.origin;
+      const response = await context.request.fetch(origin + url.pathname + url.search, { method: route.request().method() });
+      await route.fulfill({ response });
+    });
     const page = await context.newPage();
     const state = () => page.evaluate(() => {
       const chips = document.querySelector('m-chips.hero__release')!;
@@ -139,7 +146,7 @@ try {
     assert.equal(await toolbar.isVisible(), true, 'the preview toolbar is in the first settled view');
     assert.equal((await toolbar.innerText()).trim(), 'Stable');
     assert.equal(await page.locator('#release-toolbar-stable').getAttribute('aria-label'), 'Switch to the stable release');
-    assert.equal(await page.locator('#release-toolbar-stable').getAttribute('data-href'), 'https://md3.io/components/button/');
+    assert.equal(await page.locator('#release-toolbar-stable').getAttribute('data-href'), 'http://127.0.0.1:4300/components/button/');
     if (width >= 600) {
       const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
       const labelBox = await label.boundingBox(); assert(searchBox && labelBox && labelBox.y >= searchBox.y + searchBox.height, 'rail Preview label follows search');
@@ -154,15 +161,15 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'latest', 'production deep links ignore a saved Preview choice');
     await page.goto(stable.url.origin + '/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
-    await page.waitForURL('https://next.md3.io/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
+    await page.waitForURL('http://127.0.0.1:4301/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await page.locator('m-chips.hero__release [part~="chip"][data-value="latest"]').click();
-    await page.waitForURL('https://md3.io/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
+    await page.waitForURL('http://127.0.0.1:4300/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
     await page.goto(stable.url.origin + '/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
     await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
-    await page.waitForURL('https://next.md3.io/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
+    await page.waitForURL('http://127.0.0.1:4301/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }

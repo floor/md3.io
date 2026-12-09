@@ -1,10 +1,11 @@
 // The preview site's floating toolbar: one action back to the same page on the
 // stable site. Rendered in the page so the first frame already has it.
 import { renderElement } from 'material/ssr';
-import { stableSwitchUrl } from '../shared/release-site';
+import { releaseSiteUrl, stableSwitchUrl } from '../shared/release-site';
 import { HEADER_SCOPE, renderStyles } from './playground-panel';
 
 const behavior = `(() => {
+  const releaseSiteUrl = ${releaseSiteUrl.toString().replaceAll(': string', '')};
   const stableSwitchUrl = ${stableSwitchUrl.toString().replaceAll(': string', '')};
   document.getElementById('release-toolbar-stable')?.addEventListener('click', () => location.assign(stableSwitchUrl(location.href)));
 })();`;

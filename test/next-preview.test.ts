@@ -32,8 +32,10 @@ describe('preview update decision', () => {
     expect(previewDecision('3.18.0-a.1', '3.18.0-a', sha).tag).toBe('next');
     for (const bad of ['3.18.0-next.01', '3.18.0-next.1\nbun run other', '--help', '3.18.0+']) expect(() => previewDecision(bad, '3.17.2', sha)).toThrow();
   });
-  test('release site links preserve the path, query and fragment without a local port', () => {
-    expect(releaseSiteUrl('next', 'http://127.0.0.1:4307/components/button/?framework=react#code')).toBe('https://next.md3.io/components/button/?framework=react#code');
+  test('release site links preserve the path, query and fragment', () => {
+    expect(releaseSiteUrl('latest', 'http://localhost:4301/components/button/?framework=react#code')).toBe('http://localhost:4300/components/button/?framework=react#code');
+    expect(releaseSiteUrl('next', 'http://127.0.0.1:4300/get-started/?x=1#install')).toBe('http://127.0.0.1:4301/get-started/?x=1#install');
+    expect(releaseSiteUrl('next', 'https://md3.io/components/button/?framework=react#code')).toBe('https://next.md3.io/components/button/?framework=react#code');
     expect(releaseSiteUrl('latest', 'https://next.md3.io/get-started/?x=1#install')).toBe('https://md3.io/get-started/?x=1#install');
     expect(isNewer('3.18.0-2', '3.18.0-a')).toBe(false);
   });
