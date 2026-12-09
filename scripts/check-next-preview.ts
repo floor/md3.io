@@ -113,9 +113,12 @@ try {
     });
     const page = await context.newPage();
     const state = () => page.evaluate(() => {
-      const chips = document.querySelector('m-chips.hero__release')!;
-      return { selected: [...chips.shadowRoot!.querySelectorAll('[part~="chip"][aria-selected="true"]')].map(el => el.getAttribute('data-value')),
+      const chips = document.querySelector('m-chips.hero__release');
+      if (chips) return { selected: [...chips.shadowRoot!.querySelectorAll('[part~="chip"][aria-selected="true"]')].map(el => el.getAttribute('data-value')),
         shown: [...chips.parentElement!.querySelectorAll<HTMLElement>('.doc-install__release')].filter(el => el.offsetParent).map(el => el.dataset.release) };
+      const selected = document.querySelector('.hero__release [data-current]')?.getAttribute('data-release');
+      return { selected: selected ? [selected] : [],
+        shown: [...document.querySelectorAll<HTMLElement>('.home-hero__install .doc-install__release')].filter(el => el.offsetParent).map(el => el.dataset.release) };
     });
     for (const [site, origin] of [['production', stable.url.origin], ['preview', previewOrigin]] as const) {
       const response = await page.goto(origin + '/');
@@ -128,7 +131,7 @@ try {
         assert.equal(response!.headers()['x-robots-tag'], 'noindex');
         assert.match(await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '', new RegExp(`^material ${runningVersion.replaceAll('.', '\\.')}\\; next [a-f0-9]{7,40}$`));
         assert.equal(await page.locator('.home-hero__preview-info').count(), 0);
-        assert.equal(await page.locator('m-chip[value="next"]').innerText(), `Preview ${runningVersion}`);
+        assert.equal((await page.locator('.hero__release [data-release="next"]').innerText()).trim(), runningVersion);
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
       } else {
         assert.equal(await page.locator('meta[name="md3-preview"]').count(), 0);
@@ -165,10 +168,10 @@ try {
       assert(previewSearch && searchBox && Math.abs(searchBox.x - previewSearch.x) < 2 && Math.abs(searchBox.y - previewSearch.y) < 2, 'preview rail search sits where stable does');
     }
     await page.goto(stable.url.origin + '/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
-    await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
+    await page.locator('.hero__release [data-release="next"]').click();
     await page.waitForURL('http://127.0.0.1:4301/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
-    await page.locator('m-chips.hero__release [part~="chip"][data-value="latest"]').click();
+    await page.locator('.hero__release [data-release="latest"]').click();
     await page.waitForURL('http://127.0.0.1:4300/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
     await page.goto(stable.url.origin + '/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
@@ -178,7 +181,7 @@ try {
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }
-  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer, rail search and toolbar switch pass at 1024/390 in light/dark.');
+  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site switch preserves location; marker, footer, rail search and toolbar switch pass at 1024/390 in light/dark.');
 } finally {
   clearTimeout(timeout); await browser?.close(); stable.stop(true); child.kill('SIGTERM'); await child.exited; await drain; await stderr;
 }

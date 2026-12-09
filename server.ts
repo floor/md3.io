@@ -78,6 +78,29 @@ const homeInstall = (): string => {
   + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div>';
 };
 
+// The home hero's install (the owner, 2026-12-09): the command block as on Get started, then the framework import in
+// its own block. The release choice moved to the art's floating toolbar (heroReleaseToolbar).
+const heroInstall = (): string => {
+  const release = previewContext.getStore() ? 'next' : 'latest';
+  return renderInstall('material', release)
+    + `<div class="hero__import-block"><div class="hero__import-row">${FRAMEWORKS.map(({ id, label }) => `<span class="hero__framework" data-for-framework="${id}">${renderElement('m-icon-button', { variant: 'standard', 'aria-label': `Framework: ${label}`, 'aria-haspopup': 'menu', icon: frameworkLogo(id) }, '', renderStyles)}</span>`).join('')}`
+    + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div></div>';
+};
+// The release switch on the hero's art: a floating toolbar, one labelled button per release with its version; the
+// site's own release is the tonal one. src/client/home-release.ts sends the other to the same page on its site.
+const heroReleaseToolbar = (): string => {
+  const preview = previewContext.getStore();
+  const current = preview ? 'next' : 'latest';
+  const buttons = offeredReleases().map(({ id, icon }) => {
+    const version = id === 'latest' ? releaseVersion('latest') : preview?.version ?? releaseVersion('next');
+    const name = [id === 'latest' ? 'Stable' : 'Preview', version].filter(Boolean).join(' ');
+    // The preview button shows its version alone, without the word (the owner, 2026-12-09).
+    const text = id === 'next' && version ? version : name;
+    return renderElement('m-button', { variant: id === current ? 'tonal' : 'text', size: 'xs', icon: readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim(), 'data-release': id, ...(id === current ? { 'data-current': '', 'aria-current': 'page' } : {}) }, escapeHtml(text), renderStyles);
+  }).join('');
+  return `<div class="hero__release" data-site-release="${current}">${renderElement('m-toolbar', { variant: 'floating', 'aria-label': 'Release site' }, 'HERO_RELEASE_ACTIONS', renderStyles).replace('HERO_RELEASE_ACTIONS', () => buttons)}</div>`;
+};
+
 const eta = new Eta({ views: resolve(root, 'src/server/shells'), cache: process.env.NODE_ENV === 'production' });
 const commonHeaders = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
 // Logical path → content-hashed path. Written by scripts/write-asset-manifest.ts.
@@ -592,7 +615,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
-  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
   // The scaffold's guide became its component page (2026-12-06): the guide's addresses answer 301 to its Develop tab.
   else if (scaffoldPublic && (path === '/develop/scaffold/' || path === '/develop/scaffold.md')) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.endsWith('.md') ? '/components/scaffold/develop.md' : '/components/scaffold/develop/' } });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
