@@ -6,11 +6,11 @@
  "read": "2026-12-06",
  "page": "https://m3.material.io/components/tabs/specs",
  "activeTokens": 83,
- "materialRef": "b5f454dca",
+ "materialRef": "origin/next",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
+   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
    "date": "2026-12-07"
   }
  },
@@ -42,9 +42,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -84,9 +83,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -130,9 +128,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -172,9 +169,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -214,9 +210,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -260,9 +255,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -302,9 +296,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.DividerHeight",
@@ -348,9 +341,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.DividerColor",
@@ -390,9 +382,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\",\"partGroup\":\"active-indicator\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -436,9 +427,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\",\"partGroup\":\"active-indicator\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -478,9 +468,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -524,9 +513,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -570,9 +558,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"secondary\",\"group\":\"with-icon\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -616,9 +603,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"secondary\",\"group\":\"with-icon\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -662,9 +648,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"secondary\",\"group\":\"with-icon\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -706,9 +691,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -751,9 +736,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -794,9 +779,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\",\"group\":\"with-icon\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -838,9 +822,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -883,9 +867,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -926,9 +910,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -968,9 +951,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1010,9 +992,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\",\"group\":\"with-label-text\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1052,9 +1033,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\",\"group\":\"with-label-text\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1094,9 +1074,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\",\"group\":\"with-label-text\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1136,9 +1115,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\",\"group\":\"with-label-text\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1180,9 +1158,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1225,9 +1203,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -1268,9 +1246,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1310,9 +1287,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.LabelTextFont",
@@ -1352,9 +1328,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1394,9 +1369,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1436,9 +1410,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1478,9 +1451,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1524,9 +1496,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.FocusLabelTextColor",
@@ -1566,9 +1537,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1612,9 +1582,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1658,9 +1627,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.HoverLabelTextColor",
@@ -1700,9 +1668,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1746,9 +1713,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1792,9 +1758,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The secondary tab container at rest has no elevation shadow paint."
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1834,9 +1799,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.ContainerElevation",
@@ -1876,9 +1840,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.ContainerHeight",
@@ -1921,9 +1884,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.ContainerShape",
@@ -2010,9 +1972,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2055,9 +2017,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2100,9 +2062,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2145,9 +2107,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2188,9 +2150,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2234,9 +2195,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2276,9 +2236,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2322,9 +2281,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2366,9 +2324,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2411,9 +2369,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2456,9 +2414,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2501,9 +2459,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2544,9 +2502,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2590,9 +2547,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2632,9 +2588,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2678,9 +2633,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2720,9 +2674,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "PrimaryNavigationTabTokens.ActiveIndicatorShape",
@@ -2850,9 +2803,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2895,9 +2848,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -2938,9 +2891,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\",\"group\":\"with-icon\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2980,9 +2932,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "PrimaryNavigationTabTokens.ContainerElevation",
@@ -3022,9 +2973,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3108,9 +3058,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"primary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "PrimaryNavigationTabTokens.ContainerShape",
@@ -3197,9 +3146,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3242,9 +3191,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3287,9 +3236,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3332,9 +3281,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "match",
+     "status": "no-value",
      "method": "measured"
     },
     "compose": {
@@ -3375,9 +3324,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3421,9 +3369,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3463,9 +3410,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3509,9 +3455,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3555,9 +3500,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"secondary\"}"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": "SecondaryNavigationTabTokens.PressedLabelTextColor",
@@ -3597,9 +3541,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3643,9 +3586,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the tabs fixture adds no state-layer part; measureNavigation exposes item, interaction and focusVisible only"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3687,10 +3629,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 29,
-  "mappedRows": 25,
+  "rowsWithMaterialValue": 9,
+  "mappedRows": 5,
   "unmappedRows": 4,
-  "materialTokens": 25,
+  "materialTokens": 5,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
