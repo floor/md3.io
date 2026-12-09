@@ -185,6 +185,11 @@ export function validateTokenExport(dir: string): ValidatedTokenExport {
 
     const data = parseJsonBuffer(bytes, name);
     if (!isRecord(data)) throw new Error(`Invalid export ${name}: expected an object`);
+    // totals.json (2026-12-09) carries the unique-token totals across the family files, not tokens.
+    if (name === 'totals.json') {
+      if (!isRecord(data.totals)) throw new Error('Invalid totals.json: totals must be an object');
+      continue;
+    }
     if (typeof data.schema !== 'number' || !Number.isFinite(data.schema)) {
       throw new Error(`Invalid export ${name}: numeric schema is required`);
     }
