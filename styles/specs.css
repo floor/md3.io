@@ -239,6 +239,8 @@
    the ring, its body the name and date. */
 .matrix-impl-card { min-height: 0; }
 .matrix-impl-media { justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px; text-align: start; font-family: var(--font-sans); }
+/* A card with several status facts (accepted deviations among them) grows past the stage's fixed height instead of clipping its last line. */
+.matrix-impl-media:has(.matrix-card__meta li:nth-child(4)) { height: auto; min-height: 200px; }
 .matrix-impl-card .matrix-card__figure { font: 400 36px/44px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
 .matrix-impl-card .matrix-card__figure span { font-size: 22px; color: var(--mtrl-sys-color-on-surface-variant); }
 .matrix-impl-card .matrix-card__caption { font: 400 14px/20px var(--font-sans); color: var(--mtrl-sys-color-on-surface-variant); }
