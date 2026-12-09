@@ -92,4 +92,5 @@
     <%~ include('primary-links', { ...it, withHome: true }) %>
   </dialog>
   <%~ include('search', { icon: it.icon }) %>
+  <% if (it.releaseToolbar) { %><%~ it.releaseToolbar %><% } %>
 </body></html>

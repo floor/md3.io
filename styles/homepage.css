@@ -593,7 +593,3 @@
 .home-hero__install { position: relative; box-sizing: border-box; width: min(100%, 472px); padding: 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / .2)); }
 .home-hero__install .hero__install { width: 100%; margin: 0; }
 .home-hero__install .hero__notes { margin-top: 12px; gap: 4px 14px; color: var(--mtrl-sys-color-on-surface-variant); }
-
-/* Preview release facts sit below the hero card, on the page's own surface. */
-.home-hero__preview { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
-.home-hero__preview-info { margin: 8px 0 0; color: var(--text-muted); font: 12px/1.5 var(--font-sans); text-align: center; }

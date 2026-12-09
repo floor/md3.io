@@ -59,7 +59,7 @@ let running = false;
 let server: Subprocess | null = null;
 let incoming: Subprocess | null = null;
 const port = Number(process.env.PORT || 4300);
-const liveReloadPort = Number(process.env.MD3_LIVE_RELOAD_PORT || 4301);
+const liveReloadPort = Number(process.env.MD3_LIVE_RELOAD_PORT || 4309);
 const encoder = new TextEncoder();
 const browsers = new Set<ReadableStreamDefaultController<Uint8Array>>();
 
