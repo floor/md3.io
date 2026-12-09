@@ -132,7 +132,9 @@ try {
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
       } else {
         assert.equal(await page.locator('meta[name="md3-preview"]').count(), 0);
-        assert.equal(await page.locator('#release-toolbar').count(), 0);
+        assert.equal(await page.locator('#release-toolbar').count(), 1);
+        assert.equal(await page.locator('#release-toolbar-stable').getAttribute('selected'), '');
+        assert.equal(await page.locator('#release-toolbar-preview').getAttribute('selected'), null);
         assert.equal(await page.getByRole('link', { name: 'Report an issue' }).count(), 0);
       }
       await page.screenshot({ path: `${artifacts}/${width}-${mode}-${site}-home.png` });
@@ -144,8 +146,10 @@ try {
     assert.equal(await label.textContent(), 'Preview');
     const toolbar = page.locator('#release-toolbar');
     assert.equal(await toolbar.isVisible(), true, 'the preview toolbar is in the first settled view');
-    assert.equal((await toolbar.innerText()).trim(), 'Stable');
-    assert.equal(await page.locator('#release-toolbar-stable').getAttribute('aria-label'), 'Switch to the stable release');
+    assert.match(await page.locator('#release-toolbar-stable').getAttribute('aria-label') ?? '', /^Stable( |$)/);
+    assert.match(await page.locator('#release-toolbar-preview').getAttribute('aria-label') ?? '', /^Preview( |$)/);
+    assert.equal(await page.locator('#release-toolbar-preview').getAttribute('selected'), '');
+    assert.equal(await page.locator('#release-toolbar-stable').getAttribute('selected'), null);
     assert.equal(await page.locator('#release-toolbar-stable').getAttribute('data-href'), 'http://127.0.0.1:4300/components/button/');
     if (width >= 600) {
       const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();

@@ -234,7 +234,7 @@ function page(path: string, title: string, description: string, template: string
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
   const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
-  const releaseToolbar = preview ? previewToolbar(current.href) : '';
+  const releaseToolbar = previewToolbar(current.href, preview ? 'next' : 'latest');
   return html(eta.render('base', {
     preview,
     icon, docFigures: data.docFigures === true,
