@@ -367,6 +367,7 @@
 /* Accepted deviation: accounted for, deliberately not measured — the success colour, ringed. */
 .status-dot--accepted-deviation { background: var(--md3-success, #1b873f); box-shadow: inset 0 0 0 1.5px var(--md3-on-success, #fff); }
 .token-impl--accepted-deviation { flex-wrap: wrap; }
+.token-impl--accepted-deviation .token-impl__value { overflow: visible; text-overflow: clip; white-space: normal; text-align: center; }
 .token-impl__detail { flex-basis: 100%; font-size: 12px; line-height: 16px; color: var(--mtrl-sys-color-on-surface-variant); }
 .matrix-tick--not-measurable, .matrix-tick--not-applicable { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-outline); }
 .component-coverage__status-note { display: flex; align-items: center; gap: 6px; color: var(--mtrl-sys-color-on-surface-variant); }
