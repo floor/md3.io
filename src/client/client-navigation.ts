@@ -271,7 +271,7 @@ async function styles(next: Document, signal: AbortSignal) {
 function nameTransitionContent() {
   document.documentElement.style.viewTransitionName = 'none';
   // Shell chrome stays out of snapshots, so the real drawer pill keeps animating on screen.
-  for (const shellElement of document.querySelectorAll<HTMLElement>('.header, #site-primary-rail, #site-primary-bar, m-drawer.site-drawer')) shellElement.style.viewTransitionName = 'none';
+  for (const shellElement of document.querySelectorAll<HTMLElement>('.header, #site-primary-rail, #site-primary-bar, .release-toolbar, m-drawer.site-drawer')) shellElement.style.viewTransitionName = 'none';
   // The modal drawer leaves as part of the same transition: it slides out from its last frame
   // while the content changes behind it, instead of vanishing when the page swaps.
   const modalDrawer = document.querySelector<HTMLDialogElement>('#site-nav-dialog');

@@ -125,6 +125,7 @@ try {
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
       } else {
         assert.equal(await page.locator('meta[name="md3-preview"]').count(), 0);
+        assert.equal(await page.locator('#release-toolbar').count(), 0);
         assert.equal(await page.getByRole('link', { name: 'Report an issue' }).count(), 0);
       }
       await page.screenshot({ path: `${artifacts}/${width}-${mode}-${site}-home.png` });
@@ -134,11 +135,16 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'next', 'preview deep links ignore a saved Latest choice');
     const label = page.locator('#site-primary-rail [data-preview-label]');
     assert.equal(await label.textContent(), 'Preview');
+    const toolbar = page.locator('#release-toolbar');
+    assert.equal(await toolbar.isVisible(), true, 'the preview toolbar is in the first settled view');
+    assert.equal((await toolbar.innerText()).trim(), 'Stable');
+    assert.equal(await page.locator('#release-toolbar-stable').getAttribute('aria-label'), 'Switch to the stable release');
+    assert.equal(await page.locator('#release-toolbar-stable').getAttribute('data-href'), 'https://md3.io/components/button/');
     if (width >= 600) {
       const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
       const labelBox = await label.boundingBox(); assert(searchBox && labelBox && labelBox.y >= searchBox.y + searchBox.height, 'rail Preview label follows search');
     } else {
-      assert.equal(await page.locator('.header [data-preview-label]').isVisible(), true, 'the phone header identifies a preview deep link');
+      assert.equal(await page.locator('.header [data-preview-label]').count(), 0, 'the phone header no longer duplicates the preview toolbar');
     }
     await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-deep.png` });
     await page.locator('.site-footer').scrollIntoViewIfNeeded();

@@ -425,3 +425,20 @@ body {
 @media (scripting: none) and (max-width: 839px) {
     .layout .component-tab-layout > .component-list { display: block; }
 }
+
+/* The preview site's switch back to stable: the floating toolbar in the bottom end
+   corner, above the phone navigation bar and clear of the scrollbar from 600px.
+   The pill itself is the component's. */
+.release-toolbar {
+    position: fixed;
+    z-index: 80;
+    inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--site-nav-bar-space) + 16px);
+    max-width: calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+}
+@media (min-width: 600px) {
+    .release-toolbar {
+        inset-inline-end: max(24px, env(safe-area-inset-right, 0px));
+        bottom: 24px;
+    }
+}

@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { loadPreviewMetadata, previewResponse, previewHomeInfo, type PreviewMetadata } from './src/server/next-preview';
+import { previewToolbar } from './src/server/preview-toolbar';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
 import { withDocsFigures } from './src/server/docs-figures';
@@ -51,6 +52,7 @@ import { externalLinksInNewTab } from './src/server/external-links';
 import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, type ArticleDates } from './src/server/seo';
 
 const previewContext = new AsyncLocalStorage<PreviewMetadata | null>();
+const requestUrl = new AsyncLocalStorage<URL>();
 const previewLabel = '<span class="mtrl-label-small" data-preview-label>Preview</span>';
 
 /** The home hero's install block, with material's chips to choose the release. */
@@ -232,6 +234,8 @@ function page(path: string, title: string, description: string, template: string
   const css: StylesheetBundle = template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
+  const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
+  const releaseToolbar = preview ? previewToolbar(current.href) : '';
   return html(eta.render('base', {
     preview, previewInfo,
     icon, docFigures: data.docFigures === true,
@@ -239,7 +243,7 @@ function page(path: string, title: string, description: string, template: string
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
     markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar: preview ? appBar.replace(searchButton, previewLabel + searchButton) : appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
@@ -726,8 +730,8 @@ export const createRequestHandler = (
     const url = new URL(request.url);
     options?.onRender?.(`${url.pathname}${url.search}`);
     const routeReq = key && isHead ? new Request(request.url, { method: 'GET' }) : request;
-    const rendered = await previewContext.run(metadata, async () =>
-      previewResponse(await routeRequest(routeReq, metadata !== null), metadata, isHead && !key));
+    const rendered = await requestUrl.run(url, () => previewContext.run(metadata, async () =>
+      previewResponse(await routeRequest(routeReq, metadata !== null), metadata, isHead && !key)));
     if (key && isCacheableHtmlResponse(rendered)) {
       const body = new Uint8Array(await rendered.arrayBuffer());
       const entry = { status: rendered.status, headers: [...rendered.headers.entries()], body };

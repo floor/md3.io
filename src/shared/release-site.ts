@@ -6,3 +6,14 @@ export function releaseSiteUrl(release: 'latest' | 'next', current: string): str
   destination.port = '';
   return destination.href;
 }
+
+/** The same page on the stable site. A component Specs tab, which stable does not offer, opens that component's Overview. */
+export function stableSwitchUrl(current: string): string {
+  const source = new URL(current);
+  const specs = /^\/components\/([a-z-]+)\/specs\/$/.exec(source.pathname);
+  if (specs) source.pathname = `/components/${specs[1]}/`;
+  source.protocol = 'https:';
+  source.hostname = 'md3.io';
+  source.port = '';
+  return source.href;
+}
