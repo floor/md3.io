@@ -25,6 +25,7 @@ export function previewToolbar(current: string, release: 'latest' | 'next'): str
   const actions = renderElement('m-icon-button', {
     id: 'release-toolbar-stable',
     variant: 'standard',
+    size: 'xs',
     toggle: true,
     ...(release === 'latest' ? { selected: true, 'data-current': true } : {}),
     'aria-label': stableLabel,
@@ -36,6 +37,7 @@ export function previewToolbar(current: string, release: 'latest' | 'next'): str
     + renderElement('m-icon-button', {
       id: 'release-toolbar-preview',
       variant: 'standard',
+    size: 'xs',
       toggle: true,
       ...(release === 'next' ? { selected: true, 'data-current': true } : {}),
       'aria-label': previewLabel,
@@ -48,8 +50,10 @@ export function previewToolbar(current: string, release: 'latest' | 'next'): str
     id: 'release-toolbar',
     variant: 'floating',
     'aria-label': 'Release site',
-  }, 'TOOLBAR_ACTIONS', renderStyles).replace('TOOLBAR_ACTIONS', () => actions);
+  }, 'TOOLBAR_ACTIONS', renderStyles).replace('TOOLBAR_ACTIONS', () => actions)
+    // An exception to the components rule (the owner, 2026-12-09): the same 6px inset on all four sides.
+    .replace('shadowrootdelegatesfocus="">', () => 'shadowrootdelegatesfocus=""><style data-even>.mtrl-toolbar__bar{min-height:0!important;padding:6px!important;transition:none!important}</style>');
   const tips = renderElement('m-tooltip', { for: 'release-toolbar-stable', text: stableLabel, position: 'top' }, '', renderStyles)
     + renderElement('m-tooltip', { for: 'release-toolbar-preview', text: previewLabel, position: 'top' }, '', renderStyles);
-  return `<div class="release-toolbar ${HEADER_SCOPE}">${bar}${tips}</div>`;
+  return `<div class="release-toolbar ${HEADER_SCOPE}">${bar}${tips}<script>(()=>{const css='.mtrl-toolbar__bar{min-height:0!important;padding:6px!important;transition:none!important}';for(const t of document.querySelectorAll('.hero__release m-toolbar,#release-toolbar')){const root=t.shadowRoot;if(!root||root.__even)continue;root.__even=true;const add=()=>{if(!root.querySelector('style[data-even]')){const s=document.createElement('style');s.setAttribute('data-even','');s.textContent=css;root.append(s);}};add();new MutationObserver(add).observe(root,{childList:true});}})();</script></div>`;
 }

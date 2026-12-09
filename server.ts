@@ -88,6 +88,12 @@ const heroInstall = (): string => {
 };
 // The release switch on the hero's art: a floating toolbar, one labelled button per release with its version; the
 // site's own release is the tonal one. src/client/home-release.ts sends the other to the same page on its site.
+// An exception to the components rule (the owner, 2026-12-09): the release toolbars hug their XS buttons, the same
+// 6px inset on all four sides, so their shadow styles get a small override.
+const EVEN_TOOLBAR_CSS = '.mtrl-toolbar__bar{min-height:0!important;padding:6px!important;transition:none!important}';
+// The component re-renders its shadow root when it upgrades, so a script puts the style back at once (a microtask, before paint).
+const EVEN_TOOLBAR_SCRIPT = `<script>(()=>{const keep=(t,css)=>{const root=t.shadowRoot;if(!root||root.__even)return;root.__even=true;const add=()=>{if(!root.querySelector('style[data-even]')){const s=document.createElement('style');s.setAttribute('data-even','');s.textContent=css;root.append(s);}};add();new MutationObserver(add).observe(root,{childList:true});};for(const t of document.querySelectorAll('.hero__release m-toolbar,#release-toolbar'))keep(t,'${EVEN_TOOLBAR_CSS}');for(const b of document.querySelectorAll('.hero__release m-button'))keep(b,'.mtrl-button--icon{padding-inline:12px!important}');})();</script>`;
+const evenToolbar = (html: string): string => html.replace('shadowrootdelegatesfocus="">', () => `shadowrootdelegatesfocus=""><style data-even>${EVEN_TOOLBAR_CSS}</style>`);
 const heroReleaseToolbar = (): string => {
   const preview = previewContext.getStore();
   const current = preview ? 'next' : 'latest';
@@ -96,9 +102,9 @@ const heroReleaseToolbar = (): string => {
     const name = [id === 'latest' ? 'Stable' : 'Preview', version].filter(Boolean).join(' ');
     // The preview button shows its version alone, without the word (the owner, 2026-12-09).
     const text = id === 'next' && version ? version : name;
-    return renderElement('m-button', { variant: id === current ? 'tonal' : 'text', size: 'xs', icon: readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim(), 'data-release': id, ...(id === current ? { 'data-current': '', 'aria-current': 'page' } : {}) }, escapeHtml(text), renderStyles);
+    return renderElement('m-button', { variant: id === current ? 'tonal' : 'text', size: 'xs', icon: readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim(), 'data-release': id, ...(id === current ? { 'data-current': '', 'aria-current': 'page' } : {}) }, escapeHtml(text), renderStyles).replace('shadowrootdelegatesfocus="">', () => `shadowrootdelegatesfocus=""><style data-even>.mtrl-button--icon{padding-inline:12px!important}</style>`);
   }).join('');
-  return `<div class="hero__release" data-site-release="${current}">${renderElement('m-toolbar', { variant: 'floating', 'aria-label': 'Release site' }, 'HERO_RELEASE_ACTIONS', renderStyles).replace('HERO_RELEASE_ACTIONS', () => buttons)}</div>`;
+  return `<div class="hero__release" data-site-release="${current}">${evenToolbar(renderElement('m-toolbar', { variant: 'floating', 'aria-label': 'Release site' }, 'HERO_RELEASE_ACTIONS', renderStyles)).replace('HERO_RELEASE_ACTIONS', () => buttons)}${EVEN_TOOLBAR_SCRIPT}</div>`;
 };
 
 const eta = new Eta({ views: resolve(root, 'src/server/shells'), cache: process.env.NODE_ENV === 'production' });
