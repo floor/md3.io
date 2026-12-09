@@ -191,6 +191,12 @@ export const setLabel = (set: string): string => {
 
 /** What a token sets, for the subheads inside a state (the owner, 2026-12-06: group by size, spacing, colour, shape). */
 const KINDS = ['Colour', 'Shape', 'Size', 'Spacing', 'Typography', 'Elevation', 'Opacity', 'Motion', 'Other'] as const;
+/** Each kind's symbol in the Kind column (the owner, 2026-12-08). */
+const KIND_ICON: Record<typeof KINDS[number], string> = {
+  Colour: symbols.palette, Shape: symbols.roundedCorner, Size: symbols.straighten, Spacing: symbols.spaceBar, Typography: symbols.textFields,
+  Elevation: symbols.layers, Opacity: symbols.opacity, Motion: symbols.animation, Other: symbols.moreHoriz,
+};
+const kindCell = (token: Token) => { const kind = kindOf(token); return `<span class="token-kind-icon" role="img" aria-label="${kind}" title="${kind}">${KIND_ICON[kind]}</span>`; };
 export const kindOf = (token: Token): typeof KINDS[number] => {
   const kinds: Record<string, typeof KINDS[number]> = { colour: 'Colour', shape: 'Shape', typography: 'Typography', elevation: 'Elevation', easing: 'Motion' };
   if (kinds[token.kind]) return kinds[token.kind]!;
@@ -250,7 +256,8 @@ export const visual = (token: Token): string => {
     return `<span class="token-value token-value--shape"><span class="token-shape" style="--corner:${radius}">${corner ? escape(corner) : ''}</span></span>`;
   }
   if (token.kind === 'elevation') return `<span class="token-value token-value--elevation"><span class="token-tile"></span>${ref}</span>`;
-  if (token.kind === 'typography') return `<span class="token-value token-value--type"><span>Aa</span>${ref}</span>`;
+  // The kind's own column names typography now; the box keeps the value (the owner, 2026-12-08: no "Aa").
+  if (token.kind === 'typography') return `<span class="token-value token-value--type">${ref || escape(short(token.resolved ?? token.value))}</span>`;
   const resolved = token.resolved === null || token.resolved === undefined ? '' : String(token.resolved);
   if (reference) return `<span class="token-value">${resolved ? `<span>${escape(short(resolved))}</span>` : ''}${ref}</span>`;
   return `<span class="token-value">${escape(short(token.resolved ?? token.value))}</span>`;
@@ -300,6 +307,11 @@ export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['mat
 
 const DOT: Record<string, string> = { match: 'match', differs: 'drift', candidate: 'candidate', 'not-yet-measured': 'not-yet-measured', 'not-measurable': 'not-measurable', 'no-value': 'no-value', 'not-applicable': 'not-applicable', 'accepted-deviation': 'accepted-deviation', 'not-implemented': 'not-implemented' };
 export const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
+/** A token's status as an icon in a circle (the owner, 2026-12-08): a check for a match (its value is M3's, shown once
+ *  in M3's column), a cross for a difference, a clock for a value not measured yet, a dash for none; the rings
+ *  (generated, not measurable, not applicable) keep their outline. */
+const MARK: Record<string, string> = { match: symbols.check, differs: symbols.close, candidate: symbols.close, 'not-yet-measured': symbols.schedule, 'no-value': symbols.remove, 'not-measurable': symbols.visibilityOff, 'not-applicable': '' };
+const mark = (status: string, label = '') => `<span class="token-mark token-mark--${status}"${label ? ` role="img" aria-label="${escape(label)}"` : ' aria-hidden="true"'}>${MARK[status] ?? ''}</span>`;
 
 // An implementation's value: a colour as the same swatch as M3's, in the scheme shown, its role on hover (the owner,
 // 2026-12-06); anything else as text. A colour whose role does not resolve draws M3's swatch when it matches M3.
@@ -319,14 +331,16 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
     const detail = `${reason ? escape(reason) : STATUS_LABEL[status]}${issueLink(impl.issue)}`;
     return `<span class="token-impl token-impl--accepted-deviation" data-col="${id}"><span class="token-impl__value" title="${escape(said)}">${escape(STATUS_LABEL[status])}</span>${dot(status, said)}<span class="token-impl__detail">${detail}</span></span>`;
   }
+  // A match repeats M3's value, and the states without a value have nothing to show: the mark alone, the value on hover.
+  if (!['differs', 'candidate'].includes(status)) return `<span class="token-impl token-impl--${status}" data-col="${id}" title="${escape(status === 'match' ? `${short(impl.value)} · ${said}` : said)}">${mark(status, said)}</span>`;
   if (token.kind === 'colour' && typeof impl.value === 'string') {
     const m3Role = token.colour?.role?.startsWith('md.sys.color.') ? roles.get(roleKey(token.colour.role)) : undefined;
     const role = roles.get(roleKey(impl.value)) ?? (status === 'match' ? m3Role : undefined);
     // material's colours are measured as computed values and compared in the baseline schemes (conformance, 2026-12-06).
     const how = id === 'material' ? ' · Checked against the baseline light and dark schemes' : '';
-    if (role) return `<span class="token-impl token-impl--colour" data-col="${id}" title="${escape(`${impl.value} · ${said}${how}`)}">${swatch(role)}${dot(status, said)}</span>`;
+    if (role) return `<span class="token-impl token-impl--colour" data-col="${id}" title="${escape(`${impl.value} · ${said}${how}`)}">${mark(status, said)}${swatch(role)}</span>`;
   }
-  return `<span class="token-impl" data-col="${id}"><span class="token-impl__value" title="${escape(short(impl.value))}">${escape(short(impl.value))}</span>${dot(status, said)}</span>`;
+  return `<span class="token-impl" data-col="${id}">${mark(status, said)}<span class="token-impl__value" title="${escape(short(impl.value))}">${escape(short(impl.value))}</span></span>`;
 };
 
 /** Shared folder label: the caller supplies plain text or a component link. */
@@ -335,13 +349,13 @@ export const tokenFolderLabel = (labelHtml: string, count: number): string => `<
 /** Shared cell contents for both a component table and the virtual Matrix. */
 export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
-  + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
-export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
+  + kindCell(token) + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
+export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span class="token-colhead__kind">Kind</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
 const conditionalStatuses = ['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented'] as const;
 export const tokenStatuses = (token: Token) => [...new Set(['material', 'compose'].map(id => implementationStatus(token, id)))];
 export const hasTokenStatus = (tokens: Token[], status: string) => tokens.some(t => tokenStatuses(t).includes(status as ReturnType<typeof implementationStatus>));
 export const hasCandidates = (tokens: Token[]) => hasTokenStatus(tokens, 'candidate');
-export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}${conditionalStatuses.filter(s => hasTokenStatus(tokens, s)).map(s => `<li data-status-legend="${s}"${s === 'candidate' ? ' data-candidate-legend' : ''}${hasTokenStatus(shown, s) ? '' : ' hidden'}>${dot(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
+export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${mark(s)}${STATUS_LABEL[s]}</li>`).join('')}${conditionalStatuses.filter(s => hasTokenStatus(tokens, s)).map(s => `<li data-status-legend="${s}"${s === 'candidate' ? ' data-candidate-legend' : ''}${hasTokenStatus(shown, s) ? '' : ' hidden'}>${mark(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
 
 const measured = (t: Token) => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.material?.status ?? ''));
 

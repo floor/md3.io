@@ -224,6 +224,17 @@
 :root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
 .status-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .status-dot--match { background: var(--mtrl-sys-color-primary); }
+/* A token's status mark (the owner, 2026-12-08): an icon in a tinted circle, the dot's colour. */
+.token-mark { --mark: var(--mtrl-sys-color-outline); flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; color: var(--mark); background: color-mix(in srgb, var(--mark) 14%, transparent); }
+.token-mark svg { width: 18px; height: 18px; }
+.token-mark--match { --mark: var(--mtrl-sys-color-primary); }
+.token-mark--differs { --mark: var(--mtrl-sys-color-tertiary); }
+.token-mark--candidate { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mark); }
+.token-mark--not-measurable { background: transparent; border: 1.5px dashed var(--mark); }
+.token-mark--not-applicable { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mark); }
+.token-legend .token-mark { width: 18px; height: 18px; }
+.token-legend .token-mark svg { width: 12px; height: 12px; }
+.token-legend .token-mark--not-measurable { border-width: 1px; }
 .status-dot--drift { background: var(--mtrl-sys-color-tertiary); }
 .status-dot--no-value { background: var(--mtrl-sys-color-outline-variant); }
 /* Not applicable: outside the count, a ring rather than a dot. */
@@ -248,7 +259,7 @@
 
 /* The M3 token table (local only, behind a flag; src/server/specs-tokens.ts): M3's token tables, with material's,
    Compose Material 3's and Flutter's values beside M3's. */
-.token-table { --token-cols: minmax(220px, 1fr) 168px repeat(2, minmax(120px, 168px)); }
+.token-table { --token-cols: minmax(220px, 1fr) 40px 168px repeat(2, minmax(120px, 168px)); }
 /* The set menu on the left, compact and outlined; a small search on the right (the owner, 2026-12-06). */
 .token-toolbar { flex-wrap: nowrap; gap: 16px; padding: 16px 16px 8px; }
 .token-toolbar .token-set { flex: 0 1 300px; min-width: 0; }
@@ -267,6 +278,11 @@
 .token-empty { margin: 0; padding: 24px; text-align: center; color: var(--text-muted); }
 .token-colhead { display: grid; grid-template-columns: var(--token-cols); gap: 16px; align-items: center; padding: 10px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
 .token-colhead > span:not(:first-child) { text-align: center; }
+/* The implementations' columns start at the left, the status mark first (the owner, 2026-12-08). */
+.token-colhead > span[data-col] { text-align: start; }
+/* Each token's kind as a symbol, in a column of its own (the owner, 2026-12-08). */
+.token-kind-icon { display: grid; place-items: center; color: var(--mtrl-sys-color-on-surface-variant); }
+.token-kind-icon svg { width: 20px; height: 20px; }
 /* Above .token-table .token-row's display: grid, or a filtered row stays drawn. */
 .token-set-body[hidden], .token-group[hidden], .token-table .token-row[hidden], .token-table .token-kind[hidden] { display: none; }
 .token-group { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
@@ -301,19 +317,18 @@
 .token-shape { display: grid; place-items: center; font: 400 11px/14px var(--font-mono, ui-monospace, monospace); color: var(--mtrl-sys-color-on-primary-container); width: 88px; height: 36px; border: 2px solid var(--mtrl-sys-color-primary); border-radius: var(--corner); background: var(--mtrl-sys-color-primary-container); }
 .token-tile { width: 48px; height: 40px; border-radius: 8px; background: var(--mtrl-sys-color-surface-container-lowest); box-shadow: 0 1px 3px 1px color-mix(in srgb, var(--mtrl-sys-color-shadow) 15%, transparent), 0 1px 2px color-mix(in srgb, var(--mtrl-sys-color-shadow) 30%, transparent); }
 .token-value--type { background: var(--mtrl-sys-color-surface-container); }
-.token-value--type > span:first-child { font: 500 22px/28px var(--font-sans); }
 /* M3's full value on the cell itself (the owner, 2026-12-06), small, in the mono face of the token keys. */
 .token-value:has(.token-value__ref) { gap: 4px; padding-block: 8px; }
 .token-value__ref { font: 400 11px/14px var(--font-mono, ui-monospace, monospace); color: var(--text-muted); overflow-wrap: normal; }
-.token-impl { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
+.token-impl { display: flex; align-items: center; justify-content: flex-start; gap: 6px; min-width: 0; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
 .token-impl__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (width < 840px) {
   .token-table { --token-cols: minmax(0, 1fr) 120px; }
-  .token-colhead > [data-col], .token-row > .token-impl { display: none; }
+  .token-colhead > :is([data-col], .token-colhead__kind), .token-row > :is(.token-impl, .token-kind-icon) { display: none; }
 }
 
 /* The Matrix shares a component table's density and phone columns. Autosize measures wrapped rows. */
-.matrix--tokens { --token-cols: minmax(220px, 1fr) 168px repeat(2, minmax(120px, 168px)); }
+.matrix--tokens { --token-cols: minmax(220px, 1fr) 40px 168px repeat(2, minmax(120px, 168px)); }
 .matrix--tokens .matrix-list .matrix-row { height: auto; border-top: 0; }
 .matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px; box-sizing: border-box; }
 .matrix--tokens .token-row__name { overflow-wrap: anywhere; }
