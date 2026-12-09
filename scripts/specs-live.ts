@@ -94,6 +94,7 @@ function compareCoverageCounts(currentDir: string, head: LiveHead): string[] {
     ['notYetMeasured', head.counts.notYetMeasured, cov.notYetMeasured],
     ['notMeasurable', head.counts.notMeasurable, cov.notMeasurable],
     ['notApplicable', head.counts.notApplicable, cov.notApplicable],
+    ['acceptedDeviation', head.counts.acceptedDeviation ?? 0, cov.acceptedDeviation],
   ];
   return checks
     .filter(([, expected, actual]) => expected !== actual)

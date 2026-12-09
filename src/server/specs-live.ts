@@ -1,5 +1,5 @@
 // Pure validation for live M3 token export folders (.specs-live/incoming -> .specs-live/current).
-// head.json schema 1: material commit/branch, generatedAt (ISO UTC), m3Snapshot, counts, and per-file sha256.
+// head.json schema 1 or 2 (2 adds counts.acceptedDeviation): material commit/branch, generatedAt (ISO UTC), m3Snapshot, counts, and per-file sha256.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,6 +14,10 @@ export interface LiveHeadCounts {
   notMeasurable: number;
   notImplemented: number;
   notApplicable: number;
+  /** Head schema 2 only: in the denominator, accounted for, but not measured. */
+  acceptedDeviation?: number;
+  /** Only when head.json carries it; never invented. */
+  total?: number;
 }
 
 export interface LiveHeadFile {
@@ -22,7 +26,7 @@ export interface LiveHeadFile {
 }
 
 export interface LiveHead {
-  schema: 1;
+  schema: 1 | 2;
   material: { commit: string; branch: string };
   generatedAt: string;
   m3Snapshot: string;
@@ -56,10 +60,11 @@ const COUNT_KEYS = [
   'notApplicable',
 ] as const;
 
-/** Validate head.json (schema 1) in one place. */
+/** Validate head.json (schema 1 or 2) in one place. Schema 2 adds counts.acceptedDeviation. */
 export function validateHead(raw: unknown): LiveHead {
   if (!isRecord(raw)) throw new Error('Invalid head.json: expected an object');
-  if (raw.schema !== 1) throw new Error(`Invalid head.json: schema must be 1 (got ${JSON.stringify(raw.schema)})`);
+  if (raw.schema !== 1 && raw.schema !== 2) throw new Error(`Invalid head.json: schema must be 1 or 2 (got ${JSON.stringify(raw.schema)})`);
+  const schema = raw.schema;
 
   if (!isRecord(raw.material)) throw new Error('Invalid head.json: material must be an object');
   if (typeof raw.material.commit !== 'string' || !FULL_SHA_RE.test(raw.material.commit)) {
@@ -88,6 +93,28 @@ export function validateHead(raw: unknown): LiveHead {
   if (counts.measured !== counts.match + counts.candidate + counts.differs) {
     throw new Error(`Invalid head.json: counts.measured (${counts.measured}) must equal match + candidate + differs (${counts.match + counts.candidate + counts.differs})`);
   }
+  const resultCounts = counts as LiveHeadCounts;
+  if (schema === 2) {
+    const acceptedDeviation = raw.counts.acceptedDeviation;
+    if (typeof acceptedDeviation !== 'number' || !Number.isInteger(acceptedDeviation) || acceptedDeviation < 0) {
+      throw new Error('Invalid head.json: counts.acceptedDeviation must be a non-negative integer');
+    }
+    resultCounts.acceptedDeviation = acceptedDeviation;
+    const denominator = counts.measured + counts.notYetMeasured + counts.notMeasurable + counts.notImplemented + acceptedDeviation;
+    if (counts.denominator !== denominator) {
+      throw new Error(`Invalid head.json: counts.denominator (${counts.denominator}) must equal measured + notYetMeasured + notMeasurable + notImplemented + acceptedDeviation (${denominator})`);
+    }
+    if ('total' in raw.counts) {
+      const total = raw.counts.total;
+      if (typeof total !== 'number' || !Number.isInteger(total) || total < 0) {
+        throw new Error('Invalid head.json: counts.total must be a non-negative integer');
+      }
+      resultCounts.total = total;
+      if (total !== counts.denominator + counts.notApplicable) {
+        throw new Error(`Invalid head.json: counts.total (${total}) must equal denominator + notApplicable (${counts.denominator + counts.notApplicable})`);
+      }
+    }
+  }
 
   if (!Array.isArray(raw.files) || raw.files.length === 0) {
     throw new Error('Invalid head.json: files must be a non-empty array');
@@ -110,11 +137,11 @@ export function validateHead(raw: unknown): LiveHead {
   }
 
   return {
-    schema: 1,
+    schema,
     material: { commit: raw.material.commit, branch: raw.material.branch },
     generatedAt: raw.generatedAt,
     m3Snapshot: raw.m3Snapshot,
-    counts: counts as LiveHeadCounts,
+    counts: resultCounts,
     files,
   };
 }

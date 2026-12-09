@@ -115,7 +115,7 @@ describe('validateHead and validateTokenExport (schema 1)', () => {
       counts: defaultCounts([sampleToken('k')]),
       files: [{ name: 'buttons-family.json', sha256: '0'.repeat(64) }],
     };
-    expect(() => validateHead({ ...valid, schema: 2 })).toThrow(/schema/);
+    expect(() => validateHead({ ...valid, schema: 3 })).toThrow(/schema/);
     expect(() => validateHead({ ...valid, material: { commit: 'abcdef1', branch: 'next' } })).toThrow(/40-char/);
     expect(() => validateHead({ ...valid, generatedAt: '2026-12-08T09:00:00+02:00' })).toThrow(/ISO UTC/);
     expect(() => validateHead({ ...valid, counts: { ...valid.counts, measured: 99 } })).toThrow(/measured/);
@@ -168,6 +168,49 @@ describe('validateHead and validateTokenExport (schema 1)', () => {
       files: [{ name: 'buttons-family.json', sha256: sha256(invalidTokens) }],
     }));
     expect(() => validateTokenExport(badToken)).toThrow(/implementations/);
+  });
+});
+
+describe('validateHead (schema 2)', () => {
+  const counts2 = {
+    denominator: 4598, measured: 3283, match: 3084, candidate: 144, differs: 55,
+    notYetMeasured: 978, notMeasurable: 38, notImplemented: 273, notApplicable: 124, acceptedDeviation: 26,
+  };
+  const head2 = (counts: Record<string, unknown>) => ({
+    schema: 2,
+    material: { commit: COMMIT_A, branch: 'next' },
+    generatedAt: '2026-12-09T09:00:00Z',
+    m3Snapshot: '2026-12-07',
+    counts,
+    files: [{ name: 'buttons-family.json', sha256: '0'.repeat(64) }],
+  });
+
+  test('accepts schema 2 with acceptedDeviation, with and without a total', () => {
+    const withoutTotal = validateHead(head2(counts2));
+    expect(withoutTotal.schema).toBe(2);
+    expect(withoutTotal.counts.acceptedDeviation).toBe(26);
+    expect(withoutTotal.counts.total).toBeUndefined();
+    const withTotal = validateHead(head2({ ...counts2, total: 4722 }));
+    expect(withTotal.counts.total).toBe(4722);
+  });
+
+  test('schema 1 keeps working and carries no acceptedDeviation', () => {
+    const head1 = validateHead({ ...head2(counts2), schema: 1 });
+    expect(head1.schema).toBe(1);
+    expect(head1.counts.acceptedDeviation).toBeUndefined();
+  });
+
+  test('rejects a schema 2 head that breaks either invariant', () => {
+    expect(() => validateHead(head2({ ...counts2, denominator: 4599 }))).toThrow(/denominator/);
+    expect(() => validateHead(head2({ ...counts2, total: 4723 }))).toThrow(/total/);
+    expect(() => validateHead(head2({ ...counts2, measured: 3284 }))).toThrow(/measured/);
+  });
+
+  test('rejects a schema 2 head with a missing or invalid acceptedDeviation', () => {
+    const { acceptedDeviation: _dropped, ...without } = counts2;
+    expect(() => validateHead(head2(without))).toThrow(/acceptedDeviation/);
+    expect(() => validateHead(head2({ ...counts2, acceptedDeviation: -1 }))).toThrow(/acceptedDeviation/);
+    expect(() => validateHead(head2({ ...counts2, acceptedDeviation: 1.5 }))).toThrow(/acceptedDeviation/);
   });
 });
 
