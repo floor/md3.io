@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { loadPreviewMetadata, previewResponse, previewHomeInfo, type PreviewMetadata } from './src/server/next-preview';
+import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './src/server/next-preview';
 import { previewToolbar } from './src/server/preview-toolbar';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
@@ -200,7 +200,6 @@ const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, hr
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const preview = previewContext.getStore() ?? null;
-  const previewInfo = preview ? previewHomeInfo(preview) : '';
   const isStylesDoc = isStylesGuide(path);
   const isDocs = path.startsWith('/develop/');
   const isStart = path.startsWith(GET_STARTED_HREF);
@@ -225,7 +224,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, preview, previewInfo, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
@@ -237,7 +236,7 @@ function page(path: string, title: string, description: string, template: string
   const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
   const releaseToolbar = preview ? previewToolbar(current.href) : '';
   return html(eta.render('base', {
-    preview, previewInfo,
+    preview,
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).

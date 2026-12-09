@@ -120,8 +120,8 @@ try {
       if (site === 'preview') {
         assert.equal(response!.headers()['x-robots-tag'], 'noindex');
         assert.match(await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '', new RegExp(`^material ${runningVersion.replaceAll('.', '\\.')}\\; next [a-f0-9]{7,40}$`));
+        assert.equal(await page.locator('.home-hero__preview-info').count(), 0);
         assert.equal(await page.locator('m-chip[value="next"]').innerText(), `Preview ${runningVersion}`);
-        assert.match(await page.locator('.home-hero__preview-info').innerText(), /(?:Published|Publish date unavailable).*md3\.io next [a-f0-9]{7,40}/);
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
       } else {
         assert.equal(await page.locator('meta[name="md3-preview"]').count(), 0);

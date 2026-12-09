@@ -65,8 +65,8 @@ describe('opt-in preview responses', () => {
         expect(body).toContain('data-site-release="next"');
         expect(body).toContain('value="next"');
         expect(body).toContain('doc-install__release--default" data-release="next"');
-        expect(body).toContain('6 Dec 2026');
-        expect(body).toContain('md3.io next 123abcd');
+        expect(body).not.toContain('home-hero__preview-info');
+        expect(body).not.toContain('6 Dec 2026');
       }
     }
   });
