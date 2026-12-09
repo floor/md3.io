@@ -266,9 +266,10 @@ export const statusOf = (status: string) => {
   if (status === 'not-yet-measured' || status === 'measured-planned') return 'not-yet-measured';
   if (status === 'not-measurable') return 'not-measurable';
   if (status === 'accepted-deviation') return 'accepted-deviation';
+  if (status === 'not-implemented') return 'not-implemented';
   return status === 'not-applicable' ? 'not-applicable' : 'no-value';
 };
-const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable', 'not-yet-measured': 'Not yet measured', 'not-measurable': 'Not measurable', 'accepted-deviation': 'Accepted deviation' };
+const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable', 'not-yet-measured': 'Not yet measured', 'not-measurable': 'Not measurable', 'accepted-deviation': 'Accepted deviation', 'not-implemented': 'Not implemented' };
 
 /** Legacy missing material values have not been measured yet; other implementations have not declared them. */
 export const implementationStatus = (token: Token, id: string) => {
@@ -288,15 +289,16 @@ export function tokenCoverage(tokens: Token[], id: string) {
   const notMeasurable = statuses.filter(s => s === 'not-measurable').length;
   const notApplicable = statuses.filter(s => s === 'not-applicable').length;
   const acceptedDeviation = statuses.filter(s => s === 'accepted-deviation').length;
+  const notImplemented = statuses.filter(s => s === 'not-implemented').length;
   const valued = match + differs + candidate, rawTotal = tokens.length, total = rawTotal - notApplicable;
-  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, acceptedDeviation, valued, accounted: valued + acceptedDeviation, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
+  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, acceptedDeviation, notImplemented, valued, accounted: valued + acceptedDeviation, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
     state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
 }
 
 /** Whether an implementation has a value (matching M3 or not) for any of these tokens. */
 export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
 
-const DOT: Record<string, string> = { match: 'match', differs: 'drift', candidate: 'candidate', 'not-yet-measured': 'not-yet-measured', 'not-measurable': 'not-measurable', 'no-value': 'no-value', 'not-applicable': 'not-applicable', 'accepted-deviation': 'accepted-deviation' };
+const DOT: Record<string, string> = { match: 'match', differs: 'drift', candidate: 'candidate', 'not-yet-measured': 'not-yet-measured', 'not-measurable': 'not-measurable', 'no-value': 'no-value', 'not-applicable': 'not-applicable', 'accepted-deviation': 'accepted-deviation', 'not-implemented': 'not-implemented' };
 export const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
 
 // An implementation's value: a colour as the same swatch as M3's, in the scheme shown, its role on hover (the owner,
@@ -312,7 +314,9 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
   const status = implementationStatus(token, id);
   const said = `${label}: ${STATUS_LABEL[status]}`;
   if (status === 'accepted-deviation') {
-    const detail = `${impl.reason ? escape(impl.reason) : STATUS_LABEL[status]}${issueLink(impl.issue)}`;
+    // The exporter's reason often repeats the label ("Accepted deviation: …"); the cell already shows it above.
+    const reason = impl.reason?.replace(/^accepted deviation:\s*/i, '');
+    const detail = `${reason ? escape(reason) : STATUS_LABEL[status]}${issueLink(impl.issue)}`;
     return `<span class="token-impl token-impl--accepted-deviation" data-col="${id}"><span class="token-impl__value" title="${escape(said)}">${escape(STATUS_LABEL[status])}</span>${dot(status, said)}<span class="token-impl__detail">${detail}</span></span>`;
   }
   if (token.kind === 'colour' && typeof impl.value === 'string') {
@@ -333,7 +337,7 @@ export const tokenCells = (token: Token, roles: Roles, shared = false): string =
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
   + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
 export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
-const conditionalStatuses = ['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation'] as const;
+const conditionalStatuses = ['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented'] as const;
 export const tokenStatuses = (token: Token) => [...new Set(['material', 'compose'].map(id => implementationStatus(token, id)))];
 export const hasTokenStatus = (tokens: Token[], status: string) => tokens.some(t => tokenStatuses(t).includes(status as ReturnType<typeof implementationStatus>));
 export const hasCandidates = (tokens: Token[]) => hasTokenStatus(tokens, 'candidate');

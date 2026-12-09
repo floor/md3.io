@@ -272,6 +272,20 @@ describe('pullSpecsLive', () => {
   });
 });
 
+describe('pullSpecsLive count comparison', () => {
+  test('warns when the head notImplemented count differs from the tokens', async () => {
+    const root = makeTempDir('specs-live-root-notimpl');
+    const source = makeTempDir('specs-live-src-notimpl');
+    cleanupDirs.push(root, source);
+    writeExport(source, { tokens: [sampleToken('md.comp.button.container.height', 'not-implemented')] });
+    const logs: string[] = [];
+    const result = await pullSpecsLive({ source, root, log: line => logs.push(line) });
+    expect(result.status).toBe('updated');
+    expect(result.countWarnings?.join(', ')).toContain('notImplemented');
+    expect(result.countWarnings?.join(', ')).not.toContain('notYetMeasured');
+  });
+});
+
 describe('live mode gating, banner, and cache invalidation', () => {
   test('ignores .specs-live/current when flag is off or MD3_LIVE_RELOAD_PORT is unset', () => {
     const root = makeTempDir('specs-live-gated');

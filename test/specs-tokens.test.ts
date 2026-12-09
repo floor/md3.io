@@ -24,6 +24,24 @@ describe('accepted deviation tokens', () => {
     expect(html).toContain('<a class="text-link" href="https://github.com/floor/material/issues/1239">floor/material#1239</a>');
     expect(tokenLegend([token], [token])).toContain('Accepted deviation');
   });
+
+  test('the reason does not repeat the label above it', () => {
+    const html = cell(token, 'material', 'material', new Map());
+    expect(html).not.toContain('Accepted deviation:');
+    const shouting = { ...token, implementations: { ...token.implementations, material: { ...token.implementations.material!, reason: 'ACCEPTED DEVIATION: the same reason.' } } };
+    expect(cell(shouting, 'material', 'material', new Map())).toContain('the same reason.');
+    expect(cell(shouting, 'material', 'material', new Map())).not.toContain('ACCEPTED DEVIATION:');
+  });
+
+  test('not-implemented maps to its own labelled state, not to not-yet-measured', () => {
+    expect(statusOf('not-implemented')).toBe('not-implemented');
+    expect(statusOf('not-implemented')).not.toBe('not-yet-measured');
+    const missing: Token = { ...token, implementations: { material: { value: null, status: 'not-implemented' } } };
+    const html = cell(missing, 'material', 'material', new Map());
+    expect(html).toContain('status-dot--not-implemented');
+    expect(html).toContain('Not implemented');
+    expect(tokenLegend([missing], [missing])).toContain('Not implemented');
+  });
 });
 
 // Each component with an M3 export shows its token table; one without keeps the matrix rows.
