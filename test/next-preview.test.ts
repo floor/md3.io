@@ -32,21 +32,23 @@ describe('preview update decision', () => {
     expect(previewDecision('3.18.0-a.1', '3.18.0-a', sha).tag).toBe('next');
     for (const bad of ['3.18.0-next.01', '3.18.0-next.1\nbun run other', '--help', '3.18.0+']) expect(() => previewDecision(bad, '3.17.2', sha)).toThrow();
   });
-  test('release site links preserve the path, query and fragment without a local port', () => {
-    expect(releaseSiteUrl('next', 'http://127.0.0.1:4307/components/button/?framework=react#code')).toBe('https://next.md3.io/components/button/?framework=react#code');
+  test('release site links preserve the path, query and fragment', () => {
+    expect(releaseSiteUrl('latest', 'http://localhost:4301/components/button/?framework=react#code')).toBe('http://localhost:4300/components/button/?framework=react#code');
+    expect(releaseSiteUrl('next', 'http://127.0.0.1:4300/get-started/?x=1#install')).toBe('http://127.0.0.1:4301/get-started/?x=1#install');
+    expect(releaseSiteUrl('next', 'https://md3.io/components/button/?framework=react#code')).toBe('https://next.md3.io/components/button/?framework=react#code');
     expect(releaseSiteUrl('latest', 'https://next.md3.io/get-started/?x=1#install')).toBe('https://md3.io/get-started/?x=1#install');
     expect(isNewer('3.18.0-2', '3.18.0-a')).toBe(false);
   });
 });
 
 describe('opt-in preview responses', () => {
-  test('the running version is escaped in the hero chip label', async () => {
+  test('the running version is escaped in the hero release button', async () => {
     const handler = createRequestHandler({ ...metadata, version: '3.18.0-next.1<img src=x onerror=alert(1)>' });
     const body = await (await handler(request('/'))).text();
-    expect(body).toContain('Preview 3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
+    expect(body).toContain('3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
   });
-  test('preview pages have a stable identity but no banner; shell pages have a rail label and footer link', async () => {
+  test('preview pages have a stable identity but no banner; shell pages have a footer link', async () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
       const body = await (await preview(request(path))).text();
       expect(body.match(/<meta name="md3-preview"/g)?.length, path).toBe(1);
@@ -56,17 +58,17 @@ describe('opt-in preview responses', () => {
       if (!path.startsWith('/preview/')) {
         expect(body).toContain('data-navigation-shell="site-v1" data-release="next"');
         expect(body).not.toContain("localStorage.getItem('md3-release')");
-        expect(body).toContain('data-preview-label');
+        expect(body).not.toContain('data-preview-label');
         expect(body).toContain('https://github.com/floor/material/issues/new/choose');
         expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
       }
       if (path === '/') {
-        expect(body).toContain('Preview 3.18.0-next.10');
+        expect(body).toContain('3.18.0-next.10');
         expect(body).toContain('data-site-release="next"');
-        expect(body).toContain('value="next"');
+        expect(body).toContain('data-release="next"');
         expect(body).toContain('doc-install__release--default" data-release="next"');
-        expect(body).toContain('6 Dec 2026');
-        expect(body).toContain('md3.io next 123abcd');
+        expect(body).not.toContain('home-hero__preview-info');
+        expect(body).not.toContain('6 Dec 2026');
       }
     }
   });
@@ -74,7 +76,7 @@ describe('opt-in preview responses', () => {
     for (let i = 0; i < 3; i++) {
       const [next, stable] = await Promise.all([preview(request('/components/button/')), handleRequest(request('/components/button/'))]);
       const nextBody = await next.text(), stableBody = await stable.text();
-      expect(nextBody).toContain('data-preview-label');
+      expect(nextBody).not.toContain('data-preview-label');
       expect(stableBody).not.toContain('data-preview-label');
       expect(stableBody).not.toContain('name="md3-preview"');
       expect(stableBody).not.toContain('Report an issue');
@@ -158,7 +160,7 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(stable).toContain('data-site-release="latest"');
       expect(stable).not.toContain('See the site on this version');
       expect(nextBody).toContain('data-site-release="next"');
-      expect(nextBody).toContain('Preview 3.18.0-next.10');
+      expect(nextBody).toContain('>3.18.0-next.10</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
 });

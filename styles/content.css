@@ -60,11 +60,11 @@
     word-wrap: break-word;
 }
 
-/* The measure is for prose, not the column: paragraphs, list items and
-   blockquotes stop at a comfortable reading width, while headings, code blocks
-   and tables keep the column's width. Widened from 42ch at the owner's request
-   (2026-11-21), then 80ch and 100ch (2026-11-24). */
-.md :is(p, li, blockquote) {
+/* The measure is for prose, not the column: paragraphs and list items stop at a
+   comfortable reading width, while headings, code blocks, callouts and tables
+   keep the column's width. Widened from 42ch at the owner's request (2026-11-21),
+   then 80ch and 100ch (2026-11-24). */
+.md :is(p, li) {
     max-width: var(--measure);
 }
 
@@ -143,30 +143,26 @@
 }
 
 .md blockquote {
-    border-left: 3px solid var(--accent);
-    padding: 8px 16px;
+    padding: 16px 20px;
     margin-bottom: 16px;
-    background: var(--accent-dim);
-    color: var(--mtrl-sys-color-on-primary-container, var(--text));
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.md blockquote a, .md blockquote p {
-    color: var(--mtrl-sys-color-on-primary-container, var(--text));
+    background: var(--mtrl-sys-color-surface-container-high, var(--bg-card));
+    color: var(--mtrl-sys-color-on-surface, var(--text));
+    border-radius: var(--mtrl-sys-shape-corner-medium, 12px);
 }
 
 .md blockquote p {
+    max-width: none;
     margin-bottom: 0;
+    color: inherit;
+}
+
+.md blockquote code {
+    background: var(--mtrl-sys-color-surface-container-highest, var(--bg-code-inline));
 }
 
 .md strong {
     font-weight: var(--fw-bold);
     color: var(--text);
-}
-
-/* On the callout's own colour, bold text takes the callout's ink: some themes' primary container is dark in light mode. */
-.md blockquote :is(strong, em) {
-    color: inherit;
 }
 
 .md a {

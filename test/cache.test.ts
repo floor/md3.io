@@ -14,6 +14,29 @@ const get = (path: string) => handleRequest(new Request(`http://localhost${path}
 
 const pages = ['/', '/components/button/', '/develop/', '/preview/button/', '/styles/frame/'];
 
+describe('Early Hints', () => {
+  test('the HTML Link header matches the font and page-sheet preloads', async () => {
+    const home = await get('/');
+    const homeHtml = await home.text();
+    const homeLink = home.headers.get('Link');
+    expect(homeLink).toContain('</fonts/GoogleSans-latin-wght.woff2>; rel=preload; as=font; type=font/woff2; crossorigin');
+    expect(homeLink).toContain('</fonts/IoskeleyMono-latin-400.woff2>; rel=preload; as=font; type=font/woff2; crossorigin');
+    expect(homeLink).not.toContain('Roboto');
+    const homeSheet = homeHtml.match(/href="(\/dist\/css\/home\.[a-f0-9]{10}\.css)" as="style"/)?.[1];
+    expect(homeSheet).toBeTruthy();
+    expect(homeLink).toContain(`<${homeSheet}>; rel=preload; as=style`);
+    expect(homeLink).not.toContain('element-css');
+
+    const button = await get('/components/button/');
+    const buttonHtml = await button.text();
+    expect(button.headers.get('Link')).toContain('</fonts/Roboto-latin-wght.woff2>; rel=preload; as=font; type=font/woff2; crossorigin');
+    expect(buttonHtml).toContain('href="/fonts/Roboto-latin-wght.woff2" as="font"');
+
+    const guide = await get('/develop/');
+    expect(guide.headers.get('Link')).not.toContain('Roboto');
+  });
+});
+
 describe('content-hashed assets', () => {
   test('every script and stylesheet in the HTML is a hashed file, and it is immutable', async () => {
     const referenced = new Set<string>();

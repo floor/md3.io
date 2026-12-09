@@ -92,8 +92,10 @@ function compareCoverageCounts(currentDir: string, head: LiveHead): string[] {
     ['candidate', head.counts.candidate, cov.candidate],
     ['differs', head.counts.differs, cov.differs],
     ['notYetMeasured', head.counts.notYetMeasured, cov.notYetMeasured],
+    ['notImplemented', head.counts.notImplemented, cov.notImplemented],
     ['notMeasurable', head.counts.notMeasurable, cov.notMeasurable],
     ['notApplicable', head.counts.notApplicable, cov.notApplicable],
+    ['acceptedDeviation', head.counts.acceptedDeviation ?? 0, cov.acceptedDeviation],
   ];
   return checks
     .filter(([, expected, actual]) => expected !== actual)

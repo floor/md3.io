@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { loadPreviewMetadata, previewResponse, previewHomeInfo, type PreviewMetadata } from './src/server/next-preview';
+import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './src/server/next-preview';
+import { previewToolbar } from './src/server/preview-toolbar';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
 import { withDocsFigures } from './src/server/docs-figures';
@@ -39,7 +40,8 @@ import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/sha
 import { comingStyles, stylePages } from './src/server/styles';
 import { builtInThemes } from './src/server/themes';
 import { THEME_ROLES } from 'material/core/theme';
-import { minifyCss, type StylesheetBundle } from './src/server/css';
+import { minifyCss, stylesheetBundles, type StylesheetBundle } from './src/server/css';
+import { preloadLinkHeader } from './src/server/early-hints';
 import { AA_TEXT, contrastRatio } from './src/shared/color';
 import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, contrastThemeTokens, typescale, unloadedFonts, roleUsage, fontWeights, shapeUsage, themeBase } from './src/server/tokens';
 import { CORNER_MAX } from './src/shared/theme-state';
@@ -50,7 +52,7 @@ import { externalLinksInNewTab } from './src/server/external-links';
 import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, type ArticleDates } from './src/server/seo';
 
 const previewContext = new AsyncLocalStorage<PreviewMetadata | null>();
-const previewLabel = '<span class="mtrl-label-small" data-preview-label>Preview</span>';
+const requestUrl = new AsyncLocalStorage<URL>();
 
 /** The home hero's install block, with material's chips to choose the release. */
 // The home's time picker card: the scroll variant, fields that snap to a value, inline and without the time
@@ -74,6 +76,35 @@ const homeInstall = (): string => {
   // as the playgrounds' code view has (the owner, 2026-12-05). One button per framework, the CSS shows the reader's before paint.
   + `<div class="hero__import-row">${FRAMEWORKS.map(({ id, label }) => `<span class="hero__framework" data-for-framework="${id}">${renderElement('m-icon-button', { variant: 'standard', 'aria-label': `Framework: ${label}`, 'aria-haspopup': 'menu', icon: frameworkLogo(id) }, '', renderStyles)}</span>`).join('')}`
   + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div>';
+};
+
+// The home hero's install (the owner, 2026-12-09): the command block as on Get started, then the framework import in
+// its own block. The release choice moved to the art's floating toolbar (heroReleaseToolbar).
+const heroInstall = (): string => {
+  const release = previewContext.getStore() ? 'next' : 'latest';
+  return renderInstall('material', release)
+    + `<div class="hero__import-block"><div class="hero__import-row">${FRAMEWORKS.map(({ id, label }) => `<span class="hero__framework" data-for-framework="${id}">${renderElement('m-icon-button', { variant: 'standard', 'aria-label': `Framework: ${label}`, 'aria-haspopup': 'menu', icon: frameworkLogo(id) }, '', renderStyles)}</span>`).join('')}`
+    + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div></div>';
+};
+// The release switch on the hero's art: a floating toolbar, one labelled button per release with its version; the
+// site's own release is the tonal one. src/client/home-release.ts sends the other to the same page on its site.
+// An exception to the components rule (the owner, 2026-12-09): the release toolbars hug their XS buttons, the same
+// 6px inset on all four sides, so their shadow styles get a small override.
+const EVEN_TOOLBAR_CSS = '.mtrl-toolbar__bar{min-height:0!important;padding:6px!important;transition:none!important}';
+// The component re-renders its shadow root when it upgrades, so a script puts the style back at once (a microtask, before paint).
+const EVEN_TOOLBAR_SCRIPT = `<script>(()=>{const keep=(t,css)=>{const root=t.shadowRoot;if(!root||root.__even)return;root.__even=true;const add=()=>{if(!root.querySelector('style[data-even]')){const s=document.createElement('style');s.setAttribute('data-even','');s.textContent=css;root.append(s);}};add();new MutationObserver(add).observe(root,{childList:true});};for(const t of document.querySelectorAll('.hero__release m-toolbar,#release-toolbar'))keep(t,'${EVEN_TOOLBAR_CSS}');for(const b of document.querySelectorAll('.hero__release m-button'))keep(b,'.mtrl-button--icon{padding-inline:12px!important}');})();</script>`;
+const evenToolbar = (html: string): string => html.replace('shadowrootdelegatesfocus="">', () => `shadowrootdelegatesfocus=""><style data-even>${EVEN_TOOLBAR_CSS}</style>`);
+const heroReleaseToolbar = (): string => {
+  const preview = previewContext.getStore();
+  const current = preview ? 'next' : 'latest';
+  const buttons = offeredReleases().map(({ id, icon }) => {
+    const version = id === 'latest' ? releaseVersion('latest') : preview?.version ?? releaseVersion('next');
+    const name = [id === 'latest' ? 'Stable' : 'Preview', version].filter(Boolean).join(' ');
+    // The preview button shows its version alone, without the word (the owner, 2026-12-09).
+    const text = id === 'next' && version ? version : name;
+    return renderElement('m-button', { variant: id === current ? 'tonal' : 'text', size: 'xs', icon: readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim(), 'data-release': id, ...(id === current ? { 'data-current': '', 'aria-current': 'page' } : {}) }, escapeHtml(text), renderStyles).replace('shadowrootdelegatesfocus="">', () => `shadowrootdelegatesfocus=""><style data-even>.mtrl-button--icon{padding-inline:12px!important}</style>`);
+  }).join('');
+  return `<div class="hero__release" data-site-release="${current}">${evenToolbar(renderElement('m-toolbar', { variant: 'floating', 'aria-label': 'Release site' }, 'HERO_RELEASE_ACTIONS', renderStyles)).replace('HERO_RELEASE_ACTIONS', () => buttons)}${EVEN_TOOLBAR_SCRIPT}</div>`;
 };
 
 const eta = new Eta({ views: resolve(root, 'src/server/shells'), cache: process.env.NODE_ENV === 'production' });
@@ -181,9 +212,14 @@ const withLiveReload = (body: string) => liveReloadScript ? body.replace('</head
 // Error pages (400+) are never cached: a cache in front of the origin must not
 // keep serving "not found" for a page a deploy has since added. Redirects and
 // 200 pages keep the short cache.
-const html = (body: string, status = 200) => new Response(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(body)))), { status, headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE } });
+const hinted = (body: string, status: number, headers: Record<string, string>) => {
+  const link = preloadLinkHeader(body);
+  if (link) headers.Link = link;
+  return new Response(body, { status, headers });
+};
+const html = (body: string, status = 200) => hinted(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(body)))), status, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE });
 // Previews are pages inside pages: never a search result of their own.
-const internalHtml = (body: string) => new Response(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(body))), { headers: { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE } });
+const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(body))), 200, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE });
 const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
 })));
@@ -192,7 +228,6 @@ const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, hr
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const preview = previewContext.getStore() ?? null;
-  const previewInfo = preview ? previewHomeInfo(preview) : '';
   const isStylesDoc = isStylesGuide(path);
   const isDocs = path.startsWith('/develop/');
   const isStart = path.startsWith(GET_STARTED_HREF);
@@ -217,7 +252,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
-  const content = eta.render(template, { ...data, preview, previewInfo, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
@@ -226,16 +261,19 @@ function page(path: string, title: string, description: string, template: string
   const css: StylesheetBundle = template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
+  const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
+  const releaseToolbar = previewToolbar(current.href, preview ? 'next' : 'latest');
   return html(eta.render('base', {
-    preview, previewInfo,
+    preview,
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
     markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar: preview ? appBar.replace(searchButton, previewLabel + searchButton) : appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : [])])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: path === '/' ? HOME_ICON_SELECTED : HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
+    roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
     content: template === 'document' || template === 'component-tab' || !pager ? content
       : template === 'catalog' || template === 'docs' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
       : `${content}<div class="page-wrap pager-wrap${isComponentDetail ? ' pager-wrap--component' : ''}">${pager}</div>`,
@@ -409,20 +447,17 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
 const railMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) document.currentScript.parentElement.append(document.querySelector('#search-trigger'));</script>";
-const previewRailMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) { const rail = document.currentScript.parentElement; rail.insertBefore(document.querySelector('#search-trigger'), rail.querySelector('[data-preview-label]')); }</script>";
 const railCache = new Map<string, string>();
 const primaryRail = (current: string): string => {
-  const preview = !!previewContext.getStore();
-  const cacheKey = `${preview ? 'next' : 'latest'}:${current}`;
-  let markup = railCache.get(cacheKey);
+  let markup = railCache.get(current);
   if (!markup) {
     // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
     const items = [{ label: 'Home', href: '/', icon: HOME_ICON, selectedIcon: HOME_ICON_SELECTED }, ...primaryDestinations]
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
-      .replace('RAIL_HEADER', () => headerScopeScript + opener + (preview ? previewLabel + previewRailMoveSearch : railMoveSearch));
-    railCache.set(cacheKey, markup);
+      .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch);
+    railCache.set(current, markup);
   }
   return markup;
 };
@@ -586,7 +621,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
-  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: homeInstall(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
   // The scaffold's guide became its component page (2026-12-06): the guide's addresses answer 301 to its Develop tab.
   else if (scaffoldPublic && (path === '/develop/scaffold/' || path === '/develop/scaffold.md')) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.endsWith('.md') ? '/components/scaffold/develop.md' : '/components/scaffold/develop/' } });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
@@ -719,8 +754,8 @@ export const createRequestHandler = (
     const url = new URL(request.url);
     options?.onRender?.(`${url.pathname}${url.search}`);
     const routeReq = key && isHead ? new Request(request.url, { method: 'GET' }) : request;
-    const rendered = await previewContext.run(metadata, async () =>
-      previewResponse(await routeRequest(routeReq, metadata !== null), metadata, isHead && !key));
+    const rendered = await requestUrl.run(url, () => previewContext.run(metadata, async () =>
+      previewResponse(await routeRequest(routeReq, metadata !== null), metadata, isHead && !key)));
     if (key && isCacheableHtmlResponse(rendered)) {
       const body = new Uint8Array(await rendered.arrayBuffer());
       const entry = { status: rendered.status, headers: [...rendered.headers.entries()], body };

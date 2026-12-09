@@ -18,7 +18,9 @@
 // One run per page; a page over budget runs up to twice more and keeps its best run.
 // Every run is printed, then a markdown table. `--report` prints and exits 0; without
 // it any page over budget exits 1. `--origin <url>` scores that site instead of the
-// loopback build. Paths after the flags check only those pages:
+// loopback build. `--critical` also prints, for the first run of each page, the
+// render-blocking requests, the network dependency chain, and what LCP waits on.
+// Paths after the flags check only those pages:
 //   bun scripts/check-lighthouse-budget.ts --report /components/button/
 //   bun scripts/check-lighthouse-budget.ts --report --origin https://md3.io / /components/button/
 // Chrome is Playwright's Chromium, headless; CHROME_PATH overrides it. BASE_URL checks a
@@ -161,6 +163,109 @@ export function budgetMisses(sample: { perf: number | null; lcp: number | null; 
   return over;
 }
 /** The section pages, then every component Overview the sitemap lists. */
+type AuditLike = { details?: unknown; numericValue?: number | null };
+
+const asRecord = (value: unknown): Record<string, unknown> | null =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
+
+/** Table rows inside a Lighthouse details tree. */
+function tableRows(details: unknown, into: Record<string, unknown>[] = []): Record<string, unknown>[] {
+  const record = asRecord(details);
+  if (!record) {
+    if (Array.isArray(details)) for (const item of details) tableRows(item, into);
+    return into;
+  }
+  if (record.type === 'table' && Array.isArray(record.items)) {
+    for (const item of record.items) {
+      const row = asRecord(item);
+      if (row) into.push(row);
+    }
+  }
+  for (const value of Object.values(record)) tableRows(value, into);
+  return into;
+}
+
+const pathOf = (url: string) => {
+  try { return new URL(url).pathname; }
+  catch { return url; }
+};
+
+/**
+ * The requests on the critical path, from the render-blocking insight and the
+ * network-dependency tree, plus the LCP breakdown. `--critical` prints this.
+ */
+export function criticalPathLines(audits: Record<string, AuditLike | undefined>): string[] {
+  const lines = ['render-blocking:'];
+  const blocking = audits['render-blocking-insight'] ?? audits['render-blocking-resources'];
+  const blockingRows = tableRows(blocking?.details).filter(row => typeof row.url === 'string');
+  if (!blockingRows.length) lines.push('  none');
+  for (const row of blockingRows) {
+    const bytes = typeof row.totalBytes === 'number' ? `${Math.round(row.totalBytes / 1024)} KiB` : '';
+    const wasted = typeof row.wastedMs === 'number' ? `${Math.round(row.wastedMs)} ms` : '';
+    lines.push(`  ${pathOf(String(row.url))} ${bytes} ${wasted}`.trimEnd());
+  }
+
+  lines.push('chain:');
+  const seen = new Set<unknown>();
+  const walk = (node: unknown, depth: number) => {
+    if (!node || typeof node !== 'object' || seen.has(node)) return;
+    seen.add(node);
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item, depth);
+      return;
+    }
+    const record = node as Record<string, unknown>;
+    if (typeof record.url === 'string' && record.children && typeof record.children === 'object') {
+      const mark = record.isLongest ? '*' : ' ';
+      const end = typeof record.navStartToEndTime === 'number' ? `${record.navStartToEndTime} ms` : '';
+      const size = typeof record.transferSize === 'number' ? `${Math.round(record.transferSize / 1024)} KiB` : '';
+      lines.push(`${'  '.repeat(depth)}${mark}${pathOf(record.url)} ${end} ${size}`.trimEnd());
+      walk(record.children, depth + 1);
+      return;
+    }
+    for (const value of Object.values(record)) walk(value, depth);
+  };
+  const tree = audits['network-dependency-tree-insight']?.details;
+  const before = lines.length;
+  walk(tree, 1);
+  if (lines.length === before) lines.push('  none');
+
+  lines.push('lcp:');
+  const lcp = audits['lcp-breakdown-insight'] ?? audits['largest-contentful-paint-element'];
+  const parts = tableRows(lcp?.details).filter(row => typeof row.subpart === 'string' && typeof row.duration === 'number');
+  if (!parts.length) lines.push('  none');
+  for (const part of parts) lines.push(`  ${part.subpart} ${Math.round(Number(part.duration))} ms`);
+  const node = tableRows(lcp?.details).find(row => typeof row.nodeLabel === 'string' || typeof row.selector === 'string')
+    ?? findNode(lcp?.details);
+  if (node) lines.push(`  element ${node.nodeLabel ?? node.selector ?? node.snippet ?? ''}`.trimEnd());
+
+  const unused = (id: string, label: string) => {
+    const value = audits[id]?.numericValue;
+    if (typeof value === 'number') lines.push(`${label}: ${Math.round(value / 1024)} KiB`);
+  };
+  unused('unused-css-rules', 'unused-css');
+  unused('unused-javascript', 'unused-javascript');
+  return lines;
+}
+
+function findNode(details: unknown): Record<string, unknown> | null {
+  const record = asRecord(details);
+  if (!record) {
+    if (!Array.isArray(details)) return null;
+    for (const item of details) {
+      const found = findNode(item);
+      if (found) return found;
+    }
+    return null;
+  }
+  if (record.type === 'node') return record;
+  for (const value of Object.values(record)) {
+    const found = findNode(value);
+    if (found) return found;
+  }
+  return null;
+}
+
 export function budgetPages(listed: string[]): string[] {
   const sections = ['/', '/components/', '/get-started/', '/develop/', '/styles/'];
   for (const path of sections) if (!listed.includes(path)) throw new Error(`${path} is not in the sitemap`);
@@ -250,6 +355,7 @@ async function main(): Promise<number> {
   let site: ReturnType<typeof Bun.spawn> | null = null;
   try {
     const report = process.argv.includes('--report');
+    const critical = process.argv.includes('--critical');
     // The page list is the published site: a live-reload env would add pages visitors never get.
     delete process.env.MD3_LIVE_RELOAD_PORT;
     process.env.NODE_ENV = 'production';
@@ -284,7 +390,7 @@ async function main(): Promise<number> {
         await Bun.sleep(250);
       }
 
-      async function lighthouseRun(path: string): Promise<Run> {
+      async function lighthouseRun(path: string, trace: boolean): Promise<Run> {
         const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox', '--ignore-certificate-errors', '--allow-insecure-localhost', '--disable-quic'], logLevel: 'error' });
         try {
           const result = await lighthouse(base + path, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'] });
@@ -311,6 +417,10 @@ async function main(): Promise<number> {
             perf, lcp: lcp === null ? null : Math.round(lcp), cls: clsValue === null ? null : Math.round(clsValue * 1000) / 1000,
             tbt: value('total-blocking-time'), error,
           };
+          if (trace && lhr) {
+            console.log(`critical ${path}`);
+            for (const line of criticalPathLines(lhr.audits)) console.log(line);
+          }
           return { ...run, over: budgetMisses(run) };
         } catch (error) {
           if (error instanceof SettingsError) throw error;
@@ -345,7 +455,7 @@ async function main(): Promise<number> {
         let best: Run | null = null;
         let runs = 0;
         for (let attempt = 0; attempt <= RERUNS && (!best || best.over.length); attempt++) {
-          const run = await lighthouseRun(path);
+          const run = await lighthouseRun(path, critical && attempt === 0);
           runs++;
           console.log(`${path} run ${runs}: perf ${run.perf ?? 'n/a'}, LCP ${ms(run.lcp)}, CLS ${cls(run.cls)}, TBT ${ms(run.tbt)}: ${verdict(run)}${run.error ? ` (${run.error})` : ''}`);
           best = best ? better(best, run) : run;

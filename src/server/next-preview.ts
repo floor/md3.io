@@ -25,10 +25,6 @@ export async function loadPreviewMetadata(mode: string | undefined, fetcher: typ
 export const previewMarker = (metadata: PreviewMetadata): string =>
   `<meta name="md3-preview" content="material ${escape(metadata.version)}; next ${escape(metadata.sha)}">`;
 
-export function previewHomeInfo(metadata: PreviewMetadata): string {
-  const date = metadata.published ? `Published <time datetime="${escape(metadata.published)}">${new Date(metadata.published).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time>` : 'Publish date unavailable';
-  return `${date} · md3.io next ${escape(metadata.sha)}`;
-}
 /** An identity when unset: preserves the original response's status, headers and bytes. */
 export async function previewResponse(response: Response, metadata: PreviewMetadata | null, head = false): Promise<Response> {
   if (!metadata) return response;

@@ -32,6 +32,8 @@
   <% }); %>
   <link rel="preload" href="/fonts/GoogleSans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/IoskeleyMono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <% if (it.roboto) { %><link rel="preload" href="/fonts/Roboto-latin-wght.woff2" as="font" type="font/woff2" crossorigin /><% } %>
+  <link rel="preload" href="/dist/css/<%= it.css %>.css" as="style" />
   <link rel="stylesheet" href="/dist/css/<%= it.css %>.css" />
   <% if (it.preview) { %><link rel="stylesheet" href="/dist/material/styles/typography.css" /><% } %><% if (it.isCatalog || it.heroScene) { %><style data-page-head><%~ it.catalogTokens %></style><% } %><% if (it.isCatalog || it.heroScene || it.docFigures) { %><script type="module" src="/dist/catalog.js"></script><% } %><% if (it.docFigures) { %><link rel="stylesheet" href="/dist/css/docs-figures.css"><% } %><% (it.panelStylesheets || []).forEach(href => { %><link rel="preload" as="style" href="<%= href %>"><% }); %>
   <% if (it.isExamples) { %><script type="module" src="/dist/examples.js"></script><% } %>
@@ -90,4 +92,5 @@
     <%~ include('primary-links', { ...it, withHome: true }) %>
   </dialog>
   <%~ include('search', { icon: it.icon }) %>
+  <% if (it.releaseToolbar) { %><%~ it.releaseToolbar %><% } %>
 </body></html>

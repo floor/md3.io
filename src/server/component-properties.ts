@@ -649,9 +649,31 @@ document.body.append(screen);
   },
   // A list refreshing under its indicator.
   refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
-  // A search bar; its view open, as a copy in the page (src/client/catalog/search.ts); and over a mail app's list.
+  // A search bar; its view open in a phone frame (Style & Layout, backed by M3 Search specs & guidelines
+  // read 2026-12-09: https://m3.material.io/components/search/overview, /specs, /guidelines); and over a mail app's list.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   'search-view': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search property-search--open">${markup.replace('<m-search', '<m-search data-shown-open')}</div>` }; },
+  'search-results': (slug, settings) => {
+    const results = (settings.results as { sender: string; subject: string; preview: string; time: string; photo?: number; starred?: boolean }[]) ?? [];
+    const variant = settings.variant === 'divided' ? 'divided' : 'contained';
+    const viewMode = settings.viewMode === 'docked' ? 'docked' : 'fullscreen';
+    const { markup, config } = searchElement(slug, { ...settings, results: undefined });
+    const rows = results.map(row => {
+      const leadingAvatar = row.photo
+        ? `<img src="https://picsum.photos/id/${row.photo}/80/80" alt="" width="40" height="40">`
+        : row.sender.charAt(0);
+      const item = m('list', { 'aria-label': row.subject, selection: 'none' },
+        m('list-item', { overline: row.sender, headline: row.subject, 'supporting-text': row.preview, 'leading-avatar': leadingAvatar, 'trailing-text': row.time }));
+      const star = m('icon-button', { variant: 'standard', toggle: true, ...(row.starred ? { selected: true } : {}), icon: symbols.star, 'aria-label': `Star ${row.subject}` });
+      return `<div class="property-search-results__row">${item}${star}</div>`;
+    }).join('');
+    const divider = variant === 'divided' ? m('divider', {}) : '';
+    const inner = `<div class="property-search-results__bar">${markup}</div>${divider}<p class="property-search-results__heading">Results</p><div class="property-search-results__list">${rows}</div>`;
+    const body = viewMode === 'docked'
+      ? `<div class="property-search-frame property-search-frame--docked property-search-frame--${variant}"><div class="property-search-frame__card">${inner}</div></div>`
+      : `<div class="property-search-frame property-search-frame--fullscreen property-search-frame--${variant}">${inner}</div>`;
+    return { config, markup: body };
+  },
   'search-app': (slug, settings) => { const { markup, config } = searchElement(slug, { ...settings, rows: undefined }); return { config, markup: `<div class="property-app property-app--search">${markup}${m('list', { 'aria-label': 'Results', selection: 'none' }, (settings.rows as string[][]).map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': trailing!, 'leading-avatar': headline!.charAt(0) })).join(''))}</div>` }; },
   // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or at the top of a phone.
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
@@ -662,7 +684,9 @@ document.body.append(screen);
   'mail-snackbar': (slug, settings) => { const { template: _, ...config } = settings, row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
     return { config, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${figureOf(slug, config)}</div>` }; },
   // A photo saved.
-  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/840/640" alt="Strawberries in a punnet" width="840" height="640">${figureOf(slug, config)}</div>` }; },
+  // The hero frame is 420px wide (phone-bottom) and the source is 840×640, so the slot is
+  // half of that. A larger slot makes the 2x candidate an upscale, and that file is the LCP image.
+  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/420/320" alt="Strawberries in a punnet" width="420" height="320">${figureOf(slug, config)}</div>` }; },
   // A clock's alarm settings, the dialog over them.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
   'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config), ...made }; },

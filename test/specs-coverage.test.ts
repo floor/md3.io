@@ -55,6 +55,18 @@ test('coverage counts differing values and classifies from counts, not rounded p
 });
 
 
+test('accepted deviations count as accounted for in the denominator, never as measured', () => {
+  const token = (status: string): Token => ({ key: 'md.comp.test.surface-tint', components: ['test'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'colour', value: 1, read: '', implementations: { material: { value: null, status } } });
+  const coverage = tokenCoverage([token('match'), token('accepted-deviation'), token('not-applicable')], 'material');
+  expect(coverage).toMatchObject({ match: 1, acceptedDeviation: 1, valued: 1, accounted: 2, total: 2, rawTotal: 3, notApplicable: 1, share: 50, state: 'partial' });
+});
+
+test('not-implemented tokens count in the denominator only, never as measured', () => {
+  const token = (status: string): Token => ({ key: 'md.comp.test.size', components: ['test'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'size', value: 1, read: '', implementations: { material: { value: null, status } } });
+  const coverage = tokenCoverage([token('match'), token('not-implemented'), token('not-applicable')], 'material');
+  expect(coverage).toMatchObject({ match: 1, notImplemented: 1, notYetMeasured: 0, valued: 1, total: 2, rawTotal: 3, share: 50 });
+});
+
 test('not applicable tokens are reported outside an implementation coverage denominator', () => {
   const token: Token = { key: 'test', components: ['button'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'size', value: 1, read: '', implementations: { material: { value: null, status: 'not-applicable' } } };
   expect(tokenCoverage([token], 'material')).toMatchObject({ total: 0, rawTotal: 1, notApplicable: 1, valued: 0, share: 0 });
