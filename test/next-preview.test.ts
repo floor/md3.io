@@ -48,7 +48,7 @@ describe('opt-in preview responses', () => {
     expect(body).toContain('Preview 3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
   });
-  test('preview pages have a stable identity but no banner; shell pages have a rail label and footer link', async () => {
+  test('preview pages have a stable identity but no banner; shell pages have a footer link', async () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
       const body = await (await preview(request(path))).text();
       expect(body.match(/<meta name="md3-preview"/g)?.length, path).toBe(1);
@@ -58,7 +58,7 @@ describe('opt-in preview responses', () => {
       if (!path.startsWith('/preview/')) {
         expect(body).toContain('data-navigation-shell="site-v1" data-release="next"');
         expect(body).not.toContain("localStorage.getItem('md3-release')");
-        expect(body).toContain('data-preview-label');
+        expect(body).not.toContain('data-preview-label');
         expect(body).toContain('https://github.com/floor/material/issues/new/choose');
         expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
       }
@@ -76,7 +76,7 @@ describe('opt-in preview responses', () => {
     for (let i = 0; i < 3; i++) {
       const [next, stable] = await Promise.all([preview(request('/components/button/')), handleRequest(request('/components/button/'))]);
       const nextBody = await next.text(), stableBody = await stable.text();
-      expect(nextBody).toContain('data-preview-label');
+      expect(nextBody).not.toContain('data-preview-label');
       expect(stableBody).not.toContain('data-preview-label');
       expect(stableBody).not.toContain('name="md3-preview"');
       expect(stableBody).not.toContain('Report an issue');

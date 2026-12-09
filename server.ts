@@ -53,7 +53,6 @@ import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, ty
 
 const previewContext = new AsyncLocalStorage<PreviewMetadata | null>();
 const requestUrl = new AsyncLocalStorage<URL>();
-const previewLabel = '<span class="mtrl-label-small" data-preview-label>Preview</span>';
 
 /** The home hero's install block, with material's chips to choose the release. */
 // The home's time picker card: the scroll variant, fields that snap to a value, inline and without the time
@@ -419,20 +418,17 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
 const railMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) document.currentScript.parentElement.append(document.querySelector('#search-trigger'));</script>";
-const previewRailMoveSearch = "<script>if (matchMedia('(width >= 600px)').matches) { const rail = document.currentScript.parentElement; rail.insertBefore(document.querySelector('#search-trigger'), rail.querySelector('[data-preview-label]')); }</script>";
 const railCache = new Map<string, string>();
 const primaryRail = (current: string): string => {
-  const preview = !!previewContext.getStore();
-  const cacheKey = `${preview ? 'next' : 'latest'}:${current}`;
-  let markup = railCache.get(cacheKey);
+  let markup = railCache.get(current);
   if (!markup) {
     // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
     const items = [{ label: 'Home', href: '/', icon: HOME_ICON, selectedIcon: HOME_ICON_SELECTED }, ...primaryDestinations]
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
-      .replace('RAIL_HEADER', () => headerScopeScript + opener + (preview ? previewLabel + previewRailMoveSearch : railMoveSearch));
-    railCache.set(cacheKey, markup);
+      .replace('RAIL_HEADER', () => headerScopeScript + opener + railMoveSearch);
+    railCache.set(current, markup);
   }
   return markup;
 };

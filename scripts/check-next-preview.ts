@@ -142,8 +142,7 @@ try {
     await page.goto(previewOrigin + '/components/button/');
     await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'next', 'preview deep links ignore a saved Latest choice');
-    const label = page.locator('#site-primary-rail [data-preview-label]');
-    assert.equal(await label.textContent(), 'Preview');
+    assert.equal(await page.locator('[data-preview-label]').count(), 0, 'the rail and the header have no Preview label');
     const toolbar = page.locator('#release-toolbar');
     assert.equal(await toolbar.isVisible(), true, 'the preview toolbar is in the first settled view');
     assert.match(await page.locator('#release-toolbar-stable').getAttribute('aria-label') ?? '', /^Stable( |$)/);
@@ -151,18 +150,18 @@ try {
     assert.equal(await page.locator('#release-toolbar-preview').getAttribute('selected'), '');
     assert.equal(await page.locator('#release-toolbar-stable').getAttribute('selected'), null);
     assert.equal(await page.locator('#release-toolbar-stable').getAttribute('data-href'), 'http://127.0.0.1:4300/components/button/');
-    if (width >= 600) {
-      const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
-      const labelBox = await label.boundingBox(); assert(searchBox && labelBox && labelBox.y >= searchBox.y + searchBox.height, 'rail Preview label follows search');
-    } else {
-      assert.equal(await page.locator('.header [data-preview-label]').count(), 0, 'the phone header no longer duplicates the preview toolbar');
-    }
+    const previewSearch = width >= 600 ? await page.locator('#site-primary-rail #search-trigger').boundingBox() : null;
+    if (width >= 600) assert(previewSearch, 'search is in the preview rail');
     await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-deep.png` });
     await page.locator('.site-footer').scrollIntoViewIfNeeded();
     await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).waitFor({ state: 'visible' });
     await page.screenshot({ path: `${artifacts}/${width}-${mode}-preview-footer.png` });
     await page.goto(stable.url.origin + '/components/button/'); await page.waitForLoadState('networkidle');
     assert.equal(await page.evaluate(() => document.documentElement.dataset.release), 'latest', 'production deep links ignore a saved Preview choice');
+    if (width >= 600) {
+      const searchBox = await page.locator('#site-primary-rail #search-trigger').boundingBox();
+      assert(previewSearch && searchBox && Math.abs(searchBox.x - previewSearch.x) < 2 && Math.abs(searchBox.y - previewSearch.y) < 2, 'preview rail search sits where stable does');
+    }
     await page.goto(stable.url.origin + '/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
     await page.waitForURL('http://127.0.0.1:4301/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
@@ -177,7 +176,7 @@ try {
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }
-  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer and deep-page rail label pass at 1024/390 in light/dark.');
+  console.log('Preview site: no banner; own release and command before/after upgrades; cross-site chips preserve location; marker, footer and rail search pass at 1024/390 in light/dark.');
 } finally {
   clearTimeout(timeout); await browser?.close(); stable.stop(true); child.kill('SIGTERM'); await child.exited; await drain; await stderr;
 }
