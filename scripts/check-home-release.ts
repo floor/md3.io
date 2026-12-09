@@ -25,20 +25,19 @@ try {
       for (const when of ['parsed', 'settled']) {
         if (when === 'settled') await page.waitForLoadState('networkidle');
         const state = await page.evaluate(() => {
-          const chips = document.querySelector('m-chips.hero__release')!;
-          const selected = [...chips.shadowRoot!.querySelectorAll('[part~="chip"]')].filter(chip => chip.getAttribute('aria-selected') === 'true').map(chip => chip.getAttribute('data-value'));
+          const selected = document.querySelector('.hero__release [data-current]')?.getAttribute('data-release');
           const shown = [...document.querySelectorAll<HTMLElement>('.home-hero__install .doc-install__release')].filter(block => block.offsetParent).map(block => block.dataset.release);
-          return { selected, shown };
+          return { selected: selected ? [selected] : [], shown };
         });
-        assert.deepEqual(state.selected, [expected], `${where} (${when}): the selected release chip is ${state.selected.join(', ') || 'none'}`);
+        assert.deepEqual(state.selected, [expected], `${where} (${when}): the selected release is ${state.selected.join(', ') || 'none'}`);
         assert.deepEqual(state.shown, [expected], `${where} (${when}): the install command shown is ${state.shown.join(', ') || 'none'}`);
       }
-      const label = await page.locator('m-chips.hero__release').evaluate(chips => chips.shadowRoot!.querySelector('[data-value="latest"]')!.getAttribute('aria-label'));
-      assert.match(label ?? '', /^Latest( \d+\.\d+\.\d+)?$/, `${where}: the Latest chip reads ${label}`);
+      const label = (await page.locator('.hero__release [data-release="latest"]').innerText()).trim();
+      assert.match(label, /^Stable( \d+\.\d+\.\d+)?$/, `${where}: the Stable button reads ${label}`);
       await context.close();
     }
   }
-  console.log('Home release: the stable site stays on Latest for every saved choice, in Chromium and WebKit.');
+  console.log('Home release: the stable site stays on Stable for every saved choice, in Chromium and WebKit.');
 } finally {
   for (const browser of browsers) await browser.close();
   server.stop(true);

@@ -42,10 +42,10 @@ describe('preview update decision', () => {
 });
 
 describe('opt-in preview responses', () => {
-  test('the running version is escaped in the hero chip label', async () => {
+  test('the running version is escaped in the hero release button', async () => {
     const handler = createRequestHandler({ ...metadata, version: '3.18.0-next.1<img src=x onerror=alert(1)>' });
     const body = await (await handler(request('/'))).text();
-    expect(body).toContain('Preview 3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
+    expect(body).toContain('3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
   });
   test('preview pages have a stable identity but no banner; shell pages have a footer link', async () => {
@@ -63,9 +63,9 @@ describe('opt-in preview responses', () => {
         expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
       }
       if (path === '/') {
-        expect(body).toContain('Preview 3.18.0-next.10');
+        expect(body).toContain('3.18.0-next.10');
         expect(body).toContain('data-site-release="next"');
-        expect(body).toContain('value="next"');
+        expect(body).toContain('data-release="next"');
         expect(body).toContain('doc-install__release--default" data-release="next"');
         expect(body).not.toContain('home-hero__preview-info');
         expect(body).not.toContain('6 Dec 2026');
@@ -160,7 +160,7 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(stable).toContain('data-site-release="latest"');
       expect(stable).not.toContain('See the site on this version');
       expect(nextBody).toContain('data-site-release="next"');
-      expect(nextBody).toContain('Preview 3.18.0-next.10');
+      expect(nextBody).toContain('>3.18.0-next.10</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
 });
