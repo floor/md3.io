@@ -131,8 +131,7 @@ component's `change` carries `{ value }`.
 
 ## Measurements
 
-From the m3.material.io radio button specs, then Compose's `RadioButtonTokens` and
-material-web.
+From the m3.material.io radio button specs, then Compose's `RadioButtonTokens`.
 
 | Attribute | Value |
 |-----------|-------|
