@@ -10,11 +10,11 @@ import { stepperElement, stepDeclaration } from 'material-addons/elements/steppe
 import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
 import { scaffoldSpec } from 'material/components/scaffold/element';
 import { isAddon } from '../shared/addons';
-import type { ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
+import type { AttributeType, ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
 
 type Spec = {
   name: string;
-  attributes?: Record<string, { type: 'string' | 'boolean' | 'number'; config?: string }>;
+  attributes?: Record<string, { type: AttributeType; config?: string }>;
   properties?: Record<string, { config?: string }>;
   model?: string;
   events?: Record<string, unknown>;
