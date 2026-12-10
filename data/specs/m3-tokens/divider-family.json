@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "divider",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/divider/specs",
  "activeTokens": 2,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline-variant",
@@ -55,8 +55,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outlineVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -96,8 +96,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 1.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }

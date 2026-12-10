@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "carousel",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/carousel/specs",
  "activeTokens": 27,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -51,8 +51,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -92,8 +92,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -111,7 +111,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -137,8 +137,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -156,7 +156,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -173,9 +173,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -202,7 +203,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 4,
     "stateOrder": 4
    },
    "value": "0.12",
@@ -215,9 +216,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.opacity\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -225,8 +227,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.12,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -244,7 +246,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 5,
     "stateOrder": 4
    },
    "value": "md.sys.color.outline",
@@ -261,9 +263,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -271,8 +274,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -290,7 +293,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 6,
     "stateOrder": 3
    },
    "value": "md.sys.color.outline",
@@ -307,9 +310,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -317,8 +321,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -336,7 +340,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 7,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -353,9 +357,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -363,8 +368,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -382,7 +387,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -399,9 +404,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -409,8 +415,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -428,7 +434,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": null,
@@ -441,9 +447,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.width\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -451,8 +458,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 1.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -470,7 +477,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 10,
     "stateOrder": 1
    },
    "value": "md.sys.color.outline",
@@ -487,9 +494,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-outline.outline.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -497,8 +505,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -516,7 +524,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
@@ -541,8 +549,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.extra-large",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -560,7 +568,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -577,9 +585,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item at rest has no elevation shadow paint."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "The carousel item at rest paints a surface fill with no elevation shadow (src/styles/components/_carousel.scss:60\u201371).",
+     "issue": "floor/material#1380"
     },
     "compose": {
      "value": null,
@@ -587,8 +596,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "shadow",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -606,7 +615,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -628,8 +637,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -647,7 +656,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface",
@@ -673,8 +682,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -692,7 +701,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 15,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -709,9 +718,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item does not paint a separate state layer."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
     },
     "compose": {
      "value": null,
@@ -719,8 +729,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -738,7 +748,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 16,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -751,9 +761,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item does not paint a separate state layer."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
     },
     "compose": {
      "value": null,
@@ -761,8 +772,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -780,7 +791,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 17,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level1",
@@ -802,8 +813,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -821,7 +832,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 18,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -838,9 +849,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item does not paint a separate state layer."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
     },
     "compose": {
      "value": null,
@@ -848,8 +860,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -867,7 +879,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 19,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -880,9 +892,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item does not paint a separate state layer."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
     },
     "compose": {
      "value": null,
@@ -890,8 +903,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -909,7 +922,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 20,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level0",
@@ -931,8 +944,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -950,7 +963,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -963,9 +976,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item does not paint a separate state layer."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
     },
     "compose": {
      "value": null,
@@ -973,8 +987,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -992,7 +1006,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 22,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -1009,9 +1023,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The carousel item does not paint a separate state layer."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
     },
     "compose": {
      "value": null,
@@ -1019,8 +1034,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1038,7 +1053,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 23,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level0",
@@ -1060,8 +1075,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1079,7 +1094,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 24,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -1092,9 +1107,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1147"
     },
     "compose": {
      "value": null,
@@ -1102,8 +1118,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1121,7 +1137,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 25,
     "stateOrder": 4
    },
    "value": "md.sys.color.surface",
@@ -1138,9 +1154,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1147"
     },
     "compose": {
      "value": null,
@@ -1148,8 +1165,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1167,7 +1184,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 26,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1180,9 +1197,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1147"
     },
     "compose": {
      "value": null,
@@ -1190,8 +1208,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }

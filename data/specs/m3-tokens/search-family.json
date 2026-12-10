@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "search",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/search/specs",
  "activeTokens": 85,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": 1,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -74,7 +74,7 @@
    "kind": "elevation",
    "position": {
     "set": "view",
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -85,11 +85,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the core keeps one container lookup per state, so a generated row would read the collapsed bar's header; the surface case measures the view"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchViewTokens.ContainerElevation",
@@ -97,8 +96,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -116,7 +115,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": 4,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -142,8 +141,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -176,11 +175,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchViewTokens.HeaderSupportingTextColor",
@@ -188,8 +186,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -207,7 +205,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": 5,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -233,8 +231,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -252,11 +250,11 @@
    "kind": "shape",
    "position": {
     "set": "view",
-    "orderInSet": 3,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -266,11 +264,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.docked.results.shape\""
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -297,7 +294,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 7,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": null,
@@ -310,9 +307,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
     },
     "compose": {
      "value": null,
@@ -339,7 +336,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 8,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -350,11 +347,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchBarTokens.SupportingTextFont",
@@ -381,7 +377,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 11,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -392,11 +388,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -423,7 +418,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 10,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -434,11 +429,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -465,7 +459,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 9,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -476,11 +470,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -507,7 +500,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 12,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -518,11 +511,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -549,7 +541,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 6,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -560,11 +552,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.icon-label.gap\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -591,7 +582,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 5,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -602,11 +593,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.full-screen.bar.container.height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -633,11 +623,11 @@
    "kind": "shape",
    "position": {
     "set": "view",
-    "orderInSet": 4,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -647,11 +637,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.docked.bar.shape\""
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -678,7 +667,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 2,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -689,11 +678,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.docked.bar-results.gap\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -720,7 +708,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 1,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -731,11 +719,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.trailing-margin\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -762,7 +749,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": null,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -773,11 +760,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.leading-margin\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -804,7 +790,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 10,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -845,7 +831,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 11,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -886,7 +872,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 12,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -927,7 +913,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 9,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -968,7 +954,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 8,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -979,11 +965,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchViewTokens.HeaderInputTextFont",
@@ -1010,7 +995,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 7,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": null,
@@ -1023,7 +1008,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -1052,7 +1037,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 5,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -1063,11 +1048,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1094,7 +1078,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 6,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -1105,11 +1089,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1136,7 +1119,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 4,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -1147,11 +1130,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1178,7 +1160,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 1,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": null,
@@ -1191,9 +1173,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
     },
     "compose": {
      "value": null,
@@ -1220,7 +1202,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 2,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -1231,11 +1213,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchViewTokens.HeaderSupportingTextFont",
@@ -1262,7 +1243,7 @@
    "kind": "typography",
    "position": {
     "set": "view",
-    "orderInSet": 3,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -1273,11 +1254,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1304,11 +1284,11 @@
    "kind": "shape",
    "position": {
     "set": "view",
-    "orderInSet": null,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -1318,11 +1298,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"full-screen.container.shape\""
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1330,8 +1309,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.none",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1349,7 +1328,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 6,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -1360,11 +1339,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"trailing-icon.label-trailing-icon-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1391,7 +1369,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 5,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -1402,11 +1380,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"leading-icon.leading-icon-label-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1433,7 +1410,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 4,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -1444,11 +1421,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1475,7 +1451,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 3,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -1486,11 +1462,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1517,7 +1492,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 2,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1539,8 +1514,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 56.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1558,7 +1533,7 @@
    "kind": "dimension",
    "position": {
     "set": "view",
-    "orderInSet": 1,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "72dp",
@@ -1569,11 +1544,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "72px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"full-screen.header.container.height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1581,8 +1555,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 72.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1600,11 +1574,11 @@
    "kind": "shape",
    "position": {
     "set": "view",
-    "orderInSet": null,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -1614,11 +1588,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"docked.container.shape\""
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchViewTokens.DockedContainerShape",
@@ -1626,8 +1599,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.extra-large",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1645,7 +1618,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": 8,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -1671,8 +1644,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1690,7 +1663,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": 7,
+    "orderInSet": 39,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -1716,8 +1689,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1735,7 +1708,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": null,
+    "orderInSet": 40,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -1750,11 +1723,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHigh",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the core keeps one container lookup per state, so a generated row would read the collapsed bar's header; the surface case measures the view"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchViewTokens.ContainerColor",
@@ -1762,8 +1734,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHigh",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1781,7 +1753,7 @@
    "kind": "colour",
    "position": {
     "set": "view",
-    "orderInSet": 5,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -1798,9 +1770,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"view\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -1827,7 +1800,7 @@
    "kind": "easing",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.motion.spring.fast.spatial",
@@ -1869,7 +1842,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 11,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -1880,11 +1853,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.trailing-actions.trailing-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1911,7 +1883,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 10,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -1922,11 +1894,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.trailing-actions.leading-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1953,7 +1924,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 9,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space0",
@@ -1964,11 +1935,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.trailing-actions.gap\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1995,7 +1965,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 8,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -2006,11 +1976,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.avatar.target-size\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2037,7 +2006,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 6,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2048,11 +2017,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.no-actions.trailing-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2079,7 +2047,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 7,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -2090,11 +2058,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.icon-label.gap\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2121,7 +2088,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 5,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2132,11 +2099,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.no-actions.leading-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2163,7 +2129,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 4,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -2174,11 +2140,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.trailing-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2205,7 +2170,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 3,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -2216,11 +2181,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.leading-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2247,7 +2211,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 1,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -2258,11 +2222,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.trailing-margin\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2289,7 +2252,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": null,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -2300,11 +2263,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"contained.leading-margin\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2331,7 +2293,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 3,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2342,11 +2304,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"trailing-icon.label-trailing-icon-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2373,7 +2334,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 55,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2384,11 +2345,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"leading-icon.leading-icon-label-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2415,7 +2375,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 1,
+    "orderInSet": 56,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2426,11 +2386,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2457,7 +2416,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": null,
+    "orderInSet": 57,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2468,11 +2427,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The M3 space measures the bar's inset from the screen edge; the fixture bar is full width and the core rule reads the container padding, so the row is manual."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2499,7 +2457,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 13,
+    "orderInSet": 58,
     "stateOrder": 0
    },
    "value": null,
@@ -2512,7 +2470,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -2541,7 +2499,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 14,
+    "orderInSet": 59,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -2552,11 +2510,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchBarTokens.InputTextFont",
@@ -2583,7 +2540,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 17,
+    "orderInSet": 60,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -2624,7 +2581,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 16,
+    "orderInSet": 61,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -2665,7 +2622,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 15,
+    "orderInSet": 62,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -2706,7 +2663,7 @@
    "kind": "typography",
    "position": {
     "set": "bar",
-    "orderInSet": 18,
+    "orderInSet": 63,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -2747,7 +2704,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 6,
+    "orderInSet": 64,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2788,7 +2745,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 19,
+    "orderInSet": 65,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -2805,9 +2762,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"bar\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -2834,7 +2792,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 4,
+    "orderInSet": 66,
     "stateOrder": 0
    },
    "value": "30dp",
@@ -2856,8 +2814,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 30.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2875,7 +2833,7 @@
    "kind": "shape",
    "position": {
     "set": "bar",
-    "orderInSet": 5,
+    "orderInSet": 67,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -2900,8 +2858,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2919,7 +2877,7 @@
    "kind": "shape",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 68,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -2944,8 +2902,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2963,7 +2921,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 1,
+    "orderInSet": 69,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -2985,8 +2943,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 56.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3004,7 +2962,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 6,
+    "orderInSet": 70,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -3030,8 +2988,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3049,7 +3007,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 4,
+    "orderInSet": 71,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3075,8 +3033,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3094,7 +3052,7 @@
    "kind": "elevation",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 72,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -3105,11 +3063,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The resting bar is Surface Container High with no default shadow, so Level3 is not a resting elevation; a hand check on 2026-12-07 confirmed it."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchBarTokens.ContainerElevation",
@@ -3117,8 +3074,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3136,7 +3093,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 5,
+    "orderInSet": 73,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3151,11 +3108,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture mounts no supporting text; its label part is the input placeholder, so a row would read the wrong element."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SearchBarTokens.SupportingTextColor",
@@ -3163,8 +3119,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3182,7 +3138,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 3,
+    "orderInSet": 74,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -3208,8 +3164,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3227,7 +3183,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 1,
+    "orderInSet": 75,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -3253,8 +3209,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHigh",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3272,7 +3228,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 76,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -3294,8 +3250,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3313,7 +3269,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 3,
+    "orderInSet": 77,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -3335,8 +3291,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3354,7 +3310,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": null,
+    "orderInSet": 78,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -3380,8 +3336,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3399,7 +3355,7 @@
    "kind": "number",
    "position": {
     "set": "bar",
-    "orderInSet": 1,
+    "orderInSet": 79,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3410,11 +3366,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"bar\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3422,8 +3377,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3441,7 +3396,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 80,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3467,8 +3422,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3486,7 +3441,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": null,
+    "orderInSet": 81,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -3501,11 +3456,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"bar\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3513,8 +3467,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3532,7 +3486,7 @@
    "kind": "number",
    "position": {
     "set": "bar",
-    "orderInSet": 1,
+    "orderInSet": 82,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -3543,11 +3497,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"bar\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3555,8 +3508,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3574,7 +3527,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 2,
+    "orderInSet": 83,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3600,8 +3553,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3619,7 +3572,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": null,
+    "orderInSet": 84,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -3634,11 +3587,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"bar\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3646,8 +3598,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3685,12 +3637,6 @@
    "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
-   "row": "search/trailing-space/contained-no-actions/enabled",
-   "property": "End padding without actions",
-   "materialValue": "16px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
    "row": "search/trailing-space/divided-no-actions/enabled",
    "property": "End padding without actions",
    "materialValue": "16px",
@@ -3698,10 +3644,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 38,
-  "mappedRows": 31,
-  "unmappedRows": 7,
-  "materialTokens": 28,
+  "rowsWithMaterialValue": 88,
+  "mappedRows": 82,
+  "unmappedRows": 6,
+  "materialTokens": 78,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3719,13 +3665,13 @@
    "file": "SearchViewTokens.kt",
    "symbol": "FullScreenContainerShape",
    "generated": "md.comp.search-view.full.screen.container.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SearchViewTokens.kt",
    "symbol": "FullScreenHeaderContainerHeight",
    "generated": "md.comp.search-view.full.screen.header.container.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

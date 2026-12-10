@@ -31,27 +31,25 @@ be synced directly; the server and row index continue to consume schema 1 for bo
 
 ## M3 token exports (`m3-tokens/`)
 
-The 40 committed JSON files are the corrected M3 token export measured on material next
-[`b5f454dca55277ac4846a2d9dbb722cc9e149ba9`](https://github.com/floor/material/commit/b5f454dca55277ac4846a2d9dbb722cc9e149ba9),
-on 2026-12-07. The export names the M3 design-system database as its source. Concatenating the 39
-`*-family.json` files in filename order gives SHA-256
-`cfc3af6da384fab23560fa9668fb0c34385d7d75b88f5e69ff226307e2a59a70`.
+The 37 family files and `totals.json` were generated on 2026-12-10 UTC from material's
+[`v3.18.0` tag commit `e0535489f967150b9fe2e21d1620c32aff5a4938`](https://github.com/floor/material/commit/e0535489f967150b9fe2e21d1620c32aff5a4938).
+Concatenating the `*-family.json` files in filename order gives SHA-256
+`77a0303f6448bdcbb32a356caf6022be909e944e990a51abb172c2af8e7f59b7`.
+The accompanying `head.json` records the generation time, tag commit, headline counts, and each file's hash.
+The family files keep the measurement revision and date from the upstream inputs.
 
 Each token carries its component, set, state, kind, M3 value and implementation values/statuses. Confirmed
 `differs` is separate from generated `drift-candidate`. `not-yet-measured` and `measured-planned` are not yet
-measured; `not-measurable` is a separate neutral state. None of those three counts as an implementation value.
+measured. `not-measurable` is a separate neutral state. None of those three counts as an implementation value.
 `measuredUnmappedRows` preserves measurements without an M3 token.
 
-The loader prefers component files with `activeTokens`, then fills missing component/key pairs from combined
-exports. `buttons-family.json` (358 tokens) and `buttons-family-all.json` (1,269 tokens spanning eight owners)
-are both kept. Duplicate keys count once within an owner, rather than once across all owners. The empty
-bottom-app-bar and select files are intentional; Select's tokens belong to Menus.
+The headline counts each M3 token key once. Of 4,488 applicable tokens, 3,960 have material values:
+3,657 match, 291 await confirmation, and 12 differ. There are also 409 not implemented, 87 not measurable,
+32 accepted deviations, and zero not yet measured. Outside the denominator there are 142 not applicable
+and 51 with no value. Component coverage counts each component/key pair, so shared tokens can appear on
+several component pages. Scroll fields is included in totals and Coverage, with its name unlinked until it
+has a component page.
 
-The resulting 4,722 component/token pairs contain 123 material-not-applicable entries outside its denominator.
-Of 4,599 applicable tokens, 2,545 have material values: 2,394 match, 110 await confirmation and 41 differ.
-There are 2,016 not yet measured (including planned and legacy missing values) and 38 not measurable.
-Scroll fields is included in totals and Coverage, with its name unlinked until it has a component page.
-
-The Specs index is derived in memory when the server starts; no generated database file is committed. A
-component without an export keeps the legacy property matrix. On the dev server a `.specs-tokens` file at the
-root may point at another export folder. Source snapshots for older property/Compose-token APIs remain above.
+The Specs index is derived in memory when the server starts. A component without an export keeps the
+legacy property matrix. On the dev server a `.specs-tokens` file at the root may point at another export
+folder. Source snapshots for older property and Compose-token APIs remain above.

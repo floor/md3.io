@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "radio-button",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/radio-button/specs",
  "activeTokens": 26,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -55,8 +55,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -74,7 +74,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -96,8 +96,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -115,7 +115,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -141,8 +141,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -160,7 +160,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 3,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -186,8 +186,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -205,7 +205,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 4,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -227,8 +227,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -246,7 +246,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 5,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -272,8 +272,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -291,7 +291,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 6,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -317,8 +317,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -336,7 +336,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 7,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -358,8 +358,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -377,7 +377,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 8,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -403,8 +403,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -422,7 +422,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 9,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -448,8 +448,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -467,7 +467,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 10,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -489,8 +489,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -508,7 +508,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 11,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -534,8 +534,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -553,7 +553,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -575,8 +575,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -594,7 +594,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "20dp",
@@ -616,8 +616,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 20.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -635,7 +635,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -661,8 +661,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -680,7 +680,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -706,8 +706,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -725,7 +725,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 16,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -751,8 +751,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -770,7 +770,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 17,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -792,8 +792,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -811,7 +811,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 18,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -837,8 +837,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -856,7 +856,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 19,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -882,8 +882,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -901,7 +901,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 20,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -923,8 +923,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -942,7 +942,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 21,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -968,8 +968,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -987,7 +987,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 22,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1009,8 +1009,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1028,7 +1028,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 23,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1054,8 +1054,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1073,7 +1073,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 24,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1095,8 +1095,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1114,7 +1114,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 25,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1140,8 +1140,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }

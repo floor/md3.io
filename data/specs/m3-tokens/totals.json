@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "note": "unique md.comp.* token keys across the per-family files",
+ "totals": {
+  "match": 3657,
+  "candidate": 291,
+  "differs": 12,
+  "notYetMeasured": 0,
+  "notMeasurable": 87,
+  "notImplemented": 409,
+  "acceptedDeviation": 32,
+  "measured": 3960,
+  "denominator": 4488,
+  "excludedNotApplicable": 142,
+  "excludedNoValue": 51
+ }
+}

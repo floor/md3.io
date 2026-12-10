@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "toolbars",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/toolbars/specs",
  "activeTokens": 112,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,11 +29,11 @@
    "kind": "shape",
    "position": {
     "set": "vibrant",
-    "orderInSet": 7,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -43,11 +43,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -74,7 +73,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 6,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -89,11 +88,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -120,7 +118,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 5,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -135,11 +133,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -181,11 +178,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -227,11 +223,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -258,7 +253,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 2,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -273,11 +268,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -304,7 +298,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 1,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -319,11 +313,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -350,7 +343,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": null,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -365,11 +358,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -396,7 +388,7 @@
    "kind": "elevation",
    "position": {
     "set": "fab",
-    "orderInSet": 4,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level2",
@@ -407,11 +399,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\",\"size\":\"m\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -438,11 +429,11 @@
    "kind": "shape",
    "position": {
     "set": "fab",
-    "orderInSet": 3,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerLargeIncreased",
@@ -452,11 +443,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\",\"size\":\"m\"}"
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -483,7 +473,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 2,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "28dp",
@@ -494,11 +484,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "28px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\",\"size\":\"m\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -525,7 +514,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 1,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -536,11 +525,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "80px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\",\"size\":\"m\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -567,7 +555,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": null,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -578,11 +566,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "80px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\",\"size\":\"m\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -609,7 +596,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 2,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -620,11 +607,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -651,11 +637,11 @@
    "kind": "shape",
    "position": {
     "set": "fab",
-    "orderInSet": 3,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLarge",
@@ -665,11 +651,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -696,7 +681,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 1,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -707,11 +692,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -738,7 +722,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": null,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -749,11 +733,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -780,7 +763,7 @@
    "kind": "elevation",
    "position": {
     "set": "fab",
-    "orderInSet": 4,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -791,11 +774,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -822,7 +804,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 1,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -833,11 +815,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -864,7 +845,7 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 5,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -879,11 +860,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -910,7 +890,7 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 4,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary-container",
@@ -925,11 +905,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TertiaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -956,7 +935,7 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 3,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -971,11 +950,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1002,7 +980,7 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 2,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -1017,11 +995,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"standard\",\"scope\":\"floating\",\"group\":\"fab\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1048,7 +1025,7 @@
    "kind": "number",
    "position": {
     "set": "vibrant",
-    "orderInSet": 2,
+    "orderInSet": 23,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -1059,11 +1036,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1090,7 +1066,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 6,
+    "orderInSet": 24,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -1105,11 +1081,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1136,7 +1111,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 5,
+    "orderInSet": 25,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -1151,11 +1126,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1182,7 +1156,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 4,
+    "orderInSet": 26,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -1197,11 +1171,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1228,7 +1201,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 3,
+    "orderInSet": 27,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -1243,11 +1216,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1274,7 +1246,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 1,
+    "orderInSet": 28,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -1289,11 +1261,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1320,7 +1291,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": null,
+    "orderInSet": 29,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -1335,11 +1306,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1366,7 +1336,7 @@
    "kind": "number",
    "position": {
     "set": "vibrant",
-    "orderInSet": 2,
+    "orderInSet": 30,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1377,11 +1347,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1408,7 +1377,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 6,
+    "orderInSet": 31,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1423,11 +1392,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1454,7 +1422,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 5,
+    "orderInSet": 32,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1469,11 +1437,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1500,7 +1467,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 4,
+    "orderInSet": 33,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1515,11 +1482,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1546,7 +1512,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 3,
+    "orderInSet": 34,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1561,11 +1527,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1592,7 +1557,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 1,
+    "orderInSet": 35,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1607,11 +1572,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1638,7 +1602,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": null,
+    "orderInSet": 36,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1653,11 +1617,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1684,7 +1647,7 @@
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 2,
+    "orderInSet": 37,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1695,11 +1658,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1726,7 +1688,7 @@
    "kind": "number",
    "position": {
     "set": "vibrant",
-    "orderInSet": 2,
+    "orderInSet": 38,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1737,11 +1699,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1768,7 +1729,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 6,
+    "orderInSet": 39,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1783,11 +1744,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1814,7 +1774,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 5,
+    "orderInSet": 40,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -1829,11 +1789,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1860,7 +1819,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 4,
+    "orderInSet": 41,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1875,11 +1834,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1906,7 +1864,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 3,
+    "orderInSet": 42,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -1921,11 +1879,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1952,7 +1909,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 1,
+    "orderInSet": 43,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1967,11 +1924,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1998,7 +1954,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": null,
+    "orderInSet": 44,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -2013,11 +1969,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2044,7 +1999,7 @@
    "kind": "number",
    "position": {
     "set": "vibrant",
-    "orderInSet": 3,
+    "orderInSet": 45,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -2055,11 +2010,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2086,7 +2040,7 @@
    "kind": "number",
    "position": {
     "set": "vibrant",
-    "orderInSet": 1,
+    "orderInSet": 46,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -2097,11 +2051,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2128,7 +2081,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": 2,
+    "orderInSet": 47,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -2143,11 +2096,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2174,7 +2126,7 @@
    "kind": "colour",
    "position": {
     "set": "vibrant",
-    "orderInSet": null,
+    "orderInSet": 48,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -2189,11 +2141,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"vibrant\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2220,7 +2171,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 2,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -2235,11 +2186,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"button\" in {\"state\":\"rest\",\"variant\":\"standard\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2266,7 +2216,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 6,
+    "orderInSet": 50,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2281,9 +2231,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2311,7 +2261,7 @@
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 2,
+    "orderInSet": 51,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -2322,11 +2272,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2353,7 +2302,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 5,
+    "orderInSet": 52,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2368,11 +2317,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2399,7 +2347,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 4,
+    "orderInSet": 53,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2414,9 +2362,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2444,7 +2392,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 3,
+    "orderInSet": 54,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2459,11 +2407,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2490,7 +2437,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 1,
+    "orderInSet": 55,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2505,9 +2452,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2535,7 +2482,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": null,
+    "orderInSet": 56,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2550,11 +2497,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2581,7 +2527,7 @@
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 2,
+    "orderInSet": 57,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2592,11 +2538,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2623,7 +2568,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 6,
+    "orderInSet": 58,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2638,9 +2583,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2668,7 +2613,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 5,
+    "orderInSet": 59,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2683,11 +2628,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2714,7 +2658,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 4,
+    "orderInSet": 60,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2729,9 +2673,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2759,7 +2703,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 3,
+    "orderInSet": 61,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2774,11 +2718,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2805,7 +2748,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 1,
+    "orderInSet": 62,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2820,9 +2763,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2850,7 +2793,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": null,
+    "orderInSet": 63,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2865,11 +2808,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2896,7 +2838,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": null,
+    "orderInSet": 64,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2911,11 +2853,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2942,7 +2883,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 1,
+    "orderInSet": 65,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2957,9 +2898,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2987,7 +2928,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 3,
+    "orderInSet": 66,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3002,11 +2943,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3033,7 +2973,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 4,
+    "orderInSet": 67,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3048,9 +2988,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3078,7 +3018,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 5,
+    "orderInSet": 68,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3093,11 +3033,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3124,7 +3063,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 6,
+    "orderInSet": 69,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3139,9 +3078,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3169,7 +3108,7 @@
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 1,
+    "orderInSet": 70,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -3180,11 +3119,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3211,7 +3149,7 @@
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 3,
+    "orderInSet": 71,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -3222,11 +3160,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the fixture's disabled case disables only its target item, so the disabled label would read the enabled label"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3253,7 +3190,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 2,
+    "orderInSet": 72,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -3268,11 +3205,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the fixture's disabled case disables only its target item, so the disabled label would read the enabled label"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3299,7 +3235,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": null,
+    "orderInSet": 73,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -3314,11 +3250,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3345,7 +3280,7 @@
    "kind": "shape",
    "position": {
     "set": "standard",
-    "orderInSet": 7,
+    "orderInSet": 74,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -3389,7 +3324,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 6,
+    "orderInSet": 75,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3404,9 +3339,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3434,7 +3369,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 5,
+    "orderInSet": 76,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3449,9 +3384,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3479,7 +3414,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 4,
+    "orderInSet": 77,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3494,9 +3429,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3524,7 +3459,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 3,
+    "orderInSet": 78,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3569,7 +3504,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 1,
+    "orderInSet": 79,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -3584,11 +3519,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"button\" in {\"state\":\"rest\",\"variant\":\"standard\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3615,7 +3549,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": null,
+    "orderInSet": 80,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -3660,7 +3594,7 @@
    "kind": "elevation",
    "position": {
     "set": "floating",
-    "orderInSet": null,
+    "orderInSet": 81,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -3671,7 +3605,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level1",
+     "value": "Level3",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3701,7 +3635,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 2,
+    "orderInSet": 82,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -3712,11 +3646,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"orientation\":\"vertical\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3743,7 +3676,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 1,
+    "orderInSet": 83,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -3754,11 +3687,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"orientation\":\"horizontal\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3785,7 +3717,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 3,
+    "orderInSet": 84,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -3826,7 +3758,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 8,
+    "orderInSet": 85,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -3837,11 +3769,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.ContainerBetweenSpace",
@@ -3868,7 +3799,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 6,
+    "orderInSet": 86,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -3879,11 +3810,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"orientation\":\"horizontal\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3910,7 +3840,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 5,
+    "orderInSet": 87,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -3921,11 +3851,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3952,7 +3881,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 7,
+    "orderInSet": 88,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -3963,11 +3892,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\",\"orientation\":\"vertical\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3994,7 +3922,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": 4,
+    "orderInSet": 89,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -4005,11 +3933,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container.trailing-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.ContainerTrailingSpace",
@@ -4036,7 +3963,7 @@
    "kind": "dimension",
    "position": {
     "set": "floating",
-    "orderInSet": null,
+    "orderInSet": 90,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -4077,7 +4004,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": 6,
+    "orderInSet": 91,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -4092,11 +4019,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"scope\":\"floating\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.VibrantButtonSelectedContainerColor",
@@ -4123,7 +4049,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": 5,
+    "orderInSet": 92,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -4138,11 +4064,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "unrecognised or ambiguous token name"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.VibrantButtonSelectedTextColor",
@@ -4169,7 +4094,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": 4,
+    "orderInSet": 93,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -4184,11 +4109,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"scope\":\"floating\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.VibrantButtonSelectedIconColor",
@@ -4215,7 +4139,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": 3,
+    "orderInSet": 94,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -4230,11 +4154,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "unrecognised or ambiguous token name"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.VibrantButtonUnselectedTextColor",
@@ -4261,7 +4184,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": 2,
+    "orderInSet": 95,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -4276,11 +4199,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"vibrant\",\"scope\":\"floating\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.VibrantButtonUnselectedIconColor",
@@ -4307,7 +4229,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": 1,
+    "orderInSet": 96,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -4352,7 +4274,7 @@
    "kind": "colour",
    "position": {
     "set": "floating",
-    "orderInSet": null,
+    "orderInSet": 97,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -4397,7 +4319,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": null,
+    "orderInSet": 98,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -4412,11 +4334,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "DockedToolbarTokens.ContainerColor",
@@ -4443,11 +4364,11 @@
    "kind": "shape",
    "position": {
     "set": "floating",
-    "orderInSet": null,
+    "orderInSet": 99,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -4457,11 +4378,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"floating\"}"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FloatingToolbarTokens.ContainerShape",
@@ -4488,7 +4408,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": null,
+    "orderInSet": 100,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -4529,7 +4449,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 101,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -4540,11 +4460,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container.leading-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "DockedToolbarTokens.ContainerLeadingSpace",
@@ -4571,7 +4490,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 102,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -4582,11 +4501,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container.trailing-space\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "DockedToolbarTokens.ContainerTrailingSpace",
@@ -4613,7 +4531,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 3,
+    "orderInSet": 103,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -4624,11 +4542,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "32px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4655,7 +4572,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 4,
+    "orderInSet": 104,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -4666,11 +4583,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4697,11 +4613,11 @@
    "kind": "shape",
    "position": {
     "set": "docked",
-    "orderInSet": null,
+    "orderInSet": 105,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -4711,11 +4627,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"scope\":\"docked\"}"
+     "value": "CornerNone",
+     "resolved": "0px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "DockedToolbarTokens.ContainerShape",
@@ -4742,7 +4657,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 106,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -4759,9 +4674,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The shared table has no surface-tint-layer rule; the library paints no surface tint layer on the plain bar."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -4788,7 +4704,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 107,
     "stateOrder": 0
    },
    "value": "72dp",
@@ -4799,11 +4715,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "72px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the shared property table has no rule for the with-fab.* tail; the approved end-FAB row measures the 72dp bar"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4830,7 +4745,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 108,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -4841,9 +4756,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "80px",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4852,8 +4767,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 80.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4871,7 +4786,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 109,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level2",
@@ -4882,9 +4797,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4893,8 +4808,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level2",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4912,11 +4827,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 110,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -4926,9 +4841,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "measured-planned",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4937,8 +4852,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.none",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4956,7 +4871,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 111,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -4971,9 +4886,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4982,8 +4897,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4998,10 +4913,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 22,
-  "mappedRows": 21,
+  "rowsWithMaterialValue": 113,
+  "mappedRows": 112,
   "unmappedRows": 1,
-  "materialTokens": 21,
+  "materialTokens": 111,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -5019,19 +4934,19 @@
    "file": "DockedToolbarTokens.kt",
    "symbol": "ContainerMaxSpacing",
    "generated": "md.comp.toolbar.docked.container.max.spacing",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DockedToolbarTokens.kt",
    "symbol": "ContainerMinSpacing",
    "generated": "md.comp.toolbar.docked.container.min.spacing",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FloatingToolbarTokens.kt",
    "symbol": "ContainerExternalPadding",
    "generated": "md.comp.toolbar.floating.container.external.padding",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

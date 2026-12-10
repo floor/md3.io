@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "material": {
+    "commit": "e0535489f967150b9fe2e21d1620c32aff5a4938",
+    "branch": "v3.18.0"
+  },
+  "generatedAt": "2026-12-10T23:46:49Z",
+  "m3Snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+  "counts": {
+    "match": 3657,
+    "candidate": 291,
+    "differs": 12,
+    "notYetMeasured": 0,
+    "notMeasurable": 87,
+    "notImplemented": 409,
+    "acceptedDeviation": 32,
+    "measured": 3960,
+    "denominator": 4488,
+    "notApplicable": 142,
+    "noValue": 51,
+    "total": 4681
+  },
+  "files": [
+    {
+      "name": "app-bars-family.json",
+      "sha256": "8381e8b2f6b93594d5c2429152e012e3f6b2d4cd3a69a4716fd97bd8dad80224"
+    },
+    {
+      "name": "badges-family.json",
+      "sha256": "daada5c84df443fd167a8185bb3a75e2ca71d14968fddd0711753cdd44232034"
+    },
+    {
+      "name": "bottom-sheets-family.json",
+      "sha256": "c5ec43617398826de845987050ccf338c6e2340dc56bdf82623b522a676cf06d"
+    },
+    {
+      "name": "button-groups-family.json",
+      "sha256": "171e53b40105b5e54c9f6ad8a231a5be298a33a5cab5f351825882b6b16accb2"
+    },
+    {
+      "name": "buttons-family.json",
+      "sha256": "f2e2be269e786441c855b8f10d6c3cfd6cc5ebc7a109fb6a214bae70cf54256f"
+    },
+    {
+      "name": "cards-family.json",
+      "sha256": "9a5c2752444a5fb74f24a1be6bd71fcbdb4e7b2de1e07d5613fb9a126dd52ab2"
+    },
+    {
+      "name": "carousel-family.json",
+      "sha256": "5d83ca5b1ea922b182b20f239d80e24e987cfb914eae80cce69f3cdc33c98596"
+    },
+    {
+      "name": "checkbox-family.json",
+      "sha256": "b89574b49b0cc9424f2fd3260fdb2365de1cd1cf7959253ffe40dd2f1b96e75b"
+    },
+    {
+      "name": "chips-family.json",
+      "sha256": "874365406206bde331da966183ed78f1f3306ee5c9ce0c642e12c277a3e5a69c"
+    },
+    {
+      "name": "date-pickers-family.json",
+      "sha256": "ac3f8499901549b4943249218bfa93d7d06064cfb0a1cfc5a509d1680bbed3cf"
+    },
+    {
+      "name": "dialogs-family.json",
+      "sha256": "d8e965bdf757aecf0ebc3fe34bfc43ae65f7b77a6ed42c7aa0a533249bbda284"
+    },
+    {
+      "name": "divider-family.json",
+      "sha256": "a41726c6cce4da9deda7936e0af8e924f7fefaa3fe9a923a316eac22882588ff"
+    },
+    {
+      "name": "extended-fab-family.json",
+      "sha256": "625b635226565a5c8302852dc4c8896b9fb84e8e622041d4e8686d3ac2362617"
+    },
+    {
+      "name": "fab-menu-family.json",
+      "sha256": "a7629d6ba5542d588fe52667035bc30137ce770fc69dca5bdfff81df65f03362"
+    },
+    {
+      "name": "floating-action-button-family.json",
+      "sha256": "2972f57035a373b3326b36cf5cada42b4d4c5db923aa4e7f8fd300a07d1f0d6f"
+    },
+    {
+      "name": "icon-buttons-family.json",
+      "sha256": "da1f147349f0da31a46fbb2740615f747eb9d1e68baaf02d35dc0ff974cba79a"
+    },
+    {
+      "name": "lists-family.json",
+      "sha256": "0dc65fb983b571d0915ae50fe7cf0a508bdb6801613fbe496e196f3b6c08c1db"
+    },
+    {
+      "name": "loading-indicator-family.json",
+      "sha256": "c87ccaf7feab86920100421d764b15e61caaee676edbdd91bcd7117b4f6a30b1"
+    },
+    {
+      "name": "menus-family.json",
+      "sha256": "38c6a522d0b937832ac1641047603c949520a2e5256e89a0fbb423970e58c24b"
+    },
+    {
+      "name": "navigation-bar-family.json",
+      "sha256": "7033fe81214e9eb8d557106d020a4d306ef743b9ba3db40103a4e37b0f0cef2d"
+    },
+    {
+      "name": "navigation-drawer-family.json",
+      "sha256": "b37a7fd7fc3314b4a33903c956c2ec7c54e1e1e61559330aa3697e21cb5a600e"
+    },
+    {
+      "name": "navigation-rail-family.json",
+      "sha256": "3808346321a341cc16481cc840eee67111a7880f74526e3dbbabeba19be08a23"
+    },
+    {
+      "name": "progress-indicators-family.json",
+      "sha256": "1962d9204ff356922aac959e09721aeddbe1b21b4bc6062b3519d4d490600455"
+    },
+    {
+      "name": "radio-button-family.json",
+      "sha256": "4089e28d877c74936381a89b1160b080a3f8b5dfc63d9872554a816a0c0f5f2b"
+    },
+    {
+      "name": "scroll-fields-family.json",
+      "sha256": "6dd3c38f3e0bb8d917d2dc8f3cd3edaf13b5bfc04a954173508bde2272504ce6"
+    },
+    {
+      "name": "search-family.json",
+      "sha256": "f74279b73b96bfdc81e492340b547286c26ee8045e1ff3ec9e52843037656afc"
+    },
+    {
+      "name": "segmented-buttons-family.json",
+      "sha256": "9b1849e24e66b903767425972f9579254005df2db00ecc597fd3e929585f05d0"
+    },
+    {
+      "name": "side-sheets-family.json",
+      "sha256": "b6606a7dccc6aea23a4ff15f5e35f61504f5cd71750c5a1608a88af5faf8eac5"
+    },
+    {
+      "name": "sliders-family.json",
+      "sha256": "18aa647422deb4a2c7ab6b1e7be1d0ae9d73d26f6bb3126948c84bef52ece768"
+    },
+    {
+      "name": "snackbar-family.json",
+      "sha256": "2b64ba575cde17821d96e8dbdecf3fa0e4a6f037b2182c6cb7eeec1be2acdd5c"
+    },
+    {
+      "name": "split-button-family.json",
+      "sha256": "37d624bf57b16b00da087175f99c53be1dd9ad21db0acb38e527766bdb4b6210"
+    },
+    {
+      "name": "switch-family.json",
+      "sha256": "3f75e0f9bc71e6c5e2bae0d8ebf930987d270ea23dbefb551f519b0b8d5acd14"
+    },
+    {
+      "name": "tabs-family.json",
+      "sha256": "92e4eff438f5bb158948e297ae7b6b6a8d078e706894f5de7c543755ff6814ab"
+    },
+    {
+      "name": "text-fields-family.json",
+      "sha256": "62966bf8b3fedc5a1b48cc211eff260271c2064840550f9182294a2f34d27862"
+    },
+    {
+      "name": "time-pickers-family.json",
+      "sha256": "0f69976c9d9a5ac4b1ec3448e545878f49bc0cbfd29e52653b22baaf69b01260"
+    },
+    {
+      "name": "toolbars-family.json",
+      "sha256": "2ab2a21539de19db66470a722464adcf3fbacadd23aef7626ff54effc7fc75d8"
+    },
+    {
+      "name": "tooltips-family.json",
+      "sha256": "41ae753d34dc1274c61733240b281f8edbcf59fe306737d1f7a3488fab12ddf1"
+    },
+    {
+      "name": "totals.json",
+      "sha256": "111e9f0eb3a941017f48c8a6ddf18099703d2fddd592bd6700fa6c0487a04682"
+    }
+  ]
+}
