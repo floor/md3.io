@@ -39,8 +39,10 @@ describe('the corrected b5f454dca token export', () => {
     expect(tokenCoverage(tokens, 'material')).toMatchObject({ rawTotal: 4722, total: 4560, valued: 2545, match: 2394, candidate: 110, differs: 41, notYetMeasured: 1977, notMeasurable: 38, notApplicable: 123, noValue: 39 });
     expect(figures.reduce((n,f) => n + f.material.total,0)).toBe(4560);
     const html = specsIndex([]).html;
-    expect(html).toContain('2,545 <span>of 4,560</span>');
-    for (const text of ['2,394 match', '41 differ', '110 unconfirmed', '1,977 unmeasured', '38 not measurable', '123 not applicable', '39 no value']) expect(html).toContain(text);
+    // The headline counts each M3 key once, as the live totals do (2026-12-10): the 202 rows of a key listed under two
+    // components count once, while each component keeps its own rows above.
+    expect(html).toContain('2,450 <span>of 4,358</span>');
+    for (const text of ['2,308 match', '41 differ', '101 unconfirmed', '1,870 unmeasured', '38 not measurable', '123 not applicable', '39 no value']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
     expect(coverage).toContain('<span>Scroll fields</span>');
@@ -59,7 +61,9 @@ test('Overview legends use each actual strip mark once and explain different app
   expect(legend).not.toContain('status-dot');
   expect(legend).not.toContain('not measured or declared yet');
   expect(legend).toContain('Not declared');
-  expect(html).toContain('1,574 <span>of 4,722</span>');
-  expect(html).toContain('123 tokens excluded by material apply here; 4 declared.');
+  // Compose counts the same unique M3 tokens as material (the owner, 2026-12-10); a declared value not compared is its own count.
+  expect(html).toContain('1,437 <span>of 4,358</span>');
+  expect(html).not.toContain('excluded by material');
+  expect(html).toContain('375 not compared');
   expect(html).toContain('41 differ');
 });
