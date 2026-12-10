@@ -203,7 +203,7 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
       const own = tallyOf('material');
       if (!head) return own;
       const acceptedDeviation = head.acceptedDeviation ?? 0;
-      return { ...own, match: head.match, differs: head.differs, candidate: head.candidate, notYetMeasured: head.notYetMeasured, notMeasurable: head.notMeasurable,
+      return { ...own, noValue: 0, match: head.match, differs: head.differs, candidate: head.candidate, notYetMeasured: head.notYetMeasured, notMeasurable: head.notMeasurable,
         notApplicable: head.notApplicable, acceptedDeviation, notImplemented: head.notImplemented, valued: head.measured, accounted: head.measured + acceptedDeviation,
         total: head.denominator, share: head.denominator ? Math.round(100 * head.measured / head.denominator) : 0 };
     };
@@ -218,7 +218,7 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
       const column = (parts: (string | false)[]) => parts.filter(Boolean).map(part => `<span>${part}</span>`).join('');
       const valuedCol = column([`${n(t.match)} match`, `${n(t.differs)} ${off}`, t.candidate > 0 && `${dot('candidate')} ${n(t.candidate)} unconfirmed`]);
       const otherCol = column([t.notYetMeasured > 0 && `${n(t.notYetMeasured)} un${verb}`, t.notMeasurable > 0 && `${n(t.notMeasurable)} not measurable`,
-        t.notApplicable > 0 && `${n(t.notApplicable)} not applicable`, t.acceptedDeviation > 0 && `${n(t.acceptedDeviation)} accepted`, t.notImplemented > 0 && `${n(t.notImplemented)} not implemented`]);
+        t.notApplicable > 0 && `${n(t.notApplicable)} not applicable`, t.noValue > 0 && `${n(t.noValue)} no value`, t.acceptedDeviation > 0 && `${n(t.acceptedDeviation)} accepted`, t.notImplemented > 0 && `${n(t.notImplemented)} not implemented`]);
       const facts = [t.valued ? valuedCol : `No values ${verb}.`, ...(otherCol ? [otherCol] : [])];
       return [`${n(t.valued)} <span>of ${n(t.total)}</span>`, '', facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;

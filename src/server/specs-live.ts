@@ -110,8 +110,10 @@ export function validateHead(raw: unknown): LiveHead {
         throw new Error('Invalid head.json: counts.total must be a non-negative integer');
       }
       resultCounts.total = total;
-      if (total !== counts.denominator + counts.notApplicable) {
-        throw new Error(`Invalid head.json: counts.total (${total}) must equal denominator + notApplicable (${counts.denominator + counts.notApplicable})`);
+      // counts.noValue (2026-12-10, additive) sits outside the denominator like notApplicable; a total may include it.
+      const noValue = typeof raw.counts.noValue === 'number' && Number.isInteger(raw.counts.noValue) && raw.counts.noValue >= 0 ? raw.counts.noValue : 0;
+      if (total !== counts.denominator + counts.notApplicable && total !== counts.denominator + counts.notApplicable + noValue) {
+        throw new Error(`Invalid head.json: counts.total (${total}) must equal denominator + notApplicable (${counts.denominator + counts.notApplicable})${noValue ? ` or that + noValue (${counts.denominator + counts.notApplicable + noValue})` : ''}`);
       }
     }
   }
