@@ -537,9 +537,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
 .property-app--refresh > m-list { width: 100%; }
 .playground > .property-app--refresh { height: 216px; }
-.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 0; box-sizing: border-box; }
+/* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
+.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 0; box-sizing: border-box; }
 .property-app--search > m-search { flex: none; }
-.property-app--search > m-list { margin-inline: -12px; }
 .property-app--snack > m-list { display: block; }
 .property-app--snack > picture { display: block; width: 100%; height: 100%; }
 .property-app--snack > img, .property-app--snack > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -852,6 +852,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-search-frame--divided .property-search-frame__card { background: var(--mtrl-sys-color-surface-container-high); }
 .property-search-results__bar { padding: 8px 10px 4px; flex: none; }
 .property-search-results__bar > m-search { display: block; width: 100%; }
+/* Contained and fullscreen, the search spans the phone's screen, as the open view does (the owner, 2026-12-10), so
+   material's own motion shows: its bar rests 24px in from each edge and opens to 12px, at the same top. */
+.property-search-frame--fullscreen.property-search-frame--contained .property-search-results__bar { padding: 12px 0 4px; }
 .property-search-results__heading { margin: 8px 16px 2px; font: 500 12px/16px Roboto, sans-serif; letter-spacing: 0.4px; color: var(--mtrl-sys-color-on-surface-variant); flex: none; }
 .property-search-results__list { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 .property-search-results__row { display: flex; align-items: center; gap: 2px; padding-inline-end: 6px; }
