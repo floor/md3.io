@@ -35,11 +35,12 @@ describe('the corrected b5f454dca token export', () => {
     const tokens = figures.flatMap(figure => figure.own.tokens);
     expect(figures).toHaveLength(37);
     expect(new Set(figures.flatMap(figure => figure.own.tokens.map(t => `${figure.id}:${t.key}`))).size).toBe(4722);
-    expect(tokenCoverage(tokens, 'material')).toMatchObject({ rawTotal: 4722, total: 4599, valued: 2545, match: 2394, candidate: 110, differs: 41, notYetMeasured: 2016, notMeasurable: 38, notApplicable: 123 });
-    expect(figures.reduce((n,f) => n + f.material.total,0)).toBe(4599);
+    // An explicit material no-value (39 here) sits outside the denominator, like not-applicable (2026-12-10).
+    expect(tokenCoverage(tokens, 'material')).toMatchObject({ rawTotal: 4722, total: 4560, valued: 2545, match: 2394, candidate: 110, differs: 41, notYetMeasured: 1977, notMeasurable: 38, notApplicable: 123, noValue: 39 });
+    expect(figures.reduce((n,f) => n + f.material.total,0)).toBe(4560);
     const html = specsIndex([]).html;
-    expect(html).toContain('2,545 <span>of 4,599</span>');
-    for (const text of ['2,394 match', '41 differ', '110 unconfirmed', '2,016 unmeasured', '38 not measurable', '123 not applicable']) expect(html).toContain(text);
+    expect(html).toContain('2,545 <span>of 4,560</span>');
+    for (const text of ['2,394 match', '41 differ', '110 unconfirmed', '1,977 unmeasured', '38 not measurable', '123 not applicable', '39 no value']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
     expect(coverage).toContain('<span>Scroll fields</span>');

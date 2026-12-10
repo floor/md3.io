@@ -296,10 +296,13 @@ export const statusOf = (status: string) => {
 };
 const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable', 'not-yet-measured': 'Not yet measured', 'not-measurable': 'Not measurable', 'accepted-deviation': 'Accepted deviation', 'not-implemented': 'Not implemented' };
 
-/** Legacy missing material values have not been measured yet; other implementations have not declared them. */
+/** A material token with no status has not been measured yet; an explicit 'no-value' has no M3 value to measure and
+ *  sits outside the denominator, like not-applicable (Atlas, 2026-12-10: the README identity). Other implementations'
+ *  no-value means not declared, and stays in. */
 export const implementationStatus = (token: Token, id: string) => {
-  const status = statusOf(token.implementations?.[id]?.status ?? '');
-  return id === 'material' && status === 'no-value' ? 'not-yet-measured' : status;
+  const raw = token.implementations?.[id]?.status;
+  const status = statusOf(raw ?? '');
+  return id === 'material' && status === 'no-value' && raw !== 'no-value' ? 'not-yet-measured' : status;
 };
 
 /** Coverage counts both matching and differing values; it never treats a rounded 100% as full coverage.
@@ -315,8 +318,10 @@ export function tokenCoverage(tokens: Token[], id: string) {
   const notApplicable = statuses.filter(s => s === 'not-applicable').length;
   const acceptedDeviation = statuses.filter(s => s === 'accepted-deviation').length;
   const notImplemented = statuses.filter(s => s === 'not-implemented').length;
-  const valued = match + differs + candidate, rawTotal = tokens.length, total = rawTotal - notApplicable;
-  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, acceptedDeviation, notImplemented, valued, accounted: valued + acceptedDeviation, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
+  // Only material's explicit no-value leaves the denominator (see implementationStatus).
+  const noValue = id === 'material' ? statuses.filter(s => s === 'no-value').length : 0;
+  const valued = match + differs + candidate, rawTotal = tokens.length, total = rawTotal - notApplicable - noValue;
+  return { statuses, match, differs, candidate, notYetMeasured, notMeasurable, notApplicable, noValue, acceptedDeviation, notImplemented, valued, accounted: valued + acceptedDeviation, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
     state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
 }
 
