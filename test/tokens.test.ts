@@ -40,8 +40,9 @@ describe('mtrl tokens', () => {
   test('a role a theme leaves out is inherited and marked so', () => {
     // The public applyScheme API leaves fixed roles alone: these inherit base.css
     // in the generated sheets and in copied code.
-    const ocean = themeColors('ocean');
-    expect(ocean.dark['primary-fixed']).toEqual({ value: ocean.light['primary-fixed']!.value, inherited: true, from: 'ocean light' });
+    const expressive = themeColors('expressive');
+    expect(expressive.dark['surface-tint']).toEqual({ value: expressive.dark.primary!.value, inherited: true, from: 'expressive light' });
+    expect(expressive.light['surface-tint']).toEqual({ value: expressive.light.primary!.value, inherited: false });
     const blue = themeTokens['blue-baseline']!;
     expect(blue.dark['primary-fixed']).toEqual({ value: blue.light['primary-fixed']!.value, inherited: true, from: 'baseline' });
   });

@@ -65,14 +65,14 @@ describe('content-hashed assets', () => {
   });
 
   test('the stable names and the old /dist/mtrl/ tree answer with the short cache', async () => {
-    const stable = ['/dist/site.js', '/dist/css/page.css', '/dist/playground.js', '/dist/material/themes/ocean.css', '/styles/preview.css'];
+    const stable = ['/dist/site.js', '/dist/css/page.css', '/dist/playground.js', '/dist/material/themes/baseline.css', '/styles/preview.css'];
     for (const path of stable) {
       const response = await get(path);
       expect([path, response.status]).toEqual([path, 200]);
       expect(response.headers.get('Cache-Control'), path).toBe(SHORT_CACHE);
     }
-    const current = await get('/dist/material/themes/ocean.css');
-    const legacy = await get('/dist/mtrl/themes/ocean.css');
+    const current = await get('/dist/material/themes/baseline.css');
+    const legacy = await get('/dist/mtrl/themes/baseline.css');
     expect(legacy.status).toBe(200);
     expect(legacy.headers.get('Cache-Control')).toBe(SHORT_CACHE);
     expect(await legacy.text()).toBe(await current.text());

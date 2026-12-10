@@ -14,12 +14,12 @@ export const LAB_SAMPLES = [
   { name: 'Canyon', src: '/assets/playground/landscape-3.svg' },
 ] as const;
 
-// The 40 roles applyScheme emits in material 3.10.0 (dist/theme/index.js).
+// The roles applyScheme emits in material 3.18.0.
 export const LAB_ROLE_GROUPS = [
   { name: 'Primary', roles: ['primary', 'on-primary', 'primary-container', 'on-primary-container'] },
   { name: 'Secondary', roles: ['secondary', 'on-secondary', 'secondary-container', 'on-secondary-container'] },
   { name: 'Tertiary', roles: ['tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container'] },
-  { name: 'Neutral / surface', roles: ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'surface-variant', 'on-surface', 'on-surface-variant'] },
+  { name: 'Neutral / surface', roles: ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'surface-variant', 'surface-tint', 'on-surface', 'on-surface-variant'] },
   { name: 'Outline / utility', roles: ['outline', 'outline-variant', 'shadow', 'scrim', 'inverse-surface', 'inverse-on-surface', 'inverse-primary'] },
   { name: 'Error', roles: ['error', 'on-error', 'error-container', 'on-error-container'] },
   { name: 'Status', roles: ['success', 'on-success', 'warning', 'on-warning', 'info', 'on-info'] },

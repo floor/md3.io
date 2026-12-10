@@ -43,7 +43,7 @@
   <noscript><p class="lab-notice">Enable JavaScript to generate colours and interact with the preview.</p></noscript>
   <p class="lab-scope-note">Your experiments affect this preview. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Contrast labels</a> describe each status text/background pair.</p>
   <details class="lab-drawer lab-inspector" id="lab-inspector">
-    <summary><span><strong>Role inspector</strong><small>Every colour, down to the token</small></span><span class="lab-count">40 roles <span aria-hidden="true">⌄</span></span></summary>
+    <summary><span><strong>Role inspector</strong><small>Every colour, down to the token</small></span><span class="lab-count"><%= it.roleGroups.reduce((count, group) => count + group.roles.length, 0) %> roles <span aria-hidden="true">⌄</span></span></summary>
     <div class="lab-drawer-body">
       <fieldset class="lab-segment lab-copy-mode"><legend>Copy swatches as</legend><label><input type="radio" name="lab-copy-mode" value="variable" checked /><span>CSS variable</span></label><label><input type="radio" name="lab-copy-mode" value="hex" /><span>Hex value</span></label></fieldset>
       <% it.roleGroups.forEach(group => { %><section class="lab-role-group"><h3><%= group.name %></h3><div class="lab-role-grid"><% group.roles.forEach(role => { %><button type="button" class="lab-token" data-role-copy="<%= role %>"><span class="lab-token-colour" aria-hidden="true"></span><span class="lab-token-info"><span><%= role %></span><code data-role-hex="<%= role %>">—</code></span><span class="lab-token-copy" aria-hidden="true">⧉</span></button><% }); %></div></section><% }); %>
