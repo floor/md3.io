@@ -4,7 +4,7 @@ One small screen built with the `material/vue` adapter in a Vue app: app bar, bu
 
 Run it with `npm install` and then `npm run dev`.
 
-Open it on StackBlitz: https://stackblitz.com/github/floor/md3.io/tree/demos/launch/demos/launch/vue
+Open it on StackBlitz: https://stackblitz.com/github/floor/md3.io/tree/next/demos/launch/vue
 
 Bump to 3.18.0 when it is released.
 
