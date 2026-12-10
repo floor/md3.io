@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 import { idOf, validateHead, type LiveHead } from './specs-live';
+import { referenceProse } from './specs-references';
 
 export interface Implementation { value: unknown; status: string; method?: string; reason?: string; issue?: string }
 export interface Token {
@@ -373,7 +374,7 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
   if (status === 'accepted-deviation') {
     // The exporter's reason often repeats the label ("Accepted deviation: …"); the cell already shows it above.
     const reason = impl.reason?.replace(/^accepted deviation:\s*/i, '');
-    const detail = `${reason ? escape(reason) : STATUS_LABEL[status]}${issueLink(impl.issue)}`;
+    const detail = `${reason ? escape(referenceProse(reason)) : STATUS_LABEL[status]}${issueLink(impl.issue)}`;
     return `<span class="token-impl token-impl--accepted-deviation" data-col="${id}"><span class="token-impl__value" title="${escape(said)}">${escape(STATUS_LABEL[status])}</span>${dot(status, said)}<span class="token-impl__detail">${detail}</span></span>`;
   }
   // A match repeats M3's value, and the states without a value have nothing to show: the mark alone, the value on hover.
