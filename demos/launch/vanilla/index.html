@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>material with web components</title>
+  </head>
+  <body>
+    <m-app-bar headline="material + web components"></m-app-bar>
+    <main>
+      <m-text-field id="name" label="Your name"></m-text-field>
+      <m-switch id="dark" label="Dark theme"></m-switch>
+      <div class="actions">
+        <m-button id="save" variant="filled">Save</m-button>
+        <m-button id="clear" variant="outlined">Clear</m-button>
+      </div>
+      <m-card variant="outlined" headline="Profile">
+        <span id="greeting">Type your name and press Save.</span>
+      </m-card>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

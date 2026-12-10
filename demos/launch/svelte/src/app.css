@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  font-family: Roboto, system-ui, sans-serif;
+  background: var(--mtrl-sys-color-surface);
+  color: var(--mtrl-sys-color-on-surface);
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 88px 16px 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
