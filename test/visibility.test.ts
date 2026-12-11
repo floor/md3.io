@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { resolve } from 'node:path';
-import { componentSpecsPublic, componentSpecsVisible, isComponentSpecsPath, isHiddenPath, isSpecsPath, specsPublic } from '../src/shared/visibility';
+import { componentSpecsPublic, isComponentSpecsPath, isHiddenPath, isSpecsPath, specsPublic } from '../src/shared/visibility';
 
 async function withServer(extra: Record<string, string | undefined>, run: (origin: string) => Promise<void>): Promise<void> {
   const root = resolve(import.meta.dir, '..');
@@ -39,29 +39,15 @@ async function withServer(extra: Record<string, string | undefined>, run: (origi
 }
 
 describe('component specs visibility', () => {
-  test('is true under bun run dev', () => {
-    expect(componentSpecsVisible({ MD3_LIVE_RELOAD_PORT: '4301' })).toBe(true);
-  });
-
-  test('is true on the next preview', () => {
-    expect(componentSpecsVisible({ MD3_PREVIEW: 'next' })).toBe(true);
-  });
-
-  test('is false in production', () => {
-    expect(componentSpecsVisible({})).toBe(false);
-    expect(componentSpecsVisible({ MD3_PREVIEW: 'latest' })).toBe(false);
-    expect(componentSpecsVisible({ MD3_LIVE_RELOAD_PORT: '' })).toBe(false);
-  });
-
-  test('production hides both the section and a component Specs tab', () => {
+  test('production hides the section but shows a component Specs tab', () => {
     expect(specsPublic).toBe(false);
-    expect(componentSpecsPublic).toBe(false);
+    expect(componentSpecsPublic).toBe(true);
     expect(isSpecsPath('/specs/')).toBe(true);
     expect(isComponentSpecsPath('/components/button/specs/')).toBe(true);
     expect(isSpecsPath('/components/button/specs/')).toBe(true);
     expect(isHiddenPath('/specs/')).toBe(true);
     expect(isHiddenPath('/specs/matrix/')).toBe(true);
-    expect(isHiddenPath('/components/button/specs/')).toBe(true);
+    expect(isHiddenPath('/components/button/specs/')).toBe(false);
     expect(isHiddenPath('/components/button/')).toBe(false);
   });
 
@@ -82,6 +68,18 @@ describe('component specs visibility', () => {
       const section = await fetch(`${origin}/specs/`);
       expect(section.status).toBe(200);
       expect(await section.text()).toContain('<meta name="robots" content="noindex" />');
+    });
+  }, 60_000);
+
+  test('a component on the stable server shows its Specs tab, and nothing links to /specs/', async () => {
+    await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
+      const componentHtml = await (await fetch(`${origin}/components/button/`)).text();
+      expect(componentHtml).toContain('href="/components/button/specs/"');
+      const specs = await fetch(`${origin}/components/button/specs/`);
+      expect(specs.status).toBe(200);
+      const specsHtml = await specs.text();
+      expect(specsHtml).not.toContain('<meta name="robots" content="noindex" />');
+      expect(specsHtml).not.toContain('href="/specs/"');
     });
   }, 60_000);
 
