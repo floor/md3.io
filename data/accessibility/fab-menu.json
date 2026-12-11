@@ -144,7 +144,7 @@
     },
     "portalMenu": {
       "role": "menu",
-      "name": "",
+      "name": "More actions",
       "in": "page"
     },
     "spreadsheet": {
@@ -597,7 +597,7 @@
       {
         "part": "Menu presentation",
         "role": "menu",
-        "name": "None",
+        "name": "The FAB’s name",
         "state": ""
       },
       {
@@ -635,7 +635,7 @@
         "name": "menu tree",
         "root": "portalMenu",
         "after": "document",
-        "tree": "- menu:\n  - menu:\n    - menuitem \"Document\"\n    - menuitem \"Spreadsheet\"\n    - menuitem \"Slides\""
+        "tree": "- menu \"More actions\":\n  - menuitem \"Document\"\n  - menuitem \"Spreadsheet\"\n  - menuitem \"Slides\""
       }
     ]
   },
@@ -725,7 +725,6 @@
   },
   "issues": [
     "**Menu targets:** in Chromium, items in the menu presentation are 44px high. List items are 56px high. A fix is planned.",
-    "**Forced colors:** in Chromium, the closed FAB has no edge in all three colors: its background matches the page, its border is 0px, and its shadow disappears. List items keep a 1px outline. A fix is planned.",
-    "**The menu presentation has no name** and puts a menu inside another menu in Chromium’s tree. The list presentation keeps its name. A fix is planned."
+    "**Forced colors:** in Chromium, the closed FAB has no edge in all three colors: its background matches the page, its border is 0px, and its shadow disappears. List items keep a 1px outline. A fix is planned."
   ]
 }

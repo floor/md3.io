@@ -843,6 +843,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-search--open > m-search { position: relative; }
 /* Style & Layout phone-frame search results (M3 Search specs & guidelines). */
 .property-search-frame { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; overflow: hidden; }
+/* The open view stays in the phone (src/client/catalog/search.ts): the frame is its containing block, and clips it. */
+.property-search-frame { position: relative; contain: layout paint; }
 .property-search-frame--fullscreen.property-search-frame--contained { background: var(--mtrl-sys-color-surface); }
 .property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface-container-high); }
 .property-search-frame--docked { padding: 10px; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 14%, var(--mtrl-sys-color-surface)); }

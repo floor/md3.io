@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "fab-menu",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/fab-menu/specs",
  "activeTokens": 117,
- "materialRef": "origin/next",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -40,14 +40,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemTrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -81,14 +81,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemBetweenSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -111,7 +111,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -122,14 +122,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemIconLabelSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -152,7 +152,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -163,14 +163,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemLeadingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -193,11 +193,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -207,14 +207,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -237,7 +237,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -248,14 +248,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -278,7 +278,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -295,7 +295,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.ListItemIconSize",
+     "value": null,
      "status": "no-value",
      "method": "declared"
     },
@@ -319,7 +319,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium",
@@ -330,9 +330,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TitleMedium",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -360,7 +360,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -377,8 +377,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "56.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -401,7 +401,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary",
@@ -416,9 +416,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -446,7 +446,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 10,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -457,9 +457,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -487,7 +487,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 11,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary",
@@ -502,9 +502,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -532,7 +532,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 12,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -543,9 +543,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -573,7 +573,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 13,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary",
@@ -588,9 +588,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -618,7 +618,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 14,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -629,9 +629,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -659,7 +659,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 15,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary",
@@ -674,9 +674,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -704,7 +704,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 16,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -715,9 +715,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -745,7 +745,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 17,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary",
@@ -760,9 +760,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -790,7 +790,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 18,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -801,9 +801,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -831,7 +831,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 19,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary",
@@ -846,9 +846,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -876,7 +876,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 20,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -887,9 +887,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -917,7 +917,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 21,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary",
@@ -932,9 +932,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -962,7 +962,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary",
@@ -977,9 +977,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Tertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1007,7 +1007,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1022,9 +1022,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1052,7 +1052,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1093,7 +1093,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1104,14 +1104,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.CloseButtonContainerWidth",
-     "status": "has-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1134,7 +1134,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "20dp",
@@ -1175,7 +1175,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -1186,14 +1186,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.CloseButtonBetweenSpace",
-     "status": "has-value",
+     "value": "8.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1216,11 +1216,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1230,14 +1230,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.CloseButtonContainerShape",
-     "status": "has-value",
+     "value": "CornerFull",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1260,7 +1260,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -1271,14 +1271,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabMenuBaselineTokens.CloseButtonContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1301,7 +1301,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -1316,9 +1316,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1346,7 +1346,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1361,9 +1361,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1391,7 +1391,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -1406,9 +1406,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1436,7 +1436,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -1451,9 +1451,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1481,7 +1481,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 34,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -1492,9 +1492,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1522,7 +1522,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 35,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -1537,9 +1537,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1567,7 +1567,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 36,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1578,9 +1578,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1608,7 +1608,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 37,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -1623,9 +1623,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1653,7 +1653,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 4,
+    "orderInSet": 38,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -1668,9 +1668,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1698,7 +1698,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 39,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -1709,9 +1709,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1739,7 +1739,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 40,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1754,9 +1754,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1784,7 +1784,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 41,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1795,9 +1795,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1825,7 +1825,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 42,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1840,9 +1840,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1870,7 +1870,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 4,
+    "orderInSet": 43,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1885,9 +1885,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1915,7 +1915,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 44,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -1926,9 +1926,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1956,7 +1956,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 45,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -1971,9 +1971,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2001,7 +2001,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 46,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -2012,9 +2012,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2042,7 +2042,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 47,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -2057,9 +2057,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2087,7 +2087,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 4,
+    "orderInSet": 48,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -2102,9 +2102,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2132,7 +2132,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -2147,9 +2147,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2177,7 +2177,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -2192,9 +2192,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2222,7 +2222,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2237,9 +2237,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2267,7 +2267,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2282,9 +2282,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2312,7 +2312,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 53,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -2323,9 +2323,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2353,7 +2353,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 54,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2368,9 +2368,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2398,7 +2398,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 55,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -2409,9 +2409,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2439,7 +2439,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 56,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2454,9 +2454,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2484,7 +2484,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 4,
+    "orderInSet": 57,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2499,9 +2499,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2529,7 +2529,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 58,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -2540,9 +2540,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2570,7 +2570,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 59,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2585,9 +2585,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2615,7 +2615,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 60,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2626,9 +2626,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2656,7 +2656,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 61,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2671,9 +2671,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2701,7 +2701,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 4,
+    "orderInSet": 62,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2716,9 +2716,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2746,7 +2746,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 63,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -2757,9 +2757,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2787,7 +2787,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 64,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2802,9 +2802,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2832,7 +2832,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 65,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -2843,9 +2843,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2873,7 +2873,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 66,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2888,9 +2888,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2918,7 +2918,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 4,
+    "orderInSet": 67,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2933,9 +2933,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2963,7 +2963,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 68,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -2978,9 +2978,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3008,7 +3008,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 69,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -3019,9 +3019,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3049,7 +3049,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 70,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3064,9 +3064,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3094,7 +3094,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 4,
+    "orderInSet": 71,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3109,9 +3109,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3139,7 +3139,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 72,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -3150,9 +3150,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3180,7 +3180,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 73,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3195,9 +3195,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3225,7 +3225,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 74,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3236,9 +3236,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3266,7 +3266,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 75,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3281,9 +3281,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3311,7 +3311,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 4,
+    "orderInSet": 76,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3326,9 +3326,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3356,7 +3356,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 77,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary-container",
@@ -3371,9 +3371,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3401,7 +3401,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 78,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -3416,9 +3416,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3446,7 +3446,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 79,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3461,9 +3461,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3491,7 +3491,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 80,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3506,9 +3506,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3536,7 +3536,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 81,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -3547,9 +3547,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3577,7 +3577,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 82,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3592,9 +3592,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3622,7 +3622,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 83,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -3633,9 +3633,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3663,7 +3663,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 84,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3678,9 +3678,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3708,7 +3708,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 4,
+    "orderInSet": 85,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3723,9 +3723,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3753,7 +3753,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 86,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -3764,9 +3764,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3794,7 +3794,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 87,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -3809,9 +3809,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3839,7 +3839,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 88,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -3854,9 +3854,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3884,7 +3884,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 89,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -3899,9 +3899,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3929,7 +3929,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 90,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -3940,9 +3940,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3970,7 +3970,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 91,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -3985,9 +3985,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4015,7 +4015,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 92,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -4026,9 +4026,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4056,7 +4056,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 93,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -4071,9 +4071,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4101,7 +4101,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 94,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -4112,9 +4112,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4142,7 +4142,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 95,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -4157,9 +4157,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4187,7 +4187,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 96,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -4198,9 +4198,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4228,7 +4228,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 97,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -4243,9 +4243,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4273,7 +4273,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 98,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -4284,9 +4284,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4314,7 +4314,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 99,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -4329,9 +4329,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4359,7 +4359,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 100,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -4370,9 +4370,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4400,7 +4400,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 101,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -4415,9 +4415,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4445,7 +4445,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 102,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary",
@@ -4460,9 +4460,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4490,7 +4490,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 103,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -4505,9 +4505,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4535,7 +4535,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 104,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary",
@@ -4550,9 +4550,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4580,7 +4580,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 105,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -4591,9 +4591,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4621,7 +4621,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 106,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -4636,9 +4636,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4666,7 +4666,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 107,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -4677,9 +4677,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4707,7 +4707,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 108,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -4722,9 +4722,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4752,7 +4752,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 109,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -4763,9 +4763,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4793,7 +4793,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 110,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -4808,9 +4808,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4838,7 +4838,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 111,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -4849,9 +4849,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4879,7 +4879,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 112,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -4894,9 +4894,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4924,7 +4924,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 113,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -4935,9 +4935,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4965,7 +4965,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 114,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -4980,9 +4980,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5010,7 +5010,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 115,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -5021,9 +5021,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5051,7 +5051,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 116,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -5066,9 +5066,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5084,19 +5084,12 @@
    }
   }
  ],
- "measuredUnmappedRows": [
-  {
-   "row": "fab-menu/item-tracking",
-   "property": "Item letter spacing",
-   "materialValue": "TitleMedium",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  }
- ],
+ "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 5,
-  "mappedRows": 4,
-  "unmappedRows": 1,
-  "materialTokens": 4,
+  "rowsWithMaterialValue": 117,
+  "mappedRows": 117,
+  "unmappedRows": 0,
+  "materialTokens": 117,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -5114,49 +5107,49 @@
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemBetweenSpace",
    "generated": "md.comp.fab-menu.list-item.between-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemContainerElevation",
    "generated": "md.comp.fab-menu.list-item.container.elevation",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemContainerHeight",
    "generated": "md.comp.fab-menu.list-item.container.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemContainerShape",
    "generated": "md.comp.fab-menu.list-item.container.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemIconLabelSpace",
    "generated": "md.comp.fab-menu.list-item.icon-label-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemIconSize",
    "generated": "md.comp.fab-menu.list-item.icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemLeadingSpace",
    "generated": "md.comp.fab-menu.list-item.leading-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "FabMenuBaselineTokens.kt",
    "symbol": "ListItemTrailingSpace",
    "generated": "md.comp.fab-menu.list-item.trailing-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

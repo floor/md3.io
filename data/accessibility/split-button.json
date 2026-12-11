@@ -336,7 +336,7 @@
       {
         "part": "Menu",
         "role": "menu",
-        "name": "None",
+        "name": "The trailing button’s name",
         "state": ""
       },
       {
@@ -356,7 +356,7 @@
         "name": "open tree",
         "root": "group",
         "after": "first",
-        "tree": "- group \"Save\":\n  - button \"Save\"\n  - button \"More save options\" [expanded]\n  - menu:\n    - menu:\n      - menuitem \"Save a copy\"\n      - menuitem \"Save as draft\"\n      - menuitem \"Email it\""
+        "tree": "- group \"Save\":\n  - button \"Save\"\n  - button \"More save options\" [expanded]\n  - menu \"More save options\":\n    - menuitem \"Save a copy\"\n    - menuitem \"Save as draft\"\n    - menuitem \"Email it\""
       }
     ]
   },
@@ -414,7 +414,6 @@
     ]
   },
   "issues": [
-    "**The open menu has no name**, and is announced as a menu within a menu. A fix is planned.",
     "**Forced colors:** in Chromium the buttons have no edge, only their text and the chevron. A fix is planned.",
     "**Tab in the open menu** goes back to the trailing button, where it should go on. A fix is planned."
   ]

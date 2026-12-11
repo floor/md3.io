@@ -50,7 +50,7 @@ test('coverage counts differing values and classifies from counts, not rounded p
   const token = (status: string): Token => ({ key: 'md.comp.test.size', components: ['test'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'size', value: 1, read: '', implementations: { material: { value: 1, status } } });
   expect(tokenCoverage([token('differs')], 'material')).toMatchObject({ valued: 1, differs: 1, total: 1, share: 100, state: 'full' });
   expect(tokenCoverage([token('no-value')], 'material')).toMatchObject({ valued: 0, share: 0, state: 'none' });
-  const almost = [...Array.from({ length: 999 }, () => token('match')), token('no-value')];
+  const almost = [...Array.from({ length: 999 }, () => token('match')), token('not-yet-measured')];
   expect(tokenCoverage(almost, 'material')).toMatchObject({ valued: 999, total: 1000, share: 100, state: 'partial' });
 });
 
@@ -70,4 +70,12 @@ test('not-implemented tokens count in the denominator only, never as measured', 
 test('not applicable tokens are reported outside an implementation coverage denominator', () => {
   const token: Token = { key: 'test', components: ['button'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'size', value: 1, read: '', implementations: { material: { value: null, status: 'not-applicable' } } };
   expect(tokenCoverage([token], 'material')).toMatchObject({ total: 0, rawTotal: 1, notApplicable: 1, valued: 0, share: 0 });
+});
+
+test("material's explicit no-value sits outside the denominator; a missing status is not yet measured", () => {
+  const token = (impl: Token['implementations']): Token => ({ key: 'md.comp.test.size', components: ['test'], set: 'common', stateGroup: 'enabled', toggle: 'none', kind: 'size', value: 1, read: '', implementations: impl } as Token);
+  const material = tokenCoverage([token({ material: { value: null, status: 'no-value' } }), token({}), token({ material: { value: 1, status: 'match' } })], 'material');
+  expect(material).toMatchObject({ noValue: 1, notYetMeasured: 1, match: 1, total: 2, rawTotal: 3 });
+  // Another implementation's no-value means not declared: it stays in.
+  expect(tokenCoverage([token({ compose: { value: null, status: 'no-value' } })], 'compose')).toMatchObject({ noValue: 0, total: 1 });
 });

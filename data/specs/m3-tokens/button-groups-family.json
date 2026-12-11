@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "button-groups",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/button-groups/specs",
  "activeTokens": 55,
- "materialRef": "origin/next",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 6,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "50%",
@@ -70,7 +70,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 5,
+    "orderInSet": 1,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large",
@@ -114,7 +114,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 4,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.large-increased",
@@ -158,7 +158,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 5,
+    "orderInSet": 3,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
@@ -202,7 +202,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 6,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "50%",
@@ -243,7 +243,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 4,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.large",
@@ -328,7 +328,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 5,
+    "orderInSet": 7,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.extra-small",
@@ -372,7 +372,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 4,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
@@ -416,7 +416,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 6,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "50%",
@@ -433,7 +433,7 @@
      "method": "measured"
     },
     "compose": {
-     "value": "50%",
+     "value": "50.0",
      "status": "match",
      "method": "declared"
     },
@@ -457,7 +457,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 5,
+    "orderInSet": 10,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.extra-small",
@@ -501,7 +501,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 4,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
@@ -545,7 +545,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 9,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "50%",
@@ -586,7 +586,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 8,
+    "orderInSet": 13,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.extra-small",
@@ -630,7 +630,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 4,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
@@ -674,7 +674,7 @@
    "kind": "easing",
    "position": {
     "set": "xsmall",
-    "orderInSet": 1,
+    "orderInSet": 15,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.damping",
@@ -687,8 +687,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -715,7 +716,7 @@
    "kind": "easing",
    "position": {
     "set": "xsmall",
-    "orderInSet": 2,
+    "orderInSet": 16,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.stiffness",
@@ -728,8 +729,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -756,7 +758,7 @@
    "kind": "number",
    "position": {
     "set": "xsmall",
-    "orderInSet": 3,
+    "orderInSet": 17,
     "stateOrder": 3
    },
    "value": "15%",
@@ -797,7 +799,7 @@
    "kind": "easing",
    "position": {
     "set": "small",
-    "orderInSet": null,
+    "orderInSet": 18,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.damping",
@@ -810,8 +812,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -838,7 +841,7 @@
    "kind": "easing",
    "position": {
     "set": "small",
-    "orderInSet": 1,
+    "orderInSet": 19,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.stiffness",
@@ -851,8 +854,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -879,7 +883,7 @@
    "kind": "number",
    "position": {
     "set": "small",
-    "orderInSet": 2,
+    "orderInSet": 20,
     "stateOrder": 3
    },
    "value": "15%",
@@ -920,7 +924,7 @@
    "kind": "easing",
    "position": {
     "set": "medium",
-    "orderInSet": null,
+    "orderInSet": 21,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.damping",
@@ -933,8 +937,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -961,7 +966,7 @@
    "kind": "easing",
    "position": {
     "set": "medium",
-    "orderInSet": 1,
+    "orderInSet": 22,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.stiffness",
@@ -974,8 +979,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1002,7 +1008,7 @@
    "kind": "number",
    "position": {
     "set": "medium",
-    "orderInSet": 2,
+    "orderInSet": 23,
     "stateOrder": 3
    },
    "value": "15%",
@@ -1043,7 +1049,7 @@
    "kind": "easing",
    "position": {
     "set": "large",
-    "orderInSet": null,
+    "orderInSet": 24,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.damping",
@@ -1056,8 +1062,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1084,7 +1091,7 @@
    "kind": "easing",
    "position": {
     "set": "large",
-    "orderInSet": 1,
+    "orderInSet": 25,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.stiffness",
@@ -1097,8 +1104,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1125,7 +1133,7 @@
    "kind": "number",
    "position": {
     "set": "large",
-    "orderInSet": 2,
+    "orderInSet": 26,
     "stateOrder": 3
    },
    "value": "15%",
@@ -1166,7 +1174,7 @@
    "kind": "easing",
    "position": {
     "set": "xlarge",
-    "orderInSet": null,
+    "orderInSet": 27,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.damping",
@@ -1179,8 +1187,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1207,7 +1216,7 @@
    "kind": "easing",
    "position": {
     "set": "xlarge",
-    "orderInSet": 1,
+    "orderInSet": 28,
     "stateOrder": 3
    },
    "value": "md.sys.motion.spring.fast.spatial.stiffness",
@@ -1220,8 +1229,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -1248,7 +1258,7 @@
    "kind": "number",
    "position": {
     "set": "xlarge",
-    "orderInSet": 2,
+    "orderInSet": 29,
     "stateOrder": 3
    },
    "value": "15%",
@@ -1289,7 +1299,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 1,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -1330,7 +1340,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 2,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -1371,7 +1381,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 3,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -1415,7 +1425,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 1,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -1456,7 +1466,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 2,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -1497,7 +1507,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 3,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -1541,7 +1551,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 1,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1582,7 +1592,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 2,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -1623,7 +1633,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 3,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -1667,7 +1677,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 1,
+    "orderInSet": 39,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -1708,7 +1718,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 2,
+    "orderInSet": 40,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -1749,7 +1759,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 3,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -1793,7 +1803,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 1,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "136dp",
@@ -1834,7 +1844,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 2,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -1875,7 +1885,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 3,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -1919,7 +1929,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 1,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -1960,7 +1970,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 2,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "18dp",
@@ -2001,7 +2011,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 1,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2042,7 +2052,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 2,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -2083,7 +2093,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 1,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -2124,7 +2134,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 2,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -2165,7 +2175,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 1,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -2206,7 +2216,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 2,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -2247,7 +2257,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 1,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "136dp",
@@ -2288,7 +2298,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 2,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -2675,7 +2685,7 @@
   {
    "row": "button-group/selected-corner/standard/square/s",
    "property": "Selected item corner",
-   "materialValue": "CornerMedium",
+   "materialValue": "CornerFull",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {

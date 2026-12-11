@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "loading-indicator",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/loading-indicator/specs",
  "activeTokens": 8,
- "materialRef": "origin/next",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -44,14 +44,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LoadingIndicatorTokens.ActiveIndicatorColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -74,7 +74,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "38dp",
@@ -85,9 +85,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "38px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -115,7 +115,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -156,7 +156,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -197,11 +197,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -211,9 +211,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -241,7 +241,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -256,14 +256,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "LoadingIndicatorTokens.ContainedContainerColor",
-     "status": "has-value",
+     "value": "PrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -286,7 +286,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -301,9 +301,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -331,7 +331,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -348,8 +348,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1150"
     },
     "compose": {
      "value": null,
@@ -366,10 +368,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 2,
-  "mappedRows": 2,
+  "rowsWithMaterialValue": 7,
+  "mappedRows": 7,
   "unmappedRows": 0,
-  "materialTokens": 2,
+  "materialTokens": 7,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -387,13 +389,13 @@
    "file": "LoadingIndicatorTokens.kt",
    "symbol": "ActiveSize",
    "generated": "md.comp.loading-indicator.active.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LoadingIndicatorTokens.kt",
    "symbol": "ContainedActiveColor",
    "generated": "md.comp.loading-indicator.contained.active.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

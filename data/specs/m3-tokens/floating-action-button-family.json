@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "floating-action-button",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/floating-action-button/specs",
- "activeTokens": 164,
- "materialRef": "origin/next",
+ "activeTokens": 223,
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -44,9 +44,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -74,7 +74,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -85,9 +85,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -115,7 +115,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 2,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -126,9 +126,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -171,9 +171,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -201,7 +201,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 4,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -212,9 +212,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -242,7 +242,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 5,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -257,9 +257,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -287,7 +287,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 6,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -298,9 +298,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -328,7 +328,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 7,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -343,9 +343,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -373,7 +373,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 8,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -384,9 +384,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -414,7 +414,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 9,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -429,9 +429,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -459,7 +459,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 10,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -470,9 +470,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -500,7 +500,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 11,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary",
@@ -515,9 +515,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -545,7 +545,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -560,9 +560,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -590,7 +590,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -605,9 +605,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -635,7 +635,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -646,9 +646,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -676,7 +676,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -691,9 +691,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -721,7 +721,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 16,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -732,9 +732,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -762,7 +762,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 17,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -777,9 +777,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -807,7 +807,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 18,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -818,9 +818,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -848,7 +848,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 19,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -863,9 +863,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -893,7 +893,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 20,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -904,9 +904,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -934,7 +934,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 21,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -949,9 +949,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -979,7 +979,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 22,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -990,9 +990,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1020,7 +1020,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 23,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -1035,9 +1035,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1065,7 +1065,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": null,
+    "orderInSet": 24,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -1076,9 +1076,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1106,7 +1106,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 1,
+    "orderInSet": 25,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -1121,9 +1121,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1151,7 +1151,7 @@
    "kind": "number",
    "position": {
     "set": "primary",
-    "orderInSet": 2,
+    "orderInSet": 26,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1162,9 +1162,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1192,7 +1192,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 3,
+    "orderInSet": 27,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -1207,9 +1207,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1237,7 +1237,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": null,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary",
@@ -1252,9 +1252,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1282,7 +1282,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1297,9 +1297,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1327,7 +1327,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 2,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -1338,9 +1338,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1368,7 +1368,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 3,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary",
@@ -1383,9 +1383,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1413,7 +1413,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 1,
+    "orderInSet": 32,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -1428,9 +1428,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1458,7 +1458,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary",
@@ -1473,9 +1473,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Tertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1503,7 +1503,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1518,9 +1518,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1548,7 +1548,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -1559,9 +1559,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1589,7 +1589,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary",
@@ -1604,9 +1604,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1634,7 +1634,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 37,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -1645,9 +1645,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1675,7 +1675,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 38,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary",
@@ -1690,9 +1690,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1720,7 +1720,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 39,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -1731,9 +1731,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1761,7 +1761,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 40,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary",
@@ -1776,9 +1776,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1806,7 +1806,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 41,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -1817,9 +1817,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1847,7 +1847,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 42,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1858,9 +1858,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1888,7 +1888,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 43,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary",
@@ -1903,9 +1903,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1933,7 +1933,7 @@
    "kind": "elevation",
    "position": {
     "set": "tertiary",
-    "orderInSet": null,
+    "orderInSet": 44,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -1944,9 +1944,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1974,7 +1974,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 1,
+    "orderInSet": 45,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary",
@@ -1989,9 +1989,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2019,7 +2019,7 @@
    "kind": "number",
    "position": {
     "set": "tertiary",
-    "orderInSet": 2,
+    "orderInSet": 46,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2030,9 +2030,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2060,7 +2060,7 @@
    "kind": "colour",
    "position": {
     "set": "tertiary",
-    "orderInSet": 3,
+    "orderInSet": 47,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary",
@@ -2075,9 +2075,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2105,7 +2105,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 1,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -2146,7 +2146,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 2,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -2187,11 +2187,11 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 4,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -2201,14 +2201,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabLargeTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerExtraLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2231,7 +2231,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 3,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "36dp",
@@ -2272,7 +2272,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 1,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -2313,7 +2313,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 2,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -2354,11 +2354,11 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 4,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large-increased",
-   "resolvedValue": null,
+   "resolvedValue": "20px",
    "colour": null,
    "shape": {
     "corner": "CornerLargeIncreased",
@@ -2368,9 +2368,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2398,7 +2398,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 3,
+    "orderInSet": 55,
     "stateOrder": 0
    },
    "value": "28dp",
@@ -2439,7 +2439,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 1,
+    "orderInSet": 56,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2450,14 +2450,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSmallTokens.ContainerHeight",
-     "status": "has-value",
+     "value": "40.0dp",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -2480,7 +2480,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 2,
+    "orderInSet": 57,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2491,14 +2491,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSmallTokens.ContainerWidth",
-     "status": "has-value",
+     "value": "40.0dp",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -2521,11 +2521,11 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 4,
+    "orderInSet": 58,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -2535,14 +2535,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSmallTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerMedium",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -2565,7 +2565,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 3,
+    "orderInSet": 59,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2576,14 +2576,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSmallTokens.IconSize",
-     "status": "has-value",
+     "value": "24.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2606,7 +2606,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": null,
+    "orderInSet": 60,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -2621,14 +2621,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.ContainerColor",
-     "status": "has-value",
+     "value": "PrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2651,7 +2651,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 1,
+    "orderInSet": 61,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -2666,9 +2666,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2696,7 +2696,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 3,
+    "orderInSet": 62,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -2711,14 +2711,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.IconColor",
-     "status": "has-value",
+     "value": "OnPrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2741,7 +2741,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 2,
+    "orderInSet": 63,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -2752,14 +2752,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2782,7 +2782,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 1,
+    "orderInSet": 64,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -2797,9 +2797,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2827,7 +2827,7 @@
    "kind": "number",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 2,
+    "orderInSet": 65,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -2838,9 +2838,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2868,7 +2868,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 3,
+    "orderInSet": 66,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -2883,14 +2883,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "OnPrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2913,7 +2913,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 1,
+    "orderInSet": 67,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -2928,9 +2928,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2958,7 +2958,7 @@
    "kind": "number",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 2,
+    "orderInSet": 68,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2969,9 +2969,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2999,7 +2999,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 3,
+    "orderInSet": 69,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -3014,14 +3014,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "OnPrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3044,7 +3044,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 1,
+    "orderInSet": 70,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -3059,9 +3059,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3089,7 +3089,7 @@
    "kind": "number",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 2,
+    "orderInSet": 71,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3100,9 +3100,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3130,7 +3130,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal primary",
-    "orderInSet": 3,
+    "orderInSet": 72,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -3145,14 +3145,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnPrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3175,7 +3175,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal primary",
-    "orderInSet": null,
+    "orderInSet": 73,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -3186,14 +3186,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.HoveredContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3216,7 +3216,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal primary",
-    "orderInSet": null,
+    "orderInSet": 74,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -3227,14 +3227,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.FocusedContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3257,7 +3257,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal primary",
-    "orderInSet": null,
+    "orderInSet": 75,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -3268,14 +3268,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabPrimaryContainerTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3298,7 +3298,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": null,
+    "orderInSet": 76,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -3313,14 +3313,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.ContainerColor",
-     "status": "has-value",
+     "value": "SecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3343,7 +3343,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 1,
+    "orderInSet": 77,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -3358,9 +3358,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3388,7 +3388,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 2,
+    "orderInSet": 78,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -3399,14 +3399,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.ContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3429,7 +3429,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 3,
+    "orderInSet": 79,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3444,14 +3444,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.IconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3474,7 +3474,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": null,
+    "orderInSet": 80,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -3485,14 +3485,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.HoveredContainerElevation",
-     "status": "has-value",
+     "value": "Level4",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3515,7 +3515,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 1,
+    "orderInSet": 81,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3530,9 +3530,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3560,7 +3560,7 @@
    "kind": "number",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 2,
+    "orderInSet": 82,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -3571,9 +3571,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3601,7 +3601,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 3,
+    "orderInSet": 83,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3616,14 +3616,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.HoveredIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3646,7 +3646,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": null,
+    "orderInSet": 84,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -3657,14 +3657,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.FocusedContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3687,7 +3687,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 1,
+    "orderInSet": 85,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3702,9 +3702,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3732,7 +3732,7 @@
    "kind": "number",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 2,
+    "orderInSet": 86,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -3743,9 +3743,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3773,7 +3773,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 3,
+    "orderInSet": 87,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3788,14 +3788,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.FocusedIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3818,7 +3818,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": null,
+    "orderInSet": 88,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -3829,14 +3829,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.PressedContainerElevation",
-     "status": "has-value",
+     "value": "Level3",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3859,7 +3859,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 1,
+    "orderInSet": 89,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3874,9 +3874,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3904,7 +3904,7 @@
    "kind": "number",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 2,
+    "orderInSet": 90,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3915,9 +3915,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3945,7 +3945,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal secondary",
-    "orderInSet": 3,
+    "orderInSet": 91,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3960,14 +3960,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabSecondaryContainerTokens.PressedIconColor",
-     "status": "has-value",
+     "value": "OnSecondaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3990,7 +3990,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": null,
+    "orderInSet": 92,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary-container",
@@ -4005,9 +4005,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4035,7 +4035,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 1,
+    "orderInSet": 93,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -4050,9 +4050,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4080,7 +4080,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 2,
+    "orderInSet": 94,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -4091,9 +4091,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4121,7 +4121,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 3,
+    "orderInSet": 95,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4136,9 +4136,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4166,7 +4166,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": null,
+    "orderInSet": 96,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -4177,9 +4177,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level4",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4207,7 +4207,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 1,
+    "orderInSet": 97,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4222,9 +4222,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4252,7 +4252,7 @@
    "kind": "number",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 2,
+    "orderInSet": 98,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -4263,9 +4263,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4293,7 +4293,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 3,
+    "orderInSet": 99,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4308,9 +4308,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4338,7 +4338,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": null,
+    "orderInSet": 100,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -4349,9 +4349,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4379,7 +4379,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 1,
+    "orderInSet": 101,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4394,9 +4394,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4424,7 +4424,7 @@
    "kind": "number",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 2,
+    "orderInSet": 102,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -4435,9 +4435,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4465,7 +4465,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 3,
+    "orderInSet": 103,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4480,9 +4480,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4510,7 +4510,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": null,
+    "orderInSet": 104,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -4521,9 +4521,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level3",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4551,7 +4551,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 1,
+    "orderInSet": 105,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4566,9 +4566,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4596,7 +4596,7 @@
    "kind": "number",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 2,
+    "orderInSet": 106,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -4607,9 +4607,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4637,7 +4637,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal tertiary",
-    "orderInSet": 3,
+    "orderInSet": 107,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4652,9 +4652,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4673,7 +4673,7 @@
    "key": "md.comp.fab.container.height",
    "component": "floating-action-button",
    "set": {
-    "group": "size",
+    "group": "colour",
     "name": "regular",
     "component": "floating-action-button"
    },
@@ -4682,7 +4682,7 @@
    "kind": "dimension",
    "position": {
     "set": "regular",
-    "orderInSet": 1,
+    "orderInSet": 108,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -4714,7 +4714,7 @@
    "key": "md.comp.fab.container.width",
    "component": "floating-action-button",
    "set": {
-    "group": "size",
+    "group": "colour",
     "name": "regular",
     "component": "floating-action-button"
    },
@@ -4723,7 +4723,7 @@
    "kind": "dimension",
    "position": {
     "set": "regular",
-    "orderInSet": 2,
+    "orderInSet": 109,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -4755,7 +4755,7 @@
    "key": "md.comp.fab.icon.size",
    "component": "floating-action-button",
    "set": {
-    "group": "size",
+    "group": "colour",
     "name": "regular",
     "component": "floating-action-button"
    },
@@ -4764,7 +4764,7 @@
    "kind": "dimension",
    "position": {
     "set": "regular",
-    "orderInSet": 3,
+    "orderInSet": 110,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -4796,7 +4796,7 @@
    "key": "md.comp.fab.container.shape",
    "component": "floating-action-button",
    "set": {
-    "group": "size",
+    "group": "colour",
     "name": "regular",
     "component": "floating-action-button"
    },
@@ -4805,11 +4805,11 @@
    "kind": "shape",
    "position": {
     "set": "regular",
-    "orderInSet": 4,
+    "orderInSet": 111,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLarge",
@@ -4819,14 +4819,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FabBaselineTokens.ContainerShape",
-     "status": "has-value",
+     "value": "CornerLarge",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -4849,7 +4849,7 @@
    "kind": "dimension",
    "position": {
     "set": "surface",
-    "orderInSet": 3,
+    "orderInSet": 112,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -4862,8 +4862,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -4890,7 +4892,7 @@
    "kind": "dimension",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 113,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -4903,8 +4905,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -4931,7 +4935,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 114,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -4948,8 +4952,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -4976,7 +4982,7 @@
    "kind": "dimension",
    "position": {
     "set": "branded",
-    "orderInSet": 3,
+    "orderInSet": 115,
     "stateOrder": 0
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -4989,8 +4995,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5017,7 +5025,7 @@
    "kind": "dimension",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 116,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -5030,8 +5038,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5058,7 +5068,7 @@
    "kind": "colour",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 117,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -5075,8 +5085,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5103,7 +5115,7 @@
    "kind": "colour",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 118,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -5120,8 +5132,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5148,7 +5162,7 @@
    "kind": "shape",
    "position": {
     "set": "branded",
-    "orderInSet": 3,
+    "orderInSet": 119,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
@@ -5164,8 +5178,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5192,7 +5208,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 9,
+    "orderInSet": 120,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -5205,8 +5221,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5233,7 +5251,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 8,
+    "orderInSet": 121,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -5250,8 +5268,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5278,7 +5298,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 6,
+    "orderInSet": 122,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -5291,8 +5311,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5319,7 +5341,7 @@
    "kind": "dimension",
    "position": {
     "set": "branded",
-    "orderInSet": 5,
+    "orderInSet": 123,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -5332,8 +5354,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5360,7 +5384,7 @@
    "kind": "dimension",
    "position": {
     "set": "branded",
-    "orderInSet": 4,
+    "orderInSet": 124,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -5373,8 +5397,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -5401,7 +5427,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 6,
+    "orderInSet": 125,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -5414,8 +5440,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5442,7 +5470,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 8,
+    "orderInSet": 126,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -5459,8 +5487,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5487,7 +5517,7 @@
    "kind": "dimension",
    "position": {
     "set": "surface",
-    "orderInSet": 4,
+    "orderInSet": 127,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -5500,8 +5530,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5528,7 +5560,7 @@
    "kind": "shape",
    "position": {
     "set": "surface",
-    "orderInSet": 3,
+    "orderInSet": 128,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
@@ -5544,8 +5576,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5572,7 +5606,7 @@
    "kind": "dimension",
    "position": {
     "set": "surface",
-    "orderInSet": 5,
+    "orderInSet": 129,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -5585,8 +5619,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5613,7 +5649,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 130,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -5630,8 +5666,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5658,7 +5696,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 9,
+    "orderInSet": 131,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -5671,8 +5709,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5699,7 +5739,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 132,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level1",
@@ -5712,8 +5752,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5740,7 +5782,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 133,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -5753,8 +5795,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5781,7 +5825,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 134,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -5798,8 +5842,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5826,7 +5872,7 @@
    "kind": "number",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 135,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -5839,8 +5885,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5867,7 +5915,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 136,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -5884,8 +5932,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5912,7 +5962,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 137,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level2",
@@ -5925,8 +5975,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5953,7 +6005,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 138,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -5970,8 +6022,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -5998,7 +6052,7 @@
    "kind": "number",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 139,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -6011,8 +6065,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6039,7 +6095,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 140,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -6056,8 +6112,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6084,7 +6142,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 141,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -6097,8 +6155,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6125,7 +6185,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 142,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -6142,8 +6202,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6170,7 +6232,7 @@
    "kind": "dimension",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 143,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -6183,8 +6245,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6211,7 +6275,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 144,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -6228,8 +6292,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6256,7 +6322,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 145,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level1",
@@ -6269,8 +6335,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6297,7 +6365,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 146,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -6310,8 +6378,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6338,7 +6408,7 @@
    "kind": "number",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 147,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -6351,8 +6421,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6379,7 +6451,7 @@
    "kind": "colour",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 148,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -6396,8 +6468,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6424,7 +6498,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 149,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level2",
@@ -6437,8 +6511,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6465,7 +6541,7 @@
    "kind": "number",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 150,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -6478,8 +6554,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6506,7 +6584,7 @@
    "kind": "colour",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 151,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -6523,8 +6601,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6551,7 +6631,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 152,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level4",
@@ -6564,8 +6644,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6592,7 +6674,7 @@
    "kind": "dimension",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 153,
     "stateOrder": 0
    },
    "value": "36dp",
@@ -6605,8 +6687,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6633,7 +6717,7 @@
    "kind": "colour",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 154,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -6650,8 +6734,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6678,7 +6764,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 155,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level1",
@@ -6691,8 +6777,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6719,7 +6807,7 @@
    "kind": "number",
    "position": {
     "set": "branded",
-    "orderInSet": 2,
+    "orderInSet": 156,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -6732,8 +6820,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6760,7 +6850,7 @@
    "kind": "colour",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 157,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -6777,8 +6867,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6805,7 +6897,7 @@
    "kind": "elevation",
    "position": {
     "set": "branded",
-    "orderInSet": 1,
+    "orderInSet": 158,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -6818,8 +6910,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1125"
     },
     "compose": {
      "value": null,
@@ -6846,7 +6940,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 159,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level1",
@@ -6859,8 +6953,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6887,7 +6983,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 160,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -6904,8 +7000,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6932,7 +7030,7 @@
    "kind": "number",
    "position": {
     "set": "surface",
-    "orderInSet": 2,
+    "orderInSet": 161,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -6945,8 +7043,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -6973,7 +7073,7 @@
    "kind": "colour",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 162,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -6990,8 +7090,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
     },
     "compose": {
      "value": null,
@@ -7018,7 +7120,7 @@
    "kind": "elevation",
    "position": {
     "set": "surface",
-    "orderInSet": 1,
+    "orderInSet": 163,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -7031,8 +7133,2510 @@
     "material": {
      "value": null,
      "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1154"
+    },
+    "compose": {
+     "value": null,
      "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.lowered.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 164,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
      "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "primary",
+    "orderInSet": 165,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.shape.corner.large",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "primary",
+    "orderInSet": 166,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 56.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "primary",
+    "orderInSet": 167,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 56.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.lowered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 168,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "primary",
+    "orderInSet": 169,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": 24.0,
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 170,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level4",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hover.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 171,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hover.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 172,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.hover.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.hover.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 173,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.lowered.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 174,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level2",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level2",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 175,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 176,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus.state-layer-opacity",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 177,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "onPrimaryContainer",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 178,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level3",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.lowered.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 179,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.elevation.level1",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.indicator.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 180,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "secondary",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.indicator.thickness",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "primary",
+    "orderInSet": 181,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "3px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.thickness",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.primary.focus.indicator.outline.offset",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "primary",
+    "orderInSet": 182,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": "md.sys.state.focus-indicator.outer-offset",
+     "status": "has-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.lowered.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 183,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 184,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 185,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 186,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.lowered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 187,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 188,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 189,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hover.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 190,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hover.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 191,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.hover.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 192,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.lowered.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 193,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level2",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 194,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 195,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 196,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 197,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.lowered.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 198,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.indicator.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 199,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.indicator.thickness",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 200,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "3px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.secondary.focus.indicator.outline.offset",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 201,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.lowered.pressed.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 202,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.lowered.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 203,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.container.height",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 204,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.container.shape",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 205,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.container.width",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 206,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.icon.size",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 207,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 208,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.lowered.hover.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 209,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level2",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hover.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 210,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hover.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 211,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.hover.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 212,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 213,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.lowered.focus.container.elevation",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 214,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.state-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 215,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.state-layer.opacity",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 216,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.icon.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 217,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.indicator.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 218,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.indicator.thickness",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 219,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "3px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.tertiary.focus.indicator.outline.offset",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 220,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.branded.container.surface-tint-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "branded",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "branded",
+    "orderInSet": 221,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab.surface.container.surface-tint-layer.color",
+   "component": "floating-action-button",
+   "set": {
+    "group": "colour",
+    "name": "surface",
+    "component": "floating-action-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "surface",
+    "orderInSet": 222,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/floating-action-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -7056,10 +9660,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 10,
-  "mappedRows": 9,
+  "rowsWithMaterialValue": 171,
+  "mappedRows": 170,
   "unmappedRows": 1,
-  "materialTokens": 9,
+  "materialTokens": 169,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

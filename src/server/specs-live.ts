@@ -110,8 +110,10 @@ export function validateHead(raw: unknown): LiveHead {
         throw new Error('Invalid head.json: counts.total must be a non-negative integer');
       }
       resultCounts.total = total;
-      if (total !== counts.denominator + counts.notApplicable) {
-        throw new Error(`Invalid head.json: counts.total (${total}) must equal denominator + notApplicable (${counts.denominator + counts.notApplicable})`);
+      // counts.noValue (2026-12-10, additive) sits outside the denominator like notApplicable; a total may include it.
+      const noValue = typeof raw.counts.noValue === 'number' && Number.isInteger(raw.counts.noValue) && raw.counts.noValue >= 0 ? raw.counts.noValue : 0;
+      if (total !== counts.denominator + counts.notApplicable && total !== counts.denominator + counts.notApplicable + noValue) {
+        throw new Error(`Invalid head.json: counts.total (${total}) must equal denominator + notApplicable (${counts.denominator + counts.notApplicable})${noValue ? ` or that + noValue (${counts.denominator + counts.notApplicable + noValue})` : ''}`);
       }
     }
   }
@@ -185,6 +187,11 @@ export function validateTokenExport(dir: string): ValidatedTokenExport {
 
     const data = parseJsonBuffer(bytes, name);
     if (!isRecord(data)) throw new Error(`Invalid export ${name}: expected an object`);
+    // totals.json (2026-12-09) carries the unique-token totals across the family files, not tokens.
+    if (name === 'totals.json') {
+      if (!isRecord(data.totals)) throw new Error('Invalid totals.json: totals must be an object');
+      continue;
+    }
     if (typeof data.schema !== 'number' || !Number.isFinite(data.schema)) {
       throw new Error(`Invalid export ${name}: numeric schema is required`);
     }

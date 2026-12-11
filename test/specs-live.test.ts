@@ -318,7 +318,7 @@ describe('live mode gating, banner, and cache invalidation', () => {
     expect(specsIndex([]).html).not.toContain('Live, unreviewed:');
   });
 
-  test('shows banner and picks up swaps without restart when both dev port and MD3IO_SPECS_LIVE=1 are set', async () => {
+  test('shows no banner and picks up swaps without restart when both dev port and MD3IO_SPECS_LIVE=1 are set', async () => {
     const root = makeTempDir('specs-live-active');
     const source = makeTempDir('specs-live-active-src');
     cleanupDirs.push(root, source);
@@ -338,13 +338,12 @@ describe('live mode gating, banner, and cache invalidation', () => {
     process.env.MD3_LIVE_RELOAD_PORT = '4301';
     process.env.MD3IO_SPECS_LIVE = '1';
 
-    const banner1 = 'Live, unreviewed: material cafe123 at 2026-12-08T09:20:00Z';
     expect(liveHead()?.material.commit).toBe(COMMIT_C);
     expect(componentTokens('button')?.tokens.map(t => t.key)).toEqual(['md.comp.button.live.one']);
-    expect(specsIndex([]).html).toContain(banner1);
-    expect(specsCoverage().html).toContain(banner1);
-    expect(specsComponent('button')?.html).toContain(banner1);
-    expect(specsList().html).toContain(banner1);
+    expect(specsIndex([]).html).not.toContain('Live, unreviewed');
+    expect(specsCoverage().html).not.toContain('Live, unreviewed');
+    expect(specsComponent('button')?.html).not.toContain('Live, unreviewed');
+    expect(specsList().html).not.toContain('Live, unreviewed');
     expect(specsRows(new URLSearchParams())?.total).toBe(1);
 
     // Swap in a newer export and verify all caches update without restart.
@@ -355,12 +354,11 @@ describe('live mode gating, banner, and cache invalidation', () => {
     });
     expect((await pullSpecsLive({ source, root, log: () => {} })).status).toBe('updated');
 
-    const banner2 = 'Live, unreviewed: material deadbee at 2026-12-08T09:25:00Z';
     expect(componentTokenCoverage()[0]?.own.tokens).toHaveLength(2);
-    expect(specsIndex([]).html).toContain(banner2);
-    expect(specsCoverage().html).toContain(banner2);
-    expect(specsComponent('button')?.html).toContain(banner2);
-    expect(specsList().html).toContain(banner2);
+    expect(specsIndex([]).html).not.toContain('Live, unreviewed');
+    expect(specsCoverage().html).not.toContain('Live, unreviewed');
+    expect(specsComponent('button')?.html).not.toContain('Live, unreviewed');
+    expect(specsList().html).not.toContain('Live, unreviewed');
     expect(specsRows(new URLSearchParams())?.total).toBe(2);
   });
 });

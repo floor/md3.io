@@ -15,8 +15,8 @@ describe('generated differences await confirmation', () => {
     expect(statusOf('has-value-different')).toBe('candidate');
     const html = cell(candidate, 'material', 'material', new Map());
     expect(html).toContain('Generated, not yet confirmed');
-    expect(html).toContain('status-dot--candidate');
-    expect(html).not.toContain('status-dot--drift');
+    expect(html).toContain('token-mark--candidate');
+    expect(html).not.toContain('token-mark--differs');
     expect(html).not.toContain('Differs from M3');
     expect(cell(confirmed, 'material', 'material', new Map())).toContain('Differs from M3');
   });
@@ -51,7 +51,7 @@ test('measurement plans and unmeasurable tokens stay separate and never count as
   expect(tokenCoverage([planned, waiting, impossible], 'material')).toMatchObject({ valued: 0, notYetMeasured: 2, notMeasurable: 1 });
   expect(hasValues([planned, waiting, impossible], 'material')).toBe(false);
   expect(cell(planned, 'material', 'material', new Map())).toContain('Not yet measured');
-  expect(cell(impossible, 'material', 'material', new Map())).toContain('status-dot--not-measurable');
+  expect(cell(impossible, 'material', 'material', new Map())).toContain('token-mark--not-measurable');
   expect(cell(impossible, 'material', 'material', new Map())).toContain('Not measurable');
   expect(tokenLegend([candidate])).not.toContain('Not measurable');
   expect(tokenLegend([planned, impossible])).toContain('Not measurable');

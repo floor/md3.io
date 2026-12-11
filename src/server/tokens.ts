@@ -83,6 +83,11 @@ export function themeColors(theme: string, contrast = 'standard'): ThemeColors {
       const [from, roles] = fallbacks.find(([, roles]) => roles.has(role))!;
       result[role] = { value: roles.get(role)!, inherited: true, from };
     }
+    // Material 3.18 defines surface tint as the active primary in each scheme.
+    const tint = result['surface-tint'];
+    if (tint?.value === 'var(--mtrl-sys-color-primary)' && result.primary) {
+      result['surface-tint'] = { ...tint, value: result.primary.value };
+    }
     return result;
   };
   return {

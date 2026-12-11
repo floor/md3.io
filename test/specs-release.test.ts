@@ -15,7 +15,8 @@ describe('Specs on material 3.17.2', () => {
     expect(response.status).toBe(200);
     // The overview counts against M3's tokens, as a component's page (the owner, 2026-12-07).
     expect(html).toMatch(/<h3>material (3\.17\.2|[0-9a-f]{7})<\/h3><p>Measured \d+ \w+ 2026<\/p>/);
-    expect(html).toMatch(/[\d,]+ <span>of [\d,]+<\/span><\/div><div class="matrix-card__caption">M3 tokens measured/);
+    // The figure stands alone; its counts follow in two columns (the owner, 2026-12-09).
+    expect(html).toMatch(/[\d,]+ <span>of [\d,]+<\/span><\/div><ul class="matrix-card__meta"><li class="matrix-card__col">/);
     expect(html).toContain('one mark per M3 token');
   });
   test('the default API reports the current data and previous versions remain available', () => {

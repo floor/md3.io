@@ -20,6 +20,13 @@ import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
 import unfoldMore from '../../icons/unfold_more.svg' with { type: 'text' };
 import unfoldLess from '../../icons/unfold_less.svg' with { type: 'text' };
 import straighten from '../../icons/straighten.svg' with { type: 'text' };
+import animation from '../../icons/animation.svg' with { type: 'text' };
+import opacity from '../../icons/opacity.svg' with { type: 'text' };
+import moreHoriz from '../../icons/more_horiz.svg' with { type: 'text' };
+import roundedCorner from '../../icons/rounded_corner.svg' with { type: 'text' };
+import spaceBar from '../../icons/space_bar.svg' with { type: 'text' };
+import textFields from '../../icons/text_fields.svg' with { type: 'text' };
+import palette from '../../icons/palette.svg' with { type: 'text' };
 import notifications from '../../icons/notifications.svg' with { type: 'text' };
 import lightMode from '../../icons/light_mode.svg' with { type: 'text' };
 import formatClear from '../../icons/format_clear.svg' with { type: 'text' };
@@ -144,6 +151,13 @@ export const symbols = {
   unfoldMore,
   unfoldLess,
   straighten,
+  animation: trim(animation),
+  opacity: trim(opacity),
+  moreHoriz: trim(moreHoriz),
+  roundedCorner: trim(roundedCorner),
+  spaceBar: trim(spaceBar),
+  textFields: trim(textFields),
+  palette: trim(palette),
   accountCircle: trim(accountCircle),
   accessibilityNew: trim(accessibilityNew),
   language: trim(language),
@@ -294,6 +308,13 @@ const files: Record<keyof typeof symbols, string> = {
   unfoldMore: 'unfold_more',
   unfoldLess: 'unfold_less',
   straighten: 'straighten',
+  animation: 'animation',
+  opacity: 'opacity',
+  moreHoriz: 'more_horiz',
+  roundedCorner: 'rounded_corner',
+  spaceBar: 'space_bar',
+  textFields: 'text_fields',
+  palette: 'palette',
   accountCircle: 'account_circle-fill',
   accessibilityNew: 'accessibility_new',
   language: 'language',

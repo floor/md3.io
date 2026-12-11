@@ -42,6 +42,34 @@ const shownOpen = (): (() => void) | void => {
   return () => { for (const cleanup of cleanups) cleanup(); };
 };
 
+// A search in a phone's frame opens its view in the phone, not over the page (the owner, 2026-12-10, an exception:
+// material always opens it in the top layer, modal when fullscreen, a popover when docked). The view opens as a plain
+// dialog instead, and the frame contains it (styles/catalog.css): fullscreen fills the phone's screen; docked keeps
+// material's place under the bar, counted from the frame rather than the window.
+const inPhone = (visual: Element): (() => void) | void => {
+  const observers: MutationObserver[] = [];
+  for (const search of visual.querySelectorAll<HTMLElement>('.property-search-frame m-search')) {
+    const frame = search.closest<HTMLElement>('.property-search-frame')!;
+    const surface = (search.shadowRoot ?? search).querySelector<HTMLDialogElement>('dialog');
+    if (!surface || surface.dataset.inPhone) continue;
+    surface.dataset.inPhone = '';
+    const show = HTMLDialogElement.prototype.show;
+    surface.showModal = function () { show.call(this); };
+    surface.showPopover = function () { this.removeAttribute('popover'); show.call(this); };
+    const fit = () => {
+      if (!surface.open) return;
+      const box = frame.getBoundingClientRect(), bar = search.getBoundingClientRect();
+      for (const [name, value] of [['--mtrl-search-top', bar.top - box.top], ['--mtrl-search-left', bar.left - box.left]] as const) {
+        if (surface.style.getPropertyValue(name) !== `${value}px`) surface.style.setProperty(name, `${value}px`);
+      }
+    };
+    const observer = new MutationObserver(fit);
+    observer.observe(surface, { attributes: true, attributeFilter: ['style', 'open'] });
+    observers.push(observer);
+  }
+  return () => { for (const observer of observers) observer.disconnect(); };
+};
+
 export const define = (visual?: Element): void | (() => void) => {
   defineSearch();
   // A figure's scene may hold results lists, dividers, and star toggles.
@@ -51,6 +79,11 @@ export const define = (visual?: Element): void | (() => void) => {
   // Once the searches have built their views.
   let cleanup: (() => void) | void;
   let active = true;
-  void customElements.whenDefined('m-search').then(() => requestAnimationFrame(() => requestAnimationFrame(() => { if (active) cleanup = shownOpen(); })));
-  return () => { active = false; cleanup?.(); };
+  let confined: (() => void) | void;
+  void customElements.whenDefined('m-search').then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!active) return;
+    cleanup = shownOpen();
+    if (visual) confined = inPhone(visual);
+  })));
+  return () => { active = false; cleanup?.(); confined?.(); };
 };

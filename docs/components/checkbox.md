@@ -116,7 +116,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 ## Measurements
 
-From the m3.material.io checkbox specs, then Compose's `CheckboxTokens` and material-web.
+From the m3.material.io checkbox specs, then Compose's `CheckboxTokens`.
 
 | Attribute | Value |
 |-----------|-------|

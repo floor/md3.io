@@ -58,7 +58,7 @@
     },
     "menu": {
       "role": "menu",
-      "name": ""
+      "name": "File"
     },
     "first": {
       "role": "menuitem",
@@ -453,9 +453,9 @@
         "state": "Expanded while the menu is open"
       },
       {
-        "part": "Main menu and its list",
+        "part": "Main menu",
         "role": "menu",
-        "name": "None",
+        "name": "Its opener’s name",
         "state": "In the tree while open"
       },
       {
@@ -505,13 +505,13 @@
         "name": "open menu tree",
         "root": "menu",
         "after": "first",
-        "tree": "- menu:\n  - menu:\n    - menuitem \"Open\"\n    - menuitem \"Rename\" [disabled]\n    - separator\n    - menuitem \"Export\"\n    - menuitem \"Close\""
+        "tree": "- menu \"File\":\n  - menuitem \"Open\"\n  - menuitem \"Rename\" [disabled]\n  - separator\n  - menuitem \"Export\"\n  - menuitem \"Close\""
       },
       {
         "name": "menu tree with submenu open",
         "root": "menu",
         "after": "pdf",
-        "tree": "- menu:\n  - menu:\n    - menuitem \"Open\"\n    - menuitem \"Rename\" [disabled]\n    - separator\n    - menuitem \"Export\" [expanded]\n    - menuitem \"Close\""
+        "tree": "- menu \"File\":\n  - menuitem \"Open\"\n  - menuitem \"Rename\" [disabled]\n  - separator\n  - menuitem \"Export\" [expanded]\n  - menuitem \"Close\""
       },
       {
         "name": "open submenu tree",
@@ -593,7 +593,6 @@
     ]
   },
   "issues": [
-    "The main menu exposes two unnamed menu roles, one inside the other. A fix is planned.",
     "Forward Tab closes the web component's menu and leaves focus on its opener. A fix is planned.",
     "Right opens a submenu whose opener is disabled. A fix is planned.",
     "Vertical items have a 44px target height. Dense items have a 32px target height. Both are below 48px. A fix is planned."

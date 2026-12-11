@@ -31,15 +31,25 @@ be synced directly; the server and row index continue to consume schema 1 for bo
 
 ## M3 token exports (`m3-tokens/`)
 
-`m3-tokens/` contains the conformance exports of M3's token tables (schema 3), including the combined button-family file.
-Conformance regenerated these 40 JSON exports on 2026-12-07 against material `next` at
-`d3422089c95806c9ba8205877fda73f7d4fdfd4d`. The `measured.material` field records the measured
-`version` and `date` that the material Specs card displays. The M3 tables were read on 2026-12-06 from
-the design-system database that m3.material.io's "Tokens & specs" pages publish. Each token
-carries its set, state group, kind, M3 value (a role for colours), and material's, Compose Material 3's and Flutter's
-values with a status (match, differs, no-value, not-applicable) and a method (measured, declared).
-`measuredUnmappedRows` lists material's measurements that have no M3 token.
+The 37 family files and `totals.json` were generated on 2026-12-10 UTC from material's
+[`v3.18.0` tag commit `e0535489f967150b9fe2e21d1620c32aff5a4938`](https://github.com/floor/material/commit/e0535489f967150b9fe2e21d1620c32aff5a4938).
+Concatenating the `*-family.json` files in filename order gives SHA-256
+`77a0303f6448bdcbb32a356caf6022be909e944e990a51abb172c2af8e7f59b7`.
+The accompanying `head.json` records the generation time, tag commit, headline counts, and each file's hash.
+The family files keep the measurement revision and date from the upstream inputs.
 
-They feed each component's token table, on md3.io's next branch (next.md3.io) until it is released. A component with
-no export keeps the matrix rows above. On the dev server, a `.specs-tokens` file at the root may name another folder of
-exports. `src/server/specs-tokens.ts` reads them; a token in two files counts once.
+Each token carries its component, set, state, kind, M3 value and implementation values/statuses. Confirmed
+`differs` is separate from generated `drift-candidate`. `not-yet-measured` and `measured-planned` are not yet
+measured. `not-measurable` is a separate neutral state. None of those three counts as an implementation value.
+`measuredUnmappedRows` preserves measurements without an M3 token.
+
+The headline counts each M3 token key once. Of 4,488 applicable tokens, 3,960 have material values:
+3,657 match, 291 await confirmation, and 12 differ. There are also 409 not implemented, 87 not measurable,
+32 accepted deviations, and zero not yet measured. Outside the denominator there are 142 not applicable
+and 51 with no value. Component coverage counts each component/key pair, so shared tokens can appear on
+several component pages. Scroll fields is included in totals and Coverage, with its name unlinked until it
+has a component page.
+
+The Specs index is derived in memory when the server starts. A component without an export keeps the
+legacy property matrix. On the dev server a `.specs-tokens` file at the root may point at another export
+folder. Source snapshots for older property and Compose-token APIs remain above.

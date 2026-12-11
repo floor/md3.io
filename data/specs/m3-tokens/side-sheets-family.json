@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "side-sheets",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/side-sheets/specs",
  "activeTokens": 31,
- "materialRef": "origin/next",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": "side",
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -40,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": "side",
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -81,9 +81,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -111,7 +111,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -126,9 +126,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -156,7 +156,7 @@
    "kind": "dimension",
    "position": {
     "set": "side",
-    "orderInSet": 10,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "256dp",
@@ -167,9 +167,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "256px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -197,7 +197,7 @@
    "kind": "dimension",
    "position": {
     "set": "side",
-    "orderInSet": 7,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "100%",
@@ -208,9 +208,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "100%",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -238,7 +238,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 3,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface",
@@ -253,9 +253,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -294,9 +294,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -324,11 +324,11 @@
    "kind": "shape",
    "position": {
     "set": "side",
-    "orderInSet": 11,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large.start",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLargeStart",
@@ -338,9 +338,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -368,7 +368,7 @@
    "kind": "elevation",
    "position": {
     "set": "side",
-    "orderInSet": 5,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -379,9 +379,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -409,7 +409,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 4,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -426,8 +426,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -454,11 +456,11 @@
    "kind": "shape",
    "position": {
     "set": "side",
-    "orderInSet": 8,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -468,9 +470,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -498,7 +500,7 @@
    "kind": "shape",
    "position": {
     "set": "side",
-    "orderInSet": 9,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
@@ -514,8 +516,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1237"
     },
     "compose": {
      "value": null,
@@ -542,7 +546,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 2,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -557,9 +561,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -587,7 +591,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface",
@@ -602,9 +606,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -632,7 +636,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 14,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -647,9 +651,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -677,7 +681,7 @@
    "kind": "number",
    "position": {
     "set": "side",
-    "orderInSet": 2,
+    "orderInSet": 15,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -688,9 +692,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -718,7 +722,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 16,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -733,9 +737,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -763,7 +767,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 17,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -778,9 +782,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -808,7 +812,7 @@
    "kind": "number",
    "position": {
     "set": "side",
-    "orderInSet": 2,
+    "orderInSet": 18,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -819,9 +823,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -849,7 +853,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 19,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -864,9 +868,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -894,7 +898,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 20,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -909,9 +913,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -939,7 +943,7 @@
    "kind": "number",
    "position": {
     "set": "side",
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -950,9 +954,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -980,7 +984,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 22,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -995,9 +999,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1025,7 +1029,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -1042,8 +1046,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "The docked side sheet does not paint a divider.",
+     "issue": "floor/material#1379"
     },
     "compose": {
      "value": null,
@@ -1070,7 +1076,7 @@
    "kind": "typography",
    "position": {
     "set": "side",
-    "orderInSet": 7,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": null,
@@ -1084,7 +1090,8 @@
      "value": null,
      "resolved": null,
      "status": "no-value",
-     "method": "measured"
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
     },
     "compose": {
      "value": null,
@@ -1111,7 +1118,7 @@
    "kind": "typography",
    "position": {
     "set": "side",
-    "orderInSet": 2,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.font",
@@ -1122,9 +1129,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TitleLarge",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1152,7 +1159,7 @@
    "kind": "typography",
    "position": {
     "set": "side",
-    "orderInSet": 6,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.weight",
@@ -1163,9 +1170,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1193,7 +1200,7 @@
    "kind": "dimension",
    "position": {
     "set": "side",
-    "orderInSet": 4,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.size",
@@ -1204,9 +1211,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "22px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1234,7 +1241,7 @@
    "kind": "typography",
    "position": {
     "set": "side",
-    "orderInSet": 3,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.line-height",
@@ -1245,9 +1252,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "28px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1275,7 +1282,7 @@
    "kind": "typography",
    "position": {
     "set": "side",
-    "orderInSet": 5,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.tracking",
@@ -1286,9 +1293,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1316,7 +1323,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 1,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -1331,9 +1338,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1412,10 +1419,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 10,
-  "mappedRows": 0,
+  "rowsWithMaterialValue": 37,
+  "mappedRows": 27,
   "unmappedRows": 10,
-  "materialTokens": 0,
+  "materialTokens": 27,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

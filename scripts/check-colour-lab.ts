@@ -43,7 +43,7 @@ try {
   };
   await checkScheme();
   assert(await stage.locator('.mtrl-card').count() === 2, 'Two real material cards');
-  assert(await page.locator('[data-role-copy]').count() === 40, '40 inspectable roles');
+  assert(await page.locator('[data-role-copy]').count() === 41, '41 inspectable roles');
   await page.screenshot({ path: output + '/colour-lab-default-1440.png', fullPage: true });
   const field = page.getByRole('textbox', { name: 'Project name', exact: true });
   await field.fill('Colour studies');
@@ -103,7 +103,7 @@ try {
   assert(await page.getByRole('tab', { name: 'CSS', exact: true }).getAttribute('aria-selected') === 'true', 'Tabs support the keyboard');
   await page.getByRole('button', { name: 'Copy CSS', exact: true }).click();
   const css = await page.evaluate(() => navigator.clipboard.readText());
-  assert(css.startsWith(':root {') && (css.match(/--mtrl-sys-color-/g) ?? []).length === 40, 'CSS export contains all 40 roles');
+  assert(css.startsWith(':root {') && (css.match(/--mtrl-sys-color-/g) ?? []).length === 41, 'CSS export contains all 41 roles');
   for (const [role, value] of Object.entries(expected(state))) assert(css.includes('--mtrl-sys-color-' + role + ': ' + value), 'CSS export matches ' + role);
   await page.waitForFunction(() => !document.querySelector('#lab-announcement')?.textContent);
   await page.evaluate(() => scrollTo(0, 0));
@@ -157,5 +157,5 @@ try {
   assert((await page.locator('.lab-preview-feedback').textContent())?.includes('Project created'), 'Back navigation leaves a working preview');
   assert(errors.length === 0, 'No page/console/network errors: ' + errors.join('\n'));
   await context.close();
-  console.log('Colour Lab checks passed: 40 scoped roles, six seeds, seven variants, modes, presets/continuous contrast, component state, status ratios, token/code clipboard, lazy image samples/upload/drop, stale/error handling, keyboard tabs and 1440/390px layouts.');
+  console.log('Colour Lab checks passed: 41 scoped roles, six seeds, seven variants, modes, presets/continuous contrast, component state, status ratios, token/code clipboard, lazy image samples/upload/drop, stale/error handling, keyboard tabs and 1440/390px layouts.');
 } finally { await browser.close(); server.stop(true); }

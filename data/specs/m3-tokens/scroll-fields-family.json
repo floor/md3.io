@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "scroll-fields",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/scroll-fields/specs",
  "activeTokens": 28,
- "materialRef": "origin/next",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d3422089c95806c9ba8205877fda73f7d4fdfd4d",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 0,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -40,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "186dp",
@@ -83,8 +83,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1354"
     },
     "compose": {
      "value": null,
@@ -111,7 +113,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "120dp",
@@ -124,8 +126,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1354"
     },
     "compose": {
      "value": null,
@@ -152,7 +156,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "100dp",
@@ -163,9 +167,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "100px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -193,7 +197,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.motion.spring.fast.spatial",
@@ -206,8 +210,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
     },
     "compose": {
      "value": null,
@@ -234,7 +239,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 15,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "2dp",
@@ -245,9 +250,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -275,7 +280,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 11,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.emphasized.display-large",
@@ -286,9 +291,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "57px",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -316,7 +321,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-medium",
@@ -327,9 +332,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "45px",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -357,11 +362,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLarge",
@@ -371,9 +376,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -401,7 +406,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -412,9 +417,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0px",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -442,7 +447,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "120dp",
@@ -453,9 +458,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "auto",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -483,7 +488,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "200dp",
@@ -494,9 +499,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "120px",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -524,7 +529,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 17,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -539,9 +544,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -569,7 +574,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 16,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -584,9 +589,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -629,9 +634,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -659,7 +664,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 13,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -674,9 +679,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -704,7 +709,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 10,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -719,9 +724,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -749,7 +754,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -764,9 +769,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -794,7 +799,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-lowest",
@@ -809,9 +814,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLowest",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -839,7 +844,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 19,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -854,9 +859,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -884,7 +889,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 20,
     "stateOrder": 4
    },
    "value": "md.sys.state.disabled.state-layer-opacity",
@@ -895,9 +900,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -925,7 +930,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -940,9 +945,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -970,7 +975,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 22,
     "stateOrder": 4
    },
    "value": "md.sys.state.disabled.state-layer-opacity",
@@ -981,9 +986,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1011,7 +1016,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 23,
     "stateOrder": 4
    },
    "value": "md.sys.state.disabled.state-layer-opacity",
@@ -1022,9 +1027,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1052,7 +1057,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 24,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -1063,9 +1068,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1093,7 +1098,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 25,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -1104,9 +1109,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1134,7 +1139,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 26,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1145,9 +1150,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1175,7 +1180,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 27,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -1190,9 +1195,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1208,6 +1213,1431 @@
    }
   }
  ],
+ "measuredUnmappedRows": [
+  {
+   "row": "timepicker/centre-colour/dial",
+   "property": "Dial centre tone \u00b7 md.comp.time-picker.clock-dial.selector.center.container.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/centre-shape/dial",
+   "property": "Dial centre shape \u00b7 md.comp.time-picker.clock-dial.selector.center.container.shape",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/container-elevation/dial",
+   "property": "Container elevation \u00b7 md.comp.time-picker.container.elevation",
+   "materialValue": "Level3",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/container-elevation/input",
+   "property": "Container elevation \u00b7 md.comp.time-input.container.elevation",
+   "materialValue": "Level3",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-centre-size",
+   "property": "Dial centre diameter \u00b7 md.comp.time-picker.clock-dial.selector.center.container.size",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-colour",
+   "property": "Dial tone \u00b7 md.comp.time-picker.clock-dial.color",
+   "materialValue": "SurfaceContainerHighest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-diameter",
+   "property": "Dial diameter \u00b7 md.comp.time-picker.clock-dial.container.size",
+   "materialValue": "256px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-handle-size",
+   "property": "Dial handle diameter \u00b7 md.comp.time-picker.clock-dial.selector.handle.container.size",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-label-font",
+   "property": "Dial number \u00b7 md.comp.time-picker.clock-dial.label-text.font",
+   "materialValue": "BodyLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-selected-colour",
+   "property": "Selected dial number \u00b7 md.comp.time-picker.clock-dial.selected.label-text.color",
+   "materialValue": "OnPrimary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-shape",
+   "property": "Dial shape \u00b7 md.comp.time-picker.clock-dial.shape",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-track-width",
+   "property": "Dial track width \u00b7 md.comp.time-picker.clock-dial.selector.track.container.width",
+   "materialValue": "2px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dial-unselected-colour",
+   "property": "Unselected dial number \u00b7 md.comp.time-picker.clock-dial.unselected.label-text.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-bottom-padding/dial-vertical",
+   "property": "Dialog actions bottom padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-colour/dial",
+   "property": "Dialog tone \u00b7 md.comp.time-picker.container.color",
+   "materialValue": "SurfaceContainerHigh",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-colour/input",
+   "property": "Dialog tone \u00b7 md.comp.time-input.container.color",
+   "materialValue": "SurfaceContainerHigh",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-content-side-padding/input",
+   "property": "Dialog content start padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-corner/dial",
+   "property": "Dialog corner \u00b7 md.comp.time-picker.container.shape",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-corner/input",
+   "property": "Dialog corner \u00b7 md.comp.time-input.container.shape",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/dialog-top-padding/dial-vertical",
+   "property": "Dialog title top padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-colour/input",
+   "property": "Time field tone \u00b7 md.comp.time-input.time-input-field.container.color",
+   "materialValue": "SurfaceContainerHighest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-colour/input/focus",
+   "property": "Focused time field tone \u00b7 md.comp.time-input.time-input-field.focus.container.color",
+   "materialValue": "PrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-font/input",
+   "property": "Time field label \u00b7 md.comp.time-input.time-input-field.label-text.font",
+   "materialValue": "DisplayMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-label-colour/input",
+   "property": "Time field label \u00b7 md.comp.time-input.time-input-field.label-text.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-label-colour/input/focus",
+   "property": "Focused time field label \u00b7 md.comp.time-input.time-input-field.focus.label-text.color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-label-colour/input/hover",
+   "property": "Hovered time field label \u00b7 md.comp.time-input.time-input-field.hover.label-text.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/field-shape/input",
+   "property": "Time field shape \u00b7 md.comp.time-input.time-input-field.container.shape",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/focus-colour/input",
+   "property": "Focus indicator tone \u00b7 md.comp.time-input.focus.indicator.color",
+   "materialValue": "Secondary",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/focus-indicator/input/period-focus",
+   "property": "Period button focus indicator",
+   "materialValue": "3px solid Secondary at 2px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/handle-colour/dial",
+   "property": "Dial handle tone \u00b7 md.comp.time-picker.clock-dial.selector.handle.container.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/handle-shape/dial",
+   "property": "Dial handle shape \u00b7 md.comp.time-picker.clock-dial.selector.handle.container.shape",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/headline-colour/dial",
+   "property": "Headline tone \u00b7 md.comp.time-picker.headline.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/headline-colour/input",
+   "property": "Headline tone \u00b7 md.comp.time-input.headline.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/headline-font/dial",
+   "property": "Headline \u00b7 md.comp.time-picker.headline.font",
+   "materialValue": "LabelMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/headline-font/input",
+   "property": "Headline \u00b7 md.comp.time-input.headline.font",
+   "materialValue": "LabelMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/hours-label-colour/dial",
+   "property": "Selected time field label \u00b7 md.comp.time-picker.time-selector.selected.label-text.color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/hours-label-colour/dial/focus",
+   "property": "Focused selected time field label \u00b7 md.comp.time-picker.time-selector.selected.focus.label-text.color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/hours-label-colour/dial/hover",
+   "property": "Hovered selected time field label \u00b7 md.comp.time-picker.time-selector.selected.hover.label-text.color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/hours-label-colour/dial/pressed",
+   "property": "Pressed selected time field label \u00b7 md.comp.time-picker.time-selector.selected.pressed.label-text.color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/inline-embedding/input/rest",
+   "property": "Inline input embedding",
+   "materialValue": "Present",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/headline/line-height",
+   "property": "Headline line height",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/headline/size",
+   "property": "Headline size",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/headline/tracking",
+   "property": "Headline tracking",
+   "materialValue": "0.5px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/headline/weight",
+   "property": "Headline weight",
+   "materialValue": "500",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/label-text/line-height",
+   "property": "Label text line height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/label-text/size",
+   "property": "Label text size",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/label-text/tracking",
+   "property": "Label text tracking",
+   "materialValue": "0.15px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/label-text/weight",
+   "property": "Label text weight",
+   "materialValue": "500",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/selected/container/color",
+   "property": "Container color",
+   "materialValue": "TertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/selected/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/selected/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/selected/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/selected/pressed/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/unselected/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/unselected/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/unselected/hover/state-layer/color",
+   "property": "State layer color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/unselected/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/unselected/pressed/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/period-selector/unselected/pressed/state-layer/color",
+   "property": "State layer color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/focus/container/color",
+   "property": "Container color",
+   "materialValue": "PrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/focus/outline/color",
+   "property": "Outline color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/focus/outline/width",
+   "property": "Outline width",
+   "materialValue": "2px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/label-text/line-height",
+   "property": "Label text line height",
+   "materialValue": "52px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/label-text/size",
+   "property": "Label text size",
+   "materialValue": "45px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/label-text/tracking",
+   "property": "Label text tracking",
+   "materialValue": "0",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/label-text/weight",
+   "property": "Label text weight",
+   "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/supporting-text/line-height",
+   "property": "Supporting text line height",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/supporting-text/size",
+   "property": "Supporting text size",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/supporting-text/tracking",
+   "property": "Supporting text tracking",
+   "materialValue": "0.4px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-input/time-input-field/supporting-text/weight",
+   "property": "Supporting text weight",
+   "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/clock-dial/label-text/line-height",
+   "property": "Clock dial label text line height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/clock-dial/label-text/size",
+   "property": "Clock dial label text size",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/clock-dial/label-text/tracking",
+   "property": "Clock dial label text tracking",
+   "materialValue": "0.5px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/clock-dial/label-text/weight",
+   "property": "Clock dial label text weight",
+   "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/clock-dial/selected/label-text/color",
+   "property": "Clock dial label text color",
+   "materialValue": "OnPrimary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/clock-dial/unselected/label-text/color",
+   "property": "Clock dial label text color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/headline/line-height",
+   "property": "Headline line height",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/headline/size",
+   "property": "Headline size",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/headline/tracking",
+   "property": "Headline tracking",
+   "materialValue": "0.5px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/headline/weight",
+   "property": "Headline weight",
+   "materialValue": "500",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/label-text/line-height",
+   "property": "Label text line height",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/label-text/size",
+   "property": "Label text size",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/label-text/weight",
+   "property": "Label text weight",
+   "materialValue": "500",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/selected/container/color",
+   "property": "Container color",
+   "materialValue": "TertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/selected/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/selected/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/selected/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/selected/pressed/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/unselected/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/unselected/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/unselected/hover/state-layer/color",
+   "property": "State layer color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/unselected/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/unselected/pressed/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/period-selector/unselected/pressed/state-layer/color",
+   "property": "State layer color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/label-text/line-height",
+   "property": "Label text line height",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/label-text/size",
+   "property": "Label text size",
+   "materialValue": "57px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/label-text/tracking",
+   "property": "Label text tracking",
+   "materialValue": "-0.25px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/label-text/weight",
+   "property": "Label text weight",
+   "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/selected/container/color",
+   "property": "Container color",
+   "materialValue": "#D6C7EF",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/selected/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/selected/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/selected/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/selected/pressed/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/unselected/container/color",
+   "property": "Container color",
+   "materialValue": "SurfaceContainerHighest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/unselected/focus/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/unselected/hover/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/unselected/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-picker/time-selector/unselected/pressed/label-text/color",
+   "property": "Label text color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-pickers/scroll-field/container/height",
+   "property": "Scroll field container height",
+   "materialValue": "120px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-pickers/scroll-field/container/width",
+   "property": "Scroll field container width",
+   "materialValue": "100px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-pickers/separator/color",
+   "property": "Separator color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/m3/time-pickers/separator/width",
+   "property": "Separator width",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/minutes-colour/dial",
+   "property": "Unselected time field tone \u00b7 md.comp.time-picker.time-selector.unselected.container.color",
+   "materialValue": "SurfaceContainerHighest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/minutes-label-colour/dial",
+   "property": "Unselected time field label \u00b7 md.comp.time-picker.time-selector.unselected.label-text.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/minutes-label-colour/dial/hover",
+   "property": "Hovered unselected time field label \u00b7 md.comp.time-picker.time-selector.unselected.hover.label-text.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/minutes-label-colour/dial/pressed",
+   "property": "Pressed unselected time field label \u00b7 md.comp.time-picker.time-selector.unselected.pressed.label-text.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-font/dial",
+   "property": "Period label \u00b7 md.comp.time-picker.period-selector.label-text.font",
+   "materialValue": "TitleMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-font/input",
+   "property": "Period label \u00b7 md.comp.time-input.period-selector.label-text.font",
+   "materialValue": "TitleMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-height/dial-horizontal",
+   "property": "Period height \u00b7 md.comp.time-picker.period-selector.horizontal.container.height",
+   "materialValue": "38px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-height/dial-vertical",
+   "property": "Period height \u00b7 md.comp.time-picker.period-selector.vertical.container.height",
+   "materialValue": "80px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-height/input",
+   "property": "Period height \u00b7 md.comp.time-input.period-selector.container.height",
+   "materialValue": "72px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-outline-colour/dial",
+   "property": "Period outline tone \u00b7 md.comp.time-picker.period-selector.outline.color",
+   "materialValue": "Outline",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-outline-colour/input",
+   "property": "Period outline tone \u00b7 md.comp.time-input.period-selector.outline.color",
+   "materialValue": "Outline",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-outline-width/dial",
+   "property": "Period outline width \u00b7 md.comp.time-picker.period-selector.outline.width",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-outline-width/input",
+   "property": "Period outline width \u00b7 md.comp.time-input.period-selector.outline.width",
+   "materialValue": "1px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-colour/dial",
+   "property": "Selected period tone \u00b7 md.comp.time-picker.period-selector.selected.container.color",
+   "materialValue": "TertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-colour/input",
+   "property": "Selected period tone \u00b7 md.comp.time-input.period-selector.selected.container.color",
+   "materialValue": "TertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/dial",
+   "property": "Selected period label \u00b7 md.comp.time-picker.period-selector.selected.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/dial/focus",
+   "property": "Focused selected period label \u00b7 md.comp.time-picker.period-selector.selected.focus.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/dial/hover",
+   "property": "Hovered selected period label \u00b7 md.comp.time-picker.period-selector.selected.hover.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/dial/pressed",
+   "property": "Pressed selected period label \u00b7 md.comp.time-picker.period-selector.selected.pressed.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/input",
+   "property": "Selected period label \u00b7 md.comp.time-input.period-selector.selected.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/input/focus",
+   "property": "Focused selected period label \u00b7 md.comp.time-input.period-selector.selected.focus.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/input/hover",
+   "property": "Hovered selected period label \u00b7 md.comp.time-input.period-selector.selected.hover.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-selected-label/input/pressed",
+   "property": "Pressed selected period label \u00b7 md.comp.time-input.period-selector.selected.pressed.label-text.color",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-shape/dial",
+   "property": "Period shape \u00b7 md.comp.time-picker.period-selector.container.shape",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-shape/input",
+   "property": "Period shape \u00b7 md.comp.time-input.period-selector.container.shape",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-tracking/dial",
+   "property": "Period label tracking \u00b7 md.comp.time-picker.period-selector.label-text.tracking",
+   "materialValue": "TitleMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-unselected-label/dial",
+   "property": "Unselected period label \u00b7 md.comp.time-picker.period-selector.unselected.label-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-unselected-label/dial/hover",
+   "property": "Hovered unselected period label \u00b7 md.comp.time-picker.period-selector.unselected.hover.label-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-unselected-label/dial/pressed",
+   "property": "Pressed unselected period label \u00b7 md.comp.time-picker.period-selector.unselected.pressed.label-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-unselected-label/input",
+   "property": "Unselected period label \u00b7 md.comp.time-input.period-selector.unselected.label-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-unselected-label/input/hover",
+   "property": "Hovered unselected period label \u00b7 md.comp.time-input.period-selector.unselected.hover.label-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-unselected-label/input/pressed",
+   "property": "Pressed unselected period label \u00b7 md.comp.time-input.period-selector.unselected.pressed.label-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-width/dial-horizontal",
+   "property": "Period width \u00b7 md.comp.time-picker.period-selector.horizontal.container.width",
+   "materialValue": "216px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-width/dial-vertical",
+   "property": "Period width \u00b7 md.comp.time-picker.period-selector.vertical.container.width",
+   "materialValue": "52px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/period-width/input",
+   "property": "Period width \u00b7 md.comp.time-input.period-selector.container.width",
+   "materialValue": "52px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/clock-label-font",
+   "property": "Dial number font",
+   "materialValue": "BodyLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/headline-font",
+   "property": "Headline font",
+   "materialValue": "LabelMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-focus-opacity",
+   "property": "Period focus state-layer opacity",
+   "materialValue": "0",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-font",
+   "property": "Period label font",
+   "materialValue": "TitleMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-hover-opacity",
+   "property": "Period hover state-layer opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-pressed-opacity",
+   "property": "Period pressed state-layer opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-selected-focus-color",
+   "property": "Selected period focus state-layer colour",
+   "materialValue": "transparent",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-selected-hover-color",
+   "property": "Selected period hover state-layer colour",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-selected-pressed-color",
+   "property": "Selected period pressed state-layer colour",
+   "materialValue": "#EFC8D4",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/period-unselected-focus-color",
+   "property": "Unselected period focus state-layer colour",
+   "materialValue": "transparent",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-focus-opacity",
+   "property": "Time selector focus state-layer opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-font",
+   "property": "Time selector font",
+   "materialValue": "DisplayLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-hover-opacity",
+   "property": "Time selector hover state-layer opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-pressed-opacity",
+   "property": "Time selector pressed state-layer opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-selected-focus-color",
+   "property": "Selected time selector focus state-layer colour",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-selected-hover-color",
+   "property": "Selected time selector hover state-layer colour",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-selected-pressed-color",
+   "property": "Selected time selector pressed state-layer colour",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-unselected-focus-color",
+   "property": "Unselected time selector focus state-layer colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-unselected-hover-color",
+   "property": "Unselected time selector hover state-layer colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/selector-unselected-pressed-color",
+   "property": "Unselected time selector pressed state-layer colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/separator-font",
+   "property": "Separator font",
+   "materialValue": "DisplayLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/separator-line-height",
+   "property": "Separator line-height",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/separator-size",
+   "property": "Separator size",
+   "materialValue": "57px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/separator-tracking",
+   "property": "Separator tracking",
+   "materialValue": "-0.25px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/dial/separator-weight",
+   "property": "Separator weight",
+   "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/focus-indicator-color",
+   "property": "Expressive focus indicator colour",
+   "materialValue": "Secondary",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/probe/expressive/focus-indicator-offset",
+   "property": "Expressive focus indicator offset",
+   "materialValue": "2px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/probe/expressive/focus-indicator-thickness",
+   "property": "Expressive focus indicator thickness",
+   "materialValue": "3px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/probe/expressive/focused-opacity",
+   "property": "Expressive focused state-layer opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/gap-actions",
+   "property": "Expressive actions gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/gap-fields-periods",
+   "property": "Expressive fields-to-periods gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/hovered-opacity",
+   "property": "Expressive hovered state-layer opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-color",
+   "property": "Expressive modal container colour",
+   "materialValue": "SurfaceContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-period-selected-shape",
+   "property": "Expressive modal selected period shape",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-period-selected-state-layer-color",
+   "property": "Expressive selected period state-layer colour",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-period-unselected-shape",
+   "property": "Expressive modal unselected period shape",
+   "materialValue": "CornerFull",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-period-unselected-state-layer-color",
+   "property": "Expressive unselected period state-layer colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-period-width",
+   "property": "Expressive modal period selector width",
+   "materialValue": "56px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/modal-shape",
+   "property": "Expressive modal container shape",
+   "materialValue": "CornerExtraLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/padding-horizontal",
+   "property": "Expressive horizontal padding",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/padding-vertical",
+   "property": "Expressive vertical padding",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-gap",
+   "property": "Expressive period selector gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-selected-container-color",
+   "property": "Expressive selected period container colour",
+   "materialValue": "PrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-selected-label-color",
+   "property": "Expressive selected period label colour",
+   "materialValue": "OnPrimaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-selected-type",
+   "property": "Expressive selected period label typography",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-unselected-container-color",
+   "property": "Expressive unselected period container colour",
+   "materialValue": "SurfaceContainerLowest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-unselected-label-color",
+   "property": "Expressive unselected period label colour",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/period-unselected-type",
+   "property": "Expressive unselected period label typography",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/pressed-opacity",
+   "property": "Expressive pressed state-layer opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive/separator-type",
+   "property": "Expressive separator label typography",
+   "materialValue": "57px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/inline/gap-periods-input-toggle",
+   "property": "Inline periods-to-toggle gap",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/field-font",
+   "property": "Time field font",
+   "materialValue": "DisplayMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/field-hover-color",
+   "property": "Time input field hover state-layer colour",
+   "materialValue": "transparent",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/field-hover-opacity",
+   "property": "Time input field hover state-layer opacity",
+   "materialValue": "0",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/headline-font",
+   "property": "Headline font",
+   "materialValue": "LabelMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-focus-opacity",
+   "property": "Period focus state-layer opacity",
+   "materialValue": "0",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-font",
+   "property": "Period label font",
+   "materialValue": "TitleMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-hover-opacity",
+   "property": "Period hover state-layer opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-pressed-opacity",
+   "property": "Period pressed state-layer opacity",
+   "materialValue": "0.1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-selected-focus-color",
+   "property": "Selected period focus state-layer colour",
+   "materialValue": "transparent",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-selected-hover-color",
+   "property": "Selected period hover state-layer colour",
+   "materialValue": "OnTertiaryContainer",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-selected-pressed-color",
+   "property": "Selected period pressed state-layer colour",
+   "materialValue": "#EFC8D4",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/period-unselected-focus-color",
+   "property": "Unselected period focus state-layer colour",
+   "materialValue": "transparent",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/separator-font",
+   "property": "Separator font",
+   "materialValue": "DisplayLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/separator-line-height",
+   "property": "Separator line-height",
+   "materialValue": "64px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/separator-size",
+   "property": "Separator size",
+   "materialValue": "57px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/separator-tracking",
+   "property": "Separator tracking",
+   "materialValue": "-0.25px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/separator-weight",
+   "property": "Separator weight",
+   "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/input/supporting-font",
+   "property": "Supporting text font",
+   "materialValue": "BodySmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/time-input/time-input-field/separator/color",
+   "property": "md.comp.time-input.time-input-field.separator.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/time-picker/time-selector/separator/color",
+   "property": "md.comp.time-picker.time-selector.separator.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/scroll-variant/scroll/rest",
+   "property": "Scroll variant",
+   "materialValue": "Present",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/selector-font/dial",
+   "property": "Time selector \u00b7 md.comp.time-picker.time-selector.label-text.font",
+   "materialValue": "DisplayLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/separator-colour/dial",
+   "property": "Separator tone \u00b7 md.comp.time-picker.time-selector.separator.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/separator-colour/input",
+   "property": "Separator tone \u00b7 md.comp.time-input.time-input-field.separator.color",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/separator-font/dial",
+   "property": "Separator \u00b7 md.comp.time-picker.time-selector.separator.font",
+   "materialValue": "DisplayLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/separator-font/input",
+   "property": "Separator \u00b7 md.comp.time-input.time-input-field.separator.font",
+   "materialValue": "DisplayLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/separator-width",
+   "property": "Separator width \u00b7 md.comp.time-pickers.separator.width",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/supporting-colour/input",
+   "property": "Supporting text tone \u00b7 md.comp.time-input.time-input-field.supporting-text.color",
+   "materialValue": "OnSurfaceVariant",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/supporting-font/input",
+   "property": "Supporting text \u00b7 md.comp.time-input.time-input-field.supporting-text.font",
+   "materialValue": "BodySmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/time-field-height/input",
+   "property": "Time field height \u00b7 md.comp.time-input.time-input-field.container.height",
+   "materialValue": "72px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/time-field-width/input",
+   "property": "Time field width \u00b7 md.comp.time-input.time-input-field.container.width",
+   "materialValue": "96px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/time-selector-height/dial-vertical",
+   "property": "Time selector height \u00b7 md.comp.time-picker.time-selector.container.height",
+   "materialValue": "80px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/time-selector-shape/dial",
+   "property": "Time selector shape \u00b7 md.comp.time-picker.time-selector.container.shape",
+   "materialValue": "CornerSmall",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/time-selector-width/dial-vertical",
+   "property": "Time selector width \u00b7 md.comp.time-picker.time-selector.container.width",
+   "materialValue": "96px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/time-selector-width/dial-vertical-24h",
+   "property": "Time selector width \u00b7 md.comp.time-picker.time-selector.24h-vertical.container.width",
+   "materialValue": "114px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/track-colour/dial",
+   "property": "Dial track tone \u00b7 md.comp.time-picker.clock-dial.selector.track.container.color",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  }
+ ],
+ "check": {
+  "rowsWithMaterialValue": 261,
+  "mappedRows": 25,
+  "unmappedRows": 236,
+  "materialTokens": 25,
+  "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
+ },
  "compose": {
   "composeTokensTotal": 0,
   "mappedDirect": 0,
