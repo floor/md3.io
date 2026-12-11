@@ -8,9 +8,45 @@
 // server on an ephemeral port and its own screenshots under analysis/.
 // A failure never hides: each task's output is prefixed with its name, every
 // failure is named again at the end, and the exit code is non-zero if any fail.
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+//
+// Two parallel suites on one machine overload it: today two 4-group runs at once
+// crashed a tab in one of them. The runner therefore holds a machine-wide lock
+// for the whole run (TEST_BROWSER_LOCK=off skips it): a second suite waits,
+// printing that it is waiting, instead of starting. Gate runs on the shared
+// runner should still reserve the whole machine when they can (the runner
+// wrapper's alone mode), because this lock only covers suites started through
+// this script.
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { eligibleTabComponents } from './check-tabs-eligible';
+
+const lockDir = join(tmpdir(), 'md3io-test-browser.lock');
+const releaseLock = () => { try { rmSync(lockDir, { recursive: true, force: true }); } catch { /* already gone */ } };
+async function acquireLock(): Promise<void> {
+  if (process.env.TEST_BROWSER_LOCK === 'off') return;
+  let waited = false;
+  for (;;) {
+    try {
+      mkdirSync(lockDir);
+      writeFileSync(join(lockDir, 'owner'), `${process.pid}\n${new Date().toISOString()}\n${process.cwd()}\n`);
+      process.on('exit', releaseLock);
+      if (waited) console.log('test:browser: the other suite finished; starting now');
+      return;
+    } catch {
+      // Held: take it over only when its owner is gone, otherwise wait.
+      let ownerGone = false;
+      try {
+        const pid = Number(readFileSync(join(lockDir, 'owner'), 'utf8').split('\n')[0]);
+        if (!Number.isInteger(pid) || pid <= 0) ownerGone = true;
+        else { try { process.kill(pid, 0); } catch { ownerGone = true; } }
+      } catch { ownerGone = true; }
+      if (ownerGone) { releaseLock(); continue; }
+      if (!waited) { console.log('test:browser: another browser suite is already running on this machine; waiting for it to finish'); waited = true; }
+      await Bun.sleep(5_000);
+    }
+  }
+}
 
 const root = resolve(import.meta.dir, '..');
 
@@ -103,6 +139,7 @@ async function runTask(item: Task): Promise<Result> {
   return { id: item.id, script: item.script, seconds, code };
 }
 
+await acquireLock();
 const all = tasks();
 const buckets = groups(all, jobs);
 console.log(`test:browser: ${all.length} tasks (${SINGLES.length + 2} scripts, two of them sharded) in ${buckets.length} parallel groups (jobs=${jobs})`);
