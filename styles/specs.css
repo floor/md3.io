@@ -174,7 +174,10 @@
 /* On a component's page the matrix sits in the article (.md): its own type, not the article's. */
 .md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
 /* The page's titles in M3's display large, as m3.material.io's own (the owner, 2026-12-11). */
-.md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin-bottom: 16px; font: 400 var(--mtrl-sys-typescale-display-large-font-size, 57px)/var(--mtrl-sys-typescale-display-large-line-height, 64px) var(--font-sans); letter-spacing: var(--mtrl-sys-typescale-display-large-letter-spacing, -0.25px); }
+/* Phones keep the earlier 28px title (the owner, 2026-12-11). */
+@media (width >= 600px) {
+  .md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin-bottom: 16px; font: 400 var(--mtrl-sys-typescale-display-large-font-size, 57px)/var(--mtrl-sys-typescale-display-large-line-height, 64px) var(--font-sans); letter-spacing: var(--mtrl-sys-typescale-display-large-letter-spacing, -0.25px); }
+}
 /* The marks' legend just before the list (the owner, 2026-12-11). */
 .matrix-masthead--tokens .token-legend { margin-top: 16px; padding: 0; border-top: 0; }
 /* The cards' names on one line where they fit, "Compose Material 3 1.5.0" included (the owner, 2026-12-11): M3's title large. */
