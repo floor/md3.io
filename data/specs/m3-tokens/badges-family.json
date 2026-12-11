@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "badges",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/badges/specs",
  "activeTokens": 13,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": null,
@@ -42,7 +42,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -71,7 +71,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-small.font",
@@ -82,11 +82,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "LabelSmall",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "BadgeTokens.LargeLabelTextFont",
@@ -113,7 +112,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-small.weight",
@@ -154,7 +153,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-small.size",
@@ -195,7 +194,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-small.line-height",
@@ -277,7 +276,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-error",
@@ -303,8 +302,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onError",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -322,7 +321,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -344,8 +343,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 16.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -363,7 +362,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -388,8 +387,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -407,7 +406,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.error",
@@ -422,9 +421,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -433,8 +432,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "error",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -452,7 +451,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "6dp",
@@ -474,8 +473,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 6.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -493,7 +492,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -518,8 +517,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -537,7 +536,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.error",
@@ -563,8 +562,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "error",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -572,10 +571,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 12,
-  "mappedRows": 12,
+  "rowsWithMaterialValue": 13,
+  "mappedRows": 13,
   "unmappedRows": 0,
-  "materialTokens": 10,
+  "materialTokens": 12,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

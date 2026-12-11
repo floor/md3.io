@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "navigation-drawer",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/navigation-drawer/specs",
  "activeTokens": 67,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.inner-offset",
@@ -40,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": "-3px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -51,8 +51,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.inner-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -92,8 +92,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -111,7 +111,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -137,8 +137,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -156,7 +156,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface",
@@ -201,7 +201,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -223,8 +223,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -242,7 +242,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface",
@@ -268,8 +268,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -287,7 +287,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -304,9 +304,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -333,7 +334,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large.top",
@@ -349,9 +350,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"bottom.container.shape\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1161"
     },
     "compose": {
      "value": "NavigationDrawerTokens.BottomContainerShape",
@@ -359,8 +361,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.large.top",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -378,7 +380,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -389,11 +391,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"modal\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ModalContainerElevation",
@@ -401,8 +402,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -420,11 +421,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large.end",
-   "resolvedValue": null,
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerLargeEnd",
@@ -434,11 +435,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for md.sys.shape.corner.large.end"
+     "value": "0px",
+     "resolved": "0px",
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ContainerShape",
@@ -446,8 +446,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.large.end",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -465,7 +465,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "100%",
@@ -476,11 +476,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "100%",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The container height is 100% of the drawer root; the fixture has no height-ratio probe."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -488,8 +487,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 100.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -507,7 +506,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 10,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "360dp",
@@ -529,8 +528,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 360.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -548,7 +547,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -563,11 +562,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"modal\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ModalContainerColor",
@@ -575,8 +573,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerLow",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -594,7 +592,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight.prominent",
@@ -605,11 +603,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "700",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -636,7 +633,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": null,
@@ -649,7 +646,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -678,7 +675,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -689,14 +686,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": "700",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "LabelLarge",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -719,7 +716,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -730,9 +727,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": "700",
      "resolved": null,
-     "status": "no-value",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -760,7 +757,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
@@ -773,7 +770,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -801,7 +798,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.line-height",
@@ -814,7 +811,7 @@
     "material": {
      "value": "20px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -842,7 +839,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -855,7 +852,7 @@
     "material": {
      "value": "0.1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -883,7 +880,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -898,11 +895,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"divider.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -929,7 +925,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "0.4",
@@ -940,11 +936,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.4",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"scrim.opacity\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -971,7 +966,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.ref.palette.neutral-variant20",
@@ -984,9 +979,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "not-measurable",
      "method": "measured",
-     "reason": "no property rule for \"scrim.color\""
+     "reason": "The pinned M3 token names palette leaf md.ref.palette.neutral-variant20 rather than a theme colour role."
     },
     "compose": {
      "value": null,
@@ -1013,7 +1008,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": null,
@@ -1026,9 +1021,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
-     "reason": "no property rule for \"headline.type\""
+     "reason": "no resolved M3 value"
     },
     "compose": {
      "value": null,
@@ -1055,7 +1050,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.font",
@@ -1066,11 +1061,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"headline.font\""
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.HeadlineFont",
@@ -1097,7 +1091,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.weight",
@@ -1108,11 +1102,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"headline.weight\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1139,7 +1132,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.size",
@@ -1150,11 +1143,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"headline.size\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1181,7 +1173,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.line-height",
@@ -1192,11 +1184,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"headline.line-height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1223,7 +1214,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.tracking",
@@ -1234,11 +1225,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"headline.tracking\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1265,7 +1255,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 29,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1280,11 +1270,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveFocusIconColor",
@@ -1292,8 +1281,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1311,7 +1300,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 30,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1326,11 +1315,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveFocusIconColor",
@@ -1338,8 +1326,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1357,7 +1345,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 31,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1372,11 +1360,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveFocusLabelTextColor",
@@ -1384,8 +1371,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1403,7 +1390,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 32,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1418,11 +1405,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveFocusLabelTextColor",
@@ -1430,8 +1416,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1449,7 +1435,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 33,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1471,8 +1457,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1490,7 +1476,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 34,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1505,11 +1491,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1517,8 +1502,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1536,7 +1521,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 35,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1551,11 +1536,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1563,8 +1547,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1582,7 +1566,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 36,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1597,11 +1581,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveHoverIconColor",
@@ -1609,8 +1592,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1628,7 +1611,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 37,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1643,11 +1626,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveHoverIconColor",
@@ -1655,8 +1637,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1674,7 +1656,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 38,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1689,11 +1671,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveHoverLabelTextColor",
@@ -1701,8 +1682,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1720,7 +1701,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 39,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1735,11 +1716,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveHoverLabelTextColor",
@@ -1747,8 +1727,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1766,7 +1746,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 40,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1777,11 +1757,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1789,8 +1768,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1808,7 +1787,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 41,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1823,11 +1802,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1835,8 +1813,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1854,7 +1832,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 42,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1869,11 +1847,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1881,8 +1858,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1900,7 +1877,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": null,
@@ -1913,7 +1890,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -1942,7 +1919,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -1953,11 +1930,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1984,7 +1960,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -1995,11 +1971,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2026,7 +2001,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
@@ -2037,11 +2012,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2068,7 +2042,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.line-height",
@@ -2079,11 +2053,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2110,7 +2083,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -2121,11 +2094,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2152,7 +2124,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2167,11 +2139,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"large-badge-label\" in {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2179,8 +2150,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2198,7 +2169,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "336dp",
@@ -2220,8 +2191,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 336.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2239,7 +2210,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -2264,8 +2235,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2283,7 +2254,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -2305,8 +2276,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 56.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2324,7 +2295,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -2350,8 +2321,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2369,7 +2340,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2391,8 +2362,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2410,7 +2381,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 55,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2425,11 +2396,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveIconColor",
@@ -2437,8 +2407,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2456,7 +2426,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 56,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2471,11 +2441,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveIconColor",
@@ -2483,8 +2452,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2502,7 +2471,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 57,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2517,11 +2486,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactiveLabelTextColor",
@@ -2529,8 +2497,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2548,7 +2516,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 58,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2563,11 +2531,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActiveLabelTextColor",
@@ -2575,8 +2542,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2594,7 +2561,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 59,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2609,11 +2576,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"headline.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.HeadlineColor",
@@ -2621,8 +2587,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2640,7 +2606,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 60,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2655,11 +2621,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactivePressedIconColor",
@@ -2667,8 +2632,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2686,7 +2651,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 61,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2701,11 +2666,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActivePressedIconColor",
@@ -2713,8 +2677,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2732,7 +2696,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 62,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2747,11 +2711,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.InactivePressedLabelTextColor",
@@ -2759,8 +2722,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2778,7 +2741,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 63,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2793,11 +2756,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationDrawerTokens.ActivePressedLabelTextColor",
@@ -2805,8 +2767,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2824,7 +2786,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 64,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -2835,11 +2797,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2847,8 +2808,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2866,7 +2827,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 65,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2881,11 +2842,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2893,8 +2853,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2912,7 +2872,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 66,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2927,11 +2887,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2939,8 +2898,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2979,10 +2938,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 23,
-  "mappedRows": 18,
+  "rowsWithMaterialValue": 65,
+  "mappedRows": 60,
   "unmappedRows": 5,
-  "materialTokens": 14,
+  "materialTokens": 61,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3000,19 +2959,19 @@
    "file": "NavigationDrawerTokens.kt",
    "symbol": "ContainerHeightPercent",
    "generated": "md.comp.navigation-drawer.container.height.percent",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationDrawerTokens.kt",
    "symbol": "LargeBadgeLabelColor",
    "generated": "md.comp.navigation-drawer.large.badge.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationDrawerTokens.kt",
    "symbol": "LargeBadgeLabelFont",
    "generated": "md.comp.navigation-drawer.large.badge.label-text.font",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

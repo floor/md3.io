@@ -109,8 +109,9 @@ export function schemeFor(spec: ColorSpec, isDark: boolean): DynamicScheme {
 /** A scheme's colours by role, as hex: generate-themes.ts's `rolesOf`. */
 export const rolesOf = (scheme: DynamicScheme): Record<string, string> =>
   Object.fromEntries(THEME_ROLES.map(role => {
-    const argb = (scheme as unknown as Record<string, number>)[camel(role)];
-    if (typeof argb !== 'number') throw new Error(`material-color-utilities has no ${camel(role)}`);
+    const property = camel(role === 'surface-tint' ? 'primary' : role);
+    const argb = (scheme as unknown as Record<string, number>)[property];
+    if (typeof argb !== 'number') throw new Error(`material-color-utilities has no ${property}`);
     return [role, hexFromArgb(argb)];
   }));
 

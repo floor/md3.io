@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "bottom-sheets",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/bottom-sheets/specs",
  "activeTokens": 13,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": "bottom",
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -40,9 +40,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "-3px",
+     "value": "2px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -51,8 +51,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": "bottom",
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -92,8 +92,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -111,7 +111,7 @@
    "kind": "colour",
    "position": {
     "set": "bottom",
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -137,8 +137,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -156,7 +156,7 @@
    "kind": "number",
    "position": {
     "set": "bottom",
-    "orderInSet": 2,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "0.4",
@@ -167,11 +167,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Deprecated in M3 and not painted by the library; the handle delegates the drag to the ripple."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -198,7 +197,7 @@
    "kind": "colour",
    "position": {
     "set": "bottom",
-    "orderInSet": 2,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -215,9 +214,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -244,7 +244,7 @@
    "kind": "dimension",
    "position": {
     "set": "bottom",
-    "orderInSet": 4,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -266,8 +266,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 4.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -285,7 +285,7 @@
    "kind": "dimension",
    "position": {
     "set": "bottom",
-    "orderInSet": 3,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -307,8 +307,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 32.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -326,7 +326,7 @@
    "kind": "colour",
    "position": {
     "set": "bottom",
-    "orderInSet": 1,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -352,8 +352,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -371,7 +371,7 @@
    "kind": "shape",
    "position": {
     "set": "bottom",
-    "orderInSet": 6,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
@@ -396,8 +396,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.none",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -415,7 +415,7 @@
    "kind": "shape",
    "position": {
     "set": "bottom",
-    "orderInSet": 5,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large.top",
@@ -440,8 +440,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.extra-large.top",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -459,7 +459,7 @@
    "kind": "elevation",
    "position": {
     "set": "bottom",
-    "orderInSet": 4,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -481,8 +481,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -500,7 +500,7 @@
    "kind": "elevation",
    "position": {
     "set": "bottom",
-    "orderInSet": 3,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -522,8 +522,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -541,7 +541,7 @@
    "kind": "colour",
    "position": {
     "set": "bottom",
-    "orderInSet": 1,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -567,8 +567,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerLow",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -578,7 +578,7 @@
   {
    "row": "bottom-sheet/focus-ring/handle/focus",
    "property": "Handle focus indicator",
-   "materialValue": "3px solid Secondary at -3px",
+   "materialValue": "3px solid Secondary at 2px",
    "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
@@ -590,7 +590,7 @@
   {
    "row": "bottom-sheet/side-clearance/modal/above-640",
    "property": "Side clearance at 700px",
-   "materialValue": "30px",
+   "materialValue": "56px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -602,7 +602,7 @@
   {
    "row": "bottom-sheet/side-clearance/standard/above-640",
    "property": "Side clearance at 700px",
-   "materialValue": "30px",
+   "materialValue": "56px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -625,10 +625,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 20,
-  "mappedRows": 12,
+  "rowsWithMaterialValue": 21,
+  "mappedRows": 13,
   "unmappedRows": 8,
-  "materialTokens": 11,
+  "materialTokens": 12,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -646,19 +646,19 @@
    "file": "SheetBottomTokens.kt",
    "symbol": "DockedDragHandleColor",
    "generated": "md.comp.sheet.bottom.docked.drag.handle.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SheetBottomTokens.kt",
    "symbol": "DockedDragHandleHeight",
    "generated": "md.comp.sheet.bottom.docked.drag.handle.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SheetBottomTokens.kt",
    "symbol": "DockedDragHandleWidth",
    "generated": "md.comp.sheet.bottom.docked.drag.handle.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

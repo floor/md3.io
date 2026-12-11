@@ -219,11 +219,11 @@
     ]
   },
   "focus": {
-    "text": "Opening a modal sheet focuses its container. Tab reaches the handle; closing returns the focus to the opener. A standard sheet leaves the focus where it was. The ring is 3px, drawn inside the handle.",
+    "text": "Opening a modal sheet focuses its container. Tab reaches the handle; closing returns the focus to the opener. A standard sheet leaves the focus where it was. The ring is 3px, 2px outside the handle.",
     "ring": {
       "part": "handle",
       "width": "3px",
-      "offset": "-3px"
+      "offset": "2px"
     },
     "figures": [
       {

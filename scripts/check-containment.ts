@@ -133,27 +133,28 @@ try {
       // The keyboard drives the carousel (the docs: Left and Right, Up and Down full
       // screen, Home and End to the ends); the Current slide control follows every
       // move. Keys land on the focal item: an item scrolled out of view takes none.
+      const slide = (index: number) => frame.locator(`.mtrl-carousel__item[data-index="${index}"]`);
       await valueIs('initialSlide', '0');
-      await frame.locator('.mtrl-carousel__item').first().press('ArrowRight');
+      await slide(0).press('ArrowRight');
       await valueIs('initialSlide', '1');
-      // End reaches the collection's last photo, and the control names it (it listed the first 24 only).
-      // The carousel renders a window of items, so the last index comes from the collection.
-      const last = String(carouselPhotos('multi-browse').length - 1);
-      await frame.locator('.mtrl-carousel__item').nth(23).press('End');
-      await valueIs('initialSlide', last);
-      await frame.locator('.mtrl-carousel__item').last().press('Home');
+      // Key the mounted slide by its collection index. End must reach the last photo
+      // even when the window does not mount every item.
+      const last = carouselPhotos('multi-browse').length - 1;
+      await slide(1).press('End');
+      await valueIs('initialSlide', String(last));
+      await slide(last).press('Home');
       await valueIs('initialSlide', '0');
       await choose('variant', 'full-screen');
       await frame.locator('.mtrl-carousel--vertical').waitFor();
-      await frame.locator('.mtrl-carousel__item').nth(1).press('ArrowDown');
+      await slide(0).press('ArrowDown');
+      await valueIs('initialSlide', '1');
+      await slide(1).press('ArrowDown');
       await valueIs('initialSlide', '2');
       // A variant change recreates the carousel: one stage, no stale carousel left.
       assert(await frame.locator('.mtrl-carousel').count() === 1, 'A stale carousel survived a variant change');
       await choose('variant', 'multi-browse');
-      // The new carousel, not the full-screen one it replaces (whose items also match).
-      await frame.locator('.mtrl-carousel--multi-browse .mtrl-carousel__item').nth(2).waitFor();
-      // The new carousel starts where the last one stood, its focal item third.
-      await frame.locator('.mtrl-carousel--multi-browse .mtrl-carousel__item').nth(2).press('ArrowRight');
+      // Start on the retained slide in the new instance, once its variant is visible.
+      await frame.locator('.mtrl-carousel--multi-browse .mtrl-carousel__item[data-index="2"]').press('ArrowRight');
       await valueIs('initialSlide', '3');
     } else if (slug === 'divider') {
       await choose('orientation', 'vertical');

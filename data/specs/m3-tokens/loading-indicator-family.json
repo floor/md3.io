@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "loading-indicator",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/loading-indicator/specs",
  "activeTokens": 8,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -44,15 +44,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The indicator is painted into the canvas. Its resolved color needs a bitmap paint probe."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
-     "value": "LoadingIndicatorTokens.ActiveIndicatorColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -75,7 +74,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "38dp",
@@ -86,11 +85,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "38px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The active shape morphs on the canvas. The frame probe measures its painted span, independently of the wrapper size."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -106,47 +104,6 @@
   },
   {
    "key": "md.comp.loading-indicator.container.height",
-   "component": "loading-indicator",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "loading-indicator"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "48dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/loading-indicator/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "48px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "48.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.loading-indicator.container.width",
    "component": "loading-indicator",
    "set": {
     "group": "common",
@@ -187,6 +144,47 @@
    }
   },
   {
+   "key": "md.comp.loading-indicator.container.width",
+   "component": "loading-indicator",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "loading-indicator"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "48dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/loading-indicator/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "48px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "48.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.loading-indicator.container.shape",
    "component": "loading-indicator",
    "set": {
@@ -199,7 +197,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -243,7 +241,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -258,15 +256,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The contained case paints the wrapper. Selecting it needs a contained-variant rule in the shared parser."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
-     "value": "LoadingIndicatorTokens.ContainedContainerColor",
-     "status": "has-value",
+     "value": "PrimaryContainer",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -289,7 +286,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -304,11 +301,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The indicator is painted into the canvas. Its resolved color needs a bitmap paint probe."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -335,7 +331,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -352,9 +348,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The uncontained indicator has a transparent wrapper. The pinned color has no painted surface in this case."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1150"
     },
     "compose": {
      "value": null,
@@ -371,10 +368,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 3,
-  "mappedRows": 3,
+  "rowsWithMaterialValue": 7,
+  "mappedRows": 7,
   "unmappedRows": 0,
-  "materialTokens": 3,
+  "materialTokens": 7,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -392,13 +389,13 @@
    "file": "LoadingIndicatorTokens.kt",
    "symbol": "ActiveSize",
    "generated": "md.comp.loading-indicator.active.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LoadingIndicatorTokens.kt",
    "symbol": "ContainedActiveColor",
    "generated": "md.comp.loading-indicator.contained.active.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

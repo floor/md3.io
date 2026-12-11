@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "split-button",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/split-button/specs",
  "activeTokens": 263,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 14,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "50%",
@@ -70,7 +70,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 13,
+    "orderInSet": 1,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.small",
@@ -114,7 +114,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 11,
+    "orderInSet": 2,
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.small",
@@ -158,7 +158,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 5,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "50%",
@@ -243,7 +243,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 13,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "50%",
@@ -284,7 +284,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 12,
+    "orderInSet": 6,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
@@ -328,7 +328,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 10,
+    "orderInSet": 7,
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.medium",
@@ -372,7 +372,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 4,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.extra-small",
@@ -416,7 +416,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 13,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "50%",
@@ -457,7 +457,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 12,
+    "orderInSet": 10,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.medium",
@@ -501,7 +501,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 10,
+    "orderInSet": 11,
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.medium",
@@ -545,7 +545,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 4,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.extra-small",
@@ -630,7 +630,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 12,
+    "orderInSet": 14,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large-increased",
@@ -674,7 +674,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 10,
+    "orderInSet": 15,
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.large-increased",
@@ -718,7 +718,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 4,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.small",
@@ -762,7 +762,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 4,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner-value.medium",
@@ -806,7 +806,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 10,
+    "orderInSet": 18,
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner-value.large-increased",
@@ -850,7 +850,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 13,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "50%",
@@ -891,7 +891,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 12,
+    "orderInSet": 20,
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner-value.large-increased",
@@ -935,7 +935,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 6,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -976,7 +976,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 7,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space125",
@@ -1017,7 +1017,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 8,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "22dp",
@@ -1034,8 +1034,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "22.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1058,7 +1058,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 10,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "13dp",
@@ -1099,7 +1099,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 9,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "13dp",
@@ -1140,7 +1140,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 7,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -1157,13 +1157,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.LabelTextSelectedColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1186,7 +1186,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 6,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -1203,13 +1203,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.LabelTextUnselectedColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1232,7 +1232,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 7,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -1249,13 +1249,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.LabelTextSelectedColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1278,7 +1278,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 6,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -1295,13 +1295,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.LabelTextUnselectedColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1324,7 +1324,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1339,11 +1339,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1370,7 +1369,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": null,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -1391,8 +1390,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1415,7 +1414,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -1432,13 +1431,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1461,7 +1460,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -1478,13 +1477,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1507,7 +1506,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 3,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1522,11 +1521,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1553,7 +1551,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 4,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -1570,8 +1568,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1594,7 +1592,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 5,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -1615,8 +1613,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1639,7 +1637,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 8,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -1660,8 +1658,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1684,7 +1682,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 9,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -1701,13 +1699,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1730,7 +1728,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 10,
+    "orderInSet": 39,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -1747,13 +1745,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1776,7 +1774,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": null,
+    "orderInSet": 40,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1797,8 +1795,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1821,7 +1819,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 41,
     "stateOrder": 4
    },
    "value": "0.1",
@@ -1838,8 +1836,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.1",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1862,7 +1860,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 3,
+    "orderInSet": 42,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -1879,8 +1877,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1903,7 +1901,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 5,
+    "orderInSet": 43,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1918,14 +1916,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1948,7 +1946,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 6,
+    "orderInSet": 44,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1965,8 +1963,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1989,7 +1987,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 8,
+    "orderInSet": 45,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -2004,14 +2002,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2034,7 +2032,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 8,
+    "orderInSet": 46,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -2051,8 +2049,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2075,7 +2073,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": null,
+    "orderInSet": 47,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -2120,7 +2118,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 48,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2137,9 +2135,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -2166,7 +2164,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 49,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -2183,9 +2181,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -2212,7 +2210,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 3,
+    "orderInSet": 50,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -2253,7 +2251,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 5,
+    "orderInSet": 51,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -2274,8 +2272,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2298,7 +2296,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 6,
+    "orderInSet": 52,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2315,13 +2313,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedHoveredLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2344,7 +2342,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 7,
+    "orderInSet": 53,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -2361,13 +2359,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedHoveredLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2390,7 +2388,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 8,
+    "orderInSet": 54,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -2411,8 +2409,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2435,7 +2433,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 9,
+    "orderInSet": 55,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2452,13 +2450,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedHoveredIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2481,7 +2479,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 10,
+    "orderInSet": 56,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -2498,13 +2496,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedHoveredIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2527,7 +2525,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": null,
+    "orderInSet": 57,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -2572,7 +2570,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 58,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2589,9 +2587,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -2618,7 +2616,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 59,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -2635,9 +2633,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -2664,7 +2662,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 8,
+    "orderInSet": 60,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2705,7 +2703,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 10,
+    "orderInSet": 61,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level0",
@@ -2722,8 +2720,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2746,7 +2744,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 11,
+    "orderInSet": 62,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -2767,8 +2765,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2791,7 +2789,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 12,
+    "orderInSet": 63,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2808,13 +2806,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedFocusedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2837,7 +2835,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 13,
+    "orderInSet": 64,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -2854,13 +2852,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedFocusedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2883,7 +2881,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 14,
+    "orderInSet": 65,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -2904,8 +2902,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2928,7 +2926,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 15,
+    "orderInSet": 66,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2945,13 +2943,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedFocusedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2974,7 +2972,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 16,
+    "orderInSet": 67,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -2991,13 +2989,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedFocusedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3020,7 +3018,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 68,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3065,7 +3063,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 3,
+    "orderInSet": 69,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3082,9 +3080,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3111,7 +3109,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 4,
+    "orderInSet": 70,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3128,9 +3126,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3157,7 +3155,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 5,
+    "orderInSet": 71,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3168,11 +3166,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3199,7 +3196,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 6,
+    "orderInSet": 72,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level0",
@@ -3216,8 +3213,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3240,7 +3237,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 7,
+    "orderInSet": 73,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3261,8 +3258,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3285,7 +3282,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 8,
+    "orderInSet": 74,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3302,13 +3299,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3331,7 +3328,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 9,
+    "orderInSet": 75,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3348,13 +3345,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3377,7 +3374,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 10,
+    "orderInSet": 76,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3398,8 +3395,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnPrimary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3422,7 +3419,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 11,
+    "orderInSet": 77,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3439,13 +3436,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.UnselectedPressedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3468,7 +3465,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 12,
+    "orderInSet": 78,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3485,13 +3482,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "FilledButtonTokens.SelectedPressedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3514,7 +3511,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": null,
+    "orderInSet": 79,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -3535,8 +3532,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "SecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3559,7 +3556,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 1,
+    "orderInSet": 80,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -3576,9 +3573,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3605,7 +3602,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 2,
+    "orderInSet": 81,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary",
@@ -3622,9 +3619,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3651,7 +3648,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal",
-    "orderInSet": 3,
+    "orderInSet": 82,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -3666,11 +3663,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The elevation probe decodes the shadow geometry. Shadow paint needs its own probe."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3697,7 +3693,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal",
-    "orderInSet": 4,
+    "orderInSet": 83,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -3714,8 +3710,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3738,7 +3734,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 5,
+    "orderInSet": 84,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3759,8 +3755,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3783,7 +3779,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 6,
+    "orderInSet": 85,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3800,9 +3796,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3829,7 +3825,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 7,
+    "orderInSet": 86,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary",
@@ -3846,9 +3842,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3875,7 +3871,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 8,
+    "orderInSet": 87,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3896,8 +3892,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3920,7 +3916,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 9,
+    "orderInSet": 88,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3937,9 +3933,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -3966,7 +3962,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 10,
+    "orderInSet": 89,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary",
@@ -3983,9 +3979,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4012,7 +4008,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 1,
+    "orderInSet": 90,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -4033,8 +4029,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4057,7 +4053,7 @@
    "kind": "number",
    "position": {
     "set": "tonal",
-    "orderInSet": 3,
+    "orderInSet": 91,
     "stateOrder": 4
    },
    "value": "0.1",
@@ -4074,8 +4070,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.12",
-     "status": "differs",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4098,7 +4094,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal",
-    "orderInSet": 4,
+    "orderInSet": 92,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -4115,8 +4111,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4139,7 +4135,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 4,
+    "orderInSet": 93,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -4154,14 +4150,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "differs",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4184,7 +4180,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 6,
+    "orderInSet": 94,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -4199,14 +4195,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "differs",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4229,7 +4225,7 @@
    "kind": "number",
    "position": {
     "set": "tonal",
-    "orderInSet": 7,
+    "orderInSet": 95,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -4246,8 +4242,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4270,7 +4266,7 @@
    "kind": "number",
    "position": {
     "set": "tonal",
-    "orderInSet": 5,
+    "orderInSet": 96,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -4287,8 +4283,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4311,7 +4307,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": null,
+    "orderInSet": 97,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4356,7 +4352,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 1,
+    "orderInSet": 98,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4373,9 +4369,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4402,7 +4398,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 2,
+    "orderInSet": 99,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -4419,9 +4415,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4448,7 +4444,7 @@
    "kind": "number",
    "position": {
     "set": "tonal",
-    "orderInSet": 3,
+    "orderInSet": 100,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -4489,7 +4485,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 5,
+    "orderInSet": 101,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4510,8 +4506,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4534,7 +4530,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 6,
+    "orderInSet": 102,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4551,9 +4547,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4580,7 +4576,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 7,
+    "orderInSet": 103,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -4597,9 +4593,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4626,7 +4622,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 8,
+    "orderInSet": 104,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4647,8 +4643,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4671,7 +4667,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 9,
+    "orderInSet": 105,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4688,9 +4684,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4717,7 +4713,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 10,
+    "orderInSet": 106,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary",
@@ -4734,9 +4730,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4763,7 +4759,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": null,
+    "orderInSet": 107,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4808,7 +4804,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 1,
+    "orderInSet": 108,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4825,9 +4821,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4854,7 +4850,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 2,
+    "orderInSet": 109,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -4871,9 +4867,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -4900,7 +4896,7 @@
    "kind": "number",
    "position": {
     "set": "tonal",
-    "orderInSet": 3,
+    "orderInSet": 110,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -4941,7 +4937,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal",
-    "orderInSet": 4,
+    "orderInSet": 111,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level0",
@@ -4958,8 +4954,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4982,7 +4978,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 5,
+    "orderInSet": 112,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5003,8 +4999,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5027,7 +5023,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 6,
+    "orderInSet": 113,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5044,9 +5040,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5073,7 +5069,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 7,
+    "orderInSet": 114,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -5090,9 +5086,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5119,7 +5115,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 8,
+    "orderInSet": 115,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5140,8 +5136,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5164,7 +5160,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 9,
+    "orderInSet": 116,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5181,9 +5177,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5210,7 +5206,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 10,
+    "orderInSet": 117,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -5227,9 +5223,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5256,7 +5252,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": null,
+    "orderInSet": 118,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5301,7 +5297,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 1,
+    "orderInSet": 119,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5318,9 +5314,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5347,7 +5343,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 3,
+    "orderInSet": 120,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -5364,9 +5360,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5393,7 +5389,7 @@
    "kind": "number",
    "position": {
     "set": "tonal",
-    "orderInSet": 4,
+    "orderInSet": 121,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -5404,11 +5400,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5435,7 +5430,7 @@
    "kind": "elevation",
    "position": {
     "set": "tonal",
-    "orderInSet": 5,
+    "orderInSet": 122,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level0",
@@ -5452,8 +5447,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5476,7 +5471,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 6,
+    "orderInSet": 123,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5497,8 +5492,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5521,7 +5516,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 7,
+    "orderInSet": 124,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5538,9 +5533,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5567,7 +5562,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 8,
+    "orderInSet": 125,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -5584,9 +5579,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5613,7 +5608,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 9,
+    "orderInSet": 126,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5634,8 +5629,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSecondaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5658,7 +5653,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 10,
+    "orderInSet": 127,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -5675,9 +5670,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5704,7 +5699,7 @@
    "kind": "colour",
    "position": {
     "set": "tonal",
-    "orderInSet": 11,
+    "orderInSet": 128,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -5721,9 +5716,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -5750,7 +5745,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": null,
+    "orderInSet": 129,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline-variant",
@@ -5771,8 +5766,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5795,7 +5790,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 130,
     "stateOrder": 0
    },
    "value": "md.sys.color.inverse-surface",
@@ -5812,13 +5807,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5841,7 +5836,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 131,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -5862,8 +5857,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5886,7 +5881,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 132,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -5903,13 +5898,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5932,7 +5927,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 4,
+    "orderInSet": 133,
     "stateOrder": 0
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -5949,13 +5944,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -5978,7 +5973,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 134,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -5999,8 +5994,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6023,7 +6018,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 6,
+    "orderInSet": 135,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6040,13 +6035,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6069,7 +6064,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 7,
+    "orderInSet": 136,
     "stateOrder": 0
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -6086,13 +6081,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6115,7 +6110,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": null,
+    "orderInSet": 137,
     "stateOrder": 4
    },
    "value": "md.sys.color.outline-variant",
@@ -6136,8 +6131,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6160,7 +6155,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": null,
+    "orderInSet": 138,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6205,7 +6200,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 139,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6222,9 +6217,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -6251,7 +6246,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 140,
     "stateOrder": 1
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -6268,9 +6263,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -6297,7 +6292,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 4,
+    "orderInSet": 141,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -6338,7 +6333,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 142,
     "stateOrder": 1
    },
    "value": "md.sys.color.outline-variant",
@@ -6359,8 +6354,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6383,7 +6378,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 143,
     "stateOrder": 1
    },
    "value": "md.sys.color.outline-variant",
@@ -6400,13 +6395,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedHoveredOutlineColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6429,7 +6424,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 6,
+    "orderInSet": 144,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6450,8 +6445,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6474,7 +6469,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 7,
+    "orderInSet": 145,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6491,13 +6486,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedHoveredLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6520,7 +6515,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 8,
+    "orderInSet": 146,
     "stateOrder": 1
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -6537,13 +6532,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedHoveredLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6566,7 +6561,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 9,
+    "orderInSet": 147,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6587,8 +6582,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6611,7 +6606,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 10,
+    "orderInSet": 148,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6628,13 +6623,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedHoveredIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6657,7 +6652,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 11,
+    "orderInSet": 149,
     "stateOrder": 1
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -6674,13 +6669,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedHoveredIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6703,7 +6698,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": null,
+    "orderInSet": 150,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6748,7 +6743,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 151,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6765,9 +6760,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -6794,7 +6789,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 152,
     "stateOrder": 2
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -6811,9 +6806,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -6840,7 +6835,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 153,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -6881,7 +6876,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 6,
+    "orderInSet": 154,
     "stateOrder": 2
    },
    "value": "md.sys.color.outline-variant",
@@ -6902,8 +6897,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6926,7 +6921,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 7,
+    "orderInSet": 155,
     "stateOrder": 2
    },
    "value": "md.sys.color.outline-variant",
@@ -6943,13 +6938,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedFocusedOutlineColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -6972,7 +6967,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 8,
+    "orderInSet": 156,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6993,8 +6988,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7017,7 +7012,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 9,
+    "orderInSet": 157,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7034,13 +7029,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedFocusedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7063,7 +7058,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 10,
+    "orderInSet": 158,
     "stateOrder": 2
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -7080,13 +7075,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedFocusedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7109,7 +7104,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 11,
+    "orderInSet": 159,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7130,8 +7125,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7154,7 +7149,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 12,
+    "orderInSet": 160,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7171,13 +7166,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedFocusedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7200,7 +7195,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 13,
+    "orderInSet": 161,
     "stateOrder": 2
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -7217,13 +7212,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedFocusedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7246,7 +7241,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": null,
+    "orderInSet": 162,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7291,7 +7286,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 163,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7308,9 +7303,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -7337,7 +7332,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 164,
     "stateOrder": 3
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -7354,9 +7349,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -7383,7 +7378,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 165,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -7394,11 +7389,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7425,7 +7419,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 4,
+    "orderInSet": 166,
     "stateOrder": 3
    },
    "value": "md.sys.color.outline-variant",
@@ -7446,8 +7440,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7470,7 +7464,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 167,
     "stateOrder": 3
    },
    "value": "md.sys.color.outline-variant",
@@ -7487,13 +7481,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedPressedOutlineColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7516,7 +7510,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 6,
+    "orderInSet": 168,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7537,8 +7531,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7561,7 +7555,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 7,
+    "orderInSet": 169,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7578,13 +7572,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7607,7 +7601,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 8,
+    "orderInSet": 170,
     "stateOrder": 3
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -7624,13 +7618,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7653,7 +7647,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 9,
+    "orderInSet": 171,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7674,8 +7668,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7698,7 +7692,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 10,
+    "orderInSet": 172,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7715,13 +7709,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedPressedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7744,7 +7738,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 11,
+    "orderInSet": 173,
     "stateOrder": 3
    },
    "value": "md.sys.color.inverse-on-surface",
@@ -7761,13 +7755,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedPressedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7790,7 +7784,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 7,
+    "orderInSet": 174,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -7807,8 +7801,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7831,7 +7825,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 175,
     "stateOrder": 4
    },
    "value": "0.1",
@@ -7848,8 +7842,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.1",
-     "status": "differs",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7872,7 +7866,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 176,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -7889,8 +7883,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7913,7 +7907,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 6,
+    "orderInSet": 177,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -7928,14 +7922,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -7958,7 +7952,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 4,
+    "orderInSet": 178,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -7973,14 +7967,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8003,7 +7997,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 179,
     "stateOrder": 4
    },
    "value": "md.sys.color.outline-variant",
@@ -8020,13 +8014,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.UnselectedDisabledOutlineColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8049,7 +8043,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 180,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -8066,13 +8060,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "OutlinedButtonTokens.SelectedDisabledContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8095,7 +8089,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": null,
+    "orderInSet": 181,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -8116,8 +8110,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerLow",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8140,7 +8134,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 182,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -8157,13 +8151,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8186,7 +8180,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 183,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -8203,13 +8197,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8232,7 +8226,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 4,
+    "orderInSet": 184,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -8249,8 +8243,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level1",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8273,7 +8267,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 5,
+    "orderInSet": 185,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -8294,8 +8288,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8318,7 +8312,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 8,
+    "orderInSet": 186,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -8339,8 +8333,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8363,7 +8357,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 9,
+    "orderInSet": 187,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -8380,13 +8374,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8409,7 +8403,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 10,
+    "orderInSet": 188,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -8426,13 +8420,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8455,7 +8449,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": null,
+    "orderInSet": 189,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -8476,8 +8470,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8500,7 +8494,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 190,
     "stateOrder": 4
    },
    "value": "0.1",
@@ -8517,8 +8511,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.1",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8541,7 +8535,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 191,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -8558,8 +8552,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level0",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8582,7 +8576,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 192,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -8597,14 +8591,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8627,7 +8621,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 4,
+    "orderInSet": 193,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -8644,8 +8638,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8668,7 +8662,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 5,
+    "orderInSet": 194,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -8683,14 +8677,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurfaceVariant",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8713,7 +8707,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 6,
+    "orderInSet": 195,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -8730,8 +8724,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "0.38",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8754,7 +8748,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": null,
+    "orderInSet": 196,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -8799,7 +8793,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 197,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -8816,9 +8810,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -8845,7 +8839,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 198,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -8862,9 +8856,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -8891,7 +8885,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 199,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -8932,7 +8926,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 5,
+    "orderInSet": 200,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -8953,8 +8947,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -8977,7 +8971,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 6,
+    "orderInSet": 201,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -8994,13 +8988,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedHoveredLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9023,7 +9017,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 7,
+    "orderInSet": 202,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -9040,13 +9034,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedHoveredLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9069,7 +9063,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 8,
+    "orderInSet": 203,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -9090,8 +9084,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9114,7 +9108,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 9,
+    "orderInSet": 204,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -9131,13 +9125,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedHoveredIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9160,7 +9154,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 10,
+    "orderInSet": 205,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -9177,13 +9171,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedHoveredIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9206,7 +9200,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": null,
+    "orderInSet": 206,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -9251,7 +9245,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 207,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -9268,9 +9262,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -9297,7 +9291,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 208,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -9314,9 +9308,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -9343,7 +9337,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 209,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -9354,11 +9348,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The held ripple and hover layer paint simultaneously. The wave opacity alone does not establish a composite opacity."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9385,7 +9378,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 4,
+    "orderInSet": 210,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level1",
@@ -9402,8 +9395,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level1",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9426,7 +9419,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 5,
+    "orderInSet": 211,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -9447,8 +9440,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9471,7 +9464,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 6,
+    "orderInSet": 212,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -9488,13 +9481,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9517,7 +9510,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 7,
+    "orderInSet": 213,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -9534,13 +9527,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9563,7 +9556,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 8,
+    "orderInSet": 214,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -9584,8 +9577,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9608,7 +9601,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 9,
+    "orderInSet": 215,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -9625,13 +9618,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedPressedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9654,7 +9647,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 10,
+    "orderInSet": 216,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -9671,13 +9664,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedPressedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9700,7 +9693,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": null,
+    "orderInSet": 217,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -9745,7 +9738,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 218,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -9762,9 +9755,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -9791,7 +9784,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 219,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -9808,9 +9801,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
      "value": null,
@@ -9837,7 +9830,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 220,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -9878,7 +9871,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 4,
+    "orderInSet": 221,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level1",
@@ -9895,8 +9888,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Level1",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9919,7 +9912,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 5,
+    "orderInSet": 222,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -9940,8 +9933,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -9964,7 +9957,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 6,
+    "orderInSet": 223,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -9981,13 +9974,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedFocusedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10010,7 +10003,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 7,
+    "orderInSet": 224,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -10027,13 +10020,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedFocusedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10056,7 +10049,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 8,
+    "orderInSet": 225,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -10077,8 +10070,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10101,7 +10094,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 9,
+    "orderInSet": 226,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -10118,13 +10111,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. Split selection opens only the trailing menu and paints a layer over the unchanged fill."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.UnselectedFocusedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10147,7 +10140,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 10,
+    "orderInSet": 227,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -10164,13 +10157,13 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Shared Button toggle paint needs applicability review. The trailing menu fixture proves selected rest without a simultaneous pointer, focus or disabled state."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09)."
     },
     "compose": {
-     "value": "ElevatedButtonTokens.SelectedFocusedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10193,7 +10186,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 1,
+    "orderInSet": 228,
     "stateOrder": 0
    },
    "value": "136dp",
@@ -10234,7 +10227,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 2,
+    "orderInSet": 229,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -10275,7 +10268,7 @@
    "kind": "shape",
    "position": {
     "set": "xlarge",
-    "orderInSet": 3,
+    "orderInSet": 230,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -10319,7 +10312,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 5,
+    "orderInSet": 231,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space800",
@@ -10360,7 +10353,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 6,
+    "orderInSet": 232,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space800",
@@ -10401,7 +10394,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 7,
+    "orderInSet": 233,
     "stateOrder": 0
    },
    "value": "50dp",
@@ -10418,8 +10411,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "50.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10442,7 +10435,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 8,
+    "orderInSet": 234,
     "stateOrder": 0
    },
    "value": "43dp",
@@ -10483,7 +10476,7 @@
    "kind": "dimension",
    "position": {
     "set": "xlarge",
-    "orderInSet": 9,
+    "orderInSet": 235,
     "stateOrder": 0
    },
    "value": "43dp",
@@ -10524,7 +10517,7 @@
    "kind": "shape",
    "position": {
     "set": "large",
-    "orderInSet": 3,
+    "orderInSet": 236,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -10568,7 +10561,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 2,
+    "orderInSet": 237,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -10609,7 +10602,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 1,
+    "orderInSet": 238,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -10650,7 +10643,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 5,
+    "orderInSet": 239,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space600",
@@ -10691,7 +10684,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 6,
+    "orderInSet": 240,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space600",
@@ -10732,7 +10725,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 7,
+    "orderInSet": 241,
     "stateOrder": 0
    },
    "value": "38dp",
@@ -10749,8 +10742,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "38.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -10773,7 +10766,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 8,
+    "orderInSet": 242,
     "stateOrder": 0
    },
    "value": "29dp",
@@ -10814,7 +10807,7 @@
    "kind": "dimension",
    "position": {
     "set": "large",
-    "orderInSet": 9,
+    "orderInSet": 243,
     "stateOrder": 0
    },
    "value": "29dp",
@@ -10855,7 +10848,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 1,
+    "orderInSet": 244,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -10896,7 +10889,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 2,
+    "orderInSet": 245,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -10937,7 +10930,7 @@
    "kind": "shape",
    "position": {
     "set": "medium",
-    "orderInSet": 3,
+    "orderInSet": 246,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -10981,7 +10974,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 5,
+    "orderInSet": 247,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -11022,7 +11015,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 6,
+    "orderInSet": 248,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -11063,7 +11056,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 7,
+    "orderInSet": 249,
     "stateOrder": 0
    },
    "value": "26dp",
@@ -11080,8 +11073,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "26.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11104,7 +11097,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 8,
+    "orderInSet": 250,
     "stateOrder": 0
    },
    "value": "15dp",
@@ -11145,7 +11138,7 @@
    "kind": "dimension",
    "position": {
     "set": "medium",
-    "orderInSet": 9,
+    "orderInSet": 251,
     "stateOrder": 0
    },
    "value": "15dp",
@@ -11186,7 +11179,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 1,
+    "orderInSet": 252,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -11227,7 +11220,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 2,
+    "orderInSet": 253,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -11268,7 +11261,7 @@
    "kind": "shape",
    "position": {
     "set": "small",
-    "orderInSet": 3,
+    "orderInSet": 254,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -11312,7 +11305,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 5,
+    "orderInSet": 255,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -11353,7 +11346,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 6,
+    "orderInSet": 256,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -11394,7 +11387,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 7,
+    "orderInSet": 257,
     "stateOrder": 0
    },
    "value": "22dp",
@@ -11411,8 +11404,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "22.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -11435,7 +11428,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 8,
+    "orderInSet": 258,
     "stateOrder": 0
    },
    "value": "13dp",
@@ -11476,7 +11469,7 @@
    "kind": "dimension",
    "position": {
     "set": "small",
-    "orderInSet": 9,
+    "orderInSet": 259,
     "stateOrder": 0
    },
    "value": "13dp",
@@ -11517,7 +11510,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 1,
+    "orderInSet": 260,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -11558,7 +11551,7 @@
    "kind": "dimension",
    "position": {
     "set": "xsmall",
-    "orderInSet": 2,
+    "orderInSet": 261,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space25",
@@ -11599,7 +11592,7 @@
    "kind": "shape",
    "position": {
     "set": "xsmall",
-    "orderInSet": 3,
+    "orderInSet": 262,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -11718,10 +11711,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 170,
-  "mappedRows": 156,
+  "rowsWithMaterialValue": 171,
+  "mappedRows": 157,
   "unmappedRows": 14,
-  "materialTokens": 156,
+  "materialTokens": 163,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -11739,31 +11732,31 @@
    "file": "SplitButtonXSmallTokens.kt",
    "symbol": "TrailingIconSize",
    "generated": "md.comp.split-button.xsmall.trailing-icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SplitButtonSmallTokens.kt",
    "symbol": "TrailingIconSize",
    "generated": "md.comp.split-button.small.trailing-icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SplitButtonMediumTokens.kt",
    "symbol": "TrailingIconSize",
    "generated": "md.comp.split-button.medium.trailing-icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SplitButtonLargeTokens.kt",
    "symbol": "TrailingIconSize",
    "generated": "md.comp.split-button.large.trailing-icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SplitButtonXLargeTokens.kt",
    "symbol": "TrailingIconSize",
    "generated": "md.comp.split-button.xlarge.trailing-icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "navigation-bar",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/navigation-bar/specs",
  "activeTokens": 85,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
@@ -73,7 +73,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -118,7 +118,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -159,7 +159,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 3,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -204,7 +204,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 4,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -249,7 +249,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 5,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -290,7 +290,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 6,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -335,7 +335,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level2",
@@ -346,9 +346,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": "Level2",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -376,7 +376,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -391,11 +391,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The navigation bar at rest has no elevation shadow paint."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -422,7 +421,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -467,7 +466,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -482,9 +481,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SecondaryContainer",
+     "value": "transparent",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -512,7 +511,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary",
@@ -527,9 +526,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
+     "value": "Secondary",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -557,7 +556,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -602,7 +601,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -647,7 +646,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -692,7 +691,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 15,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -737,7 +736,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 16,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -782,7 +781,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 17,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -823,7 +822,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space0",
@@ -834,9 +833,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
+     "value": "normal",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -864,7 +863,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -908,7 +907,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -919,9 +918,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "normal",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -949,7 +948,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -990,7 +989,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -1031,7 +1030,7 @@
    "kind": "typography",
    "position": {
     "set": "vertical",
-    "orderInSet": 2,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium",
@@ -1072,7 +1071,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 3,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -1113,7 +1112,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 4,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1154,7 +1153,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 5,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space75",
@@ -1165,9 +1164,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "6px",
+     "value": "normal",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1195,7 +1194,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 6,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -1206,9 +1205,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "normal",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1236,7 +1235,7 @@
    "kind": "typography",
    "position": {
     "set": "horizontal",
-    "orderInSet": 2,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium",
@@ -1277,7 +1276,7 @@
    "kind": "dimension",
    "position": {
     "set": "horizontal",
-    "orderInSet": 3,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -1318,7 +1317,7 @@
    "kind": "dimension",
    "position": {
     "set": "horizontal",
-    "orderInSet": 4,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -1329,9 +1328,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1359,7 +1358,7 @@
    "kind": "dimension",
    "position": {
     "set": "horizontal",
-    "orderInSet": 5,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -1370,9 +1369,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "0px",
      "resolved": null,
-     "status": "differs",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1400,7 +1399,7 @@
    "kind": "dimension",
    "position": {
     "set": "horizontal",
-    "orderInSet": 6,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -1411,9 +1410,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "normal",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1441,7 +1440,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 33,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.inner-offset",
@@ -1455,8 +1454,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1464,8 +1463,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.inner-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1483,7 +1482,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 34,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -1497,8 +1496,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1506,8 +1505,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1525,7 +1524,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 35,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -1543,8 +1542,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1552,8 +1551,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1571,7 +1570,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -1589,8 +1588,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1617,7 +1616,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.weight.prominent",
@@ -1631,8 +1630,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1659,7 +1658,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 14,
+    "orderInSet": 38,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -1677,8 +1676,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1686,8 +1685,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1705,7 +1704,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 15,
+    "orderInSet": 39,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -1723,8 +1722,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1732,8 +1731,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1751,7 +1750,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 10,
+    "orderInSet": 40,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1769,8 +1768,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1778,8 +1777,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1797,7 +1796,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 41,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1815,8 +1814,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1824,8 +1823,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1843,7 +1842,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1861,8 +1860,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1870,8 +1869,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1889,7 +1888,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.tracking",
@@ -1903,8 +1902,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1931,7 +1930,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": null,
@@ -1945,8 +1944,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -1973,7 +1972,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.font",
@@ -1987,8 +1986,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": "LabelMedium",
@@ -2015,7 +2014,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.weight",
@@ -2029,8 +2028,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2057,7 +2056,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.size",
@@ -2071,8 +2070,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2099,7 +2098,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.line-height",
@@ -2113,8 +2112,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2141,7 +2140,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2159,8 +2158,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2168,8 +2167,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2187,7 +2186,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 11,
+    "orderInSet": 50,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -2205,8 +2204,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2214,8 +2213,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2233,7 +2232,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 13,
+    "orderInSet": 51,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -2251,8 +2250,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2260,8 +2259,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2279,7 +2278,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.color.error",
@@ -2297,8 +2296,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2325,7 +2324,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": null,
@@ -2339,8 +2338,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2367,7 +2366,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -2381,8 +2380,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2409,7 +2408,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 55,
     "stateOrder": 0
    },
    "value": null,
@@ -2423,8 +2422,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2451,7 +2450,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 56,
     "stateOrder": 0
    },
    "value": "6dp",
@@ -2465,8 +2464,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2493,7 +2492,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 57,
     "stateOrder": 0
    },
    "value": "md.sys.color.error",
@@ -2511,8 +2510,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2539,7 +2538,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 58,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -2557,8 +2556,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2585,7 +2584,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 59,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2603,8 +2602,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2612,8 +2611,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2631,7 +2630,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 60,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2649,8 +2648,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2658,8 +2657,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2677,7 +2676,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 61,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -2691,8 +2690,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2700,8 +2699,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2719,7 +2718,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 62,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2737,8 +2736,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2746,8 +2745,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2765,7 +2764,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 63,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2783,8 +2782,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2792,8 +2791,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2811,7 +2810,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 64,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -2829,8 +2828,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2838,8 +2837,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2857,7 +2856,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 65,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2875,8 +2874,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2884,8 +2883,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2903,7 +2902,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 66,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2917,8 +2916,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2926,8 +2925,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2945,7 +2944,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 67,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -2963,8 +2962,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -2972,8 +2971,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2991,7 +2990,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 68,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -3009,8 +3008,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3018,8 +3017,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3037,7 +3036,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 69,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -3055,8 +3054,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3064,8 +3063,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3083,7 +3082,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 70,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3101,8 +3100,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3110,8 +3109,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3129,7 +3128,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 71,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -3143,8 +3142,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3152,8 +3151,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3171,7 +3170,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 72,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -3189,8 +3188,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3198,8 +3197,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3217,7 +3216,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 73,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -3235,8 +3234,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3244,8 +3243,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3263,7 +3262,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 74,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -3280,8 +3279,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3289,8 +3288,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3308,7 +3307,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 75,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -3322,8 +3321,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3331,8 +3330,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 64.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3350,7 +3349,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 76,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -3364,8 +3363,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3373,8 +3372,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 32.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3392,7 +3391,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 77,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -3410,8 +3409,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3419,8 +3418,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3438,7 +3437,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 78,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3456,8 +3455,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3465,8 +3464,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3484,7 +3483,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 79,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3502,8 +3501,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3511,8 +3510,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3530,7 +3529,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 80,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -3544,8 +3543,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3553,8 +3552,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3572,7 +3571,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 81,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level2",
@@ -3586,17 +3585,17 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": "Level2",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level2",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3614,7 +3613,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 82,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -3628,8 +3627,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": "64.0dp",
@@ -3637,8 +3636,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 80.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3656,7 +3655,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 83,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
@@ -3673,8 +3672,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": null,
@@ -3682,8 +3681,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.none",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3701,7 +3700,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 84,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -3719,8 +3718,8 @@
      "value": null,
      "resolved": null,
      "status": "not-applicable",
-     "method": "measured",
-     "reason": "not applicable (superseded by md.comp.nav-bar)"
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
      "value": "SurfaceContainer",
@@ -3728,8 +3727,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3750,10 +3749,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 68,
-  "mappedRows": 66,
+  "rowsWithMaterialValue": 70,
+  "mappedRows": 68,
   "unmappedRows": 2,
-  "materialTokens": 32,
+  "materialTokens": 33,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3771,73 +3770,73 @@
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemActiveIconColor",
    "generated": "md.comp.navigation-bar.item.active.icon.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemActiveIndicatorColor",
    "generated": "md.comp.navigation-bar.item.active-indicator.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemActiveIndicatorIconLabelSpace",
    "generated": "md.comp.navigation-bar.item.active-indicator.icon-label-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemActiveIndicatorShape",
    "generated": "md.comp.navigation-bar.item.active-indicator.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemActiveLabelTextColor",
    "generated": "md.comp.navigation-bar.item.active.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemBetweenSpace",
    "generated": "md.comp.navigation-bar.item.between-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemInactiveIconColor",
    "generated": "md.comp.navigation-bar.item.inactive.icon.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "ItemInactiveLabelTextColor",
    "generated": "md.comp.navigation-bar.item.inactive.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "NavShape",
    "generated": "md.comp.navigation-bar.nav.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarTokens.kt",
    "symbol": "TallContainerHeight",
    "generated": "md.comp.navigation-bar.tall.container.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarHorizontalItemTokens.kt",
    "symbol": "IconSize",
    "generated": "md.comp.nav-bar.item.horizontal.icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "NavigationBarVerticalItemTokens.kt",
    "symbol": "IconSize",
    "generated": "md.comp.nav-bar.item.vertical.icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "cards",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/cards/specs",
  "activeTokens": 81,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -51,8 +51,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -92,8 +92,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -111,7 +111,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -137,8 +137,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -178,8 +178,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -197,7 +197,7 @@
    "kind": "dimension",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 4,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -219,8 +219,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -238,7 +238,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 5,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -264,8 +264,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -283,7 +283,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 6,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -305,8 +305,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -324,7 +324,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 7,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -346,8 +346,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -365,7 +365,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 8,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -391,8 +391,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -410,7 +410,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -427,9 +427,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"elevated\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -456,7 +457,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -473,9 +474,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"outlined\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -502,7 +504,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 11,
     "stateOrder": 4
    },
    "value": "0.12",
@@ -524,8 +526,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.12,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -543,7 +545,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 12,
     "stateOrder": 4
    },
    "value": "md.sys.color.outline",
@@ -569,8 +571,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -588,7 +590,7 @@
    "kind": "elevation",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 13,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -610,8 +612,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -629,7 +631,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 3,
+    "orderInSet": 14,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -655,8 +657,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -674,7 +676,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 15,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -696,8 +698,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -715,7 +717,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 16,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -737,8 +739,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -756,7 +758,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 3,
+    "orderInSet": 17,
     "stateOrder": 4
    },
    "value": "md.sys.color.surface",
@@ -782,8 +784,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -801,7 +803,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 18,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -823,8 +825,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -842,7 +844,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 19,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level1",
@@ -864,8 +866,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -883,7 +885,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 5,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -900,9 +902,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"surface-tint-layer\" in {\"state\":\"rest\",\"variant\":\"filled\"}"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -929,616 +932,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The filled card at rest has no elevation shadow paint."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "shadow",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.filled-card.container.shape",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "filled",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "filled",
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "12px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerMedium",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "CornerMedium",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.shape.corner.medium",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.pressed.container.elevation",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 1,
-    "stateOrder": 3
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "OutlinedCardTokens.PressedContainerElevation",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.focus.container.elevation",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 1,
-    "stateOrder": 2
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "Level0",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.hover.container.elevation",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 1,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level1",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "OutlinedCardTokens.HoverContainerElevation",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.icon.size",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "24dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"icon\" in {\"state\":\"rest\",\"variant\":\"outlined\"}"
-    },
-    "compose": {
-     "value": "OutlinedCardTokens.IconSize",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": 24.0,
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.icon.color",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"icon\" in {\"state\":\"rest\",\"variant\":\"outlined\"}"
-    },
-    "compose": {
-     "value": "OutlinedCardTokens.IconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "primary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.filled-card.icon.size",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "filled",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "filled",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "24dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"icon\" in {\"state\":\"rest\",\"variant\":\"filled\"}"
-    },
-    "compose": {
-     "value": "FilledCardTokens.IconSize",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": 24.0,
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.filled-card.icon.color",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "filled",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "filled",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"icon\" in {\"state\":\"rest\",\"variant\":\"filled\"}"
-    },
-    "compose": {
-     "value": "FilledCardTokens.IconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "primary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.elevated-card.icon.size",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "elevated",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "elevated",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "24dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"icon\" in {\"state\":\"rest\",\"variant\":\"elevated\"}"
-    },
-    "compose": {
-     "value": "ElevatedCardTokens.IconSize",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": 24.0,
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.elevated-card.icon.color",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "elevated",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "elevated",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"icon\" in {\"state\":\"rest\",\"variant\":\"elevated\"}"
-    },
-    "compose": {
-     "value": "ElevatedCardTokens.IconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "primary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.outline.color",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.outline-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline-variant",
-    "light": "#CAC4D0",
-    "dark": "#49454F"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OutlineVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "OutlineVariant",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "outlineVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.outline.width",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "1dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "1px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "1.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": 1.0,
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.outlined-card.container.shadow-color",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "outlined",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "outlined",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/cards/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The outlined card at rest has no elevation shadow paint."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "shadow",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.elevated-card.container.shadow-color",
-   "component": "cards",
-   "set": {
-    "group": "colour",
-    "name": "elevated",
-    "component": "cards"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "elevated",
-    "orderInSet": 5,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1564,8 +958,621 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "shadow",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.container.shape",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "filled",
+    "orderInSet": 22,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerMedium",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.pressed.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 23,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlinedCardTokens.PressedContainerElevation",
      "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.focus.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 24,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Level0",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.hover.container.elevation",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 25,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlinedCardTokens.HoverContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.icon.size",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 26,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187\u2013197 and 257\u2013267).",
+     "issue": "floor/material#1378"
+    },
+    "compose": {
+     "value": "OutlinedCardTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.icon.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 27,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1155"
+    },
+    "compose": {
+     "value": "OutlinedCardTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.icon.size",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "filled",
+    "orderInSet": 28,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187\u2013197 and 257\u2013267).",
+     "issue": "floor/material#1378"
+    },
+    "compose": {
+     "value": "FilledCardTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.filled-card.icon.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "filled",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "filled",
+    "orderInSet": 29,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1155"
+    },
+    "compose": {
+     "value": "FilledCardTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.icon.size",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 30,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187\u2013197 and 257\u2013267).",
+     "issue": "floor/material#1378"
+    },
+    "compose": {
+     "value": "ElevatedCardTokens.IconSize",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.icon.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 31,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1155"
+    },
+    "compose": {
+     "value": "ElevatedCardTokens.IconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.outline.color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 32,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline-variant",
+    "light": "#CAC4D0",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OutlineVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OutlineVariant",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.outline.width",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 33,
+    "stateOrder": 0
+   },
+   "value": "1dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "1px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "1.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.outlined-card.container.shadow-color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "outlined",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "outlined",
+    "orderInSet": 34,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.elevated-card.container.shadow-color",
+   "component": "cards",
+   "set": {
+    "group": "colour",
+    "name": "elevated",
+    "component": "cards"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "elevated",
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/cards/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1583,7 +1590,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 36,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1594,11 +1601,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Keyboard focus draws a ring without a separate painted state layer."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1606,8 +1612,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1625,7 +1631,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 37,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1640,11 +1646,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Keyboard focus draws a ring without a separate painted state layer."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1652,8 +1657,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1671,7 +1676,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 38,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level1",
@@ -1693,8 +1698,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1712,7 +1717,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 39,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1734,8 +1739,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1753,7 +1758,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 40,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1779,8 +1784,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1798,7 +1803,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 41,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level2",
@@ -1820,8 +1825,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level2",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1839,7 +1844,7 @@
    "kind": "shape",
    "position": {
     "set": "elevated",
-    "orderInSet": 4,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
@@ -1864,8 +1869,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.medium",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1883,7 +1888,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level1",
@@ -1905,8 +1910,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1924,7 +1929,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-low",
@@ -1950,8 +1955,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerLow",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1969,7 +1974,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 45,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1980,11 +1985,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Keyboard focus draws a ring without a separate painted state layer."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1992,8 +1996,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2011,7 +2015,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 46,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -2026,11 +2030,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Keyboard focus draws a ring without a separate painted state layer."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2038,8 +2041,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2057,7 +2060,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 47,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -2083,8 +2086,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2102,7 +2105,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 48,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -2124,8 +2127,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2143,7 +2146,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 49,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -2169,8 +2172,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2188,7 +2191,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 50,
     "stateOrder": 1
    },
    "value": "md.sys.color.outline-variant",
@@ -2214,8 +2217,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outlineVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2233,7 +2236,7 @@
    "kind": "shape",
    "position": {
     "set": "outlined",
-    "orderInSet": 4,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
@@ -2258,8 +2261,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.medium",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2277,7 +2280,7 @@
    "kind": "elevation",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -2299,8 +2302,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2318,7 +2321,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface",
@@ -2344,8 +2347,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2363,7 +2366,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 54,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2374,11 +2377,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Keyboard focus draws a ring without a separate painted state layer."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2386,8 +2388,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2405,7 +2407,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 55,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -2420,11 +2422,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Keyboard focus draws a ring without a separate painted state layer."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2432,8 +2433,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2451,7 +2452,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 56,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level0",
@@ -2473,8 +2474,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2492,7 +2493,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 57,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -2514,8 +2515,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2533,7 +2534,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 58,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -2559,8 +2560,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2578,7 +2579,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 59,
     "stateOrder": 1
    },
    "value": "md.sys.elevation.level1",
@@ -2600,8 +2601,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2619,7 +2620,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 60,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -2641,8 +2642,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2660,7 +2661,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 61,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-highest",
@@ -2686,8 +2687,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2705,7 +2706,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 62,
     "stateOrder": 0
    },
    "value": "md.sys.state.dragged.state-layer-opacity",
@@ -2727,8 +2728,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.dragged.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2746,7 +2747,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 63,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -2772,8 +2773,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2791,7 +2792,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 64,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -2813,8 +2814,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2832,7 +2833,7 @@
    "kind": "number",
    "position": {
     "set": "filled",
-    "orderInSet": 2,
+    "orderInSet": 65,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -2854,8 +2855,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2873,7 +2874,7 @@
    "kind": "colour",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 66,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2899,8 +2900,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2918,7 +2919,7 @@
    "kind": "elevation",
    "position": {
     "set": "filled",
-    "orderInSet": 1,
+    "orderInSet": 67,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level0",
@@ -2940,8 +2941,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2959,7 +2960,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 68,
     "stateOrder": 0
    },
    "value": "md.sys.state.dragged.state-layer-opacity",
@@ -2981,8 +2982,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.dragged.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3000,7 +3001,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 69,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -3026,8 +3027,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3045,7 +3046,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 70,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level4",
@@ -3067,8 +3068,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level4",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3086,7 +3087,7 @@
    "kind": "number",
    "position": {
     "set": "elevated",
-    "orderInSet": 2,
+    "orderInSet": 71,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3108,8 +3109,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3127,7 +3128,7 @@
    "kind": "colour",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 72,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -3153,8 +3154,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3172,7 +3173,7 @@
    "kind": "elevation",
    "position": {
     "set": "elevated",
-    "orderInSet": 1,
+    "orderInSet": 73,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level1",
@@ -3194,8 +3195,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level1",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3213,7 +3214,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 74,
     "stateOrder": 0
    },
    "value": "md.sys.state.dragged.state-layer-opacity",
@@ -3235,8 +3236,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.dragged.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3254,7 +3255,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 75,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -3280,8 +3281,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3299,7 +3300,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 76,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline-variant",
@@ -3325,8 +3326,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outlineVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3344,7 +3345,7 @@
    "kind": "elevation",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 77,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -3366,8 +3367,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3385,7 +3386,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 78,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3407,8 +3408,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3426,7 +3427,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 79,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -3452,8 +3453,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3471,7 +3472,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 80,
     "stateOrder": 3
    },
    "value": "md.sys.color.outline-variant",
@@ -3497,8 +3498,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outlineVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3525,10 +3526,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 81,
-  "mappedRows": 78,
+  "rowsWithMaterialValue": 89,
+  "mappedRows": 86,
   "unmappedRows": 3,
-  "materialTokens": 64,
+  "materialTokens": 72,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {

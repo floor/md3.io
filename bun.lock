@@ -9,7 +9,7 @@
         "eta": "4.5.1",
         "highlight.js": "11.11.1",
         "marked": "17.0.2",
-        "material": "3.17.4",
+        "material": "3.18.0",
         "minisearch": "^7.2.0",
         "vlist": "3.3.4",
       },
@@ -431,7 +431,7 @@
 
     "marky": ["marky@1.3.0", "", {}, "sha512-ocnPZQLNpvbedwTy9kNrQEsknEfgvcLMvOtz3sFeWApDq1MXH1TqkCIx58xlpESsfwQOnuBO9beyQuNGzVvuhQ=="],
 
-    "material": ["material@3.17.4", "", { "peerDependencies": { "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-9fQQy1ilVwEV5PWOSt0P6GFr8vwCLxkY0aBCnoIG+3MQmcdrajArzWrHKCSLkerQq+2ecq4Q1WUMKFoeZ5vzvQ=="],
+    "material": ["material@3.18.0", "", { "peerDependencies": { "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-Dym86n57DQHOKhkqJ6AINI4tDE6HeQ4YZKVMRDHlzQXiZU+kqbqT/7OEHJbNHUFQ4P5N1X5guPbpZJj1v/tv/Q=="],
 
     "material-addons": ["material-addons@3.2.0", "", { "peerDependencies": { "material": "^3.15.1", "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-5zcWiFNny8JPSqovwmCcw2HKJ+ms/Sj3IA1++DN7Pa+TaOwgpEu9lvd/KA7VO75JyvxxoG3yY5MSQUP0WnBbuw=="],
 

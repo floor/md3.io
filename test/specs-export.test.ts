@@ -1,48 +1,58 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { validateTokenExport } from '../src/server/specs-live';
 import { componentTokens, tokenCoverage } from '../src/server/specs-tokens';
 import { componentTokenCoverage, specsIndex, specsCoverage } from '../src/server/specs';
 
 const dir = new URL('../data/specs/m3-tokens/', import.meta.url);
 const read = (file: string) => JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
 
-describe('the corrected b5f454dca token export', () => {
+describe('the material v3.18.0 token export', () => {
   test('vendors the complete supplied snapshot unchanged', () => {
     const files = readdirSync(dir).filter(name => name.endsWith('.json')).sort();
-    expect(files).toHaveLength(40);
+    expect(files).toHaveLength(39);
     const family = files.filter(name => name.endsWith('-family.json'));
-    expect(family).toHaveLength(39);
+    expect(family).toHaveLength(37);
     const hash = createHash('sha256');
     for (const file of family) hash.update(readFileSync(new URL(file, dir)));
-    expect(hash.digest('hex')).toBe('cfc3af6da384fab23560fa9668fb0c34385d7d75b88f5e69ff226307e2a59a70');
-    expect(read('select-family.json').tokens).toHaveLength(0);
-    expect(read('bottom-app-bar-family.json').tokens).toHaveLength(0);
+    expect(hash.digest('hex')).toBe('77a0303f6448bdcbb32a356caf6022be909e944e990a51abb172c2af8e7f59b7');
+    expect(files).not.toContain('select-family.json');
+    expect(files).not.toContain('bottom-app-bar-family.json');
+    expect(files).not.toContain('buttons-family-all.json');
+    const { head, tokens } = validateTokenExport(fileURLToPath(dir));
+    expect(head.material).toEqual({ branch: 'v3.18.0', commit: 'e0535489f967150b9fe2e21d1620c32aff5a4938' });
+    expect(head.files.map(file => file.name).sort()).toEqual(files.filter(name => name !== 'head.json'));
+    expect(tokens).toBe(4883);
+    expect(read('totals.json').totals).toEqual({
+      match: 3657, candidate: 291, differs: 12, notYetMeasured: 0, notMeasurable: 87,
+      notImplemented: 409, acceptedDeviation: 32, measured: 3960, denominator: 4488,
+      excludedNotApplicable: 142, excludedNoValue: 51,
+    });
   });
-  test('keeps the active Buttons export and every Buttons token from the combined family', () => {
-    const active = read('buttons-family.json'), all = read('buttons-family-all.json');
-    expect(active.activeTokens).toBe(358);
-    expect(active.materialRef).toBe('b5f454dca');
-    expect(all.tokens).toHaveLength(1269);
+  test('reads every Buttons token and its implementation from the single family export', () => {
+    const active = read('buttons-family.json');
+    expect(active.activeTokens).toBe(362);
+    expect(active.materialRef).toBe('v3.18.0');
     const buttons = componentTokens('button')!;
-    const expected = new Set([...all.tokens, ...active.tokens].filter(t => t.component === 'buttons' || t.components?.includes('buttons')).map(t => t.key));
-    expect(new Set(buttons.tokens.map(t => t.key))).toEqual(expected);
-    expect(buttons.tokens).toHaveLength(358);
+    expect(new Set(buttons.tokens.map(t => t.key))).toEqual(new Set(active.tokens.map((token: { key: string }) => token.key)));
+    expect(buttons.tokens).toHaveLength(362);
     for (const token of active.tokens) expect(buttons.tokens.find(t => t.key === token.key)?.implementations).toEqual(token.implementations);
   });
-  test('headlines count each component/key once, excluding not-applicable values from coverage', () => {
+  test('keeps component/key coverage and counts unique keys in the headline', () => {
     const figures = componentTokenCoverage();
     const tokens = figures.flatMap(figure => figure.own.tokens);
     expect(figures).toHaveLength(37);
-    expect(new Set(figures.flatMap(figure => figure.own.tokens.map(t => `${figure.id}:${t.key}`))).size).toBe(4722);
-    // An explicit material no-value (39 here) sits outside the denominator, like not-applicable (2026-12-10).
-    expect(tokenCoverage(tokens, 'material')).toMatchObject({ rawTotal: 4722, total: 4560, valued: 2545, match: 2394, candidate: 110, differs: 41, notYetMeasured: 1977, notMeasurable: 38, notApplicable: 123, noValue: 39 });
-    expect(figures.reduce((n,f) => n + f.material.total,0)).toBe(4560);
+    expect(new Set(figures.flatMap(figure => figure.own.tokens.map(t => `${figure.id}:${t.key}`))).size).toBe(4883);
+    expect(tokenCoverage(tokens, 'material')).toMatchObject({
+      rawTotal: 4883, total: 4590, valued: 4062, match: 3758, candidate: 292, differs: 12,
+      notYetMeasured: 0, notMeasurable: 87, notApplicable: 242, noValue: 51, acceptedDeviation: 32, notImplemented: 409,
+    });
+    expect(figures.reduce((n, f) => n + f.material.total, 0)).toBe(4590);
     const html = specsIndex([]).html;
-    // The headline counts each M3 key once, as the live totals do (2026-12-10): the 202 rows of a key listed under two
-    // components count once, while each component keeps its own rows above.
-    expect(html).toContain('2,450 <span>of 4,358</span>');
-    for (const text of ['2,308 match', '41 differ', '101 unconfirmed', '1,870 unmeasured', '38 not measurable', '123 not applicable', '39 no value']) expect(html).toContain(text);
+    expect(html).toContain('3,960 <span>of 4,488</span>');
+    for (const text of ['3,657 match', '12 differ', '291 unconfirmed', '87 not measurable', '142 not applicable', '51 no value', '32 accepted', '409 not implemented']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
     expect(coverage).toContain('<span>Scroll fields</span>');
@@ -62,8 +72,8 @@ test('Overview legends use each actual strip mark once and explain different app
   expect(legend).not.toContain('not measured or declared yet');
   expect(legend).toContain('Not declared');
   // Compose counts the same unique M3 tokens as material (the owner, 2026-12-10); a declared value not compared is its own count.
-  expect(html).toContain('1,437 <span>of 4,358</span>');
+  expect(html).toContain('1,225 <span>of 4,488</span>');
   expect(html).not.toContain('excluded by material');
-  expect(html).toContain('375 not compared');
-  expect(html).toContain('41 differ');
+  expect(html).toContain('355 not compared');
+  expect(html).toContain('12 differ');
 });

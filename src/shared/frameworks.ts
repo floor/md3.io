@@ -23,7 +23,7 @@ export const FRAMEWORKS: { id: Framework; label: string; language: 'xml' | 'type
   { id: 'solid', label: 'Solid', language: 'typescript' },
 ];
 
-type AttributeType = 'string' | 'boolean' | 'number';
+export type AttributeType = 'string' | 'boolean' | 'number' | 'tokens';
 
 /** Children declared as elements of their own (tabs' `<m-tab>`), read from a config array. */
 export interface ChildrenMeta {
@@ -286,6 +286,7 @@ const valueOf = (type: AttributeType, raw: unknown): string | number | true | un
   if (raw === undefined || raw === null || raw === '' || raw === false) return undefined;
   if (type === 'boolean') return raw ? true : undefined;
   if (type === 'number') return typeof raw === 'number' ? raw : Number(raw);
+  if (type === 'tokens' && Array.isArray(raw)) return raw.length ? raw.join(' ') : undefined;
   // `true` on a string attribute is the attribute present and empty: a badge's dot.
   // A count is not `true`, so it still stringifies. A boolean attribute is handled above.
   return raw === true ? '' : String(raw);

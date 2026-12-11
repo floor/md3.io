@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "switch",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/switch/specs",
  "activeTokens": 78,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 0,
     "stateOrder": 3
    },
    "value": "md.sys.color.outline",
@@ -55,8 +55,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -74,7 +74,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -96,8 +96,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.outer-offset",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -115,7 +115,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -141,8 +141,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -160,7 +160,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 3,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -182,8 +182,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus-indicator.thickness",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -201,7 +201,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-highest",
@@ -227,8 +227,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -246,7 +246,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.ref.palette.primary60",
@@ -268,8 +268,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -287,11 +287,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -301,11 +301,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.TrackShape",
@@ -313,8 +312,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -332,7 +331,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "2dp",
@@ -343,11 +342,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.TrackOutlineWidth",
@@ -355,8 +353,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 2.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -374,7 +372,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -400,8 +398,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -419,7 +417,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 15,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "20dp",
@@ -430,11 +428,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px / 24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -461,7 +458,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 14,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "20dp",
@@ -472,11 +469,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px / 24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -503,7 +499,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 11,
     "stateOrder": 4
    },
    "value": "md.sys.elevation.level0",
@@ -514,11 +510,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -545,7 +540,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 12,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -556,11 +551,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -598,11 +592,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -629,7 +622,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -646,9 +639,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The handle at rest has no elevation shadow paint."
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "The switch handle does not paint a shadow.",
+     "issue": "floor/material#1393"
     },
     "compose": {
      "value": null,
@@ -675,7 +669,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 15,
     "stateOrder": 3
    },
    "value": "md.sys.color.surface-container-highest",
@@ -690,11 +684,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The unselected case has no visible glyph."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.UnselectedPressedIconColor",
@@ -702,8 +695,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -721,7 +714,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 16,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -747,8 +740,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -766,7 +759,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 17,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -788,8 +781,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -807,7 +800,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 18,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -833,8 +826,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -852,7 +845,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 19,
     "stateOrder": 3
    },
    "value": "md.sys.color.surface-container-highest",
@@ -878,8 +871,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -897,7 +890,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 20,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -919,8 +912,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -938,7 +931,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -964,8 +957,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -983,7 +976,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 22,
     "stateOrder": 2
    },
    "value": "md.sys.color.surface-container-highest",
@@ -998,11 +991,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The unselected case has no visible glyph."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.UnselectedFocusIconColor",
@@ -1010,8 +1002,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1029,7 +1021,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 23,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -1055,8 +1047,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1074,7 +1066,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 24,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1096,8 +1088,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1115,7 +1107,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 25,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1141,8 +1133,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1160,7 +1152,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 26,
     "stateOrder": 2
    },
    "value": "md.sys.color.outline",
@@ -1186,8 +1178,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1205,7 +1197,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 27,
     "stateOrder": 2
    },
    "value": "md.sys.color.surface-container-highest",
@@ -1231,8 +1223,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1250,7 +1242,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 28,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1272,8 +1264,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1291,7 +1283,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 29,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -1317,8 +1309,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1336,7 +1328,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 30,
     "stateOrder": 1
    },
    "value": "md.sys.color.surface-container-highest",
@@ -1351,11 +1343,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The unselected case has no visible glyph."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.UnselectedHoverIconColor",
@@ -1363,8 +1354,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1382,7 +1373,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 31,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -1408,8 +1399,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1427,7 +1418,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 32,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1449,8 +1440,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1468,7 +1459,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 33,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1494,8 +1485,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1513,7 +1504,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 34,
     "stateOrder": 1
    },
    "value": "md.sys.color.outline",
@@ -1539,8 +1530,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1558,7 +1549,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 35,
     "stateOrder": 1
    },
    "value": "md.sys.color.surface-container-highest",
@@ -1584,8 +1575,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1603,7 +1594,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 36,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1625,8 +1616,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1644,7 +1635,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 37,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -1670,8 +1661,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1689,7 +1680,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 38,
     "stateOrder": 4
    },
    "value": "1",
@@ -1711,8 +1702,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 1.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1730,7 +1721,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 39,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1752,8 +1743,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1771,7 +1762,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 40,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1797,8 +1788,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1816,7 +1807,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 11,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -1842,8 +1833,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1861,7 +1852,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 10,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -1887,8 +1878,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1906,11 +1897,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "50%",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1920,11 +1911,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "value": "CornerFull",
+     "resolved": "50%",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.StateLayerShape",
@@ -1932,8 +1922,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1951,7 +1941,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -1976,8 +1966,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1995,7 +1985,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 45,
     "stateOrder": 3
    },
    "value": "28dp",
@@ -2006,11 +1996,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "28px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.PressedHandleWidth",
@@ -2018,8 +2007,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 28.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2037,7 +2026,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2059,8 +2048,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2078,7 +2067,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2100,8 +2089,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2119,7 +2108,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -2141,8 +2130,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 16.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2160,7 +2149,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 49,
     "stateOrder": 3
    },
    "value": "28dp",
@@ -2171,11 +2160,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "28px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.PressedHandleHeight",
@@ -2183,8 +2171,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 28.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2202,7 +2190,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2224,8 +2212,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2243,7 +2231,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2265,8 +2253,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2284,7 +2272,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -2306,8 +2294,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 16.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2325,7 +2313,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 53,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2351,8 +2339,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2370,7 +2358,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 54,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary-container",
@@ -2396,8 +2384,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2415,7 +2403,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 55,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -2441,8 +2429,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2460,7 +2448,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 56,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2486,8 +2474,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2505,7 +2493,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 57,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary-container",
@@ -2531,8 +2519,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2550,7 +2538,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 58,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -2576,8 +2564,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2595,7 +2583,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 59,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -2606,11 +2594,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The regular switch fixture mounts only the selected glyph."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.UnselectedIconSize",
@@ -2618,8 +2605,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 16.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2637,7 +2624,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 60,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-highest",
@@ -2652,11 +2639,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The regular switch fixture mounts only the selected glyph, including in its disabled cases."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.UnselectedIconColor",
@@ -2664,8 +2650,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2683,7 +2669,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 61,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -2705,8 +2691,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 16.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2724,7 +2710,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 62,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -2750,8 +2736,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2769,7 +2755,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 63,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2780,11 +2766,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.StateLayerSize",
@@ -2792,8 +2777,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2811,7 +2796,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 64,
     "stateOrder": 0
    },
    "value": "52dp",
@@ -2833,8 +2818,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 52.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2852,7 +2837,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 65,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -2874,8 +2859,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 32.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2893,7 +2878,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 66,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -2904,11 +2889,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The regular switch fixture mounts only the selected glyph."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.DisabledUnselectedIconOpacity",
@@ -2916,8 +2900,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2935,7 +2919,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 67,
     "stateOrder": 4
    },
    "value": "md.sys.color.surface-container-highest",
@@ -2950,11 +2934,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The regular switch fixture mounts only the selected glyph, including in its disabled cases."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SwitchTokens.DisabledUnselectedIconColor",
@@ -2962,8 +2945,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2981,7 +2964,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 68,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -3003,8 +2986,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3022,7 +3005,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 69,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -3048,8 +3031,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3067,7 +3050,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 70,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3093,8 +3076,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3112,7 +3095,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 71,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary-container",
@@ -3138,8 +3121,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3157,7 +3140,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 72,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -3183,8 +3166,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3202,7 +3185,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 73,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -3228,8 +3211,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3247,7 +3230,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 74,
     "stateOrder": 4
    },
    "value": "md.sys.color.surface-container-highest",
@@ -3273,8 +3256,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3292,7 +3275,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 75,
     "stateOrder": 4
    },
    "value": "md.sys.color.surface",
@@ -3318,8 +3301,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3337,7 +3320,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 76,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -3363,8 +3346,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3382,7 +3365,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 77,
     "stateOrder": 4
    },
    "value": "0.12",
@@ -3404,8 +3387,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.12,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3413,10 +3396,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 60,
-  "mappedRows": 60,
+  "rowsWithMaterialValue": 79,
+  "mappedRows": 79,
   "unmappedRows": 0,
-  "materialTokens": 59,
+  "materialTokens": 77,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3434,13 +3417,13 @@
    "file": "SwitchTokens.kt",
    "symbol": "IconHandleHeight",
    "generated": "md.comp.switch.icon.handle.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "SwitchTokens.kt",
    "symbol": "IconHandleWidth",
    "generated": "md.comp.switch.icon.handle.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

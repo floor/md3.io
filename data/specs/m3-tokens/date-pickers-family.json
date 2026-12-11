@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "date-pickers",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/date-pickers/specs",
  "activeTokens": 229,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "number",
    "position": {
     "set": "docked",
-    "orderInSet": 17,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "0.38",
@@ -70,7 +70,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 28,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -81,11 +81,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -112,7 +111,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 22,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.line-height",
@@ -123,11 +122,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.line-height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -154,7 +152,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 25,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -165,11 +163,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.tracking\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -196,7 +193,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 20,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -222,8 +219,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -241,7 +238,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 26,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": null,
@@ -254,9 +251,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -283,7 +280,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 21,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -294,11 +291,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.font\""
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -325,7 +321,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 24,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -336,11 +332,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.weight\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -367,7 +362,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 23,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
@@ -378,11 +373,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.size\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -409,7 +403,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 18,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -435,8 +429,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -454,7 +448,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 19,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -480,8 +474,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -499,7 +493,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 33,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": null,
@@ -512,9 +506,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -541,7 +535,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 32,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -552,11 +546,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"menu.list-item.label-text\" in {\"state\":\"rest\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -583,7 +576,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 30,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -624,7 +617,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 29,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -635,11 +628,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"menu.list-item.label-text\" in {\"state\":\"rest\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -666,7 +658,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 31,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -707,52 +699,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 27,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "differs",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.unselected.label-text.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "enabled",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 15,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -778,8 +725,53 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.unselected.label-text.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 17,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -797,7 +789,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 11,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -838,7 +830,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 14,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": null,
@@ -851,9 +843,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -880,7 +872,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 8,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -891,11 +883,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -922,7 +913,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 12,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -963,7 +954,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 10,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -1004,7 +995,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 13,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -1045,7 +1036,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 16,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1071,8 +1062,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outlineVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1090,7 +1081,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 15,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -1112,8 +1103,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 48.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1131,7 +1122,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 17,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -1153,8 +1144,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 48.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1172,7 +1163,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 16,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -1194,8 +1185,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1213,7 +1204,7 @@
    "kind": "colour",
    "position": {
     "set": "modal input",
-    "orderInSet": 3,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -1230,9 +1221,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The rendered surface does not expose a separate elevation tint layer."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -1259,7 +1251,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 3,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -1276,9 +1268,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The rendered surface does not expose a separate elevation tint layer."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -1305,7 +1298,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -1322,9 +1315,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The rendered surface does not expose a separate elevation tint layer."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -1351,7 +1345,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 31,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1362,11 +1356,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1374,8 +1367,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1393,7 +1386,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": null,
+    "orderInSet": 32,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1404,11 +1397,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1416,8 +1408,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1435,7 +1427,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": null,
+    "orderInSet": 33,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -1446,11 +1438,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1458,8 +1449,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1477,7 +1468,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 34,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1490,9 +1481,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"date.in-range.state-layer.opcaity\""
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "M3 spec spelling typo duplicating the correctly spelled .state-layer.opacity token (https://m3.material.io/components/date-pickers/specs, read 2026-12-06); counted once."
     },
     "compose": {
      "value": null,
@@ -1519,7 +1510,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 35,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1532,9 +1523,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"date.in-range.state-layer.opcaity\""
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "M3 spec spelling typo duplicating the correctly spelled .state-layer.opacity token (https://m3.material.io/components/date-pickers/specs, read 2026-12-06); counted once."
     },
     "compose": {
      "value": null,
@@ -1561,7 +1552,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 36,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -1574,9 +1565,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"date.in-range.state-layer.opcaity\""
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "M3 spec spelling typo duplicating the correctly spelled .state-layer.opacity token (https://m3.material.io/components/date-pickers/specs, read 2026-12-06); counted once."
     },
     "compose": {
      "value": null,
@@ -1603,7 +1594,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal input",
-    "orderInSet": 8,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "120dp",
@@ -1625,8 +1616,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 120.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1644,7 +1635,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal input",
-    "orderInSet": 7,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "328dp",
@@ -1655,19 +1646,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "360px",
+     "value": "328px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "328.0dp",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": 328.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1685,7 +1676,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal input",
-    "orderInSet": 6,
+    "orderInSet": 39,
     "stateOrder": 0
    },
    "value": "512dp",
@@ -1696,19 +1687,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "320px",
+     "value": "512px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "512.0dp",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": 512.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1726,7 +1717,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal input",
-    "orderInSet": 5,
+    "orderInSet": 40,
     "stateOrder": 0
    },
    "value": "328dp",
@@ -1737,19 +1728,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "360px",
+     "value": "328px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "328.0dp",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": 328.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -1767,7 +1758,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 7,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": null,
@@ -1780,9 +1771,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -1809,7 +1800,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 2,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.font",
@@ -1820,11 +1811,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "HeadlineLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DateInputModalTokens.HeaderHeadlineFont",
@@ -1851,7 +1841,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 5,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.weight",
@@ -1892,7 +1882,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal input",
-    "orderInSet": 4,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.size",
@@ -1933,7 +1923,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 3,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.line-height",
@@ -1974,7 +1964,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 6,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.tracking",
@@ -2015,7 +2005,7 @@
    "kind": "colour",
    "position": {
     "set": "modal input",
-    "orderInSet": 1,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2041,8 +2031,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2060,7 +2050,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 7,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": null,
@@ -2073,9 +2063,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -2102,7 +2092,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 2,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -2113,11 +2103,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DateInputModalTokens.HeaderSupportingTextFont",
@@ -2144,7 +2133,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 5,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -2185,7 +2174,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal input",
-    "orderInSet": 4,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
@@ -2198,7 +2187,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2226,7 +2215,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 3,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.line-height",
@@ -2239,7 +2228,7 @@
     "material": {
      "value": "20px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2267,7 +2256,7 @@
    "kind": "typography",
    "position": {
     "set": "modal input",
-    "orderInSet": 6,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -2280,7 +2269,7 @@
     "material": {
      "value": "0.1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2308,7 +2297,7 @@
    "kind": "colour",
    "position": {
     "set": "modal input",
-    "orderInSet": 1,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2334,8 +2323,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2353,7 +2342,7 @@
    "kind": "shape",
    "position": {
     "set": "modal input",
-    "orderInSet": 4,
+    "orderInSet": 55,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
@@ -2378,8 +2367,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.extra-large",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2397,7 +2386,7 @@
    "kind": "elevation",
    "position": {
     "set": "modal input",
-    "orderInSet": 2,
+    "orderInSet": 56,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -2419,8 +2408,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2438,7 +2427,7 @@
    "kind": "colour",
    "position": {
     "set": "modal input",
-    "orderInSet": 1,
+    "orderInSet": 57,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -2464,8 +2453,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHigh",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2483,7 +2472,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 23,
+    "orderInSet": 58,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2505,8 +2494,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2524,7 +2513,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 59,
     "stateOrder": 0
    },
    "value": "36dp",
@@ -2546,8 +2535,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 36.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2565,7 +2554,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 60,
     "stateOrder": 0
    },
    "value": "72dp",
@@ -2587,8 +2576,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 72.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2606,7 +2595,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 22,
+    "orderInSet": 61,
     "stateOrder": 0
    },
    "value": "36dp",
@@ -2628,8 +2617,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 36.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2647,7 +2636,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 21,
+    "orderInSet": 62,
     "stateOrder": 0
    },
    "value": "72dp",
@@ -2669,8 +2658,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 72.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2688,7 +2677,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 63,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2710,8 +2699,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2729,7 +2718,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 64,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2751,8 +2740,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2770,7 +2759,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 20,
+    "orderInSet": 65,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2781,19 +2770,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "48px",
+     "value": "40px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "40.0dp",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2811,7 +2800,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 19,
+    "orderInSet": 66,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -2822,19 +2811,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "48px",
+     "value": "40px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "40.0dp",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2852,7 +2841,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 18,
+    "orderInSet": 67,
     "stateOrder": 0
    },
    "value": "128dp",
@@ -2863,19 +2852,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "129px",
+     "value": "128px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "128.0dp",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": 128.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2893,7 +2882,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 17,
+    "orderInSet": 68,
     "stateOrder": 0
    },
    "value": "120dp",
@@ -2915,8 +2904,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 120.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2934,7 +2923,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 16,
+    "orderInSet": 69,
     "stateOrder": 0
    },
    "value": "360dp",
@@ -2956,8 +2945,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 360.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2975,7 +2964,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 15,
+    "orderInSet": 70,
     "stateOrder": 0
    },
    "value": "524dp",
@@ -2986,10 +2975,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "568px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3's modal container height reads 524dp, but M3 accessibility asks for 48dp day targets and six weeks do not fit in 524; Compose uses 568dp. The library keeps 568dp (#1069, closed not planned 2026-12-09).",
+     "issue": "floor/material#1069"
     },
     "compose": {
      "value": "568.0dp",
@@ -2997,8 +2988,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 568.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3016,7 +3007,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 14,
+    "orderInSet": 71,
     "stateOrder": 0
    },
    "value": "360dp",
@@ -3038,8 +3029,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 360.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3057,187 +3048,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": 9,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\",\"scope\":\"year-selection\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.year-selection.year.selected.pressed.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "modal",
-    "orderInSet": 8,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\",\"scope\":\"year-selection\",\"toggle\":\"selected\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.year-selection.year.unselected.pressed.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": "modal",
-    "orderInSet": 7,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\",\"scope\":\"year-selection\",\"toggle\":\"unselected\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "modal",
-    "orderInSet": 5,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.date.pressed.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 72,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3259,8 +3070,184 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.year-selection.year.selected.pressed.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "modal",
+    "orderInSet": 73,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.year-selection.year.unselected.pressed.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "modal",
+    "orderInSet": 74,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "modal",
+    "orderInSet": 75,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.date.pressed.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "modal",
+    "orderInSet": 76,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3278,7 +3265,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 77,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -3293,11 +3280,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3305,8 +3291,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3324,7 +3310,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 78,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -3339,11 +3325,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"modal\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3351,8 +3336,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3370,7 +3355,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 79,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3385,9 +3370,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3396,8 +3381,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3415,7 +3400,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": 9,
+    "orderInSet": 80,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -3426,11 +3411,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\",\"scope\":\"year-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3438,8 +3422,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3457,7 +3441,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 8,
+    "orderInSet": 81,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -3472,11 +3456,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\",\"scope\":\"year-selection\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3484,8 +3467,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3503,7 +3486,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 7,
+    "orderInSet": 82,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3518,11 +3501,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\",\"scope\":\"year-selection\",\"toggle\":\"unselected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3530,8 +3512,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3549,7 +3531,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 83,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -3564,11 +3546,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3576,8 +3557,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3595,7 +3576,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 84,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -3606,11 +3587,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3618,8 +3598,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3637,7 +3617,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 85,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -3652,11 +3632,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3664,8 +3643,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3683,7 +3662,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 86,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary",
@@ -3698,11 +3677,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"modal\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3710,8 +3688,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3729,7 +3707,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 87,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3755,8 +3733,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3774,187 +3752,7 @@
    "kind": "number",
    "position": {
     "set": "modal",
-    "orderInSet": 9,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\",\"scope\":\"year-selection\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.year-selection.year.selected.hover.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "modal",
-    "orderInSet": 8,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\",\"scope\":\"year-selection\",\"toggle\":\"selected\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.year-selection.year.unselected.hover.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": "modal",
-    "orderInSet": 7,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\",\"scope\":\"year-selection\",\"toggle\":\"unselected\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "modal",
-    "orderInSet": 5,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.modal.date.hover.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "modal",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 88,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -3976,8 +3774,184 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.year-selection.year.selected.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "modal",
+    "orderInSet": 89,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.year-selection.year.unselected.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "modal",
+    "orderInSet": 90,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "modal",
+    "orderInSet": 91,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.modal.date.hover.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "modal",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "modal",
+    "orderInSet": 92,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3995,7 +3969,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 93,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -4010,11 +3984,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4022,8 +3995,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4041,7 +4014,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 94,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary",
@@ -4056,11 +4029,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"modal\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4068,8 +4040,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4087,7 +4059,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 95,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -4113,8 +4085,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4132,7 +4104,7 @@
    "kind": "shape",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 96,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -4157,8 +4129,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4176,7 +4148,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 25,
+    "orderInSet": 97,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -4202,8 +4174,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4221,7 +4193,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 24,
+    "orderInSet": 98,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -4247,8 +4219,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4266,7 +4238,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 13,
+    "orderInSet": 99,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -4292,8 +4264,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4311,7 +4283,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 23,
+    "orderInSet": 100,
     "stateOrder": 0
    },
    "value": null,
@@ -4324,9 +4296,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -4353,7 +4325,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 18,
+    "orderInSet": 101,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -4364,11 +4336,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4395,7 +4366,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 21,
+    "orderInSet": 102,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -4436,7 +4407,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 20,
+    "orderInSet": 103,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -4477,7 +4448,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 19,
+    "orderInSet": 104,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -4518,7 +4489,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 22,
+    "orderInSet": 105,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -4559,7 +4530,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 7,
+    "orderInSet": 106,
     "stateOrder": 0
    },
    "value": null,
@@ -4572,9 +4543,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -4601,7 +4572,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 107,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.font",
@@ -4612,11 +4583,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.RangeSelectionMonthSubheadFont",
@@ -4643,7 +4613,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 108,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.weight",
@@ -4654,11 +4624,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"month.subhead\" in {\"state\":\"rest\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4685,7 +4654,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 109,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.size",
@@ -4696,11 +4665,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"month.subhead\" in {\"state\":\"rest\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4727,7 +4695,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 110,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.line-height",
@@ -4738,11 +4706,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"month.subhead\" in {\"state\":\"rest\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4769,7 +4736,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 111,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.tracking",
@@ -4780,11 +4747,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"month.subhead\" in {\"state\":\"rest\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4811,7 +4777,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 112,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -4826,11 +4792,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"month.subhead\" in {\"state\":\"rest\",\"variant\":\"modal\",\"scope\":\"range-selection\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.RangeSelectionMonthSubheadColor",
@@ -4838,8 +4803,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4857,11 +4822,11 @@
    "kind": "shape",
    "position": {
     "set": "modal",
-    "orderInSet": 12,
+    "orderInSet": 113,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "0px",
+   "resolvedValue": null,
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -4871,10 +4836,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "differs",
-     "method": "measured"
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3's range diagrams draw a continuous band and Compose draws a rect, which leaves the corner-full token unused; the library keeps the square band (#1074, closed not planned 2026-12-09).",
+     "issue": "floor/material#1074"
     },
     "compose": {
      "value": "CornerFull",
@@ -4882,8 +4849,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4901,7 +4868,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 11,
+    "orderInSet": 114,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -4927,8 +4894,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4946,7 +4913,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 17,
+    "orderInSet": 115,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -4972,8 +4939,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSecondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4991,7 +4958,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 10,
+    "orderInSet": 116,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -5017,8 +4984,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5036,7 +5003,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 16,
+    "orderInSet": 117,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -5062,8 +5029,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5081,7 +5048,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 9,
+    "orderInSet": 118,
     "stateOrder": 0
    },
    "value": "1dp",
@@ -5103,8 +5070,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 1.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5122,7 +5089,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 8,
+    "orderInSet": 119,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -5148,8 +5115,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5167,7 +5134,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 15,
+    "orderInSet": 120,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -5193,8 +5160,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5212,7 +5179,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 14,
+    "orderInSet": 121,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -5238,8 +5205,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5257,7 +5224,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 13,
+    "orderInSet": 122,
     "stateOrder": 0
    },
    "value": null,
@@ -5270,9 +5237,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -5299,7 +5266,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 8,
+    "orderInSet": 123,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -5310,11 +5277,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.DateLabelTextFont",
@@ -5341,7 +5307,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 11,
+    "orderInSet": 124,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -5382,7 +5348,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 10,
+    "orderInSet": 125,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -5423,7 +5389,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 9,
+    "orderInSet": 126,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -5464,7 +5430,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 12,
+    "orderInSet": 127,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -5505,7 +5471,7 @@
    "kind": "shape",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 128,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -5530,8 +5496,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5549,7 +5515,7 @@
    "kind": "shape",
    "position": {
     "set": "modal",
-    "orderInSet": 7,
+    "orderInSet": 129,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -5574,8 +5540,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5593,7 +5559,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 7,
+    "orderInSet": 130,
     "stateOrder": 0
    },
    "value": null,
@@ -5606,9 +5572,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -5635,7 +5601,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 131,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -5646,11 +5612,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.WeekdaysLabelTextFont",
@@ -5677,7 +5642,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 132,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -5718,7 +5683,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 133,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -5759,7 +5724,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 134,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -5800,7 +5765,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 135,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -5841,7 +5806,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 136,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -5867,8 +5832,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5886,7 +5851,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 13,
+    "orderInSet": 137,
     "stateOrder": 0
    },
    "value": null,
@@ -5899,9 +5864,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -5928,7 +5893,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 8,
+    "orderInSet": 138,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.font",
@@ -5939,11 +5904,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TitleLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.RangeSelectionHeaderHeadlineFont",
@@ -5970,7 +5934,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 11,
+    "orderInSet": 139,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.weight",
@@ -6011,7 +5975,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 10,
+    "orderInSet": 140,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.size",
@@ -6052,7 +6016,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 9,
+    "orderInSet": 141,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.line-height",
@@ -6093,7 +6057,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 12,
+    "orderInSet": 142,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.tracking",
@@ -6134,7 +6098,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 7,
+    "orderInSet": 143,
     "stateOrder": 0
    },
    "value": null,
@@ -6147,9 +6111,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -6176,7 +6140,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 144,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.font",
@@ -6187,11 +6151,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "HeadlineLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.HeaderHeadlineFont",
@@ -6218,7 +6181,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 145,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.weight",
@@ -6259,7 +6222,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 146,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.size",
@@ -6300,7 +6263,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 147,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.line-height",
@@ -6341,7 +6304,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 148,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.headline-large.tracking",
@@ -6382,7 +6345,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 149,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6408,8 +6371,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6427,7 +6390,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 150,
     "stateOrder": 0
    },
    "value": null,
@@ -6440,9 +6403,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -6469,7 +6432,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 151,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -6480,11 +6443,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "DatePickerModalTokens.HeaderSupportingTextFont",
@@ -6511,7 +6473,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 152,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -6552,7 +6514,7 @@
    "kind": "dimension",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 153,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
@@ -6565,7 +6527,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6593,7 +6555,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 3,
+    "orderInSet": 154,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.line-height",
@@ -6606,7 +6568,7 @@
     "material": {
      "value": "20px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6634,7 +6596,7 @@
    "kind": "typography",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 155,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -6647,7 +6609,7 @@
     "material": {
      "value": "0.1px",
      "resolved": null,
-     "status": "no-value",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6675,7 +6637,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 156,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6701,8 +6663,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6720,11 +6682,11 @@
    "kind": "shape",
    "position": {
     "set": "modal",
-    "orderInSet": 6,
+    "orderInSet": 157,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
-   "resolvedValue": "28px",
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
     "corner": "CornerNone",
@@ -6734,19 +6696,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "differs",
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "CornerNone",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.none",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6764,7 +6726,7 @@
    "kind": "elevation",
    "position": {
     "set": "modal",
-    "orderInSet": 5,
+    "orderInSet": 158,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -6775,19 +6737,19 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": "Level0",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "Level0",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level0",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6805,7 +6767,7 @@
    "kind": "shape",
    "position": {
     "set": "modal",
-    "orderInSet": 4,
+    "orderInSet": 159,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
@@ -6830,8 +6792,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.extra-large",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6849,7 +6811,7 @@
    "kind": "elevation",
    "position": {
     "set": "modal",
-    "orderInSet": 2,
+    "orderInSet": 160,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -6871,8 +6833,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6890,7 +6852,7 @@
    "kind": "colour",
    "position": {
     "set": "modal",
-    "orderInSet": 1,
+    "orderInSet": 161,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -6916,8 +6878,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHigh",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6935,7 +6897,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 162,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -6957,8 +6919,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 24.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6976,7 +6938,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 3,
+    "orderInSet": 163,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -6998,8 +6960,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7017,7 +6979,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 164,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -7039,8 +7001,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 40.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7058,7 +7020,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 13,
+    "orderInSet": 165,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -7080,8 +7042,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 48.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7099,7 +7061,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 166,
     "stateOrder": 0
    },
    "value": "64dp",
@@ -7121,8 +7083,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 64.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7140,7 +7102,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 12,
+    "orderInSet": 167,
     "stateOrder": 0
    },
    "value": "456dp",
@@ -7162,8 +7124,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 456.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7181,7 +7143,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 11,
+    "orderInSet": 168,
     "stateOrder": 0
    },
    "value": "360dp",
@@ -7203,8 +7165,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 360.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7222,7 +7184,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 169,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7237,11 +7199,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"docked\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7249,8 +7210,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7268,7 +7229,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 170,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -7283,11 +7244,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7295,8 +7255,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7314,275 +7274,7 @@
    "kind": "number",
    "position": {
     "set": "docked",
-    "orderInSet": 8,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"docked\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu.list-item.pressed.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 7,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"docked\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.pressed.icon.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 1,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.icon.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.pressed.label-text.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 1,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.pressed.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "docked",
-    "orderInSet": 6,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.state-layer.opacity\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.pressed.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 5,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.state-layer.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.pressed.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "docked",
-    "orderInSet": 4,
+    "orderInSet": 171,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -7604,8 +7296,270 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu.list-item.pressed.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 172,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.pressed.icon.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 173,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.pressed.label-text.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 174,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.pressed.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "docked",
+    "orderInSet": 175,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.pressed.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 176,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.pressed.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "docked",
+    "orderInSet": 177,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7623,7 +7577,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 3,
+    "orderInSet": 178,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -7638,11 +7592,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"docked\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7650,8 +7603,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7669,7 +7622,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 179,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary",
@@ -7684,11 +7637,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"docked\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7696,8 +7648,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7715,7 +7667,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 180,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7730,9 +7682,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7741,8 +7693,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7760,7 +7712,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 181,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7775,11 +7727,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7787,8 +7738,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7806,7 +7757,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 182,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -7821,11 +7772,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7833,8 +7783,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7852,7 +7802,7 @@
    "kind": "number",
    "position": {
     "set": "docked",
-    "orderInSet": 8,
+    "orderInSet": 183,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -7863,11 +7813,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7875,8 +7824,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7894,7 +7843,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 7,
+    "orderInSet": 184,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -7909,11 +7858,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7921,8 +7869,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -7940,321 +7888,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.icon.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.focus.label-text.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 1,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.focus.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "docked",
-    "orderInSet": 6,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.state-layer.opacity\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.focus.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 5,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.state-layer.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.focus.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "docked",
-    "orderInSet": 4,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.today.focus.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 3,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "primary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.selected.focus.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 2,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"docked\",\"toggle\":\"selected\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.unselected.focus.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "focused",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 185,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -8280,8 +7914,315 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.focus.label-text.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 186,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.focus.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "docked",
+    "orderInSet": 187,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.focus.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 188,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.focus.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "docked",
+    "orderInSet": 189,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.today.focus.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 190,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.selected.focus.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 191,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.unselected.focus.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 192,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8299,7 +8240,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 193,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -8314,11 +8255,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"docked\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8326,8 +8266,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8345,7 +8285,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 194,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -8360,11 +8300,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8372,8 +8311,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8391,275 +8330,7 @@
    "kind": "number",
    "position": {
     "set": "docked",
-    "orderInSet": 8,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"docked\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu.list-item.hover.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 7,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"docked\"}"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.hover.icon.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 1,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.icon.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.hover.label-text.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 1,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.hover.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "docked",
-    "orderInSet": 6,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.state-layer.opacity\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.menu-button.hover.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 5,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.state-layer.color\""
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.hover.state-layer.opacity",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "docked",
-    "orderInSet": 4,
+    "orderInSet": 195,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -8681,14 +8352,14 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
   },
   {
-   "key": "md.comp.date-picker.docked.date.today.hover.state-layer.color",
+   "key": "md.comp.date-picker.docked.menu.list-item.hover.state-layer.color",
    "component": "date-pickers",
    "set": {
     "group": "colour",
@@ -8700,26 +8371,25 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 3,
+    "orderInSet": 196,
     "stateOrder": 1
    },
-   "value": "md.sys.color.primary",
+   "value": "md.sys.color.on-surface",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
    },
    "shape": null,
    "page": "https://m3.material.io/components/date-pickers/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"docked\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8727,60 +8397,14 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.date-picker.docked.date.selected.hover.state-layer.color",
-   "component": "date-pickers",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "date-pickers"
-   },
-   "stateGroup": "hovered",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "docked",
-    "orderInSet": 2,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/date-pickers/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"docked\",\"toggle\":\"selected\"}"
-    },
-    "compose": {
      "value": null,
      "status": "no-value",
      "method": "declared"
-    },
-    "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
-     "method": "declared"
     }
    }
   },
   {
-   "key": "md.comp.date-picker.docked.date.unselected.hover.state-layer.color",
+   "key": "md.comp.date-picker.docked.menu-button.hover.icon.color",
    "component": "date-pickers",
    "set": {
     "group": "colour",
@@ -8788,11 +8412,11 @@
     "component": "date-pickers"
    },
    "stateGroup": "hovered",
-   "toggle": "unselected",
+   "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 197,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -8818,8 +8442,315 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.hover.label-text.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 198,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.hover.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "docked",
+    "orderInSet": 199,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.menu-button.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 200,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.hover.state-layer.opacity",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "docked",
+    "orderInSet": 201,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.today.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 202,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.selected.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 203,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.date-picker.docked.date.unselected.hover.state-layer.color",
+   "component": "date-pickers",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "date-pickers"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 204,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/date-pickers/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8837,7 +8768,7 @@
    "kind": "number",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 205,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -8850,9 +8781,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.icon.opacity\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1312"
     },
     "compose": {
      "value": null,
@@ -8860,8 +8792,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8879,7 +8811,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 206,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -8896,9 +8828,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.icon.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1312"
     },
     "compose": {
      "value": null,
@@ -8906,8 +8839,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8925,7 +8858,7 @@
    "kind": "number",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 207,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -8936,11 +8869,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.opacity\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8948,8 +8880,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 0.38,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -8967,7 +8899,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 208,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -8982,11 +8914,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"menu-button.label-text.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8994,8 +8925,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9013,7 +8944,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 209,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -9028,9 +8959,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9039,8 +8970,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9058,7 +8989,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 10,
+    "orderInSet": 210,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-variant",
@@ -9084,8 +9015,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9103,7 +9034,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 211,
     "stateOrder": 0
    },
    "value": "18dp",
@@ -9125,8 +9056,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 18.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9144,7 +9075,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 212,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -9170,8 +9101,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9189,7 +9120,7 @@
    "kind": "shape",
    "position": {
     "set": "docked",
-    "orderInSet": 9,
+    "orderInSet": 213,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -9214,8 +9145,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9233,7 +9164,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 8,
+    "orderInSet": 214,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -9259,8 +9190,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9278,7 +9209,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 7,
+    "orderInSet": 215,
     "stateOrder": 0
    },
    "value": "1dp",
@@ -9300,8 +9231,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 1.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9319,7 +9250,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 6,
+    "orderInSet": 216,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -9345,8 +9276,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9364,7 +9295,7 @@
    "kind": "shape",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 217,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -9389,8 +9320,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9408,7 +9339,7 @@
    "kind": "shape",
    "position": {
     "set": "docked",
-    "orderInSet": 5,
+    "orderInSet": 218,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -9433,8 +9364,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9452,7 +9383,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 7,
+    "orderInSet": 219,
     "stateOrder": 0
    },
    "value": null,
@@ -9465,9 +9396,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The pinned composite type has no comparison value. Its individual typography metrics remain distinct tokens."
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics \u2014 size, weight, line-height, tracking, color \u2014 are measured as distinct tokens. Outside the total."
     },
     "compose": {
      "value": null,
@@ -9494,7 +9425,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 220,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -9505,11 +9436,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9536,7 +9466,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 5,
+    "orderInSet": 221,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -9577,7 +9507,7 @@
    "kind": "dimension",
    "position": {
     "set": "docked",
-    "orderInSet": 4,
+    "orderInSet": 222,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -9618,7 +9548,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 3,
+    "orderInSet": 223,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -9659,7 +9589,7 @@
    "kind": "typography",
    "position": {
     "set": "docked",
-    "orderInSet": 6,
+    "orderInSet": 224,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -9700,7 +9630,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 225,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -9726,8 +9656,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9745,7 +9675,7 @@
    "kind": "shape",
    "position": {
     "set": "docked",
-    "orderInSet": 4,
+    "orderInSet": 226,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
@@ -9770,8 +9700,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.large",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9789,7 +9719,7 @@
    "kind": "elevation",
    "position": {
     "set": "docked",
-    "orderInSet": 2,
+    "orderInSet": 227,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -9811,8 +9741,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9830,7 +9760,7 @@
    "kind": "colour",
    "position": {
     "set": "docked",
-    "orderInSet": 1,
+    "orderInSet": 228,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -9856,8 +9786,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHigh",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -9872,10 +9802,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 131,
-  "mappedRows": 130,
+  "rowsWithMaterialValue": 210,
+  "mappedRows": 209,
   "unmappedRows": 1,
-  "materialTokens": 123,
+  "materialTokens": 206,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -9893,67 +9823,67 @@
    "file": "DateInputModalTokens.kt",
    "symbol": "ContainerSurfaceTintLayerColor",
    "generated": "md.comp.date-input.modal.container.surface.tint.layer.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionDateInRangeLabelTextColor",
    "generated": "md.comp.date-picker.modal.selection.date.in.range.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearContainerHeight",
    "generated": "md.comp.date-picker.modal.selection.year.container.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearContainerWidth",
    "generated": "md.comp.date-picker.modal.selection.year.container.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearLabelTextFont",
    "generated": "md.comp.date-picker.modal.selection.year.label-text.font",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearSelectedContainerColor",
    "generated": "md.comp.date-picker.modal.selection.year.selected.container.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearSelectedLabelTextColor",
    "generated": "md.comp.date-picker.modal.selection.year.selected.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearStateLayerHeight",
    "generated": "md.comp.date-picker.modal.selection.year.state-layer.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearStateLayerShape",
    "generated": "md.comp.date-picker.modal.selection.year.state-layer.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearStateLayerWidth",
    "generated": "md.comp.date-picker.modal.selection.year.state-layer.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "DatePickerModalTokens.kt",
    "symbol": "SelectionYearUnselectedLabelTextColor",
    "generated": "md.comp.date-picker.modal.selection.year.unselected.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

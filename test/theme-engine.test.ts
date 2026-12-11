@@ -4,6 +4,7 @@
 // scheme, this fails until the page follows.
 import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
+import { checkedThemeRoles } from '../scripts/theme-css-expectations';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -94,7 +95,7 @@ describe('theme engine', () => {
   });
 
   test('every theme mtrl generates from a seed is rebuilt identically', () => {
-    expect(THEMES.length).toBeGreaterThan(10);
+    expect(THEMES.map(theme => theme.name).sort()).toEqual(['content', 'expressive', 'fidelity', 'fruit-salad', 'highcontrast', 'monochrome', 'neutral', 'rainbow', 'vibrant']);
     for (const theme of THEMES) for (const isDark of [false, true]) {
       const ours = rolesOf(schemeFor(specOf(theme), isDark));
       const theirs = mtrlRolesOf(mtrlSchemeFor(theme, isDark));
@@ -107,10 +108,11 @@ describe('theme engine', () => {
     for (const theme of THEMES) {
       const css = await Bun.file(`node_modules/material/dist/themes/${theme.name}.css`).text();
       const { tokens } = themeColors(specOf(theme));
-      const light = css.slice(0, css.indexOf('[data-theme-mode=dark]'));
-      // The last declaration wins: the status-colour mixin sets error before the scheme does.
-      const declared = (name: string) => [...light.matchAll(new RegExp(`${name}:\\s*(#[0-9a-f]{6})`, 'gi'))].at(-1)?.[1]?.toLowerCase();
-      for (const [name, value] of Object.entries(tokens.light)) expect(`${theme.name} ${name}: ${declared(name)}`).toBe(`${theme.name} ${name}: ${value}`);
+      const light = checkedThemeRoles(css, 'light');
+      for (const [name, value] of Object.entries(tokens.light)) {
+        const role = name.replace(/^--mtrl-sys-color-/, '');
+        expect(`${theme.name} ${name}: ${light.get(role)}`).toBe(`${theme.name} ${name}: ${value}`);
+      }
     }
   });
 

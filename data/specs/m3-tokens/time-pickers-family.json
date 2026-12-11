@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "time-pickers",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/time-pickers/specs",
  "activeTokens": 230,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -40,11 +40,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -71,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -82,11 +81,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -113,7 +111,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 2,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -124,11 +122,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -155,7 +152,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 3,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -166,11 +163,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -197,7 +193,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 4,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -208,11 +204,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -239,7 +234,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 5,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -254,11 +249,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Secondary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -285,7 +279,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 47,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.motion.spring.fast.spatial",
@@ -327,7 +321,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 49,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -344,9 +338,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.state-layer.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -373,7 +368,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 46,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -390,9 +385,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.track.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -419,7 +415,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 45,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -436,9 +432,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.center.container.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -465,7 +462,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 44,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -482,9 +479,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.handle.container.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -511,7 +509,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 43,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "2dp",
@@ -524,9 +522,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.track.width\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -553,7 +552,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 42,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -566,9 +565,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.center.container.size\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -595,7 +595,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 41,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -608,9 +608,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.selector.handle.container.size\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -637,7 +638,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 40,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large",
@@ -650,9 +651,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.hour.label-text.type\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -679,7 +681,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 36,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "256dp",
@@ -692,9 +694,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.face.container.size\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -721,7 +724,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 39,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -738,9 +741,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.hour.label-text.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -767,7 +771,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 38,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -784,9 +788,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.hour.label-text.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -813,7 +818,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 37,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-lowest",
@@ -830,9 +835,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.face.container.color\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -859,7 +865,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 35,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "132dp",
@@ -872,9 +878,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.vertical.scroll-field.container.width\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -901,7 +908,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 34,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -914,9 +921,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"scroll-field.items.gap\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -943,7 +951,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 33,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "100dp",
@@ -984,7 +992,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 32,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "120dp",
@@ -1025,7 +1033,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 31,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
@@ -1041,9 +1049,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.period-selector.shape\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -1070,7 +1079,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 30,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "100dp",
@@ -1083,9 +1092,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.period-selector.width\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -1112,7 +1122,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 29,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
@@ -1128,9 +1138,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"inline\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -1157,7 +1168,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 28,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -1170,9 +1181,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"inline\",\"group\":\"period-selector\"}"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -1199,7 +1211,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 25,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1210,11 +1222,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.period-selector.width\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1241,11 +1252,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 24,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
-   "resolvedValue": null,
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLarge",
@@ -1255,11 +1266,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.period-selector.shape\""
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1286,11 +1296,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 23,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -1300,11 +1310,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.period-selector.shape\""
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1331,7 +1340,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 27,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -1346,11 +1355,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.period-selector.state-layer.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1377,7 +1385,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 26,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1392,11 +1400,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.period-selector.state-layer.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1423,7 +1430,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 22,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.emphasized.title-medium",
@@ -1434,11 +1441,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for md.sys.typescale.emphasized.title-medium"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1465,7 +1471,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 21,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium",
@@ -1476,11 +1482,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\",\"group\":\"period-selector\",\"toggle\":\"unselected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1507,7 +1512,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 20,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -1522,11 +1527,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1553,7 +1557,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 19,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -1568,11 +1572,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\",\"group\":\"period-selector\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1599,7 +1602,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 18,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -1614,11 +1617,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1645,7 +1647,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 17,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-lowest",
@@ -1660,11 +1662,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLowest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\",\"group\":\"period-selector\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1691,7 +1692,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 16,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.emphasized.display-large",
@@ -1702,11 +1703,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "57px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for md.sys.typescale.emphasized.display-large"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1733,7 +1733,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 15,
+    "orderInSet": 39,
     "stateOrder": 0
    },
    "value": "16dp",
@@ -1774,7 +1774,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 14,
+    "orderInSet": 40,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1819,11 +1819,11 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 13,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -1833,11 +1833,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.container.shape\""
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1864,7 +1863,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -1879,11 +1878,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"modal.container.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1910,7 +1908,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 11,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -1921,11 +1919,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"gap.periods-input-toggle\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1952,7 +1949,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 10,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -1963,11 +1960,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"gap.actions\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1994,7 +1990,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 9,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2007,9 +2003,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.period-selector.gap\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2036,7 +2033,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 46,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -2047,11 +2044,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2078,7 +2074,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 47,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -2091,9 +2087,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.gap.fields-periods\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2120,7 +2117,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 48,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -2131,11 +2128,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"gap.fields-periods\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2162,7 +2158,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 49,
     "stateOrder": 0
    },
    "value": "52dp",
@@ -2175,9 +2171,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.gap.horizontal\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2204,7 +2201,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 50,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -2217,9 +2214,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.gap.vertical\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2246,7 +2244,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 51,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -2259,9 +2257,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.gap.vertical\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2288,7 +2287,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 52,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -2301,9 +2300,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.padding.vertical\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2330,7 +2330,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 53,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -2343,9 +2343,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"dial.horizontal.padding.horizontal\""
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1318"
     },
     "compose": {
      "value": null,
@@ -2372,7 +2373,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 54,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -2383,11 +2384,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2414,7 +2414,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 55,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space150",
@@ -2425,11 +2425,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"expressive\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2456,7 +2455,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 56,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -2467,9 +2466,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px solid Secondary at 2px",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2497,7 +2496,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 57,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -2508,9 +2507,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px solid Secondary at 2px",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2538,7 +2537,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 58,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -2583,7 +2582,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 59,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -2600,9 +2599,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The rendered surface does not expose a separate elevation tint layer."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -2629,7 +2629,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 60,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -2646,9 +2646,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The rendered surface does not expose a separate elevation tint layer."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
     },
     "compose": {
      "value": null,
@@ -2675,7 +2676,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": null,
+    "orderInSet": 61,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-highest",
@@ -2701,8 +2702,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2720,7 +2721,7 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": null,
+    "orderInSet": 62,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -2745,8 +2746,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2764,7 +2765,7 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": 13,
+    "orderInSet": 63,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -2780,9 +2781,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"clock-dial.shape.ignore\""
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable: M3 spec table marks these two clock-dial entries .ignore (https://m3.material.io/components/time-pickers/specs, read 2026-12-06)."
     },
     "compose": {
      "value": null,
@@ -2809,7 +2810,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 12,
+    "orderInSet": 64,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2826,9 +2827,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"clock-dial.color.ignore\""
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Not applicable: M3 spec table marks these two clock-dial entries .ignore (https://m3.material.io/components/time-pickers/specs, read 2026-12-06)."
     },
     "compose": {
      "value": null,
@@ -2855,7 +2856,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 29,
+    "orderInSet": 65,
     "stateOrder": 0
    },
    "value": "2dp",
@@ -2877,8 +2878,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 2.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2896,7 +2897,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 28,
+    "orderInSet": 66,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -2918,8 +2919,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 8.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2937,7 +2938,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 27,
+    "orderInSet": 67,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -2959,8 +2960,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 48.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -2978,7 +2979,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 26,
+    "orderInSet": 68,
     "stateOrder": 0
    },
    "value": "256dp",
@@ -3000,8 +3001,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 256.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3019,7 +3020,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 25,
+    "orderInSet": 69,
     "stateOrder": 0
    },
    "value": "38dp",
@@ -3041,8 +3042,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 38.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3060,7 +3061,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 24,
+    "orderInSet": 70,
     "stateOrder": 0
    },
    "value": "216dp",
@@ -3082,8 +3083,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 216.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3101,7 +3102,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 23,
+    "orderInSet": 71,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -3123,8 +3124,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 80.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3142,7 +3143,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 22,
+    "orderInSet": 72,
     "stateOrder": 0
    },
    "value": "52dp",
@@ -3164,8 +3165,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 52.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3183,7 +3184,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 21,
+    "orderInSet": 73,
     "stateOrder": 0
    },
    "value": "80dp",
@@ -3205,8 +3206,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 80.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3224,7 +3225,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 20,
+    "orderInSet": 74,
     "stateOrder": 0
    },
    "value": "114dp",
@@ -3235,9 +3236,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "114px",
      "resolved": null,
-     "status": "measured-planned",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3246,8 +3247,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 114.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3265,7 +3266,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 19,
+    "orderInSet": 75,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -3287,8 +3288,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 96.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3306,7 +3307,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 76,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3332,8 +3333,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3351,7 +3352,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 77,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3377,8 +3378,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3396,7 +3397,7 @@
    "kind": "number",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 78,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3407,11 +3408,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3419,8 +3419,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3438,7 +3438,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 79,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3464,8 +3464,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3483,7 +3483,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 80,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3498,11 +3498,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#EFC8D4",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"dial\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3510,8 +3509,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3529,7 +3528,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 81,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -3555,8 +3554,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3574,7 +3573,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 82,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -3600,8 +3599,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3619,7 +3618,7 @@
    "kind": "number",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 83,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -3630,11 +3629,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3642,8 +3640,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.pressed.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3661,7 +3659,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 84,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -3676,11 +3674,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"dial\",\"group\":\"time-selector\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3688,8 +3685,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3707,7 +3704,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 85,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -3722,11 +3719,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"dial\",\"group\":\"time-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3734,8 +3730,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3753,7 +3749,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 86,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3779,8 +3775,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3798,7 +3794,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 87,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3824,8 +3820,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3843,7 +3839,7 @@
    "kind": "number",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 88,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -3854,11 +3850,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3866,8 +3861,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3885,7 +3880,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 89,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3900,11 +3895,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture isolates the focused label. The period button uses a ring alone and the minute button blends the layer into the container."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3912,8 +3906,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3931,7 +3925,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 90,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -3946,11 +3940,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"dial\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3958,8 +3951,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -3977,7 +3970,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 91,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -4003,8 +3996,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4022,7 +4015,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 92,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -4048,8 +4041,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4067,7 +4060,7 @@
    "kind": "number",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 93,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -4078,11 +4071,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4090,8 +4082,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.focus.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4109,7 +4101,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 94,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -4124,11 +4116,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture isolates the focused label. The period button uses a ring alone and the minute button blends the layer into the container."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4136,8 +4127,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4155,7 +4146,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 95,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -4170,11 +4161,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"dial\",\"group\":\"time-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4182,8 +4172,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4201,7 +4191,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 96,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -4227,8 +4217,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4246,7 +4236,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 97,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4272,8 +4262,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4291,7 +4281,7 @@
    "kind": "number",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 98,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -4302,11 +4292,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4314,8 +4303,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4333,7 +4322,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 99,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -4359,8 +4348,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4378,7 +4367,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 100,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -4393,11 +4382,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"dial\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4405,8 +4393,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4424,7 +4412,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 101,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -4450,8 +4438,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4469,7 +4457,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 102,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -4495,8 +4483,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4514,7 +4502,7 @@
    "kind": "number",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 103,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -4525,11 +4513,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4537,8 +4524,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.state.hover.state-layer-opacity",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4556,7 +4543,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 104,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -4571,11 +4558,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"dial\",\"group\":\"time-selector\",\"toggle\":\"unselected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4583,8 +4569,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4602,7 +4588,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 105,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-primary-container",
@@ -4617,11 +4603,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"dial\",\"group\":\"time-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4629,8 +4614,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4648,7 +4633,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 18,
+    "orderInSet": 106,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -4674,8 +4659,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4693,7 +4678,7 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": 17,
+    "orderInSet": 107,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -4718,8 +4703,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4737,7 +4722,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 16,
+    "orderInSet": 108,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -4763,8 +4748,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4782,7 +4767,7 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": 15,
+    "orderInSet": 109,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -4807,8 +4792,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4826,7 +4811,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 14,
+    "orderInSet": 110,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -4852,8 +4837,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -4871,7 +4856,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 24,
+    "orderInSet": 111,
     "stateOrder": 0
    },
    "value": null,
@@ -4884,7 +4869,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -4913,7 +4898,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 19,
+    "orderInSet": 112,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.font",
@@ -4926,7 +4911,7 @@
     "material": {
      "value": "BodyLarge",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -4954,7 +4939,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 22,
+    "orderInSet": 113,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.weight",
@@ -4965,11 +4950,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4996,7 +4980,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 21,
+    "orderInSet": 114,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.size",
@@ -5007,11 +4991,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5038,7 +5021,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 20,
+    "orderInSet": 115,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.line-height",
@@ -5049,11 +5032,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5080,7 +5062,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 23,
+    "orderInSet": 116,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-large.tracking",
@@ -5091,11 +5073,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5122,7 +5103,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 18,
+    "orderInSet": 117,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -5148,8 +5129,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5167,7 +5148,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 17,
+    "orderInSet": 118,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary",
@@ -5193,8 +5174,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5212,7 +5193,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 16,
+    "orderInSet": 119,
     "stateOrder": 0
    },
    "value": null,
@@ -5225,7 +5206,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -5254,7 +5235,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 11,
+    "orderInSet": 120,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.font",
@@ -5267,7 +5248,7 @@
     "material": {
      "value": "TitleMedium",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -5295,7 +5276,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 14,
+    "orderInSet": 121,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.weight",
@@ -5306,11 +5287,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5337,7 +5317,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 13,
+    "orderInSet": 122,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.size",
@@ -5348,11 +5328,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5379,7 +5358,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 12,
+    "orderInSet": 123,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.line-height",
@@ -5390,11 +5369,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5421,7 +5399,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 15,
+    "orderInSet": 124,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.tracking",
@@ -5432,11 +5410,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TitleMedium",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5463,7 +5440,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 10,
+    "orderInSet": 125,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -5489,8 +5466,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5508,7 +5485,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 9,
+    "orderInSet": 126,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -5534,8 +5511,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onTertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5553,7 +5530,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 11,
+    "orderInSet": 127,
     "stateOrder": 0
    },
    "value": "1dp",
@@ -5575,8 +5552,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 1.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5594,7 +5571,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 10,
+    "orderInSet": 128,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -5620,8 +5597,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "outline",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5639,7 +5616,7 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": 9,
+    "orderInSet": 129,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
@@ -5664,8 +5641,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.small",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5683,7 +5660,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 8,
+    "orderInSet": 130,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary-container",
@@ -5709,8 +5686,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "tertiaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -5728,7 +5705,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 7,
+    "orderInSet": 131,
     "stateOrder": 0
    },
    "value": null,
@@ -5741,7 +5718,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -5770,7 +5747,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 132,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.font",
@@ -5783,7 +5760,7 @@
     "material": {
      "value": "DisplayLarge",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -5811,7 +5788,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 133,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.weight",
@@ -5822,11 +5799,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5853,7 +5829,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 134,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.size",
@@ -5864,11 +5840,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "57px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5895,7 +5870,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 135,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.line-height",
@@ -5906,11 +5881,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5937,7 +5911,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 136,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.tracking",
@@ -5948,11 +5922,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "-0.25px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5979,7 +5952,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 137,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -6005,8 +5978,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6024,7 +5997,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 8,
+    "orderInSet": 138,
     "stateOrder": 0
    },
    "value": null,
@@ -6037,7 +6010,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -6066,7 +6039,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 139,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.font",
@@ -6079,7 +6052,7 @@
     "material": {
      "value": "DisplayLarge",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -6107,7 +6080,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 140,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.weight",
@@ -6118,11 +6091,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6149,7 +6121,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 141,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.size",
@@ -6160,11 +6132,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "57px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6191,7 +6162,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 142,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.line-height",
@@ -6202,11 +6173,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6233,7 +6203,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 7,
+    "orderInSet": 143,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.tracking",
@@ -6244,11 +6214,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "-0.25px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\",\"group\":\"time-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6275,7 +6244,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 144,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -6301,8 +6270,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurface",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6320,7 +6289,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 145,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
@@ -6346,8 +6315,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onPrimaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6365,7 +6334,7 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": 7,
+    "orderInSet": 146,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
@@ -6390,8 +6359,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.small",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6409,7 +6378,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 147,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-highest",
@@ -6435,8 +6404,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHighest",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6454,7 +6423,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 148,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -6480,8 +6449,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6499,7 +6468,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 7,
+    "orderInSet": 149,
     "stateOrder": 0
    },
    "value": null,
@@ -6512,7 +6481,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -6541,7 +6510,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 150,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.font",
@@ -6554,7 +6523,7 @@
     "material": {
      "value": "LabelMedium",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -6582,7 +6551,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 5,
+    "orderInSet": 151,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.weight",
@@ -6593,11 +6562,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6624,7 +6592,7 @@
    "kind": "dimension",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 152,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.size",
@@ -6635,11 +6603,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6666,7 +6633,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 3,
+    "orderInSet": 153,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.line-height",
@@ -6677,11 +6644,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6708,7 +6674,7 @@
    "kind": "typography",
    "position": {
     "set": "dial",
-    "orderInSet": 6,
+    "orderInSet": 154,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.tracking",
@@ -6719,11 +6685,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6750,7 +6715,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 155,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -6776,8 +6741,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "onSurfaceVariant",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6795,11 +6760,11 @@
    "kind": "shape",
    "position": {
     "set": "dial",
-    "orderInSet": 4,
+    "orderInSet": 156,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -6809,11 +6774,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"dial\"}"
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "TimePickerTokens.ContainerShape",
@@ -6821,8 +6785,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.extra-large",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6840,7 +6804,7 @@
    "kind": "elevation",
    "position": {
     "set": "dial",
-    "orderInSet": 2,
+    "orderInSet": 157,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -6862,8 +6826,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.elevation.level3",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6881,7 +6845,7 @@
    "kind": "colour",
    "position": {
     "set": "dial",
-    "orderInSet": 1,
+    "orderInSet": 158,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -6907,8 +6871,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "surfaceContainerHigh",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -6926,7 +6890,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 14,
+    "orderInSet": 159,
     "stateOrder": 0
    },
    "value": "72dp",
@@ -6967,7 +6931,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 13,
+    "orderInSet": 160,
     "stateOrder": 0
    },
    "value": "52dp",
@@ -7008,7 +6972,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 12,
+    "orderInSet": 161,
     "stateOrder": 0
    },
    "value": "72dp",
@@ -7019,11 +6983,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "72px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7050,7 +7013,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 11,
+    "orderInSet": 162,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -7061,11 +7024,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "96px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7092,7 +7054,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 163,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7137,7 +7099,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 164,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -7182,7 +7144,7 @@
    "kind": "number",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 165,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -7193,11 +7155,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"pressed\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7224,7 +7185,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 166,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7269,7 +7230,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 167,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -7284,11 +7245,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#EFC8D4",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"pressed\",\"variant\":\"input\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7315,7 +7275,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 168,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7360,7 +7320,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 169,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -7405,7 +7365,7 @@
    "kind": "number",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 170,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -7416,11 +7376,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7447,7 +7406,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 171,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7462,11 +7421,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The fixture isolates the focused label. The period button uses a ring alone and the minute button blends the layer into the container."
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7493,7 +7451,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 172,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -7508,11 +7466,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"focus-visible\",\"variant\":\"input\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7539,7 +7496,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 173,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -7584,7 +7541,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 174,
     "stateOrder": 2
    },
    "value": "2dp",
@@ -7595,9 +7552,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
+     "value": "2px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7625,7 +7582,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 175,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -7640,9 +7597,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7670,7 +7627,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 176,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary-container",
@@ -7715,7 +7672,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 177,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7760,7 +7717,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 178,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -7805,7 +7762,7 @@
    "kind": "number",
    "position": {
     "set": "input",
-    "orderInSet": 5,
+    "orderInSet": 179,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -7816,11 +7773,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"hover\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7847,7 +7803,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 4,
+    "orderInSet": 180,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -7892,7 +7848,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 181,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -7907,11 +7863,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"input\",\"group\":\"period-selector\",\"toggle\":\"selected\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7938,7 +7893,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 182,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -7953,9 +7908,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7983,7 +7938,7 @@
    "kind": "number",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 183,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -7994,11 +7949,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8025,7 +7979,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 184,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -8040,11 +7994,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "transparent",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no fixture part for \"state-layer\" in {\"state\":\"hover\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8071,7 +8024,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 15,
+    "orderInSet": 185,
     "stateOrder": 0
    },
    "value": null,
@@ -8084,7 +8037,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -8113,7 +8066,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 10,
+    "orderInSet": 186,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.font",
@@ -8126,7 +8079,7 @@
     "material": {
      "value": "TitleMedium",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -8154,7 +8107,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 13,
+    "orderInSet": 187,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.weight",
@@ -8165,11 +8118,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8196,7 +8148,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 12,
+    "orderInSet": 188,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.size",
@@ -8207,11 +8159,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8238,7 +8189,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 11,
+    "orderInSet": 189,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.line-height",
@@ -8249,11 +8200,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8280,7 +8230,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 14,
+    "orderInSet": 190,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-medium.tracking",
@@ -8291,11 +8241,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.15px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"period-selector\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8322,7 +8271,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 9,
+    "orderInSet": 191,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -8367,7 +8316,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 8,
+    "orderInSet": 192,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-tertiary-container",
@@ -8412,7 +8361,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 10,
+    "orderInSet": 193,
     "stateOrder": 0
    },
    "value": "1dp",
@@ -8453,7 +8402,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 9,
+    "orderInSet": 194,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -8498,7 +8447,7 @@
    "kind": "shape",
    "position": {
     "set": "input",
-    "orderInSet": 8,
+    "orderInSet": 195,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
@@ -8542,7 +8491,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 7,
+    "orderInSet": 196,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary-container",
@@ -8587,7 +8536,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 7,
+    "orderInSet": 197,
     "stateOrder": 0
    },
    "value": null,
@@ -8600,7 +8549,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -8629,7 +8578,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 198,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-small.font",
@@ -8640,11 +8589,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodySmall",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8671,7 +8619,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 5,
+    "orderInSet": 199,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-small.weight",
@@ -8682,11 +8630,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8713,7 +8660,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 4,
+    "orderInSet": 200,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-small.size",
@@ -8724,11 +8671,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8755,7 +8701,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 201,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-small.line-height",
@@ -8766,11 +8712,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8797,7 +8742,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 6,
+    "orderInSet": 202,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.body-small.tracking",
@@ -8808,11 +8753,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8839,7 +8783,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 203,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -8854,11 +8798,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8885,7 +8828,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 7,
+    "orderInSet": 204,
     "stateOrder": 0
    },
    "value": null,
@@ -8898,7 +8841,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -8927,7 +8870,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 205,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.font",
@@ -8938,11 +8881,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "DisplayLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8969,7 +8911,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 5,
+    "orderInSet": 206,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.weight",
@@ -8980,11 +8922,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9011,7 +8952,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 4,
+    "orderInSet": 207,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.size",
@@ -9022,11 +8963,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "57px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9053,7 +8993,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 208,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.line-height",
@@ -9064,11 +9004,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "64px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9095,7 +9034,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 6,
+    "orderInSet": 209,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-large.tracking",
@@ -9106,11 +9045,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "-0.25px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9137,7 +9075,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 210,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -9152,11 +9090,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9183,7 +9120,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 7,
+    "orderInSet": 211,
     "stateOrder": 0
    },
    "value": null,
@@ -9196,7 +9133,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -9225,7 +9162,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 212,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-medium.font",
@@ -9236,11 +9173,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "DisplayMedium",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "font-family comparison needs a shared font contract"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9267,7 +9203,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 5,
+    "orderInSet": 213,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-medium.weight",
@@ -9278,11 +9214,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9309,7 +9244,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 4,
+    "orderInSet": 214,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-medium.size",
@@ -9320,11 +9255,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "45px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9351,7 +9285,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 215,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-medium.line-height",
@@ -9362,11 +9296,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "52px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9393,7 +9326,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 6,
+    "orderInSet": 216,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.display-medium.tracking",
@@ -9404,11 +9337,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9435,7 +9367,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 217,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -9450,11 +9382,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9481,11 +9412,11 @@
    "kind": "shape",
    "position": {
     "set": "input",
-    "orderInSet": 6,
+    "orderInSet": 218,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": null,
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -9495,11 +9426,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9526,7 +9456,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 5,
+    "orderInSet": 219,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-highest",
@@ -9541,11 +9471,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\",\"group\":\"time-input-field\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9572,7 +9501,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 7,
+    "orderInSet": 220,
     "stateOrder": 0
    },
    "value": null,
@@ -9585,7 +9514,7 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
      "reason": "no resolved M3 value"
     },
@@ -9614,7 +9543,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 221,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.font",
@@ -9627,7 +9556,7 @@
     "material": {
      "value": "LabelMedium",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -9655,7 +9584,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 5,
+    "orderInSet": 222,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.weight",
@@ -9666,11 +9595,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9697,7 +9625,7 @@
    "kind": "dimension",
    "position": {
     "set": "input",
-    "orderInSet": 4,
+    "orderInSet": 223,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.size",
@@ -9708,11 +9636,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9739,7 +9666,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 3,
+    "orderInSet": 224,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.line-height",
@@ -9750,11 +9677,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9781,7 +9707,7 @@
    "kind": "typography",
    "position": {
     "set": "input",
-    "orderInSet": 6,
+    "orderInSet": 225,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium.tracking",
@@ -9792,11 +9718,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.5px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9823,7 +9748,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 226,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -9868,11 +9793,11 @@
    "kind": "shape",
    "position": {
     "set": "input",
-    "orderInSet": 4,
+    "orderInSet": 227,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": null,
+   "resolvedValue": "28px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraLarge",
@@ -9882,11 +9807,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\",\"variant\":\"input\"}"
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "TimeInputTokens.ContainerShape",
@@ -9913,7 +9837,7 @@
    "kind": "elevation",
    "position": {
     "set": "input",
-    "orderInSet": 2,
+    "orderInSet": 228,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level3",
@@ -9954,7 +9878,7 @@
    "kind": "colour",
    "position": {
     "set": "input",
-    "orderInSet": 1,
+    "orderInSet": 229,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container-high",
@@ -10001,70 +9925,10 @@
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "timepicker/dialog-corner/dial",
-   "property": "Dialog corner \u00b7 md.comp.time-picker.container.shape",
-   "materialValue": "CornerExtraLarge",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/dialog-corner/input",
-   "property": "Dialog corner \u00b7 md.comp.time-input.container.shape",
-   "materialValue": "CornerExtraLarge",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
    "row": "timepicker/dialog-top-padding/dial-vertical",
    "property": "Dialog title top padding",
    "materialValue": "24px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-colour/input",
-   "property": "Time field tone \u00b7 md.comp.time-input.time-input-field.container.color",
-   "materialValue": "SurfaceContainerHighest",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-colour/input/focus",
-   "property": "Focused time field tone \u00b7 md.comp.time-input.time-input-field.focus.container.color",
-   "materialValue": "PrimaryContainer",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-font/input",
-   "property": "Time field label \u00b7 md.comp.time-input.time-input-field.label-text.font",
-   "materialValue": "DisplayMedium",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-label-colour/input",
-   "property": "Time field label \u00b7 md.comp.time-input.time-input-field.label-text.color",
-   "materialValue": "OnSurface",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-label-colour/input/focus",
-   "property": "Focused time field label \u00b7 md.comp.time-input.time-input-field.focus.label-text.color",
-   "materialValue": "OnPrimaryContainer",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-label-colour/input/hover",
-   "property": "Hovered time field label \u00b7 md.comp.time-input.time-input-field.hover.label-text.color",
-   "materialValue": "OnSurface",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/field-shape/input",
-   "property": "Time field shape \u00b7 md.comp.time-input.time-input-field.container.shape",
-   "materialValue": "CornerSmall",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/focus-indicator/input/period-focus",
-   "property": "Period button focus indicator",
-   "materialValue": "3px solid Secondary at 2px",
-   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
   },
   {
    "row": "timepicker/inline-embedding/input/rest",
@@ -10073,9 +9937,153 @@
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
-   "row": "timepicker/period-tracking/dial",
-   "property": "Period label tracking \u00b7 md.comp.time-picker.period-selector.label-text.tracking",
-   "materialValue": "TitleMedium",
+   "row": "timepicker/probe/scroll-field/active-caret-color",
+   "property": "Scroll field active caret colour",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/active-container-disabled-outline-color",
+   "property": "Scroll field active disabled outline colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/active-container-disabled-outline-opacity",
+   "property": "Scroll field active disabled outline opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/active-container-outline-color",
+   "property": "Scroll field active container outline colour",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/active-container-outline-width",
+   "property": "Scroll field active container outline width",
+   "materialValue": "2px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/active-item-selected-color",
+   "property": "Scroll field active selected item colour",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/active-item-selected-disabled-color",
+   "property": "Scroll field active disabled item colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/container-2-digits-min-width",
+   "property": "Scroll field 2-digit min width",
+   "materialValue": "100px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/container-color",
+   "property": "Scroll field container colour",
+   "materialValue": "SurfaceContainerLowest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/container-disabled-opacity",
+   "property": "Scroll field disabled container opacity",
+   "materialValue": "1",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/container-height",
+   "property": "Scroll field container height",
+   "materialValue": "120px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/container-min-height",
+   "property": "Scroll field container min height",
+   "materialValue": "auto",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/container-shape",
+   "property": "Scroll field container shape",
+   "materialValue": "CornerLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/focused-indicator-color",
+   "property": "Scroll field focus indicator colour",
+   "materialValue": "Secondary",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/focused-indicator-offset",
+   "property": "Scroll field focus indicator outer offset",
+   "materialValue": "2px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/focused-indicator-thickness",
+   "property": "Scroll field focus indicator thickness",
+   "materialValue": "3px",
+   "reason": "composite focus indicator (colour, thickness, offset); no single M3 token"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/focused-state-layer-opacity",
+   "property": "Scroll field focus state-layer opacity",
+   "materialValue": "0",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/hovered-state-layer-opacity",
+   "property": "Scroll field hover state-layer opacity",
+   "materialValue": "0.08",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/item-disabled-opacity",
+   "property": "Scroll field disabled item opacity",
+   "materialValue": "0.38",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/item-selected-color",
+   "property": "Scroll field selected item colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/item-selected-type",
+   "property": "Scroll field selected item typography",
+   "materialValue": "57px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/item-unselected-color",
+   "property": "Scroll field unselected item colour",
+   "materialValue": "Outline",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/item-unselected-type",
+   "property": "Scroll field unselected item typography",
+   "materialValue": "45px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/items-gap",
+   "property": "Scroll field items gap",
+   "materialValue": "0px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/scroll-field/state-layer-color",
+   "property": "Scroll field hover state-layer colour",
+   "materialValue": "OnSurface",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -10083,61 +10091,13 @@
    "property": "Scroll variant",
    "materialValue": "Present",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/separator-colour/input",
-   "property": "Separator tone \u00b7 md.comp.time-input.time-input-field.separator.color",
-   "materialValue": "OnSurface",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/separator-font/input",
-   "property": "Separator \u00b7 md.comp.time-input.time-input-field.separator.font",
-   "materialValue": "DisplayLarge",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/separator-width",
-   "property": "Separator width \u00b7 md.comp.time-pickers.separator.width",
-   "materialValue": "16px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/supporting-colour/input",
-   "property": "Supporting text tone \u00b7 md.comp.time-input.time-input-field.supporting-text.color",
-   "materialValue": "OnSurfaceVariant",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/supporting-font/input",
-   "property": "Supporting text \u00b7 md.comp.time-input.time-input-field.supporting-text.font",
-   "materialValue": "BodySmall",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/time-field-height/input",
-   "property": "Time field height \u00b7 md.comp.time-input.time-input-field.container.height",
-   "materialValue": "72px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/time-field-width/input",
-   "property": "Time field width \u00b7 md.comp.time-input.time-input-field.container.width",
-   "materialValue": "96px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
-  },
-  {
-   "row": "timepicker/time-selector-width/dial-vertical-24h",
-   "property": "Time selector width \u00b7 md.comp.time-picker.time-selector.24h-vertical.container.width",
-   "materialValue": "114px",
-   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 134,
-  "mappedRows": 110,
-  "unmappedRows": 24,
-  "materialTokens": 84,
+  "rowsWithMaterialValue": 261,
+  "mappedRows": 231,
+  "unmappedRows": 30,
+  "materialTokens": 190,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -10155,97 +10115,97 @@
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldContainerColor",
    "generated": "md.comp.time-input.time.field.container.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldContainerHeight",
    "generated": "md.comp.time-input.time.field.container.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldContainerShape",
    "generated": "md.comp.time-input.time.field.container.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldContainerWidth",
    "generated": "md.comp.time-input.time.field.container.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldFocusContainerColor",
    "generated": "md.comp.time-input.time.field.focus.container.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldFocusLabelTextColor",
    "generated": "md.comp.time-input.time.field.focus.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldFocusOutlineColor",
    "generated": "md.comp.time-input.time.field.focus.outline.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldFocusOutlineWidth",
    "generated": "md.comp.time-input.time.field.focus.outline.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldHoverLabelTextColor",
    "generated": "md.comp.time-input.time.field.hover.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldLabelTextColor",
    "generated": "md.comp.time-input.time.field.label-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldLabelTextFont",
    "generated": "md.comp.time-input.time.field.label-text.font",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldSeparatorColor",
    "generated": "md.comp.time-input.time.field.separator.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldSeparatorFont",
    "generated": "md.comp.time-input.time.field.separator.font",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldSupportingTextColor",
    "generated": "md.comp.time-input.time.field.supporting-text.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimeInputTokens.kt",
    "symbol": "TimeFieldSupportingTextFont",
    "generated": "md.comp.time-input.time.field.supporting-text.font",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "TimePickerTokens.kt",
    "symbol": "TimeSelector24HVerticalContainerWidth",
    "generated": "md.comp.time-picker.time.selector24.h.vertical.container.width",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

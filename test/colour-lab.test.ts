@@ -26,7 +26,7 @@ describe('Colour Lab', () => {
     expect(html).not.toContain('material/styles/base.css');
     expect(html).not.toContain('id="styles-export"');
     expect(html).not.toMatch(/<script[^>]+src="\/dist\/theme-app\.[a-f0-9]{10}\.js"/);
-    expect(html.match(/data-role-copy=/g)).toHaveLength(40);
+    expect(html.match(/data-role-copy=/g)).toHaveLength(41);
     expect(html.match(/data-seed=/g)).toHaveLength(6);
     expect(html.match(/data-sample=/g)).toHaveLength(3);
     // A hidden Styles section (src/shared/visibility.ts) is served but neither in the sitemap nor in search.
@@ -42,12 +42,12 @@ describe('Colour Lab', () => {
   });
   test('the inspector and CSS export contain every role the public API actually writes', () => {
     const tokens = tokensFor(createSchemeByName(LAB_DEFAULT.seed));
-    expect(LAB_ROLES).toHaveLength(40);
-    expect(new Set(LAB_ROLES).size).toBe(40);
+    expect(LAB_ROLES).toHaveLength(41);
+    expect(new Set(LAB_ROLES).size).toBe(41);
     expect([...Object.keys(tokens)].sort()).toEqual([...LAB_ROLES].sort());
     const css = labCss(tokens);
     expect(css).toStartWith(':root {');
-    expect(css.match(/--mtrl-sys-color-/g)).toHaveLength(40);
+    expect(css.match(/--mtrl-sys-color-/g)).toHaveLength(41);
     for (const role of LAB_ROLES) expect(css).toContain('--mtrl-sys-color-' + role + ': ' + tokens[role]);
   });
   test('three-line JavaScript exports use the corresponding tree-shakeable factory and current options', () => {

@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "progress-indicators",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/progress-indicators/specs",
  "activeTokens": 38,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 10,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "20dp",
@@ -70,7 +70,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -96,8 +96,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -115,7 +115,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary-container",
@@ -141,8 +141,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "secondaryContainer",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -160,7 +160,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -186,8 +186,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "primary",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -205,7 +205,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": null,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -230,8 +230,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -249,7 +249,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -274,8 +274,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": "md.sys.shape.corner.full",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -293,7 +293,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 2,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -318,8 +318,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 4.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -337,7 +337,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -348,11 +348,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -360,8 +359,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 4.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -379,7 +378,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 8,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -390,11 +389,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -402,8 +400,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 4.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -421,7 +419,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -432,11 +430,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The stop is a painted canvas path with its own diameter reading."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -444,8 +441,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 4.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -463,7 +460,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 10,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -474,11 +471,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The generic gap lacks a layout. Its measured geometry differs between linear and circular indicators."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -486,8 +482,8 @@
      "method": "declared"
     },
     "flutter": {
-     "value": 4.0,
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     }
    }
@@ -505,7 +501,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": null,
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -546,7 +542,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 1,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "10dp",
@@ -587,7 +583,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 3,
+    "orderInSet": 13,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -628,7 +624,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 4,
+    "orderInSet": 14,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -669,7 +665,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 5,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -710,7 +706,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 7,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space0",
@@ -751,7 +747,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 8,
+    "orderInSet": 17,
     "stateOrder": 0
    },
    "value": "3dp",
@@ -792,7 +788,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 9,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -833,7 +829,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 6,
+    "orderInSet": 19,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -874,7 +870,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": null,
+    "orderInSet": 20,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -885,11 +881,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"linear.thick.height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -916,7 +911,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 0
    },
    "value": "14dp",
@@ -927,11 +922,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"linear.thick.with-wave.height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -958,7 +952,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 2,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -969,11 +963,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1000,7 +993,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 3,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -1011,11 +1004,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1042,7 +1034,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 4,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -1053,11 +1045,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The stop is a painted canvas path with its own diameter reading."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1084,7 +1075,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 5,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -1095,11 +1086,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The track gap needs the fixture's endpoint measurement, including cap geometry."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1126,7 +1116,7 @@
    "kind": "dimension",
    "position": {
     "set": "linear",
-    "orderInSet": 6,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "2dp",
@@ -1137,11 +1127,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The stop inset uses the painted stop's bounds and the trailing canvas edge."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1168,7 +1157,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": null,
+    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -1185,8 +1174,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "40.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1209,7 +1198,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 2,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -1250,7 +1239,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 5,
+    "orderInSet": 29,
     "stateOrder": 0
    },
    "value": "1.6dp",
@@ -1261,9 +1250,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1.9px",
+     "value": "1.6px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1291,7 +1280,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 6,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "15dp",
@@ -1302,9 +1291,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "18px",
+     "value": "15px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1332,7 +1321,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 4,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -1343,9 +1332,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "3.2px",
+     "value": "4px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1373,7 +1362,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 3,
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -1414,7 +1403,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 1,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -1455,7 +1444,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": null,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "52dp",
@@ -1466,11 +1455,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"circular.thick.size\""
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1497,7 +1485,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 1,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -1508,11 +1496,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1539,7 +1526,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 2,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "8dp",
@@ -1550,11 +1537,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Stroke thickness is read from the canvas drawing, independently of the canvas box."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1581,7 +1567,7 @@
    "kind": "dimension",
    "position": {
     "set": "circular",
-    "orderInSet": 3,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": "4dp",
@@ -1592,11 +1578,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "The track gap needs the fixture's endpoint measurement, including cap geometry."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1613,17 +1598,17 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 25,
-  "mappedRows": 25,
+  "rowsWithMaterialValue": 40,
+  "mappedRows": 40,
   "unmappedRows": 0,
-  "materialTokens": 23,
+  "materialTokens": 38,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
   "composeTokensTotal": 23,
   "mappedDirect": 3,
-  "mappedByPointer": 1,
-  "unmapped": 19,
+  "mappedByPointer": 0,
+  "unmapped": 20,
   "check": {
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
@@ -1634,115 +1619,121 @@
    "file": "CircularProgressIndicatorTokens.kt",
    "symbol": "ActiveThickness",
    "generated": "md.comp.circular-progress-indicator.active.thickness",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "CircularProgressIndicatorTokens.kt",
    "symbol": "ActiveWaveAmplitude",
    "generated": "md.comp.circular-progress-indicator.active.wave.amplitude",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "CircularProgressIndicatorTokens.kt",
    "symbol": "ActiveWaveWavelength",
    "generated": "md.comp.circular-progress-indicator.active.wave.wavelength",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
+  },
+  {
+   "file": "CircularProgressIndicatorTokens.kt",
+   "symbol": "Size",
+   "generated": "md.comp.circular-progress-indicator.size",
+   "reason": "no such active M3 token"
   },
   {
    "file": "CircularProgressIndicatorTokens.kt",
    "symbol": "TrackActiveSpace",
    "generated": "md.comp.circular-progress-indicator.track.active.space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "CircularProgressIndicatorTokens.kt",
    "symbol": "TrackThickness",
    "generated": "md.comp.circular-progress-indicator.track.thickness",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "CircularProgressIndicatorTokens.kt",
    "symbol": "WaveSize",
    "generated": "md.comp.circular-progress-indicator.wave.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "ActiveThickness",
    "generated": "md.comp.linear-progress-indicator.active.thickness",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "ActiveWaveAmplitude",
    "generated": "md.comp.linear-progress-indicator.active.wave.amplitude",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "ActiveWaveWavelength",
    "generated": "md.comp.linear-progress-indicator.active.wave.wavelength",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "Height",
    "generated": "md.comp.linear-progress-indicator.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "IndeterminateActiveWaveWavelength",
    "generated": "md.comp.linear-progress-indicator.indeterminate.active.wave.wavelength",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "StopSize",
    "generated": "md.comp.linear-progress-indicator.stop.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "StopTrailingSpace",
    "generated": "md.comp.linear-progress-indicator.stop.trailing-space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "TrackActiveSpace",
    "generated": "md.comp.linear-progress-indicator.track.active.space",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "TrackThickness",
    "generated": "md.comp.linear-progress-indicator.track.thickness",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "LinearProgressIndicatorTokens.kt",
    "symbol": "WaveHeight",
    "generated": "md.comp.linear-progress-indicator.wave.height",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "ProgressIndicatorTokens.kt",
    "symbol": "ActiveShape",
    "generated": "md.comp.progress-indicator.active.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "ProgressIndicatorTokens.kt",
    "symbol": "StopColor",
    "generated": "md.comp.progress-indicator.stop.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "ProgressIndicatorTokens.kt",
    "symbol": "StopShape",
    "generated": "md.comp.progress-indicator.stop.shape",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }

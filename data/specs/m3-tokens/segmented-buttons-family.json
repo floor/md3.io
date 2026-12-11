@@ -1,17 +1,17 @@
 {
- "schema": 3,
+ "schema": 4,
  "family": "segmented-buttons",
- "source": "https://m3.material.io design-system database (dsdb)",
- "carbon": "2026-12-01_23-50-07",
- "read": "2026-12-06",
+ "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+ "read": "2026-12-09",
  "page": "https://m3.material.io/components/segmented-buttons/specs",
  "activeTokens": 46,
- "materialRef": "b5f454dca",
+ "materialRef": "v3.18.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "b5f454dca55277ac4846a2d9dbb722cc9e149ba9",
-   "date": "2026-12-07"
+   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
+   "date": "2026-12-09"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -29,7 +29,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -70,7 +70,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -111,7 +111,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -156,7 +156,7 @@
    "kind": "shape",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -245,7 +245,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -286,7 +286,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "1dp",
@@ -327,7 +327,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 7,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -372,7 +372,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 8,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -417,7 +417,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 9,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -462,7 +462,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 10,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -507,7 +507,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 11,
     "stateOrder": 3
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -548,7 +548,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 12,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -593,7 +593,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 13,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -638,7 +638,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 14,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -683,7 +683,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 15,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -728,7 +728,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 16,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -773,7 +773,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 17,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -818,7 +818,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 18,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -859,7 +859,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 19,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -904,7 +904,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 20,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -949,7 +949,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 21,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -994,7 +994,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 22,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1039,7 +1039,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 23,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1084,7 +1084,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 24,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1129,7 +1129,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 25,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -1170,7 +1170,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 26,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1215,7 +1215,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 27,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -1260,7 +1260,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 28,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1301,7 +1301,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 29,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1346,7 +1346,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 30,
     "stateOrder": 4
    },
    "value": "0.38",
@@ -1387,7 +1387,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 31,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1432,7 +1432,7 @@
    "kind": "number",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 32,
     "stateOrder": 4
    },
    "value": "0.12",
@@ -1473,7 +1473,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 33,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -1518,7 +1518,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "18dp",
@@ -1535,8 +1535,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "18.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1559,7 +1559,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 35,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1574,15 +1574,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "the shared rest cases name the selected and unselected icons distinctly; the part lookup cannot qualify by toggle"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
-     "value": "OutlinedSegmentedButtonTokens.SelectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1605,7 +1604,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 36,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1626,8 +1625,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1650,7 +1649,7 @@
    "kind": "typography",
    "position": {
     "set": "outlined",
-    "orderInSet": 8,
+    "orderInSet": 37,
     "stateOrder": 0
    },
    "value": null,
@@ -1663,9 +1662,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-yet-measured",
+     "status": "no-value",
      "method": "measured",
-     "reason": "no resolved M3 value for type"
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
     },
     "compose": {
      "value": null,
@@ -1692,7 +1691,7 @@
    "kind": "typography",
    "position": {
     "set": "outlined",
-    "orderInSet": 3,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -1703,11 +1702,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for Font"
+     "status": "drift-candidate",
+     "method": "measured"
     },
     "compose": {
      "value": "OutlinedSegmentedButtonTokens.LabelTextFont",
@@ -1734,7 +1732,7 @@
    "kind": "typography",
    "position": {
     "set": "outlined",
-    "orderInSet": 7,
+    "orderInSet": 39,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -1745,11 +1743,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for Weight"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1776,7 +1773,7 @@
    "kind": "dimension",
    "position": {
     "set": "outlined",
-    "orderInSet": 5,
+    "orderInSet": 40,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
@@ -1787,11 +1784,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for Size"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1818,7 +1814,7 @@
    "kind": "typography",
    "position": {
     "set": "outlined",
-    "orderInSet": 4,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.line-height",
@@ -1829,11 +1825,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for LineHeight"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1860,7 +1855,7 @@
    "kind": "typography",
    "position": {
     "set": "outlined",
-    "orderInSet": 6,
+    "orderInSet": 42,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -1871,11 +1866,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no resolved M3 value for Tracking"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1902,7 +1896,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 2,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
@@ -1947,7 +1941,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1992,7 +1986,7 @@
    "kind": "colour",
    "position": {
     "set": "outlined",
-    "orderInSet": 1,
+    "orderInSet": 45,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -2033,6 +2027,12 @@
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
+   "row": "segmented-button/checkmark-size",
+   "property": "Checkmark size",
+   "materialValue": "18px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
    "row": "segmented-button/height/density-minus-1",
    "property": "Container height at negative density",
    "materialValue": "36px",
@@ -2064,10 +2064,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 47,
-  "mappedRows": 41,
-  "unmappedRows": 6,
-  "materialTokens": 39,
+  "rowsWithMaterialValue": 53,
+  "mappedRows": 46,
+  "unmappedRows": 7,
+  "materialTokens": 45,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -2085,19 +2085,19 @@
    "file": "OutlinedSegmentedButtonTokens.kt",
    "symbol": "SelectedIconColor",
    "generated": "md.comp.outlined-segmented-button.selected.icon.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "OutlinedSegmentedButtonTokens.kt",
    "symbol": "UnselectedIconColor",
    "generated": "md.comp.outlined-segmented-button.unselected.icon.color",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   },
   {
    "file": "OutlinedSegmentedButtonTokens.kt",
    "symbol": "IconSize",
    "generated": "md.comp.outlined-segmented-button.icon.size",
-   "reason": "no such M3 token"
+   "reason": "no such active M3 token"
   }
  ]
 }
