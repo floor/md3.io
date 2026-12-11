@@ -432,7 +432,11 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   // material's measurements with no M3 token, after the sets: their own short folder.
   const extra = unmapped.length ? `<details class="token-group token-unmapped"><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">Measured by material, with no M3 token</span><span class="token-group__count">${unmapped.length}</span>${symbols.expandMore}</summary>`
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped" data-text="${escape(`${row.property} ${row.row}`.toLowerCase())}" data-measured><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
-  return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}`
-    // The dots' legend, after the list.
-    + `${tokenLegend(tokens, tokens.filter(t => t.set === sets[0]))}</div>`;
+  return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}</div>`;
 }
+
+/** The marks' legend for the token table, shown just before it (the owner, 2026-12-11); the first set is the one shown. */
+export const tokenTableLegend = (tokens: Token[]) => {
+  const first = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b))[0];
+  return tokenLegend(tokens, tokens.filter(t => t.set === first));
+};

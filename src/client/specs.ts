@@ -207,7 +207,7 @@ registerPage('specs', (content, life) => {
         else if (opened) group.open = opened.get(group) ?? group.open;
       }
       if (!query && !only) opened = null;
-      for (const legend of tokenTable.querySelectorAll<HTMLElement>('[data-status-legend]')) {
+      for (const legend of page.querySelectorAll<HTMLElement>('[data-status-legend]')) {
         legend.hidden = !sets.some(set => !set.hidden && [...set.querySelectorAll<HTMLElement>('.token-row:not([hidden])')].some(row => row.dataset.tokenStatuses?.split(' ').includes(legend.dataset.statusLegend!)));
       }
       if (empty) empty.hidden = sets.some(set => !set.hidden && set.querySelector('.token-group:not([hidden])'));
