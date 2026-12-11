@@ -212,7 +212,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .install code span { color: var(--text-dim); }
 .hero__notes { display: flex; gap: 8px 16px; justify-content: center; flex-wrap: wrap; color: var(--text-dim); font-size: var(--fs-xs); margin-top: 25px; }
 .landing-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 0; }
-.landing-features h2 { font-size: var(--fs-lg); margin: 6px 0 8px; }
+/* Bold as before material 3.18.0, whose type base gives a bare h2 headline medium's weight (the owner, 2026-12-11). */
+.landing-features h2 { font-size: var(--fs-lg); font-weight: 700; margin: 6px 0 8px; }
 .landing-features p { font-size: var(--fs-base); color: var(--text-muted); }
 .landing-features.landing-features--reasons { row-gap: 56px; }
 /* Tree-shaking: text and code, then the measured bars. */

@@ -68,7 +68,7 @@
 .matrix-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-low); }
 /* A component's page: one panel holds the list's header, its filters, the column names and the rows. clip, not
    hidden, so the column names stay sticky. */
-.matrix-panel { margin-top: 24px; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: clip; background: var(--mtrl-sys-color-surface-container-low); }
+.matrix-panel { margin-top: 24px; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 20px; overflow: clip; background: var(--mtrl-sys-color-surface-container-low); }
 .matrix-panel .matrix-section { padding-top: 0; }
 .matrix-panel .matrix-section + .matrix-section { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .matrix-panel .matrix-section__head { padding: 20px 24px 12px; }
@@ -173,6 +173,12 @@
 
 /* On a component's page the matrix sits in the article (.md): its own type, not the article's. */
 .md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin: 0 0 12px; padding: 0; border: 0; font: 400 28px/36px var(--font-sans); }
+/* The page's titles in M3's display large, as m3.material.io's own (the owner, 2026-12-11). */
+.md .matrix :is(h2#matrix-summary, .matrix-masthead--tokens h2) { margin-bottom: 16px; font: 400 var(--mtrl-sys-typescale-display-large-font-size, 57px)/var(--mtrl-sys-typescale-display-large-line-height, 64px) var(--font-sans); letter-spacing: var(--mtrl-sys-typescale-display-large-letter-spacing, -0.25px); }
+/* The marks' legend just before the list (the owner, 2026-12-11). */
+.matrix-masthead--tokens .token-legend { margin-top: 16px; padding: 0; border-top: 0; }
+/* The cards' names on one line where they fit, "Compose Material 3 1.5.0" included (the owner, 2026-12-11): M3's title large. */
+.matrix-impl-card .component-card__body h3 { font-size: 22px; line-height: 28px; }
 /* Room between the lede and the cards, and before the token list's own heading (the owner, 2026-12-06). */
 .md .matrix > .matrix-masthead .matrix-lede { margin-bottom: 40px; }
 .matrix > .matrix-masthead--tokens { margin-top: 56px; }

@@ -16,7 +16,7 @@ import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db'
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
 import type { LiveHeadCounts } from './specs-live';
-import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, type Token } from './specs-tokens';
+import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenTableLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, type Token } from './specs-tokens';
 import { specsPublic } from '../shared/visibility';
 
 type Status = 'match' | 'drift' | 'no-value';
@@ -380,9 +380,11 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     : flutter ? `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in three of its implementations: material, for the web; ${escape(composeFullName)}; and Flutter's Material 3. Token by token: each value, and whether it matches.`
     : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Flutter's Material 3 has no values for it here yet. Token by token: each value, and whether it matches.`;
   // The token list's own heading after the cards, as M3's "Tokens & specs" (the owner, 2026-12-06).
+  // The marks' legend sits just before the list (the owner, 2026-12-11).
   const tokensHeading = `<header class="matrix-masthead matrix-masthead--tokens"><h2 id="${escape(component.id)}-title">Tokens &amp; specs</h2>`
-    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in each implementation.</p></header>`;
-  const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">Specs</h2>`
+    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in each implementation.</p>${m3 ? tokenTableLegend(m3.tokens) : ''}</header>`;
+  // The page's title names the component, as large as M3's own (the owner, 2026-12-11: display large, 57px).
+  const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">${escape(component.name)} specs</h2>`
     + `<p class="matrix-lede">${lede}${specsPublic ? ' <a class="text-link" href="/specs/">Every component</a>' : ''}</p>`
     + `</header>`;
   const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
@@ -412,7 +414,8 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
       + `<p class="matrix-empty" hidden>No property of ${escape(component.name)} matches the filters.</p></section>`;
   }).join('');
 
-  return { name: component.name, toc: [{ id: 'matrix-summary', title: 'Specs' }, { id: `${component.id}-title`, title: m3 ? 'Tokens & specs' : 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
+  // The tab's own "Specs" link leads the list and points at the page title (on-this-page.ts).
+  return { name: component.name, toc: [{ id: `${component.id}-title`, title: m3 ? 'Tokens & specs' : 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
     html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };

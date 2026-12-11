@@ -12,10 +12,7 @@ export function releaseSiteUrl(release: 'latest' | 'next', current: string): str
   return destination.href;
 }
 
-/** The same page on the stable site. A component Specs tab, which stable does not offer, opens that component's Overview. */
+/** The same page on the stable site; a component's Specs tab is there too (the owner, 2026-12-11). */
 export function stableSwitchUrl(current: string): string {
-  const source = new URL(current);
-  const specs = /^\/components\/([a-z-]+)\/specs\/$/.exec(source.pathname);
-  if (specs) source.pathname = `/components/${specs[1]}/`;
-  return releaseSiteUrl('latest', source.href);
+  return releaseSiteUrl('latest', current);
 }

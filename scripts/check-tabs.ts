@@ -23,7 +23,10 @@ import { checkTabsRecycle, checkTabsSlugs } from './check-tabs-options';
 import { assertComponentRoot, componentRootClass, isRootClass } from './check-tabs-roots';
 
 const root = resolve(import.meta.dir, '..');
-const scratch = resolve(root, 'node_modules/.scratch-check-tabs');
+// One scratch dir per run: parallel shards bundle here at the same time, and the
+// cleanups below remove only this run's dir. Under node_modules so Bun.build
+// resolves modules from it exactly as before.
+const scratch = resolve(root, `node_modules/.scratch-check-tabs-${process.env.CHECK_TABS_ONLY_BATCH ?? 'all'}-${process.pid}`);
 await mkdir(scratch, { recursive: true });
 
 // --- Plugins for Bun.build ---

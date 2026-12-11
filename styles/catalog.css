@@ -344,6 +344,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
 .property-legend li { display: flex; align-items: center; gap: 12px; color: var(--text-muted); }
 .property-legend code { font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); background: none; padding: 0; }
+/* The legend's numbers as m3.material.io's: a 24 by 32 tile with 12px corners, not a circle (the owner, 2026-12-11). */
+.property-legend .property-number { width: 24px; min-width: 24px; height: 32px; padding: 0; border-radius: 12px; }
 /* Open menus rise above their FAB: room above, and apart. */
 .catalog-visual.property-stage--menus { padding-top: 176px; gap: 32px 120px; }
 @media (max-width: 839px) { .catalog-visual.property-stage--menus { flex-wrap: nowrap; gap: 32px 72px; } }
@@ -372,6 +374,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-section { scroll-margin-top: 96px; min-width: 0; }
 .property-section__heading { margin-bottom: 16px; }
 .property-section__heading h2, .md .property-section__heading h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
+/* Every section title of a component's pages in M3's display large, 57px, as m3.material.io's (the owner, 2026-12-11). */
+.property-section__heading h2, .md .property-section__heading h2, .component-tab-page .md > h2 { font: 400 var(--mtrl-sys-typescale-display-large-font-size, 57px)/var(--mtrl-sys-typescale-display-large-line-height, 64px) var(--font-sans); letter-spacing: var(--mtrl-sys-typescale-display-large-letter-spacing, -0.25px); }
+.property-section__heading h2, .md .property-section__heading h2 { margin-bottom: 8px; }
 /* The sentence takes the section's width: no buttons sit beside it. */
 .property-section__heading p { margin: 0; color: var(--text-muted); }
 /* A line beside a circle: the line its usual length, the circle its own size. */
@@ -537,9 +542,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
 .property-app--refresh > m-list { width: 100%; }
 .playground > .property-app--refresh { height: 216px; }
-.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 0; box-sizing: border-box; }
+/* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
+.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 0; box-sizing: border-box; }
 .property-app--search > m-search { flex: none; }
-.property-app--search > m-list { margin-inline: -12px; }
 .property-app--snack > m-list { display: block; }
 .property-app--snack > picture { display: block; width: 100%; height: 100%; }
 .property-app--snack > img, .property-app--snack > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -846,12 +851,20 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* The open view stays in the phone (src/client/catalog/search.ts): the frame is its containing block, and clips it. */
 .property-search-frame { position: relative; contain: layout paint; }
 .property-search-frame--fullscreen.property-search-frame--contained { background: var(--mtrl-sys-color-surface); }
-.property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface-container-high); }
+/* An app's surface behind the divided bar too (the owner, 2026-12-10): in the view's own colour, the resting bar (a pill in
+   surface-container-high) vanished and read as the open header, so material's open and close looked erratic. */
+.property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface); }
 .property-search-frame--docked { padding: 10px; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 14%, var(--mtrl-sys-color-surface)); }
 .property-search-frame__card { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-surface); box-shadow: 0 2px 12px color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 18%, transparent); }
 .property-search-frame--divided .property-search-frame__card { background: var(--mtrl-sys-color-surface-container-high); }
 .property-search-results__bar { padding: 8px 10px 4px; flex: none; }
 .property-search-results__bar > m-search { display: block; width: 100%; }
+/* Contained and fullscreen, the search spans the phone's screen, as the open view does (the owner, 2026-12-10), so
+   material's own motion shows: its bar rests 24px in from each edge and opens to 12px, at the same top. */
+.property-search-frame--fullscreen.property-search-frame--contained .property-search-results__bar { padding: 12px 0 4px; }
+/* Divided and fullscreen, the scene's divider sits where the open view draws its own, under its 72px header (the owner,
+   2026-12-10), so the line stays put as the view opens and closes. */
+.property-search-frame--fullscreen.property-search-frame--divided .property-search-results__bar { padding-bottom: 8px; }
 .property-search-results__heading { margin: 8px 16px 2px; font: 500 12px/16px Roboto, sans-serif; letter-spacing: 0.4px; color: var(--mtrl-sys-color-on-surface-variant); flex: none; }
 .property-search-results__list { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 .property-search-results__row { display: flex; align-items: center; gap: 2px; padding-inline-end: 6px; }

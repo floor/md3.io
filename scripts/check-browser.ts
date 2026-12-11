@@ -11,7 +11,7 @@ import { playgroundPublic } from '../src/shared/visibility';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const base = server.url.toString();
-const output = resolve(import.meta.dir, '../analysis/browser');
+const output = resolve(import.meta.dir, '../analysis/browser/check-browser');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const errors: string[] = [];

@@ -19,9 +19,9 @@ describe('stable switch target', () => {
     expect(stableSwitchUrl('http://127.0.0.1:4301/get-started/?x=1#install')).toBe('http://127.0.0.1:4300/get-started/?x=1#install');
     expect(stableSwitchUrl('http://localhost:4301/components/button/#code')).toBe('http://localhost:4300/components/button/#code');
   });
-  test('a component Specs tab opens that component\'s Overview', () => {
-    expect(stableSwitchUrl('https://next.md3.io/components/button/specs/?framework=react#density')).toBe('https://md3.io/components/button/?framework=react#density');
-    expect(stableSwitchUrl('http://localhost:4301/components/button/specs/?framework=react#density')).toBe('http://localhost:4300/components/button/?framework=react#density');
+  test('a component Specs tab stays on its Specs tab', () => {
+    expect(stableSwitchUrl('https://next.md3.io/components/button/specs/?framework=react#density')).toBe('https://md3.io/components/button/specs/?framework=react#density');
+    expect(stableSwitchUrl('http://localhost:4301/components/button/specs/?framework=react#density')).toBe('http://localhost:4300/components/button/specs/?framework=react#density');
     expect(stableSwitchUrl('https://next.md3.io/components/button/develop/')).toBe('https://md3.io/components/button/develop/');
   });
 });
@@ -57,10 +57,9 @@ describe('preview toolbar', () => {
     expect(stableBody).toContain('id="release-toolbar"');
     expect(stableBody).not.toContain('data-preview-label');
   });
-  test('the rendered Specs switch targets Overview and keeps the query', async () => {
+  test('the rendered Specs switch keeps the Specs tab and the query', async () => {
     const body = await (await preview(request('/components/button/specs/?framework=react'))).text();
-    expect(body).toContain('data-href="http://localhost:4300/components/button/?framework=react"');
-    expect(body).not.toContain('data-href="http://localhost:4300/components/button/specs/');
+    expect(body).toContain('data-href="http://localhost:4300/components/button/specs/?framework=react"');
     expect(body).toContain('data-href="http://localhost:4301/components/button/specs/?framework=react"');
   });
 });
