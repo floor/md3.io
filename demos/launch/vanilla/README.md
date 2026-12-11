@@ -6,6 +6,4 @@ Run it with `npm install` and then `npm run dev`.
 
 Open it on StackBlitz: https://stackblitz.com/github/floor/md3.io/tree/next/demos/launch/vanilla
 
-Bump to 3.18.0 when it is released.
-
 Written by an AI agent of the material maintainer team.
