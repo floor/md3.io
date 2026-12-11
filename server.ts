@@ -440,7 +440,8 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
   // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed; after Develop,
   // with m3.material.io's Specs icon (style, on https://m3.material.io/components/buttons/specs, read 2026-12-06).
   ...(specsPublic ? [{ label: 'Specs', href: '/specs/', icon: 'style', selectedIcon: 'style-fill' }] : []),
-  { label: 'Styles', href: '/styles/', icon: 'palette' },
+  // Filled when selected, as Components (the owner, 2026-12-11).
+  { label: 'Styles', href: '/styles/', icon: 'palette', selectedIcon: 'palette-fill' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
 ];
@@ -452,7 +453,8 @@ const primaryRail = (current: string): string => {
   let markup = railCache.get(current);
   if (!markup) {
     // Home is a Material shape, in the rail's own color (the owner, 2026-11-30).
-    const items = [{ label: 'Home', href: '/', icon: HOME_ICON, selectedIcon: HOME_ICON_SELECTED }, ...primaryDestinations]
+    // Home keeps its outline when selected (the owner, 2026-12-11); the header's mark stays filled.
+    const items = [{ label: 'Home', href: '/', icon: HOME_ICON }, ...primaryDestinations]
       .map(item => `<m-navigation-rail-item value="${item.href}" href="${item.href}" icon="${railAttr(icon(item.icon))}"${'selectedIcon' in item && item.selectedIcon ? ` selected-icon="${railAttr(icon(item.selectedIcon))}"` : ''}>${item.label}</m-navigation-rail-item>`).join('');
     const opener = `<button type="button" class="site-icon-button site-nav-button" id="site-nav-open" aria-label="Expand navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-nav-dialog" hidden>${icon('menu')}</button>`;
     markup = renderElement('m-navigation-rail', { ...(current ? { value: current } : {}), 'no-toggle': true, 'aria-label': 'Primary navigation' }, `<div slot="header" class="site-rail-top ${HEADER_SCOPE}">RAIL_HEADER</div>${items}`, renderStyles)
