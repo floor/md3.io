@@ -16,9 +16,10 @@ export const stylesPublic = typeof process !== 'undefined' && !!process.env?.MD3
 // Specs tab shows under `bun run dev` (2026-12-01). The owner, 2026-12-08: "Can we make the specs page of the
 // components visible in next.md3.io?" — a component's Specs tab also shows on the next preview
 // (MD3_PREVIEW=next); the /specs/ section (Overview, Matrix, Coverage) stays dev-only for the owner's review.
-export const componentSpecsVisible = (env: Readonly<Record<string, string | undefined>>): boolean => !!env.MD3_LIVE_RELOAD_PORT || env.MD3_PREVIEW === 'next';
+// The owner, 2026-12-11: "stop hiding the components specs page ... but not the main specs in the main rail
+// navigation": a component's Specs tab shows on md3.io too; the /specs/ section stays dev-only.
 export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
-export const componentSpecsPublic = typeof process !== 'undefined' && !!process.env && componentSpecsVisible(process.env);
+export const componentSpecsPublic = true;
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;
