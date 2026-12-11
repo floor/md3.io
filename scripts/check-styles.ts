@@ -270,13 +270,16 @@ try {
     // One unmeasured switch per theme first, so a theme's first switch (its sheet's
     // first parse, the first layout in that scheme) is never a sample.
     for (const name of themes) await measure(name);
-    // Then each theme switched five times, in turn, and judged by its median: one
-    // sample stolen by the machine (a GC pause, a shared core) cannot fail the run,
-    // while a switch that really no longer fits in a frame moves every sample.
-    const rounds = 5;
+    // Then each theme switched seven times, in turn, with a short settle between
+    // rounds so the samples spread over about a second, and judged by its median:
+    // a sample stolen by the machine (a GC pause, a shared core, a neighbour's
+    // burst) cannot fail the run, while a switch that really no longer fits in a
+    // frame moves every sample.
+    const rounds = 7;
     const samples = new Map<string, number[]>(themes.map(name => [name, []]));
     for (let round = 0; round < rounds; round++) {
       for (const name of themes) samples.get(name)!.push(await measure(name));
+      if (round + 1 < rounds) await new Promise(resolve => setTimeout(resolve, 30));
     }
     const median = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]!;
     const medians = themes.map(name => ({ name, median: median(samples.get(name)!), samples: samples.get(name)! }));
