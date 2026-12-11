@@ -599,3 +599,5 @@
 .home-hero__install .doc-install { box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / .2)); }
 .hero__import-block { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-code); box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / .2)); padding: 8px 8px 0; }
 .home-hero__install .hero__notes { margin-top: 12px; gap: 4px 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+/* Phones show the art and the release switch only: no install or import box (the owner, 2026-12-11). */
+@media (width < 600px) { .home-hero__install { display: none; } }
