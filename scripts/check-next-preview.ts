@@ -120,12 +120,15 @@ try {
       return { selected: selected ? [selected] : [],
         shown: [...document.querySelectorAll<HTMLElement>('.home-hero__install .doc-install__release')].filter(el => el.offsetParent).map(el => el.dataset.release) };
     });
+    // Phones show no install box on the home (the owner, 2026-12-11): the switch still selects, no command shows.
+    const homeShown = (release: string) => width < 600 ? [] : [release];
     for (const [site, origin] of [['production', stable.url.origin], ['preview', previewOrigin]] as const) {
       const response = await page.goto(origin + '/');
       await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.themeMode), mode);
       const selected = site === 'preview' ? 'next' : 'latest';
-      assert.deepEqual(await state(), { selected: [selected], shown: [selected] }, `${site} ignores the old saved release`);
+      assert.deepEqual(await state(), { selected: [selected], shown: homeShown(selected) }, `${site} ignores the old saved release`);
+      assert.equal(await page.locator('.home-hero__install').evaluate(el => getComputedStyle(el).display === 'none'), width < 600, `${site}: the home install box shows from 600px only`);
       assert.equal(await page.locator('.next-preview-banner').count(), 0);
       if (site === 'preview') {
         assert.equal(response!.headers()['x-robots-tag'], 'noindex');
@@ -170,10 +173,10 @@ try {
     await page.goto(stable.url.origin + '/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
     await page.locator('.hero__release [data-release="next"]').click();
     await page.waitForURL('http://127.0.0.1:4301/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
-    assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
+    assert.deepEqual(await state(), { selected: ['next'], shown: homeShown('next') });
     await page.locator('.hero__release [data-release="latest"]').click();
     await page.waitForURL('http://127.0.0.1:4300/?site-check=1#hero-title'); await page.waitForLoadState('networkidle');
-    assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
+    assert.deepEqual(await state(), { selected: ['latest'], shown: homeShown('latest') });
     await page.goto(stable.url.origin + '/get-started/?site-check=1#install'); await page.waitForLoadState('networkidle');
     assert.deepEqual(await state(), { selected: ['latest'], shown: ['latest'] });
     await page.locator('m-chips.hero__release [part~="chip"][data-value="next"]').click();
