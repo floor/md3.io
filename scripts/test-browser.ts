@@ -16,35 +16,50 @@
 // runner should still reserve the whole machine when they can (the runner
 // wrapper's alone mode), because this lock only covers suites started through
 // this script.
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { eligibleTabComponents } from './check-tabs-eligible';
 
 const lockDir = join(tmpdir(), 'md3io-test-browser.lock');
+const ownerFile = join(lockDir, 'owner');
 const releaseLock = () => { try { rmSync(lockDir, { recursive: true, force: true }); } catch { /* already gone */ } };
+const errorCode = (error: unknown): string | undefined => (error as NodeJS.ErrnoException | undefined)?.code;
+/** Whether the lock's owner is gone: only a dead pid (ESRCH) says so. A missing or
+ *  empty owner file means the owner is still starting, unless the lock is old. */
+function ownerGone(): boolean {
+  let pid: number | undefined;
+  try {
+    pid = Number(readFileSync(ownerFile, 'utf8').split('\n')[0]);
+  } catch (error) {
+    if (errorCode(error) !== 'ENOENT') throw error;
+  }
+  if (pid !== undefined && Number.isInteger(pid) && pid > 0) {
+    try { process.kill(pid, 0); return false; }
+    catch (error) { return errorCode(error) === 'ESRCH'; }
+  }
+  try { return Date.now() - statSync(lockDir).mtimeMs > 60_000; }
+  catch { return true; }
+}
+
 async function acquireLock(): Promise<void> {
   if (process.env.TEST_BROWSER_LOCK === 'off') return;
   let waited = false;
   for (;;) {
     try {
       mkdirSync(lockDir);
-      writeFileSync(join(lockDir, 'owner'), `${process.pid}\n${new Date().toISOString()}\n${process.cwd()}\n`);
-      process.on('exit', releaseLock);
-      if (waited) console.log('test:browser: the other suite finished; starting now');
-      return;
-    } catch {
-      // Held: take it over only when its owner is gone, otherwise wait.
-      let ownerGone = false;
-      try {
-        const pid = Number(readFileSync(join(lockDir, 'owner'), 'utf8').split('\n')[0]);
-        if (!Number.isInteger(pid) || pid <= 0) ownerGone = true;
-        else { try { process.kill(pid, 0); } catch { ownerGone = true; } }
-      } catch { ownerGone = true; }
-      if (ownerGone) { releaseLock(); continue; }
+    } catch (error) {
+      // Only "already there" means held; every other failure is real and surfaces.
+      if (errorCode(error) !== 'EEXIST') throw error;
+      if (ownerGone()) { releaseLock(); continue; }
       if (!waited) { console.log('test:browser: another browser suite is already running on this machine; waiting for it to finish'); waited = true; }
       await Bun.sleep(5_000);
+      continue;
     }
+    writeFileSync(ownerFile, `${process.pid}\n${new Date().toISOString()}\n${process.cwd()}\n`);
+    process.on('exit', releaseLock);
+    if (waited) console.log('test:browser: the other suite finished; starting now');
+    return;
   }
 }
 
