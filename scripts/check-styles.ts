@@ -18,7 +18,7 @@ import { THEME_COLORS } from '../src/shared/theme-choice';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
-const output = resolve(import.meta.dir, '../analysis/browser');
+const output = resolve(import.meta.dir, '../analysis/browser/check-styles');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
