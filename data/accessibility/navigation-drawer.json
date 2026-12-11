@@ -316,11 +316,11 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches each visible destination and section chevron from top to bottom; a closed section's children are inert and skipped. A modal drawer keeps focus inside until it closes. The ring is 3px, 2px away from the pill or chevron button. A pointer shows no ring.",
+    "text": "Tab reaches each visible destination and section chevron from top to bottom; a closed section's children are inert and skipped. A modal drawer keeps focus inside until it closes. The ring is 3px, drawn inside the pill or chevron button. A pointer shows no ring.",
     "ring": {
       "part": "first",
       "width": "3px",
-      "offset": "2px"
+      "offset": "-3px"
     },
     "figures": [
       {

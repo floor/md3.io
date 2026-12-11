@@ -81,14 +81,14 @@
         "from": "one",
         "press": [
           "Space",
-          "Tab",
+          "ArrowRight",
           "Space"
         ]
       }
     }
   },
   "keyboard": {
-    "text": "Tab reaches every segment. Try a single choice, and a price filter where several can stay selected.",
+    "text": "Tab reaches one segment in each group. Use Left and Right to move inside the group. Try a single choice, and a price filter where several can stay selected.",
     "rows": [
       {
         "on": "Segments",
@@ -96,28 +96,30 @@
           "Tab",
           "Shift+Tab"
         ],
-        "does": "Goes to the next or the previous segment, including across segmented buttons.",
+        "does": "Moves to the next or previous control outside the group.",
         "checks": [
           {
             "from": "restaurants",
             "press": [
               "Tab"
             ],
-            "focus": "bars"
+            "focus": "one"
           },
           {
-            "from": "bars",
+            "from": "one",
             "press": [
               "Shift+Tab"
             ],
             "focus": "restaurants"
           },
           {
-            "from": "bars",
+            "from": "restaurants",
             "press": [
-              "Tab"
+              "ArrowRight",
+              "Tab",
+              "Shift+Tab"
             ],
-            "focus": "one"
+            "focus": "bars"
           }
         ]
       },
@@ -129,7 +131,7 @@
           "Up",
           "Down"
         ],
-        "does": "Leaves the focus on the same segment: the arrow keys do not move between segments, as M3 asks.",
+        "does": "Left and Right move focus between segments in the reading direction and stop at either end. Up and Down leave focus where it is.",
         "checks": [
           {
             "from": "restaurants",
@@ -143,7 +145,19 @@
             "press": [
               "ArrowRight"
             ],
-            "focus": "restaurants"
+            "focus": "bars",
+            "states": [
+              {
+                "part": "restaurants",
+                "of": "aria-pressed",
+                "is": "true"
+              },
+              {
+                "part": "bars",
+                "of": "aria-pressed",
+                "is": "false"
+              }
+            ]
           },
           {
             "from": "restaurants",
@@ -158,6 +172,22 @@
               "ArrowDown"
             ],
             "focus": "restaurants"
+          },
+          {
+            "from": "restaurants",
+            "press": [
+              "ArrowRight",
+              "ArrowRight"
+            ],
+            "focus": "bars"
+          },
+          {
+            "from": "restaurants",
+            "press": [
+              "ArrowRight",
+              "ArrowLeft"
+            ],
+            "focus": "restaurants"
           }
         ]
       },
@@ -170,8 +200,9 @@
         "does": "Selects it and clears the other choice.",
         "checks": [
           {
-            "from": "bars",
+            "from": "restaurants",
             "press": [
+              "ArrowRight",
               "Enter"
             ],
             "focus": "bars",
@@ -190,8 +221,9 @@
             ]
           },
           {
-            "from": "bars",
+            "from": "restaurants",
             "press": [
+              "ArrowRight",
               "Space"
             ],
             "focus": "bars",
@@ -255,7 +287,7 @@
     ]
   },
   "focus": {
-    "text": "Focus follows the segments’ order in both reading directions. Tab does not reach the segmented button itself.",
+    "text": "The group has one Tab stop in either reading direction. Left and Right follow the visual order of the segments.",
     "ring": {
       "part": "restaurants",
       "width": "3px",
@@ -284,7 +316,7 @@
             }
           ]
         },
-        "stops": 2
+        "stops": 1
       },
       {
         "name": "Right to left",
@@ -308,7 +340,7 @@
             }
           ]
         },
-        "stops": 2
+        "stops": 1
       }
     ]
   },
@@ -446,14 +478,12 @@
     "example": "segmented-button:\n  ariaLabel: Places\n  segments:\n    - { text: Restaurants, value: restaurants, selected: true }\n    - { text: Bars, value: bars }",
     "points": [
       "Give the segmented button `ariaLabel`: its group is otherwise named Segmented button.",
-      "Give an icon-only segment `ariaLabel` in the factory; the web component cannot name one yet.",
-      "For a new design, prefer the connected button group, which M3 Expressive recommends in its place."
+      "Name an icon-only segment with `ariaLabel` in the factory or `aria-label` on `<m-segment>`.",
+      "For a new design, prefer the connected button group, which M3 Expressive recommends in its place.",
+      "Set `selectionSemantics: true` in the factory or `selection-semantics` on the element to expose radio or checkbox roles. By default segments are pressed buttons."
     ]
   },
   "issues": [
-    "Every segment is a Tab stop and the arrow keys do nothing; M3 asks for one stop and the arrows between segments. [#834](https://github.com/floor/material/issues/834)",
-    "Segments are pressed buttons; M3 asks for radios in a single-select segmented button and checkboxes in a multi-select one. [#835](https://github.com/floor/material/issues/835)",
-    "Segments have no 48px touch target. [#836](https://github.com/floor/material/issues/836)",
-    "`<m-segment>` has no `aria-label`, so an icon-only segment of the web component has no name. [#832](https://github.com/floor/material/issues/832)"
+    "Segments have no 48px touch target. [#836](https://github.com/floor/material/issues/836)"
   ]
 }
