@@ -846,7 +846,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* The open view stays in the phone (src/client/catalog/search.ts): the frame is its containing block, and clips it. */
 .property-search-frame { position: relative; contain: layout paint; }
 .property-search-frame--fullscreen.property-search-frame--contained { background: var(--mtrl-sys-color-surface); }
-.property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface-container-high); }
+/* An app's surface behind the divided bar too (the owner, 2026-12-10): in the view's own colour, the resting bar (a pill in
+   surface-container-high) vanished and read as the open header, so material's open and close looked erratic. */
+.property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface); }
 .property-search-frame--docked { padding: 10px; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 14%, var(--mtrl-sys-color-surface)); }
 .property-search-frame__card { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-surface); box-shadow: 0 2px 12px color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 18%, transparent); }
 .property-search-frame--divided .property-search-frame__card { background: var(--mtrl-sys-color-surface-container-high); }
@@ -855,6 +857,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* Contained and fullscreen, the search spans the phone's screen, as the open view does (the owner, 2026-12-10), so
    material's own motion shows: its bar rests 24px in from each edge and opens to 12px, at the same top. */
 .property-search-frame--fullscreen.property-search-frame--contained .property-search-results__bar { padding: 12px 0 4px; }
+/* Divided and fullscreen, the scene's divider sits where the open view draws its own, under its 72px header (the owner,
+   2026-12-10), so the line stays put as the view opens and closes. */
+.property-search-frame--fullscreen.property-search-frame--divided .property-search-results__bar { padding-bottom: 8px; }
 .property-search-results__heading { margin: 8px 16px 2px; font: 500 12px/16px Roboto, sans-serif; letter-spacing: 0.4px; color: var(--mtrl-sys-color-on-surface-variant); flex: none; }
 .property-search-results__list { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 .property-search-results__row { display: flex; align-items: center; gap: 2px; padding-inline-end: 6px; }
