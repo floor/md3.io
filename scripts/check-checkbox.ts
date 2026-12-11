@@ -9,7 +9,7 @@ import { playgroundPublic } from '../src/shared/visibility';
 // The checkbox playground: by default a parent ("Additions") over M3's four
 // children, mixed with Tomato alone checked. `family` off gives a single checkbox.
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
-const output = resolve(import.meta.dir, '../analysis/browser');
+const output = resolve(import.meta.dir, '../analysis/browser/check-checkbox');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 function assert(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
