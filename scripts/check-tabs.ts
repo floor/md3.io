@@ -684,7 +684,9 @@ try {
           if ((await previewMore.count()) > 0) {
             // An element tab's trigger is a host (m-button), not a button: the
             // element that says it opens a popup is the one a user would press.
-            const tabMore = page.locator('[aria-haspopup="menu"], [aria-haspopup="true"], [aria-haspopup="listbox"], [aria-label="More options"]');
+            // A named menu can share the opener's label, so use the button role for the label fallback.
+            const tabMore = page.locator('[aria-haspopup="menu"], [aria-haspopup="true"], [aria-haspopup="listbox"]')
+              .or(page.getByRole('button', { name: 'More options', exact: true }));
             // The trigger is a toggle and the preview page is shared by the six
             // tabs. An opener that already says expanded is not clicked, and one
             // whose popup is already shown is not clicked again.
