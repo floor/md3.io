@@ -372,6 +372,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-section { scroll-margin-top: 96px; min-width: 0; }
 .property-section__heading { margin-bottom: 16px; }
 .property-section__heading h2, .md .property-section__heading h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 24px; line-height: 32px; font-weight: 400; }
+/* Every section title of a component's pages in M3's display large, 57px, as m3.material.io's (the owner, 2026-12-11). */
+.property-section__heading h2, .md .property-section__heading h2, .component-tab-page .md > h2 { font: 400 var(--mtrl-sys-typescale-display-large-font-size, 57px)/var(--mtrl-sys-typescale-display-large-line-height, 64px) var(--font-sans); letter-spacing: var(--mtrl-sys-typescale-display-large-letter-spacing, -0.25px); }
+.property-section__heading h2, .md .property-section__heading h2 { margin-bottom: 8px; }
 /* The sentence takes the section's width: no buttons sit beside it. */
 .property-section__heading p { margin: 0; color: var(--text-muted); }
 /* A line beside a circle: the line its usual length, the circle its own size. */
