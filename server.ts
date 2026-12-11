@@ -171,8 +171,7 @@ const searchButton = renderElement('m-button', { id: 'search-trigger', class: 'h
 // Home's icon on the rail and in the menus, M3's gem: outlined, filled when selected; the header's logo is
 // the filled one (the owner, 2026-12-01).
 const HOME_ICON = 'gem';
-const HOME_ICON_SELECTED = 'gem-fill';
-const headerLogo = `<a slot="leading" class="header__logo" href="/" aria-label="material, home"><span class="header__mark" aria-hidden="true">${icon(HOME_ICON_SELECTED)}</span>material</a>`;
+const headerLogo = `<a slot="leading" class="header__logo" href="/" aria-label="material, home"><span class="header__mark" aria-hidden="true">${icon(HOME_ICON)}</span>material</a>`;
 const headerScopeScript = '<script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || \'baseline\'; s.dataset.themeMode = r.dataset.themeMode;s.dataset.themeContrast = r.dataset.themeContrast; })(document.currentScript.parentElement);</script>';
 // A phone has no rail: this opens the section's list in the modal drawer (site-navigation.ts).
 const sectionMenuButton = renderElement('m-icon-button', { id: 'site-section-open', 'aria-label': 'Open section navigation', icon: readFileSync(resolve(import.meta.dir, 'icons/menu.svg'), 'utf8').trim() }, '', renderStyles)

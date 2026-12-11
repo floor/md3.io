@@ -8,9 +8,60 @@
 // server on an ephemeral port and its own screenshots under analysis/.
 // A failure never hides: each task's output is prefixed with its name, every
 // failure is named again at the end, and the exit code is non-zero if any fail.
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+//
+// Two parallel suites on one machine overload it: today two 4-group runs at once
+// crashed a tab in one of them. The runner therefore holds a machine-wide lock
+// for the whole run (TEST_BROWSER_LOCK=off skips it): a second suite waits,
+// printing that it is waiting, instead of starting. Gate runs on the shared
+// runner should still reserve the whole machine when they can (the runner
+// wrapper's alone mode), because this lock only covers suites started through
+// this script.
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { eligibleTabComponents } from './check-tabs-eligible';
+
+const lockDir = join(tmpdir(), 'md3io-test-browser.lock');
+const ownerFile = join(lockDir, 'owner');
+const releaseLock = () => { try { rmSync(lockDir, { recursive: true, force: true }); } catch { /* already gone */ } };
+const errorCode = (error: unknown): string | undefined => (error as NodeJS.ErrnoException | undefined)?.code;
+/** Whether the lock's owner is gone: only a dead pid (ESRCH) says so. A missing or
+ *  empty owner file means the owner is still starting, unless the lock is old. */
+function ownerGone(): boolean {
+  let pid: number | undefined;
+  try {
+    pid = Number(readFileSync(ownerFile, 'utf8').split('\n')[0]);
+  } catch (error) {
+    if (errorCode(error) !== 'ENOENT') throw error;
+  }
+  if (pid !== undefined && Number.isInteger(pid) && pid > 0) {
+    try { process.kill(pid, 0); return false; }
+    catch (error) { return errorCode(error) === 'ESRCH'; }
+  }
+  try { return Date.now() - statSync(lockDir).mtimeMs > 60_000; }
+  catch { return true; }
+}
+
+async function acquireLock(): Promise<void> {
+  if (process.env.TEST_BROWSER_LOCK === 'off') return;
+  let waited = false;
+  for (;;) {
+    try {
+      mkdirSync(lockDir);
+    } catch (error) {
+      // Only "already there" means held; every other failure is real and surfaces.
+      if (errorCode(error) !== 'EEXIST') throw error;
+      if (ownerGone()) { releaseLock(); continue; }
+      if (!waited) { console.log('test:browser: another browser suite is already running on this machine; waiting for it to finish'); waited = true; }
+      await Bun.sleep(5_000);
+      continue;
+    }
+    writeFileSync(ownerFile, `${process.pid}\n${new Date().toISOString()}\n${process.cwd()}\n`);
+    process.on('exit', releaseLock);
+    if (waited) console.log('test:browser: the other suite finished; starting now');
+    return;
+  }
+}
 
 const root = resolve(import.meta.dir, '..');
 
@@ -103,6 +154,7 @@ async function runTask(item: Task): Promise<Result> {
   return { id: item.id, script: item.script, seconds, code };
 }
 
+await acquireLock();
 const all = tasks();
 const buckets = groups(all, jobs);
 console.log(`test:browser: ${all.length} tasks (${SINGLES.length + 2} scripts, two of them sharded) in ${buckets.length} parallel groups (jobs=${jobs})`);
