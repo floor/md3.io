@@ -19,7 +19,7 @@
     "last": { "role": "group", "name": "Golden Gate View, 5 of 5" }
   },
   "keyboard": {
-    "text": "Each place is a Tab stop. Focus one, then try the arrows, Home and End.",
+    "text": "Each place on screen is a Tab stop; one off screen leaves the tab order until the arrows bring it in. Focus one, then try the arrows, Home and End.",
     "rows": [
       {
         "on": "Items",
@@ -69,11 +69,11 @@
     ]
   },
   "focus": {
-    "text": "Tab reaches every item in order, the first one first, as M3 asks: the carousel itself is no stop. The ring is 3px, drawn inside the item.",
-    "ring": { "part": "first", "pseudo": "::after", "border": true, "width": "3px", "offset": "0px" },
+    "text": "Tab reaches the items on screen in order, the first one first, as M3 asks: the carousel itself is no stop. An item off screen leaves the tab order until the arrows bring it in. The ring is 3px, drawn 2px outside the item.",
+    "ring": { "part": "first", "width": "3px", "offset": "2px" },
     "figures": [
-      { "name": "Left to right", "dir": "ltr", "set": { "count": 3 }, "stops": 3 },
-      { "name": "Right to left", "dir": "rtl", "set": { "count": 3 }, "stops": 3 }
+      { "name": "Left to right", "dir": "ltr", "set": { "count": 3 }, "stops": 2 },
+      { "name": "Right to left", "dir": "rtl", "set": { "count": 3 }, "stops": 2 }
     ]
   },
   "readers": {
