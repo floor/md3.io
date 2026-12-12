@@ -313,7 +313,7 @@
         "keys": [
           "Right"
         ],
-        "does": "Opens the submenu and moves focus to its first item. Right opens it in either text direction.",
+        "does": "Opens the submenu and moves focus to its first item. Right opens it in either text direction. A disabled opener stays closed.",
         "checks": [
           {
             "from": "export",
@@ -342,7 +342,7 @@
               {
                 "part": "disabled",
                 "of": "aria-expanded",
-                "is": "true"
+                "is": "false"
               }
             ]
           }
