@@ -1,6 +1,13 @@
-# material + Solid
+# material + Solid: trip planner
 
-One small screen built with the `material/solid` adapter in a Solid app: app bar, buttons, text field, switch, card, and a theme from one seed colour with a light and dark toggle.
+A one-screen trip planner built with the `material/solid` adapter:
+
+- a top app bar with six theme colour swatches, a light and dark toggle, and a menu (sort by price, sort by name, reset theme);
+- a navigation rail (Explore, My trip) with a count badge;
+- a hero carousel of nine places;
+- filter chips (Coast, Mountains, Cities) over cards with an "Add to trip" toggle button;
+- a FAB menu (Surprise me, Add all shown, Clear trip), with a loading indicator while it picks a place;
+- a snackbar with Undo.
 
 Run it with `npm install` and then `npm run dev`.
 

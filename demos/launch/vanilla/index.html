@@ -3,21 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>material with web components</title>
+    <title>Trip planner · material web components</title>
   </head>
   <body>
-    <m-app-bar headline="material + web components"></m-app-bar>
-    <main>
-      <m-text-field id="name" label="Your name"></m-text-field>
-      <m-switch id="dark" label="Dark theme"></m-switch>
-      <div class="actions">
-        <m-button id="save" variant="filled">Save</m-button>
-        <m-button id="clear" variant="outlined">Clear</m-button>
+    <div class="app">
+      <div class="rail">
+        <m-navigation-rail id="rail" value="explore" no-toggle aria-label="Sections">
+          <m-navigation-rail-item value="explore" label="Explore"></m-navigation-rail-item>
+          <m-navigation-rail-item value="trip" label="My trip"></m-navigation-rail-item>
+        </m-navigation-rail>
       </div>
-      <m-card variant="outlined" headline="Profile">
-        <span id="greeting">Type your name and press Save.</span>
-      </m-card>
-    </main>
+      <div class="page">
+        <m-app-bar id="bar" headline="Trip planner">
+            <m-icon-button toggle variant="outlined" slot="trailing" class="seed" value="violet" aria-label="Violet theme"></m-icon-button>
+            <m-icon-button toggle variant="outlined" slot="trailing" class="seed" value="ocean" aria-label="Ocean theme"></m-icon-button>
+            <m-icon-button toggle variant="outlined" slot="trailing" class="seed" value="forest" aria-label="Forest theme"></m-icon-button>
+            <m-icon-button toggle variant="outlined" slot="trailing" class="seed" value="sunset" aria-label="Sunset theme"></m-icon-button>
+            <m-icon-button toggle variant="outlined" slot="trailing" class="seed" value="rose" aria-label="Rose theme"></m-icon-button>
+            <m-icon-button toggle variant="outlined" slot="trailing" class="seed" value="gold" aria-label="Gold theme"></m-icon-button>
+          <m-icon-button slot="trailing" id="mode" aria-label="Dark theme" toggle></m-icon-button>
+          <m-icon-button slot="trailing" id="more" aria-label="More"></m-icon-button>
+        </m-app-bar>
+        <main>
+          <m-carousel id="hero" variant="hero" padding="0" aria-label="Destinations"></m-carousel>
+          <m-chips id="areas" selection="single" selection-required value="coast" aria-label="Area">
+            <m-chip value="coast" label="Coast" variant="filter"></m-chip>
+            <m-chip value="mountains" label="Mountains" variant="filter"></m-chip>
+            <m-chip value="cities" label="Cities" variant="filter"></m-chip>
+          </m-chips>
+          <div class="cards" id="cards"></div>
+          <p id="empty" hidden>No stops yet. Add one from Explore.</p>
+        </main>
+      </div>
+    </div>
+    <m-menu id="menu" anchor="more">
+      <m-menu-item value="price" label="Sort by price"></m-menu-item>
+      <m-menu-item value="name" label="Sort by name"></m-menu-item>
+      <m-menu-item value="violet" label="Reset theme"></m-menu-item>
+    </m-menu>
+    <m-fab-menu id="actions" presentation="list" placement="bottom-end" aria-label="Trip actions">
+        <m-fab-menu-item value="surprise" label="Surprise me"></m-fab-menu-item>
+        <m-fab-menu-item value="all" label="Add all shown"></m-fab-menu-item>
+        <m-fab-menu-item value="clear" label="Clear trip"></m-fab-menu-item>
+    </m-fab-menu>
+    <m-loading-indicator class="loading" contained aria-label="Picking a place" hidden></m-loading-indicator>
+    <m-snackbar id="snackbar" action="Undo"></m-snackbar>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
