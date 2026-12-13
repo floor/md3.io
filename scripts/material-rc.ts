@@ -496,23 +496,12 @@ function runRemoteGates(options: {
   run(['ssh', '-o', 'BatchMode=yes', host, 'mkdir -p ~/worktrees/.bundles'], options.worktreeDir);
   run(['scp', '-q', '-o', 'BatchMode=yes', options.snapshotPath, `${host}:worktrees/.bundles/${remoteName}`], options.worktreeDir);
 
-  const relTgz = `./.material-rc-${options.version}.tgz`;
   const remoteScript = [
     'set -euo pipefail',
     `src_tgz="$HOME/worktrees/.bundles/${remoteName}"`,
-    `local_tgz=${shellQuote(relTgz)}`,
-    'cleanup_tgz() { rm -f "$src_tgz" "$local_tgz"; }',
+    'cleanup_tgz() { if [ -e "$src_tgz" ]; then trash "$src_tgz"; fi; }',
     'trap cleanup_tgz EXIT',
-    'if ! bun install --frozen-lockfile 2>/dev/null; then',
-    '  actual="sha512-$(openssl dgst -sha512 -binary "$src_tgz" | openssl base64 -A)"',
-    `  [ "$actual" = ${shellQuote(options.integrity)} ] || { echo "tarball integrity mismatch: $actual" >&2; exit 1; }`,
-    `  python3 -c 'import sys, tarfile; tf = tarfile.open(sys.argv[1], "r:gz"); members = tf.getmembers(); assert members, "empty archive"; has_pkg = False\nfor m in members:\n  assert m.isfile() or m.isdir(), f"disallowed member type: {m.name}"\n  norm = m.name[2:] if m.name.startswith("./") else m.name\n  parts = [p for p in norm.split("/") if p]\n  assert not norm.startswith("/") and ".." not in parts and parts and parts[0] == "package", f"disallowed member path: {m.name}"\n  if norm == "package/package.json": has_pkg = True\nassert has_pkg, "missing package/package.json"' "$src_tgz"`,
-    '  cp "$src_tgz" "$local_tgz"',
-    `  bun -e 'const fs = require("node:fs"); const rel = process.argv[1]; const pkg = fs.readFileSync("package.json", "utf8"); const lock = fs.readFileSync("bun.lock", "utf8"); const parsed = Bun.JSONC.parse(lock); const entry = parsed.packages.material; if (!Array.isArray(entry) || entry.length !== 4 || entry[1] !== "") throw new Error("unexpected registry lock entry"); const meta = entry[2]; const parts = []; if (meta.peerDependencies && Object.keys(meta.peerDependencies).length) parts.push("\"peerDependencies\": { " + Object.entries(meta.peerDependencies).map(([k, v]) => JSON.stringify(k) + ": " + JSON.stringify(v)).join(", ") + " }"); if (meta.optionalPeers && meta.optionalPeers.length) parts.push("\"optionalPeers\": [" + meta.optionalPeers.map(p => JSON.stringify(p)).join(", ") + "]"); const metaStr = parts.length ? "{ " + parts.join(", ") + " }" : "{}"; fs.writeFileSync("package.json", pkg.replace(/^(\\s*"material":\\s*)"[^"]+"(,?)$/m, "$1\\"file:" + rel + "\\"$2")); fs.writeFileSync("bun.lock", lock.replace(/^(\\s*"material":\\s*)"[^"]+"(,?)$/m, "$1\\"file:" + rel + "\\"$2").replace(/^(\\s*"material":\\s*)\\["material@[^"]+",\\s*"[^"]*",\\s*\\{[^\\n]*\\},\\s*"[^"]*"\\](,?)$/m, "$1[\\"material@" + rel + "\\", " + metaStr + ", \\"" + entry[3] + "\\"]$2"));' "$local_tgz"`,
-    '  bun install --frozen-lockfile',
-    '  git checkout HEAD -- package.json bun.lock',
-    '  rm -f "$local_tgz"',
-    'fi',
+    `bun scripts/install-material-rc.ts "$src_tgz" ${shellQuote(options.version)} ${shellQuote(options.integrity)}`,
     'bun run build',
     'bun run typecheck',
     'bun test test/',
