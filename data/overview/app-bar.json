@@ -36,7 +36,7 @@
     {
       "key": "variants",
       "title": "Variants",
-      "text": "Small and centre-aligned bars are one 64dp row; medium and large put the headline on a second row, and compress to the small bar as the page scrolls.",
+      "text": "Small and centre-aligned bars use one 64dp row. Medium and large put the title on a second row. The flexible variants add an optional subtitle, centred text and an image.",
       "layout": "stage",
       "values": [
         {
@@ -88,6 +88,35 @@
           "config": {
             "type": "large",
             "title": "Headline",
+            "scrollable": false
+          }
+        },
+        {
+          "label": "medium-flexible",
+          "name": "Medium flexible",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "medium-flexible"
+          },
+          "config": {
+            "type": "medium-flexible",
+            "title": "Headline",
+            "subtitle": "Supporting text",
+            "scrollable": false
+          }
+        },
+        {
+          "label": "large-flexible",
+          "name": "Large flexible",
+          "content": {
+            "template": "app-bar-variant",
+            "type": "large-flexible"
+          },
+          "config": {
+            "type": "large-flexible",
+            "title": "Headline",
+            "subtitle": "Supporting text",
+            "titleAlign": "center",
             "scrollable": false
           }
         }
