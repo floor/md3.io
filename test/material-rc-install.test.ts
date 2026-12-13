@@ -69,3 +69,39 @@ for (const published of [false, true]) test(`real gate installer preserves the f
   } finally { server.stop(true); }
 }, 120000);
 
+test('failed promotion restores the previous usable package before cleanup', async () => {
+  const root = scratch(), version = '999.0.0';
+  const candidate = archive(root, 'material', version);
+  const previous = join(root, 'unpacked', version, 'package');
+  mkdirSync(previous, { recursive: true });
+  writeFileSync(join(previous, 'last-good'), 'usable');
+  let renames = 0;
+  await expect(fetchAndStageTarball(candidate, join(root, 'unpacked'), { rename(from, to) {
+    if (++renames === 2) throw new Error('forced promotion failure');
+    renameSync(from, to);
+  } })).rejects.toThrow('forced promotion failure');
+  expect(readFileSync(join(previous, 'last-good'), 'utf8')).toBe('usable');
+  expect(readdirSync(join(root, 'unpacked', version))).toEqual(['package']);
+});
+
+test('failed restoration retains the backup and identifies its recovery path', async () => {
+  const root = scratch(), version = '999.0.0';
+  const candidate = archive(root, 'material', version);
+  const previous = join(root, 'unpacked', version, 'package');
+  mkdirSync(previous, { recursive: true });
+  writeFileSync(join(previous, 'last-good'), 'usable');
+  let renames = 0;
+  try {
+    await fetchAndStageTarball(candidate, join(root, 'unpacked'), { rename(from, to) {
+      if (++renames >= 2) throw new Error('forced rename failure');
+      renameSync(from, to);
+    } });
+    throw new Error('expected restoration to fail');
+  } catch (error) {
+    const staging = readdirSync(join(root, 'unpacked', version)).find(name => name.startsWith('.staging-'))!;
+    const backup = join(root, 'unpacked', version, staging, 'previous');
+    expect(readFileSync(join(backup, 'last-good'), 'utf8')).toBe('usable');
+    expect((error as Error).message).toContain(`last usable package retained at ${backup}`);
+  }
+});
+

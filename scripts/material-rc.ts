@@ -334,7 +334,9 @@ function trashIfExists(path: string): void {
   }
 }
 
-export async function fetchAndStageTarball(source: string, unpackRoot: string) {
+export async function fetchAndStageTarball(source: string, unpackRoot: string, operations: {
+  rename?: typeof renameSync;
+} = {}) {
   const classified = classifyTarballSource(source);
   const tempDir = mkdtempSync(join(tmpdir(), 'material-rc-'));
   const snapshotPath = join(tempDir, 'candidate.tgz');
@@ -375,18 +377,32 @@ export async function fetchAndStageTarball(source: string, unpackRoot: string) {
     const stagingDir = mkdtempSync(join(versionDir, '.staging-'));
     const stagedPackage = join(stagingDir, 'package');
     const packageDir = resolve(versionDir, 'package');
+    const previousBackup = join(stagingDir, 'previous');
+    const rename = operations.rename ?? renameSync;
+    let preserveBackup = false;
 
     try {
       run(['tar', '-xzf', snapshotPath, '-C', stagingDir], stagingDir);
       if (!existsSync(resolve(stagedPackage, 'dist/index.js')) || !existsSync(resolve(stagedPackage, 'package.json'))) {
         throw new Error(`staged package at ${stagedPackage} is missing dist/index.js or package.json`);
       }
-      const previousBackup = join(stagingDir, 'previous');
-      if (existsSync(packageDir)) renameSync(packageDir, previousBackup);
-      renameSync(stagedPackage, packageDir);
+      const hadPrevious = existsSync(packageDir);
+      if (hadPrevious) rename(packageDir, previousBackup);
+      try {
+        rename(stagedPackage, packageDir);
+      } catch (promotionError) {
+        if (hadPrevious) {
+          try { rename(previousBackup, packageDir); }
+          catch (restoreError) {
+            preserveBackup = true;
+            throw new AggregateError([promotionError, restoreError], `candidate promotion and restore failed; last usable package retained at ${previousBackup}`);
+          }
+        }
+        throw promotionError;
+      }
       trashIfExists(stagingDir);
     } catch (error) {
-      trashIfExists(stagingDir);
+      if (!preserveBackup) trashIfExists(stagingDir);
       throw error;
     }
 
