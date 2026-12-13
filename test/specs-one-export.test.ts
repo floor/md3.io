@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
+import { handleRequest } from '../server';
 import { specsComponent, specsCoverage, specsIndex, specsList } from '../src/server/specs';
-import { setSpecsRoot } from '../src/server/specs-tokens';
+import { isComposeShown, setComposeShown, setSpecsRoot } from '../src/server/specs-tokens';
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
@@ -145,10 +146,14 @@ describe('every Specs page reads one export and agrees on all shared figures', (
         expect(page).toContain('32 accepted');
         expect(page).toContain('142 not applicable');
         expect(page).toContain('51 no value');
-        // Compose headline from totals.json.compose
-        expect(page).toContain('833 <span>of 4,488</span>');
-        expect(page).toContain('1,225 declared');
-        expect(page).toContain('354 not compared');
+        if (isComposeShown()) {
+          // Compose headline from totals.json.compose
+          expect(page).toContain('833 <span>of 4,488</span>');
+          expect(page).toContain('1,225 declared');
+          expect(page).toContain('354 not compared');
+        } else {
+          expect(page).not.toContain('Compose');
+        }
       }
 
       // 3. Matrix shows the exact same totals.json token figures in its masthead, and labels its table/chips "rows".
@@ -157,12 +162,16 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       expect(matrix).toContain('281 unconfirmed');
       expect(matrix).toContain('142 not applicable');
       expect(matrix).toContain('51 no value');
-      expect(matrix).toContain('354 not compared');
       expect(matrix).toContain('of 8 component rows shown');
       expect(matrix).not.toContain('of 8 tokens shown');
       expect(matrix).toContain('Not applicable (2 rows)');
       expect(matrix).toContain('Not yet confirmed (2 rows)');
-      expect(matrix).toContain('Not compared (2 rows)');
+      if (isComposeShown()) {
+        expect(matrix).toContain('354 not compared');
+        expect(matrix).toContain('Not compared (2 rows)');
+      } else {
+        expect(matrix).not.toContain('Compose');
+      }
 
       // 4. Overview grid includes scroll-fields (absent from 3.17.2.json) and shows applicable counts matching Coverage.
       expect(overview).toContain('Scroll fields');
@@ -237,7 +246,7 @@ describe('every Specs page reads one export and agrees on all shared figures', (
         accepted: num(text.match(/([\d,]+)\s+accepted\b/), 'accepted', pageName),
         notApplicable: num(text.match(/([\d,]+)\s+not applicable\b/), 'not applicable', pageName),
         noValue: num(text.match(/([\d,]+)\s+no value\b/), 'no value', pageName),
-        ...(isMatrix && !totalsJson.compose ? {} : { composeNotCompared: num(text.match(/([\d,]+)\s+not compared\b/), 'Compose not compared', pageName) }),
+        ...(!isComposeShown() || (isMatrix && !totalsJson.compose) ? {} : { composeNotCompared: num(text.match(/([\d,]+)\s+not compared\b/), 'Compose not compared', pageName) }),
       };
     };
 
@@ -260,10 +269,12 @@ describe('every Specs page reads one export and agrees on all shared figures', (
     expect(ov).toMatchObject(expected);
     expect(cov).toMatchObject(expected);
     expect(mat).toMatchObject(expected);
-    expect(ov.composeNotCompared).toBe(cov.composeNotCompared);
-    if (totalsJson.compose) {
-      expect(ov.composeNotCompared).toBe(totalsJson.compose.declared);
-      expect(mat.composeNotCompared).toBe(totalsJson.compose.declared);
+    if (isComposeShown()) {
+      expect(ov.composeNotCompared).toBe(cov.composeNotCompared);
+      if (totalsJson.compose) {
+        expect(ov.composeNotCompared).toBe(totalsJson.compose.declared);
+        expect(mat.composeNotCompared).toBe(totalsJson.compose.declared);
+      }
     }
 
     // All four pages carry the exact same linked commit and export/measurement dates from the committed export.
@@ -273,6 +284,30 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       expect(html).toContain(commitLink);
       expect(html).toContain(`>${shortSha}<`);
       expect(html).toContain('Exported 10 December 2026 · measured 9 December 2026');
+    }
+  });
+
+  test('when Compose is hidden (default), no Specs page contains "Compose"; flipping the option restores it', async () => {
+    expect(isComposeShown()).toBe(false);
+    const stripNotes = (html: string) => html.replace(/<span class="token-impl__detail">[\s\S]*?<\/span>/g, '').replace(/<dl class="matrix-detail"[\s\S]*?<\/dl>/g, '');
+    for (const path of ['/specs/', '/specs/coverage/', '/components/button/specs/']) {
+      const response = await handleRequest(new Request(`http://localhost${path}`));
+      expect(response.status).toBe(200);
+      expect(await response.text()).not.toContain('Compose');
+    }
+    for (const path of ['/specs/matrix/', '/components/select/specs/']) {
+      const response = await handleRequest(new Request(`http://localhost${path}`));
+      expect(response.status).toBe(200);
+      const html = await response.text();
+      expect(stripNotes(html)).not.toContain('Compose');
+    }
+    setComposeShown(true);
+    try {
+      for (const html of [specsIndex([]).html, specsCoverage().html, specsList().html, specsComponent('button')!.html]) {
+        expect(html).toContain('Compose Material 3');
+      }
+    } finally {
+      setComposeShown();
     }
   });
 });

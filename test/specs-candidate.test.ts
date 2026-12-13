@@ -25,7 +25,8 @@ describe('generated differences await confirmation', () => {
     expect(tokenCoverage([candidate, confirmed], 'material')).toMatchObject({ candidate: 1, match: 0, differs: 1, valued: 2 });
     expect(hasValues([candidate], 'material')).toBe(true);
     const table = tokenTable('Button', [candidate], m, '');
-    expect(table).toContain('Only the tokens material measures (1)');
+    expect(table).toContain('Only the tokens material measures in this set (1)');
+    expect(table).toContain('>1 measured<');
     expect(table).toContain(' data-measured data-candidate');
   });
   test('indexes and filters candidates independently; the legend follows the filtered result', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { implementationCards, loadMatrix } from '../src/server/specs';
-import { cell, componentTokens, tokenCoverage, tokenLegend, uniqueApplicable, excludedKeys, type Token } from '../src/server/specs-tokens';
+import { cell, componentTokens, isComposeShown, setComposeShown, tokenCoverage, tokenLegend, uniqueApplicable, excludedKeys, type Token } from '../src/server/specs-tokens';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -31,11 +31,20 @@ describe('Specs summary conformance', () => {
     expect(html).not.toContain('<div class="matrix-card__figure">28</div>');
   });
   test('zero-value Compose and Flutter cards have no ring and state why from the export', () => {
-    const html = summary(tokens, undefined, true);
-    expect(html.match(/Not compared yet/g)).toHaveLength(2);
-    expect(html.match(/<m-progress\b/g)).toHaveLength(1);
-    expect(html.match(/The export carries no values for this component\./g)).toHaveLength(2);
-    expect(html).not.toContain('No values declared');
+    setComposeShown(true);
+    try {
+      const html = summary(tokens, undefined, true);
+      expect(html.match(/Not compared yet/g)).toHaveLength(2);
+      expect(html.match(/<m-progress\b/g)).toHaveLength(1);
+      expect(html.match(/The export carries no values for this component\./g)).toHaveLength(2);
+      expect(html).not.toContain('No values declared');
+    } finally { setComposeShown(); }
+    // When Compose is hidden (default), only Flutter's zero-value card shows.
+    if (!isComposeShown()) {
+      const hidden = summary(tokens, undefined, true);
+      expect(hidden).not.toContain('Compose');
+      expect(hidden.match(/Not compared yet/g)).toHaveLength(1);
+    }
   });
   test('a release is printed only if supplied, with the linked commit and export generation date', () => {
     const sha = 'a'.repeat(40);
