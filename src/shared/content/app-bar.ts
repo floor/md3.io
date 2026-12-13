@@ -6,7 +6,7 @@ import type { AppBarConfig } from 'material/components/top-app-bar';
 import { symbols } from '../icons';
 import { type ComponentState, type Control, type Scenario, bool, choose, iconByName, pick, section, string, text, toggle } from './types';
 
-/** A filled button a named bar puts in the trailing slot. The bar's title is its only text line. */
+/** A filled button a named bar puts in the trailing slot. */
 export interface AppBarButton {
   text: string;
   icon: string;
@@ -22,8 +22,6 @@ interface BarContext {
 /**
  * Named bars from m3.material.io/components/app-bars/guidelines (read 6 October
  * 2026). `default` is not here: today's library bar stays exactly as it was.
- * The trail guide's "Discover popular trails" and the attachment's "7.2 MB • PNG"
- * are not in a set: a bar has a title and no subtitle (material/.../top-app-bar/types.ts).
  */
 const barContexts: Record<string, BarContext> = {
   'trail-guide': {
@@ -46,6 +44,11 @@ const barContexts: Record<string, BarContext> = {
 };
 
 const barContext = (state: ComponentState): BarContext | undefined => barContexts[string(state, 'context')];
+const barTypes = ['small', 'center', 'medium', 'large', 'medium-flexible', 'large-flexible'] as const;
+export const isFlexibleAppBar = (type: ComponentState[string] | undefined) => type === 'medium-flexible' || type === 'large-flexible';
+export const appBarImage = (state: ComponentState) => isFlexibleAppBar(state.type) && state.showImage === true
+  ? { src: '/favicon.svg', alt: '', width: 24, height: 24 }
+  : undefined;
 
 export const appBarActions = (state: ComponentState): IconButtonConfig[] => ['heart', 'bookmark', 'send'].slice(0, Number(state.actions)).map(icon => ({ icon: iconByName(icon), ariaLabel: { heart: 'Favorite', bookmark: 'Bookmark', send: 'Share' }[icon] ?? icon, variant: 'standard' }));
 
@@ -102,8 +105,24 @@ export const appBarComponent = {
   previewStyles: ['button', 'card', 'list', 'divider'],
   scenarios: appBarScenarios,
   controls: [
-    ...section('Appearance', [choose('type', 'Type', ['small', 'center', 'medium', 'large'], 'small', 'select'), toggle('scrolled', 'Scrolled state'), toggle('compressible', 'Compressible', true)]),
-    ...section('Content', [contextControl, text('title', 'Title', 'My library'), toggle('leading', 'Navigation button', true), { ...choose('actions', 'Action count', ['0', '1', '2'], '1'), enabledWhen: 'contextDefault' }]),
+    ...section('Appearance', [
+      { ...choose('type', 'Type', barTypes, 'small', 'select'), labels: { center: 'Centre-aligned', 'medium-flexible': 'Medium flexible', 'large-flexible': 'Large flexible' } },
+      toggle('scrolled', 'Scrolled state'), toggle('compressible', 'Compressible', true),
+    ]),
+    ...section('Content', [
+      contextControl, text('title', 'Title', 'My library'),
+      { ...text('subtitle', 'Subtitle', ''), replaced: 'appBarFlexible' },
+      { ...toggle('centerTitle', 'Centre title'), replaced: 'appBarFlexible' },
+      { ...toggle('showImage', 'Show image'), replaced: 'appBarFlexible' },
+      toggle('leading', 'Navigation button', true), { ...choose('actions', 'Action count', ['0', '1', '2'], '1'), enabledWhen: 'contextDefault' },
+    ]),
   ],
-  config: (state: ComponentState): AppBarConfig => ({ type: pick(state, 'type', ['small', 'center', 'medium', 'large'], 'small'), title: string(state, 'title'), compressible: bool(state, 'compressible'), scrollable: false }),
+  config: (state: ComponentState): AppBarConfig => ({
+    type: pick(state, 'type', barTypes, 'small'),
+    title: string(state, 'title'),
+    ...(isFlexibleAppBar(state.type) && state.subtitle ? { subtitle: string(state, 'subtitle') } : {}),
+    ...(isFlexibleAppBar(state.type) && state.centerTitle === true ? { titleAlign: 'center' } : {}),
+    compressible: bool(state, 'compressible'),
+    scrollable: false,
+  }),
 };

@@ -38,6 +38,14 @@ describe('App bar naming and compatibility', () => {
     expect(searchSite('createAppBar').find(result => result.section === 'Components')).toMatchObject({ title: 'App bars', url: '/components/app-bar/' });
   });
 
+  test('the App bar Expressive note follows Known issues', async () => {
+    const html = await (await get('/components/app-bar/')).text();
+    const href = 'https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32';
+    expect(html).toMatch(/id="property-known-issues"[\s\S]*?<\/section><p role="note">M3 Expressive recommends medium flexible/);
+    expect(html).toContain(`href="${href}"`);
+    expect(html.split(href)).toHaveLength(2);
+  });
+
   test('frame styles retain the installed Material CSS name', async () => {
     const html = await (await get('/styles/frame/')).text();
     expect(html.includes('/styles/app-bar')).toBe(false);

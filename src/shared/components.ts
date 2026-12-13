@@ -66,7 +66,7 @@ import { navigationRailComponent, railActiveOptions, railHeaderForm } from './co
 import { barActiveOptions, navigationBarComponent } from './content/navigation-bar';
 import { tabActiveOptions, tabsAriaLabel, tabsComponent } from './content/tabs';
 import { toolbarComponent, toolbarContent } from './content/toolbar';
-import { appBarActions, appBarContent, appBarComponent } from './content/app-bar';
+import { appBarActions, appBarContent, appBarComponent, appBarImage, isFlexibleAppBar } from './content/app-bar';
 import { bottomSheetComponent } from './content/bottom-sheet';
 import { cardComponent } from './content/card';
 import { carouselComponent } from './content/carousel';
@@ -254,7 +254,10 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
   if (slug === 'menu') state.itemsDefault = !state.menuSet || state.menuSet === 'default';
   // A named collection fixes the slides: the captions and the current-slide control are for the default's twenty-four.
   if (slug === 'carousel') state.slidesDefault = !state.carouselSet || state.carouselSet === 'default';
-  if (slug === 'app-bar') state.contextDefault = !state.context || state.context === 'default';
+  if (slug === 'app-bar') {
+    state.contextDefault = !state.context || state.context === 'default';
+    state.appBarFlexible = isFlexibleAppBar(state.type);
+  }
   // A named sheet fixes the content: the title and body controls are for the default's own.
   if (slug === 'bottom-sheet') state.sheetContentDefault = !state.sheetSet || state.sheetSet === 'default';
   if (slug === 'side-sheet') state.sheetContentDefault = !state.sheetSet || state.sheetSet === 'default';
@@ -296,7 +299,7 @@ const openOne = { dialog: 'dialog', 'bottom-sheet': 'bottom sheet', 'side-sheet'
 /** The configuration the framework code is generated from: the config, and what the preview adds beside it. */
 export function elementConfig(slug: ComponentSlug, state: ComponentState): Record<string, unknown> {
   const config = components[slug].config(state) as Record<string, unknown>;
-  if (slug === 'app-bar') return { ...config, ...appBarContent(state) };
+  if (slug === 'app-bar') return { ...config, ...appBarContent(state), image: appBarImage(state) };
   // The button beside an overlay that opens it: the drawer's while it is modal or closed.
   const trigger = (text: string, ariaLabel?: string) => ({ trigger: { text, variant: 'tonal', ...(ariaLabel ? { ariaLabel } : {}) } });
   switch (slug) {
@@ -520,6 +523,13 @@ function navigationCode(slug: ComponentSlug, state: ComponentState): string {
   // A toolbar's named action set pairs a FAB with the bar (passed at creation, as the
   // factory takes it) and opens a menu from the trailing more button it adds itself.
   let config = literal(component.config(state));
+  if (slug === 'app-bar') {
+    const image = appBarImage(state);
+    if (image) {
+      before = `const image = Object.assign(document.createElement('img'), ${literal(image)});\n\n`;
+      config = config.replace(/\n}$/, ',\n  image\n}');
+    }
+  }
   if (slug === 'toolbar') {
     const content = toolbarContent(state);
     if (content.fab) {
