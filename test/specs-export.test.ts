@@ -51,7 +51,8 @@ describe('the material v3.18.0 token export', () => {
     });
     expect(figures.reduce((n, f) => n + f.material.total, 0)).toBe(4590);
     const html = specsIndex([]).html;
-    expect(html).toContain('3,960 <span>of 4,488</span>');
+    expect(html).toContain('3,689 <span>of 4,488</span>');
+    expect(html).toContain('3,960 declared');
     for (const text of ['3,657 match', '12 differ', '291 unconfirmed', '87 not measurable', '142 not applicable', '51 no value', '32 accepted', '409 not implemented']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
@@ -72,7 +73,8 @@ test('Overview legends use each actual strip mark once and explain different app
   expect(legend).not.toContain('not measured or declared yet');
   expect(legend).toContain('Not declared');
   // Compose counts the same unique M3 tokens as material (the owner, 2026-12-10); a declared value not compared is its own count.
-  expect(html).toContain('1,225 <span>of 4,488</span>');
+  expect(html).toContain('832 <span>of 4,488</span>');
+  expect(html).toContain('1,225 declared');
   expect(html).not.toContain('excluded by material');
   expect(html).toContain('355 not compared');
   expect(html).toContain('12 differ');

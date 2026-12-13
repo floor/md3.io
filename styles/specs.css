@@ -417,3 +417,28 @@
 .token-mark--declared { --mark: var(--mtrl-sys-color-primary); background: transparent; box-shadow: inset 0 0 0 1.5px var(--mark); }
 .status-dot--declared { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-primary); }
 .matrix-tick--declared { background: transparent; box-shadow: inset 0 0 0 1px var(--mtrl-sys-color-primary); }
+
+/* Owner request, 2026-12-13: content-sized summary media, with conformance above declared coverage. */
+.matrix-summary:has(.matrix-impl-card) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.matrix-impl-card .matrix-impl-media { min-height: 0; }
+.matrix-impl-media:has(> m-progress) .matrix-card__figure { padding-inline-end: 56px; }
+.matrix-impl-media:not(:has(> m-progress)) .matrix-card__figure { text-wrap: balance; }
+.matrix-impl-card--uncompared .matrix-card__figure { font-size: 24px; line-height: 32px; }
+.token-mark--accepted-deviation { --mark: var(--mtrl-sys-color-secondary); }
+.token-mark--not-implemented { --mark: var(--mtrl-sys-color-tertiary); }
+.token-mark--retired-in-m3 { --mark: var(--mtrl-sys-color-on-surface-variant); background: transparent; }
+@media (max-width: 700px) {
+  .matrix-summary:has(.matrix-impl-card) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the media and footer in one light-DOM layout, so the media stretches with its card.
+   Two headline lines and one date line reserve the same footer space on a desktop row. */
+.matrix-impl-layout { display: flex; flex-direction: column; height: 100%; }
+@media (min-width: 701px) {
+  .matrix-impl-layout > .matrix-impl-media { flex: 1; }
+  .matrix-impl-layout > .component-card__body { flex: none; height: auto; min-height: 124px; }
+}
+@media (max-width: 700px) {
+  .matrix-impl-layout { height: auto; }
+  .matrix-impl-layout > .component-card__body { height: auto; }
+}
