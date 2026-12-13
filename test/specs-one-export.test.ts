@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { specsComponent, specsCoverage, specsIndex, specsList } from '../src/server/specs';
@@ -123,11 +123,11 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       const matrix = specsList().html;
       const buttonTab = specsComponent('button')!.html;
 
-      // 1. Every page shows the exact same linked commit and measurement date from the export (not family fallback 1 Dec).
+      // 1. Every page shows the exact same linked commit and export/measurement dates (never unlabeled export-as-measured).
       for (const page of [overview, coverage, matrix, buttonTab]) {
         expect(page).toContain(COMMIT_LINK);
-        expect(page).toContain('Measured 13 December 2026');
-        expect(page).not.toContain('Measured 1 December 2026');
+        expect(page).toContain('Exported 13 December 2026 · measured 1 December 2026');
+        expect(page).not.toContain('Measured 13 December 2026');
         expect(page).not.toContain('ddddddd');
       }
 
@@ -193,13 +193,86 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       for (const page of [overview, coverage, matrix]) {
         expect(page).toContain('51 no value');
         expect(page).toContain(COMMIT_LINK);
-        expect(page).toContain('Measured 13 December 2026');
+        expect(page).toContain('Exported 13 December 2026 · measured 1 December 2026');
       }
     } finally {
       setSpecsRoot();
       if (prevPort === undefined) delete process.env.MD3_LIVE_RELOAD_PORT; else process.env.MD3_LIVE_RELOAD_PORT = prevPort;
       if (prevLive === undefined) delete process.env.MD3IO_SPECS_LIVE; else process.env.MD3IO_SPECS_LIVE = prevLive;
       rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('committed data/specs/m3-tokens: every headline label on Overview, Coverage and Matrix matches totals.json', () => {
+    const dir = resolve(import.meta.dir, '../data/specs/m3-tokens');
+    const totalsJson = JSON.parse(readFileSync(resolve(dir, 'totals.json'), 'utf8')) as {
+      totals: Record<string, number>;
+      compose?: Record<string, number>;
+    };
+    const headJson = JSON.parse(readFileSync(resolve(dir, 'head.json'), 'utf8')) as {
+      material: { commit: string };
+      generatedAt: string;
+    };
+    const t = totalsJson.totals;
+
+    const overview = specsIndex([]).html;
+    const coverage = specsCoverage().html;
+    const matrix = specsList().html;
+    const buttonTab = specsComponent('button')!.html;
+
+    const num = (match: RegExpMatchArray | null, label: string, page: string) => {
+      if (!match?.[1]) throw new Error(`Missing "${label}" on ${page}`);
+      return Number(match[1].replaceAll(',', ''));
+    };
+
+    const readHeadline = (html: string, pageName: string, isMatrix = false) => {
+      const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      return {
+        tokens: num(text.match(/(?:^|\s)([\d,]+)\s+tokens\b/), 'tokens', pageName),
+        match: num(text.match(/([\d,]+)\s+match\b/), 'match', pageName),
+        differ: num(text.match(/([\d,]+)\s+differ\b/), 'differ', pageName),
+        unconfirmed: num(text.match(/([\d,]+)\s+unconfirmed\b/), 'unconfirmed', pageName),
+        notMeasurable: num(text.match(/([\d,]+)\s+not measurable\b/), 'not measurable', pageName),
+        notImplemented: num(text.match(/([\d,]+)\s+not implemented\b/), 'not implemented', pageName),
+        accepted: num(text.match(/([\d,]+)\s+accepted\b/), 'accepted', pageName),
+        notApplicable: num(text.match(/([\d,]+)\s+not applicable\b/), 'not applicable', pageName),
+        noValue: num(text.match(/([\d,]+)\s+no value\b/), 'no value', pageName),
+        ...(isMatrix && !totalsJson.compose ? {} : { composeNotCompared: num(text.match(/([\d,]+)\s+not compared\b/), 'Compose not compared', pageName) }),
+      };
+    };
+
+    const expected = {
+      tokens: t.denominator,
+      match: t.match,
+      differ: t.differs,
+      unconfirmed: t.candidate,
+      notMeasurable: t.notMeasurable,
+      notImplemented: t.notImplemented,
+      accepted: t.acceptedDeviation,
+      notApplicable: t.excludedNotApplicable,
+      noValue: t.excludedNoValue,
+    };
+
+    const ov = readHeadline(overview, 'Overview');
+    const cov = readHeadline(coverage, 'Coverage');
+    const mat = readHeadline(matrix, 'Matrix', true);
+
+    expect(ov).toMatchObject(expected);
+    expect(cov).toMatchObject(expected);
+    expect(mat).toMatchObject(expected);
+    expect(ov.composeNotCompared).toBe(cov.composeNotCompared);
+    if (totalsJson.compose) {
+      expect(ov.composeNotCompared).toBe(totalsJson.compose.declared);
+      expect(mat.composeNotCompared).toBe(totalsJson.compose.declared);
+    }
+
+    // All four pages carry the exact same linked commit and export/measurement dates from the committed export.
+    const commitLink = `https://github.com/floor/material/commit/${headJson.material.commit}`;
+    const shortSha = headJson.material.commit.slice(0, 7);
+    for (const html of [overview, coverage, matrix, buttonTab]) {
+      expect(html).toContain(commitLink);
+      expect(html).toContain(`>${shortSha}<`);
+      expect(html).toContain('Exported 10 December 2026 · measured 9 December 2026');
     }
   });
 });

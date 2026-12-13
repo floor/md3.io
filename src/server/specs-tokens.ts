@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 import { idOf, validateHead, type LiveHead } from './specs-live';
+import { readExportSummary } from './specs-export';
 import { referenceProse } from './specs-references';
 
 export interface Implementation { value: unknown; status: string; method?: string; reason?: string; issue?: string }
@@ -167,18 +168,13 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
       } catch { /* An invalid head never supplies provenance. */ }
     }
   }
-  const totalsPath = resolve(dir, 'totals.json');
-  if (existsSync(totalsPath)) {
-    try {
-      const totalsRaw = JSON.parse(readFileSync(totalsPath, 'utf8')) as { material?: { commit?: string; version?: string | null }; generatedAt?: string };
-      if (typeof totalsRaw.material?.commit === 'string' && /^[0-9a-f]{40}$/i.test(totalsRaw.material.commit)) {
-        provenance = {
-          commit: totalsRaw.material.commit,
-          materialVersion: 'version' in totalsRaw.material ? totalsRaw.material.version : provenance.materialVersion,
-          generatedAt: typeof totalsRaw.generatedAt === 'string' ? totalsRaw.generatedAt : provenance.generatedAt,
-        };
-      }
-    } catch { /* Ignore malformed totals.json here; specs-export validates it for headlines. */ }
+  const summary = readExportSummary(dir);
+  if (summary?.meta.commit) {
+    provenance = {
+      commit: summary.meta.commit,
+      materialVersion: summary.meta.version !== undefined ? summary.meta.version : provenance.materialVersion,
+      generatedAt: summary.meta.generatedAt ?? provenance.generatedAt,
+    };
   }
   return { tokens, read, source, roles, unmapped, measured, provenance };
 }

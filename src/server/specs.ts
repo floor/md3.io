@@ -189,8 +189,11 @@ function materialProvenance(provenance: ExportProvenance | undefined, measured: 
   const shortSha = commit ? shortCommit(commit) : undefined;
   const commitLink = commit && shortSha ? `<a class="text-link" href="https://github.com/floor/material/commit/${escape(commit)}">${escape(shortSha)}</a>` : undefined;
   const version = provenance?.materialVersion;
-  const dateIso = provenance?.generatedAt?.slice(0, 10) ?? measured?.date ?? fallbackDate;
-  const dateLabel = `Measured ${date(dateIso)}`;
+  const exportIso = provenance?.generatedAt?.slice(0, 10);
+  const measuredIso = measured?.date;
+  const dateLabel = exportIso
+    ? `Exported ${date(exportIso)}${measuredIso && measuredIso !== exportIso ? ` · measured ${date(measuredIso)}` : ''}`
+    : `Measured ${date(measuredIso ?? fallbackDate)}`;
   if (version) {
     const title = `material ${escape(version)}`;
     const subtitle = commitLink ? `${dateLabel} · ${commitLink}` : dateLabel;
