@@ -23,6 +23,11 @@ dir="${PREVIEW_DIR:-/home/floor/md3.io-next}"
 if [[ ! "$dir" =~ ^/[A-Za-z0-9._/-]+$ ]] || [[ "$dir" =~ (^|/)\.\.(/|$) ]]; then
   fail 'PREVIEW_DIR must be an absolute path of [A-Za-z0-9._/-] with no .. segment.'
 fi
+# Once switched to a managed release, only deploy.sh should change what serves.
+if [[ -L "$dir" ]]; then
+  echo 'skip: preview is managed by release switching'
+  exit 0
+fi
 # Resolve aliases before reset: even a valid-looking path may point at production.
 cd "$dir" || fail "preview checkout is missing: $dir"
 dir=$(pwd -P)

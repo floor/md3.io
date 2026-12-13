@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, readlinkSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 import { createDeployFixture, readStubLog, revision, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
@@ -205,4 +205,81 @@ describe('deploy script', () => {
       if (options.changeDaemonBeforeRecheck) expect(log.match(/^pm2 pid md3.io$/gm)).toHaveLength(1);
     } finally { trashFixture(fixture); }
   });
+});
+
+describe('pre-built deployments', () => {
+  test('refuses the branch tip until it has been built', () => {
+    const fixture = createDeployFixture();
+    try {
+      const result = runRemote(fixture, { args: ['switch', fixture.siteOrigin] });
+      expect(result.status).toBe(3);
+      expect(result.stderr).toContain('is not pre-built');
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+    } finally { trashFixture(fixture); }
+  });
+
+  test('refuses to activate a pre-built release that is behind origin/main', () => {
+    const fixture = createDeployFixture();
+    try {
+      const releases = join(fixture.dir, 'md3.io-releases');
+      const release = join(releases, fixture.siteLocal);
+      mkdirSync(releases);
+      expect(spawnSync('git', ['clone', '-q', fixture.site, release]).status).toBe(0);
+      mkdirSync(join(release, 'dist'));
+      mkdirSync(join(release, 'node_modules'));
+      writeFileSync(join(releases, `.${fixture.siteLocal}.ready`), 'built\n');
+      const result = runRemote(fixture, { args: ['switch', fixture.siteLocal] });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('is not origin/main');
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+    } finally { trashFixture(fixture); }
+  });
+
+  test.skipIf(process.platform !== 'linux')('builds next to the live clone, restores a failed switch, then switches and rolls back', () => {
+    const fixture = createDeployFixture();
+    try {
+      const deploy = (args: string[], badRelease?: string) => runRemote(fixture, { args, exerciseRelease: true, badRelease });
+      const releases = join(fixture.dir, 'md3.io-releases');
+      mkdirSync(join(fixture.site, 'dist'));
+      mkdirSync(join(fixture.site, 'node_modules'));
+      const prebuild = deploy(['prebuild', fixture.siteOrigin]);
+      expect(prebuild.stderr).toBe('');
+      expect(prebuild.status).toBe(0);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      const failed = deploy(['switch', fixture.siteOrigin], fixture.siteOrigin);
+      expect(failed.status).toBe(1);
+      expect(failed.stderr).toContain(`Restoring ${fixture.siteLocal}`);
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      expect(existsSync(join(releases, 'PREVIOUS'))).toBe(false);
+      const switched = deploy(['switch', fixture.siteOrigin]);
+      expect(switched.stderr).toBe('');
+      expect(switched.status).toBe(0);
+      expect(readlinkSync(fixture.site)).toBe(join(releases, fixture.siteOrigin));
+      expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteLocal);
+      const rolledBack = deploy(['rollback']);
+      expect(rolledBack.stderr).toBe('');
+      expect(rolledBack.status).toBe(0);
+      expect(readlinkSync(fixture.site)).toBe(join(releases, fixture.siteLocal));
+      expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteOrigin);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test('dry-run scripts select the requested app, ref, port, and mode', () => {
+    const sha = 'a'.repeat(40);
+    for (const [site, app, branch, port] of [['stable', 'md3.io', 'main', 4300], ['next', 'md3.io-next', 'next', 4301]]) {
+      for (const args of [['prebuild', sha], ['switch', sha], ['rollback']]) {
+        const env = { ...process.env, DRY_RUN: '1', DEPLOY_SITE: String(site), MATERIAL_TARBALL: '' };
+        const dry = spawnSync('bash', ['scripts/deploy.sh', ...args], { encoding: 'utf8', env });
+        expect(dry.status).toBe(0);
+        const remote = dry.stdout.slice(dry.stdout.indexOf('\nset -euo pipefail\n') + 1);
+        for (const setting of [`mode='${args[0]}'`, `app='${app}'`, `branch='${branch}'`, `port='${port}'`]) {
+          expect(remote).toContain(setting);
+        }
+        expect(spawnSync('bash', ['-n'], { input: remote }).status).toBe(0);
+      }
+    }
+  }, 20_000);
 });
