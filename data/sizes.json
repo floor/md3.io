@@ -1,5 +1,5 @@
 {
-  "material": "3.18.4",
+  "material": "3.18.5",
   "measured": "2026-12-13",
   "gzip": 9,
   "core": {
@@ -21,9 +21,9 @@
     },
     "icon-button": {
       "factory": {
-        "alone": 13554,
+        "alone": 13555,
         "lazy": 3761,
-        "added": 5078
+        "added": 5079
       },
       "element": {
         "alone": 19866,
@@ -81,9 +81,9 @@
     },
     "fab-menu": {
       "factory": {
-        "alone": 22716,
+        "alone": 22717,
         "lazy": 13770,
-        "added": 14101
+        "added": 14102
       },
       "element": {
         "alone": 28729,
@@ -213,9 +213,9 @@
     },
     "timepicker": {
       "factory": {
-        "alone": 30886,
+        "alone": 30887,
         "lazy": 0,
-        "added": 22268
+        "added": 22269
       },
       "element": {
         "alone": 36828,
@@ -249,9 +249,9 @@
     },
     "navigation-drawer": {
       "factory": {
-        "alone": 19136,
+        "alone": 19135,
         "lazy": 0,
-        "added": 10192
+        "added": 10191
       },
       "element": {
         "alone": 25478,
@@ -273,9 +273,9 @@
     },
     "menu": {
       "factory": {
-        "alone": 22678,
+        "alone": 22679,
         "lazy": 2481,
-        "added": 13958
+        "added": 13959
       },
       "element": {
         "alone": 29629,
@@ -285,9 +285,9 @@
     },
     "app-bar": {
       "factory": {
-        "alone": 11538,
+        "alone": 11539,
         "lazy": 0,
-        "added": 3972
+        "added": 3973
       },
       "element": {
         "alone": 17308,
@@ -357,9 +357,9 @@
     },
     "dialog": {
       "factory": {
-        "alone": 22227,
+        "alone": 22228,
         "lazy": 8137,
-        "added": 13486
+        "added": 13487
       },
       "element": {
         "alone": 29385,
@@ -405,9 +405,9 @@
     },
     "progress": {
       "factory": {
-        "alone": 16558,
+        "alone": 16557,
         "lazy": 0,
-        "added": 7944
+        "added": 7943
       },
       "element": {
         "alone": 22578,
