@@ -1,16 +1,15 @@
 import { semver } from './preview-version';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-// material's two npm releases, and the version each dist-tag points to now. npm is asked by the running server only
-// (server.ts), in the background: until it answers, or when it can't, a release has no version number.
+// material's two npm releases and their current dist-tags. The server reads
+// them before it listens, then refreshes them periodically.
 export const RELEASES = [
   { id: 'latest', label: 'Latest', specifier: 'material', icon: 'verified' },
   { id: 'next', label: 'Preview', specifier: 'material@next', icon: 'science' },
 ] as const;
 
 const versions: Partial<Record<string, string>> = {};
-// Until npm answers (a page served just after a restart), Latest is the installed material when it is a stable
-// release: the chip keeps its number (the owner, 2026-12-05).
+// Without npm data, Latest can still show the installed stable version.
 const installed = (() => {
   try { return (JSON.parse(readFileSync(resolve(import.meta.dir, '../../node_modules/material/package.json'), 'utf8')) as { version?: string }).version; } catch { return undefined; }
 })();
@@ -18,16 +17,23 @@ const installed = (() => {
 export const releaseVersion = (id: string): string | undefined =>
   versions[id] ?? (id === 'latest' && installed && /^\d+\.\d+\.\d+$/.test(installed) ? installed : undefined);
 
-export async function refreshReleases(): Promise<void> {
+export async function refreshReleases(onChange?: () => void): Promise<void> {
+  let changed = false;
   try {
     const response = await fetch('https://registry.npmjs.org/-/package/material/dist-tags', { signal: AbortSignal.timeout(5000) });
     if (!response.ok) return;
     const tags = await response.json() as Record<string, unknown>;
     for (const { id } of RELEASES) {
       const version = tags[id];
-      if (typeof version === 'string' && /^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) versions[id] = version;
+      if (typeof version !== 'string' || !/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version)) continue;
+      changed ||= version !== releaseVersion(id);
+      versions[id] = version;
     }
-  } catch { /* Offline: the numbers already known stay. */ }
+  } catch {
+    // Offline: keep the numbers already known.
+    return;
+  }
+  if (changed) onChange?.();
 }
 /** Whether version a comes after version b in semver order: a release after its own prereleases. */
 export function isNewer(a: string, b: string): boolean {
@@ -37,8 +43,7 @@ export function isNewer(a: string, b: string): boolean {
 /** The releases a reader can choose: both, always (the owner, 2026-12-05: "do not remove the preview"). */
 export const offeredReleases = () => RELEASES;
 
-/** Reads npm's tags now, then every ten minutes. */
-export function watchReleases(): void {
-  void refreshReleases();
-  setInterval(() => void refreshReleases(), 600_000).unref();
+/** Refresh npm's tags every ten minutes after the startup read. */
+export function watchReleases(onChange: () => void): void {
+  setInterval(() => refreshReleases(onChange), 600_000).unref();
 }
