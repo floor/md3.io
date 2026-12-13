@@ -6,7 +6,7 @@ export const objectId = /^[a-f0-9]{40}$/;
 const repository = 'floor/md3.io';
 const families: Readonly<Record<string, string>> = {
   gpt: 'OpenAI', codex: 'OpenAI', gemini: 'Google', claude: 'Anthropic',
-  grok: 'xAI', deepseek: 'DeepSeek',
+  grok: 'xAI', deepseek: 'DeepSeek', kimi: 'Moonshot',
 };
 const associations = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const permissions = new Set(['admin', 'maintain', 'write']);
@@ -48,7 +48,10 @@ function finalLab(lines: string[], markdown: boolean): string | undefined {
 const names = ['typecheck', 'test test/', 'docs:check', 'test:browser'] as const;
 const gateLine = /^\s*[-*] ?`bun (?:run )?(build|typecheck|test test\/?|docs:check|test:browser)`\s*:\s*(.+)$/i;
 const receiptHead = /^(?:Run|(?:Four )?Gates|Checks) on `?([0-9a-f]{8,40})`?:$/i;
-const verdictLine = /^(APPROVE|CHANGES)(?: requested)? on `?([a-f0-9]{8,40})`?\.?$/i;
+const approvalLine = /^APPROVE on `?([a-f0-9]{8,40})`?\.?$/i;
+// A veto can include a reason on the same line. Keep the SHA boundary so a
+// longer token cannot be mistaken for an abbreviation of the current head.
+const changesLine = /^ {0,3}CHANGES(?:[ \t]+requested)?[ \t]+(?:on|at)[ \t]+`?([a-f0-9]{8,40})(?![a-z0-9])/i;
 const negative = /(?:\b[1-9]\d*\s+(?:fail(?:ure)?s?|failed|errors?|skipped)\b|\b(?:fail(?:ed|ure)?|red|not (?:run|clean|pass(?:ed)?)|pending|skip(?:ped)?|exit\s+[1-9]\d*)\b)/gi;
 
 function successful(result: string): boolean {
@@ -110,14 +113,18 @@ export function requireSignoff(input: {
   let approved = false;
   for (const comment of [...input.comments].sort((a, b) => a.id - b.id)) {
     const lines = standaloneLines(comment.body);
-    const verdict = verdictLine.exec(lines[0] ?? '');
+    const approval = approvalLine.exec(lines[0] ?? '')?.[1];
+    const veto = lines.some(line => {
+      const revision = changesLine.exec(line)?.[1];
+      return revision !== undefined && matchesHead(revision.toLowerCase());
+    });
     const user = comment.user;
-    if (!verdict || !matchesHead(verdict[2]!) || !Number.isSafeInteger(comment.id) || comment.id <= 0
+    if ((!veto && !(approval && matchesHead(approval))) || !Number.isSafeInteger(comment.id) || comment.id <= 0
       || user?.type !== 'User' || !/^[a-z0-9][a-z0-9-]*$/i.test(user.login)
       || !associations.has(comment.author_association)) continue;
     if (!access.has(user.login)) access.set(user.login, input.permission(user.login));
     if (!permissions.has(access.get(user.login)!)) continue;
-    if (verdict[1]!.toUpperCase() === 'CHANGES') approved = false;
+    if (veto) approved = false;
     else {
       const lab = finalLab(lines, true);
       if (lab && comment.body.trimEnd().endsWith(lines.at(-1) ?? '') && !authors.has(lab)) approved = true;

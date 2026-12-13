@@ -49,3 +49,27 @@ test('refuses missing, stale, untrusted, same-lab or superseded approval', () =>
   expect(() => requireSignoff({ ...signed, trailers: ['Agent: Gemini Neon 4 · implementer'] })).toThrow('cross-lab APPROVE');
   expect(() => requireSignoff({ ...signed, comments: [comment(1), comment(2, 'CHANGES'), comment(3)] })).not.toThrow();
 });
+
+test('trusted changes at the reviewed head supersede earlier approval even with a reason', () => {
+  for (const body of [
+    `CHANGES at \`${short}\` — the release gate needs a fix.`,
+    `CHANGES on ${head}: the release gate needs a fix.`,
+    `Review\n\nCHANGES requested at ${short.toUpperCase()} — fix the gate.`,
+  ]) {
+    expect(() => requireSignoff({ ...signed, comments: [comment(1), { ...comment(2), body }] })).toThrow('cross-lab APPROVE');
+  }
+
+  for (const body of [`CHANGES at ${short}extra`, `> CHANGES at ${short}`, 'CHANGES at bbbbbbbb']) {
+    expect(() => requireSignoff({ ...signed, comments: [comment(1), { ...comment(2), body }] })).not.toThrow();
+  }
+  expect(() => requireSignoff({
+    ...signed, comments: [comment(1), { ...comment(2), author_association: 'NONE', body: `CHANGES at ${short} — fix the gate.` }],
+  })).not.toThrow();
+});
+
+test('accepts Kimi as a distinct lab and checks same-lab Kimi signatures', () => {
+  const review = comment(1);
+  review.body = review.body.replace('Gemini Neon 4', 'Kimi K2');
+  expect(() => requireSignoff({ ...signed, comments: [review] })).not.toThrow();
+  expect(() => requireSignoff({ ...signed, trailers: ['Agent: Kimi K2 · implementer'], comments: [review] })).toThrow('cross-lab APPROVE');
+});
