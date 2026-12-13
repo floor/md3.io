@@ -16,6 +16,8 @@ export interface LiveHeadCounts {
   notApplicable: number;
   /** Head schema 2 only: in the denominator, accounted for, but not measured. */
   acceptedDeviation?: number;
+  /** Outside denominator: tokens with no M3 value. */
+  noValue?: number;
   /** Only when head.json carries it; never invented. */
   total?: number;
 }

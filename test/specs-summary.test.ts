@@ -13,10 +13,10 @@ const tokens = Array.from({ length: 27 }, (_, i) => token(i < 5 ? 'match' : i < 
 const summary = (rows = tokens, provenance?: { materialVersion?: string | null; generatedAt?: string }, flutter = false) => implementationCards(loadMatrix()!, [], null, { count: rows.length, read: '2026-12-09', tokens: rows, measured: { version: 'a'.repeat(40), date: '2026-12-09' }, provenance }, flutter);
 
 describe('Specs summary conformance', () => {
-  test('5 matches plus 1 accepted deviation of 27 is 22%, with 9 declared separately', () => {
+  test('5 matches plus 1 accepted deviation of 27 is 22%, with 9 measured separately', () => {
     const html = summary();
     expect(html).toContain('6 <span>of 27</span>');
-    expect(html).toContain('9 declared');
+    expect(html).toContain('9 measured');
     expect(html).toContain('value="22"');
     expect(html).toContain('22% conform, 6 of 27 M3 tokens match or have an accepted deviation');
     expect(html).toContain('2 token sets');
@@ -37,12 +37,14 @@ describe('Specs summary conformance', () => {
     expect(html.match(/The export carries no values for this component\./g)).toHaveLength(2);
     expect(html).not.toContain('No values declared');
   });
-  test('a release is printed only if supplied, with the export generation date', () => {
-    expect(summary()).toContain('material aaaaaaa');
-    expect(summary(tokens, { materialVersion: null })).toContain('material aaaaaaa');
+  test('a release is printed only if supplied, with the linked commit and export generation date', () => {
+    const sha = 'a'.repeat(40);
+    const link = `<a class="text-link" href="https://github.com/floor/material/commit/${sha}">aaaaaaa</a>`;
+    expect(summary()).toContain(`material ${link}`);
+    expect(summary(tokens, { materialVersion: null })).toContain(`material ${link}`);
     const html = summary(tokens, { materialVersion: '3.18.2', generatedAt: '2026-12-13T04:30:00Z' });
     expect(html).toContain('material 3.18.2');
-    expect(html).toContain('Measured 13 December 2026');
+    expect(html).toContain(`Measured 13 December 2026 · ${link}`);
   });
   test('retirement is explicit, excludes the token, and has its own visible status and legend', () => {
     const row = { ...token('not-implemented', 28), retiredInM3: true, page: 'https://m3.material.io/components/carousel/specs' };
@@ -73,10 +75,13 @@ describe('Specs summary conformance', () => {
     try {
       setSpecsRoot(root);
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
-      expect(componentTokens('fixture')!.provenance).toEqual({ materialVersion: '3.18.2', generatedAt: head.generatedAt });
+      expect(componentTokens('fixture')!.provenance).toEqual({ commit: head.material.commit, materialVersion: '3.18.2', generatedAt: head.generatedAt });
       head.material.version = null;
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
-      expect(componentTokens('fixture')!.provenance).toEqual({ materialVersion: null, generatedAt: head.generatedAt });
+      expect(componentTokens('fixture')!.provenance).toEqual({ commit: head.material.commit, materialVersion: null, generatedAt: head.generatedAt });
+      delete head.material.version;
+      writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
+      expect(componentTokens('fixture')!.provenance).toEqual({ commit: head.material.commit, materialVersion: undefined, generatedAt: head.generatedAt });
       head.material.version = 42;
       expect(() => validateHead(head)).toThrow('material.version');
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
