@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { buildTokenIndex, queryTokens } from '../src/server/specs-db';
-import { componentTokens, tokenOwners, kindOf, statusOf, implementationStatus, tokenCells } from '../src/server/specs-tokens';
+import { componentTokens, tokenOwners, kindOf, statusOf, implementationStatus, tokenCells, isComposeShown } from '../src/server/specs-tokens';
 import { specsList, specsRows } from '../src/server/specs';
 
 const owners = tokenOwners();
@@ -41,10 +41,11 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
       expect(queryTokens(db, { [id]: [missing] }).total).toBe(entries.filter(r => implementationStatus(r.token, id) === missing).length);
     }
   });
-  test('page exposes token filters, linked groups, all four columns and the token empty state', () => {
+  test('page exposes token filters, linked groups, visible columns and the token empty state', () => {
     const { html } = specsList();
-    expect(html).toContain('Every M3 token of every component: its value in M3 and in each implementation.');
-    for (const group of ['material', 'compose', 'kind']) expect(html).toContain(`data-group="${group}"`);
+    expect(html).toContain(isComposeShown() ? 'Every M3 token of every component: its value in M3 and in each implementation.' : 'Every M3 token of every component: its value in M3 and in material.');
+    for (const group of isComposeShown() ? ['material', 'compose', 'kind'] : ['material', 'kind']) expect(html).toContain(`data-group="${group}"`);
+    if (!isComposeShown()) expect(html).not.toContain('data-group="compose"');
     expect(html).toContain('class="token-set matrix-component"');
     expect(html).toContain('All components');
     expect(html).toContain('class="matrix-panel token-table matrix-token-table"');
@@ -56,7 +57,9 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
     expect(html).not.toContain('Scroll Fields');
     expect(html).toContain('href="/components/button/specs/"');
     expect(html).toContain('No token matches');
-    expect(html).toContain('Material Design 3</span><span data-col="material">material</span><span data-col="compose">Compose Material 3</span>');
+    expect(html).toContain(isComposeShown()
+      ? 'Material Design 3</span><span data-col="material">material</span><span data-col="compose">Compose Material 3</span>'
+      : 'Material Design 3</span><span data-col="material">material</span>');
     expect(html).not.toContain('matrix-facts');
     expect(html).not.toContain('Search properties');
   });
