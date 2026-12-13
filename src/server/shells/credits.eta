@@ -1,6 +1,6 @@
 <%/* The guides' layout: their wrapper, inset and text column (the owner, 2026-12-03). */%><div class="page-wrap"><div class="document-layout"><article class="md">
   <h1>Credits</h1>
-  <p>md3.io and the material library are an independent project by <a href="https://floor.io">Floor IO</a>. They are not affiliated with or endorsed by Google. They owe a great deal to the work below.</p>
+  <p>md3.io and the material library are an independent project by <a href="https://github.com/floor">floor</a>. They are not affiliated with or endorsed by Google. They owe a great deal to the work below.</p>
   <h2>Material Design</h2>
   <p>The library implements Material Design 3, Google's design system: its components, tokens, colour, type and motion follow the guidelines on <a href="https://m3.material.io/">m3.material.io</a>. The site itself is deeply inspired by m3.material.io: its component pages, overview cards and type. Material Design is a trademark of Google.</p>
   <h2>Fonts</h2>
