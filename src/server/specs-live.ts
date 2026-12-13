@@ -27,7 +27,7 @@ export interface LiveHeadFile {
 
 export interface LiveHead {
   schema: 1 | 2;
-  material: { commit: string; branch: string };
+  material: { commit: string; branch: string; version?: string | null };
   generatedAt: string;
   m3Snapshot: string;
   counts: LiveHeadCounts;
@@ -72,6 +72,10 @@ export function validateHead(raw: unknown): LiveHead {
   }
   if (typeof raw.material.branch !== 'string' || raw.material.branch.trim().length === 0) {
     throw new Error('Invalid head.json: material.branch must be a non-empty string');
+  }
+
+  if (raw.material.version !== undefined && raw.material.version !== null && (typeof raw.material.version !== 'string' || !raw.material.version.trim())) {
+    throw new Error('Invalid head.json: material.version must be a non-empty string or null');
   }
 
   if (typeof raw.generatedAt !== 'string' || !ISO_UTC_RE.test(raw.generatedAt) || Number.isNaN(Date.parse(raw.generatedAt))) {
@@ -140,7 +144,7 @@ export function validateHead(raw: unknown): LiveHead {
 
   return {
     schema,
-    material: { commit: raw.material.commit, branch: raw.material.branch },
+    material: { commit: raw.material.commit, branch: raw.material.branch, ...(raw.material.version !== undefined ? { version: raw.material.version as string | null } : {}) },
     generatedAt: raw.generatedAt,
     m3Snapshot: raw.m3Snapshot,
     counts: resultCounts,

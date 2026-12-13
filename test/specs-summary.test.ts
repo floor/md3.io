@@ -1,0 +1,77 @@
+import { describe, expect, test } from 'bun:test';
+import { implementationCards, loadMatrix } from '../src/server/specs';
+import { cell, componentTokens, tokenCoverage, tokenLegend, uniqueApplicable, excludedKeys, type Token } from '../src/server/specs-tokens';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { validateHead } from '../src/server/specs-live';
+import { setSpecsRoot } from '../src/server/specs-tokens';
+import { symbols } from '../src/shared/icons';
+
+const token = (status: string, key: number): Token => ({ key: `md.comp.fixture.${key}`, components: ['fixture'], set: key % 2 ? 'common' : 'colour', stateGroup: 'enabled', toggle: 'none', kind: 'number', value: 1, read: '2026-12-09', implementations: { material: { value: 1, status } } });
+const tokens = Array.from({ length: 27 }, (_, i) => token(i < 5 ? 'match' : i < 9 ? 'drift-candidate' : i === 9 ? 'accepted-deviation' : 'not-implemented', i));
+const summary = (rows = tokens, provenance?: { materialVersion?: string | null; generatedAt?: string }, flutter = false) => implementationCards(loadMatrix()!, [], null, { count: rows.length, read: '2026-12-09', tokens: rows, measured: { version: 'a'.repeat(40), date: '2026-12-09' }, provenance }, flutter);
+
+describe('Specs summary conformance', () => {
+  test('5 matches plus 1 accepted deviation of 27 is 22%, with 9 declared separately', () => {
+    const html = summary();
+    expect(html).toContain('6 <span>of 27</span>');
+    expect(html).toContain('9 declared');
+    expect(html).toContain('value="22"');
+    expect(html).toContain('22% conform, 6 of 27 M3 tokens match or have an accepted deviation');
+    expect(html).toContain('2 token sets');
+    expect(html).toContain('M3 spec updated');
+  });
+  test('zero-value Compose and Flutter cards have no ring', () => {
+    const html = summary(tokens, undefined, true);
+    expect(html.match(/Not compared yet/g)).toHaveLength(2);
+    expect(html.match(/<m-progress\b/g)).toHaveLength(1);
+    expect(html).not.toContain('No values declared');
+  });
+  test('a release is printed only if supplied, with the export generation date', () => {
+    expect(summary()).toContain('material aaaaaaa');
+    expect(summary(tokens, { materialVersion: null })).toContain('material aaaaaaa');
+    const html = summary(tokens, { materialVersion: '3.18.2', generatedAt: '2026-12-13T04:30:00Z' });
+    expect(html).toContain('material 3.18.2');
+    expect(html).toContain('Measured 13 December 2026');
+  });
+  test('retirement is explicit, excludes the token, and has its own visible status and legend', () => {
+    const row = { ...token('not-implemented', 28), retiredInM3: true, page: 'https://m3.material.io/components/carousel/specs' };
+    expect(tokenCoverage([token('match', 0), row], 'material')).toMatchObject({ match: 1, retiredInM3: 1, total: 1 });
+    expect(uniqueApplicable([row])).toEqual([]);
+    expect(excludedKeys([row])).toEqual({ noValue: 0, notApplicable: 0, retiredInM3: 1 });
+    expect(cell(row, 'material', 'material', new Map())).toContain('>Retired in M3</span>');
+    expect(tokenLegend([row])).toContain('data-status-legend="retired-in-m3"');
+    expect(summary([...tokens, row])).toContain('6 <span>of 27</span>');
+    // The same key without the flag remains in the denominator; no inference from its name.
+    expect(tokenCoverage([{ ...row, retiredInM3: false }], 'material').total).toBe(1);
+  });
+  test('accepted and unimplemented rows use the same distinct material symbols as the legend', () => {
+    for (const [status, icon] of [['accepted-deviation', symbols.checkBox], ['not-implemented', symbols.code]] as const) {
+      const row = token(status, 1);
+      expect(cell(row, 'material', 'material', new Map())).toContain(icon);
+      expect(tokenLegend([row])).toContain(icon);
+    }
+  });
+  test('component exports pass through released-version and generation metadata, including a null next version', () => {
+    const root = mkdtempSync(resolve(tmpdir(), 'specs-summary-'));
+    const dir = resolve(root, 'data/specs/m3-tokens');
+    mkdirSync(dir, { recursive: true });
+    const head = JSON.parse(readFileSync(resolve(import.meta.dir, '../data/specs/m3-tokens/head.json'), 'utf8'));
+    head.material.version = '3.18.2';
+    head.generatedAt = '2026-12-13T04:30:00Z';
+    writeFileSync(resolve(dir, 'fixture.json'), JSON.stringify({ schema: 3, tokens, measured: { material: { version: 'a'.repeat(40), date: '2026-12-09' } } }));
+    try {
+      setSpecsRoot(root);
+      writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
+      expect(componentTokens('fixture')!.provenance).toEqual({ materialVersion: '3.18.2', generatedAt: head.generatedAt });
+      head.material.version = null;
+      writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
+      expect(componentTokens('fixture')!.provenance).toEqual({ materialVersion: null, generatedAt: head.generatedAt });
+      head.material.version = 42;
+      expect(() => validateHead(head)).toThrow('material.version');
+      writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
+      expect(componentTokens('fixture')!.provenance).toEqual({});
+    } finally { setSpecsRoot(); }
+  });
+});

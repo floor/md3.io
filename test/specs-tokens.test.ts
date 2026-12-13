@@ -19,7 +19,7 @@ describe('accepted deviation tokens', () => {
   test('the detail shows the reason and links the issue, and the legend names it', () => {
     const html = cell(token, 'material', 'material', new Map());
     expect(html).toContain('Accepted deviation');
-    expect(html).toContain('status-dot--accepted-deviation');
+    expect(html).toContain('token-mark--accepted-deviation');
     expect(html).toContain('M3 replaced the surface-tint overlay');
     expect(html).toContain('<a class="text-link" href="https://github.com/floor/material/issues/1239">floor/material#1239</a>');
     expect(tokenLegend([token], [token])).toContain('Accepted deviation');
