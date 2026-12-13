@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateTokenExport } from '../src/server/specs-live';
-import { componentTokens, tokenCoverage } from '../src/server/specs-tokens';
+import { componentTokens, isComposeShown, tokenCoverage } from '../src/server/specs-tokens';
 import { componentTokenCoverage, specsIndex, specsCoverage } from '../src/server/specs';
 
 const dir = new URL('../data/specs/m3-tokens/', import.meta.url);
@@ -71,11 +71,15 @@ test('Overview legends use each actual strip mark once and explain different app
   expect(marks(legend).length).toBe(new Set(marks(legend)).size);
   expect(legend).not.toContain('status-dot');
   expect(legend).not.toContain('not measured or declared yet');
-  expect(legend).toContain('Not declared');
-  // Compose counts the same unique M3 tokens as material (the owner, 2026-12-10); a declared value not compared is its own count.
-  expect(html).toContain('832 <span>of 4,488</span>');
-  expect(html).toContain('1,225 declared');
-  expect(html).not.toContain('excluded by material');
-  expect(html).toContain('355 not compared');
+  if (isComposeShown()) {
+    expect(legend).toContain('Not declared');
+    // Compose counts the same unique M3 tokens as material (the owner, 2026-12-10); a declared value not compared is its own count.
+    expect(html).toContain('832 <span>of 4,488</span>');
+    expect(html).toContain('1,225 declared');
+    expect(html).not.toContain('excluded by material');
+    expect(html).toContain('355 not compared');
+  } else {
+    expect(html).not.toContain('Compose');
+  }
   expect(html).toContain('12 differ');
 });

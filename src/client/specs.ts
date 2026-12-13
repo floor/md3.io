@@ -20,16 +20,16 @@ type Picked = HTMLElement & { value?: string | string[] };
 
 /** A row that is still loading (https://vlist.io/tutorials/placeholders, read 2026-11-29): the row's own columns, a bar
  *  where each text will be. vlist would mask the row's markup as one text, one bar as wide as the list. */
-const loadingRow = (coverage: boolean, id: string, tokens = false): string => {
+const loadingRow = (coverage: boolean, id: string, tokens = false, singleImpl = false): string => {
   const n = Number(id.replace(/\D/g, '')) || 0;
   const bar = (widths: number[], step: number) => `<span class="matrix-bar" style="width:${widths[(n * step) % widths.length]}px"></span>`;
   const name = bar([132, 176, 108, 156, 194], 1) + bar([96, 84, 124, 72], 3);
-  if (tokens) return `<div class="token-row"><span class="matrix-bars">${name}</span>${['m3', 'material', 'compose'].map(() => `<span class="matrix-bars">${bar([64, 88, 104], 1)}<span class="matrix-bar matrix-bar--dot"></span></span>`).join('')}</div>`;
+  if (tokens) return `<div class="token-row"><span class="matrix-bars">${name}</span>${(singleImpl ? ['m3', 'material'] : ['m3', 'material', 'compose']).map(() => `<span class="matrix-bars">${bar([64, 88, 104], 1)}<span class="matrix-bar matrix-bar--dot"></span></span>`).join('')}</div>`;
   if (coverage) return `<div class="matrix-row"><div class="coverage-row__name matrix-bars">${name}</div>`
     + `<div class="coverage-row__cell" data-col="kind">${bar([32, 44, 52], 2)}</div><div class="coverage-row__cell" data-col="value">${bar([28, 84, 60, 104], 1)}</div>`
     + `<div class="coverage-row__cell coverage-row__status" data-col="status"><span class="matrix-bar matrix-bar--dot"></span>${bar([64, 80], 1)}</div><div class="coverage-row__cell" data-col="detail"></div></div>`;
   const cell = (col: string, step: number) => `<div class="matrix-row__cell${col === 'material' ? ' matrix-row__material' : ''}" data-col="${col}"><span class="matrix-value">${bar([40, 56, 34, 64], step)}</span>${col === 'material' ? '' : '<span class="matrix-bar matrix-bar--dot"></span>'}</div>`;
-  return `<div class="matrix-row"><div class="matrix-row__main"><div class="matrix-row__name"><span class="matrix-bars">${name}</span></div>${cell('spec', 1)}${cell('compose', 3)}${cell('material', 1)}</div></div>`;
+  return `<div class="matrix-row"><div class="matrix-row__main"><div class="matrix-row__name"><span class="matrix-bars">${name}</span></div>${cell('spec', 1)}${singleImpl ? '' : cell('compose', 3)}${cell('material', 1)}</div></div>`;
 };
 
 /** A list tab as one list: vlist pages through its endpoint (the Matrix: /api/specs/rows/; Coverage:
@@ -68,10 +68,11 @@ function mountList(page: HTMLElement, host: HTMLElement, life: PageLifecycle): v
   };
   const coverage = page.classList.contains('matrix--coverage');
   const tokens = page.classList.contains('matrix--tokens');
+  const singleImpl = page.dataset.impls === '1' || page.dataset.refs === 'spec';
   const list = createVList<ListRow>({
     container: host,
     ariaLabel: host.getAttribute('aria-label') ?? undefined,
-    item: { ...(tokens ? { estimatedHeight: 72 } : { height: 56 }), template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? ''), tokens) : `<div class="matrix-row">${row.html}</div>` },
+    item: { ...(tokens ? { estimatedHeight: 72 } : { height: 56 }), template: row => !row || isPlaceholderItem(row) ? loadingRow(coverage, String(row?.id ?? ''), tokens, singleImpl) : `<div class="matrix-row">${row.html}</div>` },
   }, [
     ...(tokens ? [autosize<ListRow>()] : []),
     data<ListRow>({

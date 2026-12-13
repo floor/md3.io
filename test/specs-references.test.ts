@@ -3,10 +3,12 @@ import { handleRequest } from '../server';
 import { componentSlugs } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 import { composeFullName, guidelinesFullName, referenceProse } from '../src/server/specs-references';
+import { isComposeShown } from '../src/server/specs-tokens';
 
 const bareCompose = /\bCompose\b(?!\s+(?:Material|M3)\b)/;
 const urlName = />\s*(?:https?:\/\/)?m3\.material\.io(?:\s|<|,)/;
 const textOf = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]*>/g, ' ');
+const stripNotes = (html: string) => html.replace(/<span class="token-impl__detail">[\s\S]*?<\/span>/g, '').replace(/<dl class="matrix-detail"[\s\S]*?<\/dl>/g, '');
 const pages = ['/specs/', '/specs/matrix/', '/specs/coverage/', ...componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => `/components/${slug}/specs/`)];
 
 describe('Specs reference names', () => {
@@ -23,7 +25,8 @@ describe('Specs reference names', () => {
     if (path === '/specs/matrix/') {
       // The token Matrix replaces the property facts/cards with shared token columns and filters.
       expect(html).toContain('<span>Material Design 3</span>');
-      expect(html).toContain('aria-label="Compose Material 3"');
+      if (isComposeShown()) expect(html).toContain('aria-label="Compose Material 3"');
+      else expect(stripNotes(html)).not.toContain('Compose');
       expect(html).not.toContain('<dt>Guidelines</dt>');
     } else {
       expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
@@ -31,7 +34,8 @@ describe('Specs reference names', () => {
       const component = path.startsWith('/components/') || path === '/specs/' || path === '/specs/coverage/';
       if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div>/); // Applicability notes now follow the token figure.
       else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
-      expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
+      if (isComposeShown()) expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
+      else expect(stripNotes(html)).not.toContain('Compose');
     }
     expect(bareCompose.test(textOf(html))).toBe(false);
     expect(urlName.test(html)).toBe(false);

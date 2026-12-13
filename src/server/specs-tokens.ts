@@ -314,8 +314,15 @@ export const visual = (token: Token): string => {
   return `<span class="token-value">${escape(short(token.resolved ?? token.value))}</span>`;
 };
 
-// Flutter's column stays out of the list for now (the owner, 2026-12-06); its card above still counts it.
-const IMPLEMENTATIONS = [['material', 'material'], ['compose', 'Compose Material 3']] as const;
+/** Display option (the owner, 2026-12-13): hide Compose Material 3 from all Specs pages until it is further along. */
+export const COMPOSE_SHOWN = false;
+let composeShown = COMPOSE_SHOWN;
+export const isComposeShown = (): boolean => composeShown;
+export const setComposeShown = (shown = COMPOSE_SHOWN): void => { composeShown = shown; };
+
+// Flutter's column stays out of the list for now (the owner, 2026-12-06); Compose follows COMPOSE_SHOWN.
+const ALL_IMPLEMENTATIONS = [['material', 'material'], ['compose', 'Compose Material 3']] as const;
+const visibleImplementations = () => (composeShown ? ALL_IMPLEMENTATIONS : ALL_IMPLEMENTATIONS.slice(0, 1));
 export const statusOf = (status: string) => {
   if (status === 'match' || status === 'measured') return 'match';
   // Compose names a token but its value was not compared with M3's (the owner, 2026-12-10): declared, never a match.
@@ -431,10 +438,10 @@ export const tokenFolderLabel = (labelHtml: string, count: number): string => `<
 /** Shared cell contents for both a component table and the virtual Matrix. */
 export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
-  + kindCell(token) + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
-export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span class="token-colhead__kind">Kind</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
+  + kindCell(token) + visual(token) + visibleImplementations().map(([id, label]) => cell(token, id, label, roles)).join('');
+export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span class="token-colhead__kind">Kind</span><span>Material Design 3</span>${visibleImplementations().map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
 const conditionalStatuses = ['declared', 'candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented', 'retired-in-m3'] as const;
-export const tokenStatuses = (token: Token) => [...new Set(['material', 'compose'].map(id => implementationStatus(token, id)))];
+export const tokenStatuses = (token: Token) => [...new Set(visibleImplementations().map(([id]) => implementationStatus(token, id)))];
 export const hasTokenStatus = (tokens: Token[], status: string) => tokens.some(t => tokenStatuses(t).includes(status as ReturnType<typeof implementationStatus>));
 export const hasCandidates = (tokens: Token[]) => hasTokenStatus(tokens, 'candidate');
 export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${mark(s)}${STATUS_LABEL[s]}</li>`).join('')}${conditionalStatuses.filter(s => hasTokenStatus(tokens, s)).map(s => `<li data-status-legend="${s}"${s === 'candidate' ? ' data-candidate-legend' : ''}${hasTokenStatus(shown, s) ? '' : ' hidden'}>${mark(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
@@ -468,7 +475,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
   // material's measurements with no M3 token, after the sets: their own short folder.
   const extra = unmapped.length ? `<details class="token-group token-unmapped"><summary><span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">Measured by material, with no M3 token</span><span class="token-group__count">${unmapped.length}</span>${symbols.expandMore}</summary>`
     + `<ul class="token-rows">${unmapped.map(row => `<li class="token-row token-row--unmapped" data-text="${escape(`${row.property} ${row.row}`.toLowerCase())}" data-measured><span class="token-row__name">${escape(row.property)}<span class="token-row__key">${escape(row.row)}</span></span><span aria-hidden="true"></span><span class="token-impl" data-col="material"><span class="token-impl__value">${escape(short(row.materialValue))}</span></span></li>`).join('')}</ul></details>` : '';
-  return `<div class="token-table">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}</div>`;
+  return `<div class="token-table" data-impls="${visibleImplementations().length}">${header}<p class="token-note">A colour token names a role, not a fixed colour. A match means the same role. Swatches show each role in the theme you have chosen.</p>${colhead}${body}<p class="token-empty" hidden>No token of this set matches.</p>${extra}</div>`;
 }
 
 /** The marks' legend for the token table, shown just before it (the owner, 2026-12-11); the first set is the one shown. */

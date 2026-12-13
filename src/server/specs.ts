@@ -16,7 +16,7 @@ import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db'
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
 import type { LiveHeadCounts } from './specs-live';
-import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenTableLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, tokenSets, type ExportProvenance, type Token } from './specs-tokens';
+import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenTableLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, tokenSets, isComposeShown, type ExportProvenance, type Token } from './specs-tokens';
 import { exportSummary, shortCommit, type ExportSummary } from './specs-export';
 import { specsPublic } from '../shared/visibility';
 
@@ -103,6 +103,7 @@ const STATUS: Record<Status, { label: string; icon: string }> = {
   'no-value': { label: 'No value', icon: symbols.remove },
 };
 const REFS: Ref[] = ['spec', 'compose'];
+const visibleRefs = (): Ref[] => (isComposeShown() ? REFS : ['spec']);
 // The column names (the owner, 2026-12-06): Material Design 3 · Compose Material · material.
 const REF: Record<Ref, string> = { spec: 'Material Design 3', compose: 'Compose Material' };
 const ENGINE: Record<string, string> = { chromium: 'Chromium', webkit: 'WebKit' };
@@ -136,21 +137,22 @@ const glyph = (status: Status, ref: Ref) =>
   `<span class="status-dot status-dot--${status}" role="img" aria-label="Against ${REF[ref]}: ${STATUS[status].label}" title="Against ${REF[ref]}: ${STATUS[status].label}"></span>`;
 
 const rowHtml = (row: Row, matrix: Matrix): string => {
+  const refs = visibleRefs();
   const qualifier = [row.variant, row.state].filter(Boolean).join(' · ');
   const detail = `matrix-detail-${row.id.replace(/[^a-z0-9-]/g, '-')}`;
-  const text = [row.property, qualifier, row.aspect, row.note ?? '', refValue(row, 'spec') ?? '', refValue(row, 'compose') ?? '', row.material.value].join(' ').toLowerCase();
+  const text = [row.property, qualifier, row.aspect, row.note ?? '', ...refs.map(r => refValue(row, r) ?? ''), row.material.value].join(' ').toLowerCase();
   const engines = row.material.engines ? Object.entries(row.material.engines).map(([engine, value]) => `${ENGINE[engine] ?? engine} ${escape(value)}`).join(', ') : `the same in ${matrix.method.browsers.map(b => ENGINE[b] ?? b).join(' and ')}`;
-  return `<li class="matrix-row" id="${escape(row.id)}" data-aspect="${escape(row.aspect)}" ${REFS.map(r => `data-${r}="${row.status[r]}"`).join(' ')} data-text="${escape(text)}">`
+  return `<li class="matrix-row" id="${escape(row.id)}" data-aspect="${escape(row.aspect)}" ${refs.map(r => `data-${r}="${row.status[r]}"`).join(' ')} data-text="${escape(text)}">`
     + `<div class="matrix-row__main">`
     + `<div class="matrix-row__name">`
     + `<span><a class="matrix-row__anchor" href="#${escape(row.id)}">${escape(row.property)}</a>${qualifier ? `<span class="matrix-muted">${escape(qualifier)}</span>` : ''}</span></div>`
-    + REFS.map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
+    + refs.map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
     + `<div class="matrix-row__cell matrix-row__material" data-col="material"><span class="matrix-value">${escape(row.material.value)}</span></div>`
     // The row's disclosure, at its end (the owner, 2026-12-06).
     + m('icon-button', { icon: symbols.expandMore, 'aria-label': `Details: ${row.property}${qualifier ? `, ${qualifier}` : ''}`, 'aria-expanded': 'false', 'aria-controls': detail, class: 'matrix-row__toggle', size: 'xs' })
     + `</div><dl class="matrix-detail" id="${detail}">`
     // Each column's detail under its column, unlabelled on screen (the owner, 2026-12-06); the names stay for readers.
-    + REFS.map(r => `<div><dt class="sr-only">${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
+    + refs.map(r => `<div><dt class="sr-only">${REF[r]}</dt><dd>${refValue(row, r) ? `<strong>${escape(refValue(row, r)!)}</strong> · ` : ''}${refSource(row, r, matrix)} · <em>${STATUS[row.status[r]].label}</em></dd></div>`).join('')
     + `<div><dt class="sr-only">material</dt><dd><strong>${escape(row.material.value)}</strong>${row.material.engines ? `, ${engines}` : ''}</dd></div>`
     + `<div><dt>Aspect</dt><dd>${escape(ASPECT[row.aspect] ?? row.aspect)}</dd></div>`
     + (row.note || row.issue ? `<div><dt>Note</dt><dd>${row.note ? escape(referenceProse(row.note)) : ''}${row.issue ? ` <a class="text-link" href="${escape(row.issue)}">Issue</a>` : ''}</dd></div>` : '')
@@ -166,7 +168,7 @@ const percentOf = (rows: Row[], ref: Ref) => { const t = tally(rows, ref); const
 const caution = (matrix: Matrix) => matrix.sample ? `<p class="matrix-caution">${symbols.error}<span><strong>Sample data.</strong> These pages show the matrix's shape with a few rows; material's measured file replaces it.</span></p>` : '';
 // The live export shows without a banner (the owner, 2026-12-09).
 const liveBanner = (): string => '';
-const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="matrix-summary">${REFS.map(ref => {
+const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="matrix-summary">${visibleRefs().map(ref => {
   const t = tally(rows, ref);
   const measured = t.match + t.drift;
   const percent = measured ? Math.round((t.match / measured) * 100) : 100;
@@ -278,38 +280,41 @@ export const implementationCards = (matrix: Matrix, rows: Row[], count: Coverage
       return [`${n(conforming)} <span>of ${n(t.total)}</span>`, `${n(t.valued)} ${verb}`, facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% conform, ${n(conforming)} of ${n(t.total)} M3 tokens match or have an accepted deviation` })] as const;
     };
+    const showCompose = isComposeShown();
     const sets = tokenSets(m3.tokens).length;
     const reference = materialTally();
     const ours = covered('measured', reference, 'material against Material Design 3');
-    const theirs = covered('declared', composeTally(), 'Compose Material 3 against Material Design 3');
+    const theirs = showCompose ? covered('declared', composeTally(), 'Compose Material 3 against Material Design 3') : null;
     const effectiveProvenance: ExportProvenance | undefined = m3.summary?.meta
       ? { commit: m3.summary.meta.commit ?? m3.provenance?.commit, materialVersion: m3.summary.meta.version !== undefined ? m3.summary.meta.version : m3.provenance?.materialVersion, generatedAt: m3.summary.meta.generatedAt ?? m3.provenance?.generatedAt }
       : m3.provenance;
     const matProv = materialProvenance(effectiveProvenance, m3.measured, matrix.material, matrix.measured);
     const composeVersion = m3.summary?.compose?.version ?? matrix.references.compose.version;
     const composeDate = m3.summary?.compose?.date ?? matrix.references.compose.date;
-    return `<div class="matrix-summary">`
+    const twoCards = !showCompose && !flutter;
+    return `<div class="matrix-summary${twoCards ? ' matrix-summary--two' : ''}">`
       + card('Material Design 3', '', reference.total.toLocaleString('en'), 'tokens', [`${sets} token ${sets === 1 ? 'set' : 'sets'}`, `M3 spec updated ${date(m3.read)}`, ...(reference.notApplicable ? [`${reference.notApplicable.toLocaleString('en')} not applicable to material, outside its coverage`] : [])])
       + card(matProv.title, matProv.subtitle, ...ours)
-      + card(`Compose Material 3 ${escape(composeVersion)}`, `Released ${date(composeDate)}`, ...theirs)
+      + (theirs ? card(`Compose Material 3 ${escape(composeVersion)}`, `Released ${date(composeDate)}`, ...theirs) : '')
       + (flutter ? card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', ...covered('declared', tallyOf('flutter'), 'Flutter against Material Design 3')) : '')
       + `</div>`;
   }
-  return `<div class="matrix-summary">`
+  const showCompose = isComposeShown();
+  return `<div class="matrix-summary${showCompose ? '' : ' matrix-summary--two'}">`
     + card('Material Design 3', `Updated ${date(matrix.references.spec.read)}`, String(withValue), 'tokens', [])
     + card(`material ${escape(matrix.material)}`, `Measured ${date(matrix.measured)}`, `${spec.match} <span>of ${spec.measured}</span>`, 'tokens match', [`${spec.drift} drift`],
       meter(spec.percent, 'material against Material Design 3'))
-    + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`,
+    + (showCompose ? card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`,
       `${compose.match} <span>of ${compose.measured}</span>`, 'tokens match material',
       [`${compose.drift} drift · ${compose.noValue} with no value`, ...(count && count.coveragePercent !== null ? [`${count.measured} of ${count.measured + count.unmeasured} of its tokens measured`] : [])],
-      meter(compose.percent, 'material against Compose Material 3'))
+      meter(compose.percent, 'material against Compose Material 3')) : '')
     + `</div>`;
 };
 const facts = (matrix: Matrix, rows: Row[], components: number) => {
   const fact = (term: string, value: string, note: string) => `<div><dt>${term}</dt><dd>${value}<span class="matrix-muted">${note}</span></dd></div>`;
   return `<dl class="matrix-facts">`
     + fact('Guidelines', `<a class="text-link" href="${escape(matrix.references.spec.url)}">Material Design 3</a>`, `read ${date(matrix.references.spec.read)}`)
-    + fact('Compose Material', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`)
+    + (isComposeShown() ? fact('Compose Material', `<a class="text-link" href="${escape(matrix.references.compose.url)}">${escape(composeFullName)}</a>`, `${escape(matrix.references.compose.version)} · ${date(matrix.references.compose.date)}`) : '')
     + fact('material', escape(matrix.material), `measured ${date(matrix.measured)}`)
     + fact('Properties', String(rows.length), components > 1 ? `in ${components} components${matrix.components.some(c => c.id === 'bottom-app-bar') ? ', the bottom app bar under Toolbar' : ''}` : 'in this component')
     + `</dl>`;
@@ -377,8 +382,12 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
   const m3Of = new Map(figures.map(figure => [figure.id, figure.own]));
   const { count, read, tokens: allTokens, measured, provenance } = overviewTokenData(figures);
   const RANK = (s: string) => ['match', 'declared', 'differs', 'candidate'].indexOf(s) + 1 || 5;
-  // A component's stage: material measured and Compose declared, out of its M3 tokens, a mark per token.
-  const m3Stage = (figure: ReturnType<typeof componentTokenCoverage>[number]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'differ'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
+  const showCompose = isComposeShown();
+  const stageImpls = showCompose
+    ? ([['material', 'material', 'measured', 'differ'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const)
+    : ([['material', 'material', 'measured', 'differ']] as const);
+  // A component's stage: material measured (and Compose declared when shown), out of its M3 tokens, a mark per token.
+  const m3Stage = (figure: ReturnType<typeof componentTokenCoverage>[number]) => `<div slot="media" class="matrix-stage">${stageImpls.map(([id, label, verb, off]) => {
     const tokens = figure.own.tokens;
     const { statuses, match, differs, declared, candidate, valued, total, notApplicable, share } = figure[id];
     const marks = [...statuses].sort((a, b) => RANK(a) - RANK(b))
@@ -386,6 +395,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
     return `<div class="matrix-stage__ref"><span class="matrix-stage__label">${label}<span class="matrix-stage__count">${valued} of ${total} ${verb}${differs ? ` · ${differs} ${off}` : ''}${declared ? ` · ${declared} not compared` : ''}${candidate ? ` · ${candidate} generated, not yet confirmed` : ''}${notApplicable ? ` · ${notApplicable} not applicable` : ''}</span></span><span class="matrix-stage__percent">${share}%</span>`
       + `<span class="matrix-strip" style="--marks:${tokens.length}" role="img" aria-label="${label}: ${valued} of ${total} applicable M3 tokens ${verb}, ${match} match, ${notApplicable} not applicable">${marks}</span></div>`;
   }).join('')}</div>`;
+  const refs = visibleRefs();
   const card = (component: Component) => {
     const figure = byComponent.get(component.id);
     if (figure) {
@@ -399,17 +409,17 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
       return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, m3Stage(figure) + body);
     }
     const href = `/components/${component.id}/specs/`;
-    const drift = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
-    const noValue = component.properties.filter(row => REFS.every(r => row.status[r] === 'no-value')).length;
-    const stage = `<div slot="media" class="matrix-stage">${REFS.map(ref => {
+    const drift = component.properties.filter(row => refs.some(r => row.status[r] === 'drift')).length;
+    const noValue = component.properties.filter(row => refs.every(r => row.status[r] === 'no-value')).length;
+    const stage = `<div slot="media" class="matrix-stage">${refs.map(ref => {
       const percent = percentOf(component.properties, ref);
       const t = tally(component.properties, ref);
       return `<div class="matrix-stage__ref"><span class="matrix-stage__label">vs ${REF[ref]}<span class="matrix-stage__count">${t.match} of ${t.match + t.drift}${t.drift ? ` · ${t.drift} drift` : ''}</span></span><span class="matrix-stage__percent">${percent === null ? '—' : `${percent}%`}</span>`
         + `${strip(component.properties, ref)}</div>`;
     }).join('')}</div>`;
     const body = `<div class="component-card__body"><h3><a href="${href}">${escape(component.name)}</a></h3>`
-      + `<p>${component.properties.length} properties · ${drift ? `${drift} drift` : 'no drift'}${noValue ? ` · ${noValue} with no value in either reference` : ''}</p>`
-      + cardCoverage(componentCoverage(loadCoverage(matrix.material), component.id))
+      + `<p>${component.properties.length} properties · ${drift ? `${drift} drift` : 'no drift'}${noValue ? ` · ${noValue} with no value` : ''}</p>`
+      + (showCompose ? cardCoverage(componentCoverage(loadCoverage(matrix.material), component.id)) : '')
       + `<div class="component-card__actions"><a class="mtrl-button mtrl-button--tonal mtrl-button--s mtrl-button--round" href="${href}" aria-label="${escape(`${component.name}: properties`)}"><span class="mtrl-button__text">Properties</span></a>`
       + `<a class="mtrl-icon-button mtrl-icon-button--standard mtrl-icon-button--s mtrl-icon-button--round" href="/components/${escape(component.id)}/" aria-label="${escape(`${component.name}: component page`)}" title="Component page"><span class="mtrl-icon-button__icon">${symbols.arrowForward}</span></a></div></div>`;
     return m('card', { variant: 'filled', class: 'component-card matrix-component-card' }, stage + body);
@@ -452,15 +462,22 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
 
   // The M3 token tables, local only behind a flag (specs-tokens.ts); the matrix rows otherwise.
   const m3 = componentTokens(component.id);
-  // Flutter stays off the page for now (the owner, 2026-12-06): no card, no column; the lede names two implementations.
+  const showCompose = isComposeShown();
+  const refs = visibleRefs();
+  // Flutter stays off the page for now (the owner, 2026-12-06): no card, no column.
   const flutter = !!m3 && hasValues(m3.tokens, 'flutter') && FLUTTER_SHOWN;
-  const lede = !m3 ? `The ${escape(component.name.toLowerCase())} in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Property by property: each value, and whether it matches.`
+  const lede = !m3
+    ? (showCompose
+      ? `The ${escape(component.name.toLowerCase())} in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Property by property: each value, and whether it matches.`
+      : `The ${escape(component.name.toLowerCase())} in ${escape(guidelinesFullName)}, the reference, and in material, for the web. Property by property: each value, and whether it matches.`)
     : flutter ? `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in three of its implementations: material, for the web; ${escape(composeFullName)}; and Flutter's Material 3. Token by token: each value, and whether it matches.`
-    : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Token by token: each value, and whether it matches.`;
+    : showCompose
+      ? `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Token by token: each value, and whether it matches.`
+      : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in material, for the web. Token by token: each value, and whether it matches.`;
   // The token list's own heading after the cards, as M3's "Tokens & specs" (the owner, 2026-12-06).
   // The marks' legend sits just before the list (the owner, 2026-12-11).
   const tokensHeading = `<header class="matrix-masthead matrix-masthead--tokens"><h2 id="${escape(component.id)}-title">Tokens &amp; specs</h2>`
-    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in each implementation.</p>${m3 ? tokenTableLegend(m3.tokens) : ''}</header>`;
+    + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in ${showCompose ? 'each implementation' : 'material'}.</p>${m3 ? tokenTableLegend(m3.tokens) : ''}</header>`;
   // The page's title names the component, as large as M3's own (the owner, 2026-12-11: display large, 57px).
   const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">${escape(component.name)} specs</h2>`
     + `<p class="matrix-lede">${lede}${specsPublic ? ' <a class="text-link" href="/specs/">Every component</a>' : ''}</p>`
@@ -470,8 +487,8 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   // The list's own header (the owner, 2026-12-06, after M3's token tables): its title on the left; on the right the
   // search, and a toggle that opens or closes the filter bar under them (open at first).
   const filters = `<div class="matrix-filters" id="matrix-filters"><div class="matrix-filters__inner"><div class="matrix-chip-groups">`
-    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => REFS.some(r => row.status[r] === st)))).join(''))}</div>`
-    + `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, REFS.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => refs.some(r => row.status[r] === st)))).join(''))}</div>`
+    + (refs.length > 1 ? `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, refs.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>` : '')
     + `<div class="matrix-chip-group"><span>Aspect</span>${m('chips', { selection: 'multiple', 'aria-label': 'Aspect', class: 'matrix-chips', 'data-group': 'aspect' }, aspects.map(a => chip('aspect', a, ASPECT[a] ?? a, countBy(row => row.aspect === a))).join(''))}</div>`
     + `</div></div></div>`;
   const toolbar = (title: string, badge: string) => `<div class="matrix-toolbar">`
@@ -479,11 +496,11 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'matrix-search' })
     + m('icon-button', { icon: symbols.filterList, 'aria-label': 'Filters', toggle: true, selected: true, 'aria-expanded': 'true', 'aria-controls': 'matrix-filters', class: 'matrix-filters-toggle' })
     + `</div>`;
-  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Token</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span><span></span></div>`;
+  const header = `<div class="matrix-colhead" aria-hidden="true"><span>Token</span>${refs.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span><span></span></div>`;
 
   const extra = id === 'toolbar' ? matrix.components.find(c => c.id === 'bottom-app-bar') : undefined;
   const sections = [component, ...(extra ? [{ ...extra, name: 'Bottom app bar (deprecated)' }] : [])].map((component, index) => {
-    const drifts = component.properties.filter(row => REFS.some(r => row.status[r] === 'drift')).length;
+    const drifts = component.properties.filter(row => refs.some(r => row.status[r] === 'drift')).length;
     const badge = `<span class="matrix-badge${drifts ? ' matrix-badge--drift' : ''}">${drifts ? `${drifts} drift` : 'All match'}</span>`;
     return `<section class="matrix-section" id="${escape(component.id)}" aria-labelledby="${escape(component.id)}-title">`
       + (index ? `<div class="matrix-section__head"><h2 id="${escape(component.id)}-title">${escape(component.name)}</h2>${badge}</div>`
@@ -496,7 +513,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   return { name: component.name, toc: [{ id: `${component.id}-title`, title: m3 ? 'Tokens & specs' : 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured, provenance: m3.provenance } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${refs.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured, provenance: m3.provenance } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -508,7 +525,7 @@ const rowLine = (row: Row): string => {
   const qualifier = [row.variant, row.state].filter(Boolean).join(' · ');
   return `<div class="matrix-row__main">`
     + `<div class="matrix-row__name"><span><span class="matrix-row__anchor">${escape(row.property)}</span>${qualifier ? `<span class="matrix-muted">${escape(qualifier)}</span>` : ''}</span></div>`
-    + REFS.map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
+    + visibleRefs().map(r => `<div class="matrix-row__cell" data-col="${r}"><span class="matrix-value">${escape(refValue(row, r) ?? '—')}</span>${glyph(row.status[r], r)}</div>`).join('')
     + `<div class="matrix-row__cell matrix-row__material" data-col="material"><span class="matrix-value">${escape(row.material.value)}</span></div></div>`;
 };
 
@@ -546,11 +563,12 @@ const controlsFor = (rows: Row[]) => {
   const aspects = [...new Set(rows.map(row => row.aspect))];
   const chip = (group: string, value: string, label: string, count: number) => m('chip', { variant: 'filter', value: `${group}:${value}`, label });
   const countBy = (key: (row: Row) => boolean) => rows.filter(key).length;
+  const refs = visibleRefs();
   return `<div class="matrix-controls" role="search">`
     + m('text-field', { variant: 'outlined', label: 'Search properties', 'leading-icon': symbols.search, class: 'matrix-search', density: 'compact' })
     + `<div class="matrix-chip-groups">`
-    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => REFS.some(r => row.status[r] === st)))).join(''))}</div>`
-    + `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, REFS.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>`
+    + `<div class="matrix-chip-group"><span>Status</span>${m('chips', { selection: 'multiple', 'aria-label': 'Status', class: 'matrix-chips', 'data-group': 'status' }, (['match', 'drift', 'no-value'] as const).map(st => chip('status', st, STATUS[st].label, countBy(row => refs.some(r => row.status[r] === st)))).join(''))}</div>`
+    + (refs.length > 1 ? `<div class="matrix-chip-group"><span>Against</span>${m('chips', { selection: 'single', 'aria-label': 'Against', class: 'matrix-chips', 'data-group': 'ref' }, refs.map(r => chip('ref', r, REF[r], countBy(row => refValue(row, r) !== null))).join(''))}</div>` : '')
     + `<div class="matrix-chip-group"><span>Aspect</span>${m('chips', { selection: 'multiple', 'aria-label': 'Aspect', class: 'matrix-chips', 'data-group': 'aspect' }, aspects.map(a => chip('aspect', a, ASPECT[a] ?? a, countBy(row => row.aspect === a))).join(''))}</div>`
     + `</div></div>`;
 };
@@ -587,11 +605,12 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
     });
     return `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, chips.join(''))}</div>`;
   };
+  const showCompose = isComposeShown();
   const component = m('select', { variant: 'outlined', density: 'compact', label: 'Component', value: 'all', class: 'token-set matrix-component' }, m('select-option', { value: 'all' }, 'All components') + [...tokens.owners.keys()].map(id => m('select-option', { value: id }, escape(tokens.names.get(id)!))).join(''));
   const search = m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search matrix-search' });
   const filters = `<div class="matrix-header matrix-controls" role="search"><div class="matrix-toolbar token-toolbar">${component}${search}</div><div class="matrix-chip-groups matrix-token-filters">`
     + group('material', 'material', [['match', 'Matches'], ['differs', 'Differs'], ['candidate', 'Not yet confirmed'], ['not-yet-measured', 'Not yet measured'], ['not-measurable', 'Not measurable'], ['not-applicable', 'Not applicable'], ['not-implemented', 'Not implemented']])
-    + group('compose', 'Compose Material 3', [['match', 'Matches'], ['declared', 'Not compared'], ['differs', 'Differs'], ['candidate', 'Not yet confirmed'], ['not-yet-measured', 'Not yet measured'], ['not-measurable', 'Not measurable'], ['no-value', 'Not declared'], ['not-applicable', 'Not applicable'], ['not-implemented', 'Not implemented']])
+    + (showCompose ? group('compose', 'Compose Material 3', [['match', 'Matches'], ['declared', 'Not compared'], ['differs', 'Differs'], ['candidate', 'Not yet confirmed'], ['not-yet-measured', 'Not yet measured'], ['not-measurable', 'Not measurable'], ['no-value', 'Not declared'], ['not-applicable', 'Not applicable'], ['not-implemented', 'Not implemented']]) : '')
     + group('kind', 'Kind', [...new Set(tokens.entries.map(({ token }) => kindOf(token)))].sort().map(kind => [kind, kind])) + '</div></div>';
   const folder = (id: string, count: number) => tokenFolderLabel(tokens.pages.get(id) ? `<a href="${escape(tokens.pages.get(id)!)}">${escape(tokens.names.get(id)!)}</a>` : escape(tokens.names.get(id)!), count);
   const links = [...tokens.owners].map(([id, own]) => `<div data-component="${escape(id)}">${folder(id, own.tokens.length)}</div>`).join('');
@@ -609,9 +628,9 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
   );
   const n = (x: number) => x.toLocaleString('en');
   const tokenLine = summary
-    ? `<p class="matrix-coverage">${prov.inline} · <strong>${n(summary.material.denominator)} tokens</strong> (${n(summary.material.match)} match · ${n(summary.material.differs)} differ · ${n(summary.material.candidate)} unconfirmed · ${n(summary.material.notMeasurable)} not measurable · ${n(summary.material.acceptedDeviation)} accepted · ${n(summary.material.notImplemented)} not implemented; ${n(summary.material.notApplicable)} not applicable · ${n(summary.material.noValue)} no value${summary.compose ? ` · Compose ${n(summary.compose.match)} match · ${n(summary.compose.declared)} not compared` : ''})</p>`
+    ? `<p class="matrix-coverage">${prov.inline} · <strong>${n(summary.material.denominator)} tokens</strong> (${n(summary.material.match)} match · ${n(summary.material.differs)} differ · ${n(summary.material.candidate)} unconfirmed · ${n(summary.material.notMeasurable)} not measurable · ${n(summary.material.acceptedDeviation)} accepted · ${n(summary.material.notImplemented)} not implemented; ${n(summary.material.notApplicable)} not applicable · ${n(summary.material.noValue)} no value${showCompose && summary.compose ? ` · Compose ${n(summary.compose.match)} match · ${n(summary.compose.declared)} not compared` : ''})</p>`
     : `<p class="matrix-coverage">${prov.inline}</p>`;
-  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens">${liveBanner()}<header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in each implementation. Shared tokens appear under each component row.</p>${tokenLine}${tokenLegend(tokens.entries.map(({ token }) => token))}</header><div class="matrix-panel token-table matrix-token-table">${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${n(total)}</strong> of ${n(total)} component rows shown</p>${tokenColumns()}<div class="matrix-list" data-rev="${escape(rev)}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div><p class="matrix-empty" hidden>No token matches</p></div><div class="matrix-group-links" hidden>${links}</div></div>` };
+  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens" data-impls="${showCompose ? 2 : 1}">${liveBanner()}<header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in ${showCompose ? 'each implementation' : 'material'}. Shared tokens appear under each component row.</p>${tokenLine}${tokenLegend(tokens.entries.map(({ token }) => token))}</header><div class="matrix-panel token-table matrix-token-table" data-impls="${showCompose ? 2 : 1}">${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${n(total)}</strong> of ${n(total)} component rows shown</p>${tokenColumns()}<div class="matrix-list" data-rev="${escape(rev)}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div><p class="matrix-empty" hidden>No token matches</p></div><div class="matrix-group-links" hidden>${links}</div></div>` };
 }
 
 export function specsList(): { html: string; name: string } {
@@ -620,11 +639,12 @@ export function specsList(): { html: string; name: string } {
   const matrix = load();
   const rows = matrix.components.flatMap(component => component.properties);
   const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">Every property</h2>${facts(matrix, rows, matrix.components.length)}</header>`;
-  const colhead = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${REFS.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span></div>`;
+  const refs = visibleRefs();
+  const colhead = `<div class="matrix-colhead" aria-hidden="true"><span>Property</span>${refs.map(r => `<span data-col="${r}">${REF[r]}</span>`).join('')}<span data-col="material">material</span></div>`;
   const fallback = matrix.components.map(component => `<h2 class="matrix-group">${escape(component.name)}</h2><ul class="matrix-rows">${component.properties.map(row => `<li class="matrix-row">${rowLine(row)}</li>`).join('')}</ul>`).join('');
   // The count sits in the list's footer, as on the Coverage tab (the owner, 2026-11-27): no tray, no CSV copy.
   const footer = `<p class="matrix-footer" role="status"><strong data-matrix-count>${rows.length}</strong> of ${rows.length} properties</p>`;
-  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${REFS.join(' ')}">${head}${summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage'))}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p>${footer}<div class="matrix-fallback">${fallback}</div></div>` };
+  return { name: 'Every property', html: `<div class="matrix matrix--list" data-refs="${refs.join(' ')}">${head}${summaryCards(rows, isComposeShown() ? coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage') : '')}${caution(matrix)}${controlsFor(rows)}${colhead}<div class="matrix-list" data-rev="${LIST_REV}" aria-label="Specs, every property"></div><p class="matrix-empty" hidden>No property matches the search and filters.</p>${footer}<div class="matrix-fallback">${fallback}</div></div>` };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -699,21 +719,26 @@ export function specsCoverageRows(params: URLSearchParams): { items: { id: strin
 
 function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage>): { html: string } {
   const matrix = load();
-  const options = [['name', 'Name'], ['material', 'material coverage'], ['compose', 'Compose Material 3 coverage']].map(([value, name]) => m('select-option', { value }, name!)).join('');
+  const showCompose = isComposeShown();
+  const sortOptions = showCompose
+    ? [['name', 'Name'], ['material', 'material coverage'], ['compose', 'Compose Material 3 coverage']]
+    : [['name', 'Name'], ['material', 'material coverage']];
+  const options = sortOptions.map(([value, name]) => m('select-option', { value }, name!)).join('');
   const toolbar = `<div class="matrix-header matrix-controls" role="search"><div class="matrix-toolbar token-toolbar">`
     + m('select', { variant: 'outlined', density: 'compact', label: 'Sort by', value: 'name', class: 'token-set coverage-sort' }, options)
     + m('search', { placeholder: 'Search components', 'aria-label': 'Search components', 'no-expand-on-focus': true, class: 'token-search coverage-search' }) + '</div>';
-  const filters = `<div class="matrix-chip-groups matrix-token-filters">${[['material', 'material'], ['compose', 'Compose Material 3']].map(([id, label]) => `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, ['full', 'partial', 'none'].map(state => m('chip', { variant: 'filter', value: `${id}:${state}`, label: state[0]!.toUpperCase() + state.slice(1) })).join(''))}</div>`).join('')}</div></div>`;
+  const filterGroups = showCompose ? [['material', 'material'], ['compose', 'Compose Material 3']] : [['material', 'material']];
+  const filters = `<div class="matrix-chip-groups matrix-token-filters">${filterGroups.map(([id, label]) => `<div class="matrix-chip-group"><span>${label}</span>${m('chips', { selection: 'multiple', 'aria-label': label, class: 'matrix-chips', 'data-group': id }, ['full', 'partial', 'none'].map(state => m('chip', { variant: 'filter', value: `${id}:${state}`, label: state[0]!.toUpperCase() + state.slice(1) })).join(''))}</div>`).join('')}</div></div>`;
   const cell = (figure: typeof figures[number], id: 'material' | 'compose') => {
     const { valued, total, share, differs, declared, candidate, notYetMeasured, notMeasurable, notApplicable, acceptedDeviation, notImplemented } = figure[id];
     const label = id === 'material' ? 'material' : 'Compose Material 3', verb = id === 'material' ? 'measured' : 'declared';
     return `<div class="component-coverage__impl"><span class="component-coverage__label">${label}</span><div class="component-coverage__numbers"><span>${valued} of ${total} ${verb}</span><strong>${share}%</strong></div>`
       + m('progress', { variant: 'linear', value: share, max: 100, buffer: 0, class: `component-coverage__meter${differs ? ' component-coverage__meter--differs' : ''}`, 'aria-label': `${figure.name}, ${label}: ${valued} of ${total} M3 tokens ${verb}, ${share}%` }) + ([[declared, 'declared', 'declared, not compared'], [candidate, 'candidate', 'generated, not yet confirmed'], [notYetMeasured, 'not-yet-measured', 'not yet measured'], [notMeasurable, 'not-measurable', 'not measurable'], [notApplicable, 'not-applicable', 'not applicable'], [acceptedDeviation, 'accepted-deviation', 'accepted deviation'], [notImplemented, 'not-implemented', 'not implemented']] as const).filter(([count]) => count > 0).map(([count, status, label]) => `<span class="component-coverage__status-note${status === 'candidate' ? ' component-coverage__candidate' : ''}">${dot(status)} ${count} ${label}</span>`).join('') + '</div>';
   };
-  const rows = [...figures].sort((a,b) => a.name.localeCompare(b.name)).map(figure => `<li class="component-coverage__row" data-name="${escape(figure.name)}" data-search="${escape(`${figure.name} ${figure.id}`.toLowerCase())}" data-material="${figure.material.state}" data-compose="${figure.compose.state}" data-material-share="${figure.material.valued / figure.material.total}" data-compose-share="${figure.compose.valued / figure.compose.total}">${figure.href ? `<a href="${figure.href}">${escape(figure.name)}</a>` : `<span>${escape(figure.name)}</span>`}<span class="component-coverage__total">${figure.material.total}</span>${cell(figure, 'material')}${cell(figure, 'compose')}</li>`).join('');
-  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">M3 coverage</h2><p>How many of each component's M3 tokens each implementation has a value for: measured in material, declared in Compose Material 3.</p><p class="token-note">Not applicable tokens are excluded from each implementation's coverage denominator.</p></header>`;
+  const rows = [...figures].sort((a,b) => a.name.localeCompare(b.name)).map(figure => `<li class="component-coverage__row" data-name="${escape(figure.name)}" data-search="${escape(`${figure.name} ${figure.id}`.toLowerCase())}" data-material="${figure.material.state}"${showCompose ? ` data-compose="${figure.compose.state}"` : ''} data-material-share="${figure.material.valued / figure.material.total}"${showCompose ? ` data-compose-share="${figure.compose.valued / figure.compose.total}"` : ''}>${figure.href ? `<a href="${figure.href}">${escape(figure.name)}</a>` : `<span>${escape(figure.name)}</span>`}<span class="component-coverage__total">${figure.material.total}</span>${cell(figure, 'material')}${showCompose ? cell(figure, 'compose') : ''}</li>`).join('');
+  const head = `<header class="matrix-masthead"><h2 class="matrix-list-title">M3 coverage</h2><p>${showCompose ? "How many of each component's M3 tokens each implementation has a value for: measured in material, declared in Compose Material 3." : "How many of each component's M3 tokens material has a value for."}</p><p class="token-note">Not applicable tokens are excluded from the coverage denominator.</p></header>`;
   const cards = implementationCards(matrix, matrix.components.flatMap(c => c.properties), null, { ...overviewTokenData(figures), summary: exportSummary(), headline: liveTotals() });
-  return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted">${liveBanner()}${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span><span>Compose Material 3</span></div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
+  return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted" data-impls="${showCompose ? 2 : 1}">${liveBanner()}${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span>${showCompose ? '<span>Compose Material 3</span>' : ''}</div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
 }
 
 /** The Coverage tab's page: the coverage line and per-status cards, search and filters, the list and the tray. */
