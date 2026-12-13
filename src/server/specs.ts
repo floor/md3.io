@@ -222,7 +222,10 @@ export const implementationCards = (matrix: Matrix, rows: Row[], count: Coverage
       const otherCol = column([t.notYetMeasured > 0 && `${n(t.notYetMeasured)} un${verb}`, t.notMeasurable > 0 && `${n(t.notMeasurable)} not measurable`,
         t.retiredInM3 > 0 && `${n(t.retiredInM3)} retired in M3`, t.notApplicable > 0 && `${n(t.notApplicable)} not applicable`, t.noValue > 0 && `${n(t.noValue)} no value`, t.acceptedDeviation > 0 && `${n(t.acceptedDeviation)} accepted`, t.notImplemented > 0 && `${n(t.notImplemented)} not implemented`]);
       const facts = [...(t.valued ? [valuedCol] : []), ...(otherCol ? [otherCol] : [])];
-      if (!t.valued) return ['Not compared yet', '', facts, ''] as const;
+      if (!t.valued) {
+        const emptyFacts = facts.length ? facts : ['The export carries no values for this component.'];
+        return ['Not compared yet', '', emptyFacts, ''] as const;
+      }
       return [`${n(conforming)} <span>of ${n(t.total)}</span>`, `${n(t.valued)} declared`, facts,
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% conform, ${n(conforming)} of ${n(t.total)} M3 tokens match or have an accepted deviation` })] as const;
     };
