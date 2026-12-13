@@ -77,21 +77,27 @@ describe('Specs summary conformance', () => {
     const root = mkdtempSync(resolve(tmpdir(), 'specs-summary-'));
     const dir = resolve(root, 'data/specs/m3-tokens');
     mkdirSync(dir, { recursive: true });
-    const head = JSON.parse(readFileSync(resolve(import.meta.dir, '../data/specs/m3-tokens/head.json'), 'utf8'));
-    head.material.version = '3.18.2';
-    head.generatedAt = '2026-12-13T04:30:00Z';
+    const head: Record<string, unknown> = {
+      schema: 2,
+      material: { commit: 'e0535489f967150b9fe2e21d1620c32aff5a4938', branch: 'v3.18.0', version: '3.18.2' },
+      generatedAt: '2026-12-13T04:30:00Z',
+      m3Snapshot: 'conformance/m3-tokens-all-components-2026-12-07.json',
+      counts: { denominator: 27, measured: 9, match: 5, candidate: 4, differs: 0, notYetMeasured: 0, notMeasurable: 0, notImplemented: 17, acceptedDeviation: 1, notApplicable: 0 },
+      files: [{ name: 'fixture.json', sha256: '0'.repeat(64) }],
+    };
+    const mat = head.material as Record<string, unknown>;
     writeFileSync(resolve(dir, 'fixture.json'), JSON.stringify({ schema: 3, tokens, measured: { material: { version: 'a'.repeat(40), date: '2026-12-09' } } }));
     try {
       setSpecsRoot(root);
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
-      expect(componentTokens('fixture')!.provenance).toEqual({ commit: head.material.commit, materialVersion: '3.18.2', generatedAt: head.generatedAt });
-      head.material.version = null;
+      expect(componentTokens('fixture')!.provenance).toEqual({ commit: mat.commit as string, materialVersion: '3.18.2', generatedAt: head.generatedAt as string });
+      mat.version = null;
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
-      expect(componentTokens('fixture')!.provenance).toEqual({ commit: head.material.commit, materialVersion: null, generatedAt: head.generatedAt });
-      delete head.material.version;
+      expect(componentTokens('fixture')!.provenance).toEqual({ commit: mat.commit as string, materialVersion: null, generatedAt: head.generatedAt as string });
+      delete mat.version;
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
-      expect(componentTokens('fixture')!.provenance).toEqual({ commit: head.material.commit, materialVersion: undefined, generatedAt: head.generatedAt });
-      head.material.version = 42;
+      expect(componentTokens('fixture')!.provenance).toEqual({ commit: mat.commit as string, materialVersion: undefined, generatedAt: head.generatedAt as string });
+      mat.version = 42;
       expect(() => validateHead(head)).toThrow('material.version');
       writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
       expect(componentTokens('fixture')!.provenance).toEqual({});

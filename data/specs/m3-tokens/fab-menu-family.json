@@ -2,22 +2,22 @@
  "schema": 4,
  "family": "fab-menu",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/fab-menu/specs",
  "activeTokens": 117,
- "materialRef": "v3.18.0",
+ "materialRef": "d58114507",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.fab-menu.menu-item.trailing-space",
+   "key": "md.comp.fab-menu.close-button.between-space",
    "component": "fab-menu",
    "set": {
     "group": "common",
@@ -32,7 +32,7 @@
     "orderInSet": 0,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space300",
+   "value": "md.sys.measurement.space100",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -40,14 +40,222 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "8px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
+     "value": "8.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
      "value": null,
      "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.close-button.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Level3",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.close-button.container.height",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "56.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.close-button.container.shape",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerFull",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.close-button.container.width",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "56.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.close-button.icon.size",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "20dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "20px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "20.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -70,7 +278,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -99,132 +307,6 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.menu-item.icon-label-space",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space100",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "8px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.menu-item.leading-space",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space300",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.menu-item.container.shape",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.fab-menu.menu-item.container.elevation",
    "component": "fab-menu",
    "set": {
@@ -237,7 +319,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 7,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level0",
@@ -249,88 +331,6 @@
    "implementations": {
     "material": {
      "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.menu-item.icon.size",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": "24dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.menu-item.label-text",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-medium",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "TitleMedium",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -389,35 +389,34 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.tertiary.close-button.icon.color",
+   "key": "md.comp.fab-menu.menu-item.container.shape",
    "component": "fab-menu",
    "set": {
-    "group": "colour",
-    "name": "tertiary",
+    "group": "common",
+    "name": null,
     "component": "fab-menu"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "shape",
    "position": {
-    "set": "tertiary",
+    "set": null,
     "orderInSet": 9,
     "stateOrder": 0
    },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "9999px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
    },
-   "shape": null,
    "page": "https://m3.material.io/components/fab-menu/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
-     "resolved": null,
+     "value": "CornerFull",
+     "resolved": "9999px",
      "status": "match",
      "method": "measured"
     },
@@ -434,748 +433,19 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.tertiary.close-button.hovered.container.elevation",
+   "key": "md.comp.fab-menu.menu-item.icon-label-space",
    "component": "fab-menu",
    "set": {
-    "group": "colour",
-    "name": "tertiary",
+    "group": "common",
+    "name": null,
     "component": "fab-menu"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "elevation",
+   "kind": "dimension",
    "position": {
-    "set": "tertiary",
+    "set": null,
     "orderInSet": 10,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level4",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level4",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.hovered.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 11,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.hovered.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 12,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.hovered.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 13,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.focused.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 14,
-    "stateOrder": 2
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.focused.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 15,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.focused.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 16,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.focused.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 17,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.pressed.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 18,
-    "stateOrder": 3
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.pressed.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 19,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.pressed.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 20,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.pressed.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 21,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary",
-    "light": "#FFFFFF",
-    "dark": "#492532"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.container.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 22,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.tertiary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.tertiary",
-    "light": "#7D5260",
-    "dark": "#EFB8C8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Tertiary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary.close-button.container.shadow-color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 23,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "#000000",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.close-button.container.height",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 24,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "56.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.close-button.container.width",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 25,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "56.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.close-button.icon.size",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 26,
-    "stateOrder": 0
-   },
-   "value": "20dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "20px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "20.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.close-button.between-space",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 27,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space100",
@@ -1192,8 +462,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "8.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1204,7 +474,7 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.close-button.container.shape",
+   "key": "md.comp.fab-menu.menu-item.icon.size",
    "component": "fab-menu",
    "set": {
     "group": "common",
@@ -1213,57 +483,13 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "shape",
+   "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 28,
+    "orderInSet": 11,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "28px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerFull",
-     "resolved": "28px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "CornerFull",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.close-button.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 29,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level3",
+   "value": "24dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1271,14 +497,137 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
+     "value": "24px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "Level3",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.menu-item.label-text",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-medium",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "TitleMedium",
+     "resolved": null,
      "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.menu-item.leading-space",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space300",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.menu-item.trailing-space",
+   "component": "fab-menu",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space300",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1301,7 +650,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 30,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary-container",
@@ -1346,7 +695,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 31,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -1379,313 +728,6 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.primary-container.list-item.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 32,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 33,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.hovered.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "primary",
-    "orderInSet": 34,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level4",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level4",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.hovered.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 35,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.hovered.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "primary",
-    "orderInSet": 36,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.hovered.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 37,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.hovered.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 38,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.fab-menu.primary-container.list-item.focused.container.elevation",
    "component": "fab-menu",
    "set": {
@@ -1698,7 +740,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 39,
+    "orderInSet": 17,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -1710,92 +752,6 @@
    "implementations": {
     "material": {
      "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.focused.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 40,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.focused.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "primary",
-    "orderInSet": 41,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1825,7 +781,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 42,
+    "orderInSet": 18,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-primary-container",
@@ -1870,8 +826,401 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 43,
+    "orderInSet": 19,
     "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.focused.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 20,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.focused.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 21,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.hovered.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 22,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.hovered.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 23,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.hovered.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 24,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.hovered.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 25,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.hovered.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 26,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 27,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 28,
+    "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
@@ -1915,7 +1264,7 @@
    "kind": "elevation",
    "position": {
     "set": "primary",
-    "orderInSet": 44,
+    "orderInSet": 29,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -1927,92 +1276,6 @@
    "implementations": {
     "material": {
      "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.pressed.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 45,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary-container.list-item.pressed.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "primary",
-    "orderInSet": 46,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2042,7 +1305,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 47,
+    "orderInSet": 30,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -2087,7 +1350,7 @@
    "kind": "colour",
    "position": {
     "set": "primary",
-    "orderInSet": 48,
+    "orderInSet": 31,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-primary-container",
@@ -2103,6 +1366,743 @@
    "implementations": {
     "material": {
      "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.pressed.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 32,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary-container.list-item.pressed.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 33,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.container.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 34,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.container.shadow-color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.focused.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 36,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.focused.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 37,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.focused.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 38,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.focused.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 39,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.hovered.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 40,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.hovered.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 41,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.hovered.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 42,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.hovered.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 43,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 44,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.pressed.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "primary",
+    "orderInSet": 45,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.pressed.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 46,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.pressed.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "primary",
+    "orderInSet": 47,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary",
+    "light": "#FFFFFF",
+    "dark": "#381E72"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.primary.close-button.pressed.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "primary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "primary",
+    "orderInSet": 48,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2210,313 +2210,6 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary-container.list-item.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 51,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 52,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 53,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level4",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level4",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 54,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 55,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 56,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 57,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.fab-menu.secondary-container.list-item.focused.container.elevation",
    "component": "fab-menu",
    "set": {
@@ -2529,7 +2222,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 58,
+    "orderInSet": 51,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -2541,92 +2234,6 @@
    "implementations": {
     "material": {
      "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.focused.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 59,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary-container.list-item.focused.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 60,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2656,7 +2263,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 61,
+    "orderInSet": 52,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2701,8 +2308,401 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 62,
+    "orderInSet": 53,
     "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.focused.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 54,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.focused.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 55,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 56,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 57,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 58,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 59,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 60,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 61,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary-container.list-item.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 62,
+    "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
@@ -2775,7 +2775,7 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.color",
+   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.icon.color",
    "component": "fab-menu",
    "set": {
     "group": "colour",
@@ -2820,7 +2820,7 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.opacity",
+   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.label-text.color",
    "component": "fab-menu",
    "set": {
     "group": "colour",
@@ -2829,21 +2829,25 @@
    },
    "stateGroup": "pressed",
    "toggle": "none",
-   "kind": "number",
+   "kind": "colour",
    "position": {
     "set": "secondary",
     "orderInSet": 65,
     "stateOrder": 3
    },
-   "value": "md.sys.state.pressed.state-layer-opacity",
+   "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/fab-menu/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": "OnSecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2861,7 +2865,7 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.icon.color",
+   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.color",
    "component": "fab-menu",
    "set": {
     "group": "colour",
@@ -2906,7 +2910,7 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.label-text.color",
+   "key": "md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.opacity",
    "component": "fab-menu",
    "set": {
     "group": "colour",
@@ -2915,319 +2919,12 @@
    },
    "stateGroup": "pressed",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "number",
    "position": {
     "set": "secondary",
     "orderInSet": 67,
     "stateOrder": 3
    },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 68,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 69,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 70,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 71,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 72,
-    "stateOrder": 3
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 73,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 74,
-    "stateOrder": 3
-   },
    "value": "md.sys.state.pressed.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
@@ -3237,1185 +2934,6 @@
    "implementations": {
     "material": {
      "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 75,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 76,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.container.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 77,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.tertiary-container",
-    "light": "#FFD8E4",
-    "dark": "#633B48"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "TertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.container.shadow-color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 78,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "#000000",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 79,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 80,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 81,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level4",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level4",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 82,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 83,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 84,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.label-text.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 85,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-tertiary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnTertiaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "tertiary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "tertiary",
-    "orderInSet": 86,
-    "stateOrder": 2
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.container.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 87,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.container.shadow-color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "primary",
-    "orderInSet": 88,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "#000000",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 89,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.hovered.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "primary",
-    "orderInSet": 90,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level4",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level4",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.hovered.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 91,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.hovered.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "primary",
-    "orderInSet": 92,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.hovered.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 93,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.focused.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "primary",
-    "orderInSet": 94,
-    "stateOrder": 2
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.focused.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 95,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.focused.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "primary",
-    "orderInSet": 96,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.focused.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 97,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.pressed.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "primary",
-    "orderInSet": 98,
-    "stateOrder": 3
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.pressed.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 99,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.pressed.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "primary",
-    "orderInSet": 100,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.primary.close-button.pressed.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "primary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "primary",
-    "orderInSet": 101,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary",
-    "light": "#FFFFFF",
-    "dark": "#381E72"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimary",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -4445,7 +2963,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 102,
+    "orderInSet": 68,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary",
@@ -4490,7 +3008,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 103,
+    "orderInSet": 69,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -4523,223 +3041,6 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary.close-button.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 104,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-secondary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary",
-    "light": "#FFFFFF",
-    "dark": "#332D41"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary.close-button.hovered.container.elevation",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 105,
-    "stateOrder": 1
-   },
-   "value": "md.sys.elevation.level4",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level4",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary.close-button.hovered.state-layer.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 106,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-secondary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary",
-    "light": "#FFFFFF",
-    "dark": "#332D41"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary.close-button.hovered.state-layer.opacity",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 107,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.fab-menu.secondary.close-button.hovered.icon.color",
-   "component": "fab-menu",
-   "set": {
-    "group": "colour",
-    "name": "secondary",
-    "component": "fab-menu"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "secondary",
-    "orderInSet": 108,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-secondary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary",
-    "light": "#FFFFFF",
-    "dark": "#332D41"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/fab-menu/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.fab-menu.secondary.close-button.focused.container.elevation",
    "component": "fab-menu",
    "set": {
@@ -4752,7 +3053,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 109,
+    "orderInSet": 70,
     "stateOrder": 2
    },
    "value": "md.sys.elevation.level3",
@@ -4764,6 +3065,51 @@
    "implementations": {
     "material": {
      "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary.close-button.focused.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 71,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -4793,7 +3139,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 110,
+    "orderInSet": 72,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary",
@@ -4838,7 +3184,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 111,
+    "orderInSet": 73,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -4867,20 +3213,192 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary.close-button.focused.icon.color",
+   "key": "md.comp.fab-menu.secondary.close-button.hovered.container.elevation",
    "component": "fab-menu",
    "set": {
     "group": "colour",
     "name": "secondary",
     "component": "fab-menu"
    },
-   "stateGroup": "focused",
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 74,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary.close-button.hovered.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 112,
-    "stateOrder": 2
+    "orderInSet": 75,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary.close-button.hovered.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 76,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary.close-button.hovered.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 77,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary.close-button.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 78,
+    "stateOrder": 0
    },
    "value": "md.sys.color.on-secondary",
    "resolvedValue": null,
@@ -4924,7 +3442,7 @@
    "kind": "elevation",
    "position": {
     "set": "secondary",
-    "orderInSet": 113,
+    "orderInSet": 79,
     "stateOrder": 3
    },
    "value": "md.sys.elevation.level3",
@@ -4936,6 +3454,51 @@
    "implementations": {
     "material": {
      "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.secondary.close-button.pressed.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "secondary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "secondary",
+    "orderInSet": 80,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary",
+    "light": "#FFFFFF",
+    "dark": "#332D41"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondary",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -4965,7 +3528,7 @@
    "kind": "colour",
    "position": {
     "set": "secondary",
-    "orderInSet": 114,
+    "orderInSet": 81,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary",
@@ -5010,7 +3573,7 @@
    "kind": "number",
    "position": {
     "set": "secondary",
-    "orderInSet": 115,
+    "orderInSet": 82,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -5039,34 +3602,1471 @@
    }
   },
   {
-   "key": "md.comp.fab-menu.secondary.close-button.pressed.icon.color",
+   "key": "md.comp.fab-menu.tertiary-container.list-item.container.color",
    "component": "fab-menu",
    "set": {
     "group": "colour",
-    "name": "secondary",
+    "name": "tertiary",
     "component": "fab-menu"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "secondary",
-    "orderInSet": 116,
-    "stateOrder": 3
+    "set": "tertiary",
+    "orderInSet": 83,
+    "stateOrder": 0
    },
-   "value": "md.sys.color.on-secondary",
+   "value": "md.sys.color.tertiary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-secondary",
-    "light": "#FFFFFF",
-    "dark": "#332D41"
+    "role": "md.sys.color.tertiary-container",
+    "light": "#FFD8E4",
+    "dark": "#633B48"
    },
    "shape": null,
    "page": "https://m3.material.io/components/fab-menu/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "TertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.container.shadow-color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 84,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 85,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 86,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 87,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 88,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 89,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 90,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 91,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 92,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 93,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 94,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 95,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 96,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 97,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 98,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.label-text.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 99,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 100,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 101,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.container.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 102,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.tertiary",
+    "light": "#7D5260",
+    "dark": "#EFB8C8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Tertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.container.shadow-color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 103,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.focused.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 104,
+    "stateOrder": 2
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.focused.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 105,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.focused.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 106,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.focused.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 107,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.hovered.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 108,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level4",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level4",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.hovered.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 109,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.hovered.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 110,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.hovered.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 111,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 112,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.pressed.container.elevation",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 113,
+    "stateOrder": 3
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.pressed.icon.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 114,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.pressed.state-layer.color",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 115,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-tertiary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-tertiary",
+    "light": "#FFFFFF",
+    "dark": "#492532"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnTertiary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.fab-menu.tertiary.close-button.pressed.state-layer.opacity",
+   "component": "fab-menu",
+   "set": {
+    "group": "colour",
+    "name": "tertiary",
+    "component": "fab-menu"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "tertiary",
+    "orderInSet": 116,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/fab-menu/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -5151,5 +5151,19 @@
    "generated": "md.comp.fab-menu.list-item.trailing-space",
    "reason": "no such active M3 token"
   }
- ]
+ ],
+ "counts": {
+  "match": 117,
+  "candidate": 0,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 0,
+  "acceptedDeviation": 0,
+  "measured": 117,
+  "denominator": 117,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }

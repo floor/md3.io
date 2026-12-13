@@ -2,22 +2,22 @@
  "schema": 4,
  "family": "badges",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/badges/specs",
  "activeTokens": 13,
- "materialRef": "v3.18.0",
+ "materialRef": "d58114507",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.badge.large.label-text.type",
+   "key": "md.comp.badge.color",
    "component": "badges",
    "set": {
     "group": "common",
@@ -26,29 +26,122 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "typography",
+   "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 0,
     "stateOrder": 0
    },
-   "value": null,
+   "value": "md.sys.color.error",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/badges/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "no resolved M3 value"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
+     "value": "Error",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
      "value": null,
      "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.badge.large.color",
+   "component": "badges",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "badges"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/badges/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Error",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "BadgeTokens.LargeColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.badge.large.label-text.color",
+   "component": "badges",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "badges"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-error",
+    "light": "#FFFFFF",
+    "dark": "#601410"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/badges/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnError",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnError",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -71,7 +164,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 1,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-small.font",
@@ -90,88 +183,6 @@
     "compose": {
      "value": "BadgeTokens.LargeLabelTextFont",
      "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.badge.large.label-text.weight",
-   "component": "badges",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "badges"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-small.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/badges/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "500",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.badge.large.label-text.size",
-   "component": "badges",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "badges"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-small.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/badges/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "11px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -223,6 +234,47 @@
    }
   },
   {
+   "key": "md.comp.badge.large.label-text.size",
+   "component": "badges",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "badges"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-small.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/badges/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "11px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.badge.large.label-text.tracking",
    "component": "badges",
    "set": {
@@ -235,7 +287,7 @@
    "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-small.tracking",
@@ -264,7 +316,7 @@
    }
   },
   {
-   "key": "md.comp.badge.large.label-text.color",
+   "key": "md.comp.badge.large.label-text.type",
    "component": "badges",
    "set": {
     "group": "common",
@@ -273,32 +325,29 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 6,
+    "orderInSet": 7,
     "stateOrder": 0
    },
-   "value": "md.sys.color.on-error",
+   "value": null,
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-error",
-    "light": "#FFFFFF",
-    "dark": "#601410"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/badges/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnError",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "no-value",
+     "method": "measured",
+     "reason": "no resolved M3 value"
     },
     "compose": {
-     "value": "OnError",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -309,7 +358,7 @@
    }
   },
   {
-   "key": "md.comp.badge.large.size",
+   "key": "md.comp.badge.large.label-text.weight",
    "component": "badges",
    "set": {
     "group": "common",
@@ -318,13 +367,13 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "typography",
    "position": {
     "set": null,
-    "orderInSet": 7,
+    "orderInSet": 8,
     "stateOrder": 0
    },
-   "value": "16dp",
+   "value": "md.sys.typescale.label-small.weight",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -332,14 +381,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "500",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "16.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -362,7 +411,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 8,
+    "orderInSet": 9,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -394,52 +443,7 @@
    }
   },
   {
-   "key": "md.comp.badge.large.color",
-   "component": "badges",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "badges"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.error",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.error",
-    "light": "#B3261E",
-    "dark": "#F2B8B5"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/badges/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Error",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "BadgeTokens.LargeColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.badge.size",
+   "key": "md.comp.badge.large.size",
    "component": "badges",
    "set": {
     "group": "common",
@@ -454,7 +458,7 @@
     "orderInSet": 10,
     "stateOrder": 0
    },
-   "value": "6dp",
+   "value": "16dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -462,13 +466,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "6px",
+     "value": "16px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "6.0dp",
+     "value": "16.0dp",
      "status": "match",
      "method": "declared"
     },
@@ -524,7 +528,7 @@
    }
   },
   {
-   "key": "md.comp.badge.color",
+   "key": "md.comp.badge.size",
    "component": "badges",
    "set": {
     "group": "common",
@@ -533,31 +537,27 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
     "set": null,
     "orderInSet": 12,
     "stateOrder": 0
    },
-   "value": "md.sys.color.error",
+   "value": "6dp",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.error",
-    "light": "#B3261E",
-    "dark": "#F2B8B5"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/badges/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Error",
+     "value": "6px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "Error",
+     "value": "6.0dp",
      "status": "match",
      "method": "declared"
     },
@@ -586,5 +586,19 @@
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
   }
- }
+ },
+ "counts": {
+  "match": 11,
+  "candidate": 1,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 0,
+  "acceptedDeviation": 0,
+  "measured": 12,
+  "denominator": 12,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 1
+ },
+ "sharedKeys": 0
 }

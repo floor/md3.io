@@ -2,20 +2,192 @@
  "schema": 4,
  "family": "navigation-bar",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/navigation-bar/specs",
  "activeTokens": 85,
- "materialRef": "v3.18.0",
+ "materialRef": "d58114507",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
+  {
+   "key": "md.comp.nav-bar.container.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 0,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.container.elevation",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 1,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level2",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.container.height",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "64dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "64px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.container.shadow-color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
   {
    "key": "md.comp.nav-bar.container.shape",
    "component": "navigation-bar",
@@ -29,7 +201,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 0,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.none",
@@ -61,67 +233,22 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.inactive.pressed.state-layer.color",
+   "key": "md.comp.nav-bar.item.active-indicator.icon-label-space",
    "component": "navigation-bar",
    "set": {
     "group": "common",
     "name": null,
     "component": "navigation-bar"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 1,
-    "stateOrder": 3
+    "orderInSet": 5,
+    "stateOrder": 0
    },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.active.pressed.state-layer.opacity",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 2,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
+   "value": "4dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -129,9 +256,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": "normal",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -147,35 +274,34 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.active.pressed.state-layer.color",
+   "key": "md.comp.nav-bar.item.active-indicator.shape",
    "component": "navigation-bar",
    "set": {
     "group": "common",
     "name": null,
     "component": "navigation-bar"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 3,
-    "stateOrder": 3
+    "orderInSet": 6,
+    "stateOrder": 0
    },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "9999px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
    },
-   "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
+     "value": "CornerFull",
+     "resolved": "9999px",
      "status": "match",
      "method": "measured"
     },
@@ -192,7 +318,7 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.inactive.focused.state-layer.color",
+   "key": "md.comp.nav-bar.item.active.focused.state-layer.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -204,7 +330,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 7,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
@@ -249,7 +375,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 5,
+    "orderInSet": 8,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -261,407 +387,6 @@
    "implementations": {
     "material": {
      "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.active.focused.state-layer.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 6,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.container.elevation",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level2",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level2",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.container.shadow-color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "#000000",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.container.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.active.indicator.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 10,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary-container",
-    "light": "#E8DEF8",
-    "dark": "#4A4458"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "transparent",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.active.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 11,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.secondary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary",
-    "light": "#625B71",
-    "dark": "#CCC2DC"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Secondary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.inactive.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 12,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.active.icon.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 13,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.inactive.icon.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 14,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -691,52 +416,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 15,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.inactive.hovered.state-layer.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 16,
+    "orderInSet": 9,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -781,7 +461,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 17,
+    "orderInSet": 10,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -793,6 +473,227 @@
    "implementations": {
     "material": {
      "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.active.icon.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 11,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.active.indicator.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "transparent",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.active.label-text.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.active.pressed.state-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.active.pressed.state-layer.opacity",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 15,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -822,7 +723,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 18,
+    "orderInSet": 16,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space0",
@@ -851,40 +752,37 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.active-indicator.shape",
+   "key": "md.comp.nav-bar.item.horizontal.active-indicator.height",
    "component": "navigation-bar",
    "set": {
-    "group": "common",
-    "name": null,
+    "group": "colour",
+    "name": "horizontal",
     "component": "navigation-bar"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "shape",
+   "kind": "dimension",
    "position": {
-    "set": null,
-    "orderInSet": 19,
+    "set": "horizontal",
+    "orderInSet": 17,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
+   "value": "40dp",
+   "resolvedValue": null,
    "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
+   "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
+     "value": "40px",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "40.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -895,22 +793,22 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.active-indicator.icon-label-space",
+   "key": "md.comp.nav-bar.item.horizontal.active-indicator.icon-label-space",
    "component": "navigation-bar",
    "set": {
-    "group": "common",
-    "name": null,
+    "group": "colour",
+    "name": "horizontal",
     "component": "navigation-bar"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "dimension",
    "position": {
-    "set": null,
-    "orderInSet": 20,
+    "set": "horizontal",
+    "orderInSet": 18,
     "stateOrder": 0
    },
-   "value": "4dp",
+   "value": "md.sys.measurement.space50",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -936,22 +834,22 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.container.height",
+   "key": "md.comp.nav-bar.item.horizontal.active-indicator.leading-space",
    "component": "navigation-bar",
    "set": {
-    "group": "common",
-    "name": null,
+    "group": "colour",
+    "name": "horizontal",
     "component": "navigation-bar"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "dimension",
    "position": {
-    "set": null,
-    "orderInSet": 21,
+    "set": "horizontal",
+    "orderInSet": 19,
     "stateOrder": 0
    },
-   "value": "64dp",
+   "value": "md.sys.measurement.space200",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -959,7 +857,89 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "64px",
+     "value": "0px",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.horizontal.active-indicator.trailing-space",
+   "component": "navigation-bar",
+   "set": {
+    "group": "colour",
+    "name": "horizontal",
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "horizontal",
+    "orderInSet": 20,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "16dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.horizontal.label-text.font",
+   "component": "navigation-bar",
+   "set": {
+    "group": "colour",
+    "name": "horizontal",
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "horizontal",
+    "orderInSet": 21,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "LabelMedium",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1018,30 +998,214 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.vertical.label-text.font",
+   "key": "md.comp.nav-bar.item.inactive.focused.state-layer.color",
    "component": "navigation-bar",
    "set": {
-    "group": "colour",
-    "name": "vertical",
+    "group": "common",
+    "name": null,
     "component": "navigation-bar"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "typography",
+   "kind": "colour",
    "position": {
-    "set": "vertical",
+    "set": null,
     "orderInSet": 23,
-    "stateOrder": 0
+    "stateOrder": 2
    },
-   "value": "md.sys.typescale.label-medium",
+   "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "LabelMedium",
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.inactive.hovered.state-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 24,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.inactive.icon.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 25,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.inactive.label-text.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 26,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.nav-bar.item.inactive.pressed.state-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 27,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1071,7 +1235,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 24,
+    "orderInSet": 28,
     "stateOrder": 0
    },
    "value": "32dp",
@@ -1100,6 +1264,47 @@
    }
   },
   {
+   "key": "md.comp.nav-bar.item.vertical.active-indicator.icon-label-space",
+   "component": "navigation-bar",
+   "set": {
+    "group": "colour",
+    "name": "vertical",
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "vertical",
+    "orderInSet": 29,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "normal",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.nav-bar.item.vertical.active-indicator.width",
    "component": "navigation-bar",
    "set": {
@@ -1112,7 +1317,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 25,
+    "orderInSet": 30,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -1153,7 +1358,7 @@
    "kind": "dimension",
    "position": {
     "set": "vertical",
-    "orderInSet": 26,
+    "orderInSet": 31,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space75",
@@ -1182,7 +1387,7 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.vertical.active-indicator.icon-label-space",
+   "key": "md.comp.nav-bar.item.vertical.label-text.font",
    "component": "navigation-bar",
    "set": {
     "group": "colour",
@@ -1191,51 +1396,10 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "vertical",
-    "orderInSet": 27,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space50",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "normal",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.horizontal.label-text.font",
-   "component": "navigation-bar",
-   "set": {
-    "group": "colour",
-    "name": "horizontal",
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
    "kind": "typography",
    "position": {
-    "set": "horizontal",
-    "orderInSet": 28,
+    "set": "vertical",
+    "orderInSet": 32,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-medium",
@@ -1264,188 +1428,28 @@
    }
   },
   {
-   "key": "md.comp.nav-bar.item.horizontal.active-indicator.height",
-   "component": "navigation-bar",
-   "set": {
-    "group": "colour",
-    "name": "horizontal",
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "horizontal",
-    "orderInSet": 29,
-    "stateOrder": 0
-   },
-   "value": "40dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "40px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "40.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.horizontal.active-indicator.leading-space",
-   "component": "navigation-bar",
-   "set": {
-    "group": "colour",
-    "name": "horizontal",
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "horizontal",
-    "orderInSet": 30,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "16.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.horizontal.active-indicator.trailing-space",
-   "component": "navigation-bar",
-   "set": {
-    "group": "colour",
-    "name": "horizontal",
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "horizontal",
-    "orderInSet": 31,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "16dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.nav-bar.item.horizontal.active-indicator.icon-label-space",
-   "component": "navigation-bar",
-   "set": {
-    "group": "colour",
-    "name": "horizontal",
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "horizontal",
-    "orderInSet": 32,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space50",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "normal",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.focus.indicator.outline.offset",
+   "key": "md.comp.navigation-bar.active-indicator.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
     "name": null,
     "component": "navigation-bar"
    },
-   "stateGroup": "focused",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 33,
-    "stateOrder": 2
+    "stateOrder": 0
    },
-   "value": "md.sys.state.focus-indicator.inner-offset",
+   "value": "md.sys.color.secondary-container",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -1470,22 +1474,22 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.focus.indicator.thickness",
+   "key": "md.comp.navigation-bar.active-indicator.height",
    "component": "navigation-bar",
    "set": {
     "group": "common",
     "name": null,
     "component": "navigation-bar"
    },
-   "stateGroup": "focused",
+   "stateGroup": "enabled",
    "toggle": "none",
    "kind": "dimension",
    "position": {
     "set": null,
     "orderInSet": 34,
-    "stateOrder": 2
+    "stateOrder": 0
    },
-   "value": "md.sys.state.focus-indicator.thickness",
+   "value": "32dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1512,7 +1516,94 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.focus.indicator.color",
+   "key": "md.comp.navigation-bar.active-indicator.shape",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active-indicator.width",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 36,
+    "stateOrder": 0
+   },
+   "value": "64dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active.focus.icon.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -1524,241 +1615,15 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 35,
+    "orderInSet": 37,
     "stateOrder": 2
    },
-   "value": "md.sys.color.secondary",
+   "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.secondary",
-    "light": "#625B71",
-    "dark": "#CCC2DC"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.container.surface-tint-layer.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 36,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active.label-text.weight",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 37,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-medium.weight.prominent",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active.pressed.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 38,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.inactive.pressed.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 39,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active.hover.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 40,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
    },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
@@ -1796,7 +1661,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 41,
+    "orderInSet": 38,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -1805,6 +1670,236 @@
     "role": "md.sys.color.on-surface",
     "light": "#1D1B20",
     "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active.focus.state-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 39,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active.hover.icon.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 40,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active.hover.label-text.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 41,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active.hover.state-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 42,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.active.icon.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 43,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
    },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
@@ -1842,7 +1937,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 42,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
@@ -1876,91 +1971,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.label-text.tracking",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 43,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-medium.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.label-text.type",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 44,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.label-text.font",
+   "key": "md.comp.navigation-bar.active.label-text.weight",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -1975,625 +1986,9 @@
     "orderInSet": 45,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.label-medium.font",
+   "value": "md.sys.typescale.label-medium.weight.prominent",
    "resolvedValue": null,
    "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": "LabelMedium",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.label-text.weight",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 46,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-medium.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.label-text.size",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 47,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-medium.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.label-text.line-height",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 48,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-medium.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.inactive.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 49,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.inactive.hover.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 50,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.inactive.focus.label-text.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 51,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.large-badge.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 52,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.error",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.error",
-    "light": "#B3261E",
-    "dark": "#F2B8B5"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.large-badge.shape",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 53,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.large-badge.size",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 54,
-    "stateOrder": 0
-   },
-   "value": "16dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.badge.shape",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 55,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.badge.size",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 56,
-    "stateOrder": 0
-   },
-   "value": "6dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.badge.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 57,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.error",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.error",
-    "light": "#B3261E",
-    "dark": "#F2B8B5"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.container.shadow-color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 58,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.shadow",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.inactive.pressed.icon.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 59,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -2630,7 +2025,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 60,
+    "orderInSet": 46,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2664,49 +2059,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.pressed.state-layer.opacity",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 61,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.inactive.pressed.state-layer.color",
+   "key": "md.comp.navigation-bar.active.pressed.label-text.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -2718,7 +2071,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 62,
+    "orderInSet": 47,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2764,7 +2117,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 63,
+    "orderInSet": 48,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -2774,6 +2127,659 @@
     "light": "#1D1B20",
     "dark": "#E6E0E9"
    },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.badge.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 49,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.error",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.badge.shape",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 50,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.badge.size",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 51,
+    "stateOrder": 0
+   },
+   "value": "6dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.container.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 52,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": "SurfaceContainer",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.container.elevation",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 53,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": "Level2",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.container.height",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 54,
+    "stateOrder": 0
+   },
+   "value": "80dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": "64.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.container.shadow-color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 55,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.container.shape",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 56,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": {
+    "corner": "CornerNone",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.container.surface-tint-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 57,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.focus.indicator.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 58,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.focus.indicator.outline.offset",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 59,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.inner-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.focus.indicator.thickness",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 60,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.focus.state-layer.opacity",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 61,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.hover.state-layer.opacity",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 62,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.icon.size",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 63,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -2844,7 +2850,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.active.focus.icon.color",
+   "key": "md.comp.navigation-bar.inactive.focus.label-text.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -2859,55 +2865,13 @@
     "orderInSet": 65,
     "stateOrder": 2
    },
-   "value": "md.sys.color.on-secondary-container",
+   "value": "md.sys.color.on-surface",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
    },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.focus.state-layer.opacity",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 66,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -2944,53 +2908,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 67,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active.focus.state-layer.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 68,
+    "orderInSet": 66,
     "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
@@ -3036,7 +2954,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 69,
+    "orderInSet": 67,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -3070,7 +2988,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.active.hover.icon.color",
+   "key": "md.comp.navigation-bar.inactive.hover.label-text.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -3082,58 +3000,16 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 70,
+    "orderInSet": 68,
     "stateOrder": 1
    },
-   "value": "md.sys.color.on-secondary-container",
+   "value": "md.sys.color.on-surface",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
    },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.hover.state-layer.opacity",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 71,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -3170,7 +3046,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 72,
+    "orderInSet": 69,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
@@ -3179,227 +3055,6 @@
     "role": "md.sys.color.on-surface",
     "light": "#1D1B20",
     "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active.hover.state-layer.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 73,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active-indicator.shape",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 74,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active-indicator.width",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 75,
-    "stateOrder": 0
-   },
-   "value": "64dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active-indicator.height",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 76,
-    "stateOrder": 0
-   },
-   "value": "32dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.active-indicator.color",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 77,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary-container",
-    "light": "#E8DEF8",
-    "dark": "#4A4458"
    },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
@@ -3437,7 +3092,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 78,
+    "orderInSet": 70,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3471,7 +3126,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.active.icon.color",
+   "key": "md.comp.navigation-bar.inactive.label-text.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -3483,15 +3138,15 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 79,
+    "orderInSet": 71,
     "stateOrder": 0
    },
-   "value": "md.sys.color.on-secondary-container",
+   "value": "md.sys.color.on-surface-variant",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
    },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
@@ -3517,7 +3172,229 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.icon.size",
+   "key": "md.comp.navigation-bar.inactive.pressed.icon.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 72,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.inactive.pressed.label-text.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 73,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.inactive.pressed.state-layer.color",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 74,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.label-text.font",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 75,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": "LabelMedium",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.label-text.line-height",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 76,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.label-text.size",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -3527,12 +3404,138 @@
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 77,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.label-text.tracking",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 78,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-medium.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.label-text.type",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 79,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.label-text.weight",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
    "position": {
     "set": null,
     "orderInSet": 80,
     "stateOrder": 0
    },
-   "value": "24dp",
+   "value": "md.sys.typescale.label-medium.weight",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -3559,7 +3562,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.container.elevation",
+   "key": "md.comp.navigation-bar.large-badge.color",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -3568,15 +3571,19 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "elevation",
+   "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 81,
     "stateOrder": 0
    },
-   "value": "md.sys.elevation.level2",
+   "value": "md.sys.color.error",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.error",
+    "light": "#B3261E",
+    "dark": "#F2B8B5"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -3589,8 +3596,8 @@
      "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
-     "value": "Level2",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3601,49 +3608,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.container.height",
-   "component": "navigation-bar",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "navigation-bar"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 82,
-    "stateOrder": 0
-   },
-   "value": "80dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/navigation-bar/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-applicable",
-     "method": "declared",
-     "reason": "Superseded by md.comp.nav-bar"
-    },
-    "compose": {
-     "value": "64.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.navigation-bar.container.shape",
+   "key": "md.comp.navigation-bar.large-badge.shape",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -3655,16 +3620,13 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 83,
+    "orderInSet": 82,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.none",
+   "value": null,
    "resolvedValue": null,
    "colour": null,
-   "shape": {
-    "corner": "CornerNone",
-    "size": null
-   },
+   "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
    "implementations": {
@@ -3688,7 +3650,7 @@
    }
   },
   {
-   "key": "md.comp.navigation-bar.container.color",
+   "key": "md.comp.navigation-bar.large-badge.size",
    "component": "navigation-bar",
    "set": {
     "group": "common",
@@ -3697,19 +3659,15 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 84,
+    "orderInSet": 83,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-container",
+   "value": "16dp",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/navigation-bar/specs",
    "read": "2026-12-06",
@@ -3722,8 +3680,50 @@
      "reason": "Superseded by md.comp.nav-bar"
     },
     "compose": {
-     "value": "SurfaceContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.navigation-bar.pressed.state-layer.opacity",
+   "component": "navigation-bar",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "navigation-bar"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 84,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/navigation-bar/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-applicable",
+     "method": "declared",
+     "reason": "Superseded by md.comp.nav-bar"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3838,5 +3838,19 @@
    "generated": "md.comp.nav-bar.item.vertical.icon.size",
    "reason": "no such active M3 token"
   }
- ]
+ ],
+ "counts": {
+  "match": 25,
+  "candidate": 8,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 0,
+  "acceptedDeviation": 0,
+  "measured": 33,
+  "denominator": 33,
+  "excludedNotApplicable": 52,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }
