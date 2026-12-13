@@ -13,10 +13,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
-import { minifyCss } from '../src/server/css';
-import { isStockThemeSheet } from '../src/server/assets';
 
-const root = resolve(import.meta.dir, '..');
+const args = process.argv.slice(2);
+const rootFlagIndex = args.indexOf('--root');
+const root = rootFlagIndex >= 0 && args[rootFlagIndex + 1] ? resolve(args[rootFlagIndex + 1]!) : resolve(import.meta.dir, '..');
+const { minifyCss } = await import(resolve(root, 'src/server/css.ts')) as typeof import('../src/server/css');
+const { isStockThemeSheet } = await import(resolve(root, 'src/server/assets.ts')) as typeof import('../src/server/assets');
 const dist = resolve(root, 'dist');
 const manifestPath = resolve(dist, 'asset-manifest.json');
 
