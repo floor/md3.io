@@ -1175,7 +1175,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
     stage: phoneTop('large', true), caption: 'A large app bar over a library: scroll the list to compress it.', kind: 'app-bar',
     // M3's app bars page, read 2026-11-26: medium flexible and large flexible replace medium and large, no longer recommended.
-    advice: 'M3 Expressive no longer recommends the medium and large app bars: medium flexible and large flexible app bars replace them. material does not have the flexible bars yet; the medium and large ones here are the baseline bars. <a class="text-link" href="https://m3.material.io/components/app-bars/overview">M3\'s note</a>',
+    advice: 'M3 Expressive no longer recommends the medium and large app bars: medium flexible and large flexible app bars replace them. material does not have the flexible bars yet; the medium and large ones here are the baseline bars. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
   },
   carousel: {
     points: '<ul><li>A collection to browse rather than read in full: photos, artwork, featured entries.</li>'
